@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-28T13:38:03.814Z",
+  "repo_head": "b1053862eb10f70f9571dfe5057f73d7c6d2afad",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-split-a-plan",
+  "canonical_dir": ".agent/skills/planning/split-a-plan",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "52e1b2d093f523835113d26b514d11d11648d6d1"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "27f02468d11896f5f9f614c64afc264f4152b254"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "3735d028e3df496b5e11b2d36f21d0a99ba57c37"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "52f3de2baa69e56c530bce6d8d0ab07264773fe0"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-05"
+      ],
+      "ran": [
+        "case-05"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-05",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "15",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "opus"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.910201,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-05",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            1,
+            2,
+            4
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-05",
+          "arm": "without",
+          "run": 2,
+          "assertions": [
+            1,
+            2,
+            4
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-05",
+          "arm": "without",
+          "run": 3,
+          "assertions": [
+            1,
+            2,
+            4
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

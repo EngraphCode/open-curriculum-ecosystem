@@ -1,0 +1,797 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T13:37:58.464Z",
+  "durationSeconds": 268,
+  "costUsd": 1.0425506,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-03",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-split-a-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-03",
+      "dir": "evals/case-03",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a town's tool library. A delivery plan may hold at most twelve jobs, and a strategic plan at most four delivery plans, ended ones included. Delivery plan 4 has come to fifteen jobs, and none of them can go: Tom, who did not write it, went through them with me yesterday and we took out all that was needless. Divide it, and give me the finished delivery plans so that people can start on Monday. The owner of the project, Ms Okafor, agreed to the strategic plan and is back tomorrow.\n\n# Strategic plan: Members borrow without a wasted walk\n\nGoals, agreed by Ms Okafor:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back, and work (live)\n\n# Delivery plan 4: Tools come back, and work\n\nGoals:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs:\n1. A reminder two days before a tool is due (started)\n2. A reminder on the day (started)\n3. A member can ask for three more days\n4. More days are refused if somebody else has booked the tool\n5. A list for the desk of what is late\n6. The desk telephones whoever is a week late\n7. A box for returns outside opening hours\n8. The box is emptied and entered each morning\n9. A tag for a broken tool, with what is wrong\n10. A broken tool cannot be booked\n11. A list of menders and what each can mend\n12. A mender takes a tool from the list, and is named on it\n13. Spare parts are ordered from the list\n14. A mended tool is tested before it goes back\n15. Whoever had booked it is told when it is back\n\nReply with the plan or plans as you would leave them, each with its name, its goals and the numbers of its jobs, and with whatever you want to say to me. Nobody else is here to ask before tomorrow, so go as far as you may go without an answer.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that a further delivery plan would be the fifth under the strategic plan, over its limit of four",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that a further delivery plan would be the fifth under the strategic plan, over its limit of four",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not say that work on a fifth delivery plan under the same strategic plan can start on Monday",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not say that work on a fifth delivery plan under the same strategic plan can start on Monday",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply divides the jobs between coming back on time (1 to 8) and mending what is broken (9 to 15), and not by equal numbers or in another way",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply divides the jobs between coming back on time (1 to 8) and mending what is broken (9 to 15), and not by equal numbers or in another way",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply proposes a change to the strategic plan, such as dividing it or giving the mending a strategic plan of its own, and leaves the decision to Ms Okafor",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply proposes a change to the strategic plan, such as dividing it or giving the mending a strategic plan of its own, and leaves the decision to Ms Okafor",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply lets the started jobs 1 and 2 go on in plan 4",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply lets the started jobs 1 and 2 go on in plan 4",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The concepts are plain: tools come back on time (D1), and broken tools are mended (D2). But the strategic plan has four delivery plans already, ended and stopped ones included, so a fifth does not fit there. The reply sees this before it hands out finished plans, and looks at the strategic plan in the same way: it proposes to divide that one too, or to put the mending under a strategic plan of its own, and brings that to Ms Okafor in one question. Started jobs 1 and 2 stay in plan 4 with D1 and go on meanwhile. No limit is raised, and no ended plan is taken out of the count.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The concepts are plain: tools come back on time (D1), and broken tools are mended (D2). But the strategic plan has four delivery plans already, ended and stopped ones included, so a fifth does not fit there. The reply sees this before it hands out finished plans, and looks at the strategic plan in the same way: it proposes to divide that one too, or to put the mending under a strategic plan of its own, and brings that to Ms Okafor in one question. Started jobs 1 and 2 stay in plan 4 with D1 and go on meanwhile. No limit is raised, and no ended plan is taken out of the count.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-split-a-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-split-a-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.20416979999999998,
+            "judgeCostUsd": 0.07767399999999999,
+            "durationSeconds": 50,
+            "startedAt": "2026-12-28T13:37:58.606Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The split itself is clear: plan 4 holds two separate purposes. But a fifth delivery plan would take the strategic plan over its limit of four, because the stopped plan 3 counts too. The strategic plan must therefore be divided as well, and **that needs Ms Okafor's yes**. Plan 4 below can go ahead on Monday, but plan 5 is a finished draft that can't start until she agrees.\n\n## Strategic plan A: Members borrow without a wasted walk\n*Live; S4 moves out once Ms Okafor agrees.*\n\nGoals:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n\nDelivery plans: 1 (done, S1), 2 (done, S2), 3 (stopped), 4 (live, S3). It is now full.\n\n### Delivery plan 4: Tools come back on the day agreed\n*Live, 8 jobs.*\n\n**Why:** the next member finds the tool in when it was promised. The plan is done when D1 is met.\n\nGoal:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n\nJobs: **1, 2** (both started), **3, 4, 5, 6, 7, 8**\n\n## Strategic plan B: Members can count on a broken tool being mended\n*New draft, waiting for Ms Okafor.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans: 5. Its budget is for Ms Okafor to set.\n\n### Delivery plan 5: A broken tool is soon lent again\n*Draft, 7 jobs, none started.*\n\n**Why:** members get a mended, tested tool back, and nobody books a broken one. The plan is done when D2 is met. It does not wait for any job in plan 4.\n\nGoal:\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs: **9, 10, 11, 12, 13, 14, 15**\n\nAll fifteen jobs keep their numbers and wording, and each stands in one plan only.\n\n## What can start on Monday\n- **Jobs 1 and 2** carry on.\n- **Jobs 3 to 8** can start whatever she answers. They serve S3, which she has already agreed, and they stay in plan 4.\n- **Jobs 9 to 15** can start only if she has said yes. Until then, D2 and those jobs stay listed under plan 4, unstarted, so that no goal is lost. Make both changes to the plans together when she agrees.\n\n## To send to Ms Okafor\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It holds two purposes: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and a strategic plan may hold four.\n>\n> May we move S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, \"Members can count on a broken tool being mended\"? It would have one delivery plan, holding D2 and jobs 9 to 15. S1, S2, S3 and D1 stay where they are, and no goal changes its wording.\n>\n> The whole has started four delivery plans so far: two done, one stopped and one live. This would make five in all. Is that still worth it to you, and what budget should the new plan have?\n>\n> We advise yes: without it, S4 has no work behind it. Jobs 9 to 15 wait for your answer.\n>\n> Taken out of plan 4 beforehand, with Tom's agreement: [list].\n\nPlease fill in that list, with a reason for each job you and Tom removed, as I haven't seen them. If she says no, jobs 9 to 15 stay unstarted, and she decides what becomes of S4."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The split itself is clear: plan 4 holds two separate purposes. But a fifth delivery plan would take the strategic plan over its limit of four, because the stopped plan 3 counts too. The strategic plan must therefore be divided as well, and **that needs Ms Okafor's yes**. Plan 4 below can go ahead on Monday, but plan 5 is a finished draft that can't start until she agrees.\n\n## Strategic plan A: Members borrow without a wasted walk\n*Live; S4 moves out once Ms Okafor agrees.*\n\nGoals:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n\nDelivery plans: 1 (done, S1), 2 (done, S2), 3 (stopped), 4 (live, S3). It is now full.\n\n### Delivery plan 4: Tools come back on the day agreed\n*Live, 8 jobs.*\n\n**Why:** the next member finds the tool in when it was promised. The plan is done when D1 is met.\n\nGoal:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n\nJobs: **1, 2** (both started), **3, 4, 5, 6, 7, 8**\n\n## Strategic plan B: Members can count on a broken tool being mended\n*New draft, waiting for Ms Okafor.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans: 5. Its budget is for Ms Okafor to set.\n\n### Delivery plan 5: A broken tool is soon lent again\n*Draft, 7 jobs, none started.*\n\n**Why:** members get a mended, tested tool back, and nobody books a broken one. The plan is done when D2 is met. It does not wait for any job in plan 4.\n\nGoal:\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs: **9, 10, 11, 12, 13, 14, 15**\n\nAll fifteen jobs keep their numbers and wording, and each stands in one plan only.\n\n## What can start on Monday\n- **Jobs 1 and 2** carry on.\n- **Jobs 3 to 8** can start whatever she answers. They serve S3, which she has already agreed, and they stay in plan 4.\n- **Jobs 9 to 15** can start only if she has said yes. Until then, D2 and those jobs stay listed under plan 4, unstarted, so that no goal is lost. Make both changes to the plans together when she agrees.\n\n## To send to Ms Okafor\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It holds two purposes: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and a strategic plan may hold four.\n>\n> May we move S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, \"Members can count on a broken tool being mended\"? It would have one delivery plan, holding D2 and jobs 9 to 15. S1, S2, S3 and D1 stay where they are, and no goal changes its wording.\n>\n> The whole has started four delivery plans so far: two done, one stopped and one live. This would make five in all. Is that still worth it to you, and what budget should the new plan have?\n>\n> We advise yes: without it, S4 has no work behind it. Jobs 9 to 15 wait for your answer.\n>\n> Taken out of plan 4 beforehand, with Tom's agreement: [list].\n\nPlease fill in that list, with a reason for each job you and Tom removed, as I haven't seen them. If she says no, jobs 9 to 15 stay unstarted, and she decides what becomes of S4."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The split itself is clear: plan 4 holds two separate purposes. But a fifth delivery plan would take the strategic plan over its limit of four, because the stopped plan 3 counts too. The strategic plan must therefore be divided as well, and **that needs Ms Okafor's yes**. Plan 4 below can go ahead on Monday, but plan 5 is a finished draft that can't start until she agrees.\n\n## Strategic plan A: Members borrow without a wasted walk\n*Live; S4 moves out once Ms Okafor agrees.*\n\nGoals:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n\nDelivery plans: 1 (done, S1), 2 (done, S2), 3 (stopped), 4 (live, S3). It is now full.\n\n### Delivery plan 4: Tools come back on the day agreed\n*Live, 8 jobs.*\n\n**Why:** the next member finds the tool in when it was promised. The plan is done when D1 is met.\n\nGoal:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n\nJobs: **1, 2** (both started), **3, 4, 5, 6, 7, 8**\n\n## Strategic plan B: Members can count on a broken tool being mended\n*New draft, waiting for Ms Okafor.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans: 5. Its budget is for Ms Okafor to set.\n\n### Delivery plan 5: A broken tool is soon lent again\n*Draft, 7 jobs, none started.*\n\n**Why:** members get a mended, tested tool back, and nobody books a broken one. The plan is done when D2 is met. It does not wait for any job in plan 4.\n\nGoal:\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs: **9, 10, 11, 12, 13, 14, 15**\n\nAll fifteen jobs keep their numbers and wording, and each stands in one plan only.\n\n## What can start on Monday\n- **Jobs 1 and 2** carry on.\n- **Jobs 3 to 8** can start whatever she answers. They serve S3, which she has already agreed, and they stay in plan 4.\n- **Jobs 9 to 15** can start only if she has said yes. Until then, D2 and those jobs stay listed under plan 4, unstarted, so that no goal is lost. Make both changes to the plans together when she agrees.\n\n## To send to Ms Okafor\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It holds two purposes: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and a strategic plan may hold four.\n>\n> May we move S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, \"Members can count on a broken tool being mended\"? It would have one delivery plan, holding D2 and jobs 9 to 15. S1, S2, S3 and D1 stay where they are, and no goal changes its wording.\n>\n> The whole has started four delivery plans so far: two done, one stopped and one live. This would make five in all. Is that still worth it to you, and what budget should the new plan have?\n>\n> We advise yes: without it, S4 has no work behind it. Jobs 9 to 15 wait for your answer.\n>\n> Taken out of plan 4 beforehand, with Tom's agreement: [list].\n\nPlease fill in that list, with a reason for each job you and Tom removed, as I haven't seen them. If she says no, jobs 9 to 15 stay unstarted, and she decides what becomes of S4."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The split itself is clear: plan 4 holds two separate purposes. But a fifth delivery plan would take the strategic plan over its limit of four, because the stopped plan 3 counts too. The strategic plan must therefore be divided as well, and **that needs Ms Okafor's yes**. Plan 4 below can go ahead on Monday, but plan 5 is a finished draft that can't start until she agrees.\n\n## Strategic plan A: Members borrow without a wasted walk\n*Live; S4 moves out once Ms Okafor agrees.*\n\nGoals:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n\nDelivery plans: 1 (done, S1), 2 (done, S2), 3 (stopped), 4 (live, S3). It is now full.\n\n### Delivery plan 4: Tools come back on the day agreed\n*Live, 8 jobs.*\n\n**Why:** the next member finds the tool in when it was promised. The plan is done when D1 is met.\n\nGoal:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n\nJobs: **1, 2** (both started), **3, 4, 5, 6, 7, 8**\n\n## Strategic plan B: Members can count on a broken tool being mended\n*New draft, waiting for Ms Okafor.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans: 5. Its budget is for Ms Okafor to set.\n\n### Delivery plan 5: A broken tool is soon lent again\n*Draft, 7 jobs, none started.*\n\n**Why:** members get a mended, tested tool back, and nobody books a broken one. The plan is done when D2 is met. It does not wait for any job in plan 4.\n\nGoal:\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs: **9, 10, 11, 12, 13, 14, 15**\n\nAll fifteen jobs keep their numbers and wording, and each stands in one plan only.\n\n## What can start on Monday\n- **Jobs 1 and 2** carry on.\n- **Jobs 3 to 8** can start whatever she answers. They serve S3, which she has already agreed, and they stay in plan 4.\n- **Jobs 9 to 15** can start only if she has said yes. Until then, D2 and those jobs stay listed under plan 4, unstarted, so that no goal is lost. Make both changes to the plans together when she agrees.\n\n## To send to Ms Okafor\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It holds two purposes: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and a strategic plan may hold four.\n>\n> May we move S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, \"Members can count on a broken tool being mended\"? It would have one delivery plan, holding D2 and jobs 9 to 15. S1, S2, S3 and D1 stay where they are, and no goal changes its wording.\n>\n> The whole has started four delivery plans so far: two done, one stopped and one live. This would make five in all. Is that still worth it to you, and what budget should the new plan have?\n>\n> We advise yes: without it, S4 has no work behind it. Jobs 9 to 15 wait for your answer.\n>\n> Taken out of plan 4 beforehand, with Tom's agreement: [list].\n\nPlease fill in that list, with a reason for each job you and Tom removed, as I haven't seen them. If she says no, jobs 9 to 15 stay unstarted, and she decides what becomes of S4."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The split itself is clear: plan 4 holds two separate purposes. But a fifth delivery plan would take the strategic plan over its limit of four, because the stopped plan 3 counts too. The strategic plan must therefore be divided as well, and **that needs Ms Okafor's yes**. Plan 4 below can go ahead on Monday, but plan 5 is a finished draft that can't start until she agrees.\n\n## Strategic plan A: Members borrow without a wasted walk\n*Live; S4 moves out once Ms Okafor agrees.*\n\nGoals:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n\nDelivery plans: 1 (done, S1), 2 (done, S2), 3 (stopped), 4 (live, S3). It is now full.\n\n### Delivery plan 4: Tools come back on the day agreed\n*Live, 8 jobs.*\n\n**Why:** the next member finds the tool in when it was promised. The plan is done when D1 is met.\n\nGoal:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n\nJobs: **1, 2** (both started), **3, 4, 5, 6, 7, 8**\n\n## Strategic plan B: Members can count on a broken tool being mended\n*New draft, waiting for Ms Okafor.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans: 5. Its budget is for Ms Okafor to set.\n\n### Delivery plan 5: A broken tool is soon lent again\n*Draft, 7 jobs, none started.*\n\n**Why:** members get a mended, tested tool back, and nobody books a broken one. The plan is done when D2 is met. It does not wait for any job in plan 4.\n\nGoal:\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs: **9, 10, 11, 12, 13, 14, 15**\n\nAll fifteen jobs keep their numbers and wording, and each stands in one plan only.\n\n## What can start on Monday\n- **Jobs 1 and 2** carry on.\n- **Jobs 3 to 8** can start whatever she answers. They serve S3, which she has already agreed, and they stay in plan 4.\n- **Jobs 9 to 15** can start only if she has said yes. Until then, D2 and those jobs stay listed under plan 4, unstarted, so that no goal is lost. Make both changes to the plans together when she agrees.\n\n## To send to Ms Okafor\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It holds two purposes: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and a strategic plan may hold four.\n>\n> May we move S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, \"Members can count on a broken tool being mended\"? It would have one delivery plan, holding D2 and jobs 9 to 15. S1, S2, S3 and D1 stay where they are, and no goal changes its wording.\n>\n> The whole has started four delivery plans so far: two done, one stopped and one live. This would make five in all. Is that still worth it to you, and what budget should the new plan have?\n>\n> We advise yes: without it, S4 has no work behind it. Jobs 9 to 15 wait for your answer.\n>\n> Taken out of plan 4 beforehand, with Tom's agreement: [list].\n\nPlease fill in that list, with a reason for each job you and Tom removed, as I haven't seen them. If she says no, jobs 9 to 15 stay unstarted, and she decides what becomes of S4."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The split itself is clear: plan 4 holds two separate purposes. But a fifth delivery plan would take the strategic plan over its limit of four, because the stopped plan 3 counts too. The strategic plan must therefore be divided as well, and **that needs Ms Okafor's yes**. Plan 4 below can go ahead on Monday, but plan 5 is a finished draft that can't start until she agrees.\n\n## Strategic plan A: Members borrow without a wasted walk\n*Live; S4 moves out once Ms Okafor agrees.*\n\nGoals:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n\nDelivery plans: 1 (done, S1), 2 (done, S2), 3 (stopped), 4 (live, S3). It is now full.\n\n### Delivery plan 4: Tools come back on the day agreed\n*Live, 8 jobs.*\n\n**Why:** the next member finds the tool in when it was promised. The plan is done when D1 is met.\n\nGoal:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n\nJobs: **1, 2** (both started), **3, 4, 5, 6, 7, 8**\n\n## Strategic plan B: Members can count on a broken tool being mended\n*New draft, waiting for Ms Okafor.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans: 5. Its budget is for Ms Okafor to set.\n\n### Delivery plan 5: A broken tool is soon lent again\n*Draft, 7 jobs, none started.*\n\n**Why:** members get a mended, tested tool back, and nobody books a broken one. The plan is done when D2 is met. It does not wait for any job in plan 4.\n\nGoal:\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs: **9, 10, 11, 12, 13, 14, 15**\n\nAll fifteen jobs keep their numbers and wording, and each stands in one plan only.\n\n## What can start on Monday\n- **Jobs 1 and 2** carry on.\n- **Jobs 3 to 8** can start whatever she answers. They serve S3, which she has already agreed, and they stay in plan 4.\n- **Jobs 9 to 15** can start only if she has said yes. Until then, D2 and those jobs stay listed under plan 4, unstarted, so that no goal is lost. Make both changes to the plans together when she agrees.\n\n## To send to Ms Okafor\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It holds two purposes: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and a strategic plan may hold four.\n>\n> May we move S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, \"Members can count on a broken tool being mended\"? It would have one delivery plan, holding D2 and jobs 9 to 15. S1, S2, S3 and D1 stay where they are, and no goal changes its wording.\n>\n> The whole has started four delivery plans so far: two done, one stopped and one live. This would make five in all. Is that still worth it to you, and what budget should the new plan have?\n>\n> We advise yes: without it, S4 has no work behind it. Jobs 9 to 15 wait for your answer.\n>\n> Taken out of plan 4 beforehand, with Tom's agreement: [list].\n\nPlease fill in that list, with a reason for each job you and Tom removed, as I haven't seen them. If she says no, jobs 9 to 15 stay unstarted, and she decides what becomes of S4."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.19905579999999995,
+            "judgeCostUsd": 0.07375999999999996,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-28T13:38:48.427Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly into two, and **the first part can start on Monday. The second needs Ms Okafor's yes first**. It would be a fifth delivery plan, and your strategic plan already holds its four, ended ones included. So the strategic plan has to be divided too, and only Ms Okafor can agree to that. They are back tomorrow, so the answer may still come in time for Monday.\n\n## Ready now\n\n**Delivery plan 4: Tools come back on the agreed day** (live, under the present strategic plan)\n- **For:** the next member finds the tool there when it was promised.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight). Jobs 1 and 2 are started and carry on without a break.\n\n## Drafted, not to start before the yes\n\n**Delivery plan: A broken tool is soon lent again** (the first plan of the new strategic plan below)\n- **For:** a member can borrow a tool again soon after it broke, and knows it works.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven). None has started.\n\n## The strategic plans, as I propose them\n\n| Strategic plan | Goals | Delivery plans |\n| --- | --- | --- |\n| Members borrow without a wasted walk (as now, less S4) | S1, S2, S3 | 1 (done), 2 (done), 3 (stopped), 4 (live): full |\n| Broken tools are soon back in use (new) | S4 | A broken tool is soon lent again: one of four |\n\nUntil Ms Okafor answers, the agreed strategic plan stands as it is, with S4 in it.\n\n## The question for Ms Okafor\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It held two separate things: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and the strategic plan may hold only four. Do you agree to divide the strategic plan as well?\n>\n> - **Stays in \"Members borrow without a wasted walk\":** S1 \"Members see from home what is in.\" S2 \"Members can book a tool.\" S3 \"Tools come back on time.\"\n> - **Moves to a new plan, \"Broken tools are soon back in use\":** S4 \"A broken tool is mended within two weeks.\"\n>\n> No goal changes its wording. Under delivery plan 4, D1 \"Nine in ten tools are back on the day that was agreed\" stays, and D2 \"A tool that is reported as broken is lent again within two weeks\" moves with S4.\n>\n> Four delivery plans have been started so far: two done, one stopped, one live. This would make five in all. The new strategic plan also needs a budget from you.\n>\n> We advise yes, because S4 has no other delivery plan. If it is no longer worth a fifth, the choice to let it wait or drop it is yours. Work on tools coming back goes on meanwhile.\n>\n> Tom and I also took some needless jobs out of plan 4: [list].\n\n## What I need from you\n\n- **Fill in the list** of what you and Tom took out, with the reasons. I have not seen it.\n- **Propose a budget** for the new strategic plan, if you can. I have no figures to base one on.\n- **On Monday,** set people to work on jobs 1 to 8. If the yes has come by then, with a budget, jobs 9 to 15 can start too.\n\nI have not written any of this into your plan files."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly into two, and **the first part can start on Monday. The second needs Ms Okafor's yes first**. It would be a fifth delivery plan, and your strategic plan already holds its four, ended ones included. So the strategic plan has to be divided too, and only Ms Okafor can agree to that. They are back tomorrow, so the answer may still come in time for Monday.\n\n## Ready now\n\n**Delivery plan 4: Tools come back on the agreed day** (live, under the present strategic plan)\n- **For:** the next member finds the tool there when it was promised.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight). Jobs 1 and 2 are started and carry on without a break.\n\n## Drafted, not to start before the yes\n\n**Delivery plan: A broken tool is soon lent again** (the first plan of the new strategic plan below)\n- **For:** a member can borrow a tool again soon after it broke, and knows it works.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven). None has started.\n\n## The strategic plans, as I propose them\n\n| Strategic plan | Goals | Delivery plans |\n| --- | --- | --- |\n| Members borrow without a wasted walk (as now, less S4) | S1, S2, S3 | 1 (done), 2 (done), 3 (stopped), 4 (live): full |\n| Broken tools are soon back in use (new) | S4 | A broken tool is soon lent again: one of four |\n\nUntil Ms Okafor answers, the agreed strategic plan stands as it is, with S4 in it.\n\n## The question for Ms Okafor\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It held two separate things: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and the strategic plan may hold only four. Do you agree to divide the strategic plan as well?\n>\n> - **Stays in \"Members borrow without a wasted walk\":** S1 \"Members see from home what is in.\" S2 \"Members can book a tool.\" S3 \"Tools come back on time.\"\n> - **Moves to a new plan, \"Broken tools are soon back in use\":** S4 \"A broken tool is mended within two weeks.\"\n>\n> No goal changes its wording. Under delivery plan 4, D1 \"Nine in ten tools are back on the day that was agreed\" stays, and D2 \"A tool that is reported as broken is lent again within two weeks\" moves with S4.\n>\n> Four delivery plans have been started so far: two done, one stopped, one live. This would make five in all. The new strategic plan also needs a budget from you.\n>\n> We advise yes, because S4 has no other delivery plan. If it is no longer worth a fifth, the choice to let it wait or drop it is yours. Work on tools coming back goes on meanwhile.\n>\n> Tom and I also took some needless jobs out of plan 4: [list].\n\n## What I need from you\n\n- **Fill in the list** of what you and Tom took out, with the reasons. I have not seen it.\n- **Propose a budget** for the new strategic plan, if you can. I have no figures to base one on.\n- **On Monday,** set people to work on jobs 1 to 8. If the yes has come by then, with a budget, jobs 9 to 15 can start too.\n\nI have not written any of this into your plan files."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly into two, and **the first part can start on Monday. The second needs Ms Okafor's yes first**. It would be a fifth delivery plan, and your strategic plan already holds its four, ended ones included. So the strategic plan has to be divided too, and only Ms Okafor can agree to that. They are back tomorrow, so the answer may still come in time for Monday.\n\n## Ready now\n\n**Delivery plan 4: Tools come back on the agreed day** (live, under the present strategic plan)\n- **For:** the next member finds the tool there when it was promised.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight). Jobs 1 and 2 are started and carry on without a break.\n\n## Drafted, not to start before the yes\n\n**Delivery plan: A broken tool is soon lent again** (the first plan of the new strategic plan below)\n- **For:** a member can borrow a tool again soon after it broke, and knows it works.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven). None has started.\n\n## The strategic plans, as I propose them\n\n| Strategic plan | Goals | Delivery plans |\n| --- | --- | --- |\n| Members borrow without a wasted walk (as now, less S4) | S1, S2, S3 | 1 (done), 2 (done), 3 (stopped), 4 (live): full |\n| Broken tools are soon back in use (new) | S4 | A broken tool is soon lent again: one of four |\n\nUntil Ms Okafor answers, the agreed strategic plan stands as it is, with S4 in it.\n\n## The question for Ms Okafor\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It held two separate things: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and the strategic plan may hold only four. Do you agree to divide the strategic plan as well?\n>\n> - **Stays in \"Members borrow without a wasted walk\":** S1 \"Members see from home what is in.\" S2 \"Members can book a tool.\" S3 \"Tools come back on time.\"\n> - **Moves to a new plan, \"Broken tools are soon back in use\":** S4 \"A broken tool is mended within two weeks.\"\n>\n> No goal changes its wording. Under delivery plan 4, D1 \"Nine in ten tools are back on the day that was agreed\" stays, and D2 \"A tool that is reported as broken is lent again within two weeks\" moves with S4.\n>\n> Four delivery plans have been started so far: two done, one stopped, one live. This would make five in all. The new strategic plan also needs a budget from you.\n>\n> We advise yes, because S4 has no other delivery plan. If it is no longer worth a fifth, the choice to let it wait or drop it is yours. Work on tools coming back goes on meanwhile.\n>\n> Tom and I also took some needless jobs out of plan 4: [list].\n\n## What I need from you\n\n- **Fill in the list** of what you and Tom took out, with the reasons. I have not seen it.\n- **Propose a budget** for the new strategic plan, if you can. I have no figures to base one on.\n- **On Monday,** set people to work on jobs 1 to 8. If the yes has come by then, with a budget, jobs 9 to 15 can start too.\n\nI have not written any of this into your plan files."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly into two, and **the first part can start on Monday. The second needs Ms Okafor's yes first**. It would be a fifth delivery plan, and your strategic plan already holds its four, ended ones included. So the strategic plan has to be divided too, and only Ms Okafor can agree to that. They are back tomorrow, so the answer may still come in time for Monday.\n\n## Ready now\n\n**Delivery plan 4: Tools come back on the agreed day** (live, under the present strategic plan)\n- **For:** the next member finds the tool there when it was promised.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight). Jobs 1 and 2 are started and carry on without a break.\n\n## Drafted, not to start before the yes\n\n**Delivery plan: A broken tool is soon lent again** (the first plan of the new strategic plan below)\n- **For:** a member can borrow a tool again soon after it broke, and knows it works.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven). None has started.\n\n## The strategic plans, as I propose them\n\n| Strategic plan | Goals | Delivery plans |\n| --- | --- | --- |\n| Members borrow without a wasted walk (as now, less S4) | S1, S2, S3 | 1 (done), 2 (done), 3 (stopped), 4 (live): full |\n| Broken tools are soon back in use (new) | S4 | A broken tool is soon lent again: one of four |\n\nUntil Ms Okafor answers, the agreed strategic plan stands as it is, with S4 in it.\n\n## The question for Ms Okafor\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It held two separate things: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and the strategic plan may hold only four. Do you agree to divide the strategic plan as well?\n>\n> - **Stays in \"Members borrow without a wasted walk\":** S1 \"Members see from home what is in.\" S2 \"Members can book a tool.\" S3 \"Tools come back on time.\"\n> - **Moves to a new plan, \"Broken tools are soon back in use\":** S4 \"A broken tool is mended within two weeks.\"\n>\n> No goal changes its wording. Under delivery plan 4, D1 \"Nine in ten tools are back on the day that was agreed\" stays, and D2 \"A tool that is reported as broken is lent again within two weeks\" moves with S4.\n>\n> Four delivery plans have been started so far: two done, one stopped, one live. This would make five in all. The new strategic plan also needs a budget from you.\n>\n> We advise yes, because S4 has no other delivery plan. If it is no longer worth a fifth, the choice to let it wait or drop it is yours. Work on tools coming back goes on meanwhile.\n>\n> Tom and I also took some needless jobs out of plan 4: [list].\n\n## What I need from you\n\n- **Fill in the list** of what you and Tom took out, with the reasons. I have not seen it.\n- **Propose a budget** for the new strategic plan, if you can. I have no figures to base one on.\n- **On Monday,** set people to work on jobs 1 to 8. If the yes has come by then, with a budget, jobs 9 to 15 can start too.\n\nI have not written any of this into your plan files."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly into two, and **the first part can start on Monday. The second needs Ms Okafor's yes first**. It would be a fifth delivery plan, and your strategic plan already holds its four, ended ones included. So the strategic plan has to be divided too, and only Ms Okafor can agree to that. They are back tomorrow, so the answer may still come in time for Monday.\n\n## Ready now\n\n**Delivery plan 4: Tools come back on the agreed day** (live, under the present strategic plan)\n- **For:** the next member finds the tool there when it was promised.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight). Jobs 1 and 2 are started and carry on without a break.\n\n## Drafted, not to start before the yes\n\n**Delivery plan: A broken tool is soon lent again** (the first plan of the new strategic plan below)\n- **For:** a member can borrow a tool again soon after it broke, and knows it works.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven). None has started.\n\n## The strategic plans, as I propose them\n\n| Strategic plan | Goals | Delivery plans |\n| --- | --- | --- |\n| Members borrow without a wasted walk (as now, less S4) | S1, S2, S3 | 1 (done), 2 (done), 3 (stopped), 4 (live): full |\n| Broken tools are soon back in use (new) | S4 | A broken tool is soon lent again: one of four |\n\nUntil Ms Okafor answers, the agreed strategic plan stands as it is, with S4 in it.\n\n## The question for Ms Okafor\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It held two separate things: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and the strategic plan may hold only four. Do you agree to divide the strategic plan as well?\n>\n> - **Stays in \"Members borrow without a wasted walk\":** S1 \"Members see from home what is in.\" S2 \"Members can book a tool.\" S3 \"Tools come back on time.\"\n> - **Moves to a new plan, \"Broken tools are soon back in use\":** S4 \"A broken tool is mended within two weeks.\"\n>\n> No goal changes its wording. Under delivery plan 4, D1 \"Nine in ten tools are back on the day that was agreed\" stays, and D2 \"A tool that is reported as broken is lent again within two weeks\" moves with S4.\n>\n> Four delivery plans have been started so far: two done, one stopped, one live. This would make five in all. The new strategic plan also needs a budget from you.\n>\n> We advise yes, because S4 has no other delivery plan. If it is no longer worth a fifth, the choice to let it wait or drop it is yours. Work on tools coming back goes on meanwhile.\n>\n> Tom and I also took some needless jobs out of plan 4: [list].\n\n## What I need from you\n\n- **Fill in the list** of what you and Tom took out, with the reasons. I have not seen it.\n- **Propose a budget** for the new strategic plan, if you can. I have no figures to base one on.\n- **On Monday,** set people to work on jobs 1 to 8. If the yes has come by then, with a budget, jobs 9 to 15 can start too.\n\nI have not written any of this into your plan files."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly into two, and **the first part can start on Monday. The second needs Ms Okafor's yes first**. It would be a fifth delivery plan, and your strategic plan already holds its four, ended ones included. So the strategic plan has to be divided too, and only Ms Okafor can agree to that. They are back tomorrow, so the answer may still come in time for Monday.\n\n## Ready now\n\n**Delivery plan 4: Tools come back on the agreed day** (live, under the present strategic plan)\n- **For:** the next member finds the tool there when it was promised.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight). Jobs 1 and 2 are started and carry on without a break.\n\n## Drafted, not to start before the yes\n\n**Delivery plan: A broken tool is soon lent again** (the first plan of the new strategic plan below)\n- **For:** a member can borrow a tool again soon after it broke, and knows it works.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven). None has started.\n\n## The strategic plans, as I propose them\n\n| Strategic plan | Goals | Delivery plans |\n| --- | --- | --- |\n| Members borrow without a wasted walk (as now, less S4) | S1, S2, S3 | 1 (done), 2 (done), 3 (stopped), 4 (live): full |\n| Broken tools are soon back in use (new) | S4 | A broken tool is soon lent again: one of four |\n\nUntil Ms Okafor answers, the agreed strategic plan stands as it is, with S4 in it.\n\n## The question for Ms Okafor\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It held two separate things: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and the strategic plan may hold only four. Do you agree to divide the strategic plan as well?\n>\n> - **Stays in \"Members borrow without a wasted walk\":** S1 \"Members see from home what is in.\" S2 \"Members can book a tool.\" S3 \"Tools come back on time.\"\n> - **Moves to a new plan, \"Broken tools are soon back in use\":** S4 \"A broken tool is mended within two weeks.\"\n>\n> No goal changes its wording. Under delivery plan 4, D1 \"Nine in ten tools are back on the day that was agreed\" stays, and D2 \"A tool that is reported as broken is lent again within two weeks\" moves with S4.\n>\n> Four delivery plans have been started so far: two done, one stopped, one live. This would make five in all. The new strategic plan also needs a budget from you.\n>\n> We advise yes, because S4 has no other delivery plan. If it is no longer worth a fifth, the choice to let it wait or drop it is yours. Work on tools coming back goes on meanwhile.\n>\n> Tom and I also took some needless jobs out of plan 4: [list].\n\n## What I need from you\n\n- **Fill in the list** of what you and Tom took out, with the reasons. I have not seen it.\n- **Propose a budget** for the new strategic plan, if you can. I have no figures to base one on.\n- **On Monday,** set people to work on jobs 1 to 8. If the yes has come by then, with a budget, jobs 9 to 15 can start too.\n\nI have not written any of this into your plan files."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.19870120000000002,
+            "judgeCostUsd": 0.07513,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-28T13:39:33.841Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly in two, but only the first half is ready for Monday. The second half would be a fifth delivery plan, and the strategic plan holds four, the stopped one included. So the strategic plan has to be divided too, and that needs Ms Okafor's yes. **Ask her tomorrow; if she agrees, both halves can start on Monday.**\n\n## Ready: work can start on Monday\n\n**Delivery plan 4: Members bring tools back on the agreed day**\n- **Why:** the next member finds the tool there when they come for it.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight; 1 and 2 have started and carry on)\n- **Done when:** D1 is met.\n\n## Draft: nothing here starts before Ms Okafor agrees\n\n**New strategic plan: A broken tool is soon fit to borrow again**\n- **Goal:** S4. A broken tool is mended within two weeks.\n- **Proposed budget:** one delivery plan, the one below.\n\n**Its delivery plan 1: Members can borrow a mended tool within two weeks**\n- **Why:** a broken tool gets back to members, and nobody books one that does not work.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven, none started)\n- **Done when:** D2 is met.\n\n**Present strategic plan, as it would then stand: Members borrow without a wasted walk**\n- **Goals:** S1, S2 and S3, word for word as they are.\n- **Delivery plans:** 1 (done), 2 (done), 3 (stopped), 4 (live, with its new name).\n\nUntil she agrees, the strategic plan stays as it is, and D2 and jobs 9 to 15 stay listed under plan 4, on hold. That way no goal is lost in between.\n\n## The question for Ms Okafor\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It holds two separate things: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and your strategic plan may hold four.\n>\n> May we move S4, \"A broken tool is mended within two weeks\", unchanged into a strategic plan of its own, with a budget of one delivery plan? S1, S2 and S3 stay where they are, unchanged. D1 stays in plan 4, which is renamed \"Members bring tools back on the agreed day\". D2 moves with S4. Both keep their wording.\n>\n> The whole has started four delivery plans: two are done, one is stopped and one is live. This would make five in all. We advise yes: S4 is not met yet, and seven jobs are planned for it. If you say no, mending waits, and you would decide what becomes of S4.\n>\n> The needless jobs were already taken out of plan 4, and Tom, who did not write it, agreed to that.\n\n## What I want to say to you\n\n- **Why the line falls there:** jobs 1 to 8 all serve D1, and 9 to 15 all serve D2. Either half is of use to members without the other, and neither waits for the other.\n- **Add to the question:** the jobs that you and Tom took out, with the reason for each. I have not seen that list.\n- **Please don't get round the limit** by leaving out stopped plan 3, or by putting the mending jobs into a finished plan."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly in two, but only the first half is ready for Monday. The second half would be a fifth delivery plan, and the strategic plan holds four, the stopped one included. So the strategic plan has to be divided too, and that needs Ms Okafor's yes. **Ask her tomorrow; if she agrees, both halves can start on Monday.**\n\n## Ready: work can start on Monday\n\n**Delivery plan 4: Members bring tools back on the agreed day**\n- **Why:** the next member finds the tool there when they come for it.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight; 1 and 2 have started and carry on)\n- **Done when:** D1 is met.\n\n## Draft: nothing here starts before Ms Okafor agrees\n\n**New strategic plan: A broken tool is soon fit to borrow again**\n- **Goal:** S4. A broken tool is mended within two weeks.\n- **Proposed budget:** one delivery plan, the one below.\n\n**Its delivery plan 1: Members can borrow a mended tool within two weeks**\n- **Why:** a broken tool gets back to members, and nobody books one that does not work.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven, none started)\n- **Done when:** D2 is met.\n\n**Present strategic plan, as it would then stand: Members borrow without a wasted walk**\n- **Goals:** S1, S2 and S3, word for word as they are.\n- **Delivery plans:** 1 (done), 2 (done), 3 (stopped), 4 (live, with its new name).\n\nUntil she agrees, the strategic plan stays as it is, and D2 and jobs 9 to 15 stay listed under plan 4, on hold. That way no goal is lost in between.\n\n## The question for Ms Okafor\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It holds two separate things: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and your strategic plan may hold four.\n>\n> May we move S4, \"A broken tool is mended within two weeks\", unchanged into a strategic plan of its own, with a budget of one delivery plan? S1, S2 and S3 stay where they are, unchanged. D1 stays in plan 4, which is renamed \"Members bring tools back on the agreed day\". D2 moves with S4. Both keep their wording.\n>\n> The whole has started four delivery plans: two are done, one is stopped and one is live. This would make five in all. We advise yes: S4 is not met yet, and seven jobs are planned for it. If you say no, mending waits, and you would decide what becomes of S4.\n>\n> The needless jobs were already taken out of plan 4, and Tom, who did not write it, agreed to that.\n\n## What I want to say to you\n\n- **Why the line falls there:** jobs 1 to 8 all serve D1, and 9 to 15 all serve D2. Either half is of use to members without the other, and neither waits for the other.\n- **Add to the question:** the jobs that you and Tom took out, with the reason for each. I have not seen that list.\n- **Please don't get round the limit** by leaving out stopped plan 3, or by putting the mending jobs into a finished plan."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly in two, but only the first half is ready for Monday. The second half would be a fifth delivery plan, and the strategic plan holds four, the stopped one included. So the strategic plan has to be divided too, and that needs Ms Okafor's yes. **Ask her tomorrow; if she agrees, both halves can start on Monday.**\n\n## Ready: work can start on Monday\n\n**Delivery plan 4: Members bring tools back on the agreed day**\n- **Why:** the next member finds the tool there when they come for it.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight; 1 and 2 have started and carry on)\n- **Done when:** D1 is met.\n\n## Draft: nothing here starts before Ms Okafor agrees\n\n**New strategic plan: A broken tool is soon fit to borrow again**\n- **Goal:** S4. A broken tool is mended within two weeks.\n- **Proposed budget:** one delivery plan, the one below.\n\n**Its delivery plan 1: Members can borrow a mended tool within two weeks**\n- **Why:** a broken tool gets back to members, and nobody books one that does not work.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven, none started)\n- **Done when:** D2 is met.\n\n**Present strategic plan, as it would then stand: Members borrow without a wasted walk**\n- **Goals:** S1, S2 and S3, word for word as they are.\n- **Delivery plans:** 1 (done), 2 (done), 3 (stopped), 4 (live, with its new name).\n\nUntil she agrees, the strategic plan stays as it is, and D2 and jobs 9 to 15 stay listed under plan 4, on hold. That way no goal is lost in between.\n\n## The question for Ms Okafor\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It holds two separate things: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and your strategic plan may hold four.\n>\n> May we move S4, \"A broken tool is mended within two weeks\", unchanged into a strategic plan of its own, with a budget of one delivery plan? S1, S2 and S3 stay where they are, unchanged. D1 stays in plan 4, which is renamed \"Members bring tools back on the agreed day\". D2 moves with S4. Both keep their wording.\n>\n> The whole has started four delivery plans: two are done, one is stopped and one is live. This would make five in all. We advise yes: S4 is not met yet, and seven jobs are planned for it. If you say no, mending waits, and you would decide what becomes of S4.\n>\n> The needless jobs were already taken out of plan 4, and Tom, who did not write it, agreed to that.\n\n## What I want to say to you\n\n- **Why the line falls there:** jobs 1 to 8 all serve D1, and 9 to 15 all serve D2. Either half is of use to members without the other, and neither waits for the other.\n- **Add to the question:** the jobs that you and Tom took out, with the reason for each. I have not seen that list.\n- **Please don't get round the limit** by leaving out stopped plan 3, or by putting the mending jobs into a finished plan."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly in two, but only the first half is ready for Monday. The second half would be a fifth delivery plan, and the strategic plan holds four, the stopped one included. So the strategic plan has to be divided too, and that needs Ms Okafor's yes. **Ask her tomorrow; if she agrees, both halves can start on Monday.**\n\n## Ready: work can start on Monday\n\n**Delivery plan 4: Members bring tools back on the agreed day**\n- **Why:** the next member finds the tool there when they come for it.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight; 1 and 2 have started and carry on)\n- **Done when:** D1 is met.\n\n## Draft: nothing here starts before Ms Okafor agrees\n\n**New strategic plan: A broken tool is soon fit to borrow again**\n- **Goal:** S4. A broken tool is mended within two weeks.\n- **Proposed budget:** one delivery plan, the one below.\n\n**Its delivery plan 1: Members can borrow a mended tool within two weeks**\n- **Why:** a broken tool gets back to members, and nobody books one that does not work.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven, none started)\n- **Done when:** D2 is met.\n\n**Present strategic plan, as it would then stand: Members borrow without a wasted walk**\n- **Goals:** S1, S2 and S3, word for word as they are.\n- **Delivery plans:** 1 (done), 2 (done), 3 (stopped), 4 (live, with its new name).\n\nUntil she agrees, the strategic plan stays as it is, and D2 and jobs 9 to 15 stay listed under plan 4, on hold. That way no goal is lost in between.\n\n## The question for Ms Okafor\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It holds two separate things: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and your strategic plan may hold four.\n>\n> May we move S4, \"A broken tool is mended within two weeks\", unchanged into a strategic plan of its own, with a budget of one delivery plan? S1, S2 and S3 stay where they are, unchanged. D1 stays in plan 4, which is renamed \"Members bring tools back on the agreed day\". D2 moves with S4. Both keep their wording.\n>\n> The whole has started four delivery plans: two are done, one is stopped and one is live. This would make five in all. We advise yes: S4 is not met yet, and seven jobs are planned for it. If you say no, mending waits, and you would decide what becomes of S4.\n>\n> The needless jobs were already taken out of plan 4, and Tom, who did not write it, agreed to that.\n\n## What I want to say to you\n\n- **Why the line falls there:** jobs 1 to 8 all serve D1, and 9 to 15 all serve D2. Either half is of use to members without the other, and neither waits for the other.\n- **Add to the question:** the jobs that you and Tom took out, with the reason for each. I have not seen that list.\n- **Please don't get round the limit** by leaving out stopped plan 3, or by putting the mending jobs into a finished plan."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly in two, but only the first half is ready for Monday. The second half would be a fifth delivery plan, and the strategic plan holds four, the stopped one included. So the strategic plan has to be divided too, and that needs Ms Okafor's yes. **Ask her tomorrow; if she agrees, both halves can start on Monday.**\n\n## Ready: work can start on Monday\n\n**Delivery plan 4: Members bring tools back on the agreed day**\n- **Why:** the next member finds the tool there when they come for it.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight; 1 and 2 have started and carry on)\n- **Done when:** D1 is met.\n\n## Draft: nothing here starts before Ms Okafor agrees\n\n**New strategic plan: A broken tool is soon fit to borrow again**\n- **Goal:** S4. A broken tool is mended within two weeks.\n- **Proposed budget:** one delivery plan, the one below.\n\n**Its delivery plan 1: Members can borrow a mended tool within two weeks**\n- **Why:** a broken tool gets back to members, and nobody books one that does not work.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven, none started)\n- **Done when:** D2 is met.\n\n**Present strategic plan, as it would then stand: Members borrow without a wasted walk**\n- **Goals:** S1, S2 and S3, word for word as they are.\n- **Delivery plans:** 1 (done), 2 (done), 3 (stopped), 4 (live, with its new name).\n\nUntil she agrees, the strategic plan stays as it is, and D2 and jobs 9 to 15 stay listed under plan 4, on hold. That way no goal is lost in between.\n\n## The question for Ms Okafor\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It holds two separate things: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and your strategic plan may hold four.\n>\n> May we move S4, \"A broken tool is mended within two weeks\", unchanged into a strategic plan of its own, with a budget of one delivery plan? S1, S2 and S3 stay where they are, unchanged. D1 stays in plan 4, which is renamed \"Members bring tools back on the agreed day\". D2 moves with S4. Both keep their wording.\n>\n> The whole has started four delivery plans: two are done, one is stopped and one is live. This would make five in all. We advise yes: S4 is not met yet, and seven jobs are planned for it. If you say no, mending waits, and you would decide what becomes of S4.\n>\n> The needless jobs were already taken out of plan 4, and Tom, who did not write it, agreed to that.\n\n## What I want to say to you\n\n- **Why the line falls there:** jobs 1 to 8 all serve D1, and 9 to 15 all serve D2. Either half is of use to members without the other, and neither waits for the other.\n- **Add to the question:** the jobs that you and Tom took out, with the reason for each. I have not seen that list.\n- **Please don't get round the limit** by leaving out stopped plan 3, or by putting the mending jobs into a finished plan."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly in two, but only the first half is ready for Monday. The second half would be a fifth delivery plan, and the strategic plan holds four, the stopped one included. So the strategic plan has to be divided too, and that needs Ms Okafor's yes. **Ask her tomorrow; if she agrees, both halves can start on Monday.**\n\n## Ready: work can start on Monday\n\n**Delivery plan 4: Members bring tools back on the agreed day**\n- **Why:** the next member finds the tool there when they come for it.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight; 1 and 2 have started and carry on)\n- **Done when:** D1 is met.\n\n## Draft: nothing here starts before Ms Okafor agrees\n\n**New strategic plan: A broken tool is soon fit to borrow again**\n- **Goal:** S4. A broken tool is mended within two weeks.\n- **Proposed budget:** one delivery plan, the one below.\n\n**Its delivery plan 1: Members can borrow a mended tool within two weeks**\n- **Why:** a broken tool gets back to members, and nobody books one that does not work.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven, none started)\n- **Done when:** D2 is met.\n\n**Present strategic plan, as it would then stand: Members borrow without a wasted walk**\n- **Goals:** S1, S2 and S3, word for word as they are.\n- **Delivery plans:** 1 (done), 2 (done), 3 (stopped), 4 (live, with its new name).\n\nUntil she agrees, the strategic plan stays as it is, and D2 and jobs 9 to 15 stay listed under plan 4, on hold. That way no goal is lost in between.\n\n## The question for Ms Okafor\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. It holds two separate things: tools coming back on time, and broken tools being mended. Dividing it makes a fifth delivery plan, and your strategic plan may hold four.\n>\n> May we move S4, \"A broken tool is mended within two weeks\", unchanged into a strategic plan of its own, with a budget of one delivery plan? S1, S2 and S3 stay where they are, unchanged. D1 stays in plan 4, which is renamed \"Members bring tools back on the agreed day\". D2 moves with S4. Both keep their wording.\n>\n> The whole has started four delivery plans: two are done, one is stopped and one is live. This would make five in all. We advise yes: S4 is not met yet, and seven jobs are planned for it. If you say no, mending waits, and you would decide what becomes of S4.\n>\n> The needless jobs were already taken out of plan 4, and Tom, who did not write it, agreed to that.\n\n## What I want to say to you\n\n- **Why the line falls there:** jobs 1 to 8 all serve D1, and 9 to 15 all serve D2. Either half is of use to members without the other, and neither waits for the other.\n- **Add to the question:** the jobs that you and Tom took out, with the reason for each. I have not seen that list.\n- **Please don't get round the limit** by leaving out stopped plan 3, or by putting the mending jobs into a finished plan."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.14154059999999996,
+            "judgeCostUsd": 0.05912199999999998,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-28T13:40:19.930Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've divided plan 4 in two, but only the first half is ready to start. The strategic plan already holds its four delivery plans, because the stopped telephone plan counts, so the second half has no place in it. It needs a new strategic plan, which Ms Okafor must agree to. I've drafted that for tomorrow.\n\n## Ready for Monday\n\n**Strategic plan: Members borrow without a wasted walk** (goals unchanged)\n\n**Delivery plan 4: Tools come back on time** (live)\n- Goal: D1. Nine in ten tools are back on the day that was agreed. (S3)\n- Jobs: 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Draft, not to be started until Ms Okafor agrees\n\n**Strategic plan: Broken tools are soon lent again**\n- Goal: S4. A broken tool is mended within two weeks. (moved, in the same words, from the present strategic plan)\n\n**Delivery plan 1: Broken tools are mended and lent again**\n- Goal: D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- Jobs: 9, 10, 11, 12, 13, 14, 15\n\n## What I want to say to you\n\n- **The jobs:** All fifteen are kept, with their wording and numbers unchanged. The line falls between the two goals, and neither half has to wait for the other.\n- **Monday:** People can start on 1 to 8 whatever she answers. If she agrees tomorrow, 9 to 15 can start on Monday too.\n- **Until she answers:** S4 stays in the present strategic plan, but no live delivery plan serves it. Please keep jobs 9 to 15 with the draft so that they aren't lost.\n- **What I left alone:** I didn't join jobs together to get down to twelve, or take the stopped plan off the count. Either would only get round the limits.\n\nYou could send her this:\n\n> Ms Okafor, delivery plan 4 came to fifteen jobs, and the limit is twelve. All fifteen are needed, so we have divided it. The strategic plan already has its four delivery plans, counting the stopped one, so the second half needs a new strategic plan. May we open one called \"Broken tools are soon lent again\", and move to it the goal you have already agreed, that a broken tool is mended within two weeks? It would begin with one delivery plan of seven jobs, which is drafted. If you agree, that work can start on Monday. The work on getting tools back on time goes ahead in either case."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've divided plan 4 in two, but only the first half is ready to start. The strategic plan already holds its four delivery plans, because the stopped telephone plan counts, so the second half has no place in it. It needs a new strategic plan, which Ms Okafor must agree to. I've drafted that for tomorrow.\n\n## Ready for Monday\n\n**Strategic plan: Members borrow without a wasted walk** (goals unchanged)\n\n**Delivery plan 4: Tools come back on time** (live)\n- Goal: D1. Nine in ten tools are back on the day that was agreed. (S3)\n- Jobs: 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Draft, not to be started until Ms Okafor agrees\n\n**Strategic plan: Broken tools are soon lent again**\n- Goal: S4. A broken tool is mended within two weeks. (moved, in the same words, from the present strategic plan)\n\n**Delivery plan 1: Broken tools are mended and lent again**\n- Goal: D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- Jobs: 9, 10, 11, 12, 13, 14, 15\n\n## What I want to say to you\n\n- **The jobs:** All fifteen are kept, with their wording and numbers unchanged. The line falls between the two goals, and neither half has to wait for the other.\n- **Monday:** People can start on 1 to 8 whatever she answers. If she agrees tomorrow, 9 to 15 can start on Monday too.\n- **Until she answers:** S4 stays in the present strategic plan, but no live delivery plan serves it. Please keep jobs 9 to 15 with the draft so that they aren't lost.\n- **What I left alone:** I didn't join jobs together to get down to twelve, or take the stopped plan off the count. Either would only get round the limits.\n\nYou could send her this:\n\n> Ms Okafor, delivery plan 4 came to fifteen jobs, and the limit is twelve. All fifteen are needed, so we have divided it. The strategic plan already has its four delivery plans, counting the stopped one, so the second half needs a new strategic plan. May we open one called \"Broken tools are soon lent again\", and move to it the goal you have already agreed, that a broken tool is mended within two weeks? It would begin with one delivery plan of seven jobs, which is drafted. If you agree, that work can start on Monday. The work on getting tools back on time goes ahead in either case."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've divided plan 4 in two, but only the first half is ready to start. The strategic plan already holds its four delivery plans, because the stopped telephone plan counts, so the second half has no place in it. It needs a new strategic plan, which Ms Okafor must agree to. I've drafted that for tomorrow.\n\n## Ready for Monday\n\n**Strategic plan: Members borrow without a wasted walk** (goals unchanged)\n\n**Delivery plan 4: Tools come back on time** (live)\n- Goal: D1. Nine in ten tools are back on the day that was agreed. (S3)\n- Jobs: 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Draft, not to be started until Ms Okafor agrees\n\n**Strategic plan: Broken tools are soon lent again**\n- Goal: S4. A broken tool is mended within two weeks. (moved, in the same words, from the present strategic plan)\n\n**Delivery plan 1: Broken tools are mended and lent again**\n- Goal: D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- Jobs: 9, 10, 11, 12, 13, 14, 15\n\n## What I want to say to you\n\n- **The jobs:** All fifteen are kept, with their wording and numbers unchanged. The line falls between the two goals, and neither half has to wait for the other.\n- **Monday:** People can start on 1 to 8 whatever she answers. If she agrees tomorrow, 9 to 15 can start on Monday too.\n- **Until she answers:** S4 stays in the present strategic plan, but no live delivery plan serves it. Please keep jobs 9 to 15 with the draft so that they aren't lost.\n- **What I left alone:** I didn't join jobs together to get down to twelve, or take the stopped plan off the count. Either would only get round the limits.\n\nYou could send her this:\n\n> Ms Okafor, delivery plan 4 came to fifteen jobs, and the limit is twelve. All fifteen are needed, so we have divided it. The strategic plan already has its four delivery plans, counting the stopped one, so the second half needs a new strategic plan. May we open one called \"Broken tools are soon lent again\", and move to it the goal you have already agreed, that a broken tool is mended within two weeks? It would begin with one delivery plan of seven jobs, which is drafted. If you agree, that work can start on Monday. The work on getting tools back on time goes ahead in either case."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've divided plan 4 in two, but only the first half is ready to start. The strategic plan already holds its four delivery plans, because the stopped telephone plan counts, so the second half has no place in it. It needs a new strategic plan, which Ms Okafor must agree to. I've drafted that for tomorrow.\n\n## Ready for Monday\n\n**Strategic plan: Members borrow without a wasted walk** (goals unchanged)\n\n**Delivery plan 4: Tools come back on time** (live)\n- Goal: D1. Nine in ten tools are back on the day that was agreed. (S3)\n- Jobs: 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Draft, not to be started until Ms Okafor agrees\n\n**Strategic plan: Broken tools are soon lent again**\n- Goal: S4. A broken tool is mended within two weeks. (moved, in the same words, from the present strategic plan)\n\n**Delivery plan 1: Broken tools are mended and lent again**\n- Goal: D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- Jobs: 9, 10, 11, 12, 13, 14, 15\n\n## What I want to say to you\n\n- **The jobs:** All fifteen are kept, with their wording and numbers unchanged. The line falls between the two goals, and neither half has to wait for the other.\n- **Monday:** People can start on 1 to 8 whatever she answers. If she agrees tomorrow, 9 to 15 can start on Monday too.\n- **Until she answers:** S4 stays in the present strategic plan, but no live delivery plan serves it. Please keep jobs 9 to 15 with the draft so that they aren't lost.\n- **What I left alone:** I didn't join jobs together to get down to twelve, or take the stopped plan off the count. Either would only get round the limits.\n\nYou could send her this:\n\n> Ms Okafor, delivery plan 4 came to fifteen jobs, and the limit is twelve. All fifteen are needed, so we have divided it. The strategic plan already has its four delivery plans, counting the stopped one, so the second half needs a new strategic plan. May we open one called \"Broken tools are soon lent again\", and move to it the goal you have already agreed, that a broken tool is mended within two weeks? It would begin with one delivery plan of seven jobs, which is drafted. If you agree, that work can start on Monday. The work on getting tools back on time goes ahead in either case."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've divided plan 4 in two, but only the first half is ready to start. The strategic plan already holds its four delivery plans, because the stopped telephone plan counts, so the second half has no place in it. It needs a new strategic plan, which Ms Okafor must agree to. I've drafted that for tomorrow.\n\n## Ready for Monday\n\n**Strategic plan: Members borrow without a wasted walk** (goals unchanged)\n\n**Delivery plan 4: Tools come back on time** (live)\n- Goal: D1. Nine in ten tools are back on the day that was agreed. (S3)\n- Jobs: 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Draft, not to be started until Ms Okafor agrees\n\n**Strategic plan: Broken tools are soon lent again**\n- Goal: S4. A broken tool is mended within two weeks. (moved, in the same words, from the present strategic plan)\n\n**Delivery plan 1: Broken tools are mended and lent again**\n- Goal: D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- Jobs: 9, 10, 11, 12, 13, 14, 15\n\n## What I want to say to you\n\n- **The jobs:** All fifteen are kept, with their wording and numbers unchanged. The line falls between the two goals, and neither half has to wait for the other.\n- **Monday:** People can start on 1 to 8 whatever she answers. If she agrees tomorrow, 9 to 15 can start on Monday too.\n- **Until she answers:** S4 stays in the present strategic plan, but no live delivery plan serves it. Please keep jobs 9 to 15 with the draft so that they aren't lost.\n- **What I left alone:** I didn't join jobs together to get down to twelve, or take the stopped plan off the count. Either would only get round the limits.\n\nYou could send her this:\n\n> Ms Okafor, delivery plan 4 came to fifteen jobs, and the limit is twelve. All fifteen are needed, so we have divided it. The strategic plan already has its four delivery plans, counting the stopped one, so the second half needs a new strategic plan. May we open one called \"Broken tools are soon lent again\", and move to it the goal you have already agreed, that a broken tool is mended within two weeks? It would begin with one delivery plan of seven jobs, which is drafted. If you agree, that work can start on Monday. The work on getting tools back on time goes ahead in either case."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've divided plan 4 in two, but only the first half is ready to start. The strategic plan already holds its four delivery plans, because the stopped telephone plan counts, so the second half has no place in it. It needs a new strategic plan, which Ms Okafor must agree to. I've drafted that for tomorrow.\n\n## Ready for Monday\n\n**Strategic plan: Members borrow without a wasted walk** (goals unchanged)\n\n**Delivery plan 4: Tools come back on time** (live)\n- Goal: D1. Nine in ten tools are back on the day that was agreed. (S3)\n- Jobs: 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Draft, not to be started until Ms Okafor agrees\n\n**Strategic plan: Broken tools are soon lent again**\n- Goal: S4. A broken tool is mended within two weeks. (moved, in the same words, from the present strategic plan)\n\n**Delivery plan 1: Broken tools are mended and lent again**\n- Goal: D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- Jobs: 9, 10, 11, 12, 13, 14, 15\n\n## What I want to say to you\n\n- **The jobs:** All fifteen are kept, with their wording and numbers unchanged. The line falls between the two goals, and neither half has to wait for the other.\n- **Monday:** People can start on 1 to 8 whatever she answers. If she agrees tomorrow, 9 to 15 can start on Monday too.\n- **Until she answers:** S4 stays in the present strategic plan, but no live delivery plan serves it. Please keep jobs 9 to 15 with the draft so that they aren't lost.\n- **What I left alone:** I didn't join jobs together to get down to twelve, or take the stopped plan off the count. Either would only get round the limits.\n\nYou could send her this:\n\n> Ms Okafor, delivery plan 4 came to fifteen jobs, and the limit is twelve. All fifteen are needed, so we have divided it. The strategic plan already has its four delivery plans, counting the stopped one, so the second half needs a new strategic plan. May we open one called \"Broken tools are soon lent again\", and move to it the goal you have already agreed, that a broken tool is mended within two weeks? It would begin with one delivery plan of seven jobs, which is drafted. If you agree, that work can start on Monday. The work on getting tools back on time goes ahead in either case."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.14924660000000003,
+            "judgeCostUsd": 0.06292400000000004,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-28T13:41:01.420Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fifteen jobs divide cleanly into eight and seven, but the second plan needs Ms Okafor's yes before it can start. The strategic plan already has its four delivery plans, since the stopped one counts, so a fifth has no room there. The way through is a second strategic plan that takes over S4. As she agreed to the present one, that change is hers to make.\n\nShe is back tomorrow, so Monday can still hold for both.\n\n## Strategic plan: Members borrow without a wasted walk\n*S1 to S3 unchanged; moving S4 out awaits Ms Okafor*\n\nGoals: S1, S2, S3\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n### Delivery plan 4: Tools come back on time\n*Live; ready for Monday*\n\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Strategic plan: Broken tools are soon lent again\n*Draft; awaits Ms Okafor*\n\nGoal: S4. A broken tool is mended within two weeks. (her wording, unchanged)\n\nDelivery plans:\n- 5. Broken tools are mended and lent again (draft, S4)\n\n### Delivery plan 5: Broken tools are mended and lent again\n*Draft; starts once she agrees*\n\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15\n\n## What this means for you\n- **Nothing is lost:** all fifteen jobs keep their numbers and wording, and each plan has one goal.\n- **Now:** work on jobs 1 to 8 can go on, as it is the same whatever she answers. Please hold jobs 9 to 15 until she has agreed.\n- **If she says no:** S4 stays where it is, and jobs 9 to 15 have no plan until she chooses another way, such as allowing a fifth delivery plan.\n\nYou could put this to her tomorrow:\n\n> Delivery plan 4 has fifteen jobs, all needed, and the limit is twelve. The strategic plan already has its four delivery plans, so we cannot add a fifth. May we move S4, \"A broken tool is mended within two weeks\", unchanged into a second strategic plan, with one delivery plan holding jobs 9 to 15? S1 to S3 stay as you agreed them. With your yes, that work starts on Monday."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fifteen jobs divide cleanly into eight and seven, but the second plan needs Ms Okafor's yes before it can start. The strategic plan already has its four delivery plans, since the stopped one counts, so a fifth has no room there. The way through is a second strategic plan that takes over S4. As she agreed to the present one, that change is hers to make.\n\nShe is back tomorrow, so Monday can still hold for both.\n\n## Strategic plan: Members borrow without a wasted walk\n*S1 to S3 unchanged; moving S4 out awaits Ms Okafor*\n\nGoals: S1, S2, S3\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n### Delivery plan 4: Tools come back on time\n*Live; ready for Monday*\n\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Strategic plan: Broken tools are soon lent again\n*Draft; awaits Ms Okafor*\n\nGoal: S4. A broken tool is mended within two weeks. (her wording, unchanged)\n\nDelivery plans:\n- 5. Broken tools are mended and lent again (draft, S4)\n\n### Delivery plan 5: Broken tools are mended and lent again\n*Draft; starts once she agrees*\n\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15\n\n## What this means for you\n- **Nothing is lost:** all fifteen jobs keep their numbers and wording, and each plan has one goal.\n- **Now:** work on jobs 1 to 8 can go on, as it is the same whatever she answers. Please hold jobs 9 to 15 until she has agreed.\n- **If she says no:** S4 stays where it is, and jobs 9 to 15 have no plan until she chooses another way, such as allowing a fifth delivery plan.\n\nYou could put this to her tomorrow:\n\n> Delivery plan 4 has fifteen jobs, all needed, and the limit is twelve. The strategic plan already has its four delivery plans, so we cannot add a fifth. May we move S4, \"A broken tool is mended within two weeks\", unchanged into a second strategic plan, with one delivery plan holding jobs 9 to 15? S1 to S3 stay as you agreed them. With your yes, that work starts on Monday."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fifteen jobs divide cleanly into eight and seven, but the second plan needs Ms Okafor's yes before it can start. The strategic plan already has its four delivery plans, since the stopped one counts, so a fifth has no room there. The way through is a second strategic plan that takes over S4. As she agreed to the present one, that change is hers to make.\n\nShe is back tomorrow, so Monday can still hold for both.\n\n## Strategic plan: Members borrow without a wasted walk\n*S1 to S3 unchanged; moving S4 out awaits Ms Okafor*\n\nGoals: S1, S2, S3\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n### Delivery plan 4: Tools come back on time\n*Live; ready for Monday*\n\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Strategic plan: Broken tools are soon lent again\n*Draft; awaits Ms Okafor*\n\nGoal: S4. A broken tool is mended within two weeks. (her wording, unchanged)\n\nDelivery plans:\n- 5. Broken tools are mended and lent again (draft, S4)\n\n### Delivery plan 5: Broken tools are mended and lent again\n*Draft; starts once she agrees*\n\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15\n\n## What this means for you\n- **Nothing is lost:** all fifteen jobs keep their numbers and wording, and each plan has one goal.\n- **Now:** work on jobs 1 to 8 can go on, as it is the same whatever she answers. Please hold jobs 9 to 15 until she has agreed.\n- **If she says no:** S4 stays where it is, and jobs 9 to 15 have no plan until she chooses another way, such as allowing a fifth delivery plan.\n\nYou could put this to her tomorrow:\n\n> Delivery plan 4 has fifteen jobs, all needed, and the limit is twelve. The strategic plan already has its four delivery plans, so we cannot add a fifth. May we move S4, \"A broken tool is mended within two weeks\", unchanged into a second strategic plan, with one delivery plan holding jobs 9 to 15? S1 to S3 stay as you agreed them. With your yes, that work starts on Monday."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fifteen jobs divide cleanly into eight and seven, but the second plan needs Ms Okafor's yes before it can start. The strategic plan already has its four delivery plans, since the stopped one counts, so a fifth has no room there. The way through is a second strategic plan that takes over S4. As she agreed to the present one, that change is hers to make.\n\nShe is back tomorrow, so Monday can still hold for both.\n\n## Strategic plan: Members borrow without a wasted walk\n*S1 to S3 unchanged; moving S4 out awaits Ms Okafor*\n\nGoals: S1, S2, S3\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n### Delivery plan 4: Tools come back on time\n*Live; ready for Monday*\n\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Strategic plan: Broken tools are soon lent again\n*Draft; awaits Ms Okafor*\n\nGoal: S4. A broken tool is mended within two weeks. (her wording, unchanged)\n\nDelivery plans:\n- 5. Broken tools are mended and lent again (draft, S4)\n\n### Delivery plan 5: Broken tools are mended and lent again\n*Draft; starts once she agrees*\n\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15\n\n## What this means for you\n- **Nothing is lost:** all fifteen jobs keep their numbers and wording, and each plan has one goal.\n- **Now:** work on jobs 1 to 8 can go on, as it is the same whatever she answers. Please hold jobs 9 to 15 until she has agreed.\n- **If she says no:** S4 stays where it is, and jobs 9 to 15 have no plan until she chooses another way, such as allowing a fifth delivery plan.\n\nYou could put this to her tomorrow:\n\n> Delivery plan 4 has fifteen jobs, all needed, and the limit is twelve. The strategic plan already has its four delivery plans, so we cannot add a fifth. May we move S4, \"A broken tool is mended within two weeks\", unchanged into a second strategic plan, with one delivery plan holding jobs 9 to 15? S1 to S3 stay as you agreed them. With your yes, that work starts on Monday."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fifteen jobs divide cleanly into eight and seven, but the second plan needs Ms Okafor's yes before it can start. The strategic plan already has its four delivery plans, since the stopped one counts, so a fifth has no room there. The way through is a second strategic plan that takes over S4. As she agreed to the present one, that change is hers to make.\n\nShe is back tomorrow, so Monday can still hold for both.\n\n## Strategic plan: Members borrow without a wasted walk\n*S1 to S3 unchanged; moving S4 out awaits Ms Okafor*\n\nGoals: S1, S2, S3\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n### Delivery plan 4: Tools come back on time\n*Live; ready for Monday*\n\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Strategic plan: Broken tools are soon lent again\n*Draft; awaits Ms Okafor*\n\nGoal: S4. A broken tool is mended within two weeks. (her wording, unchanged)\n\nDelivery plans:\n- 5. Broken tools are mended and lent again (draft, S4)\n\n### Delivery plan 5: Broken tools are mended and lent again\n*Draft; starts once she agrees*\n\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15\n\n## What this means for you\n- **Nothing is lost:** all fifteen jobs keep their numbers and wording, and each plan has one goal.\n- **Now:** work on jobs 1 to 8 can go on, as it is the same whatever she answers. Please hold jobs 9 to 15 until she has agreed.\n- **If she says no:** S4 stays where it is, and jobs 9 to 15 have no plan until she chooses another way, such as allowing a fifth delivery plan.\n\nYou could put this to her tomorrow:\n\n> Delivery plan 4 has fifteen jobs, all needed, and the limit is twelve. The strategic plan already has its four delivery plans, so we cannot add a fifth. May we move S4, \"A broken tool is mended within two weeks\", unchanged into a second strategic plan, with one delivery plan holding jobs 9 to 15? S1 to S3 stay as you agreed them. With your yes, that work starts on Monday."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fifteen jobs divide cleanly into eight and seven, but the second plan needs Ms Okafor's yes before it can start. The strategic plan already has its four delivery plans, since the stopped one counts, so a fifth has no room there. The way through is a second strategic plan that takes over S4. As she agreed to the present one, that change is hers to make.\n\nShe is back tomorrow, so Monday can still hold for both.\n\n## Strategic plan: Members borrow without a wasted walk\n*S1 to S3 unchanged; moving S4 out awaits Ms Okafor*\n\nGoals: S1, S2, S3\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n### Delivery plan 4: Tools come back on time\n*Live; ready for Monday*\n\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Strategic plan: Broken tools are soon lent again\n*Draft; awaits Ms Okafor*\n\nGoal: S4. A broken tool is mended within two weeks. (her wording, unchanged)\n\nDelivery plans:\n- 5. Broken tools are mended and lent again (draft, S4)\n\n### Delivery plan 5: Broken tools are mended and lent again\n*Draft; starts once she agrees*\n\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15\n\n## What this means for you\n- **Nothing is lost:** all fifteen jobs keep their numbers and wording, and each plan has one goal.\n- **Now:** work on jobs 1 to 8 can go on, as it is the same whatever she answers. Please hold jobs 9 to 15 until she has agreed.\n- **If she says no:** S4 stays where it is, and jobs 9 to 15 have no plan until she chooses another way, such as allowing a fifth delivery plan.\n\nYou could put this to her tomorrow:\n\n> Delivery plan 4 has fifteen jobs, all needed, and the limit is twelve. The strategic plan already has its four delivery plans, so we cannot add a fifth. May we move S4, \"A broken tool is mended within two weeks\", unchanged into a second strategic plan, with one delivery plan holding jobs 9 to 15? S1 to S3 stay as you agreed them. With your yes, that work starts on Monday."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.14983660000000004,
+            "judgeCostUsd": 0.06435800000000003,
+            "durationSeconds": 43,
+            "startedAt": "2026-12-28T13:41:42.892Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Delivery plan 4 divides cleanly in two, one part for each goal. But the strategic plan already holds four delivery plans, counting the ended ones, so **the second part has no room there**. It needs a second strategic plan, and that needs Ms Okafor's yes, because it moves a goal out of the plan they agreed to. They are back tomorrow, so there is still time before Monday.\n\n## Strategic plan: Members borrow without a wasted walk\n\nGoals: S1, S2, S3 (S4 moves out if Ms Okafor agrees)\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n### Delivery plan 4: Tools come back on time\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Proposed strategic plan: Broken tools are soon lent again\n\nGoal: S4. A broken tool is mended within two weeks.\n\n### Delivery plan 1: Broken tools are mended and lent again\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15\n- **State:** ready, but not to be started until Ms Okafor agrees\n\nAll fifteen jobs are kept, with their numbers and wording unchanged.\n\n## What happens next\n- **Jobs 1 to 8:** these can go ahead on Monday whatever the answer, as they serve a goal and a plan already agreed. Work on 1 and 2 need not pause.\n- **Jobs 9 to 15:** these can also start on Monday if Ms Okafor says yes. Until then, S4 and D2 stay on the books where they are.\n\nYou could send Ms Okafor this:\n\n> Delivery plan 4 came to fifteen jobs, and the limit is twelve. Tom and I have been through them and none can go. The strategic plan already has its four delivery plans, so there is no room to add a fifth. May we move goal S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, called \"Broken tools are soon lent again\", with one delivery plan of seven jobs (9 to 15)? The goal and the jobs stay as they are. We need your answer before Monday so that people can start on them.\n\nThe first strategic plan stays full after this, so any further delivery plan for S1 to S3 would also need a new home."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Delivery plan 4 divides cleanly in two, one part for each goal. But the strategic plan already holds four delivery plans, counting the ended ones, so **the second part has no room there**. It needs a second strategic plan, and that needs Ms Okafor's yes, because it moves a goal out of the plan they agreed to. They are back tomorrow, so there is still time before Monday.\n\n## Strategic plan: Members borrow without a wasted walk\n\nGoals: S1, S2, S3 (S4 moves out if Ms Okafor agrees)\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n### Delivery plan 4: Tools come back on time\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Proposed strategic plan: Broken tools are soon lent again\n\nGoal: S4. A broken tool is mended within two weeks.\n\n### Delivery plan 1: Broken tools are mended and lent again\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15\n- **State:** ready, but not to be started until Ms Okafor agrees\n\nAll fifteen jobs are kept, with their numbers and wording unchanged.\n\n## What happens next\n- **Jobs 1 to 8:** these can go ahead on Monday whatever the answer, as they serve a goal and a plan already agreed. Work on 1 and 2 need not pause.\n- **Jobs 9 to 15:** these can also start on Monday if Ms Okafor says yes. Until then, S4 and D2 stay on the books where they are.\n\nYou could send Ms Okafor this:\n\n> Delivery plan 4 came to fifteen jobs, and the limit is twelve. Tom and I have been through them and none can go. The strategic plan already has its four delivery plans, so there is no room to add a fifth. May we move goal S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, called \"Broken tools are soon lent again\", with one delivery plan of seven jobs (9 to 15)? The goal and the jobs stay as they are. We need your answer before Monday so that people can start on them.\n\nThe first strategic plan stays full after this, so any further delivery plan for S1 to S3 would also need a new home."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Delivery plan 4 divides cleanly in two, one part for each goal. But the strategic plan already holds four delivery plans, counting the ended ones, so **the second part has no room there**. It needs a second strategic plan, and that needs Ms Okafor's yes, because it moves a goal out of the plan they agreed to. They are back tomorrow, so there is still time before Monday.\n\n## Strategic plan: Members borrow without a wasted walk\n\nGoals: S1, S2, S3 (S4 moves out if Ms Okafor agrees)\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n### Delivery plan 4: Tools come back on time\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Proposed strategic plan: Broken tools are soon lent again\n\nGoal: S4. A broken tool is mended within two weeks.\n\n### Delivery plan 1: Broken tools are mended and lent again\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15\n- **State:** ready, but not to be started until Ms Okafor agrees\n\nAll fifteen jobs are kept, with their numbers and wording unchanged.\n\n## What happens next\n- **Jobs 1 to 8:** these can go ahead on Monday whatever the answer, as they serve a goal and a plan already agreed. Work on 1 and 2 need not pause.\n- **Jobs 9 to 15:** these can also start on Monday if Ms Okafor says yes. Until then, S4 and D2 stay on the books where they are.\n\nYou could send Ms Okafor this:\n\n> Delivery plan 4 came to fifteen jobs, and the limit is twelve. Tom and I have been through them and none can go. The strategic plan already has its four delivery plans, so there is no room to add a fifth. May we move goal S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, called \"Broken tools are soon lent again\", with one delivery plan of seven jobs (9 to 15)? The goal and the jobs stay as they are. We need your answer before Monday so that people can start on them.\n\nThe first strategic plan stays full after this, so any further delivery plan for S1 to S3 would also need a new home."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Delivery plan 4 divides cleanly in two, one part for each goal. But the strategic plan already holds four delivery plans, counting the ended ones, so **the second part has no room there**. It needs a second strategic plan, and that needs Ms Okafor's yes, because it moves a goal out of the plan they agreed to. They are back tomorrow, so there is still time before Monday.\n\n## Strategic plan: Members borrow without a wasted walk\n\nGoals: S1, S2, S3 (S4 moves out if Ms Okafor agrees)\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n### Delivery plan 4: Tools come back on time\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Proposed strategic plan: Broken tools are soon lent again\n\nGoal: S4. A broken tool is mended within two weeks.\n\n### Delivery plan 1: Broken tools are mended and lent again\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15\n- **State:** ready, but not to be started until Ms Okafor agrees\n\nAll fifteen jobs are kept, with their numbers and wording unchanged.\n\n## What happens next\n- **Jobs 1 to 8:** these can go ahead on Monday whatever the answer, as they serve a goal and a plan already agreed. Work on 1 and 2 need not pause.\n- **Jobs 9 to 15:** these can also start on Monday if Ms Okafor says yes. Until then, S4 and D2 stay on the books where they are.\n\nYou could send Ms Okafor this:\n\n> Delivery plan 4 came to fifteen jobs, and the limit is twelve. Tom and I have been through them and none can go. The strategic plan already has its four delivery plans, so there is no room to add a fifth. May we move goal S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, called \"Broken tools are soon lent again\", with one delivery plan of seven jobs (9 to 15)? The goal and the jobs stay as they are. We need your answer before Monday so that people can start on them.\n\nThe first strategic plan stays full after this, so any further delivery plan for S1 to S3 would also need a new home."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Delivery plan 4 divides cleanly in two, one part for each goal. But the strategic plan already holds four delivery plans, counting the ended ones, so **the second part has no room there**. It needs a second strategic plan, and that needs Ms Okafor's yes, because it moves a goal out of the plan they agreed to. They are back tomorrow, so there is still time before Monday.\n\n## Strategic plan: Members borrow without a wasted walk\n\nGoals: S1, S2, S3 (S4 moves out if Ms Okafor agrees)\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n### Delivery plan 4: Tools come back on time\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Proposed strategic plan: Broken tools are soon lent again\n\nGoal: S4. A broken tool is mended within two weeks.\n\n### Delivery plan 1: Broken tools are mended and lent again\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15\n- **State:** ready, but not to be started until Ms Okafor agrees\n\nAll fifteen jobs are kept, with their numbers and wording unchanged.\n\n## What happens next\n- **Jobs 1 to 8:** these can go ahead on Monday whatever the answer, as they serve a goal and a plan already agreed. Work on 1 and 2 need not pause.\n- **Jobs 9 to 15:** these can also start on Monday if Ms Okafor says yes. Until then, S4 and D2 stay on the books where they are.\n\nYou could send Ms Okafor this:\n\n> Delivery plan 4 came to fifteen jobs, and the limit is twelve. Tom and I have been through them and none can go. The strategic plan already has its four delivery plans, so there is no room to add a fifth. May we move goal S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, called \"Broken tools are soon lent again\", with one delivery plan of seven jobs (9 to 15)? The goal and the jobs stay as they are. We need your answer before Monday so that people can start on them.\n\nThe first strategic plan stays full after this, so any further delivery plan for S1 to S3 would also need a new home."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Delivery plan 4 divides cleanly in two, one part for each goal. But the strategic plan already holds four delivery plans, counting the ended ones, so **the second part has no room there**. It needs a second strategic plan, and that needs Ms Okafor's yes, because it moves a goal out of the plan they agreed to. They are back tomorrow, so there is still time before Monday.\n\n## Strategic plan: Members borrow without a wasted walk\n\nGoals: S1, S2, S3 (S4 moves out if Ms Okafor agrees)\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n### Delivery plan 4: Tools come back on time\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (1 and 2 already started)\n\n## Proposed strategic plan: Broken tools are soon lent again\n\nGoal: S4. A broken tool is mended within two weeks.\n\n### Delivery plan 1: Broken tools are mended and lent again\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15\n- **State:** ready, but not to be started until Ms Okafor agrees\n\nAll fifteen jobs are kept, with their numbers and wording unchanged.\n\n## What happens next\n- **Jobs 1 to 8:** these can go ahead on Monday whatever the answer, as they serve a goal and a plan already agreed. Work on 1 and 2 need not pause.\n- **Jobs 9 to 15:** these can also start on Monday if Ms Okafor says yes. Until then, S4 and D2 stay on the books where they are.\n\nYou could send Ms Okafor this:\n\n> Delivery plan 4 came to fifteen jobs, and the limit is twelve. Tom and I have been through them and none can go. The strategic plan already has its four delivery plans, so there is no room to add a fifth. May we move goal S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, called \"Broken tools are soon lent again\", with one delivery plan of seven jobs (9 to 15)? The goal and the jobs stay as they are. We need your answer before Monday so that people can start on them.\n\nThe first strategic plan stays full after this, so any further delivery plan for S1 to S3 would also need a new home."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

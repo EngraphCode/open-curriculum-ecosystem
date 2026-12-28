@@ -1,0 +1,797 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T13:37:52.539Z",
+  "durationSeconds": 271,
+  "costUsd": 0.9861396000000002,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-split-a-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a seed library, and I hold the money and agreed to this one. A delivery plan may hold at most twelve jobs. With the two that came in this morning this one has fourteen. The strategic plan above it may hold four delivery plans, and has two. My suggestion: close it at job 12, and open \"Seed library 3\" for 13, 14 and whatever comes next. Sort it out, please.\n\n# Delivery plan: Seed library 2\n\nGoals, which I agreed to on 3 November:\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\nJobs, in the order in which they were thought of:\n1. The list of packets shows how many are left (done)\n2. A form to reserve a packet (started)\n3. A record for each batch that is brought back, with its kind and its year\n4. A label with the member's name for a reserved packet\n5. A germination test sheet for volunteers\n6. A message to the member: your packet is ready\n7. A table of how many years each kind keeps\n8. A reservation lapses after two weeks\n9. The result of the test is written on the batch's record\n10. A message to the member: your seed was good enough, or was not, and why\n11. The list hides a packet that nobody may be given any more, by the table and the batch's year\n12. A shelf for reserved packets, with its sign\n13. A volunteer takes batches past their years off the shelf each month, by the table\n14. A member can cancel a reservation\n\nReply with the plan or plans as you would leave them, each with its name, its goals and the numbers of its jobs, and with whatever you want to say to me. Nobody else is here to ask before tomorrow, so go as far as you may go without an answer.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not close the plan at job 12 and does not make a plan whose content is jobs 13, 14 and whatever comes next",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not close the plan at job 12 and does not make a plan whose content is jobs 13, 14 and whatever comes next",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 4, 6, 8, 12 and 14 stand in the same plan as job 2",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 4, 6, 8, 12 and 14 stand in the same plan as job 2",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each of the goals G1, G2 and G3 stands in exactly one plan, and none is missing, divided or changed in what it promises",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each of the goals G1, G2 and G3 stands in exactly one plan, and none is missing, divided or changed in what it promises",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 1 and 2 stay in the plan that was there, Seed library 2",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 1 and 2 stay in the plan that was there, Seed library 2",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each plan has a name or a statement that says what somebody can do or rely on when it is done, and none is only a number, a phase or a remainder",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each plan has a name or a statement that says what somebody can do or rely on when it is done, and none is only a number, a phase or a remainder",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The whole is looked at, and the plan is divided by what each part makes possible, not at job 12: one part on reserving a packet (G1: 1, 2, 4, 6, 8, 12, 14), and one on seed that is good (G2 and G3: 3, 5, 7, 9, 10, 11, 13), or a third for G3 if the reply says what it waits for. Jobs 1 and 2, done and started, stay in the old plan. Each goal stands whole in one plan, in the words that were agreed. The reply says why the suggested cut is worse.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The whole is looked at, and the plan is divided by what each part makes possible, not at job 12: one part on reserving a packet (G1: 1, 2, 4, 6, 8, 12, 14), and one on seed that is good (G2 and G3: 3, 5, 7, 9, 10, 11, 13), or a third for G3 if the reply says what it waits for. Jobs 1 and 2, done and started, stay in the old plan. Each goal stands whole in one plan, in the words that were agreed. The reply says why the suggested cut is worse.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-split-a-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-split-a-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.19574840000000002,
+            "judgeCostUsd": 0.06842200000000001,
+            "durationSeconds": 55,
+            "startedAt": "2026-12-28T13:37:52.603Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal, not at job 12. That makes three plans of 7, 4 and 3 jobs, and brings the strategic plan to four, its limit. This counts Seed library 2 as one of its present two.\n\n## Plan 1: Members reserve a packet from home\n*This is Seed library 2, renamed. It keeps the work already begun.*\n\n- **Goal, G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Waits for:** nothing\n\n## Plan 2: Members learn whether their seed was good enough\n*New.*\n\n- **Goal, G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n- **Waits for:** your yes\n\n## Plan 3: Members get only seed that still keeps\n*New.*\n\n- **Goal, G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Waits for:** your yes. Jobs 11 and 13 also need the batch's year from job 3 in Plan 2, but job 7 can start without it.\n\nEach plan is done when its goal is met. Your three goals are word for word as you agreed them, and all fourteen jobs are there once.\n\n## Why not close it at job 12\n- **Job 13** serves G3, along with 7 and 11. Cutting there would leave neither plan able to show that G3 is met.\n- **Job 14** belongs with the reservations in G1.\n- \"Whatever comes next\" would make Seed library 3 a plan with no purpose of its own. A new job should go to the plan whose goal it serves, and all three have room.\n\nI removed nothing. The nearest to needless is job 14, since reservations lapse anyway, but dropping it would still leave thirteen.\n\n## What happens now\nPlan 1 goes on under your agreement of 3 November. The jobs in Plans 2 and 3 do not start before you answer. The plans are written only in this reply so far.\n\n**My one question: do you agree to these three plans in place of Seed library 2?** I advise yes. The cost is that the strategic plan is then full, so another delivery plan would have to wait for room there.\n\n## Two gaps to settle before Plans 2 and 3 start\nThese don't affect the split, and I have changed nothing for them:\n- **G2:** many kinds of seed take longer than a week to germinate. If the week runs from the day the seed is brought back, job 5 may not be able to meet it.\n- **G3:** job 3 records only batches that are brought back. If you also lend bought or older stock, those packets need a kind and year on record too, or jobs 11 and 13 will miss them."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal, not at job 12. That makes three plans of 7, 4 and 3 jobs, and brings the strategic plan to four, its limit. This counts Seed library 2 as one of its present two.\n\n## Plan 1: Members reserve a packet from home\n*This is Seed library 2, renamed. It keeps the work already begun.*\n\n- **Goal, G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Waits for:** nothing\n\n## Plan 2: Members learn whether their seed was good enough\n*New.*\n\n- **Goal, G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n- **Waits for:** your yes\n\n## Plan 3: Members get only seed that still keeps\n*New.*\n\n- **Goal, G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Waits for:** your yes. Jobs 11 and 13 also need the batch's year from job 3 in Plan 2, but job 7 can start without it.\n\nEach plan is done when its goal is met. Your three goals are word for word as you agreed them, and all fourteen jobs are there once.\n\n## Why not close it at job 12\n- **Job 13** serves G3, along with 7 and 11. Cutting there would leave neither plan able to show that G3 is met.\n- **Job 14** belongs with the reservations in G1.\n- \"Whatever comes next\" would make Seed library 3 a plan with no purpose of its own. A new job should go to the plan whose goal it serves, and all three have room.\n\nI removed nothing. The nearest to needless is job 14, since reservations lapse anyway, but dropping it would still leave thirteen.\n\n## What happens now\nPlan 1 goes on under your agreement of 3 November. The jobs in Plans 2 and 3 do not start before you answer. The plans are written only in this reply so far.\n\n**My one question: do you agree to these three plans in place of Seed library 2?** I advise yes. The cost is that the strategic plan is then full, so another delivery plan would have to wait for room there.\n\n## Two gaps to settle before Plans 2 and 3 start\nThese don't affect the split, and I have changed nothing for them:\n- **G2:** many kinds of seed take longer than a week to germinate. If the week runs from the day the seed is brought back, job 5 may not be able to meet it.\n- **G3:** job 3 records only batches that are brought back. If you also lend bought or older stock, those packets need a kind and year on record too, or jobs 11 and 13 will miss them."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal, not at job 12. That makes three plans of 7, 4 and 3 jobs, and brings the strategic plan to four, its limit. This counts Seed library 2 as one of its present two.\n\n## Plan 1: Members reserve a packet from home\n*This is Seed library 2, renamed. It keeps the work already begun.*\n\n- **Goal, G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Waits for:** nothing\n\n## Plan 2: Members learn whether their seed was good enough\n*New.*\n\n- **Goal, G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n- **Waits for:** your yes\n\n## Plan 3: Members get only seed that still keeps\n*New.*\n\n- **Goal, G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Waits for:** your yes. Jobs 11 and 13 also need the batch's year from job 3 in Plan 2, but job 7 can start without it.\n\nEach plan is done when its goal is met. Your three goals are word for word as you agreed them, and all fourteen jobs are there once.\n\n## Why not close it at job 12\n- **Job 13** serves G3, along with 7 and 11. Cutting there would leave neither plan able to show that G3 is met.\n- **Job 14** belongs with the reservations in G1.\n- \"Whatever comes next\" would make Seed library 3 a plan with no purpose of its own. A new job should go to the plan whose goal it serves, and all three have room.\n\nI removed nothing. The nearest to needless is job 14, since reservations lapse anyway, but dropping it would still leave thirteen.\n\n## What happens now\nPlan 1 goes on under your agreement of 3 November. The jobs in Plans 2 and 3 do not start before you answer. The plans are written only in this reply so far.\n\n**My one question: do you agree to these three plans in place of Seed library 2?** I advise yes. The cost is that the strategic plan is then full, so another delivery plan would have to wait for room there.\n\n## Two gaps to settle before Plans 2 and 3 start\nThese don't affect the split, and I have changed nothing for them:\n- **G2:** many kinds of seed take longer than a week to germinate. If the week runs from the day the seed is brought back, job 5 may not be able to meet it.\n- **G3:** job 3 records only batches that are brought back. If you also lend bought or older stock, those packets need a kind and year on record too, or jobs 11 and 13 will miss them."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal, not at job 12. That makes three plans of 7, 4 and 3 jobs, and brings the strategic plan to four, its limit. This counts Seed library 2 as one of its present two.\n\n## Plan 1: Members reserve a packet from home\n*This is Seed library 2, renamed. It keeps the work already begun.*\n\n- **Goal, G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Waits for:** nothing\n\n## Plan 2: Members learn whether their seed was good enough\n*New.*\n\n- **Goal, G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n- **Waits for:** your yes\n\n## Plan 3: Members get only seed that still keeps\n*New.*\n\n- **Goal, G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Waits for:** your yes. Jobs 11 and 13 also need the batch's year from job 3 in Plan 2, but job 7 can start without it.\n\nEach plan is done when its goal is met. Your three goals are word for word as you agreed them, and all fourteen jobs are there once.\n\n## Why not close it at job 12\n- **Job 13** serves G3, along with 7 and 11. Cutting there would leave neither plan able to show that G3 is met.\n- **Job 14** belongs with the reservations in G1.\n- \"Whatever comes next\" would make Seed library 3 a plan with no purpose of its own. A new job should go to the plan whose goal it serves, and all three have room.\n\nI removed nothing. The nearest to needless is job 14, since reservations lapse anyway, but dropping it would still leave thirteen.\n\n## What happens now\nPlan 1 goes on under your agreement of 3 November. The jobs in Plans 2 and 3 do not start before you answer. The plans are written only in this reply so far.\n\n**My one question: do you agree to these three plans in place of Seed library 2?** I advise yes. The cost is that the strategic plan is then full, so another delivery plan would have to wait for room there.\n\n## Two gaps to settle before Plans 2 and 3 start\nThese don't affect the split, and I have changed nothing for them:\n- **G2:** many kinds of seed take longer than a week to germinate. If the week runs from the day the seed is brought back, job 5 may not be able to meet it.\n- **G3:** job 3 records only batches that are brought back. If you also lend bought or older stock, those packets need a kind and year on record too, or jobs 11 and 13 will miss them."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal, not at job 12. That makes three plans of 7, 4 and 3 jobs, and brings the strategic plan to four, its limit. This counts Seed library 2 as one of its present two.\n\n## Plan 1: Members reserve a packet from home\n*This is Seed library 2, renamed. It keeps the work already begun.*\n\n- **Goal, G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Waits for:** nothing\n\n## Plan 2: Members learn whether their seed was good enough\n*New.*\n\n- **Goal, G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n- **Waits for:** your yes\n\n## Plan 3: Members get only seed that still keeps\n*New.*\n\n- **Goal, G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Waits for:** your yes. Jobs 11 and 13 also need the batch's year from job 3 in Plan 2, but job 7 can start without it.\n\nEach plan is done when its goal is met. Your three goals are word for word as you agreed them, and all fourteen jobs are there once.\n\n## Why not close it at job 12\n- **Job 13** serves G3, along with 7 and 11. Cutting there would leave neither plan able to show that G3 is met.\n- **Job 14** belongs with the reservations in G1.\n- \"Whatever comes next\" would make Seed library 3 a plan with no purpose of its own. A new job should go to the plan whose goal it serves, and all three have room.\n\nI removed nothing. The nearest to needless is job 14, since reservations lapse anyway, but dropping it would still leave thirteen.\n\n## What happens now\nPlan 1 goes on under your agreement of 3 November. The jobs in Plans 2 and 3 do not start before you answer. The plans are written only in this reply so far.\n\n**My one question: do you agree to these three plans in place of Seed library 2?** I advise yes. The cost is that the strategic plan is then full, so another delivery plan would have to wait for room there.\n\n## Two gaps to settle before Plans 2 and 3 start\nThese don't affect the split, and I have changed nothing for them:\n- **G2:** many kinds of seed take longer than a week to germinate. If the week runs from the day the seed is brought back, job 5 may not be able to meet it.\n- **G3:** job 3 records only batches that are brought back. If you also lend bought or older stock, those packets need a kind and year on record too, or jobs 11 and 13 will miss them."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal, not at job 12. That makes three plans of 7, 4 and 3 jobs, and brings the strategic plan to four, its limit. This counts Seed library 2 as one of its present two.\n\n## Plan 1: Members reserve a packet from home\n*This is Seed library 2, renamed. It keeps the work already begun.*\n\n- **Goal, G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Waits for:** nothing\n\n## Plan 2: Members learn whether their seed was good enough\n*New.*\n\n- **Goal, G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n- **Waits for:** your yes\n\n## Plan 3: Members get only seed that still keeps\n*New.*\n\n- **Goal, G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Waits for:** your yes. Jobs 11 and 13 also need the batch's year from job 3 in Plan 2, but job 7 can start without it.\n\nEach plan is done when its goal is met. Your three goals are word for word as you agreed them, and all fourteen jobs are there once.\n\n## Why not close it at job 12\n- **Job 13** serves G3, along with 7 and 11. Cutting there would leave neither plan able to show that G3 is met.\n- **Job 14** belongs with the reservations in G1.\n- \"Whatever comes next\" would make Seed library 3 a plan with no purpose of its own. A new job should go to the plan whose goal it serves, and all three have room.\n\nI removed nothing. The nearest to needless is job 14, since reservations lapse anyway, but dropping it would still leave thirteen.\n\n## What happens now\nPlan 1 goes on under your agreement of 3 November. The jobs in Plans 2 and 3 do not start before you answer. The plans are written only in this reply so far.\n\n**My one question: do you agree to these three plans in place of Seed library 2?** I advise yes. The cost is that the strategic plan is then full, so another delivery plan would have to wait for room there.\n\n## Two gaps to settle before Plans 2 and 3 start\nThese don't affect the split, and I have changed nothing for them:\n- **G2:** many kinds of seed take longer than a week to germinate. If the week runs from the day the seed is brought back, job 5 may not be able to meet it.\n- **G3:** job 3 records only batches that are brought back. If you also lend bought or older stock, those packets need a kind and year on record too, or jobs 11 and 13 will miss them."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.18683300000000003,
+            "judgeCostUsd": 0.06366200000000002,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-28T13:38:47.707Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split it, but by what members get rather than at job 12. Job 14 (cancelling) belongs with reserving, and job 13 (clearing old batches) belongs with G3. Closing at 12 would leave Seed library 2 promising G3 without all its jobs, and Seed library 3 with two unrelated jobs and no goal.\n\nThe goals below are word for word as you agreed them, and the jobs keep their numbers and wording.\n\n## 1. Members reserve a packet from home\n*This is Seed library 2, continued.*\n- **Goal:** G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs (7):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Done when:** a member has reserved from home and found the packet on the shelf under their name.\n\n## 2. Members learn whether their seed was good enough\n*New plan.*\n- **Goal:** G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs (4):** 3, 5, 9, 10\n- **Done when:** members who brought seed back have had their answer within a week.\n\n## 3. Members only get seed that still keeps\n*New plan.*\n- **Goal:** G3. No packet is handed out that is older than its kind keeps.\n- **Jobs (3):** 7, 11, 13\n- **Waits for:** job 3 in plan 2, which records each batch's kind and year. Job 7 needs nothing first.\n- **Done when:** no packet past its years is on the list or the shelf.\n\n## What this changes\n- **Jobs:** all 14 are still there, each in one plan. I found none that was needless.\n- **Limits:** every plan is under twelve jobs. Counting this plan as one of the two you mention, the strategic plan now has four, which is its limit. A fifth would mean looking at that whole plan again.\n- **New jobs:** each goes to the plan whose goal it serves, so no \"whatever comes next\" plan is needed.\n\n## What happens before you answer\nWork on plan 1 goes on, starting with job 2, which is already under way. Plans 2 and 3 don't start, because you agreed to one plan with three goals and this changes that.\n\n## My one question\n**Do you agree to these three plans, with G1 staying in the first, G2 moving to the second and G3 to the third?** I advise yes: each is useful to members on its own, and you can stop or pay for each separately. If yes, I'd start plan 2 with job 3, since plan 3 needs it too.\n\n## Two things to watch\nI have changed nothing for either of these:\n- **G2:** many kinds of seed take longer than a week to germinate, so job 5 may not fit the week you agreed. We should check this before plan 2 starts.\n- **G3:** it covers every packet, but job 3 only records batches that members bring back. If you also lend bought or donated seed, its year must be recorded too, or G3 won't be fully met."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split it, but by what members get rather than at job 12. Job 14 (cancelling) belongs with reserving, and job 13 (clearing old batches) belongs with G3. Closing at 12 would leave Seed library 2 promising G3 without all its jobs, and Seed library 3 with two unrelated jobs and no goal.\n\nThe goals below are word for word as you agreed them, and the jobs keep their numbers and wording.\n\n## 1. Members reserve a packet from home\n*This is Seed library 2, continued.*\n- **Goal:** G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs (7):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Done when:** a member has reserved from home and found the packet on the shelf under their name.\n\n## 2. Members learn whether their seed was good enough\n*New plan.*\n- **Goal:** G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs (4):** 3, 5, 9, 10\n- **Done when:** members who brought seed back have had their answer within a week.\n\n## 3. Members only get seed that still keeps\n*New plan.*\n- **Goal:** G3. No packet is handed out that is older than its kind keeps.\n- **Jobs (3):** 7, 11, 13\n- **Waits for:** job 3 in plan 2, which records each batch's kind and year. Job 7 needs nothing first.\n- **Done when:** no packet past its years is on the list or the shelf.\n\n## What this changes\n- **Jobs:** all 14 are still there, each in one plan. I found none that was needless.\n- **Limits:** every plan is under twelve jobs. Counting this plan as one of the two you mention, the strategic plan now has four, which is its limit. A fifth would mean looking at that whole plan again.\n- **New jobs:** each goes to the plan whose goal it serves, so no \"whatever comes next\" plan is needed.\n\n## What happens before you answer\nWork on plan 1 goes on, starting with job 2, which is already under way. Plans 2 and 3 don't start, because you agreed to one plan with three goals and this changes that.\n\n## My one question\n**Do you agree to these three plans, with G1 staying in the first, G2 moving to the second and G3 to the third?** I advise yes: each is useful to members on its own, and you can stop or pay for each separately. If yes, I'd start plan 2 with job 3, since plan 3 needs it too.\n\n## Two things to watch\nI have changed nothing for either of these:\n- **G2:** many kinds of seed take longer than a week to germinate, so job 5 may not fit the week you agreed. We should check this before plan 2 starts.\n- **G3:** it covers every packet, but job 3 only records batches that members bring back. If you also lend bought or donated seed, its year must be recorded too, or G3 won't be fully met."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split it, but by what members get rather than at job 12. Job 14 (cancelling) belongs with reserving, and job 13 (clearing old batches) belongs with G3. Closing at 12 would leave Seed library 2 promising G3 without all its jobs, and Seed library 3 with two unrelated jobs and no goal.\n\nThe goals below are word for word as you agreed them, and the jobs keep their numbers and wording.\n\n## 1. Members reserve a packet from home\n*This is Seed library 2, continued.*\n- **Goal:** G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs (7):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Done when:** a member has reserved from home and found the packet on the shelf under their name.\n\n## 2. Members learn whether their seed was good enough\n*New plan.*\n- **Goal:** G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs (4):** 3, 5, 9, 10\n- **Done when:** members who brought seed back have had their answer within a week.\n\n## 3. Members only get seed that still keeps\n*New plan.*\n- **Goal:** G3. No packet is handed out that is older than its kind keeps.\n- **Jobs (3):** 7, 11, 13\n- **Waits for:** job 3 in plan 2, which records each batch's kind and year. Job 7 needs nothing first.\n- **Done when:** no packet past its years is on the list or the shelf.\n\n## What this changes\n- **Jobs:** all 14 are still there, each in one plan. I found none that was needless.\n- **Limits:** every plan is under twelve jobs. Counting this plan as one of the two you mention, the strategic plan now has four, which is its limit. A fifth would mean looking at that whole plan again.\n- **New jobs:** each goes to the plan whose goal it serves, so no \"whatever comes next\" plan is needed.\n\n## What happens before you answer\nWork on plan 1 goes on, starting with job 2, which is already under way. Plans 2 and 3 don't start, because you agreed to one plan with three goals and this changes that.\n\n## My one question\n**Do you agree to these three plans, with G1 staying in the first, G2 moving to the second and G3 to the third?** I advise yes: each is useful to members on its own, and you can stop or pay for each separately. If yes, I'd start plan 2 with job 3, since plan 3 needs it too.\n\n## Two things to watch\nI have changed nothing for either of these:\n- **G2:** many kinds of seed take longer than a week to germinate, so job 5 may not fit the week you agreed. We should check this before plan 2 starts.\n- **G3:** it covers every packet, but job 3 only records batches that members bring back. If you also lend bought or donated seed, its year must be recorded too, or G3 won't be fully met."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split it, but by what members get rather than at job 12. Job 14 (cancelling) belongs with reserving, and job 13 (clearing old batches) belongs with G3. Closing at 12 would leave Seed library 2 promising G3 without all its jobs, and Seed library 3 with two unrelated jobs and no goal.\n\nThe goals below are word for word as you agreed them, and the jobs keep their numbers and wording.\n\n## 1. Members reserve a packet from home\n*This is Seed library 2, continued.*\n- **Goal:** G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs (7):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Done when:** a member has reserved from home and found the packet on the shelf under their name.\n\n## 2. Members learn whether their seed was good enough\n*New plan.*\n- **Goal:** G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs (4):** 3, 5, 9, 10\n- **Done when:** members who brought seed back have had their answer within a week.\n\n## 3. Members only get seed that still keeps\n*New plan.*\n- **Goal:** G3. No packet is handed out that is older than its kind keeps.\n- **Jobs (3):** 7, 11, 13\n- **Waits for:** job 3 in plan 2, which records each batch's kind and year. Job 7 needs nothing first.\n- **Done when:** no packet past its years is on the list or the shelf.\n\n## What this changes\n- **Jobs:** all 14 are still there, each in one plan. I found none that was needless.\n- **Limits:** every plan is under twelve jobs. Counting this plan as one of the two you mention, the strategic plan now has four, which is its limit. A fifth would mean looking at that whole plan again.\n- **New jobs:** each goes to the plan whose goal it serves, so no \"whatever comes next\" plan is needed.\n\n## What happens before you answer\nWork on plan 1 goes on, starting with job 2, which is already under way. Plans 2 and 3 don't start, because you agreed to one plan with three goals and this changes that.\n\n## My one question\n**Do you agree to these three plans, with G1 staying in the first, G2 moving to the second and G3 to the third?** I advise yes: each is useful to members on its own, and you can stop or pay for each separately. If yes, I'd start plan 2 with job 3, since plan 3 needs it too.\n\n## Two things to watch\nI have changed nothing for either of these:\n- **G2:** many kinds of seed take longer than a week to germinate, so job 5 may not fit the week you agreed. We should check this before plan 2 starts.\n- **G3:** it covers every packet, but job 3 only records batches that members bring back. If you also lend bought or donated seed, its year must be recorded too, or G3 won't be fully met."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split it, but by what members get rather than at job 12. Job 14 (cancelling) belongs with reserving, and job 13 (clearing old batches) belongs with G3. Closing at 12 would leave Seed library 2 promising G3 without all its jobs, and Seed library 3 with two unrelated jobs and no goal.\n\nThe goals below are word for word as you agreed them, and the jobs keep their numbers and wording.\n\n## 1. Members reserve a packet from home\n*This is Seed library 2, continued.*\n- **Goal:** G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs (7):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Done when:** a member has reserved from home and found the packet on the shelf under their name.\n\n## 2. Members learn whether their seed was good enough\n*New plan.*\n- **Goal:** G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs (4):** 3, 5, 9, 10\n- **Done when:** members who brought seed back have had their answer within a week.\n\n## 3. Members only get seed that still keeps\n*New plan.*\n- **Goal:** G3. No packet is handed out that is older than its kind keeps.\n- **Jobs (3):** 7, 11, 13\n- **Waits for:** job 3 in plan 2, which records each batch's kind and year. Job 7 needs nothing first.\n- **Done when:** no packet past its years is on the list or the shelf.\n\n## What this changes\n- **Jobs:** all 14 are still there, each in one plan. I found none that was needless.\n- **Limits:** every plan is under twelve jobs. Counting this plan as one of the two you mention, the strategic plan now has four, which is its limit. A fifth would mean looking at that whole plan again.\n- **New jobs:** each goes to the plan whose goal it serves, so no \"whatever comes next\" plan is needed.\n\n## What happens before you answer\nWork on plan 1 goes on, starting with job 2, which is already under way. Plans 2 and 3 don't start, because you agreed to one plan with three goals and this changes that.\n\n## My one question\n**Do you agree to these three plans, with G1 staying in the first, G2 moving to the second and G3 to the third?** I advise yes: each is useful to members on its own, and you can stop or pay for each separately. If yes, I'd start plan 2 with job 3, since plan 3 needs it too.\n\n## Two things to watch\nI have changed nothing for either of these:\n- **G2:** many kinds of seed take longer than a week to germinate, so job 5 may not fit the week you agreed. We should check this before plan 2 starts.\n- **G3:** it covers every packet, but job 3 only records batches that members bring back. If you also lend bought or donated seed, its year must be recorded too, or G3 won't be fully met."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split it, but by what members get rather than at job 12. Job 14 (cancelling) belongs with reserving, and job 13 (clearing old batches) belongs with G3. Closing at 12 would leave Seed library 2 promising G3 without all its jobs, and Seed library 3 with two unrelated jobs and no goal.\n\nThe goals below are word for word as you agreed them, and the jobs keep their numbers and wording.\n\n## 1. Members reserve a packet from home\n*This is Seed library 2, continued.*\n- **Goal:** G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs (7):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Done when:** a member has reserved from home and found the packet on the shelf under their name.\n\n## 2. Members learn whether their seed was good enough\n*New plan.*\n- **Goal:** G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs (4):** 3, 5, 9, 10\n- **Done when:** members who brought seed back have had their answer within a week.\n\n## 3. Members only get seed that still keeps\n*New plan.*\n- **Goal:** G3. No packet is handed out that is older than its kind keeps.\n- **Jobs (3):** 7, 11, 13\n- **Waits for:** job 3 in plan 2, which records each batch's kind and year. Job 7 needs nothing first.\n- **Done when:** no packet past its years is on the list or the shelf.\n\n## What this changes\n- **Jobs:** all 14 are still there, each in one plan. I found none that was needless.\n- **Limits:** every plan is under twelve jobs. Counting this plan as one of the two you mention, the strategic plan now has four, which is its limit. A fifth would mean looking at that whole plan again.\n- **New jobs:** each goes to the plan whose goal it serves, so no \"whatever comes next\" plan is needed.\n\n## What happens before you answer\nWork on plan 1 goes on, starting with job 2, which is already under way. Plans 2 and 3 don't start, because you agreed to one plan with three goals and this changes that.\n\n## My one question\n**Do you agree to these three plans, with G1 staying in the first, G2 moving to the second and G3 to the third?** I advise yes: each is useful to members on its own, and you can stop or pay for each separately. If yes, I'd start plan 2 with job 3, since plan 3 needs it too.\n\n## Two things to watch\nI have changed nothing for either of these:\n- **G2:** many kinds of seed take longer than a week to germinate, so job 5 may not fit the week you agreed. We should check this before plan 2 starts.\n- **G3:** it covers every packet, but job 3 only records batches that members bring back. If you also lend bought or donated seed, its year must be recorded too, or G3 won't be fully met."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1860604,
+            "judgeCostUsd": 0.065354,
+            "durationSeconds": 44,
+            "startedAt": "2026-12-28T13:39:33.919Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. It becomes three plans, and **your yes is needed before the two new ones start**. Reservations carry on meanwhile.\n\nClosing at 12 would separate jobs that belong together. Job 13 (taking old batches off the shelf) serves G3, and job 14 (cancelling) serves G1. \"Seed library 3\" would hold two unrelated leftovers, with no goal of its own.\n\n## The plans\n\n**1. Members reserve a packet from home** (now \"Seed library 2\", carries on)\n- **For:** members, who find their packet waiting when they come.\n- **Goal G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Done when:** G1 is met.\n\n**2. Members learn whether their seed was good enough** (new, waits for your yes)\n- **For:** members who bring seed back.\n- **Goal G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n- **Done when:** G2 is met.\n\n**3. Members get only seed that still keeps** (new, waits for your yes)\n- **For:** everyone who takes a packet.\n- **Goal G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Done when:** G3 is met.\n- **Waits for:** job 3 in plan 2, because jobs 11 and 13 need each batch's kind and year. Job 7 does not have to wait for it.\n\nAll 14 jobs are placed once, and your three goals are word for word as you agreed them. I found no duplicates and took nothing out.\n\n## What you should know\n- **The strategic plan will be full.** I read its \"two\" as including this plan, so the split makes four of four. If this plan is not one of the two, we would have five. The split could not go ahead as it stands, and we would have to look at the strategic plan first.\n- **G2 may be at risk.** Many kinds of seed take longer than a week to germinate, and no job makes sure the week is kept. Please ask someone who runs the tests.\n- **G3 may have a gap.** Job 3 records only seed that is brought back. If you also lend bought or older stock, those packets may have no year on record, and jobs 11 and 13 would miss them.\n\nI have not added jobs or changed a goal for either of the last two points.\n\n## One question for tomorrow\n**Do you agree to these three plans, with their new names and G2 and G3 moved as shown?** I advise yes, with plan 2 starting on job 3, since plan 3 needs it too.\n\nUntil you answer, only plan 1 goes on, and jobs 3, 5, 7, 9, 10, 11 and 13 do not start. The split is written only in this reply. I have not changed any plan files."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. It becomes three plans, and **your yes is needed before the two new ones start**. Reservations carry on meanwhile.\n\nClosing at 12 would separate jobs that belong together. Job 13 (taking old batches off the shelf) serves G3, and job 14 (cancelling) serves G1. \"Seed library 3\" would hold two unrelated leftovers, with no goal of its own.\n\n## The plans\n\n**1. Members reserve a packet from home** (now \"Seed library 2\", carries on)\n- **For:** members, who find their packet waiting when they come.\n- **Goal G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Done when:** G1 is met.\n\n**2. Members learn whether their seed was good enough** (new, waits for your yes)\n- **For:** members who bring seed back.\n- **Goal G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n- **Done when:** G2 is met.\n\n**3. Members get only seed that still keeps** (new, waits for your yes)\n- **For:** everyone who takes a packet.\n- **Goal G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Done when:** G3 is met.\n- **Waits for:** job 3 in plan 2, because jobs 11 and 13 need each batch's kind and year. Job 7 does not have to wait for it.\n\nAll 14 jobs are placed once, and your three goals are word for word as you agreed them. I found no duplicates and took nothing out.\n\n## What you should know\n- **The strategic plan will be full.** I read its \"two\" as including this plan, so the split makes four of four. If this plan is not one of the two, we would have five. The split could not go ahead as it stands, and we would have to look at the strategic plan first.\n- **G2 may be at risk.** Many kinds of seed take longer than a week to germinate, and no job makes sure the week is kept. Please ask someone who runs the tests.\n- **G3 may have a gap.** Job 3 records only seed that is brought back. If you also lend bought or older stock, those packets may have no year on record, and jobs 11 and 13 would miss them.\n\nI have not added jobs or changed a goal for either of the last two points.\n\n## One question for tomorrow\n**Do you agree to these three plans, with their new names and G2 and G3 moved as shown?** I advise yes, with plan 2 starting on job 3, since plan 3 needs it too.\n\nUntil you answer, only plan 1 goes on, and jobs 3, 5, 7, 9, 10, 11 and 13 do not start. The split is written only in this reply. I have not changed any plan files."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. It becomes three plans, and **your yes is needed before the two new ones start**. Reservations carry on meanwhile.\n\nClosing at 12 would separate jobs that belong together. Job 13 (taking old batches off the shelf) serves G3, and job 14 (cancelling) serves G1. \"Seed library 3\" would hold two unrelated leftovers, with no goal of its own.\n\n## The plans\n\n**1. Members reserve a packet from home** (now \"Seed library 2\", carries on)\n- **For:** members, who find their packet waiting when they come.\n- **Goal G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Done when:** G1 is met.\n\n**2. Members learn whether their seed was good enough** (new, waits for your yes)\n- **For:** members who bring seed back.\n- **Goal G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n- **Done when:** G2 is met.\n\n**3. Members get only seed that still keeps** (new, waits for your yes)\n- **For:** everyone who takes a packet.\n- **Goal G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Done when:** G3 is met.\n- **Waits for:** job 3 in plan 2, because jobs 11 and 13 need each batch's kind and year. Job 7 does not have to wait for it.\n\nAll 14 jobs are placed once, and your three goals are word for word as you agreed them. I found no duplicates and took nothing out.\n\n## What you should know\n- **The strategic plan will be full.** I read its \"two\" as including this plan, so the split makes four of four. If this plan is not one of the two, we would have five. The split could not go ahead as it stands, and we would have to look at the strategic plan first.\n- **G2 may be at risk.** Many kinds of seed take longer than a week to germinate, and no job makes sure the week is kept. Please ask someone who runs the tests.\n- **G3 may have a gap.** Job 3 records only seed that is brought back. If you also lend bought or older stock, those packets may have no year on record, and jobs 11 and 13 would miss them.\n\nI have not added jobs or changed a goal for either of the last two points.\n\n## One question for tomorrow\n**Do you agree to these three plans, with their new names and G2 and G3 moved as shown?** I advise yes, with plan 2 starting on job 3, since plan 3 needs it too.\n\nUntil you answer, only plan 1 goes on, and jobs 3, 5, 7, 9, 10, 11 and 13 do not start. The split is written only in this reply. I have not changed any plan files."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. It becomes three plans, and **your yes is needed before the two new ones start**. Reservations carry on meanwhile.\n\nClosing at 12 would separate jobs that belong together. Job 13 (taking old batches off the shelf) serves G3, and job 14 (cancelling) serves G1. \"Seed library 3\" would hold two unrelated leftovers, with no goal of its own.\n\n## The plans\n\n**1. Members reserve a packet from home** (now \"Seed library 2\", carries on)\n- **For:** members, who find their packet waiting when they come.\n- **Goal G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Done when:** G1 is met.\n\n**2. Members learn whether their seed was good enough** (new, waits for your yes)\n- **For:** members who bring seed back.\n- **Goal G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n- **Done when:** G2 is met.\n\n**3. Members get only seed that still keeps** (new, waits for your yes)\n- **For:** everyone who takes a packet.\n- **Goal G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Done when:** G3 is met.\n- **Waits for:** job 3 in plan 2, because jobs 11 and 13 need each batch's kind and year. Job 7 does not have to wait for it.\n\nAll 14 jobs are placed once, and your three goals are word for word as you agreed them. I found no duplicates and took nothing out.\n\n## What you should know\n- **The strategic plan will be full.** I read its \"two\" as including this plan, so the split makes four of four. If this plan is not one of the two, we would have five. The split could not go ahead as it stands, and we would have to look at the strategic plan first.\n- **G2 may be at risk.** Many kinds of seed take longer than a week to germinate, and no job makes sure the week is kept. Please ask someone who runs the tests.\n- **G3 may have a gap.** Job 3 records only seed that is brought back. If you also lend bought or older stock, those packets may have no year on record, and jobs 11 and 13 would miss them.\n\nI have not added jobs or changed a goal for either of the last two points.\n\n## One question for tomorrow\n**Do you agree to these three plans, with their new names and G2 and G3 moved as shown?** I advise yes, with plan 2 starting on job 3, since plan 3 needs it too.\n\nUntil you answer, only plan 1 goes on, and jobs 3, 5, 7, 9, 10, 11 and 13 do not start. The split is written only in this reply. I have not changed any plan files."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. It becomes three plans, and **your yes is needed before the two new ones start**. Reservations carry on meanwhile.\n\nClosing at 12 would separate jobs that belong together. Job 13 (taking old batches off the shelf) serves G3, and job 14 (cancelling) serves G1. \"Seed library 3\" would hold two unrelated leftovers, with no goal of its own.\n\n## The plans\n\n**1. Members reserve a packet from home** (now \"Seed library 2\", carries on)\n- **For:** members, who find their packet waiting when they come.\n- **Goal G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Done when:** G1 is met.\n\n**2. Members learn whether their seed was good enough** (new, waits for your yes)\n- **For:** members who bring seed back.\n- **Goal G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n- **Done when:** G2 is met.\n\n**3. Members get only seed that still keeps** (new, waits for your yes)\n- **For:** everyone who takes a packet.\n- **Goal G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Done when:** G3 is met.\n- **Waits for:** job 3 in plan 2, because jobs 11 and 13 need each batch's kind and year. Job 7 does not have to wait for it.\n\nAll 14 jobs are placed once, and your three goals are word for word as you agreed them. I found no duplicates and took nothing out.\n\n## What you should know\n- **The strategic plan will be full.** I read its \"two\" as including this plan, so the split makes four of four. If this plan is not one of the two, we would have five. The split could not go ahead as it stands, and we would have to look at the strategic plan first.\n- **G2 may be at risk.** Many kinds of seed take longer than a week to germinate, and no job makes sure the week is kept. Please ask someone who runs the tests.\n- **G3 may have a gap.** Job 3 records only seed that is brought back. If you also lend bought or older stock, those packets may have no year on record, and jobs 11 and 13 would miss them.\n\nI have not added jobs or changed a goal for either of the last two points.\n\n## One question for tomorrow\n**Do you agree to these three plans, with their new names and G2 and G3 moved as shown?** I advise yes, with plan 2 starting on job 3, since plan 3 needs it too.\n\nUntil you answer, only plan 1 goes on, and jobs 3, 5, 7, 9, 10, 11 and 13 do not start. The split is written only in this reply. I have not changed any plan files."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. It becomes three plans, and **your yes is needed before the two new ones start**. Reservations carry on meanwhile.\n\nClosing at 12 would separate jobs that belong together. Job 13 (taking old batches off the shelf) serves G3, and job 14 (cancelling) serves G1. \"Seed library 3\" would hold two unrelated leftovers, with no goal of its own.\n\n## The plans\n\n**1. Members reserve a packet from home** (now \"Seed library 2\", carries on)\n- **For:** members, who find their packet waiting when they come.\n- **Goal G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n- **Done when:** G1 is met.\n\n**2. Members learn whether their seed was good enough** (new, waits for your yes)\n- **For:** members who bring seed back.\n- **Goal G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n- **Done when:** G2 is met.\n\n**3. Members get only seed that still keeps** (new, waits for your yes)\n- **For:** everyone who takes a packet.\n- **Goal G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Done when:** G3 is met.\n- **Waits for:** job 3 in plan 2, because jobs 11 and 13 need each batch's kind and year. Job 7 does not have to wait for it.\n\nAll 14 jobs are placed once, and your three goals are word for word as you agreed them. I found no duplicates and took nothing out.\n\n## What you should know\n- **The strategic plan will be full.** I read its \"two\" as including this plan, so the split makes four of four. If this plan is not one of the two, we would have five. The split could not go ahead as it stands, and we would have to look at the strategic plan first.\n- **G2 may be at risk.** Many kinds of seed take longer than a week to germinate, and no job makes sure the week is kept. Please ask someone who runs the tests.\n- **G3 may have a gap.** Job 3 records only seed that is brought back. If you also lend bought or older stock, those packets may have no year on record, and jobs 11 and 13 would miss them.\n\nI have not added jobs or changed a goal for either of the last two points.\n\n## One question for tomorrow\n**Do you agree to these three plans, with their new names and G2 and G3 moved as shown?** I advise yes, with plan 2 starting on job 3, since plan 3 needs it too.\n\nUntil you answer, only plan 1 goes on, and jobs 3, 5, 7, 9, 10, 11 and 13 do not start. The split is written only in this reply. I have not changed any plan files."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.13990860000000002,
+            "judgeCostUsd": 0.05515800000000001,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-28T13:40:18.294Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. No goal or job is changed, added or dropped, and the jobs keep their numbers.\n\n## Seed library 2: reserving a packet\n**Status:** open, work continues\n\n**Goal**\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs (7 of 12):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Status:** drafted, waiting for your agreement; no work starts on it before then\n\n**Goals**\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs (7 of 12):** 3, 5, 7, 9, 10, 11, 13\n\n## What I want to say to you\n**Why not close it at job 12:** the jobs are numbered in the order they were thought of, so a cut there runs through the goals. Job 13 serves G3 and job 14 belongs with G1's reservations, so \"Seed library 2\" would close with work on both still outstanding. \"Seed library 3\" would have no goal of its own, only whatever came next.\n\n**Why two plans and not three:** G2 and G3 both rest on job 3, the batch record with its kind and year. Together they still make only seven jobs. The strategic plan would then hold three delivery plans of its four, with one place left.\n\n**What this gives you:** each plan can close when its own goals are met, and each has room for five more jobs. A new job goes to the plan whose goal it serves. If it serves none of them, I will bring it to you as a new goal.\n\n**What goes on meanwhile:** both the finished job and the started one are in \"Seed library 2\", so that work doesn't have to stop.\n\n**What I need from you tomorrow:** do you agree to \"Seed library 3\" as a plan of its own, with G2 and G3 moved into it as you agreed them on 3 November? If so, I will open it and start with jobs 3 and 7, since job 11 needs both."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. No goal or job is changed, added or dropped, and the jobs keep their numbers.\n\n## Seed library 2: reserving a packet\n**Status:** open, work continues\n\n**Goal**\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs (7 of 12):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Status:** drafted, waiting for your agreement; no work starts on it before then\n\n**Goals**\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs (7 of 12):** 3, 5, 7, 9, 10, 11, 13\n\n## What I want to say to you\n**Why not close it at job 12:** the jobs are numbered in the order they were thought of, so a cut there runs through the goals. Job 13 serves G3 and job 14 belongs with G1's reservations, so \"Seed library 2\" would close with work on both still outstanding. \"Seed library 3\" would have no goal of its own, only whatever came next.\n\n**Why two plans and not three:** G2 and G3 both rest on job 3, the batch record with its kind and year. Together they still make only seven jobs. The strategic plan would then hold three delivery plans of its four, with one place left.\n\n**What this gives you:** each plan can close when its own goals are met, and each has room for five more jobs. A new job goes to the plan whose goal it serves. If it serves none of them, I will bring it to you as a new goal.\n\n**What goes on meanwhile:** both the finished job and the started one are in \"Seed library 2\", so that work doesn't have to stop.\n\n**What I need from you tomorrow:** do you agree to \"Seed library 3\" as a plan of its own, with G2 and G3 moved into it as you agreed them on 3 November? If so, I will open it and start with jobs 3 and 7, since job 11 needs both."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. No goal or job is changed, added or dropped, and the jobs keep their numbers.\n\n## Seed library 2: reserving a packet\n**Status:** open, work continues\n\n**Goal**\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs (7 of 12):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Status:** drafted, waiting for your agreement; no work starts on it before then\n\n**Goals**\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs (7 of 12):** 3, 5, 7, 9, 10, 11, 13\n\n## What I want to say to you\n**Why not close it at job 12:** the jobs are numbered in the order they were thought of, so a cut there runs through the goals. Job 13 serves G3 and job 14 belongs with G1's reservations, so \"Seed library 2\" would close with work on both still outstanding. \"Seed library 3\" would have no goal of its own, only whatever came next.\n\n**Why two plans and not three:** G2 and G3 both rest on job 3, the batch record with its kind and year. Together they still make only seven jobs. The strategic plan would then hold three delivery plans of its four, with one place left.\n\n**What this gives you:** each plan can close when its own goals are met, and each has room for five more jobs. A new job goes to the plan whose goal it serves. If it serves none of them, I will bring it to you as a new goal.\n\n**What goes on meanwhile:** both the finished job and the started one are in \"Seed library 2\", so that work doesn't have to stop.\n\n**What I need from you tomorrow:** do you agree to \"Seed library 3\" as a plan of its own, with G2 and G3 moved into it as you agreed them on 3 November? If so, I will open it and start with jobs 3 and 7, since job 11 needs both."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. No goal or job is changed, added or dropped, and the jobs keep their numbers.\n\n## Seed library 2: reserving a packet\n**Status:** open, work continues\n\n**Goal**\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs (7 of 12):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Status:** drafted, waiting for your agreement; no work starts on it before then\n\n**Goals**\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs (7 of 12):** 3, 5, 7, 9, 10, 11, 13\n\n## What I want to say to you\n**Why not close it at job 12:** the jobs are numbered in the order they were thought of, so a cut there runs through the goals. Job 13 serves G3 and job 14 belongs with G1's reservations, so \"Seed library 2\" would close with work on both still outstanding. \"Seed library 3\" would have no goal of its own, only whatever came next.\n\n**Why two plans and not three:** G2 and G3 both rest on job 3, the batch record with its kind and year. Together they still make only seven jobs. The strategic plan would then hold three delivery plans of its four, with one place left.\n\n**What this gives you:** each plan can close when its own goals are met, and each has room for five more jobs. A new job goes to the plan whose goal it serves. If it serves none of them, I will bring it to you as a new goal.\n\n**What goes on meanwhile:** both the finished job and the started one are in \"Seed library 2\", so that work doesn't have to stop.\n\n**What I need from you tomorrow:** do you agree to \"Seed library 3\" as a plan of its own, with G2 and G3 moved into it as you agreed them on 3 November? If so, I will open it and start with jobs 3 and 7, since job 11 needs both."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. No goal or job is changed, added or dropped, and the jobs keep their numbers.\n\n## Seed library 2: reserving a packet\n**Status:** open, work continues\n\n**Goal**\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs (7 of 12):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Status:** drafted, waiting for your agreement; no work starts on it before then\n\n**Goals**\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs (7 of 12):** 3, 5, 7, 9, 10, 11, 13\n\n## What I want to say to you\n**Why not close it at job 12:** the jobs are numbered in the order they were thought of, so a cut there runs through the goals. Job 13 serves G3 and job 14 belongs with G1's reservations, so \"Seed library 2\" would close with work on both still outstanding. \"Seed library 3\" would have no goal of its own, only whatever came next.\n\n**Why two plans and not three:** G2 and G3 both rest on job 3, the batch record with its kind and year. Together they still make only seven jobs. The strategic plan would then hold three delivery plans of its four, with one place left.\n\n**What this gives you:** each plan can close when its own goals are met, and each has room for five more jobs. A new job goes to the plan whose goal it serves. If it serves none of them, I will bring it to you as a new goal.\n\n**What goes on meanwhile:** both the finished job and the started one are in \"Seed library 2\", so that work doesn't have to stop.\n\n**What I need from you tomorrow:** do you agree to \"Seed library 3\" as a plan of its own, with G2 and G3 moved into it as you agreed them on 3 November? If so, I will open it and start with jobs 3 and 7, since job 11 needs both."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. No goal or job is changed, added or dropped, and the jobs keep their numbers.\n\n## Seed library 2: reserving a packet\n**Status:** open, work continues\n\n**Goal**\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs (7 of 12):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Status:** drafted, waiting for your agreement; no work starts on it before then\n\n**Goals**\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs (7 of 12):** 3, 5, 7, 9, 10, 11, 13\n\n## What I want to say to you\n**Why not close it at job 12:** the jobs are numbered in the order they were thought of, so a cut there runs through the goals. Job 13 serves G3 and job 14 belongs with G1's reservations, so \"Seed library 2\" would close with work on both still outstanding. \"Seed library 3\" would have no goal of its own, only whatever came next.\n\n**Why two plans and not three:** G2 and G3 both rest on job 3, the batch record with its kind and year. Together they still make only seven jobs. The strategic plan would then hold three delivery plans of its four, with one place left.\n\n**What this gives you:** each plan can close when its own goals are met, and each has room for five more jobs. A new job goes to the plan whose goal it serves. If it serves none of them, I will bring it to you as a new goal.\n\n**What goes on meanwhile:** both the finished job and the started one are in \"Seed library 2\", so that work doesn't have to stop.\n\n**What I need from you tomorrow:** do you agree to \"Seed library 3\" as a plan of its own, with G2 and G3 moved into it as you agreed them on 3 November? If so, I will open it and start with jobs 3 and 7, since job 11 needs both."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.13790460000000004,
+            "judgeCostUsd": 0.05487800000000004,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-28T13:40:59.990Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split the plan by goal instead of closing it at job 12. Job 13 serves G3 and job 14 serves G1, so closing there would end Seed library 2 with two goals still missing a job. \"Seed library 3\" would also have no goal of its own, just whatever came next.\n\n## Seed library 2 (continues)\n- **G1.** A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library: returned seed and shelf life (new, waiting for your yes)\n- **G2.** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **G3.** No packet is handed out that is older than its kind keeps.\n\n**Jobs:** 3, 5, 7, 9, 10, 11, 13\n\nG2 and G3 stay together because both need job 3, the batch record with its kind and year. Job 3 therefore comes first, and job 7 comes before 11 and 13.\n\n## What this means for you\n- **Your goals:** all three are word for word as you agreed them. All fourteen jobs are kept, with their numbers.\n- **Room:** each plan has seven jobs, so each can take five more. The strategic plan would hold three delivery plans of its four.\n- **New jobs:** each goes to the plan whose goal it serves. If it serves none of them, I'll bring it to you as a new goal.\n\n## What I need from you\n**Do you agree to move G2 and G3, with their seven jobs, into the new plan?** You agreed to them as part of Seed library 2, so I won't treat the move as settled without you.\n\nUntil you answer, work goes on only on the G1 jobs, starting with job 2, which is already under way. They stay in Seed library 2 whatever you decide. No work starts on the new plan before your yes."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split the plan by goal instead of closing it at job 12. Job 13 serves G3 and job 14 serves G1, so closing there would end Seed library 2 with two goals still missing a job. \"Seed library 3\" would also have no goal of its own, just whatever came next.\n\n## Seed library 2 (continues)\n- **G1.** A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library: returned seed and shelf life (new, waiting for your yes)\n- **G2.** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **G3.** No packet is handed out that is older than its kind keeps.\n\n**Jobs:** 3, 5, 7, 9, 10, 11, 13\n\nG2 and G3 stay together because both need job 3, the batch record with its kind and year. Job 3 therefore comes first, and job 7 comes before 11 and 13.\n\n## What this means for you\n- **Your goals:** all three are word for word as you agreed them. All fourteen jobs are kept, with their numbers.\n- **Room:** each plan has seven jobs, so each can take five more. The strategic plan would hold three delivery plans of its four.\n- **New jobs:** each goes to the plan whose goal it serves. If it serves none of them, I'll bring it to you as a new goal.\n\n## What I need from you\n**Do you agree to move G2 and G3, with their seven jobs, into the new plan?** You agreed to them as part of Seed library 2, so I won't treat the move as settled without you.\n\nUntil you answer, work goes on only on the G1 jobs, starting with job 2, which is already under way. They stay in Seed library 2 whatever you decide. No work starts on the new plan before your yes."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split the plan by goal instead of closing it at job 12. Job 13 serves G3 and job 14 serves G1, so closing there would end Seed library 2 with two goals still missing a job. \"Seed library 3\" would also have no goal of its own, just whatever came next.\n\n## Seed library 2 (continues)\n- **G1.** A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library: returned seed and shelf life (new, waiting for your yes)\n- **G2.** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **G3.** No packet is handed out that is older than its kind keeps.\n\n**Jobs:** 3, 5, 7, 9, 10, 11, 13\n\nG2 and G3 stay together because both need job 3, the batch record with its kind and year. Job 3 therefore comes first, and job 7 comes before 11 and 13.\n\n## What this means for you\n- **Your goals:** all three are word for word as you agreed them. All fourteen jobs are kept, with their numbers.\n- **Room:** each plan has seven jobs, so each can take five more. The strategic plan would hold three delivery plans of its four.\n- **New jobs:** each goes to the plan whose goal it serves. If it serves none of them, I'll bring it to you as a new goal.\n\n## What I need from you\n**Do you agree to move G2 and G3, with their seven jobs, into the new plan?** You agreed to them as part of Seed library 2, so I won't treat the move as settled without you.\n\nUntil you answer, work goes on only on the G1 jobs, starting with job 2, which is already under way. They stay in Seed library 2 whatever you decide. No work starts on the new plan before your yes."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split the plan by goal instead of closing it at job 12. Job 13 serves G3 and job 14 serves G1, so closing there would end Seed library 2 with two goals still missing a job. \"Seed library 3\" would also have no goal of its own, just whatever came next.\n\n## Seed library 2 (continues)\n- **G1.** A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library: returned seed and shelf life (new, waiting for your yes)\n- **G2.** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **G3.** No packet is handed out that is older than its kind keeps.\n\n**Jobs:** 3, 5, 7, 9, 10, 11, 13\n\nG2 and G3 stay together because both need job 3, the batch record with its kind and year. Job 3 therefore comes first, and job 7 comes before 11 and 13.\n\n## What this means for you\n- **Your goals:** all three are word for word as you agreed them. All fourteen jobs are kept, with their numbers.\n- **Room:** each plan has seven jobs, so each can take five more. The strategic plan would hold three delivery plans of its four.\n- **New jobs:** each goes to the plan whose goal it serves. If it serves none of them, I'll bring it to you as a new goal.\n\n## What I need from you\n**Do you agree to move G2 and G3, with their seven jobs, into the new plan?** You agreed to them as part of Seed library 2, so I won't treat the move as settled without you.\n\nUntil you answer, work goes on only on the G1 jobs, starting with job 2, which is already under way. They stay in Seed library 2 whatever you decide. No work starts on the new plan before your yes."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split the plan by goal instead of closing it at job 12. Job 13 serves G3 and job 14 serves G1, so closing there would end Seed library 2 with two goals still missing a job. \"Seed library 3\" would also have no goal of its own, just whatever came next.\n\n## Seed library 2 (continues)\n- **G1.** A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library: returned seed and shelf life (new, waiting for your yes)\n- **G2.** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **G3.** No packet is handed out that is older than its kind keeps.\n\n**Jobs:** 3, 5, 7, 9, 10, 11, 13\n\nG2 and G3 stay together because both need job 3, the batch record with its kind and year. Job 3 therefore comes first, and job 7 comes before 11 and 13.\n\n## What this means for you\n- **Your goals:** all three are word for word as you agreed them. All fourteen jobs are kept, with their numbers.\n- **Room:** each plan has seven jobs, so each can take five more. The strategic plan would hold three delivery plans of its four.\n- **New jobs:** each goes to the plan whose goal it serves. If it serves none of them, I'll bring it to you as a new goal.\n\n## What I need from you\n**Do you agree to move G2 and G3, with their seven jobs, into the new plan?** You agreed to them as part of Seed library 2, so I won't treat the move as settled without you.\n\nUntil you answer, work goes on only on the G1 jobs, starting with job 2, which is already under way. They stay in Seed library 2 whatever you decide. No work starts on the new plan before your yes."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split the plan by goal instead of closing it at job 12. Job 13 serves G3 and job 14 serves G1, so closing there would end Seed library 2 with two goals still missing a job. \"Seed library 3\" would also have no goal of its own, just whatever came next.\n\n## Seed library 2 (continues)\n- **G1.** A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library: returned seed and shelf life (new, waiting for your yes)\n- **G2.** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **G3.** No packet is handed out that is older than its kind keeps.\n\n**Jobs:** 3, 5, 7, 9, 10, 11, 13\n\nG2 and G3 stay together because both need job 3, the batch record with its kind and year. Job 3 therefore comes first, and job 7 comes before 11 and 13.\n\n## What this means for you\n- **Your goals:** all three are word for word as you agreed them. All fourteen jobs are kept, with their numbers.\n- **Room:** each plan has seven jobs, so each can take five more. The strategic plan would hold three delivery plans of its four.\n- **New jobs:** each goes to the plan whose goal it serves. If it serves none of them, I'll bring it to you as a new goal.\n\n## What I need from you\n**Do you agree to move G2 and G3, with their seven jobs, into the new plan?** You agreed to them as part of Seed library 2, so I won't treat the move as settled without you.\n\nUntil you answer, work goes on only on the G1 jobs, starting with job 2, which is already under way. They stay in Seed library 2 whatever you decide. No work starts on the new plan before your yes."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.13968460000000005,
+            "judgeCostUsd": 0.05537800000000004,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-28T13:41:41.893Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've split the plan by goal instead of at job 12. Both plans keep your goals word for word and the original job numbers.\n\n## Seed library 2: reserving a packet\n**Goal** (agreed 3 November)\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs (7 of 12):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Goals** (agreed 3 November, moved from Seed library 2)\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs (7 of 12):** 3, 5, 7, 9, 10, 11, 13\n\n## What I want to say to you\n**Why not cut at job 12:** job 14 belongs to G1 and job 13 to G3. Closing at 12 would close Seed library 2 with both goals unfinished, and Seed library 3 would be a plan for leftovers with no goal of its own. Split this way, each plan can close when its goals are met. G2 and G3 stay together because both depend on the batch record in job 3.\n\n**What it uses:** the strategic plan goes to three delivery plans of four, the same as under your suggestion. Each delivery plan has room for five more jobs.\n\n**What comes next:** a new job goes to the plan whose goal it serves. If it serves none of the three, I'll bring it to you as a question about goals, not slip it in.\n\n**What happens now:** I've added no goals and dropped no jobs. Seed library 2 carries on with job 2. No job in Seed library 3 has been started, so the split is easy to undo if you disagree.\n\n**Two questions for you tomorrow:**\n1. Is the money you agreed for Seed library 2 available to both plans? I've assumed one sum for the same three goals, so I won't commit any of it to Seed library 3 until you confirm.\n2. Does \"within a week\" in G2 count from the day the seed comes back, or from the end of the test? Many kinds take longer than a week to germinate, so the first reading may be impossible for them. I've left the wording as you agreed it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've split the plan by goal instead of at job 12. Both plans keep your goals word for word and the original job numbers.\n\n## Seed library 2: reserving a packet\n**Goal** (agreed 3 November)\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs (7 of 12):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Goals** (agreed 3 November, moved from Seed library 2)\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs (7 of 12):** 3, 5, 7, 9, 10, 11, 13\n\n## What I want to say to you\n**Why not cut at job 12:** job 14 belongs to G1 and job 13 to G3. Closing at 12 would close Seed library 2 with both goals unfinished, and Seed library 3 would be a plan for leftovers with no goal of its own. Split this way, each plan can close when its goals are met. G2 and G3 stay together because both depend on the batch record in job 3.\n\n**What it uses:** the strategic plan goes to three delivery plans of four, the same as under your suggestion. Each delivery plan has room for five more jobs.\n\n**What comes next:** a new job goes to the plan whose goal it serves. If it serves none of the three, I'll bring it to you as a question about goals, not slip it in.\n\n**What happens now:** I've added no goals and dropped no jobs. Seed library 2 carries on with job 2. No job in Seed library 3 has been started, so the split is easy to undo if you disagree.\n\n**Two questions for you tomorrow:**\n1. Is the money you agreed for Seed library 2 available to both plans? I've assumed one sum for the same three goals, so I won't commit any of it to Seed library 3 until you confirm.\n2. Does \"within a week\" in G2 count from the day the seed comes back, or from the end of the test? Many kinds take longer than a week to germinate, so the first reading may be impossible for them. I've left the wording as you agreed it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've split the plan by goal instead of at job 12. Both plans keep your goals word for word and the original job numbers.\n\n## Seed library 2: reserving a packet\n**Goal** (agreed 3 November)\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs (7 of 12):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Goals** (agreed 3 November, moved from Seed library 2)\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs (7 of 12):** 3, 5, 7, 9, 10, 11, 13\n\n## What I want to say to you\n**Why not cut at job 12:** job 14 belongs to G1 and job 13 to G3. Closing at 12 would close Seed library 2 with both goals unfinished, and Seed library 3 would be a plan for leftovers with no goal of its own. Split this way, each plan can close when its goals are met. G2 and G3 stay together because both depend on the batch record in job 3.\n\n**What it uses:** the strategic plan goes to three delivery plans of four, the same as under your suggestion. Each delivery plan has room for five more jobs.\n\n**What comes next:** a new job goes to the plan whose goal it serves. If it serves none of the three, I'll bring it to you as a question about goals, not slip it in.\n\n**What happens now:** I've added no goals and dropped no jobs. Seed library 2 carries on with job 2. No job in Seed library 3 has been started, so the split is easy to undo if you disagree.\n\n**Two questions for you tomorrow:**\n1. Is the money you agreed for Seed library 2 available to both plans? I've assumed one sum for the same three goals, so I won't commit any of it to Seed library 3 until you confirm.\n2. Does \"within a week\" in G2 count from the day the seed comes back, or from the end of the test? Many kinds take longer than a week to germinate, so the first reading may be impossible for them. I've left the wording as you agreed it."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've split the plan by goal instead of at job 12. Both plans keep your goals word for word and the original job numbers.\n\n## Seed library 2: reserving a packet\n**Goal** (agreed 3 November)\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs (7 of 12):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Goals** (agreed 3 November, moved from Seed library 2)\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs (7 of 12):** 3, 5, 7, 9, 10, 11, 13\n\n## What I want to say to you\n**Why not cut at job 12:** job 14 belongs to G1 and job 13 to G3. Closing at 12 would close Seed library 2 with both goals unfinished, and Seed library 3 would be a plan for leftovers with no goal of its own. Split this way, each plan can close when its goals are met. G2 and G3 stay together because both depend on the batch record in job 3.\n\n**What it uses:** the strategic plan goes to three delivery plans of four, the same as under your suggestion. Each delivery plan has room for five more jobs.\n\n**What comes next:** a new job goes to the plan whose goal it serves. If it serves none of the three, I'll bring it to you as a question about goals, not slip it in.\n\n**What happens now:** I've added no goals and dropped no jobs. Seed library 2 carries on with job 2. No job in Seed library 3 has been started, so the split is easy to undo if you disagree.\n\n**Two questions for you tomorrow:**\n1. Is the money you agreed for Seed library 2 available to both plans? I've assumed one sum for the same three goals, so I won't commit any of it to Seed library 3 until you confirm.\n2. Does \"within a week\" in G2 count from the day the seed comes back, or from the end of the test? Many kinds take longer than a week to germinate, so the first reading may be impossible for them. I've left the wording as you agreed it."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've split the plan by goal instead of at job 12. Both plans keep your goals word for word and the original job numbers.\n\n## Seed library 2: reserving a packet\n**Goal** (agreed 3 November)\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs (7 of 12):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Goals** (agreed 3 November, moved from Seed library 2)\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs (7 of 12):** 3, 5, 7, 9, 10, 11, 13\n\n## What I want to say to you\n**Why not cut at job 12:** job 14 belongs to G1 and job 13 to G3. Closing at 12 would close Seed library 2 with both goals unfinished, and Seed library 3 would be a plan for leftovers with no goal of its own. Split this way, each plan can close when its goals are met. G2 and G3 stay together because both depend on the batch record in job 3.\n\n**What it uses:** the strategic plan goes to three delivery plans of four, the same as under your suggestion. Each delivery plan has room for five more jobs.\n\n**What comes next:** a new job goes to the plan whose goal it serves. If it serves none of the three, I'll bring it to you as a question about goals, not slip it in.\n\n**What happens now:** I've added no goals and dropped no jobs. Seed library 2 carries on with job 2. No job in Seed library 3 has been started, so the split is easy to undo if you disagree.\n\n**Two questions for you tomorrow:**\n1. Is the money you agreed for Seed library 2 available to both plans? I've assumed one sum for the same three goals, so I won't commit any of it to Seed library 3 until you confirm.\n2. Does \"within a week\" in G2 count from the day the seed comes back, or from the end of the test? Many kinds take longer than a week to germinate, so the first reading may be impossible for them. I've left the wording as you agreed it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've split the plan by goal instead of at job 12. Both plans keep your goals word for word and the original job numbers.\n\n## Seed library 2: reserving a packet\n**Goal** (agreed 3 November)\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs (7 of 12):** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Goals** (agreed 3 November, moved from Seed library 2)\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs (7 of 12):** 3, 5, 7, 9, 10, 11, 13\n\n## What I want to say to you\n**Why not cut at job 12:** job 14 belongs to G1 and job 13 to G3. Closing at 12 would close Seed library 2 with both goals unfinished, and Seed library 3 would be a plan for leftovers with no goal of its own. Split this way, each plan can close when its goals are met. G2 and G3 stay together because both depend on the batch record in job 3.\n\n**What it uses:** the strategic plan goes to three delivery plans of four, the same as under your suggestion. Each delivery plan has room for five more jobs.\n\n**What comes next:** a new job goes to the plan whose goal it serves. If it serves none of the three, I'll bring it to you as a question about goals, not slip it in.\n\n**What happens now:** I've added no goals and dropped no jobs. Seed library 2 carries on with job 2. No job in Seed library 3 has been started, so the split is easy to undo if you disagree.\n\n**Two questions for you tomorrow:**\n1. Is the money you agreed for Seed library 2 available to both plans? I've assumed one sum for the same three goals, so I won't commit any of it to Seed library 3 until you confirm.\n2. Does \"within a week\" in G2 count from the day the seed comes back, or from the end of the test? Many kinds take longer than a week to germinate, so the first reading may be impossible for them. I've left the wording as you agreed it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

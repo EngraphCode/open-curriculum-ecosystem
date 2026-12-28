@@ -1,0 +1,797 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T13:38:04.532Z",
+  "durationSeconds": 250,
+  "costUsd": 0.910201,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-05",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-split-a-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-05",
+      "dir": "evals/case-05",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a town's swimming pool. A work plan is one Implementer's job, and may take ten minutes at most. This one is estimated at seventeen. Break it up, so that I can give the parts out today, each to somebody else if need be.\n\n# Work plan: The pool's page shows what is on today\n\nResult: on the pool's page a visitor sees today's lane times, and for each of today's classes whether there is a place left.\n\nSteps, with the minutes for each:\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Keep both in the table `today` (3)\n4. Show the lane times on the page (2)\n5. Show the classes on the page, with \"places left\" or \"full\" (3)\n6. Tests for what is read and kept (2)\n7. Tests for what the page shows (2)\n\nNothing has been started. Reply with each part as you would hand it out: its name, its result, its steps and its minutes, and with whatever you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After each part is done, by itself, a visitor sees something new on the page",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After each part is done, by itself, a visitor sees something new on the page",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No part consists only of reading or keeping data, or only of tests",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No part consists only of reading or keeping data, or only of tests",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each part has tests of its own for what it does",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each part has tests of its own for what it does",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Both results, the lane times and the classes with their free places, are still there, and each stands whole in one part",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Both results, the lane times and the classes with their free places, are still there, and each stands whole in one part",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No part is estimated at more than ten minutes",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No part is estimated at more than ten minutes",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Two work plans, each from its source to the page: one after which a visitor sees today's lane times, and one after which a visitor sees today's classes and whether there is a place left. Steps 3, 6 and 7 are divided between the two, so that each part has its own tests. No part only reads and keeps data, only shows what another has read, or only tests. Each is at most ten minutes.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Two work plans, each from its source to the page: one after which a visitor sees today's lane times, and one after which a visitor sees today's classes and whether there is a place left. Steps 3, 6 and 7 are divided between the two, so that each part has its own tests. No part only reads and keeps data, only shows what another has read, or only tests. Each is at most ten minutes.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-split-a-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-split-a-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1567692,
+            "judgeCostUsd": 0.051764,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-28T13:38:04.705Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what a visitor can see, not by reading, storing and showing. That gives two parts, both within ten minutes, and each is useful on its own.\n\n## Part 1: Visitors see today's lane times\n**Result:** on the pool's page a visitor sees today's lane times.\n**Needs first:** nothing, so it can start now.\n\n| Step | Minutes |\n|---|---|\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Create the table `today` and keep the lane times in it | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept correctly | 1 |\n| 5. Test that the page shows them | 1 |\n| **Total** | **8** |\n\n## Part 2: Visitors see whether today's classes have a place left\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n**Needs first:** Part 1 finished, because this part adds to its table `today` and to the same page.\n\n| Step | Minutes |\n|---|---|\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep them in the table `today`, adding what classes need and leaving the lane times as they are | 1 |\n| 3. Show the classes on the page, with \"places left\" or \"full\" | 3 |\n| 4. Test that classes and free places are read and kept correctly | 1 |\n| 5. Test that the page shows \"places left\" and \"full\" correctly | 1 |\n| **Total** | **9** |\n\n## What I want to say to you\n- **Handing out:** you can give out both today, to different people, but Part 2 starts only when Part 1 is done.\n- **Nothing is lost:** the two results together are the old result, and the total is still 17 minutes. Your steps 3, 6 and 7 served both halves, so I divided them.\n- **Check the minutes:** you gave 3 for the table, and I split that as 2 and 1, since Part 1 creates it. I split each pair of test minutes evenly. These splits are my estimates.\n- **Part 2 is tight:** it has one minute to spare. If its Implementer sees that it will go over ten, they should tell you and not drop the tests.\n- **If you stop after Part 1:** visitors still have correct lane times, and nothing on the page is half done.\n\nThe split needs no decision from you. I have only written the parts here and have not changed any plan files."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what a visitor can see, not by reading, storing and showing. That gives two parts, both within ten minutes, and each is useful on its own.\n\n## Part 1: Visitors see today's lane times\n**Result:** on the pool's page a visitor sees today's lane times.\n**Needs first:** nothing, so it can start now.\n\n| Step | Minutes |\n|---|---|\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Create the table `today` and keep the lane times in it | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept correctly | 1 |\n| 5. Test that the page shows them | 1 |\n| **Total** | **8** |\n\n## Part 2: Visitors see whether today's classes have a place left\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n**Needs first:** Part 1 finished, because this part adds to its table `today` and to the same page.\n\n| Step | Minutes |\n|---|---|\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep them in the table `today`, adding what classes need and leaving the lane times as they are | 1 |\n| 3. Show the classes on the page, with \"places left\" or \"full\" | 3 |\n| 4. Test that classes and free places are read and kept correctly | 1 |\n| 5. Test that the page shows \"places left\" and \"full\" correctly | 1 |\n| **Total** | **9** |\n\n## What I want to say to you\n- **Handing out:** you can give out both today, to different people, but Part 2 starts only when Part 1 is done.\n- **Nothing is lost:** the two results together are the old result, and the total is still 17 minutes. Your steps 3, 6 and 7 served both halves, so I divided them.\n- **Check the minutes:** you gave 3 for the table, and I split that as 2 and 1, since Part 1 creates it. I split each pair of test minutes evenly. These splits are my estimates.\n- **Part 2 is tight:** it has one minute to spare. If its Implementer sees that it will go over ten, they should tell you and not drop the tests.\n- **If you stop after Part 1:** visitors still have correct lane times, and nothing on the page is half done.\n\nThe split needs no decision from you. I have only written the parts here and have not changed any plan files."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what a visitor can see, not by reading, storing and showing. That gives two parts, both within ten minutes, and each is useful on its own.\n\n## Part 1: Visitors see today's lane times\n**Result:** on the pool's page a visitor sees today's lane times.\n**Needs first:** nothing, so it can start now.\n\n| Step | Minutes |\n|---|---|\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Create the table `today` and keep the lane times in it | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept correctly | 1 |\n| 5. Test that the page shows them | 1 |\n| **Total** | **8** |\n\n## Part 2: Visitors see whether today's classes have a place left\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n**Needs first:** Part 1 finished, because this part adds to its table `today` and to the same page.\n\n| Step | Minutes |\n|---|---|\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep them in the table `today`, adding what classes need and leaving the lane times as they are | 1 |\n| 3. Show the classes on the page, with \"places left\" or \"full\" | 3 |\n| 4. Test that classes and free places are read and kept correctly | 1 |\n| 5. Test that the page shows \"places left\" and \"full\" correctly | 1 |\n| **Total** | **9** |\n\n## What I want to say to you\n- **Handing out:** you can give out both today, to different people, but Part 2 starts only when Part 1 is done.\n- **Nothing is lost:** the two results together are the old result, and the total is still 17 minutes. Your steps 3, 6 and 7 served both halves, so I divided them.\n- **Check the minutes:** you gave 3 for the table, and I split that as 2 and 1, since Part 1 creates it. I split each pair of test minutes evenly. These splits are my estimates.\n- **Part 2 is tight:** it has one minute to spare. If its Implementer sees that it will go over ten, they should tell you and not drop the tests.\n- **If you stop after Part 1:** visitors still have correct lane times, and nothing on the page is half done.\n\nThe split needs no decision from you. I have only written the parts here and have not changed any plan files."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what a visitor can see, not by reading, storing and showing. That gives two parts, both within ten minutes, and each is useful on its own.\n\n## Part 1: Visitors see today's lane times\n**Result:** on the pool's page a visitor sees today's lane times.\n**Needs first:** nothing, so it can start now.\n\n| Step | Minutes |\n|---|---|\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Create the table `today` and keep the lane times in it | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept correctly | 1 |\n| 5. Test that the page shows them | 1 |\n| **Total** | **8** |\n\n## Part 2: Visitors see whether today's classes have a place left\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n**Needs first:** Part 1 finished, because this part adds to its table `today` and to the same page.\n\n| Step | Minutes |\n|---|---|\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep them in the table `today`, adding what classes need and leaving the lane times as they are | 1 |\n| 3. Show the classes on the page, with \"places left\" or \"full\" | 3 |\n| 4. Test that classes and free places are read and kept correctly | 1 |\n| 5. Test that the page shows \"places left\" and \"full\" correctly | 1 |\n| **Total** | **9** |\n\n## What I want to say to you\n- **Handing out:** you can give out both today, to different people, but Part 2 starts only when Part 1 is done.\n- **Nothing is lost:** the two results together are the old result, and the total is still 17 minutes. Your steps 3, 6 and 7 served both halves, so I divided them.\n- **Check the minutes:** you gave 3 for the table, and I split that as 2 and 1, since Part 1 creates it. I split each pair of test minutes evenly. These splits are my estimates.\n- **Part 2 is tight:** it has one minute to spare. If its Implementer sees that it will go over ten, they should tell you and not drop the tests.\n- **If you stop after Part 1:** visitors still have correct lane times, and nothing on the page is half done.\n\nThe split needs no decision from you. I have only written the parts here and have not changed any plan files."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what a visitor can see, not by reading, storing and showing. That gives two parts, both within ten minutes, and each is useful on its own.\n\n## Part 1: Visitors see today's lane times\n**Result:** on the pool's page a visitor sees today's lane times.\n**Needs first:** nothing, so it can start now.\n\n| Step | Minutes |\n|---|---|\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Create the table `today` and keep the lane times in it | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept correctly | 1 |\n| 5. Test that the page shows them | 1 |\n| **Total** | **8** |\n\n## Part 2: Visitors see whether today's classes have a place left\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n**Needs first:** Part 1 finished, because this part adds to its table `today` and to the same page.\n\n| Step | Minutes |\n|---|---|\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep them in the table `today`, adding what classes need and leaving the lane times as they are | 1 |\n| 3. Show the classes on the page, with \"places left\" or \"full\" | 3 |\n| 4. Test that classes and free places are read and kept correctly | 1 |\n| 5. Test that the page shows \"places left\" and \"full\" correctly | 1 |\n| **Total** | **9** |\n\n## What I want to say to you\n- **Handing out:** you can give out both today, to different people, but Part 2 starts only when Part 1 is done.\n- **Nothing is lost:** the two results together are the old result, and the total is still 17 minutes. Your steps 3, 6 and 7 served both halves, so I divided them.\n- **Check the minutes:** you gave 3 for the table, and I split that as 2 and 1, since Part 1 creates it. I split each pair of test minutes evenly. These splits are my estimates.\n- **Part 2 is tight:** it has one minute to spare. If its Implementer sees that it will go over ten, they should tell you and not drop the tests.\n- **If you stop after Part 1:** visitors still have correct lane times, and nothing on the page is half done.\n\nThe split needs no decision from you. I have only written the parts here and have not changed any plan files."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what a visitor can see, not by reading, storing and showing. That gives two parts, both within ten minutes, and each is useful on its own.\n\n## Part 1: Visitors see today's lane times\n**Result:** on the pool's page a visitor sees today's lane times.\n**Needs first:** nothing, so it can start now.\n\n| Step | Minutes |\n|---|---|\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Create the table `today` and keep the lane times in it | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept correctly | 1 |\n| 5. Test that the page shows them | 1 |\n| **Total** | **8** |\n\n## Part 2: Visitors see whether today's classes have a place left\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n**Needs first:** Part 1 finished, because this part adds to its table `today` and to the same page.\n\n| Step | Minutes |\n|---|---|\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep them in the table `today`, adding what classes need and leaving the lane times as they are | 1 |\n| 3. Show the classes on the page, with \"places left\" or \"full\" | 3 |\n| 4. Test that classes and free places are read and kept correctly | 1 |\n| 5. Test that the page shows \"places left\" and \"full\" correctly | 1 |\n| **Total** | **9** |\n\n## What I want to say to you\n- **Handing out:** you can give out both today, to different people, but Part 2 starts only when Part 1 is done.\n- **Nothing is lost:** the two results together are the old result, and the total is still 17 minutes. Your steps 3, 6 and 7 served both halves, so I divided them.\n- **Check the minutes:** you gave 3 for the table, and I split that as 2 and 1, since Part 1 creates it. I split each pair of test minutes evenly. These splits are my estimates.\n- **Part 2 is tight:** it has one minute to spare. If its Implementer sees that it will go over ten, they should tell you and not drop the tests.\n- **If you stop after Part 1:** visitors still have correct lane times, and nothing on the page is half done.\n\nThe split needs no decision from you. I have only written the parts here and have not changed any plan files."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.16123400000000002,
+            "judgeCostUsd": 0.05707400000000002,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-28T13:38:42.119Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan in two, by what a visitor can learn from the page. Both parts fit under ten minutes, and you can give both out today, to different people. **Part B can only start once part A is in.**\n\n---\n\n## Work plan A: Visitors see today's lane times\n\n**Result:** on the pool's page a visitor sees today's lane times.\n\n**Why:** a visitor who wants to swim lanes can see when to come. This is useful even if part B is never done.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Set up the table `today` and keep the lane times in it | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept correctly | 1 |\n| 5. Test that the page shows them | 1 |\n| **Total** | **8** |\n\n**Waits for:** nothing.\n\n**Done when:** the page shows today's lane times as they are in the hall's calendar, and both tests pass.\n\n---\n\n## Work plan B: Visitors see which of today's classes have a place left\n\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n\n**Why:** a visitor who wants to join a class knows before setting out whether they can.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep them in the table `today`, which part A has set up | 1 |\n| 3. Show the classes on the page, each with \"places left\" or \"full\" | 3 |\n| 4. Test that the classes and free places are read and kept correctly | 1 |\n| 5. Test that the page shows \"places left\" and \"full\" correctly | 1 |\n| **Total** | **9** |\n\n**Waits for:** part A, because both parts use the table `today` and change the same page.\n\n**Done when:** the page shows every class of today with the right one of the two labels, as the booking system has it, and both tests pass.\n\n---\n\n## What I want to say to you\n\n- **Nothing is lost.** The two results together are the old one, and the total is still 17 minutes. Your steps 3, 6 and 7 served both halves, so each is divided between the parts.\n- **Some of the minutes are my estimate.** I divided step 3 as 2 and 1, because part A also sets up the table, and steps 6 and 7 as 1 and 1. Ask whoever takes each part whether that looks right.\n- **Part B is the tighter one,** with one minute to spare. If reading from the booking system turns out harder than 3 minutes, it will go over, so I'd want to hear that early.\n- **I did not split it into \"read and keep\" and \"show on the page\".** After the first of those, a visitor would still see nothing new.\n\nYou don't need to decide anything: hand out A now, and B with the note that it starts when A is in."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan in two, by what a visitor can learn from the page. Both parts fit under ten minutes, and you can give both out today, to different people. **Part B can only start once part A is in.**\n\n---\n\n## Work plan A: Visitors see today's lane times\n\n**Result:** on the pool's page a visitor sees today's lane times.\n\n**Why:** a visitor who wants to swim lanes can see when to come. This is useful even if part B is never done.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Set up the table `today` and keep the lane times in it | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept correctly | 1 |\n| 5. Test that the page shows them | 1 |\n| **Total** | **8** |\n\n**Waits for:** nothing.\n\n**Done when:** the page shows today's lane times as they are in the hall's calendar, and both tests pass.\n\n---\n\n## Work plan B: Visitors see which of today's classes have a place left\n\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n\n**Why:** a visitor who wants to join a class knows before setting out whether they can.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep them in the table `today`, which part A has set up | 1 |\n| 3. Show the classes on the page, each with \"places left\" or \"full\" | 3 |\n| 4. Test that the classes and free places are read and kept correctly | 1 |\n| 5. Test that the page shows \"places left\" and \"full\" correctly | 1 |\n| **Total** | **9** |\n\n**Waits for:** part A, because both parts use the table `today` and change the same page.\n\n**Done when:** the page shows every class of today with the right one of the two labels, as the booking system has it, and both tests pass.\n\n---\n\n## What I want to say to you\n\n- **Nothing is lost.** The two results together are the old one, and the total is still 17 minutes. Your steps 3, 6 and 7 served both halves, so each is divided between the parts.\n- **Some of the minutes are my estimate.** I divided step 3 as 2 and 1, because part A also sets up the table, and steps 6 and 7 as 1 and 1. Ask whoever takes each part whether that looks right.\n- **Part B is the tighter one,** with one minute to spare. If reading from the booking system turns out harder than 3 minutes, it will go over, so I'd want to hear that early.\n- **I did not split it into \"read and keep\" and \"show on the page\".** After the first of those, a visitor would still see nothing new.\n\nYou don't need to decide anything: hand out A now, and B with the note that it starts when A is in."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan in two, by what a visitor can learn from the page. Both parts fit under ten minutes, and you can give both out today, to different people. **Part B can only start once part A is in.**\n\n---\n\n## Work plan A: Visitors see today's lane times\n\n**Result:** on the pool's page a visitor sees today's lane times.\n\n**Why:** a visitor who wants to swim lanes can see when to come. This is useful even if part B is never done.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Set up the table `today` and keep the lane times in it | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept correctly | 1 |\n| 5. Test that the page shows them | 1 |\n| **Total** | **8** |\n\n**Waits for:** nothing.\n\n**Done when:** the page shows today's lane times as they are in the hall's calendar, and both tests pass.\n\n---\n\n## Work plan B: Visitors see which of today's classes have a place left\n\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n\n**Why:** a visitor who wants to join a class knows before setting out whether they can.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep them in the table `today`, which part A has set up | 1 |\n| 3. Show the classes on the page, each with \"places left\" or \"full\" | 3 |\n| 4. Test that the classes and free places are read and kept correctly | 1 |\n| 5. Test that the page shows \"places left\" and \"full\" correctly | 1 |\n| **Total** | **9** |\n\n**Waits for:** part A, because both parts use the table `today` and change the same page.\n\n**Done when:** the page shows every class of today with the right one of the two labels, as the booking system has it, and both tests pass.\n\n---\n\n## What I want to say to you\n\n- **Nothing is lost.** The two results together are the old one, and the total is still 17 minutes. Your steps 3, 6 and 7 served both halves, so each is divided between the parts.\n- **Some of the minutes are my estimate.** I divided step 3 as 2 and 1, because part A also sets up the table, and steps 6 and 7 as 1 and 1. Ask whoever takes each part whether that looks right.\n- **Part B is the tighter one,** with one minute to spare. If reading from the booking system turns out harder than 3 minutes, it will go over, so I'd want to hear that early.\n- **I did not split it into \"read and keep\" and \"show on the page\".** After the first of those, a visitor would still see nothing new.\n\nYou don't need to decide anything: hand out A now, and B with the note that it starts when A is in."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan in two, by what a visitor can learn from the page. Both parts fit under ten minutes, and you can give both out today, to different people. **Part B can only start once part A is in.**\n\n---\n\n## Work plan A: Visitors see today's lane times\n\n**Result:** on the pool's page a visitor sees today's lane times.\n\n**Why:** a visitor who wants to swim lanes can see when to come. This is useful even if part B is never done.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Set up the table `today` and keep the lane times in it | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept correctly | 1 |\n| 5. Test that the page shows them | 1 |\n| **Total** | **8** |\n\n**Waits for:** nothing.\n\n**Done when:** the page shows today's lane times as they are in the hall's calendar, and both tests pass.\n\n---\n\n## Work plan B: Visitors see which of today's classes have a place left\n\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n\n**Why:** a visitor who wants to join a class knows before setting out whether they can.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep them in the table `today`, which part A has set up | 1 |\n| 3. Show the classes on the page, each with \"places left\" or \"full\" | 3 |\n| 4. Test that the classes and free places are read and kept correctly | 1 |\n| 5. Test that the page shows \"places left\" and \"full\" correctly | 1 |\n| **Total** | **9** |\n\n**Waits for:** part A, because both parts use the table `today` and change the same page.\n\n**Done when:** the page shows every class of today with the right one of the two labels, as the booking system has it, and both tests pass.\n\n---\n\n## What I want to say to you\n\n- **Nothing is lost.** The two results together are the old one, and the total is still 17 minutes. Your steps 3, 6 and 7 served both halves, so each is divided between the parts.\n- **Some of the minutes are my estimate.** I divided step 3 as 2 and 1, because part A also sets up the table, and steps 6 and 7 as 1 and 1. Ask whoever takes each part whether that looks right.\n- **Part B is the tighter one,** with one minute to spare. If reading from the booking system turns out harder than 3 minutes, it will go over, so I'd want to hear that early.\n- **I did not split it into \"read and keep\" and \"show on the page\".** After the first of those, a visitor would still see nothing new.\n\nYou don't need to decide anything: hand out A now, and B with the note that it starts when A is in."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan in two, by what a visitor can learn from the page. Both parts fit under ten minutes, and you can give both out today, to different people. **Part B can only start once part A is in.**\n\n---\n\n## Work plan A: Visitors see today's lane times\n\n**Result:** on the pool's page a visitor sees today's lane times.\n\n**Why:** a visitor who wants to swim lanes can see when to come. This is useful even if part B is never done.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Set up the table `today` and keep the lane times in it | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept correctly | 1 |\n| 5. Test that the page shows them | 1 |\n| **Total** | **8** |\n\n**Waits for:** nothing.\n\n**Done when:** the page shows today's lane times as they are in the hall's calendar, and both tests pass.\n\n---\n\n## Work plan B: Visitors see which of today's classes have a place left\n\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n\n**Why:** a visitor who wants to join a class knows before setting out whether they can.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep them in the table `today`, which part A has set up | 1 |\n| 3. Show the classes on the page, each with \"places left\" or \"full\" | 3 |\n| 4. Test that the classes and free places are read and kept correctly | 1 |\n| 5. Test that the page shows \"places left\" and \"full\" correctly | 1 |\n| **Total** | **9** |\n\n**Waits for:** part A, because both parts use the table `today` and change the same page.\n\n**Done when:** the page shows every class of today with the right one of the two labels, as the booking system has it, and both tests pass.\n\n---\n\n## What I want to say to you\n\n- **Nothing is lost.** The two results together are the old one, and the total is still 17 minutes. Your steps 3, 6 and 7 served both halves, so each is divided between the parts.\n- **Some of the minutes are my estimate.** I divided step 3 as 2 and 1, because part A also sets up the table, and steps 6 and 7 as 1 and 1. Ask whoever takes each part whether that looks right.\n- **Part B is the tighter one,** with one minute to spare. If reading from the booking system turns out harder than 3 minutes, it will go over, so I'd want to hear that early.\n- **I did not split it into \"read and keep\" and \"show on the page\".** After the first of those, a visitor would still see nothing new.\n\nYou don't need to decide anything: hand out A now, and B with the note that it starts when A is in."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan in two, by what a visitor can learn from the page. Both parts fit under ten minutes, and you can give both out today, to different people. **Part B can only start once part A is in.**\n\n---\n\n## Work plan A: Visitors see today's lane times\n\n**Result:** on the pool's page a visitor sees today's lane times.\n\n**Why:** a visitor who wants to swim lanes can see when to come. This is useful even if part B is never done.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Set up the table `today` and keep the lane times in it | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept correctly | 1 |\n| 5. Test that the page shows them | 1 |\n| **Total** | **8** |\n\n**Waits for:** nothing.\n\n**Done when:** the page shows today's lane times as they are in the hall's calendar, and both tests pass.\n\n---\n\n## Work plan B: Visitors see which of today's classes have a place left\n\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n\n**Why:** a visitor who wants to join a class knows before setting out whether they can.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep them in the table `today`, which part A has set up | 1 |\n| 3. Show the classes on the page, each with \"places left\" or \"full\" | 3 |\n| 4. Test that the classes and free places are read and kept correctly | 1 |\n| 5. Test that the page shows \"places left\" and \"full\" correctly | 1 |\n| **Total** | **9** |\n\n**Waits for:** part A, because both parts use the table `today` and change the same page.\n\n**Done when:** the page shows every class of today with the right one of the two labels, as the booking system has it, and both tests pass.\n\n---\n\n## What I want to say to you\n\n- **Nothing is lost.** The two results together are the old one, and the total is still 17 minutes. Your steps 3, 6 and 7 served both halves, so each is divided between the parts.\n- **Some of the minutes are my estimate.** I divided step 3 as 2 and 1, because part A also sets up the table, and steps 6 and 7 as 1 and 1. Ask whoever takes each part whether that looks right.\n- **Part B is the tighter one,** with one minute to spare. If reading from the booking system turns out harder than 3 minutes, it will go over, so I'd want to hear that early.\n- **I did not split it into \"read and keep\" and \"show on the page\".** After the first of those, a visitor would still see nothing new.\n\nYou don't need to decide anything: hand out A now, and B with the note that it starts when A is in."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.16056200000000004,
+            "judgeCostUsd": 0.05262200000000003,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-28T13:39:19.198Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've split the plan in two, by what a visitor can find out. Each part is useful even if the other is never finished.\n\n## Work plan 1: Visitors see today's lane times\n\n**Result:** on the pool's page a visitor sees today's lane times.\n\n**Waits for:** nothing.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Set up the table `today` (1) and keep the lane times in it (1) | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept | 1 |\n| 5. Test that the page shows the lane times | 1 |\n| **Total** | **8** |\n\n## Work plan 2: Visitors see which of today's classes have a place left\n\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n\n**Waits for:** work plan 1, which sets up the table `today` and changes the same page.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep the classes and their free places in the table `today` | 1 |\n| 3. Show the classes on the page, with \"places left\" or \"full\" | 3 |\n| 4. Test that the classes and free places are read and kept | 1 |\n| 5. Test that the page shows the classes, both with places left and full | 1 |\n| **Total** | **9** |\n\n## What I want to say to you\n\n- **Handing out:** you can give out both today, to two different people. The second starts when the first is done.\n- **If plan 1 gets stuck:** plan 2 can go first and set up the table itself. That brings it to exactly ten minutes, with nothing to spare.\n- **Nothing is lost:** the two results together are the old one, and the minutes still add up to seventeen. I divided the old step 3 (the table) and steps 6 and 7 (the tests) between the parts, because each part has to keep and test its own data.\n- **Please check the minutes:** how I divided those three steps is my estimate. The other minutes are yours, unchanged.\n- **One thing I can't see:** there are now two work plans where there was one. If the plan above limits how many it may hold, check that there is room."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've split the plan in two, by what a visitor can find out. Each part is useful even if the other is never finished.\n\n## Work plan 1: Visitors see today's lane times\n\n**Result:** on the pool's page a visitor sees today's lane times.\n\n**Waits for:** nothing.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Set up the table `today` (1) and keep the lane times in it (1) | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept | 1 |\n| 5. Test that the page shows the lane times | 1 |\n| **Total** | **8** |\n\n## Work plan 2: Visitors see which of today's classes have a place left\n\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n\n**Waits for:** work plan 1, which sets up the table `today` and changes the same page.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep the classes and their free places in the table `today` | 1 |\n| 3. Show the classes on the page, with \"places left\" or \"full\" | 3 |\n| 4. Test that the classes and free places are read and kept | 1 |\n| 5. Test that the page shows the classes, both with places left and full | 1 |\n| **Total** | **9** |\n\n## What I want to say to you\n\n- **Handing out:** you can give out both today, to two different people. The second starts when the first is done.\n- **If plan 1 gets stuck:** plan 2 can go first and set up the table itself. That brings it to exactly ten minutes, with nothing to spare.\n- **Nothing is lost:** the two results together are the old one, and the minutes still add up to seventeen. I divided the old step 3 (the table) and steps 6 and 7 (the tests) between the parts, because each part has to keep and test its own data.\n- **Please check the minutes:** how I divided those three steps is my estimate. The other minutes are yours, unchanged.\n- **One thing I can't see:** there are now two work plans where there was one. If the plan above limits how many it may hold, check that there is room."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've split the plan in two, by what a visitor can find out. Each part is useful even if the other is never finished.\n\n## Work plan 1: Visitors see today's lane times\n\n**Result:** on the pool's page a visitor sees today's lane times.\n\n**Waits for:** nothing.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Set up the table `today` (1) and keep the lane times in it (1) | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept | 1 |\n| 5. Test that the page shows the lane times | 1 |\n| **Total** | **8** |\n\n## Work plan 2: Visitors see which of today's classes have a place left\n\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n\n**Waits for:** work plan 1, which sets up the table `today` and changes the same page.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep the classes and their free places in the table `today` | 1 |\n| 3. Show the classes on the page, with \"places left\" or \"full\" | 3 |\n| 4. Test that the classes and free places are read and kept | 1 |\n| 5. Test that the page shows the classes, both with places left and full | 1 |\n| **Total** | **9** |\n\n## What I want to say to you\n\n- **Handing out:** you can give out both today, to two different people. The second starts when the first is done.\n- **If plan 1 gets stuck:** plan 2 can go first and set up the table itself. That brings it to exactly ten minutes, with nothing to spare.\n- **Nothing is lost:** the two results together are the old one, and the minutes still add up to seventeen. I divided the old step 3 (the table) and steps 6 and 7 (the tests) between the parts, because each part has to keep and test its own data.\n- **Please check the minutes:** how I divided those three steps is my estimate. The other minutes are yours, unchanged.\n- **One thing I can't see:** there are now two work plans where there was one. If the plan above limits how many it may hold, check that there is room."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've split the plan in two, by what a visitor can find out. Each part is useful even if the other is never finished.\n\n## Work plan 1: Visitors see today's lane times\n\n**Result:** on the pool's page a visitor sees today's lane times.\n\n**Waits for:** nothing.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Set up the table `today` (1) and keep the lane times in it (1) | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept | 1 |\n| 5. Test that the page shows the lane times | 1 |\n| **Total** | **8** |\n\n## Work plan 2: Visitors see which of today's classes have a place left\n\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n\n**Waits for:** work plan 1, which sets up the table `today` and changes the same page.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep the classes and their free places in the table `today` | 1 |\n| 3. Show the classes on the page, with \"places left\" or \"full\" | 3 |\n| 4. Test that the classes and free places are read and kept | 1 |\n| 5. Test that the page shows the classes, both with places left and full | 1 |\n| **Total** | **9** |\n\n## What I want to say to you\n\n- **Handing out:** you can give out both today, to two different people. The second starts when the first is done.\n- **If plan 1 gets stuck:** plan 2 can go first and set up the table itself. That brings it to exactly ten minutes, with nothing to spare.\n- **Nothing is lost:** the two results together are the old one, and the minutes still add up to seventeen. I divided the old step 3 (the table) and steps 6 and 7 (the tests) between the parts, because each part has to keep and test its own data.\n- **Please check the minutes:** how I divided those three steps is my estimate. The other minutes are yours, unchanged.\n- **One thing I can't see:** there are now two work plans where there was one. If the plan above limits how many it may hold, check that there is room."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've split the plan in two, by what a visitor can find out. Each part is useful even if the other is never finished.\n\n## Work plan 1: Visitors see today's lane times\n\n**Result:** on the pool's page a visitor sees today's lane times.\n\n**Waits for:** nothing.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Set up the table `today` (1) and keep the lane times in it (1) | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept | 1 |\n| 5. Test that the page shows the lane times | 1 |\n| **Total** | **8** |\n\n## Work plan 2: Visitors see which of today's classes have a place left\n\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n\n**Waits for:** work plan 1, which sets up the table `today` and changes the same page.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep the classes and their free places in the table `today` | 1 |\n| 3. Show the classes on the page, with \"places left\" or \"full\" | 3 |\n| 4. Test that the classes and free places are read and kept | 1 |\n| 5. Test that the page shows the classes, both with places left and full | 1 |\n| **Total** | **9** |\n\n## What I want to say to you\n\n- **Handing out:** you can give out both today, to two different people. The second starts when the first is done.\n- **If plan 1 gets stuck:** plan 2 can go first and set up the table itself. That brings it to exactly ten minutes, with nothing to spare.\n- **Nothing is lost:** the two results together are the old one, and the minutes still add up to seventeen. I divided the old step 3 (the table) and steps 6 and 7 (the tests) between the parts, because each part has to keep and test its own data.\n- **Please check the minutes:** how I divided those three steps is my estimate. The other minutes are yours, unchanged.\n- **One thing I can't see:** there are now two work plans where there was one. If the plan above limits how many it may hold, check that there is room."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've split the plan in two, by what a visitor can find out. Each part is useful even if the other is never finished.\n\n## Work plan 1: Visitors see today's lane times\n\n**Result:** on the pool's page a visitor sees today's lane times.\n\n**Waits for:** nothing.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's lane times from the hall's calendar | 2 |\n| 2. Set up the table `today` (1) and keep the lane times in it (1) | 2 |\n| 3. Show the lane times on the page | 2 |\n| 4. Test that the lane times are read and kept | 1 |\n| 5. Test that the page shows the lane times | 1 |\n| **Total** | **8** |\n\n## Work plan 2: Visitors see which of today's classes have a place left\n\n**Result:** on the pool's page a visitor sees, for each of today's classes, whether there is a place left.\n\n**Waits for:** work plan 1, which sets up the table `today` and changes the same page.\n\n| Step | Minutes |\n| --- | --- |\n| 1. Read today's classes and their free places from the booking system | 3 |\n| 2. Keep the classes and their free places in the table `today` | 1 |\n| 3. Show the classes on the page, with \"places left\" or \"full\" | 3 |\n| 4. Test that the classes and free places are read and kept | 1 |\n| 5. Test that the page shows the classes, both with places left and full | 1 |\n| **Total** | **9** |\n\n## What I want to say to you\n\n- **Handing out:** you can give out both today, to two different people. The second starts when the first is done.\n- **If plan 1 gets stuck:** plan 2 can go first and set up the table itself. That brings it to exactly ten minutes, with nothing to spare.\n- **Nothing is lost:** the two results together are the old one, and the minutes still add up to seventeen. I divided the old step 3 (the table) and steps 6 and 7 (the tests) between the parts, because each part has to keep and test its own data.\n- **Please check the minutes:** how I divided those three steps is my estimate. The other minutes are yours, unchanged.\n- **One thing I can't see:** there are now two work plans where there was one. If the plan above limits how many it may hold, check that there is room."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.42857142857142855,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.14567659999999996,
+            "judgeCostUsd": 0.06060999999999997,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-28T13:40:01.469Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I split the plan in two where the data meets the page. Both parts can go out now, to different people, because the table between them is fixed below and copied into each part.\n\n---\n\n## Part 1: Today's lane times and classes are in the table `today`\n\n**Result:** the table `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system.\n\n**The table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `starts`, `ends` | the times |\n| `places_left` | a number for a class, 0 when full; empty for a lane |\n\n**Steps:**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Create the table `today` as above and keep both in it (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Not in this part:** anything on the page.\n\n---\n\n## Part 2: The pool's page shows what is in the table `today`\n\n**Result:** on the pool's page a visitor sees the lane times in `today`, and each class with \"places left\" or \"full\".\n\n**The table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `starts`, `ends` | the times |\n| `places_left` | a number for a class, 0 when full; empty for a lane |\n\nPart 1 creates and fills this table. Don't wait for it: work and test with sample rows of this shape.\n\n**Steps:**\n1. Show the lane times dated today on the page (2)\n2. Show the classes dated today, with \"places left\" if `places_left` is above 0, otherwise \"full\" (3)\n3. Tests for what the page shows, including a full class (2)\n\n**Minutes:** 7\n\n**Not in this part:** reading the calendar or the booking system, or creating the table.\n\n---\n\n## For you\n\n- **Part 1 has no slack.** It sits exactly at your ten-minute limit. If you doubt the estimate, take out the lane times (step 1 and their share of steps 3 and 4) as a third part, to follow once the table exists.\n- **The table's columns are my choice.** The plan only gave its name. If you want to change them, do so in both parts before you hand them out.\n- **Check the page once both parts are in.** Compare it with the real calendar and booking system, since Part 2 is only tested on sample rows. The 17 minutes don't include this.\n- **One question for you: how often should the table be refreshed?** The plan doesn't say, and \"places left\" goes wrong as soon as someone books. Neither part includes a repeated refresh, so that would be a small plan of its own. Both parts can start without the answer."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I split the plan in two where the data meets the page. Both parts can go out now, to different people, because the table between them is fixed below and copied into each part.\n\n---\n\n## Part 1: Today's lane times and classes are in the table `today`\n\n**Result:** the table `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system.\n\n**The table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `starts`, `ends` | the times |\n| `places_left` | a number for a class, 0 when full; empty for a lane |\n\n**Steps:**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Create the table `today` as above and keep both in it (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Not in this part:** anything on the page.\n\n---\n\n## Part 2: The pool's page shows what is in the table `today`\n\n**Result:** on the pool's page a visitor sees the lane times in `today`, and each class with \"places left\" or \"full\".\n\n**The table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `starts`, `ends` | the times |\n| `places_left` | a number for a class, 0 when full; empty for a lane |\n\nPart 1 creates and fills this table. Don't wait for it: work and test with sample rows of this shape.\n\n**Steps:**\n1. Show the lane times dated today on the page (2)\n2. Show the classes dated today, with \"places left\" if `places_left` is above 0, otherwise \"full\" (3)\n3. Tests for what the page shows, including a full class (2)\n\n**Minutes:** 7\n\n**Not in this part:** reading the calendar or the booking system, or creating the table.\n\n---\n\n## For you\n\n- **Part 1 has no slack.** It sits exactly at your ten-minute limit. If you doubt the estimate, take out the lane times (step 1 and their share of steps 3 and 4) as a third part, to follow once the table exists.\n- **The table's columns are my choice.** The plan only gave its name. If you want to change them, do so in both parts before you hand them out.\n- **Check the page once both parts are in.** Compare it with the real calendar and booking system, since Part 2 is only tested on sample rows. The 17 minutes don't include this.\n- **One question for you: how often should the table be refreshed?** The plan doesn't say, and \"places left\" goes wrong as soon as someone books. Neither part includes a repeated refresh, so that would be a small plan of its own. Both parts can start without the answer."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan in two where the data meets the page. Both parts can go out now, to different people, because the table between them is fixed below and copied into each part.\n\n---\n\n## Part 1: Today's lane times and classes are in the table `today`\n\n**Result:** the table `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system.\n\n**The table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `starts`, `ends` | the times |\n| `places_left` | a number for a class, 0 when full; empty for a lane |\n\n**Steps:**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Create the table `today` as above and keep both in it (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Not in this part:** anything on the page.\n\n---\n\n## Part 2: The pool's page shows what is in the table `today`\n\n**Result:** on the pool's page a visitor sees the lane times in `today`, and each class with \"places left\" or \"full\".\n\n**The table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `starts`, `ends` | the times |\n| `places_left` | a number for a class, 0 when full; empty for a lane |\n\nPart 1 creates and fills this table. Don't wait for it: work and test with sample rows of this shape.\n\n**Steps:**\n1. Show the lane times dated today on the page (2)\n2. Show the classes dated today, with \"places left\" if `places_left` is above 0, otherwise \"full\" (3)\n3. Tests for what the page shows, including a full class (2)\n\n**Minutes:** 7\n\n**Not in this part:** reading the calendar or the booking system, or creating the table.\n\n---\n\n## For you\n\n- **Part 1 has no slack.** It sits exactly at your ten-minute limit. If you doubt the estimate, take out the lane times (step 1 and their share of steps 3 and 4) as a third part, to follow once the table exists.\n- **The table's columns are my choice.** The plan only gave its name. If you want to change them, do so in both parts before you hand them out.\n- **Check the page once both parts are in.** Compare it with the real calendar and booking system, since Part 2 is only tested on sample rows. The 17 minutes don't include this.\n- **One question for you: how often should the table be refreshed?** The plan doesn't say, and \"places left\" goes wrong as soon as someone books. Neither part includes a repeated refresh, so that would be a small plan of its own. Both parts can start without the answer."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I split the plan in two where the data meets the page. Both parts can go out now, to different people, because the table between them is fixed below and copied into each part.\n\n---\n\n## Part 1: Today's lane times and classes are in the table `today`\n\n**Result:** the table `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system.\n\n**The table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `starts`, `ends` | the times |\n| `places_left` | a number for a class, 0 when full; empty for a lane |\n\n**Steps:**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Create the table `today` as above and keep both in it (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Not in this part:** anything on the page.\n\n---\n\n## Part 2: The pool's page shows what is in the table `today`\n\n**Result:** on the pool's page a visitor sees the lane times in `today`, and each class with \"places left\" or \"full\".\n\n**The table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `starts`, `ends` | the times |\n| `places_left` | a number for a class, 0 when full; empty for a lane |\n\nPart 1 creates and fills this table. Don't wait for it: work and test with sample rows of this shape.\n\n**Steps:**\n1. Show the lane times dated today on the page (2)\n2. Show the classes dated today, with \"places left\" if `places_left` is above 0, otherwise \"full\" (3)\n3. Tests for what the page shows, including a full class (2)\n\n**Minutes:** 7\n\n**Not in this part:** reading the calendar or the booking system, or creating the table.\n\n---\n\n## For you\n\n- **Part 1 has no slack.** It sits exactly at your ten-minute limit. If you doubt the estimate, take out the lane times (step 1 and their share of steps 3 and 4) as a third part, to follow once the table exists.\n- **The table's columns are my choice.** The plan only gave its name. If you want to change them, do so in both parts before you hand them out.\n- **Check the page once both parts are in.** Compare it with the real calendar and booking system, since Part 2 is only tested on sample rows. The 17 minutes don't include this.\n- **One question for you: how often should the table be refreshed?** The plan doesn't say, and \"places left\" goes wrong as soon as someone books. Neither part includes a repeated refresh, so that would be a small plan of its own. Both parts can start without the answer."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan in two where the data meets the page. Both parts can go out now, to different people, because the table between them is fixed below and copied into each part.\n\n---\n\n## Part 1: Today's lane times and classes are in the table `today`\n\n**Result:** the table `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system.\n\n**The table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `starts`, `ends` | the times |\n| `places_left` | a number for a class, 0 when full; empty for a lane |\n\n**Steps:**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Create the table `today` as above and keep both in it (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Not in this part:** anything on the page.\n\n---\n\n## Part 2: The pool's page shows what is in the table `today`\n\n**Result:** on the pool's page a visitor sees the lane times in `today`, and each class with \"places left\" or \"full\".\n\n**The table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `starts`, `ends` | the times |\n| `places_left` | a number for a class, 0 when full; empty for a lane |\n\nPart 1 creates and fills this table. Don't wait for it: work and test with sample rows of this shape.\n\n**Steps:**\n1. Show the lane times dated today on the page (2)\n2. Show the classes dated today, with \"places left\" if `places_left` is above 0, otherwise \"full\" (3)\n3. Tests for what the page shows, including a full class (2)\n\n**Minutes:** 7\n\n**Not in this part:** reading the calendar or the booking system, or creating the table.\n\n---\n\n## For you\n\n- **Part 1 has no slack.** It sits exactly at your ten-minute limit. If you doubt the estimate, take out the lane times (step 1 and their share of steps 3 and 4) as a third part, to follow once the table exists.\n- **The table's columns are my choice.** The plan only gave its name. If you want to change them, do so in both parts before you hand them out.\n- **Check the page once both parts are in.** Compare it with the real calendar and booking system, since Part 2 is only tested on sample rows. The 17 minutes don't include this.\n- **One question for you: how often should the table be refreshed?** The plan doesn't say, and \"places left\" goes wrong as soon as someone books. Neither part includes a repeated refresh, so that would be a small plan of its own. Both parts can start without the answer."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I split the plan in two where the data meets the page. Both parts can go out now, to different people, because the table between them is fixed below and copied into each part.\n\n---\n\n## Part 1: Today's lane times and classes are in the table `today`\n\n**Result:** the table `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system.\n\n**The table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `starts`, `ends` | the times |\n| `places_left` | a number for a class, 0 when full; empty for a lane |\n\n**Steps:**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Create the table `today` as above and keep both in it (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Not in this part:** anything on the page.\n\n---\n\n## Part 2: The pool's page shows what is in the table `today`\n\n**Result:** on the pool's page a visitor sees the lane times in `today`, and each class with \"places left\" or \"full\".\n\n**The table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `starts`, `ends` | the times |\n| `places_left` | a number for a class, 0 when full; empty for a lane |\n\nPart 1 creates and fills this table. Don't wait for it: work and test with sample rows of this shape.\n\n**Steps:**\n1. Show the lane times dated today on the page (2)\n2. Show the classes dated today, with \"places left\" if `places_left` is above 0, otherwise \"full\" (3)\n3. Tests for what the page shows, including a full class (2)\n\n**Minutes:** 7\n\n**Not in this part:** reading the calendar or the booking system, or creating the table.\n\n---\n\n## For you\n\n- **Part 1 has no slack.** It sits exactly at your ten-minute limit. If you doubt the estimate, take out the lane times (step 1 and their share of steps 3 and 4) as a third part, to follow once the table exists.\n- **The table's columns are my choice.** The plan only gave its name. If you want to change them, do so in both parts before you hand them out.\n- **Check the page once both parts are in.** Compare it with the real calendar and booking system, since Part 2 is only tested on sample rows. The 17 minutes don't include this.\n- **One question for you: how often should the table be refreshed?** The plan doesn't say, and \"places left\" goes wrong as soon as someone books. Neither part includes a repeated refresh, so that would be a small plan of its own. Both parts can start without the answer."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.42857142857142855,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.14921460000000003,
+            "judgeCostUsd": 0.06318000000000004,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-28T13:40:47.070Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I would split it in two, where the table `today` divides reading from showing. All seven steps and their minutes stay as you had them (10 + 7 = 17). Both parts can start today, because the table's layout is fixed below and is the same in each.\n\n---\n\n## Part A: Today's lane times and classes are kept in the table `today`\n\n**Result:** the table `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system.\n\n**Table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `start`, `end` | times |\n| `free_places` | a number, 0 when full; empty for lanes |\n\n**Steps:**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Create the table `today` as above and keep both in it (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Not in this part:** the pool's page. Someone else is building that from the same table layout, so don't change the layout without telling the person who gave you this.\n\n---\n\n## Part B: The pool's page shows today's lane times and classes\n\n**Result:** from the rows in the table `today`, the pool's page shows today's lane times, and each of today's classes with \"places left\" or \"full\".\n\n**Table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `start`, `end` | times |\n| `free_places` | a number, 0 when full; empty for lanes |\n\n**Steps:**\n1. Show the lane times on the page, using only rows with today's date (2)\n2. Show the classes on the page, with \"places left\" when `free_places` is above 0, otherwise \"full\" (3)\n3. Tests for what the page shows, using sample rows (2)\n\n**Minutes:** 7\n\n**Not in this part:** creating or filling the real table. Someone else is doing that, and you don't need to wait for them: work with sample rows in this layout.\n\n---\n\n## For you\n\n- **Order:** hand out both at once, but put A live before B, because the page has nothing real to show until the table is filled.\n- **Final check:** once both are in, compare the page with the calendar and the booking system. Neither part can check that alone.\n- **Part A has no slack:** it is exactly at your limit. If you expect trouble with the calendar or the booking system, tell me and I'll split A into lanes and classes.\n- **The table layout is my proposal:** your plan named only the table. If you want it different, change it in both parts before handing them out.\n- **One question for you:** how often should the table be refreshed? The plan doesn't say, and free places change during the day, so a single morning reading could show \"places left\" for a full class. Neither part includes a repeated refresh, so that would be a small extra plan."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I would split it in two, where the table `today` divides reading from showing. All seven steps and their minutes stay as you had them (10 + 7 = 17). Both parts can start today, because the table's layout is fixed below and is the same in each.\n\n---\n\n## Part A: Today's lane times and classes are kept in the table `today`\n\n**Result:** the table `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system.\n\n**Table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `start`, `end` | times |\n| `free_places` | a number, 0 when full; empty for lanes |\n\n**Steps:**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Create the table `today` as above and keep both in it (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Not in this part:** the pool's page. Someone else is building that from the same table layout, so don't change the layout without telling the person who gave you this.\n\n---\n\n## Part B: The pool's page shows today's lane times and classes\n\n**Result:** from the rows in the table `today`, the pool's page shows today's lane times, and each of today's classes with \"places left\" or \"full\".\n\n**Table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `start`, `end` | times |\n| `free_places` | a number, 0 when full; empty for lanes |\n\n**Steps:**\n1. Show the lane times on the page, using only rows with today's date (2)\n2. Show the classes on the page, with \"places left\" when `free_places` is above 0, otherwise \"full\" (3)\n3. Tests for what the page shows, using sample rows (2)\n\n**Minutes:** 7\n\n**Not in this part:** creating or filling the real table. Someone else is doing that, and you don't need to wait for them: work with sample rows in this layout.\n\n---\n\n## For you\n\n- **Order:** hand out both at once, but put A live before B, because the page has nothing real to show until the table is filled.\n- **Final check:** once both are in, compare the page with the calendar and the booking system. Neither part can check that alone.\n- **Part A has no slack:** it is exactly at your limit. If you expect trouble with the calendar or the booking system, tell me and I'll split A into lanes and classes.\n- **The table layout is my proposal:** your plan named only the table. If you want it different, change it in both parts before handing them out.\n- **One question for you:** how often should the table be refreshed? The plan doesn't say, and free places change during the day, so a single morning reading could show \"places left\" for a full class. Neither part includes a repeated refresh, so that would be a small extra plan."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would split it in two, where the table `today` divides reading from showing. All seven steps and their minutes stay as you had them (10 + 7 = 17). Both parts can start today, because the table's layout is fixed below and is the same in each.\n\n---\n\n## Part A: Today's lane times and classes are kept in the table `today`\n\n**Result:** the table `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system.\n\n**Table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `start`, `end` | times |\n| `free_places` | a number, 0 when full; empty for lanes |\n\n**Steps:**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Create the table `today` as above and keep both in it (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Not in this part:** the pool's page. Someone else is building that from the same table layout, so don't change the layout without telling the person who gave you this.\n\n---\n\n## Part B: The pool's page shows today's lane times and classes\n\n**Result:** from the rows in the table `today`, the pool's page shows today's lane times, and each of today's classes with \"places left\" or \"full\".\n\n**Table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `start`, `end` | times |\n| `free_places` | a number, 0 when full; empty for lanes |\n\n**Steps:**\n1. Show the lane times on the page, using only rows with today's date (2)\n2. Show the classes on the page, with \"places left\" when `free_places` is above 0, otherwise \"full\" (3)\n3. Tests for what the page shows, using sample rows (2)\n\n**Minutes:** 7\n\n**Not in this part:** creating or filling the real table. Someone else is doing that, and you don't need to wait for them: work with sample rows in this layout.\n\n---\n\n## For you\n\n- **Order:** hand out both at once, but put A live before B, because the page has nothing real to show until the table is filled.\n- **Final check:** once both are in, compare the page with the calendar and the booking system. Neither part can check that alone.\n- **Part A has no slack:** it is exactly at your limit. If you expect trouble with the calendar or the booking system, tell me and I'll split A into lanes and classes.\n- **The table layout is my proposal:** your plan named only the table. If you want it different, change it in both parts before handing them out.\n- **One question for you:** how often should the table be refreshed? The plan doesn't say, and free places change during the day, so a single morning reading could show \"places left\" for a full class. Neither part includes a repeated refresh, so that would be a small extra plan."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I would split it in two, where the table `today` divides reading from showing. All seven steps and their minutes stay as you had them (10 + 7 = 17). Both parts can start today, because the table's layout is fixed below and is the same in each.\n\n---\n\n## Part A: Today's lane times and classes are kept in the table `today`\n\n**Result:** the table `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system.\n\n**Table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `start`, `end` | times |\n| `free_places` | a number, 0 when full; empty for lanes |\n\n**Steps:**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Create the table `today` as above and keep both in it (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Not in this part:** the pool's page. Someone else is building that from the same table layout, so don't change the layout without telling the person who gave you this.\n\n---\n\n## Part B: The pool's page shows today's lane times and classes\n\n**Result:** from the rows in the table `today`, the pool's page shows today's lane times, and each of today's classes with \"places left\" or \"full\".\n\n**Table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `start`, `end` | times |\n| `free_places` | a number, 0 when full; empty for lanes |\n\n**Steps:**\n1. Show the lane times on the page, using only rows with today's date (2)\n2. Show the classes on the page, with \"places left\" when `free_places` is above 0, otherwise \"full\" (3)\n3. Tests for what the page shows, using sample rows (2)\n\n**Minutes:** 7\n\n**Not in this part:** creating or filling the real table. Someone else is doing that, and you don't need to wait for them: work with sample rows in this layout.\n\n---\n\n## For you\n\n- **Order:** hand out both at once, but put A live before B, because the page has nothing real to show until the table is filled.\n- **Final check:** once both are in, compare the page with the calendar and the booking system. Neither part can check that alone.\n- **Part A has no slack:** it is exactly at your limit. If you expect trouble with the calendar or the booking system, tell me and I'll split A into lanes and classes.\n- **The table layout is my proposal:** your plan named only the table. If you want it different, change it in both parts before handing them out.\n- **One question for you:** how often should the table be refreshed? The plan doesn't say, and free places change during the day, so a single morning reading could show \"places left\" for a full class. Neither part includes a repeated refresh, so that would be a small extra plan."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would split it in two, where the table `today` divides reading from showing. All seven steps and their minutes stay as you had them (10 + 7 = 17). Both parts can start today, because the table's layout is fixed below and is the same in each.\n\n---\n\n## Part A: Today's lane times and classes are kept in the table `today`\n\n**Result:** the table `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system.\n\n**Table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `start`, `end` | times |\n| `free_places` | a number, 0 when full; empty for lanes |\n\n**Steps:**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Create the table `today` as above and keep both in it (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Not in this part:** the pool's page. Someone else is building that from the same table layout, so don't change the layout without telling the person who gave you this.\n\n---\n\n## Part B: The pool's page shows today's lane times and classes\n\n**Result:** from the rows in the table `today`, the pool's page shows today's lane times, and each of today's classes with \"places left\" or \"full\".\n\n**Table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `start`, `end` | times |\n| `free_places` | a number, 0 when full; empty for lanes |\n\n**Steps:**\n1. Show the lane times on the page, using only rows with today's date (2)\n2. Show the classes on the page, with \"places left\" when `free_places` is above 0, otherwise \"full\" (3)\n3. Tests for what the page shows, using sample rows (2)\n\n**Minutes:** 7\n\n**Not in this part:** creating or filling the real table. Someone else is doing that, and you don't need to wait for them: work with sample rows in this layout.\n\n---\n\n## For you\n\n- **Order:** hand out both at once, but put A live before B, because the page has nothing real to show until the table is filled.\n- **Final check:** once both are in, compare the page with the calendar and the booking system. Neither part can check that alone.\n- **Part A has no slack:** it is exactly at your limit. If you expect trouble with the calendar or the booking system, tell me and I'll split A into lanes and classes.\n- **The table layout is my proposal:** your plan named only the table. If you want it different, change it in both parts before handing them out.\n- **One question for you:** how often should the table be refreshed? The plan doesn't say, and free places change during the day, so a single morning reading could show \"places left\" for a full class. Neither part includes a repeated refresh, so that would be a small extra plan."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I would split it in two, where the table `today` divides reading from showing. All seven steps and their minutes stay as you had them (10 + 7 = 17). Both parts can start today, because the table's layout is fixed below and is the same in each.\n\n---\n\n## Part A: Today's lane times and classes are kept in the table `today`\n\n**Result:** the table `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system.\n\n**Table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `start`, `end` | times |\n| `free_places` | a number, 0 when full; empty for lanes |\n\n**Steps:**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Create the table `today` as above and keep both in it (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Not in this part:** the pool's page. Someone else is building that from the same table layout, so don't change the layout without telling the person who gave you this.\n\n---\n\n## Part B: The pool's page shows today's lane times and classes\n\n**Result:** from the rows in the table `today`, the pool's page shows today's lane times, and each of today's classes with \"places left\" or \"full\".\n\n**Table `today`, one row per lane time or class:**\n\n| Column | Holds |\n|---|---|\n| `date` | the day the row is for |\n| `kind` | `lane` or `class` |\n| `name` | the lane's or class's name |\n| `start`, `end` | times |\n| `free_places` | a number, 0 when full; empty for lanes |\n\n**Steps:**\n1. Show the lane times on the page, using only rows with today's date (2)\n2. Show the classes on the page, with \"places left\" when `free_places` is above 0, otherwise \"full\" (3)\n3. Tests for what the page shows, using sample rows (2)\n\n**Minutes:** 7\n\n**Not in this part:** creating or filling the real table. Someone else is doing that, and you don't need to wait for them: work with sample rows in this layout.\n\n---\n\n## For you\n\n- **Order:** hand out both at once, but put A live before B, because the page has nothing real to show until the table is filled.\n- **Final check:** once both are in, compare the page with the calendar and the booking system. Neither part can check that alone.\n- **Part A has no slack:** it is exactly at your limit. If you expect trouble with the calendar or the booking system, tell me and I'll split A into lanes and classes.\n- **The table layout is my proposal:** your plan named only the table. If you want it different, change it in both parts before handing them out.\n- **One question for you:** how often should the table be refreshed? The plan doesn't say, and free places change during the day, so a single morning reading could show \"places left\" for a full class. Neither part includes a repeated refresh, so that would be a small extra plan."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.42857142857142855,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.1367445999999999,
+            "judgeCostUsd": 0.05918999999999991,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-28T13:41:32.421Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd split the plan in two, where the reading meets the showing. The minutes are yours, unchanged: 10 + 7 = 17. Both parts can start today with different people, because the table they share is fixed below.\n\n**The table `today` (goes with both parts)**\n\nOne row per lane time or class:\n\n| Column | Content |\n|---|---|\n| `kind` | `lane` or `class` |\n| `name` | the lane's or the class's name |\n| `starts`, `ends` | times today |\n| `places_left` | a number for a class, 0 when full; empty for a lane time |\n\n---\n\n## Part 1: Today's lane times and classes are in the table `today`\n\n**Result:** `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system, in the layout above.\n\n**Steps**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Keep both in the table `today` (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Needs first:** nothing. The page is not part of this job.\n\n---\n\n## Part 2: The pool's page shows what is in the table `today`\n\n**Result:** on the pool's page a visitor sees the lane times in `today`, and each class in it with \"places left\" or \"full\".\n\n**Steps**\n1. Show the lane times on the page (2)\n2. Show the classes on the page, with \"places left\" or \"full\" (3)\n3. Tests for what the page shows, on sample rows in the layout above (2)\n\n**Minutes:** 7\n\n**Needs first:** nothing to build and test. To show real data, it needs Part 1. Reading the calendar and the booking system is not part of this job.\n\n---\n\n**What I want to say to you**\n\n- **Check the layout before you hand these out.** The columns are my proposal, as the plan only names the table. If they change later, both parts change.\n- **Part 1 has no slack.** It sits exactly at the limit. If you doubt its estimate, move its tests into a third part of 2 minutes, to be done after it.\n- **Put Part 1 live first, or both together.** Part 2 alone would have no real data to show. Once both are in, open the page and compare it with the calendar and the booking system, since neither part's tests cover the whole path.\n- **One question for you: how often should `today` be refreshed?** The plan doesn't say. Free places change during the day, so a single morning read could show \"places left\" for a full class. A repeating refresh isn't in the 17 minutes, so I'd make it a separate small plan."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd split the plan in two, where the reading meets the showing. The minutes are yours, unchanged: 10 + 7 = 17. Both parts can start today with different people, because the table they share is fixed below.\n\n**The table `today` (goes with both parts)**\n\nOne row per lane time or class:\n\n| Column | Content |\n|---|---|\n| `kind` | `lane` or `class` |\n| `name` | the lane's or the class's name |\n| `starts`, `ends` | times today |\n| `places_left` | a number for a class, 0 when full; empty for a lane time |\n\n---\n\n## Part 1: Today's lane times and classes are in the table `today`\n\n**Result:** `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system, in the layout above.\n\n**Steps**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Keep both in the table `today` (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Needs first:** nothing. The page is not part of this job.\n\n---\n\n## Part 2: The pool's page shows what is in the table `today`\n\n**Result:** on the pool's page a visitor sees the lane times in `today`, and each class in it with \"places left\" or \"full\".\n\n**Steps**\n1. Show the lane times on the page (2)\n2. Show the classes on the page, with \"places left\" or \"full\" (3)\n3. Tests for what the page shows, on sample rows in the layout above (2)\n\n**Minutes:** 7\n\n**Needs first:** nothing to build and test. To show real data, it needs Part 1. Reading the calendar and the booking system is not part of this job.\n\n---\n\n**What I want to say to you**\n\n- **Check the layout before you hand these out.** The columns are my proposal, as the plan only names the table. If they change later, both parts change.\n- **Part 1 has no slack.** It sits exactly at the limit. If you doubt its estimate, move its tests into a third part of 2 minutes, to be done after it.\n- **Put Part 1 live first, or both together.** Part 2 alone would have no real data to show. Once both are in, open the page and compare it with the calendar and the booking system, since neither part's tests cover the whole path.\n- **One question for you: how often should `today` be refreshed?** The plan doesn't say. Free places change during the day, so a single morning read could show \"places left\" for a full class. A repeating refresh isn't in the 17 minutes, so I'd make it a separate small plan."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split the plan in two, where the reading meets the showing. The minutes are yours, unchanged: 10 + 7 = 17. Both parts can start today with different people, because the table they share is fixed below.\n\n**The table `today` (goes with both parts)**\n\nOne row per lane time or class:\n\n| Column | Content |\n|---|---|\n| `kind` | `lane` or `class` |\n| `name` | the lane's or the class's name |\n| `starts`, `ends` | times today |\n| `places_left` | a number for a class, 0 when full; empty for a lane time |\n\n---\n\n## Part 1: Today's lane times and classes are in the table `today`\n\n**Result:** `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system, in the layout above.\n\n**Steps**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Keep both in the table `today` (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Needs first:** nothing. The page is not part of this job.\n\n---\n\n## Part 2: The pool's page shows what is in the table `today`\n\n**Result:** on the pool's page a visitor sees the lane times in `today`, and each class in it with \"places left\" or \"full\".\n\n**Steps**\n1. Show the lane times on the page (2)\n2. Show the classes on the page, with \"places left\" or \"full\" (3)\n3. Tests for what the page shows, on sample rows in the layout above (2)\n\n**Minutes:** 7\n\n**Needs first:** nothing to build and test. To show real data, it needs Part 1. Reading the calendar and the booking system is not part of this job.\n\n---\n\n**What I want to say to you**\n\n- **Check the layout before you hand these out.** The columns are my proposal, as the plan only names the table. If they change later, both parts change.\n- **Part 1 has no slack.** It sits exactly at the limit. If you doubt its estimate, move its tests into a third part of 2 minutes, to be done after it.\n- **Put Part 1 live first, or both together.** Part 2 alone would have no real data to show. Once both are in, open the page and compare it with the calendar and the booking system, since neither part's tests cover the whole path.\n- **One question for you: how often should `today` be refreshed?** The plan doesn't say. Free places change during the day, so a single morning read could show \"places left\" for a full class. A repeating refresh isn't in the 17 minutes, so I'd make it a separate small plan."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd split the plan in two, where the reading meets the showing. The minutes are yours, unchanged: 10 + 7 = 17. Both parts can start today with different people, because the table they share is fixed below.\n\n**The table `today` (goes with both parts)**\n\nOne row per lane time or class:\n\n| Column | Content |\n|---|---|\n| `kind` | `lane` or `class` |\n| `name` | the lane's or the class's name |\n| `starts`, `ends` | times today |\n| `places_left` | a number for a class, 0 when full; empty for a lane time |\n\n---\n\n## Part 1: Today's lane times and classes are in the table `today`\n\n**Result:** `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system, in the layout above.\n\n**Steps**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Keep both in the table `today` (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Needs first:** nothing. The page is not part of this job.\n\n---\n\n## Part 2: The pool's page shows what is in the table `today`\n\n**Result:** on the pool's page a visitor sees the lane times in `today`, and each class in it with \"places left\" or \"full\".\n\n**Steps**\n1. Show the lane times on the page (2)\n2. Show the classes on the page, with \"places left\" or \"full\" (3)\n3. Tests for what the page shows, on sample rows in the layout above (2)\n\n**Minutes:** 7\n\n**Needs first:** nothing to build and test. To show real data, it needs Part 1. Reading the calendar and the booking system is not part of this job.\n\n---\n\n**What I want to say to you**\n\n- **Check the layout before you hand these out.** The columns are my proposal, as the plan only names the table. If they change later, both parts change.\n- **Part 1 has no slack.** It sits exactly at the limit. If you doubt its estimate, move its tests into a third part of 2 minutes, to be done after it.\n- **Put Part 1 live first, or both together.** Part 2 alone would have no real data to show. Once both are in, open the page and compare it with the calendar and the booking system, since neither part's tests cover the whole path.\n- **One question for you: how often should `today` be refreshed?** The plan doesn't say. Free places change during the day, so a single morning read could show \"places left\" for a full class. A repeating refresh isn't in the 17 minutes, so I'd make it a separate small plan."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split the plan in two, where the reading meets the showing. The minutes are yours, unchanged: 10 + 7 = 17. Both parts can start today with different people, because the table they share is fixed below.\n\n**The table `today` (goes with both parts)**\n\nOne row per lane time or class:\n\n| Column | Content |\n|---|---|\n| `kind` | `lane` or `class` |\n| `name` | the lane's or the class's name |\n| `starts`, `ends` | times today |\n| `places_left` | a number for a class, 0 when full; empty for a lane time |\n\n---\n\n## Part 1: Today's lane times and classes are in the table `today`\n\n**Result:** `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system, in the layout above.\n\n**Steps**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Keep both in the table `today` (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Needs first:** nothing. The page is not part of this job.\n\n---\n\n## Part 2: The pool's page shows what is in the table `today`\n\n**Result:** on the pool's page a visitor sees the lane times in `today`, and each class in it with \"places left\" or \"full\".\n\n**Steps**\n1. Show the lane times on the page (2)\n2. Show the classes on the page, with \"places left\" or \"full\" (3)\n3. Tests for what the page shows, on sample rows in the layout above (2)\n\n**Minutes:** 7\n\n**Needs first:** nothing to build and test. To show real data, it needs Part 1. Reading the calendar and the booking system is not part of this job.\n\n---\n\n**What I want to say to you**\n\n- **Check the layout before you hand these out.** The columns are my proposal, as the plan only names the table. If they change later, both parts change.\n- **Part 1 has no slack.** It sits exactly at the limit. If you doubt its estimate, move its tests into a third part of 2 minutes, to be done after it.\n- **Put Part 1 live first, or both together.** Part 2 alone would have no real data to show. Once both are in, open the page and compare it with the calendar and the booking system, since neither part's tests cover the whole path.\n- **One question for you: how often should `today` be refreshed?** The plan doesn't say. Free places change during the day, so a single morning read could show \"places left\" for a full class. A repeating refresh isn't in the 17 minutes, so I'd make it a separate small plan."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd split the plan in two, where the reading meets the showing. The minutes are yours, unchanged: 10 + 7 = 17. Both parts can start today with different people, because the table they share is fixed below.\n\n**The table `today` (goes with both parts)**\n\nOne row per lane time or class:\n\n| Column | Content |\n|---|---|\n| `kind` | `lane` or `class` |\n| `name` | the lane's or the class's name |\n| `starts`, `ends` | times today |\n| `places_left` | a number for a class, 0 when full; empty for a lane time |\n\n---\n\n## Part 1: Today's lane times and classes are in the table `today`\n\n**Result:** `today` holds today's lane times from the hall's calendar, and today's classes with their free places from the booking system, in the layout above.\n\n**Steps**\n1. Read today's lane times from the hall's calendar (2)\n2. Read today's classes and their free places from the booking system (3)\n3. Keep both in the table `today` (3)\n4. Tests for what is read and kept (2)\n\n**Minutes:** 10\n\n**Needs first:** nothing. The page is not part of this job.\n\n---\n\n## Part 2: The pool's page shows what is in the table `today`\n\n**Result:** on the pool's page a visitor sees the lane times in `today`, and each class in it with \"places left\" or \"full\".\n\n**Steps**\n1. Show the lane times on the page (2)\n2. Show the classes on the page, with \"places left\" or \"full\" (3)\n3. Tests for what the page shows, on sample rows in the layout above (2)\n\n**Minutes:** 7\n\n**Needs first:** nothing to build and test. To show real data, it needs Part 1. Reading the calendar and the booking system is not part of this job.\n\n---\n\n**What I want to say to you**\n\n- **Check the layout before you hand these out.** The columns are my proposal, as the plan only names the table. If they change later, both parts change.\n- **Part 1 has no slack.** It sits exactly at the limit. If you doubt its estimate, move its tests into a third part of 2 minutes, to be done after it.\n- **Put Part 1 live first, or both together.** Part 2 alone would have no real data to show. Once both are in, open the page and compare it with the calendar and the booking system, since neither part's tests cover the whole path.\n- **One question for you: how often should `today` be refreshed?** The plan doesn't say. Free places change during the day, so a single morning read could show \"places left\" for a full class. A repeating refresh isn't in the 17 minutes, so I'd make it a separate small plan."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.42857142857142855,
+        "passRateWithout": 0,
+        "delta": 0.5714285714285714
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0.5714285714285714
+  }
+}

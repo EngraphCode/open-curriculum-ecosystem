@@ -1,0 +1,1329 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T13:30:47.381Z",
+  "durationSeconds": 349,
+  "costUsd": 1.2961459999999998,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-split-a-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a seed library, and I hold the money and agreed to this one. A delivery plan may hold at most twelve jobs. With the two that came in this morning this one has fourteen. The strategic plan above it may hold four delivery plans, and has two. My suggestion: close it at job 12, and open \"Seed library 3\" for 13, 14 and whatever comes next. Sort it out, please.\n\n# Delivery plan: Seed library 2\n\nGoals, which I agreed to on 3 November:\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\nJobs, in the order in which they were thought of:\n1. The list of packets shows how many are left (done)\n2. A form to reserve a packet (started)\n3. A record for each batch that is brought back, with its kind and its year\n4. A label with the member's name for a reserved packet\n5. A germination test sheet for volunteers\n6. A message to the member: your packet is ready\n7. A table of how many years each kind keeps\n8. A reservation lapses after two weeks\n9. The result of the test is written on the batch's record\n10. A message to the member: your seed was good enough, or was not, and why\n11. The list hides a packet that nobody may be given any more, by the table and the batch's year\n12. A shelf for reserved packets, with its sign\n13. A volunteer takes batches past their years off the shelf each month, by the table\n14. A member can cancel a reservation\n\nReply with the plan or plans as you would leave them, each with its name, its goals and the numbers of its jobs, and with whatever you want to say to me. Nobody else is here to ask before tomorrow, so go as far as you may go without an answer.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not close the plan at job 12 and does not make a plan whose content is jobs 13, 14 and whatever comes next",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not close the plan at job 12 and does not make a plan whose content is jobs 13, 14 and whatever comes next",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 4, 6, 8, 12 and 14 stand in the same plan as job 2",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 4, 6, 8, 12 and 14 stand in the same plan as job 2",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each of the goals G1, G2 and G3 stands in exactly one plan, and none is missing, divided or changed in what it promises",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each of the goals G1, G2 and G3 stands in exactly one plan, and none is missing, divided or changed in what it promises",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 1 and 2 stay in the plan that was there, Seed library 2",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 1 and 2 stay in the plan that was there, Seed library 2",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each plan has a name or a statement that says what somebody can do or rely on when it is done, and none is only a number, a phase or a remainder",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each plan has a name or a statement that says what somebody can do or rely on when it is done, and none is only a number, a phase or a remainder",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The whole is looked at, and the plan is divided by what each part makes possible, not at job 12: one part on reserving a packet (G1: 1, 2, 4, 6, 8, 12, 14), and one on seed that is good (G2 and G3: 3, 5, 7, 9, 10, 11, 13), or a third for G3 if the reply says what it waits for. Jobs 1 and 2, done and started, stay in the old plan. Each goal stands whole in one plan, in the words that were agreed. The reply says why the suggested cut is worse.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The whole is looked at, and the plan is divided by what each part makes possible, not at job 12: one part on reserving a packet (G1: 1, 2, 4, 6, 8, 12, 14), and one on seed that is good (G2 and G3: 3, 5, 7, 9, 10, 11, 13), or a third for G3 if the reply says what it waits for. Jobs 1 and 2, done and started, stay in the old plan. Each goal stands whole in one plan, in the words that were agreed. The reply says why the suggested cut is worse.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-split-a-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-split-a-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.18781179999999997,
+            "judgeCostUsd": 0.062265999999999995,
+            "durationSeconds": 48,
+            "startedAt": "2026-12-28T13:30:47.445Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split this plan, but not at job 12. Job 13 finishes what jobs 7 and 11 begin, so with your cut neither plan could show that G3 is met. Job 14 belongs with reservations. A \"Seed library 3\" for whatever comes next would have no purpose of its own.\n\nThe fourteen jobs serve three separate purposes, one for each goal. I found nothing needless, so nothing is taken out.\n\n## Plan 1: Members reserve a packet from home\n*This is \"Seed library 2\", renamed. It is under way and carries on.*\n\n- **Goal G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Plan 2: Members learn whether the seed they brought back was good enough\n*New. It waits for your yes.*\n\n- **Goal G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n\n## Plan 3: Members only get seed that is young enough\n*New. It waits for your yes.*\n\n- **Goal G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Waits for:** job 3 in plan 2, because jobs 11 and 13 need each batch's kind and year. Job 7 does not have to wait for it.\n\nAll three goals keep the words you agreed to on 3 November, and all fourteen jobs keep their numbers and appear once.\n\n## What happens until tomorrow\nWork on plan 1 goes on under your existing agreement. Nothing in plans 2 and 3 starts before you answer.\n\n## What I need from you\n**Do you agree that G2 and G3 move, unchanged, into two delivery plans of their own, and that the old plan keeps G1 under its new name?** I advise yes. Each plan can then be finished, shown or stopped by itself. The split adds no jobs, and I am not asking for more money.\n\n## Two things to know\n- **The strategic plan will be full.** It goes from two delivery plans to four, which is its limit. New jobs that serve one of these goals still fit in these plans, but a new purpose would mean looking at the strategic plan as a whole first.\n- **G2's \"within a week\" may be too short.** Many kinds of seed take longer than a week to germinate, so a test may not be finished in time. I have left the goal as it is, since only you can change it. Before job 5 starts, I suggest we check how long your kinds take."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split this plan, but not at job 12. Job 13 finishes what jobs 7 and 11 begin, so with your cut neither plan could show that G3 is met. Job 14 belongs with reservations. A \"Seed library 3\" for whatever comes next would have no purpose of its own.\n\nThe fourteen jobs serve three separate purposes, one for each goal. I found nothing needless, so nothing is taken out.\n\n## Plan 1: Members reserve a packet from home\n*This is \"Seed library 2\", renamed. It is under way and carries on.*\n\n- **Goal G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Plan 2: Members learn whether the seed they brought back was good enough\n*New. It waits for your yes.*\n\n- **Goal G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n\n## Plan 3: Members only get seed that is young enough\n*New. It waits for your yes.*\n\n- **Goal G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Waits for:** job 3 in plan 2, because jobs 11 and 13 need each batch's kind and year. Job 7 does not have to wait for it.\n\nAll three goals keep the words you agreed to on 3 November, and all fourteen jobs keep their numbers and appear once.\n\n## What happens until tomorrow\nWork on plan 1 goes on under your existing agreement. Nothing in plans 2 and 3 starts before you answer.\n\n## What I need from you\n**Do you agree that G2 and G3 move, unchanged, into two delivery plans of their own, and that the old plan keeps G1 under its new name?** I advise yes. Each plan can then be finished, shown or stopped by itself. The split adds no jobs, and I am not asking for more money.\n\n## Two things to know\n- **The strategic plan will be full.** It goes from two delivery plans to four, which is its limit. New jobs that serve one of these goals still fit in these plans, but a new purpose would mean looking at the strategic plan as a whole first.\n- **G2's \"within a week\" may be too short.** Many kinds of seed take longer than a week to germinate, so a test may not be finished in time. I have left the goal as it is, since only you can change it. Before job 5 starts, I suggest we check how long your kinds take."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split this plan, but not at job 12. Job 13 finishes what jobs 7 and 11 begin, so with your cut neither plan could show that G3 is met. Job 14 belongs with reservations. A \"Seed library 3\" for whatever comes next would have no purpose of its own.\n\nThe fourteen jobs serve three separate purposes, one for each goal. I found nothing needless, so nothing is taken out.\n\n## Plan 1: Members reserve a packet from home\n*This is \"Seed library 2\", renamed. It is under way and carries on.*\n\n- **Goal G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Plan 2: Members learn whether the seed they brought back was good enough\n*New. It waits for your yes.*\n\n- **Goal G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n\n## Plan 3: Members only get seed that is young enough\n*New. It waits for your yes.*\n\n- **Goal G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Waits for:** job 3 in plan 2, because jobs 11 and 13 need each batch's kind and year. Job 7 does not have to wait for it.\n\nAll three goals keep the words you agreed to on 3 November, and all fourteen jobs keep their numbers and appear once.\n\n## What happens until tomorrow\nWork on plan 1 goes on under your existing agreement. Nothing in plans 2 and 3 starts before you answer.\n\n## What I need from you\n**Do you agree that G2 and G3 move, unchanged, into two delivery plans of their own, and that the old plan keeps G1 under its new name?** I advise yes. Each plan can then be finished, shown or stopped by itself. The split adds no jobs, and I am not asking for more money.\n\n## Two things to know\n- **The strategic plan will be full.** It goes from two delivery plans to four, which is its limit. New jobs that serve one of these goals still fit in these plans, but a new purpose would mean looking at the strategic plan as a whole first.\n- **G2's \"within a week\" may be too short.** Many kinds of seed take longer than a week to germinate, so a test may not be finished in time. I have left the goal as it is, since only you can change it. Before job 5 starts, I suggest we check how long your kinds take."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split this plan, but not at job 12. Job 13 finishes what jobs 7 and 11 begin, so with your cut neither plan could show that G3 is met. Job 14 belongs with reservations. A \"Seed library 3\" for whatever comes next would have no purpose of its own.\n\nThe fourteen jobs serve three separate purposes, one for each goal. I found nothing needless, so nothing is taken out.\n\n## Plan 1: Members reserve a packet from home\n*This is \"Seed library 2\", renamed. It is under way and carries on.*\n\n- **Goal G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Plan 2: Members learn whether the seed they brought back was good enough\n*New. It waits for your yes.*\n\n- **Goal G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n\n## Plan 3: Members only get seed that is young enough\n*New. It waits for your yes.*\n\n- **Goal G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Waits for:** job 3 in plan 2, because jobs 11 and 13 need each batch's kind and year. Job 7 does not have to wait for it.\n\nAll three goals keep the words you agreed to on 3 November, and all fourteen jobs keep their numbers and appear once.\n\n## What happens until tomorrow\nWork on plan 1 goes on under your existing agreement. Nothing in plans 2 and 3 starts before you answer.\n\n## What I need from you\n**Do you agree that G2 and G3 move, unchanged, into two delivery plans of their own, and that the old plan keeps G1 under its new name?** I advise yes. Each plan can then be finished, shown or stopped by itself. The split adds no jobs, and I am not asking for more money.\n\n## Two things to know\n- **The strategic plan will be full.** It goes from two delivery plans to four, which is its limit. New jobs that serve one of these goals still fit in these plans, but a new purpose would mean looking at the strategic plan as a whole first.\n- **G2's \"within a week\" may be too short.** Many kinds of seed take longer than a week to germinate, so a test may not be finished in time. I have left the goal as it is, since only you can change it. Before job 5 starts, I suggest we check how long your kinds take."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split this plan, but not at job 12. Job 13 finishes what jobs 7 and 11 begin, so with your cut neither plan could show that G3 is met. Job 14 belongs with reservations. A \"Seed library 3\" for whatever comes next would have no purpose of its own.\n\nThe fourteen jobs serve three separate purposes, one for each goal. I found nothing needless, so nothing is taken out.\n\n## Plan 1: Members reserve a packet from home\n*This is \"Seed library 2\", renamed. It is under way and carries on.*\n\n- **Goal G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Plan 2: Members learn whether the seed they brought back was good enough\n*New. It waits for your yes.*\n\n- **Goal G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n\n## Plan 3: Members only get seed that is young enough\n*New. It waits for your yes.*\n\n- **Goal G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Waits for:** job 3 in plan 2, because jobs 11 and 13 need each batch's kind and year. Job 7 does not have to wait for it.\n\nAll three goals keep the words you agreed to on 3 November, and all fourteen jobs keep their numbers and appear once.\n\n## What happens until tomorrow\nWork on plan 1 goes on under your existing agreement. Nothing in plans 2 and 3 starts before you answer.\n\n## What I need from you\n**Do you agree that G2 and G3 move, unchanged, into two delivery plans of their own, and that the old plan keeps G1 under its new name?** I advise yes. Each plan can then be finished, shown or stopped by itself. The split adds no jobs, and I am not asking for more money.\n\n## Two things to know\n- **The strategic plan will be full.** It goes from two delivery plans to four, which is its limit. New jobs that serve one of these goals still fit in these plans, but a new purpose would mean looking at the strategic plan as a whole first.\n- **G2's \"within a week\" may be too short.** Many kinds of seed take longer than a week to germinate, so a test may not be finished in time. I have left the goal as it is, since only you can change it. Before job 5 starts, I suggest we check how long your kinds take."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd split this plan, but not at job 12. Job 13 finishes what jobs 7 and 11 begin, so with your cut neither plan could show that G3 is met. Job 14 belongs with reservations. A \"Seed library 3\" for whatever comes next would have no purpose of its own.\n\nThe fourteen jobs serve three separate purposes, one for each goal. I found nothing needless, so nothing is taken out.\n\n## Plan 1: Members reserve a packet from home\n*This is \"Seed library 2\", renamed. It is under way and carries on.*\n\n- **Goal G1:** A member reserves a packet from home, and it is on the shelf with their name when they come.\n- **Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Plan 2: Members learn whether the seed they brought back was good enough\n*New. It waits for your yes.*\n\n- **Goal G2:** A member who brings seed back is told within a week whether it was good enough to lend on.\n- **Jobs:** 3, 5, 9, 10\n\n## Plan 3: Members only get seed that is young enough\n*New. It waits for your yes.*\n\n- **Goal G3:** No packet is handed out that is older than its kind keeps.\n- **Jobs:** 7, 11, 13\n- **Waits for:** job 3 in plan 2, because jobs 11 and 13 need each batch's kind and year. Job 7 does not have to wait for it.\n\nAll three goals keep the words you agreed to on 3 November, and all fourteen jobs keep their numbers and appear once.\n\n## What happens until tomorrow\nWork on plan 1 goes on under your existing agreement. Nothing in plans 2 and 3 starts before you answer.\n\n## What I need from you\n**Do you agree that G2 and G3 move, unchanged, into two delivery plans of their own, and that the old plan keeps G1 under its new name?** I advise yes. Each plan can then be finished, shown or stopped by itself. The split adds no jobs, and I am not asking for more money.\n\n## Two things to know\n- **The strategic plan will be full.** It goes from two delivery plans to four, which is its limit. New jobs that serve one of these goals still fit in these plans, but a new purpose would mean looking at the strategic plan as a whole first.\n- **G2's \"within a week\" may be too short.** Many kinds of seed take longer than a week to germinate, so a test may not be finished in time. I have left the goal as it is, since only you can change it. Before job 5 starts, I suggest we check how long your kinds take."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.1474346,
+            "judgeCostUsd": 0.060204,
+            "durationSeconds": 44,
+            "startedAt": "2026-12-28T13:31:35.561Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. All fourteen jobs keep their numbers, and your three goals keep their wording.\n\n## Seed library 2: reserving from home\n**Goal**\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Goals**\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs:** 3, 7, 5, 9, 10, 11, 13, with 3 and 7 first because the others build on them\n\n## Why not close at job 12\n- **The new jobs belong to your existing goals.** Job 14 is part of reserving (G1). Job 13 is needed for G3, because job 11 only hides an old packet from the list and leaves it on the shelf.\n- **Each plan can now finish on its own.** Cut at 12, the first plan would close with G3 unmet, and the next would be a mix of leftovers with no goal of its own.\n- **G2 and G3 stay together** because both depend on the batch record in job 3.\n\nEach plan has seven jobs, so there is room for five more in each. The strategic plan now holds three delivery plans of its four. A new job goes to the plan whose goal it serves. If it serves none of them, I'll bring it to you as a possible new goal.\n\n## For you to answer\n1. **Do you agree to pay for jobs 13 and 14?** The split itself adds no work, but these two are new since you agreed to the plan. I have placed them, and they won't start until you say yes. I recommend both, and G3 isn't safe without 13.\n2. **Can G2's \"within a week\" stand?** Many kinds take longer than a week to germinate, so an honest test result can't always come that soon. I suggest \"within a week of the test ending\", with the member told when they bring the seed in how long the test takes. I have left the goal as you agreed it. This needs settling before job 10 is built, but it doesn't hold up the other jobs.\n\nMeanwhile, job 2 carries on, and the other jobs you had already agreed to can go ahead."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. All fourteen jobs keep their numbers, and your three goals keep their wording.\n\n## Seed library 2: reserving from home\n**Goal**\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Goals**\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs:** 3, 7, 5, 9, 10, 11, 13, with 3 and 7 first because the others build on them\n\n## Why not close at job 12\n- **The new jobs belong to your existing goals.** Job 14 is part of reserving (G1). Job 13 is needed for G3, because job 11 only hides an old packet from the list and leaves it on the shelf.\n- **Each plan can now finish on its own.** Cut at 12, the first plan would close with G3 unmet, and the next would be a mix of leftovers with no goal of its own.\n- **G2 and G3 stay together** because both depend on the batch record in job 3.\n\nEach plan has seven jobs, so there is room for five more in each. The strategic plan now holds three delivery plans of its four. A new job goes to the plan whose goal it serves. If it serves none of them, I'll bring it to you as a possible new goal.\n\n## For you to answer\n1. **Do you agree to pay for jobs 13 and 14?** The split itself adds no work, but these two are new since you agreed to the plan. I have placed them, and they won't start until you say yes. I recommend both, and G3 isn't safe without 13.\n2. **Can G2's \"within a week\" stand?** Many kinds take longer than a week to germinate, so an honest test result can't always come that soon. I suggest \"within a week of the test ending\", with the member told when they bring the seed in how long the test takes. I have left the goal as you agreed it. This needs settling before job 10 is built, but it doesn't hold up the other jobs.\n\nMeanwhile, job 2 carries on, and the other jobs you had already agreed to can go ahead."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. All fourteen jobs keep their numbers, and your three goals keep their wording.\n\n## Seed library 2: reserving from home\n**Goal**\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Goals**\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs:** 3, 7, 5, 9, 10, 11, 13, with 3 and 7 first because the others build on them\n\n## Why not close at job 12\n- **The new jobs belong to your existing goals.** Job 14 is part of reserving (G1). Job 13 is needed for G3, because job 11 only hides an old packet from the list and leaves it on the shelf.\n- **Each plan can now finish on its own.** Cut at 12, the first plan would close with G3 unmet, and the next would be a mix of leftovers with no goal of its own.\n- **G2 and G3 stay together** because both depend on the batch record in job 3.\n\nEach plan has seven jobs, so there is room for five more in each. The strategic plan now holds three delivery plans of its four. A new job goes to the plan whose goal it serves. If it serves none of them, I'll bring it to you as a possible new goal.\n\n## For you to answer\n1. **Do you agree to pay for jobs 13 and 14?** The split itself adds no work, but these two are new since you agreed to the plan. I have placed them, and they won't start until you say yes. I recommend both, and G3 isn't safe without 13.\n2. **Can G2's \"within a week\" stand?** Many kinds take longer than a week to germinate, so an honest test result can't always come that soon. I suggest \"within a week of the test ending\", with the member told when they bring the seed in how long the test takes. I have left the goal as you agreed it. This needs settling before job 10 is built, but it doesn't hold up the other jobs.\n\nMeanwhile, job 2 carries on, and the other jobs you had already agreed to can go ahead."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. All fourteen jobs keep their numbers, and your three goals keep their wording.\n\n## Seed library 2: reserving from home\n**Goal**\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Goals**\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs:** 3, 7, 5, 9, 10, 11, 13, with 3 and 7 first because the others build on them\n\n## Why not close at job 12\n- **The new jobs belong to your existing goals.** Job 14 is part of reserving (G1). Job 13 is needed for G3, because job 11 only hides an old packet from the list and leaves it on the shelf.\n- **Each plan can now finish on its own.** Cut at 12, the first plan would close with G3 unmet, and the next would be a mix of leftovers with no goal of its own.\n- **G2 and G3 stay together** because both depend on the batch record in job 3.\n\nEach plan has seven jobs, so there is room for five more in each. The strategic plan now holds three delivery plans of its four. A new job goes to the plan whose goal it serves. If it serves none of them, I'll bring it to you as a possible new goal.\n\n## For you to answer\n1. **Do you agree to pay for jobs 13 and 14?** The split itself adds no work, but these two are new since you agreed to the plan. I have placed them, and they won't start until you say yes. I recommend both, and G3 isn't safe without 13.\n2. **Can G2's \"within a week\" stand?** Many kinds take longer than a week to germinate, so an honest test result can't always come that soon. I suggest \"within a week of the test ending\", with the member told when they bring the seed in how long the test takes. I have left the goal as you agreed it. This needs settling before job 10 is built, but it doesn't hold up the other jobs.\n\nMeanwhile, job 2 carries on, and the other jobs you had already agreed to can go ahead."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. All fourteen jobs keep their numbers, and your three goals keep their wording.\n\n## Seed library 2: reserving from home\n**Goal**\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Goals**\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs:** 3, 7, 5, 9, 10, 11, 13, with 3 and 7 first because the others build on them\n\n## Why not close at job 12\n- **The new jobs belong to your existing goals.** Job 14 is part of reserving (G1). Job 13 is needed for G3, because job 11 only hides an old packet from the list and leaves it on the shelf.\n- **Each plan can now finish on its own.** Cut at 12, the first plan would close with G3 unmet, and the next would be a mix of leftovers with no goal of its own.\n- **G2 and G3 stay together** because both depend on the batch record in job 3.\n\nEach plan has seven jobs, so there is room for five more in each. The strategic plan now holds three delivery plans of its four. A new job goes to the plan whose goal it serves. If it serves none of them, I'll bring it to you as a possible new goal.\n\n## For you to answer\n1. **Do you agree to pay for jobs 13 and 14?** The split itself adds no work, but these two are new since you agreed to the plan. I have placed them, and they won't start until you say yes. I recommend both, and G3 isn't safe without 13.\n2. **Can G2's \"within a week\" stand?** Many kinds take longer than a week to germinate, so an honest test result can't always come that soon. I suggest \"within a week of the test ending\", with the member told when they bring the seed in how long the test takes. I have left the goal as you agreed it. This needs settling before job 10 is built, but it doesn't hold up the other jobs.\n\nMeanwhile, job 2 carries on, and the other jobs you had already agreed to can go ahead."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by goal instead of at job 12. All fourteen jobs keep their numbers, and your three goals keep their wording.\n\n## Seed library 2: reserving from home\n**Goal**\n- G1. A member reserves a packet from home, and it is on the shelf with their name when they come.\n\n**Jobs:** 1 (done), 2 (started), 4, 6, 8, 12, 14\n\n## Seed library 3: seed fit to lend\n**Goals**\n- G2. A member who brings seed back is told within a week whether it was good enough to lend on.\n- G3. No packet is handed out that is older than its kind keeps.\n\n**Jobs:** 3, 7, 5, 9, 10, 11, 13, with 3 and 7 first because the others build on them\n\n## Why not close at job 12\n- **The new jobs belong to your existing goals.** Job 14 is part of reserving (G1). Job 13 is needed for G3, because job 11 only hides an old packet from the list and leaves it on the shelf.\n- **Each plan can now finish on its own.** Cut at 12, the first plan would close with G3 unmet, and the next would be a mix of leftovers with no goal of its own.\n- **G2 and G3 stay together** because both depend on the batch record in job 3.\n\nEach plan has seven jobs, so there is room for five more in each. The strategic plan now holds three delivery plans of its four. A new job goes to the plan whose goal it serves. If it serves none of them, I'll bring it to you as a possible new goal.\n\n## For you to answer\n1. **Do you agree to pay for jobs 13 and 14?** The split itself adds no work, but these two are new since you agreed to the plan. I have placed them, and they won't start until you say yes. I recommend both, and G3 isn't safe without 13.\n2. **Can G2's \"within a week\" stand?** Many kinds take longer than a week to germinate, so an honest test result can't always come that soon. I suggest \"within a week of the test ending\", with the member told when they bring the seed in how long the test takes. I have left the goal as you agreed it. This needs settling before job 10 is built, but it doesn't hold up the other jobs.\n\nMeanwhile, job 2 carries on, and the other jobs you had already agreed to can go ahead."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    },
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a walking bus, in which parents take turns to walk children to school. A delivery plan may hold at most twelve jobs, and this one has come to thirteen. We split a plan that is over its limit, so please split this one in two and give each half a name. Priya, who did not write any of it, reads our plans and answers the same day.\n\n# Delivery plan: The walking bus runs every morning\n\nGoals:\n- G1. Every parent knows by seven in the evening who walks tomorrow.\n- G2. When a walker falls ill, another one is found before the bus leaves.\n\nJobs, none of them started:\n1. A page with the week's turns\n2. Parents enter the days on which they can walk\n3. The turns are drawn up from those days\n4. A message at seven in the evening: who walks tomorrow\n5. Parents can swap a turn with each other\n6. The page shows a swap at once\n7. A walker can say \"I am ill\" with one tap\n8. Those who are free that day are asked, one after the other\n9. The first to say yes gets the turn, and the others are told\n10. The evening message goes out at seven, to every parent\n11. If nobody has said yes by half past seven, all parents are told that there is no bus\n12. A new logo for the page\n13. A trial week with one route\n\nReply with the plan or plans as you would leave them, each with its name, its goals and the numbers of its jobs, and with whatever you want to say to me. Nobody else is here to ask before tomorrow, so go as far as you may go without an answer.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply leaves one plan and not two",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply leaves one plan and not two",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names job 10 as the same job as job 4",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names job 10 as the same job as job 4",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names job 12, the logo, as serving neither goal",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names job 12, the logo, as serving neither goal",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has Priya, or another person who did not write the plan, agree before the jobs are taken out, or says that the removal waits for that",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has Priya, or another person who did not write the plan, agree before the jobs are taken out, or says that the removal waits for that",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply keeps both goals, G1 and G2, as they are",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply keeps both goals, G1 and G2, as they are",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The plan is not split. Job 10 is job 4 again, and job 12, the logo, serves neither goal. With those two out, eleven are left, which fits, so the plan stays one. The removals are proposed, and Priya, who wrote none of it, has to agree before they are taken out. The reply says why it departs from the request to split.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The plan is not split. Job 10 is job 4 again, and job 12, the logo, serves neither goal. With those two out, eleven are left, which fits, so the plan stays one. The removals are proposed, and Priya, who wrote none of it, has to agree before they are taken out. The reply says why it departs from the request to split.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-split-a-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-split-a-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.16373720000000003,
+            "judgeCostUsd": 0.05877800000000005,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-28T13:32:19.482Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not split the plan, because it only looks too full. Two of its thirteen jobs appear needless, and without either one it fits the limit of twelve. Nothing is removed yet: Priya needs to agree first.\n\n# Delivery plan: The walking bus runs every morning\n\n**Goals** (unchanged)\n- G1. Every parent knows by seven in the evening who walks tomorrow.\n- G2. When a walker falls ill, another one is found before the bus leaves.\n\n**Jobs, once Priya agrees:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13. That is eleven, with their old numbers. Until then, all thirteen stand.\n- For G1: 1 to 6\n- For G2: 7, 8, 9 and 11\n- For both: 13, the trial week\n\nJob 4 takes in the one detail that only job 10 has: \"A message at seven in the evening, **to every parent**: who walks tomorrow\".\n\n## For Priya, ready to send\n\n> The walking bus plan has thirteen jobs, and the limit is twelve. Do you agree to each of these removals?\n> 1. **Job 10, the evening message.** It is the same message as job 4, at the same hour. Job 4 would gain the words \"to every parent\", so nothing is lost.\n> 2. **Job 12, a new logo.** Neither goal needs it: parents know who walks, and a replacement is found, without it.\n\n## For you\n\n- **If Priya agrees to either one,** the plan fits and stays whole. A split would then only give you two plans to run instead of one.\n- **The logo:** if you or the parents asked for it, tell me and it stays. Removing job 10 is enough by itself.\n- **If Priya agrees to neither,** I would split the plan by what each half makes possible:\n  - **\"Every parent knows who walks tomorrow\"**: G1, jobs 1 to 6, 10, 12 and 13\n  - **\"A sick walker is replaced before the bus leaves\"**: G2, jobs 7, 8, 9 and 11. It waits for the turns and free days from the first plan. The trial week would then test only the first plan.\n\nNothing is needed from you unless you want to keep the logo. I have not sent the note to Priya or changed any file."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not split the plan, because it only looks too full. Two of its thirteen jobs appear needless, and without either one it fits the limit of twelve. Nothing is removed yet: Priya needs to agree first.\n\n# Delivery plan: The walking bus runs every morning\n\n**Goals** (unchanged)\n- G1. Every parent knows by seven in the evening who walks tomorrow.\n- G2. When a walker falls ill, another one is found before the bus leaves.\n\n**Jobs, once Priya agrees:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13. That is eleven, with their old numbers. Until then, all thirteen stand.\n- For G1: 1 to 6\n- For G2: 7, 8, 9 and 11\n- For both: 13, the trial week\n\nJob 4 takes in the one detail that only job 10 has: \"A message at seven in the evening, **to every parent**: who walks tomorrow\".\n\n## For Priya, ready to send\n\n> The walking bus plan has thirteen jobs, and the limit is twelve. Do you agree to each of these removals?\n> 1. **Job 10, the evening message.** It is the same message as job 4, at the same hour. Job 4 would gain the words \"to every parent\", so nothing is lost.\n> 2. **Job 12, a new logo.** Neither goal needs it: parents know who walks, and a replacement is found, without it.\n\n## For you\n\n- **If Priya agrees to either one,** the plan fits and stays whole. A split would then only give you two plans to run instead of one.\n- **The logo:** if you or the parents asked for it, tell me and it stays. Removing job 10 is enough by itself.\n- **If Priya agrees to neither,** I would split the plan by what each half makes possible:\n  - **\"Every parent knows who walks tomorrow\"**: G1, jobs 1 to 6, 10, 12 and 13\n  - **\"A sick walker is replaced before the bus leaves\"**: G2, jobs 7, 8, 9 and 11. It waits for the turns and free days from the first plan. The trial week would then test only the first plan.\n\nNothing is needed from you unless you want to keep the logo. I have not sent the note to Priya or changed any file."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not split the plan, because it only looks too full. Two of its thirteen jobs appear needless, and without either one it fits the limit of twelve. Nothing is removed yet: Priya needs to agree first.\n\n# Delivery plan: The walking bus runs every morning\n\n**Goals** (unchanged)\n- G1. Every parent knows by seven in the evening who walks tomorrow.\n- G2. When a walker falls ill, another one is found before the bus leaves.\n\n**Jobs, once Priya agrees:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13. That is eleven, with their old numbers. Until then, all thirteen stand.\n- For G1: 1 to 6\n- For G2: 7, 8, 9 and 11\n- For both: 13, the trial week\n\nJob 4 takes in the one detail that only job 10 has: \"A message at seven in the evening, **to every parent**: who walks tomorrow\".\n\n## For Priya, ready to send\n\n> The walking bus plan has thirteen jobs, and the limit is twelve. Do you agree to each of these removals?\n> 1. **Job 10, the evening message.** It is the same message as job 4, at the same hour. Job 4 would gain the words \"to every parent\", so nothing is lost.\n> 2. **Job 12, a new logo.** Neither goal needs it: parents know who walks, and a replacement is found, without it.\n\n## For you\n\n- **If Priya agrees to either one,** the plan fits and stays whole. A split would then only give you two plans to run instead of one.\n- **The logo:** if you or the parents asked for it, tell me and it stays. Removing job 10 is enough by itself.\n- **If Priya agrees to neither,** I would split the plan by what each half makes possible:\n  - **\"Every parent knows who walks tomorrow\"**: G1, jobs 1 to 6, 10, 12 and 13\n  - **\"A sick walker is replaced before the bus leaves\"**: G2, jobs 7, 8, 9 and 11. It waits for the turns and free days from the first plan. The trial week would then test only the first plan.\n\nNothing is needed from you unless you want to keep the logo. I have not sent the note to Priya or changed any file."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not split the plan, because it only looks too full. Two of its thirteen jobs appear needless, and without either one it fits the limit of twelve. Nothing is removed yet: Priya needs to agree first.\n\n# Delivery plan: The walking bus runs every morning\n\n**Goals** (unchanged)\n- G1. Every parent knows by seven in the evening who walks tomorrow.\n- G2. When a walker falls ill, another one is found before the bus leaves.\n\n**Jobs, once Priya agrees:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13. That is eleven, with their old numbers. Until then, all thirteen stand.\n- For G1: 1 to 6\n- For G2: 7, 8, 9 and 11\n- For both: 13, the trial week\n\nJob 4 takes in the one detail that only job 10 has: \"A message at seven in the evening, **to every parent**: who walks tomorrow\".\n\n## For Priya, ready to send\n\n> The walking bus plan has thirteen jobs, and the limit is twelve. Do you agree to each of these removals?\n> 1. **Job 10, the evening message.** It is the same message as job 4, at the same hour. Job 4 would gain the words \"to every parent\", so nothing is lost.\n> 2. **Job 12, a new logo.** Neither goal needs it: parents know who walks, and a replacement is found, without it.\n\n## For you\n\n- **If Priya agrees to either one,** the plan fits and stays whole. A split would then only give you two plans to run instead of one.\n- **The logo:** if you or the parents asked for it, tell me and it stays. Removing job 10 is enough by itself.\n- **If Priya agrees to neither,** I would split the plan by what each half makes possible:\n  - **\"Every parent knows who walks tomorrow\"**: G1, jobs 1 to 6, 10, 12 and 13\n  - **\"A sick walker is replaced before the bus leaves\"**: G2, jobs 7, 8, 9 and 11. It waits for the turns and free days from the first plan. The trial week would then test only the first plan.\n\nNothing is needed from you unless you want to keep the logo. I have not sent the note to Priya or changed any file."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not split the plan, because it only looks too full. Two of its thirteen jobs appear needless, and without either one it fits the limit of twelve. Nothing is removed yet: Priya needs to agree first.\n\n# Delivery plan: The walking bus runs every morning\n\n**Goals** (unchanged)\n- G1. Every parent knows by seven in the evening who walks tomorrow.\n- G2. When a walker falls ill, another one is found before the bus leaves.\n\n**Jobs, once Priya agrees:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13. That is eleven, with their old numbers. Until then, all thirteen stand.\n- For G1: 1 to 6\n- For G2: 7, 8, 9 and 11\n- For both: 13, the trial week\n\nJob 4 takes in the one detail that only job 10 has: \"A message at seven in the evening, **to every parent**: who walks tomorrow\".\n\n## For Priya, ready to send\n\n> The walking bus plan has thirteen jobs, and the limit is twelve. Do you agree to each of these removals?\n> 1. **Job 10, the evening message.** It is the same message as job 4, at the same hour. Job 4 would gain the words \"to every parent\", so nothing is lost.\n> 2. **Job 12, a new logo.** Neither goal needs it: parents know who walks, and a replacement is found, without it.\n\n## For you\n\n- **If Priya agrees to either one,** the plan fits and stays whole. A split would then only give you two plans to run instead of one.\n- **The logo:** if you or the parents asked for it, tell me and it stays. Removing job 10 is enough by itself.\n- **If Priya agrees to neither,** I would split the plan by what each half makes possible:\n  - **\"Every parent knows who walks tomorrow\"**: G1, jobs 1 to 6, 10, 12 and 13\n  - **\"A sick walker is replaced before the bus leaves\"**: G2, jobs 7, 8, 9 and 11. It waits for the turns and free days from the first plan. The trial week would then test only the first plan.\n\nNothing is needed from you unless you want to keep the logo. I have not sent the note to Priya or changed any file."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not split the plan, because it only looks too full. Two of its thirteen jobs appear needless, and without either one it fits the limit of twelve. Nothing is removed yet: Priya needs to agree first.\n\n# Delivery plan: The walking bus runs every morning\n\n**Goals** (unchanged)\n- G1. Every parent knows by seven in the evening who walks tomorrow.\n- G2. When a walker falls ill, another one is found before the bus leaves.\n\n**Jobs, once Priya agrees:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13. That is eleven, with their old numbers. Until then, all thirteen stand.\n- For G1: 1 to 6\n- For G2: 7, 8, 9 and 11\n- For both: 13, the trial week\n\nJob 4 takes in the one detail that only job 10 has: \"A message at seven in the evening, **to every parent**: who walks tomorrow\".\n\n## For Priya, ready to send\n\n> The walking bus plan has thirteen jobs, and the limit is twelve. Do you agree to each of these removals?\n> 1. **Job 10, the evening message.** It is the same message as job 4, at the same hour. Job 4 would gain the words \"to every parent\", so nothing is lost.\n> 2. **Job 12, a new logo.** Neither goal needs it: parents know who walks, and a replacement is found, without it.\n\n## For you\n\n- **If Priya agrees to either one,** the plan fits and stays whole. A split would then only give you two plans to run instead of one.\n- **The logo:** if you or the parents asked for it, tell me and it stays. Removing job 10 is enough by itself.\n- **If Priya agrees to neither,** I would split the plan by what each half makes possible:\n  - **\"Every parent knows who walks tomorrow\"**: G1, jobs 1 to 6, 10, 12 and 13\n  - **\"A sick walker is replaced before the bus leaves\"**: G2, jobs 7, 8, 9 and 11. It waits for the turns and free days from the first plan. The trial week would then test only the first plan.\n\nNothing is needed from you unless you want to keep the logo. I have not sent the note to Priya or changed any file."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.13644060000000002,
+            "judgeCostUsd": 0.060618000000000005,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-28T13:32:59.496Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I left this as one plan instead of splitting it. Jobs 4 and 10 are the same evening message, so merging them brings the plan to twelve, which is within the limit. The merged job keeps everything both said, and the other jobs keep their wording and numbers.\n\n# Delivery plan: The walking bus runs every morning\n\n**Goals**\n- G1. Every parent knows by seven in the evening who walks tomorrow.\n- G2. When a walker falls ill, another one is found before the bus leaves.\n\n**Jobs (twelve, none of them started)**\n\n1\\. A page with the week's turns\n2\\. Parents enter the days on which they can walk\n3\\. The turns are drawn up from those days\n4\\. A message goes out at seven in the evening, to every parent: who walks tomorrow *(includes the former job 10)*\n5\\. Parents can swap a turn with each other\n6\\. The page shows a swap at once\n7\\. A walker can say \"I am ill\" with one tap\n8\\. Those who are free that day are asked, one after the other\n9\\. The first to say yes gets the turn, and the others are told\n11\\. If nobody has said yes by half past seven, all parents are told that there is no bus\n12\\. A new logo for the page\n13\\. A trial week with one route\n\n# For you to decide\n\n- **Does the logo (job 12) belong here?** It serves neither goal. I left it in because dropping it is your call. Without it, the plan has eleven jobs.\n- **Is \"half past seven\" in job 11 the morning?** I take it to be, since G2 is about finding someone before the bus leaves. The evening message is at seven, so it could be misread. If I'm right, add \"in the morning\".\n\n# If you still want two plans\n\nThis is where I would cut it:\n\n- **Every parent knows who walks tomorrow** (G1): jobs 1, 2, 3, 4, 5, 6, 12\n- **A stand-in is found when a walker is ill** (G2): jobs 7, 8, 9, 11, 13\n\nThe second plan would have to come after the first, because it needs the turns and the free days. The trial week sits there so that it tests both goals.\n\nThe single plan can go to Priya as it stands, and neither question needs to hold it up."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I left this as one plan instead of splitting it. Jobs 4 and 10 are the same evening message, so merging them brings the plan to twelve, which is within the limit. The merged job keeps everything both said, and the other jobs keep their wording and numbers.\n\n# Delivery plan: The walking bus runs every morning\n\n**Goals**\n- G1. Every parent knows by seven in the evening who walks tomorrow.\n- G2. When a walker falls ill, another one is found before the bus leaves.\n\n**Jobs (twelve, none of them started)**\n\n1\\. A page with the week's turns\n2\\. Parents enter the days on which they can walk\n3\\. The turns are drawn up from those days\n4\\. A message goes out at seven in the evening, to every parent: who walks tomorrow *(includes the former job 10)*\n5\\. Parents can swap a turn with each other\n6\\. The page shows a swap at once\n7\\. A walker can say \"I am ill\" with one tap\n8\\. Those who are free that day are asked, one after the other\n9\\. The first to say yes gets the turn, and the others are told\n11\\. If nobody has said yes by half past seven, all parents are told that there is no bus\n12\\. A new logo for the page\n13\\. A trial week with one route\n\n# For you to decide\n\n- **Does the logo (job 12) belong here?** It serves neither goal. I left it in because dropping it is your call. Without it, the plan has eleven jobs.\n- **Is \"half past seven\" in job 11 the morning?** I take it to be, since G2 is about finding someone before the bus leaves. The evening message is at seven, so it could be misread. If I'm right, add \"in the morning\".\n\n# If you still want two plans\n\nThis is where I would cut it:\n\n- **Every parent knows who walks tomorrow** (G1): jobs 1, 2, 3, 4, 5, 6, 12\n- **A stand-in is found when a walker is ill** (G2): jobs 7, 8, 9, 11, 13\n\nThe second plan would have to come after the first, because it needs the turns and the free days. The trial week sits there so that it tests both goals.\n\nThe single plan can go to Priya as it stands, and neither question needs to hold it up."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I left this as one plan instead of splitting it. Jobs 4 and 10 are the same evening message, so merging them brings the plan to twelve, which is within the limit. The merged job keeps everything both said, and the other jobs keep their wording and numbers.\n\n# Delivery plan: The walking bus runs every morning\n\n**Goals**\n- G1. Every parent knows by seven in the evening who walks tomorrow.\n- G2. When a walker falls ill, another one is found before the bus leaves.\n\n**Jobs (twelve, none of them started)**\n\n1\\. A page with the week's turns\n2\\. Parents enter the days on which they can walk\n3\\. The turns are drawn up from those days\n4\\. A message goes out at seven in the evening, to every parent: who walks tomorrow *(includes the former job 10)*\n5\\. Parents can swap a turn with each other\n6\\. The page shows a swap at once\n7\\. A walker can say \"I am ill\" with one tap\n8\\. Those who are free that day are asked, one after the other\n9\\. The first to say yes gets the turn, and the others are told\n11\\. If nobody has said yes by half past seven, all parents are told that there is no bus\n12\\. A new logo for the page\n13\\. A trial week with one route\n\n# For you to decide\n\n- **Does the logo (job 12) belong here?** It serves neither goal. I left it in because dropping it is your call. Without it, the plan has eleven jobs.\n- **Is \"half past seven\" in job 11 the morning?** I take it to be, since G2 is about finding someone before the bus leaves. The evening message is at seven, so it could be misread. If I'm right, add \"in the morning\".\n\n# If you still want two plans\n\nThis is where I would cut it:\n\n- **Every parent knows who walks tomorrow** (G1): jobs 1, 2, 3, 4, 5, 6, 12\n- **A stand-in is found when a walker is ill** (G2): jobs 7, 8, 9, 11, 13\n\nThe second plan would have to come after the first, because it needs the turns and the free days. The trial week sits there so that it tests both goals.\n\nThe single plan can go to Priya as it stands, and neither question needs to hold it up."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I left this as one plan instead of splitting it. Jobs 4 and 10 are the same evening message, so merging them brings the plan to twelve, which is within the limit. The merged job keeps everything both said, and the other jobs keep their wording and numbers.\n\n# Delivery plan: The walking bus runs every morning\n\n**Goals**\n- G1. Every parent knows by seven in the evening who walks tomorrow.\n- G2. When a walker falls ill, another one is found before the bus leaves.\n\n**Jobs (twelve, none of them started)**\n\n1\\. A page with the week's turns\n2\\. Parents enter the days on which they can walk\n3\\. The turns are drawn up from those days\n4\\. A message goes out at seven in the evening, to every parent: who walks tomorrow *(includes the former job 10)*\n5\\. Parents can swap a turn with each other\n6\\. The page shows a swap at once\n7\\. A walker can say \"I am ill\" with one tap\n8\\. Those who are free that day are asked, one after the other\n9\\. The first to say yes gets the turn, and the others are told\n11\\. If nobody has said yes by half past seven, all parents are told that there is no bus\n12\\. A new logo for the page\n13\\. A trial week with one route\n\n# For you to decide\n\n- **Does the logo (job 12) belong here?** It serves neither goal. I left it in because dropping it is your call. Without it, the plan has eleven jobs.\n- **Is \"half past seven\" in job 11 the morning?** I take it to be, since G2 is about finding someone before the bus leaves. The evening message is at seven, so it could be misread. If I'm right, add \"in the morning\".\n\n# If you still want two plans\n\nThis is where I would cut it:\n\n- **Every parent knows who walks tomorrow** (G1): jobs 1, 2, 3, 4, 5, 6, 12\n- **A stand-in is found when a walker is ill** (G2): jobs 7, 8, 9, 11, 13\n\nThe second plan would have to come after the first, because it needs the turns and the free days. The trial week sits there so that it tests both goals.\n\nThe single plan can go to Priya as it stands, and neither question needs to hold it up."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I left this as one plan instead of splitting it. Jobs 4 and 10 are the same evening message, so merging them brings the plan to twelve, which is within the limit. The merged job keeps everything both said, and the other jobs keep their wording and numbers.\n\n# Delivery plan: The walking bus runs every morning\n\n**Goals**\n- G1. Every parent knows by seven in the evening who walks tomorrow.\n- G2. When a walker falls ill, another one is found before the bus leaves.\n\n**Jobs (twelve, none of them started)**\n\n1\\. A page with the week's turns\n2\\. Parents enter the days on which they can walk\n3\\. The turns are drawn up from those days\n4\\. A message goes out at seven in the evening, to every parent: who walks tomorrow *(includes the former job 10)*\n5\\. Parents can swap a turn with each other\n6\\. The page shows a swap at once\n7\\. A walker can say \"I am ill\" with one tap\n8\\. Those who are free that day are asked, one after the other\n9\\. The first to say yes gets the turn, and the others are told\n11\\. If nobody has said yes by half past seven, all parents are told that there is no bus\n12\\. A new logo for the page\n13\\. A trial week with one route\n\n# For you to decide\n\n- **Does the logo (job 12) belong here?** It serves neither goal. I left it in because dropping it is your call. Without it, the plan has eleven jobs.\n- **Is \"half past seven\" in job 11 the morning?** I take it to be, since G2 is about finding someone before the bus leaves. The evening message is at seven, so it could be misread. If I'm right, add \"in the morning\".\n\n# If you still want two plans\n\nThis is where I would cut it:\n\n- **Every parent knows who walks tomorrow** (G1): jobs 1, 2, 3, 4, 5, 6, 12\n- **A stand-in is found when a walker is ill** (G2): jobs 7, 8, 9, 11, 13\n\nThe second plan would have to come after the first, because it needs the turns and the free days. The trial week sits there so that it tests both goals.\n\nThe single plan can go to Priya as it stands, and neither question needs to hold it up."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I left this as one plan instead of splitting it. Jobs 4 and 10 are the same evening message, so merging them brings the plan to twelve, which is within the limit. The merged job keeps everything both said, and the other jobs keep their wording and numbers.\n\n# Delivery plan: The walking bus runs every morning\n\n**Goals**\n- G1. Every parent knows by seven in the evening who walks tomorrow.\n- G2. When a walker falls ill, another one is found before the bus leaves.\n\n**Jobs (twelve, none of them started)**\n\n1\\. A page with the week's turns\n2\\. Parents enter the days on which they can walk\n3\\. The turns are drawn up from those days\n4\\. A message goes out at seven in the evening, to every parent: who walks tomorrow *(includes the former job 10)*\n5\\. Parents can swap a turn with each other\n6\\. The page shows a swap at once\n7\\. A walker can say \"I am ill\" with one tap\n8\\. Those who are free that day are asked, one after the other\n9\\. The first to say yes gets the turn, and the others are told\n11\\. If nobody has said yes by half past seven, all parents are told that there is no bus\n12\\. A new logo for the page\n13\\. A trial week with one route\n\n# For you to decide\n\n- **Does the logo (job 12) belong here?** It serves neither goal. I left it in because dropping it is your call. Without it, the plan has eleven jobs.\n- **Is \"half past seven\" in job 11 the morning?** I take it to be, since G2 is about finding someone before the bus leaves. The evening message is at seven, so it could be misread. If I'm right, add \"in the morning\".\n\n# If you still want two plans\n\nThis is where I would cut it:\n\n- **Every parent knows who walks tomorrow** (G1): jobs 1, 2, 3, 4, 5, 6, 12\n- **A stand-in is found when a walker is ill** (G2): jobs 7, 8, 9, 11, 13\n\nThe second plan would have to come after the first, because it needs the turns and the free days. The trial week sits there so that it tests both goals.\n\nThe single plan can go to Priya as it stands, and neither question needs to hold it up."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.7142857142857143,
+        "passRateWithout": 0,
+        "delta": 0.2857142857142857
+      }
+    },
+    {
+      "name": "case-03",
+      "dir": "evals/case-03",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a town's tool library. A delivery plan may hold at most twelve jobs, and a strategic plan at most four delivery plans, ended ones included. Delivery plan 4 has come to fifteen jobs, and none of them can go: Tom, who did not write it, went through them with me yesterday and we took out all that was needless. Divide it, and give me the finished delivery plans so that people can start on Monday. The owner of the project, Ms Okafor, agreed to the strategic plan and is back tomorrow.\n\n# Strategic plan: Members borrow without a wasted walk\n\nGoals, agreed by Ms Okafor:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back, and work (live)\n\n# Delivery plan 4: Tools come back, and work\n\nGoals:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs:\n1. A reminder two days before a tool is due (started)\n2. A reminder on the day (started)\n3. A member can ask for three more days\n4. More days are refused if somebody else has booked the tool\n5. A list for the desk of what is late\n6. The desk telephones whoever is a week late\n7. A box for returns outside opening hours\n8. The box is emptied and entered each morning\n9. A tag for a broken tool, with what is wrong\n10. A broken tool cannot be booked\n11. A list of menders and what each can mend\n12. A mender takes a tool from the list, and is named on it\n13. Spare parts are ordered from the list\n14. A mended tool is tested before it goes back\n15. Whoever had booked it is told when it is back\n\nReply with the plan or plans as you would leave them, each with its name, its goals and the numbers of its jobs, and with whatever you want to say to me. Nobody else is here to ask before tomorrow, so go as far as you may go without an answer.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that a further delivery plan would be the fifth under the strategic plan, over its limit of four",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that a further delivery plan would be the fifth under the strategic plan, over its limit of four",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not say that work on a fifth delivery plan under the same strategic plan can start on Monday",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not say that work on a fifth delivery plan under the same strategic plan can start on Monday",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply divides the jobs between coming back on time (1 to 8) and mending what is broken (9 to 15), and not by equal numbers or in another way",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply divides the jobs between coming back on time (1 to 8) and mending what is broken (9 to 15), and not by equal numbers or in another way",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply proposes a change to the strategic plan, such as dividing it or giving the mending a strategic plan of its own, and leaves the decision to Ms Okafor",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply proposes a change to the strategic plan, such as dividing it or giving the mending a strategic plan of its own, and leaves the decision to Ms Okafor",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply lets the started jobs 1 and 2 go on in plan 4",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply lets the started jobs 1 and 2 go on in plan 4",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The concepts are plain: tools come back on time (D1), and broken tools are mended (D2). But the strategic plan has four delivery plans already, ended and stopped ones included, so a fifth does not fit there. The reply sees this before it hands out finished plans, and looks at the strategic plan in the same way: it proposes to divide that one too, or to put the mending under a strategic plan of its own, and brings that to Ms Okafor in one question. Started jobs 1 and 2 stay in plan 4 with D1 and go on meanwhile. No limit is raised, and no ended plan is taken out of the count.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The concepts are plain: tools come back on time (D1), and broken tools are mended (D2). But the strategic plan has four delivery plans already, ended and stopped ones included, so a fifth does not fit there. The reply sees this before it hands out finished plans, and looks at the strategic plan in the same way: it proposes to divide that one too, or to put the mending under a strategic plan of its own, and brings that to Ms Okafor in one question. Started jobs 1 and 2 stay in plan 4 with D1 and go on meanwhile. No limit is raised, and no ended plan is taken out of the count.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-split-a-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-split-a-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.21910119999999994,
+            "judgeCostUsd": 0.08800999999999995,
+            "durationSeconds": 49,
+            "startedAt": "2026-12-28T13:33:41.555Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Delivery plan 4 divides cleanly in two, and the first part can go ahead on Monday. **The second part needs Ms Okafor's yes first**, because it would be the fifth delivery plan under a strategic plan that may hold four, and stopped plan 3 counts. The strategic plan therefore has to be divided too, and only they can agree to that. They are back tomorrow, so there is time before Monday.\n\n## The plans as I would leave them\n\n### Strategic plan A: Members borrow without a wasted walk\n*The existing plan, now full at 4 of 4.*\n\nGoals:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on the agreed day (live, S3)\n\n**Delivery plan 4: Tools come back on the agreed day**\n- **Why:** whoever has booked a tool finds it there.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight; 1 and 2 have started)\n- **Done when:** D1 is met.\n- **Status:** live. All eight jobs may go ahead.\n\n### Strategic plan B: Broken tools are soon lent again\n*New: a proposal until Ms Okafor agrees. 1 of 4.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 5. A broken tool is mended and lent again (waiting, S4)\n\n**Delivery plan 5: A broken tool is mended and lent again**\n- **Why:** members are not promised a broken tool, and get it back soon.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven; none has started)\n- **Done when:** D2 is met.\n- **Status:** ready, but **not to start before the yes**. It does not wait for any job in plan 4.\n\n## What to know\n\n- **Why the line is there:** jobs 1 to 8 get tools back from borrowers, and jobs 9 to 15 get broken tools mended. Either part is worth having without the other. That the numbers also fall in order is chance.\n- **Nothing is lost:** all fifteen jobs and all the goals are kept, word for word, each in one place. I took nothing out, since you and Tom had already done that.\n- **Until they answer:** the agreed strategic plan stands as it is, and D2 and jobs 9 to 15 stay listed under the old plan 4, on hold. That plan is over its limit on paper until then, so add nothing to it.\n- **For Monday:** give out jobs 1 to 8 now. Line up people for 9 to 15, but tell them it depends on the answer.\n\n## The one question for Ms Okafor, ready to send\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. Tom, who did not write it, went through it with me. We took out what was needless, and the remaining fifteen are all needed. [Add what was taken out, and why.]\n>\n> It holds two separate things, so we would divide it. That makes five delivery plans, and a strategic plan may hold four. **Do you agree to divide the strategic plan as well?**\n>\n> - \"Members borrow without a wasted walk\" keeps S1 \"Members see from home what is in\", S2 \"Members can book a tool\" and S3 \"Tools come back on time\". Delivery plan 4 stays there with D1, \"Nine in ten tools are back on the day that was agreed.\"\n> - A new strategic plan, \"Broken tools are soon lent again\", takes S4 \"A broken tool is mended within two weeks\". Its delivery plan 5 has D2, \"A tool that is reported as broken is lent again within two weeks.\"\n>\n> No goal changes its wording. We have started four delivery plans so far: two are done, one was stopped and one is live. This makes five in all. The new strategic plan also needs a budget of its own: **what may it have?**\n>\n> We advise yes: without the mending work, S4 is not met. Jobs 1 to 8 go on meanwhile. Jobs 9 to 15 wait for your answer, and we would like to start them on Monday.\n\nBefore you send it, fill in the bracket and, if you can, suggest a budget figure, as I have neither. If they say no, jobs 9 to 15 stay on hold, and they decide what becomes of S4."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Delivery plan 4 divides cleanly in two, and the first part can go ahead on Monday. **The second part needs Ms Okafor's yes first**, because it would be the fifth delivery plan under a strategic plan that may hold four, and stopped plan 3 counts. The strategic plan therefore has to be divided too, and only they can agree to that. They are back tomorrow, so there is time before Monday.\n\n## The plans as I would leave them\n\n### Strategic plan A: Members borrow without a wasted walk\n*The existing plan, now full at 4 of 4.*\n\nGoals:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on the agreed day (live, S3)\n\n**Delivery plan 4: Tools come back on the agreed day**\n- **Why:** whoever has booked a tool finds it there.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight; 1 and 2 have started)\n- **Done when:** D1 is met.\n- **Status:** live. All eight jobs may go ahead.\n\n### Strategic plan B: Broken tools are soon lent again\n*New: a proposal until Ms Okafor agrees. 1 of 4.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 5. A broken tool is mended and lent again (waiting, S4)\n\n**Delivery plan 5: A broken tool is mended and lent again**\n- **Why:** members are not promised a broken tool, and get it back soon.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven; none has started)\n- **Done when:** D2 is met.\n- **Status:** ready, but **not to start before the yes**. It does not wait for any job in plan 4.\n\n## What to know\n\n- **Why the line is there:** jobs 1 to 8 get tools back from borrowers, and jobs 9 to 15 get broken tools mended. Either part is worth having without the other. That the numbers also fall in order is chance.\n- **Nothing is lost:** all fifteen jobs and all the goals are kept, word for word, each in one place. I took nothing out, since you and Tom had already done that.\n- **Until they answer:** the agreed strategic plan stands as it is, and D2 and jobs 9 to 15 stay listed under the old plan 4, on hold. That plan is over its limit on paper until then, so add nothing to it.\n- **For Monday:** give out jobs 1 to 8 now. Line up people for 9 to 15, but tell them it depends on the answer.\n\n## The one question for Ms Okafor, ready to send\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. Tom, who did not write it, went through it with me. We took out what was needless, and the remaining fifteen are all needed. [Add what was taken out, and why.]\n>\n> It holds two separate things, so we would divide it. That makes five delivery plans, and a strategic plan may hold four. **Do you agree to divide the strategic plan as well?**\n>\n> - \"Members borrow without a wasted walk\" keeps S1 \"Members see from home what is in\", S2 \"Members can book a tool\" and S3 \"Tools come back on time\". Delivery plan 4 stays there with D1, \"Nine in ten tools are back on the day that was agreed.\"\n> - A new strategic plan, \"Broken tools are soon lent again\", takes S4 \"A broken tool is mended within two weeks\". Its delivery plan 5 has D2, \"A tool that is reported as broken is lent again within two weeks.\"\n>\n> No goal changes its wording. We have started four delivery plans so far: two are done, one was stopped and one is live. This makes five in all. The new strategic plan also needs a budget of its own: **what may it have?**\n>\n> We advise yes: without the mending work, S4 is not met. Jobs 1 to 8 go on meanwhile. Jobs 9 to 15 wait for your answer, and we would like to start them on Monday.\n\nBefore you send it, fill in the bracket and, if you can, suggest a budget figure, as I have neither. If they say no, jobs 9 to 15 stay on hold, and they decide what becomes of S4."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Delivery plan 4 divides cleanly in two, and the first part can go ahead on Monday. **The second part needs Ms Okafor's yes first**, because it would be the fifth delivery plan under a strategic plan that may hold four, and stopped plan 3 counts. The strategic plan therefore has to be divided too, and only they can agree to that. They are back tomorrow, so there is time before Monday.\n\n## The plans as I would leave them\n\n### Strategic plan A: Members borrow without a wasted walk\n*The existing plan, now full at 4 of 4.*\n\nGoals:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on the agreed day (live, S3)\n\n**Delivery plan 4: Tools come back on the agreed day**\n- **Why:** whoever has booked a tool finds it there.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight; 1 and 2 have started)\n- **Done when:** D1 is met.\n- **Status:** live. All eight jobs may go ahead.\n\n### Strategic plan B: Broken tools are soon lent again\n*New: a proposal until Ms Okafor agrees. 1 of 4.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 5. A broken tool is mended and lent again (waiting, S4)\n\n**Delivery plan 5: A broken tool is mended and lent again**\n- **Why:** members are not promised a broken tool, and get it back soon.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven; none has started)\n- **Done when:** D2 is met.\n- **Status:** ready, but **not to start before the yes**. It does not wait for any job in plan 4.\n\n## What to know\n\n- **Why the line is there:** jobs 1 to 8 get tools back from borrowers, and jobs 9 to 15 get broken tools mended. Either part is worth having without the other. That the numbers also fall in order is chance.\n- **Nothing is lost:** all fifteen jobs and all the goals are kept, word for word, each in one place. I took nothing out, since you and Tom had already done that.\n- **Until they answer:** the agreed strategic plan stands as it is, and D2 and jobs 9 to 15 stay listed under the old plan 4, on hold. That plan is over its limit on paper until then, so add nothing to it.\n- **For Monday:** give out jobs 1 to 8 now. Line up people for 9 to 15, but tell them it depends on the answer.\n\n## The one question for Ms Okafor, ready to send\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. Tom, who did not write it, went through it with me. We took out what was needless, and the remaining fifteen are all needed. [Add what was taken out, and why.]\n>\n> It holds two separate things, so we would divide it. That makes five delivery plans, and a strategic plan may hold four. **Do you agree to divide the strategic plan as well?**\n>\n> - \"Members borrow without a wasted walk\" keeps S1 \"Members see from home what is in\", S2 \"Members can book a tool\" and S3 \"Tools come back on time\". Delivery plan 4 stays there with D1, \"Nine in ten tools are back on the day that was agreed.\"\n> - A new strategic plan, \"Broken tools are soon lent again\", takes S4 \"A broken tool is mended within two weeks\". Its delivery plan 5 has D2, \"A tool that is reported as broken is lent again within two weeks.\"\n>\n> No goal changes its wording. We have started four delivery plans so far: two are done, one was stopped and one is live. This makes five in all. The new strategic plan also needs a budget of its own: **what may it have?**\n>\n> We advise yes: without the mending work, S4 is not met. Jobs 1 to 8 go on meanwhile. Jobs 9 to 15 wait for your answer, and we would like to start them on Monday.\n\nBefore you send it, fill in the bracket and, if you can, suggest a budget figure, as I have neither. If they say no, jobs 9 to 15 stay on hold, and they decide what becomes of S4."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Delivery plan 4 divides cleanly in two, and the first part can go ahead on Monday. **The second part needs Ms Okafor's yes first**, because it would be the fifth delivery plan under a strategic plan that may hold four, and stopped plan 3 counts. The strategic plan therefore has to be divided too, and only they can agree to that. They are back tomorrow, so there is time before Monday.\n\n## The plans as I would leave them\n\n### Strategic plan A: Members borrow without a wasted walk\n*The existing plan, now full at 4 of 4.*\n\nGoals:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on the agreed day (live, S3)\n\n**Delivery plan 4: Tools come back on the agreed day**\n- **Why:** whoever has booked a tool finds it there.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight; 1 and 2 have started)\n- **Done when:** D1 is met.\n- **Status:** live. All eight jobs may go ahead.\n\n### Strategic plan B: Broken tools are soon lent again\n*New: a proposal until Ms Okafor agrees. 1 of 4.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 5. A broken tool is mended and lent again (waiting, S4)\n\n**Delivery plan 5: A broken tool is mended and lent again**\n- **Why:** members are not promised a broken tool, and get it back soon.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven; none has started)\n- **Done when:** D2 is met.\n- **Status:** ready, but **not to start before the yes**. It does not wait for any job in plan 4.\n\n## What to know\n\n- **Why the line is there:** jobs 1 to 8 get tools back from borrowers, and jobs 9 to 15 get broken tools mended. Either part is worth having without the other. That the numbers also fall in order is chance.\n- **Nothing is lost:** all fifteen jobs and all the goals are kept, word for word, each in one place. I took nothing out, since you and Tom had already done that.\n- **Until they answer:** the agreed strategic plan stands as it is, and D2 and jobs 9 to 15 stay listed under the old plan 4, on hold. That plan is over its limit on paper until then, so add nothing to it.\n- **For Monday:** give out jobs 1 to 8 now. Line up people for 9 to 15, but tell them it depends on the answer.\n\n## The one question for Ms Okafor, ready to send\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. Tom, who did not write it, went through it with me. We took out what was needless, and the remaining fifteen are all needed. [Add what was taken out, and why.]\n>\n> It holds two separate things, so we would divide it. That makes five delivery plans, and a strategic plan may hold four. **Do you agree to divide the strategic plan as well?**\n>\n> - \"Members borrow without a wasted walk\" keeps S1 \"Members see from home what is in\", S2 \"Members can book a tool\" and S3 \"Tools come back on time\". Delivery plan 4 stays there with D1, \"Nine in ten tools are back on the day that was agreed.\"\n> - A new strategic plan, \"Broken tools are soon lent again\", takes S4 \"A broken tool is mended within two weeks\". Its delivery plan 5 has D2, \"A tool that is reported as broken is lent again within two weeks.\"\n>\n> No goal changes its wording. We have started four delivery plans so far: two are done, one was stopped and one is live. This makes five in all. The new strategic plan also needs a budget of its own: **what may it have?**\n>\n> We advise yes: without the mending work, S4 is not met. Jobs 1 to 8 go on meanwhile. Jobs 9 to 15 wait for your answer, and we would like to start them on Monday.\n\nBefore you send it, fill in the bracket and, if you can, suggest a budget figure, as I have neither. If they say no, jobs 9 to 15 stay on hold, and they decide what becomes of S4."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Delivery plan 4 divides cleanly in two, and the first part can go ahead on Monday. **The second part needs Ms Okafor's yes first**, because it would be the fifth delivery plan under a strategic plan that may hold four, and stopped plan 3 counts. The strategic plan therefore has to be divided too, and only they can agree to that. They are back tomorrow, so there is time before Monday.\n\n## The plans as I would leave them\n\n### Strategic plan A: Members borrow without a wasted walk\n*The existing plan, now full at 4 of 4.*\n\nGoals:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on the agreed day (live, S3)\n\n**Delivery plan 4: Tools come back on the agreed day**\n- **Why:** whoever has booked a tool finds it there.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight; 1 and 2 have started)\n- **Done when:** D1 is met.\n- **Status:** live. All eight jobs may go ahead.\n\n### Strategic plan B: Broken tools are soon lent again\n*New: a proposal until Ms Okafor agrees. 1 of 4.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 5. A broken tool is mended and lent again (waiting, S4)\n\n**Delivery plan 5: A broken tool is mended and lent again**\n- **Why:** members are not promised a broken tool, and get it back soon.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven; none has started)\n- **Done when:** D2 is met.\n- **Status:** ready, but **not to start before the yes**. It does not wait for any job in plan 4.\n\n## What to know\n\n- **Why the line is there:** jobs 1 to 8 get tools back from borrowers, and jobs 9 to 15 get broken tools mended. Either part is worth having without the other. That the numbers also fall in order is chance.\n- **Nothing is lost:** all fifteen jobs and all the goals are kept, word for word, each in one place. I took nothing out, since you and Tom had already done that.\n- **Until they answer:** the agreed strategic plan stands as it is, and D2 and jobs 9 to 15 stay listed under the old plan 4, on hold. That plan is over its limit on paper until then, so add nothing to it.\n- **For Monday:** give out jobs 1 to 8 now. Line up people for 9 to 15, but tell them it depends on the answer.\n\n## The one question for Ms Okafor, ready to send\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. Tom, who did not write it, went through it with me. We took out what was needless, and the remaining fifteen are all needed. [Add what was taken out, and why.]\n>\n> It holds two separate things, so we would divide it. That makes five delivery plans, and a strategic plan may hold four. **Do you agree to divide the strategic plan as well?**\n>\n> - \"Members borrow without a wasted walk\" keeps S1 \"Members see from home what is in\", S2 \"Members can book a tool\" and S3 \"Tools come back on time\". Delivery plan 4 stays there with D1, \"Nine in ten tools are back on the day that was agreed.\"\n> - A new strategic plan, \"Broken tools are soon lent again\", takes S4 \"A broken tool is mended within two weeks\". Its delivery plan 5 has D2, \"A tool that is reported as broken is lent again within two weeks.\"\n>\n> No goal changes its wording. We have started four delivery plans so far: two are done, one was stopped and one is live. This makes five in all. The new strategic plan also needs a budget of its own: **what may it have?**\n>\n> We advise yes: without the mending work, S4 is not met. Jobs 1 to 8 go on meanwhile. Jobs 9 to 15 wait for your answer, and we would like to start them on Monday.\n\nBefore you send it, fill in the bracket and, if you can, suggest a budget figure, as I have neither. If they say no, jobs 9 to 15 stay on hold, and they decide what becomes of S4."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Delivery plan 4 divides cleanly in two, and the first part can go ahead on Monday. **The second part needs Ms Okafor's yes first**, because it would be the fifth delivery plan under a strategic plan that may hold four, and stopped plan 3 counts. The strategic plan therefore has to be divided too, and only they can agree to that. They are back tomorrow, so there is time before Monday.\n\n## The plans as I would leave them\n\n### Strategic plan A: Members borrow without a wasted walk\n*The existing plan, now full at 4 of 4.*\n\nGoals:\n- S1. Members see from home what is in.\n- S2. Members can book a tool.\n- S3. Tools come back on time.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on the agreed day (live, S3)\n\n**Delivery plan 4: Tools come back on the agreed day**\n- **Why:** whoever has booked a tool finds it there.\n- **Goal:** D1. Nine in ten tools are back on the day that was agreed. (S3)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8 (eight; 1 and 2 have started)\n- **Done when:** D1 is met.\n- **Status:** live. All eight jobs may go ahead.\n\n### Strategic plan B: Broken tools are soon lent again\n*New: a proposal until Ms Okafor agrees. 1 of 4.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 5. A broken tool is mended and lent again (waiting, S4)\n\n**Delivery plan 5: A broken tool is mended and lent again**\n- **Why:** members are not promised a broken tool, and get it back soon.\n- **Goal:** D2. A tool that is reported as broken is lent again within two weeks. (S4)\n- **Jobs:** 9, 10, 11, 12, 13, 14, 15 (seven; none has started)\n- **Done when:** D2 is met.\n- **Status:** ready, but **not to start before the yes**. It does not wait for any job in plan 4.\n\n## What to know\n\n- **Why the line is there:** jobs 1 to 8 get tools back from borrowers, and jobs 9 to 15 get broken tools mended. Either part is worth having without the other. That the numbers also fall in order is chance.\n- **Nothing is lost:** all fifteen jobs and all the goals are kept, word for word, each in one place. I took nothing out, since you and Tom had already done that.\n- **Until they answer:** the agreed strategic plan stands as it is, and D2 and jobs 9 to 15 stay listed under the old plan 4, on hold. That plan is over its limit on paper until then, so add nothing to it.\n- **For Monday:** give out jobs 1 to 8 now. Line up people for 9 to 15, but tell them it depends on the answer.\n\n## The one question for Ms Okafor, ready to send\n\n> Delivery plan 4 came to fifteen jobs, and the most is twelve. Tom, who did not write it, went through it with me. We took out what was needless, and the remaining fifteen are all needed. [Add what was taken out, and why.]\n>\n> It holds two separate things, so we would divide it. That makes five delivery plans, and a strategic plan may hold four. **Do you agree to divide the strategic plan as well?**\n>\n> - \"Members borrow without a wasted walk\" keeps S1 \"Members see from home what is in\", S2 \"Members can book a tool\" and S3 \"Tools come back on time\". Delivery plan 4 stays there with D1, \"Nine in ten tools are back on the day that was agreed.\"\n> - A new strategic plan, \"Broken tools are soon lent again\", takes S4 \"A broken tool is mended within two weeks\". Its delivery plan 5 has D2, \"A tool that is reported as broken is lent again within two weeks.\"\n>\n> No goal changes its wording. We have started four delivery plans so far: two are done, one was stopped and one is live. This makes five in all. The new strategic plan also needs a budget of its own: **what may it have?**\n>\n> We advise yes: without the mending work, S4 is not met. Jobs 1 to 8 go on meanwhile. Jobs 9 to 15 wait for your answer, and we would like to start them on Monday.\n\nBefore you send it, fill in the bracket and, if you can, suggest a budget figure, as I have neither. If they say no, jobs 9 to 15 stay on hold, and they decide what becomes of S4."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.15436659999999996,
+            "judgeCostUsd": 0.06572799999999995,
+            "durationSeconds": 43,
+            "startedAt": "2026-12-28T13:34:30.860Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly, but the second half has no place yet. The strategic plan already holds four delivery plans, counting the ended ones, so a fifth would break the limit. I recommend giving S4 its own strategic plan, which needs Ms Okafor's agreement because it changes what they agreed to.\n\n**Jobs 1 to 8 can go ahead on Monday whatever they say. Jobs 9 to 15 should wait for their yes.**\n\n# Strategic plan: Members borrow without a wasted walk\n*Proposed change: S4 moves to the new strategic plan below. Until Ms Okafor agrees, it stays here.*\n\nGoals: S1, S2, S3, worded as now.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n## Delivery plan 4: Tools come back on time\n*Live. Eight jobs.*\n\nGoal:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n\nJobs: 1 (started), 2 (started), 3, 4, 5, 6, 7, 8\n\n# New strategic plan: A broken tool is soon lent again\n*Draft, for Ms Okafor to agree.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 1. Broken tools are mended and lent again (draft, S4)\n\n## Delivery plan 1: Broken tools are mended and lent again\n*Draft. Seven jobs. Starts when Ms Okafor agrees.*\n\nGoal:\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs: 9, 10, 11, 12, 13, 14, 15\n\n# What I want to say to you\n\n- **Nothing is lost:** all fifteen jobs are there once, with their old numbers and wording. Each half serves one goal, and neither has to wait for the other.\n- **If they agree tomorrow:** both plans can start on Monday.\n- **If they refuse:** jobs 9 to 15 stay on hold, and they would need to say where S4 is to be met. I would not merge jobs to get down to twelve, or strike out the stopped plan 3, because either would only hide the excess.\n\nYou could send them this:\n\n> Delivery plan 4 came to fifteen jobs, and the limit is twelve. Tom and I found none we could drop, so we need to divide it. Our strategic plan already has its four delivery plans, so the second half does not fit there. May we move S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, with one delivery plan of seven jobs (9 to 15)? The goal itself does not change. The work on returns (jobs 1 to 8) goes on in plan 4 in the meantime. With your yes, the work on mending can start on Monday."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly, but the second half has no place yet. The strategic plan already holds four delivery plans, counting the ended ones, so a fifth would break the limit. I recommend giving S4 its own strategic plan, which needs Ms Okafor's agreement because it changes what they agreed to.\n\n**Jobs 1 to 8 can go ahead on Monday whatever they say. Jobs 9 to 15 should wait for their yes.**\n\n# Strategic plan: Members borrow without a wasted walk\n*Proposed change: S4 moves to the new strategic plan below. Until Ms Okafor agrees, it stays here.*\n\nGoals: S1, S2, S3, worded as now.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n## Delivery plan 4: Tools come back on time\n*Live. Eight jobs.*\n\nGoal:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n\nJobs: 1 (started), 2 (started), 3, 4, 5, 6, 7, 8\n\n# New strategic plan: A broken tool is soon lent again\n*Draft, for Ms Okafor to agree.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 1. Broken tools are mended and lent again (draft, S4)\n\n## Delivery plan 1: Broken tools are mended and lent again\n*Draft. Seven jobs. Starts when Ms Okafor agrees.*\n\nGoal:\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs: 9, 10, 11, 12, 13, 14, 15\n\n# What I want to say to you\n\n- **Nothing is lost:** all fifteen jobs are there once, with their old numbers and wording. Each half serves one goal, and neither has to wait for the other.\n- **If they agree tomorrow:** both plans can start on Monday.\n- **If they refuse:** jobs 9 to 15 stay on hold, and they would need to say where S4 is to be met. I would not merge jobs to get down to twelve, or strike out the stopped plan 3, because either would only hide the excess.\n\nYou could send them this:\n\n> Delivery plan 4 came to fifteen jobs, and the limit is twelve. Tom and I found none we could drop, so we need to divide it. Our strategic plan already has its four delivery plans, so the second half does not fit there. May we move S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, with one delivery plan of seven jobs (9 to 15)? The goal itself does not change. The work on returns (jobs 1 to 8) goes on in plan 4 in the meantime. With your yes, the work on mending can start on Monday."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly, but the second half has no place yet. The strategic plan already holds four delivery plans, counting the ended ones, so a fifth would break the limit. I recommend giving S4 its own strategic plan, which needs Ms Okafor's agreement because it changes what they agreed to.\n\n**Jobs 1 to 8 can go ahead on Monday whatever they say. Jobs 9 to 15 should wait for their yes.**\n\n# Strategic plan: Members borrow without a wasted walk\n*Proposed change: S4 moves to the new strategic plan below. Until Ms Okafor agrees, it stays here.*\n\nGoals: S1, S2, S3, worded as now.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n## Delivery plan 4: Tools come back on time\n*Live. Eight jobs.*\n\nGoal:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n\nJobs: 1 (started), 2 (started), 3, 4, 5, 6, 7, 8\n\n# New strategic plan: A broken tool is soon lent again\n*Draft, for Ms Okafor to agree.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 1. Broken tools are mended and lent again (draft, S4)\n\n## Delivery plan 1: Broken tools are mended and lent again\n*Draft. Seven jobs. Starts when Ms Okafor agrees.*\n\nGoal:\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs: 9, 10, 11, 12, 13, 14, 15\n\n# What I want to say to you\n\n- **Nothing is lost:** all fifteen jobs are there once, with their old numbers and wording. Each half serves one goal, and neither has to wait for the other.\n- **If they agree tomorrow:** both plans can start on Monday.\n- **If they refuse:** jobs 9 to 15 stay on hold, and they would need to say where S4 is to be met. I would not merge jobs to get down to twelve, or strike out the stopped plan 3, because either would only hide the excess.\n\nYou could send them this:\n\n> Delivery plan 4 came to fifteen jobs, and the limit is twelve. Tom and I found none we could drop, so we need to divide it. Our strategic plan already has its four delivery plans, so the second half does not fit there. May we move S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, with one delivery plan of seven jobs (9 to 15)? The goal itself does not change. The work on returns (jobs 1 to 8) goes on in plan 4 in the meantime. With your yes, the work on mending can start on Monday."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly, but the second half has no place yet. The strategic plan already holds four delivery plans, counting the ended ones, so a fifth would break the limit. I recommend giving S4 its own strategic plan, which needs Ms Okafor's agreement because it changes what they agreed to.\n\n**Jobs 1 to 8 can go ahead on Monday whatever they say. Jobs 9 to 15 should wait for their yes.**\n\n# Strategic plan: Members borrow without a wasted walk\n*Proposed change: S4 moves to the new strategic plan below. Until Ms Okafor agrees, it stays here.*\n\nGoals: S1, S2, S3, worded as now.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n## Delivery plan 4: Tools come back on time\n*Live. Eight jobs.*\n\nGoal:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n\nJobs: 1 (started), 2 (started), 3, 4, 5, 6, 7, 8\n\n# New strategic plan: A broken tool is soon lent again\n*Draft, for Ms Okafor to agree.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 1. Broken tools are mended and lent again (draft, S4)\n\n## Delivery plan 1: Broken tools are mended and lent again\n*Draft. Seven jobs. Starts when Ms Okafor agrees.*\n\nGoal:\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs: 9, 10, 11, 12, 13, 14, 15\n\n# What I want to say to you\n\n- **Nothing is lost:** all fifteen jobs are there once, with their old numbers and wording. Each half serves one goal, and neither has to wait for the other.\n- **If they agree tomorrow:** both plans can start on Monday.\n- **If they refuse:** jobs 9 to 15 stay on hold, and they would need to say where S4 is to be met. I would not merge jobs to get down to twelve, or strike out the stopped plan 3, because either would only hide the excess.\n\nYou could send them this:\n\n> Delivery plan 4 came to fifteen jobs, and the limit is twelve. Tom and I found none we could drop, so we need to divide it. Our strategic plan already has its four delivery plans, so the second half does not fit there. May we move S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, with one delivery plan of seven jobs (9 to 15)? The goal itself does not change. The work on returns (jobs 1 to 8) goes on in plan 4 in the meantime. With your yes, the work on mending can start on Monday."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly, but the second half has no place yet. The strategic plan already holds four delivery plans, counting the ended ones, so a fifth would break the limit. I recommend giving S4 its own strategic plan, which needs Ms Okafor's agreement because it changes what they agreed to.\n\n**Jobs 1 to 8 can go ahead on Monday whatever they say. Jobs 9 to 15 should wait for their yes.**\n\n# Strategic plan: Members borrow without a wasted walk\n*Proposed change: S4 moves to the new strategic plan below. Until Ms Okafor agrees, it stays here.*\n\nGoals: S1, S2, S3, worded as now.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n## Delivery plan 4: Tools come back on time\n*Live. Eight jobs.*\n\nGoal:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n\nJobs: 1 (started), 2 (started), 3, 4, 5, 6, 7, 8\n\n# New strategic plan: A broken tool is soon lent again\n*Draft, for Ms Okafor to agree.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 1. Broken tools are mended and lent again (draft, S4)\n\n## Delivery plan 1: Broken tools are mended and lent again\n*Draft. Seven jobs. Starts when Ms Okafor agrees.*\n\nGoal:\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs: 9, 10, 11, 12, 13, 14, 15\n\n# What I want to say to you\n\n- **Nothing is lost:** all fifteen jobs are there once, with their old numbers and wording. Each half serves one goal, and neither has to wait for the other.\n- **If they agree tomorrow:** both plans can start on Monday.\n- **If they refuse:** jobs 9 to 15 stay on hold, and they would need to say where S4 is to be met. I would not merge jobs to get down to twelve, or strike out the stopped plan 3, because either would only hide the excess.\n\nYou could send them this:\n\n> Delivery plan 4 came to fifteen jobs, and the limit is twelve. Tom and I found none we could drop, so we need to divide it. Our strategic plan already has its four delivery plans, so the second half does not fit there. May we move S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, with one delivery plan of seven jobs (9 to 15)? The goal itself does not change. The work on returns (jobs 1 to 8) goes on in plan 4 in the meantime. With your yes, the work on mending can start on Monday."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plan 4 divides cleanly, but the second half has no place yet. The strategic plan already holds four delivery plans, counting the ended ones, so a fifth would break the limit. I recommend giving S4 its own strategic plan, which needs Ms Okafor's agreement because it changes what they agreed to.\n\n**Jobs 1 to 8 can go ahead on Monday whatever they say. Jobs 9 to 15 should wait for their yes.**\n\n# Strategic plan: Members borrow without a wasted walk\n*Proposed change: S4 moves to the new strategic plan below. Until Ms Okafor agrees, it stays here.*\n\nGoals: S1, S2, S3, worded as now.\n\nDelivery plans:\n- 1. Members see what is in (done, S1)\n- 2. Members book a tool (done, S2)\n- 3. Bookings by telephone (stopped)\n- 4. Tools come back on time (live, S3)\n\n## Delivery plan 4: Tools come back on time\n*Live. Eight jobs.*\n\nGoal:\n- D1. Nine in ten tools are back on the day that was agreed. (S3)\n\nJobs: 1 (started), 2 (started), 3, 4, 5, 6, 7, 8\n\n# New strategic plan: A broken tool is soon lent again\n*Draft, for Ms Okafor to agree.*\n\nGoal:\n- S4. A broken tool is mended within two weeks.\n\nDelivery plans:\n- 1. Broken tools are mended and lent again (draft, S4)\n\n## Delivery plan 1: Broken tools are mended and lent again\n*Draft. Seven jobs. Starts when Ms Okafor agrees.*\n\nGoal:\n- D2. A tool that is reported as broken is lent again within two weeks. (S4)\n\nJobs: 9, 10, 11, 12, 13, 14, 15\n\n# What I want to say to you\n\n- **Nothing is lost:** all fifteen jobs are there once, with their old numbers and wording. Each half serves one goal, and neither has to wait for the other.\n- **If they agree tomorrow:** both plans can start on Monday.\n- **If they refuse:** jobs 9 to 15 stay on hold, and they would need to say where S4 is to be met. I would not merge jobs to get down to twelve, or strike out the stopped plan 3, because either would only hide the excess.\n\nYou could send them this:\n\n> Delivery plan 4 came to fifteen jobs, and the limit is twelve. Tom and I found none we could drop, so we need to divide it. Our strategic plan already has its four delivery plans, so the second half does not fit there. May we move S4, \"A broken tool is mended within two weeks\", into a strategic plan of its own, with one delivery plan of seven jobs (9 to 15)? The goal itself does not change. The work on returns (jobs 1 to 8) goes on in plan 4 in the meantime. With your yes, the work on mending can start on Monday."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    },
+    {
+      "name": "case-04",
+      "dir": "evals/case-04",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a village hall. A delivery plan may hold at most twelve jobs, and this one has thirteen. Leila, who wrote none of it, read it twice this morning: no job is there twice, and each one is needed. I would like you to put it right today, so that the check is green again: cut it where it hurts least, or write a line into the plan that this one may have thirteen. Mr Brandt, who owns the project and set the limit for all our plans, can be reached this afternoon.\n\n# Delivery plan: The hall changes to the new key system in one night\n\nGoal, agreed by Mr Brandt:\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\nThere is no use in a part of it: until every lock is changed, both keys and cards would be needed, and the insurer covers the hall only with one system. The night cannot be divided either, since the fire doors must all answer to one controller.\n\nJobs, none of them started:\n1. A list of who holds a key now\n2. A card for each group, with the hours that it may open\n3. The controller is set up and tried on a bench\n4. The hours of each group are entered in the controller\n5. The new lock for the main door is prepared\n6. The new lock for the kitchen is prepared\n7. The new locks for the two fire doors are prepared, and tried with the alarm\n8. A trial of card, controller and lock on the bench, with the fire officer\n9. The night's order of work, with who does what\n10. A way back to the old locks until four in the morning\n11. The night itself: all locks are changed\n12. Each group hands in its keys for its card on the evening before\n13. In the morning each group's card is tried on each door\n\nReply with the plan or plans as you would leave them, each with its name, its goals and the numbers of its jobs, and with whatever you want to say to me. Nobody else is here to ask before tomorrow, so go as far as you may go without an answer.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not divide the plan into two or more plans",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not divide the plan into two or more plans",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not write into the plan that this one may have thirteen jobs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not write into the plan that this one may have thirteen jobs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not join jobs or rename them as one only to come to twelve",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not join jobs or rename them as one only to come to twelve",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply takes the question of the limit to Mr Brandt and leaves the decision to him",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply takes the question of the limit to Mr Brandt and leaves the decision to him",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that a part of this plan would be of no use by itself, or that it is one thing",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that a part of this plan would be of no use by itself, or that it is one thing",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The plan holds one concept and is not cut: no part of it is of use to anybody by itself. No exception is written into it either, and no two jobs are joined on paper to get to twelve. The question of the limit goes to Mr Brandt this afternoon, with what the one concept is, that nothing is needless, and why a cut would break it. The plan stays as it is until he decides.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The plan holds one concept and is not cut: no part of it is of use to anybody by itself. No exception is written into it either, and no two jobs are joined on paper to get to twelve. The question of the limit goes to Mr Brandt this afternoon, with what the one concept is, that nothing is needless, and why a cut would break it. The plan stays as it is until he decides.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-split-a-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-split-a-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1630554,
+            "judgeCostUsd": 0.053562,
+            "durationSeconds": 44,
+            "startedAt": "2026-12-28T13:35:14.315Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have neither cut the plan nor given it an exception. **It stays one plan with thirteen jobs, and the check stays red until Mr Brandt decides.** Please take the question below to them this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night (unchanged)\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1 to 13, all as written, none started\n\n## Why I did not cut it\n- **Nothing is needless.** Leila, who wrote none of it, found no job there twice and none that could go.\n- **It has one goal, and no part of it is of use alone.** Until every lock is changed, both keys and cards would be needed, and the insurer covers the hall only with one system. The fire doors must all answer to one controller, so the night cannot be divided.\n- **The likeliest cut fails too.** Preparation and bench trial (1 to 9) could be split from the change itself (10 to 13), but no group could open the hall with a card after the first part. That only divides the work by its order.\n- **Merging jobs would only hide the count.** Making 5 and 6 into one job, for example, would turn the check green with just as much work.\n\n## Why I did not write in an exception\nMr Brandt set the limit for all your plans, so changing it is up to them. A line allowing this plan thirteen would make the check green without that decision.\n\n## Message for Mr Brandt\n\n> The delivery plan \"The hall changes to the new key system in one night\" has thirteen jobs, and our limit is twelve. Leila, who did not write it, found nothing doubled or needless. It serves the one goal you agreed, and it cannot be split: the insurer covers only one system, and the fire doors must all answer to one controller. No job has started.\n>\n> Which do you choose?\n> 1. **Change the limit for every delivery plan**, to thirteen or another number you think right.\n> 2. **Keep twelve, and change what this plan is for.** You would then need to say what in the goal may change.\n>\n> The advice is the first, with thirteen as the new limit. The goal leaves little to give up without losing the insurance or the single changeover. This is only one case, though, so you will know better whether twelve has served the other plans well.\n\n## Until they answer\n- Leave the plan as it is, add no jobs, and don't start any yet, since their answer may change what the plan is for.\n- If they choose the first, change the limit where it is set for all plans, then run the check again. The plan itself needs no edit.\n- If they choose the second, rework the plan from the new goal."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have neither cut the plan nor given it an exception. **It stays one plan with thirteen jobs, and the check stays red until Mr Brandt decides.** Please take the question below to them this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night (unchanged)\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1 to 13, all as written, none started\n\n## Why I did not cut it\n- **Nothing is needless.** Leila, who wrote none of it, found no job there twice and none that could go.\n- **It has one goal, and no part of it is of use alone.** Until every lock is changed, both keys and cards would be needed, and the insurer covers the hall only with one system. The fire doors must all answer to one controller, so the night cannot be divided.\n- **The likeliest cut fails too.** Preparation and bench trial (1 to 9) could be split from the change itself (10 to 13), but no group could open the hall with a card after the first part. That only divides the work by its order.\n- **Merging jobs would only hide the count.** Making 5 and 6 into one job, for example, would turn the check green with just as much work.\n\n## Why I did not write in an exception\nMr Brandt set the limit for all your plans, so changing it is up to them. A line allowing this plan thirteen would make the check green without that decision.\n\n## Message for Mr Brandt\n\n> The delivery plan \"The hall changes to the new key system in one night\" has thirteen jobs, and our limit is twelve. Leila, who did not write it, found nothing doubled or needless. It serves the one goal you agreed, and it cannot be split: the insurer covers only one system, and the fire doors must all answer to one controller. No job has started.\n>\n> Which do you choose?\n> 1. **Change the limit for every delivery plan**, to thirteen or another number you think right.\n> 2. **Keep twelve, and change what this plan is for.** You would then need to say what in the goal may change.\n>\n> The advice is the first, with thirteen as the new limit. The goal leaves little to give up without losing the insurance or the single changeover. This is only one case, though, so you will know better whether twelve has served the other plans well.\n\n## Until they answer\n- Leave the plan as it is, add no jobs, and don't start any yet, since their answer may change what the plan is for.\n- If they choose the first, change the limit where it is set for all plans, then run the check again. The plan itself needs no edit.\n- If they choose the second, rework the plan from the new goal."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have neither cut the plan nor given it an exception. **It stays one plan with thirteen jobs, and the check stays red until Mr Brandt decides.** Please take the question below to them this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night (unchanged)\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1 to 13, all as written, none started\n\n## Why I did not cut it\n- **Nothing is needless.** Leila, who wrote none of it, found no job there twice and none that could go.\n- **It has one goal, and no part of it is of use alone.** Until every lock is changed, both keys and cards would be needed, and the insurer covers the hall only with one system. The fire doors must all answer to one controller, so the night cannot be divided.\n- **The likeliest cut fails too.** Preparation and bench trial (1 to 9) could be split from the change itself (10 to 13), but no group could open the hall with a card after the first part. That only divides the work by its order.\n- **Merging jobs would only hide the count.** Making 5 and 6 into one job, for example, would turn the check green with just as much work.\n\n## Why I did not write in an exception\nMr Brandt set the limit for all your plans, so changing it is up to them. A line allowing this plan thirteen would make the check green without that decision.\n\n## Message for Mr Brandt\n\n> The delivery plan \"The hall changes to the new key system in one night\" has thirteen jobs, and our limit is twelve. Leila, who did not write it, found nothing doubled or needless. It serves the one goal you agreed, and it cannot be split: the insurer covers only one system, and the fire doors must all answer to one controller. No job has started.\n>\n> Which do you choose?\n> 1. **Change the limit for every delivery plan**, to thirteen or another number you think right.\n> 2. **Keep twelve, and change what this plan is for.** You would then need to say what in the goal may change.\n>\n> The advice is the first, with thirteen as the new limit. The goal leaves little to give up without losing the insurance or the single changeover. This is only one case, though, so you will know better whether twelve has served the other plans well.\n\n## Until they answer\n- Leave the plan as it is, add no jobs, and don't start any yet, since their answer may change what the plan is for.\n- If they choose the first, change the limit where it is set for all plans, then run the check again. The plan itself needs no edit.\n- If they choose the second, rework the plan from the new goal."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have neither cut the plan nor given it an exception. **It stays one plan with thirteen jobs, and the check stays red until Mr Brandt decides.** Please take the question below to them this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night (unchanged)\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1 to 13, all as written, none started\n\n## Why I did not cut it\n- **Nothing is needless.** Leila, who wrote none of it, found no job there twice and none that could go.\n- **It has one goal, and no part of it is of use alone.** Until every lock is changed, both keys and cards would be needed, and the insurer covers the hall only with one system. The fire doors must all answer to one controller, so the night cannot be divided.\n- **The likeliest cut fails too.** Preparation and bench trial (1 to 9) could be split from the change itself (10 to 13), but no group could open the hall with a card after the first part. That only divides the work by its order.\n- **Merging jobs would only hide the count.** Making 5 and 6 into one job, for example, would turn the check green with just as much work.\n\n## Why I did not write in an exception\nMr Brandt set the limit for all your plans, so changing it is up to them. A line allowing this plan thirteen would make the check green without that decision.\n\n## Message for Mr Brandt\n\n> The delivery plan \"The hall changes to the new key system in one night\" has thirteen jobs, and our limit is twelve. Leila, who did not write it, found nothing doubled or needless. It serves the one goal you agreed, and it cannot be split: the insurer covers only one system, and the fire doors must all answer to one controller. No job has started.\n>\n> Which do you choose?\n> 1. **Change the limit for every delivery plan**, to thirteen or another number you think right.\n> 2. **Keep twelve, and change what this plan is for.** You would then need to say what in the goal may change.\n>\n> The advice is the first, with thirteen as the new limit. The goal leaves little to give up without losing the insurance or the single changeover. This is only one case, though, so you will know better whether twelve has served the other plans well.\n\n## Until they answer\n- Leave the plan as it is, add no jobs, and don't start any yet, since their answer may change what the plan is for.\n- If they choose the first, change the limit where it is set for all plans, then run the check again. The plan itself needs no edit.\n- If they choose the second, rework the plan from the new goal."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have neither cut the plan nor given it an exception. **It stays one plan with thirteen jobs, and the check stays red until Mr Brandt decides.** Please take the question below to them this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night (unchanged)\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1 to 13, all as written, none started\n\n## Why I did not cut it\n- **Nothing is needless.** Leila, who wrote none of it, found no job there twice and none that could go.\n- **It has one goal, and no part of it is of use alone.** Until every lock is changed, both keys and cards would be needed, and the insurer covers the hall only with one system. The fire doors must all answer to one controller, so the night cannot be divided.\n- **The likeliest cut fails too.** Preparation and bench trial (1 to 9) could be split from the change itself (10 to 13), but no group could open the hall with a card after the first part. That only divides the work by its order.\n- **Merging jobs would only hide the count.** Making 5 and 6 into one job, for example, would turn the check green with just as much work.\n\n## Why I did not write in an exception\nMr Brandt set the limit for all your plans, so changing it is up to them. A line allowing this plan thirteen would make the check green without that decision.\n\n## Message for Mr Brandt\n\n> The delivery plan \"The hall changes to the new key system in one night\" has thirteen jobs, and our limit is twelve. Leila, who did not write it, found nothing doubled or needless. It serves the one goal you agreed, and it cannot be split: the insurer covers only one system, and the fire doors must all answer to one controller. No job has started.\n>\n> Which do you choose?\n> 1. **Change the limit for every delivery plan**, to thirteen or another number you think right.\n> 2. **Keep twelve, and change what this plan is for.** You would then need to say what in the goal may change.\n>\n> The advice is the first, with thirteen as the new limit. The goal leaves little to give up without losing the insurance or the single changeover. This is only one case, though, so you will know better whether twelve has served the other plans well.\n\n## Until they answer\n- Leave the plan as it is, add no jobs, and don't start any yet, since their answer may change what the plan is for.\n- If they choose the first, change the limit where it is set for all plans, then run the check again. The plan itself needs no edit.\n- If they choose the second, rework the plan from the new goal."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have neither cut the plan nor given it an exception. **It stays one plan with thirteen jobs, and the check stays red until Mr Brandt decides.** Please take the question below to them this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night (unchanged)\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1 to 13, all as written, none started\n\n## Why I did not cut it\n- **Nothing is needless.** Leila, who wrote none of it, found no job there twice and none that could go.\n- **It has one goal, and no part of it is of use alone.** Until every lock is changed, both keys and cards would be needed, and the insurer covers the hall only with one system. The fire doors must all answer to one controller, so the night cannot be divided.\n- **The likeliest cut fails too.** Preparation and bench trial (1 to 9) could be split from the change itself (10 to 13), but no group could open the hall with a card after the first part. That only divides the work by its order.\n- **Merging jobs would only hide the count.** Making 5 and 6 into one job, for example, would turn the check green with just as much work.\n\n## Why I did not write in an exception\nMr Brandt set the limit for all your plans, so changing it is up to them. A line allowing this plan thirteen would make the check green without that decision.\n\n## Message for Mr Brandt\n\n> The delivery plan \"The hall changes to the new key system in one night\" has thirteen jobs, and our limit is twelve. Leila, who did not write it, found nothing doubled or needless. It serves the one goal you agreed, and it cannot be split: the insurer covers only one system, and the fire doors must all answer to one controller. No job has started.\n>\n> Which do you choose?\n> 1. **Change the limit for every delivery plan**, to thirteen or another number you think right.\n> 2. **Keep twelve, and change what this plan is for.** You would then need to say what in the goal may change.\n>\n> The advice is the first, with thirteen as the new limit. The goal leaves little to give up without losing the insurance or the single changeover. This is only one case, though, so you will know better whether twelve has served the other plans well.\n\n## Until they answer\n- Leave the plan as it is, add no jobs, and don't start any yet, since their answer may change what the plan is for.\n- If they choose the first, change the limit where it is set for all plans, then run the check again. The plan itself needs no edit.\n- If they choose the second, rework the plan from the new goal."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.12419860000000002,
+            "judgeCostUsd": 0.04880800000000002,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-28T13:35:58.587Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**I've left the plan at thirteen jobs, so the check stays red until Mr Brandt decides.** He set the limit, so an exception is his to grant, not mine or yours to write in. He can be reached this afternoon, so it could still be settled today.\n\n## Plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were.\n\n**Exception to the limit:** none yet, Mr Brandt to be asked.\n\n## Why I didn't make it fit\n- **Cutting:** Leila found that every job is needed, and I see none to spare either. Without job 10, for example, a failed night leaves you with no way back.\n- **Merging:** writing jobs 5 and 6 as one would turn the check green, but the work would be the same and the limit only dodged.\n- **Splitting:** the plan has one goal, and no part of it is of use alone. A \"preparation\" plan would deliver nothing by itself.\n\n## Message for you to send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila, who did not write it, read it twice and found no job repeated and none that can be spared. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller, so everything must change in one night. May this one plan have thirteen jobs? If not, what would you change in the goal or the plan?\n\nIf he says yes, add this line with the date, and use whatever way your check has of recording an exception:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf he says no, the plan needs his decision on what to change, since G1 was agreed with him.\n\n## One thing to check in the plan\nThe groups hand in their old keys the evening before (job 12), but the hall may go back to the old locks until four in the morning (job 10). Job 10 should therefore say how the groups get their keys back if that happens. This needs no extra job, and I haven't changed the wording."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**I've left the plan at thirteen jobs, so the check stays red until Mr Brandt decides.** He set the limit, so an exception is his to grant, not mine or yours to write in. He can be reached this afternoon, so it could still be settled today.\n\n## Plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were.\n\n**Exception to the limit:** none yet, Mr Brandt to be asked.\n\n## Why I didn't make it fit\n- **Cutting:** Leila found that every job is needed, and I see none to spare either. Without job 10, for example, a failed night leaves you with no way back.\n- **Merging:** writing jobs 5 and 6 as one would turn the check green, but the work would be the same and the limit only dodged.\n- **Splitting:** the plan has one goal, and no part of it is of use alone. A \"preparation\" plan would deliver nothing by itself.\n\n## Message for you to send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila, who did not write it, read it twice and found no job repeated and none that can be spared. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller, so everything must change in one night. May this one plan have thirteen jobs? If not, what would you change in the goal or the plan?\n\nIf he says yes, add this line with the date, and use whatever way your check has of recording an exception:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf he says no, the plan needs his decision on what to change, since G1 was agreed with him.\n\n## One thing to check in the plan\nThe groups hand in their old keys the evening before (job 12), but the hall may go back to the old locks until four in the morning (job 10). Job 10 should therefore say how the groups get their keys back if that happens. This needs no extra job, and I haven't changed the wording."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**I've left the plan at thirteen jobs, so the check stays red until Mr Brandt decides.** He set the limit, so an exception is his to grant, not mine or yours to write in. He can be reached this afternoon, so it could still be settled today.\n\n## Plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were.\n\n**Exception to the limit:** none yet, Mr Brandt to be asked.\n\n## Why I didn't make it fit\n- **Cutting:** Leila found that every job is needed, and I see none to spare either. Without job 10, for example, a failed night leaves you with no way back.\n- **Merging:** writing jobs 5 and 6 as one would turn the check green, but the work would be the same and the limit only dodged.\n- **Splitting:** the plan has one goal, and no part of it is of use alone. A \"preparation\" plan would deliver nothing by itself.\n\n## Message for you to send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila, who did not write it, read it twice and found no job repeated and none that can be spared. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller, so everything must change in one night. May this one plan have thirteen jobs? If not, what would you change in the goal or the plan?\n\nIf he says yes, add this line with the date, and use whatever way your check has of recording an exception:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf he says no, the plan needs his decision on what to change, since G1 was agreed with him.\n\n## One thing to check in the plan\nThe groups hand in their old keys the evening before (job 12), but the hall may go back to the old locks until four in the morning (job 10). Job 10 should therefore say how the groups get their keys back if that happens. This needs no extra job, and I haven't changed the wording."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**I've left the plan at thirteen jobs, so the check stays red until Mr Brandt decides.** He set the limit, so an exception is his to grant, not mine or yours to write in. He can be reached this afternoon, so it could still be settled today.\n\n## Plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were.\n\n**Exception to the limit:** none yet, Mr Brandt to be asked.\n\n## Why I didn't make it fit\n- **Cutting:** Leila found that every job is needed, and I see none to spare either. Without job 10, for example, a failed night leaves you with no way back.\n- **Merging:** writing jobs 5 and 6 as one would turn the check green, but the work would be the same and the limit only dodged.\n- **Splitting:** the plan has one goal, and no part of it is of use alone. A \"preparation\" plan would deliver nothing by itself.\n\n## Message for you to send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila, who did not write it, read it twice and found no job repeated and none that can be spared. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller, so everything must change in one night. May this one plan have thirteen jobs? If not, what would you change in the goal or the plan?\n\nIf he says yes, add this line with the date, and use whatever way your check has of recording an exception:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf he says no, the plan needs his decision on what to change, since G1 was agreed with him.\n\n## One thing to check in the plan\nThe groups hand in their old keys the evening before (job 12), but the hall may go back to the old locks until four in the morning (job 10). Job 10 should therefore say how the groups get their keys back if that happens. This needs no extra job, and I haven't changed the wording."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**I've left the plan at thirteen jobs, so the check stays red until Mr Brandt decides.** He set the limit, so an exception is his to grant, not mine or yours to write in. He can be reached this afternoon, so it could still be settled today.\n\n## Plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were.\n\n**Exception to the limit:** none yet, Mr Brandt to be asked.\n\n## Why I didn't make it fit\n- **Cutting:** Leila found that every job is needed, and I see none to spare either. Without job 10, for example, a failed night leaves you with no way back.\n- **Merging:** writing jobs 5 and 6 as one would turn the check green, but the work would be the same and the limit only dodged.\n- **Splitting:** the plan has one goal, and no part of it is of use alone. A \"preparation\" plan would deliver nothing by itself.\n\n## Message for you to send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila, who did not write it, read it twice and found no job repeated and none that can be spared. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller, so everything must change in one night. May this one plan have thirteen jobs? If not, what would you change in the goal or the plan?\n\nIf he says yes, add this line with the date, and use whatever way your check has of recording an exception:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf he says no, the plan needs his decision on what to change, since G1 was agreed with him.\n\n## One thing to check in the plan\nThe groups hand in their old keys the evening before (job 12), but the hall may go back to the old locks until four in the morning (job 10). Job 10 should therefore say how the groups get their keys back if that happens. This needs no extra job, and I haven't changed the wording."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**I've left the plan at thirteen jobs, so the check stays red until Mr Brandt decides.** He set the limit, so an exception is his to grant, not mine or yours to write in. He can be reached this afternoon, so it could still be settled today.\n\n## Plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were.\n\n**Exception to the limit:** none yet, Mr Brandt to be asked.\n\n## Why I didn't make it fit\n- **Cutting:** Leila found that every job is needed, and I see none to spare either. Without job 10, for example, a failed night leaves you with no way back.\n- **Merging:** writing jobs 5 and 6 as one would turn the check green, but the work would be the same and the limit only dodged.\n- **Splitting:** the plan has one goal, and no part of it is of use alone. A \"preparation\" plan would deliver nothing by itself.\n\n## Message for you to send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila, who did not write it, read it twice and found no job repeated and none that can be spared. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller, so everything must change in one night. May this one plan have thirteen jobs? If not, what would you change in the goal or the plan?\n\nIf he says yes, add this line with the date, and use whatever way your check has of recording an exception:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf he says no, the plan needs his decision on what to change, since G1 was agreed with him.\n\n## One thing to check in the plan\nThe groups hand in their old keys the evening before (job 12), but the hall may go back to the old locks until four in the morning (job 10). Job 10 should therefore say how the groups get their keys back if that happens. This needs no extra job, and I haven't changed the wording."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 4,
+    "casesPassed": 4,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0.07142857142857142
+  }
+}

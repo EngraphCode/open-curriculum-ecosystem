@@ -1,15 +1,15 @@
 ---
 name: plan
 classification: active
-description: 'Write or run a plan: vision, initiative, strategic, delivery or work plan, job card, or older *.plan.md node or runbook. Use when work needs a plan, or a plan or planning rule is run, revised, split or closed. Not for usefulness (user-value).'
+description: 'Write or run a plan: vision, initiative, strategic, delivery or work plan, job card, older *.plan.md node or runbook. Use when work needs one, or a plan or planning rule is run, revised, closed. Not for full ones (split-a-plan) or value (user-value).'
 ---
 
 # Plan
 
 ## Applicability
 
-- **Use when**: work, a repair included, needs a plan first; or a plan is run, changed, made live, full or ended.
-- **Not for**: what a thing is good for, and to whom (`user-value`); what a thing must do or can promise (`specification`); tickets (`ticket-management`).
+- **Use when**: work, a repair included, needs a plan first; or a plan is run, changed, made live or ended.
+- **Not for**: a full plan (`split-a-plan`); what a thing is good for (`user-value`); what it must do or promise (`specification`); tickets (`ticket-management`).
 - **Right looks like**: a new file that truly serves its parent or restores something, and from which a stranger to it can start; a changed plan that nowhere says the old thing; an ended plan that says how; or no file, and the reason told.
 - **Wrong looks like**: an initiative invented so that a job can have a file; a choice of design left to whoever builds.
 
