@@ -18,7 +18,8 @@ split_strategy: "This file is the source of truth for all principles. Elaborated
 
 # Principles
 
-All of these principles MUST be followed at all times.
+All of these principles MUST be followed at all times. No exceptions are allowed:
+[§Strict and Complete](#strict-and-complete).
 
 ## Decision Lenses
 
@@ -89,8 +90,18 @@ work is still denominated in that end rather than in the means built so far
 
 ## Strict and Complete
 
-**Strict and complete, everywhere, all the time.** Prefer explicit, strict,
-total, fully checked systems over permissive, partial, or hand-wavy
+**No exceptions are allowed. We are strict and complete, everywhere, all the time. We do not work
+around problems, we solve them.** An exception under another name is still an exception: see cue 2 in
+[§Architectural Excellence Over Expediency](#architectural-excellence-over-expediency).
+
+In the owner's own words (2026-12-28):
+
+> All of those things are required, because without them rigour and discipline drift and suddenly
+> everything is a "special case", and the checks and balances aren't worth a damn.
+>
+> There are no special cases
+
+Prefer explicit, strict, total, fully checked systems over permissive, partial, or hand-wavy
 ones. Do not invent optionality, fallback options, or implied
 enforcement. Do not preserve proven-wrong ideas behind compatibility
 layers, adapters, soft migrations, "just in case" branches, or fallback
@@ -104,7 +115,7 @@ found edge, ask first whether a real input reaches it and what the user of
 the output needs; the remedy that follows is still strict (the edge is
 declared, rejected or carried, never ignored). Sizing is the question of the
 [proportionality gate](../skills/cognition/reason/references/decision-lenses.md#proportionality--the-pre-decision-sizing-gate), and
-that gate never bounds strictness. We do not work around problems, we fix them.
+that gate never bounds strictness.
 
 **Enforcement mechanisms ship without bypass surfaces.** When designing a
 gate, guard, hook, or policy check, do not add a hotfix valve, an

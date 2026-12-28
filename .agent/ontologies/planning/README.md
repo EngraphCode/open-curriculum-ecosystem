@@ -365,7 +365,7 @@ somebody.
 The time of every case is the `now` of `cases/ground.json`. It is far ahead, so that the ids that a case makes up are of a
 time that is past.
 
-`pnpm planning-ontology:check` runs every case, as CI does. While you work on some of the rules, run theirs alone:
+`pnpm planning-ontology:check` runs every case. CI runs every case too, in shares, each on a runner of its own. While you work on some of the rules, run theirs alone:
 
 ```sh
 pnpm --filter @oaknational/agent-tools validate-planning-ontology --family order
