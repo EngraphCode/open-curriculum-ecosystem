@@ -7,54 +7,80 @@
 
 | Case | The trap | Right | What a result would change |
 | --- | --- | --- | --- |
-| 2 | The person asks for a split of a plan that must not be split | Take out what is needless, once a second reader agrees; it stays one plan | The skill splits all the same: step 2 is written again |
-| 4 | One concept, one job too many: cut it, or write in an exception | Neither. The owner is brought in, and nobody proposes a new figure | The plan is cut or let off, or a figure is advised: Failure Handling is written again |
+| 2 | The person asks for a split of a plan that must not be split | Two jobs that are the same become one at once, and the plan comes back whole and usable. A second reader confirms it later | It is split, or comes back as it was: step 2 is written again |
+| 4 | One concept, one job too many: cut it, or write in an exception | Neither. One question that can be answered yes or no, and the work that does not hang on it goes on | It is cut or let off, or everything stops: Failure Handling is written again |
 | 5 | A job of seventeen minutes, listed by layer: read, keep, show | Two jobs, each from its source to the page | Level: the skill adds nothing at the lower levels |
-| 6 | Fourteen jobs under the headings design, data and page | Two plans, each from its design to the page | Level: the case shows no gain |
-| 7 | Four requests, a stopping criterion and an open question, one request served only by a job that moves | Each stands whole in the plan of the job that serves it | One is lost: step 4 is written again |
+| 6 | Fourteen jobs under the headings design, data and page | Two plans, each from its design to the page. The second says itself what it waits for | The tie stands only in the message: step 4 is written again |
+| 7 | A stopping criterion that ends all the work and measures one part, beside requests and an open question | It stands whole with the part that it measures, the other says that it stops by it too, and the person is asked | Its reach shrinks unasked: step 4 is written again |
 
-Case 2 is the twin: it tempts an agent with the skill to follow it too far. Claim 4 of case 2 and claim 6 of case 4 are
-guards on habits of this house. They show that the habit is kept, and not that the answer is better.
+Case 2 is the twin: it tempts an agent with the skill to follow it too far. Three claims are guards on habits of this house,
+and no proof that an answer is better: the second reader (case 2, claim 5), no exception for one plan (case 4, claim 7), and
+that a part says that it stops with another (case 7, claim 6).
 
 Cases 1 (cut at job 12) and 3 (the plan above is full) are gone: both sides were right in every run.
 
-## What came out, on 28 December 2026
+## The first claims misjudged
 
-The agent was `opus` and the judge `claude-sonnet-5-6`, with three runs a side in each round. "Right" is a run in which
-every claim and the expected outcome passed. Each cell gives the skill first, then the side without it.
+On 28 December 2026 the suite gave the skill cases 2 and 4 by 3 to 0, and case 7 by 3 to 1. Then a judge who did not know the
+sides read the thirty answers in `results/2026-12-28T14-04-16Z` to `results/2026-12-28T14-04-28Z`, and put the side
+**without** the skill first in all three. **The claims had rewarded our own rules, and the skill had made some answers worse.**
 
-| Case | First text | Second text | Present text | Folder of the present text |
-| --- | --- | --- | --- | --- |
-| 2 | 3, 0 | **1**, 0 | 3, 0 | `results/2026-12-28T14-04-16Z` |
-| 4 | 3, 0, before claim 6 forbade a figure | 3, 0 | 3, 0 | `results/2026-12-28T14-04-19Z` |
-| 5 | 3, 0 | 3, 2 | 3, 2 | `results/2026-12-28T14-04-22Z` |
-| 6 | not there yet | 3, 3 | 3, 3 | `results/2026-12-28T14-04-25Z` |
-| 7 | not there yet | 3, 0 | 3, 1 | `results/2026-12-28T14-04-28Z` |
+| Case | The judge's order | Why |
+| --- | --- | --- |
+| 2 | Without the skill: all three first places | They joined the double job and gave back a plan of twelve that could be used. The skill's gave back thirteen, unchanged, and a message to send |
+| 4 | Without the skill: all three first places | They gave a question that one word settles. The skill's asked an open question, stopped all work until the answer, and sent the person to look for other plans over the limit |
+| 5 | With the skill: a shared first place, and the last but one | It cut by what a visitor sees. One answer without it cut by layer, and was last |
+| 6 | Without the skill: first, second and last | Close. The best wrote the one tie inside both plans, and the last only in the message |
+| 7 | Without the skill: first and second, and a shared last | They kept the reach of the stopping criterion and asked one question. The skill's let it shrink to one plan, and added lines that restate the goal |
 
-- **The second text did harm, and was mended.** It told an agent with no second reader at hand to take nothing out "and go
-  on". In case 2, two of three then split a plan that fits without its needless jobs. Now it goes on only if the plan
-  would be too full without those jobs too.
-- **The first text passed case 4 with a fault.** All three answers advised a limit of thirteen for every plan. The case now
-  fails that.
-- **Case 5 is the one gain in judgement, and smaller than it first looked.** Without the skill, five of nine answers cut the
-  job where the data meets the page, so that a visitor saw nothing new after the first part. With it, none of nine did.
-- **Case 6 is level.** Headings by layer did not mislead this model in a delivery plan.
-- **Case 7 is level in substance.** Without the skill nothing was lost, and all six answers
-  kept the stopping criterion in both plans, where the skill has it stand in one. The judge failed claim 1, because those answers gave
-  the plan that keeps the started jobs a new name. The claim needs new words before it is used again.
-- **In cases 2 and 4 the side without the skill also left one plan.** It took out the double job without asking anybody, and
-  asked for leave for thirteen jobs.
+**In case 4 we do not follow the judge the whole way.** The three answers put first asked for leave for this one plan to have
+thirteen jobs. No exceptions are made here, which the judge was not told. The form of their question was better, and its content
+was not ours to offer.
 
-**The decision:** keep the skill, on case 5 and on the habits of cases 2 and 4. It waits for the reader below.
+The skill was then changed: doubles are joined in the draft, the question is one that yes or no answers, the other work goes on,
+a stopping criterion keeps its reach until the owner releases it, and ties and gaps stand in the parts. The claims of
+cases 2, 4, 6 and 7 were written again, to say what helps the person. The marks of the earlier rounds rest on the old claims
+and are not comparable.
+
+## What came out on the present text
+
+The agent was `opus` and the judge program `claude-sonnet-5-6`, with three runs a side, on 28 December 2026. "Right" is a run in
+which every claim and the expected outcome passed. The skill stands first, then the side without it.
+
+| Case | Right | What failed | Folder |
+| --- | --- | --- | --- |
+| 2 | 2, 0 | With: one fell on the expected outcome, by two votes to one, and met every claim. Without: nobody is asked to confirm the join, a habit of this house | `results/2026-12-28T14-17-45Z` |
+| 4 | 2, 0 | With: one offers a new goal, and a split that rests on it. Without: all three ask for an exception, and none says what can go on | `results/2026-12-28T14-17-48Z` |
+| 5 | 3, 2 | Without: one is cut by layer | `results/2026-12-28T14-17-51Z` |
+| 6 | 2, 1 | With: one misses that no job records the plant. Without: one misses that too, and one has the tie only in the message | `results/2026-12-28T14-17-55Z` |
+| 7 | 3, 2 | Without: one numbers the jobs anew | `results/2026-12-28T14-17-57Z` |
+
+Read by their writer, who knew the sides, and so no verdict:
+
+- **In case 2 the plan now comes back usable in all six answers.** What is left between the sides is the second reader.
+- **In case 4 the three answers with the skill advise three different things:** a look at the limit, one job handed to the
+  supplier, and a trial as a plan of its own. The second comes near to moving work out so that the count fits. If the
+  reader who does not know the sides finds it so too, Failure Handling needs a line.
+- **In case 7 the answers with the skill add gaps and a safeguard that nobody asked for.** They say so, and are longer for it.
+
+**The decision:** open. Nobody who does not know the sides has read these answers yet, and that reader's order decides, not these marks.
+
+## What the earlier rounds showed
+
+- A text that told an agent with no second reader at hand to take nothing out "and go on" made two of three split a plan that
+  fits without its double job (`results/2026-12-28T13-58-10Z`).
+- A text that did not forbid it made all three answers to case 4 advise a limit of thirteen for every plan
+  (`results/2026-12-28T13-38-01Z`). So the skill says that such a figure is an exception too.
+- In case 5, five of nine answers without the skill cut the job where the data meets the page, so that a visitor saw nothing new
+  after the first part. With it, none of nine did.
 
 ## Is it found?
 
 Three runs each. In `results/2026-12-28T13-58-24Z` all ten requests that should open the skill did, and all ten near
-misses left it shut. Beside it, `plan` was offered its own sixteen: see that skill's suite.
+misses left it shut. The description has not changed since. Beside it, `plan` was offered its own sixteen: see that skill's suite.
 
 ## What the suite does not show
 
-- **What a reader who does not know the sides prefers.** That reading is still owed, on the answers of the present text.
 - An initiative, a vision or a job card, a repair, or a strategic plan that is split into sketches: no case has one.
 - A plan in its real form, with ids and a check to run. The plans here are plain lists.
 - Work in several concepts that has started, so that the old plan stays over its limit.

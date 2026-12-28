@@ -113,7 +113,7 @@ Two things are not yet work:
 
 ## Judgement, not machinery
 
-Upkeep is never split, merged, relabelled or reclassified to fit a tier, a cap or the order. The reviewer of upkeep asks:
+Upkeep that is over a limit is split along its concepts, as any plan is. The parts still need the agreement that the whole needed. It is never merged, relabelled or reclassified to fit a tier, a cap or the order. The reviewer of upkeep asks:
 
 - What behaviour that worked before does it restore, or what does it keep working while nothing is broken? A bug fix adds its proof first.
 - Can any user now do something that they could not before?
