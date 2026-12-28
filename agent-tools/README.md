@@ -392,7 +392,7 @@ cd agent-tools && node --import tsx smoke-tests/collaboration-tui-start.smoke.ts
 There is no `git config user.email` fallback. Platform wrappers or harness
 environments must pass an explicit session seed. Current wrapper status,
 including the difference between derived identity, Claude's statusline, and
-manual `/rename` title changes, plus the current-state Codex statusline item
+Claude's session-title hook, plus the current-state Codex statusline item
 allowlist note, is documented in
 [docs/agent-identity.md](docs/agent-identity.md).
 

@@ -7,7 +7,7 @@
  * agent identity from `session_id`, appends `PRACTICE_AGENT_SESSION_ID_CLAUDE`
  * to `$CLAUDE_ENV_FILE` so subsequent Bash tool calls in the session can read
  * it, and prints a `hookSpecificOutput` JSON object with `additionalContext`
- * carrying the identity row plus a non-binding `/rename` suggestion. The hook
+ * carrying the identity row. The hook
  * is a soft surface: any failure path emits an empty `{}` object so the
  * harness never disrupts the session.
  *

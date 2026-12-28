@@ -45,30 +45,19 @@ genuinely blocks forward motion, as a blocker — never as an alternative
 lane. The owner names those sessions when they want them; root-cause
 investigation is incident-driven rather than menu-driven.
 
-## Session Title — `/rename` Suggestion
+## Session Title
 
-As soon as the session intent is clear and BEFORE any significant
-implementation (no source edits, no scaffolding, no claim opening
-beyond pure-reading work), suggest the user run:
+In Claude Code a hook titles the session at its first prompt, and at any later
+prompt where the title differs: `<name> (<prefix>)`, or
+`<name> (<prefix>) - <role>` where the session was started as an agent. The title stays constant, so that a message to
+it keeps arriving. Suggest no `/rename` there, and put no intent in a title.
 
-> `/rename <session-name> - <intent>`
+On a platform with no such hook that has `/rename`, suggest the user run it
+once, with your name and role:
 
-where `<session-name>` is your PDR-027 display name and `<intent>` is
-the cycle, plan, or boundary you have committed to landing.
+> `/rename <name> - <role>`
 
-The suggestion is surfaced **once**, at the moment intent first clears:
-
-- Solo sessions: typically after the Per-Session Landing Commitment
-  above is declared.
-- Team sessions: after rendezvous resolves and cycle / boundary
-  assignment is settled. See
-  [`team-bootstrap.md` First Moves, move 6](team-bootstrap.md)
-  for the team-shaped invocation point.
-
-Never surface `/rename` in closeout summaries — by then the title
-either matches the work (no-op) or no longer matches because the work
-shifted (in which case the rename is too late to inform the title's
-audience). This section is the standing rule's doctrine home.
+This section is the standing rule's doctrine home.
 
 ## Work Shape and Simple Plan
 

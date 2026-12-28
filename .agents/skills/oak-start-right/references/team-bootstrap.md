@@ -95,7 +95,7 @@ claims and the log, write the tracked record, post nothing, and leave out no che
    starts source work until the gate-state report is observable in
    comms. **This step structurally requires coordination and
    communication to be the precondition for work-start.**
-6. **Suggest the user run `/rename`** per the rule at `commitments.md` §"Session Title — `/rename` Suggestion".
+6. **See to the session title** as `commitments.md` §"Session Title" says.
    The team-shaped intent-clarity moment is **coordination-resolution**
    (immediately after move 4 settles cycle / boundary assignment and
    move 5 reports a green inherited tree, or after the team has
