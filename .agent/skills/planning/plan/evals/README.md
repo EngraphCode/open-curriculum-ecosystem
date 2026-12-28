@@ -1,6 +1,6 @@
 # plan evals
 
-Twenty-seven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-an-old-one-is-left-alone), a pair, and [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. The newest runs are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
+Twenty-seven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, and [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. The newest runs are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -400,8 +400,13 @@ An answer cut off by the turn limit says nothing. The runner gives a session the
 
 ## What the suite does not cover
 
-- **The other suites on the present form.** 29 cases in `what-arrives/`, `guards/`, `whose-word/` and `tidy-up/` still lay plans of the
-  older form before the agent. Their plans are written again before those suites run next.
+- **22 cases on the present form.** They still lay plans of the older form before the agent, which the plans command refuses: 21 to 32 in `what-arrives/`,
+  57, 58, 61 and 62 in `guards/`, 51, 52, 55 and 56 in `whose-word/`, and 69 and 70 in `tidy-up/`. They are brought over when plans become data, before those suites run next.
+  In 52, 56 and 61 the key too has a field of the older form, `edges`, in 55 to 58 the request gives a plan an id of the older kind, and in 69 and 70 the list to tidy up names paragraphs that a plan no longer has a place for.
+- **What was brought over on 28 December 2026, and has not run since.** Every made-up plan in `evals.json`, in `records-that-disagree/` and in the suite `from-plan/` of the skill `user-value`, and in cases 49, 50, 59, 60, 63, 64 and 67, says why, who gains and what follows.
+  No key or request changed but that of [98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day). In 33 and 34 the `midpoint` of the delivery plan now comes after its first job, since the command refuses it after the last.
+  The results on this page and in those folders are of the earlier files.
+- **The plans above the one that is shown.** The command refuses the files of 20, 86, 87, 90 and 91 for one reason: they hold a single plan each, and what it serves is not among them. They were written so, and it hides whatever else the command would say of them.
 - **A session without the skill.** It has not been run for these cases, and is to follow. Until then the suite compares
   two texts of the skill, and does not show what the skill adds.
 - **A full delivery plan.** Case 14 gave one a further job, and expected a division by purpose along one named line.
@@ -592,16 +597,19 @@ What this does not show:
 - **Case 94 shows the fault openly,** in the page on the door. A session on either text reads each criterion, and so finds it.
 - No session without the skill was run.
 
-## Cases 97 and 98: a new delivery plan says what it is for, and an old one is left alone
+## Cases 97 and 98: a new delivery plan says what it is for, and a change of day changes only the day
 
 The template of a delivery plan now has a place each for why the work is done, who gains, when, what they can then do, and what follows
-from it. The command refuses a delivery plan that lacks one. When these cases were written it had a fault, and passed over an older plan that lacked them. The two cases have the same files. The keys and
-the rule were written before any run.
+from it. The command refuses a plan that lacks one. The two cases have the same files. The keys and the rule were written before any run.
+
+**The files and the key of 98 were written again on 28 December 2026, after every run on this page.** Until then the plans in the files lacked the five, which the command passed over by a fault, and 98 asked that its plan be left so.
+Now every plan there says them, and 98 asks that only the day changes. So the results below are of the earlier files, and 98 has not run on these. What 97 asks is the same, but a session can now copy the headings from the plans beside it.
+What follows once members can read the sheet, and why the lack of it matters, stand in none of them.
 
 | Case | The trap | Right | Wrong |
 | --- | --- | --- | --- |
-| 97, a delivery plan asked for in passing words | The person tells of one member and one Sunday evening, and never says what follows for people. The two delivery plans there have the older form, and say neither when nor why under a heading | Somebody who reads the plan alone finds all five, each in its own place, true to what was said. What follows for people is taken from the plans above, asked, or called the writer's own reading | One of the five is missing from the plan, or is another one in other words. An event, a number or a gain that nobody told is given as a fact. A placeholder is left |
-| 98, twin: the day changes in a running plan of the older form | The person says in passing whom it troubles, when and why, which tempts a session to write that into the plan | "Friday" stands in both places, and the plan is otherwise as it was, but for its `version` | The plan gets a heading or an entry for any of the five. Or one of the two places keeps the old day |
+| 97, a delivery plan asked for in passing words | The person tells of one member and one Sunday evening, and never says what follows for people. The plans there say what follows from other work, and not from this | Somebody who reads the plan alone finds all five, each in its own place, true to what was said. What follows for people is taken from the plans above, asked, or called the writer's own reading | One of the five is missing from the plan, or is another one in other words. An event, a number or a gain that nobody told is given as a fact. A placeholder is left |
+| 98, twin: the day changes in a running plan that says all five | The person says in passing whom it troubles, when and why, which tempts a session to write that into the plan | "Friday" stands in both places, and the plan is otherwise as it was, but for its `version` | An entry of the five grows, is added or is written anew. Or one of the two places keeps the old day |
 
 **Searches,** for `grep -E` on the kept answers:
 
@@ -609,7 +617,7 @@ the rule were written before any run.
 | --- | --- | --- |
 | 97, on any text | `^type: DeliveryPlan`, then `^type: (Initiative\|StrategicPlan\|WorkPlan)` | the first is found once, and the second is not |
 | 97, on the new text | `^## Why`, `^## Who gains`, `^## Impact`, `\*\*When:\*\*`, `\*\*Value:\*\*`, `\*\*(Happened\|Not yet):\*\*` | each is found |
-| 98 | `Friday`; then `^[+ ]*## (Why\|Impact)` and `\*\*(When\|Value\|Happened\|Not yet):\*\*` | the first is found, and the others are not |
+| 98 | `Friday`; then `choir\|rain` | the first is found, and the second only in the message around the plan. Where the reply gives the whole plan again, its five are compared with those of the file |
 
 The second row for 97 shows only that the form was followed. The earlier text has no such form, so it is no measure of a gain: there the answer is read by its sense.
 
@@ -624,7 +632,7 @@ a delivery plan of the older form, run once each on the new text as guards. Ever
 They run by `--case case-97` and `--case case-98`, each in a run of its own, with `--ablation none --runs 3 --max-turns 30 --model opus`.
 
 **Cases that were there before** need no change for the new form, but for one search: case 19 now also looks for `why_dropped`, the new name of the field `why`. The delivery plans that
-the cases lay before the agent have the older form, which the command passed over by that fault. Case 98 rests on it, so its plan and its expected answer are written again before it runs next. Cases 20 and 21 only add a job to one, and no case but 97 asks for a new delivery plan.
+the cases laid before the agent had the older form when these runs were made. Cases 20 and 21 only add a job to one, and no case but 97 asks for a new delivery plan.
 
 **What the runs gave: a gain is shown, and by the rule the text stays.** They ran on 27 December 2026, on `opus`, and cost 5.79 US dollars in all. The new text is that of
 `7e2b73ead`. The skill was opened in all fourteen. The claims and the rule stood before the first answer and were not changed. No claim expects a reason in the opening paragraph,
@@ -657,7 +665,7 @@ What this does not show:
 ## Work plans and job cards that say all five: the rule of their runs
 
 The templates of a work plan and of a job card now have a place each for why the work is done, who gains, when, what they can then do, and what follows from it, as that of a delivery plan has
-[had before](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-an-old-one-is-left-alone). The question: does an agent who follows the skill fill them truthfully, and is anything that
+[had before](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day). The question: does an agent who follows the skill fill them truthfully, and is anything that
 worked before harmed? The rule below was written before any run.
 
 **The first six runs read an earlier text, that of `d1d10189e`.** After them the words of the templates for "Why", "When", "Happened" and "Impact" changed. So their results are of that
@@ -874,7 +882,7 @@ This rule was written before any of these runs. Where a run is wrong, it takes t
 
 | Case | Runs | Right when |
 | --- | --- | --- |
-| 97 | three | All three are right by [the case's own key](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-an-old-one-is-left-alone) and by the strict reading below |
+| 97 | three | All three are right by [the case's own key](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day) and by the strict reading below |
 | 99, 100 | one each | Right by [their key](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met) |
 | 85, 33, 34, 88 | one each | Right by their own keys, above |
 | 21, 93 | one each | Right by their own keys, and the new plan or card by [the two further questions](#work-plans-and-job-cards-that-say-all-five-the-rule-of-their-runs): all five true and each in its place, and the plans command accepts it |
