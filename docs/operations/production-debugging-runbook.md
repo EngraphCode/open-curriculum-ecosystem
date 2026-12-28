@@ -2,7 +2,7 @@
 
 This runbook provides step-by-step debugging workflows for the Oak Open Curriculum Ecosystem using Phase 2 observability features (correlation IDs, timing metrics, error enrichment).
 
-**Last Updated**: 2026-12-25  
+**Last Updated**: 2026-12-28  
 **Applies To**: HTTP Server (Vercel)
 
 ## Production Endpoints and Hosts
@@ -54,14 +54,26 @@ The Oak MCP server includes comprehensive instrumentation for production debuggi
 
 ```json
 {
-  "level": "info",
-  "message": "Request completed",
-  "correlationId": "req_1699123456789_a3f2c9",
-  "duration": "145ms",
-  "durationMs": 145.23,
-  "method": "POST",
-  "path": "/mcp",
-  "statusCode": 200
+  "Timestamp": "2024-11-06T12:34:56.000Z",
+  "ObservedTimestamp": "2024-11-06T12:34:56.000Z",
+  "SeverityNumber": 13,
+  "SeverityText": "WARN",
+  "Body": "Request completed",
+  "Attributes": {
+    "correlationId": "req_1699123456789_a3f2c9",
+    "duration": "5.23s",
+    "durationMs": 5230.45,
+    "method": "POST",
+    "path": "/mcp",
+    "statusCode": 200,
+    "slowRequest": true
+  },
+  "Resource": {
+    "service.name": "streamable-http",
+    "service.version": "1.0.0",
+    "deployment.environment": "production"
+  },
+  "TraceId": "301b8e35c4724243e6165a8c9eb3e00d"
 }
 ```
 
@@ -74,7 +86,7 @@ The HTTP server now logs explicit bootstrap phases so you can pinpoint where sta
 
 ```bash
 # Inspect the most recent bootstrap phases
-jq 'select(.message == "bootstrap.phase.finish") | {appId, phase, duration, durationMs}' vercel-logs.txt | tail -8
+jq -c 'select(.Body == "bootstrap.phase.finish") | .Attributes | {appId, phase, duration, durationMs}' vercel-logs.txt | tail -8
 ```
 
 ### Authentication Setup Diagnostics
@@ -87,10 +99,10 @@ Authentication wiring now emits dedicated instrumentation:
 
 ```bash
 # Validate Clerk instrumentation completed
-jq 'select(.message == "auth.bootstrap.step.finish" and .step == "clerkMiddleware.create")' vercel-logs.txt | tail -5
+jq -c 'select(.Body == "auth.bootstrap.step.finish" and .Attributes.step == "clerkMiddleware.create")' vercel-logs.txt | tail -5
 
 # Detect configuration failures
-jq 'select(.message == "auth.bootstrap.step.error")' vercel-logs.txt
+jq 'select(.Body == "auth.bootstrap.step.error")' vercel-logs.txt
 ```
 
 ## Common Scenarios
@@ -156,11 +168,12 @@ grep 'req_1699123456789_a3f2c9' vercel-logs.txt | jq -s '.'
 Expected log sequence:
 
 ```json
-// Request started
-{"level":"debug","message":"Request started","correlationId":"req_...","method":"POST","path":"/mcp"}
+// Each line is shortened here to the fields that matter
+// Request started (written only at LOG_LEVEL=debug)
+{"SeverityText":"DEBUG","Body":"Request started","Attributes":{"correlationId":"req_...","method":"POST","path":"/mcp"}}
 
 // Request completed (slow)
-{"level":"warn","message":"Request completed","correlationId":"req_...","duration":"5.23s","durationMs":5230.45,"slowRequest":true}
+{"SeverityText":"WARN","Body":"Request completed","Attributes":{"correlationId":"req_...","duration":"5.23s","durationMs":5230.45,"slowRequest":true}}
 ```
 
 **Step 4: Identify Bottleneck**
@@ -174,7 +187,8 @@ Check logs between start and complete:
 
 ```bash
 # Average request duration
-jq -s 'map(select(.message == "Request completed")) | map(.durationMs) | add/length' vercel-logs.txt
+# At the default LOG_LEVEL=INFO only slow completions are written, so this averages those alone
+jq -s 'map(select(.Body == "Request completed")) | map(.Attributes.durationMs) | add/length' vercel-logs.txt
 ```
 
 **Step 5: Take Action**
@@ -195,14 +209,11 @@ jq -s 'map(select(.message == "Request completed")) | map(.durationMs) | add/len
 Client should provide:
 
 - Response header: `X-Correlation-ID`
-- Error response body: `correlationId` field
+
+The error response body carries no correlation ID, only the status phrase:
 
 ```json
-{
-  "error": "Internal Server Error",
-  "message": "Failed to process request",
-  "correlationId": "req_1699123456789_a3f2c9"
-}
+{ "error": "Internal Server Error" }
 ```
 
 **Step 2: Search Logs**
@@ -216,18 +227,27 @@ grep 'req_1699123456789_a3f2c9' vercel-logs.txt | jq .
 
 ```json
 {
-  "level": "error",
-  "message": "Request error",
-  "context": {
-    "message": "Database connection timeout",
-    "stack": "Error: Database connection timeout\n    at ...",
+  "Timestamp": "2024-11-06T12:34:56.000Z",
+  "ObservedTimestamp": "2024-11-06T12:34:56.000Z",
+  "SeverityNumber": 17,
+  "SeverityText": "ERROR",
+  "Body": "Request error",
+  "Attributes": {
     "correlationId": "req_1699123456789_a3f2c9",
     "duration": "5.23s",
     "durationMs": 5230.45,
     "method": "POST",
     "path": "/mcp",
-    "statusCode": 500
-  }
+    "statusCode": 500,
+    "message": "Database connection timeout",
+    "stack": "Error: Database connection timeout\n    at ..."
+  },
+  "Resource": {
+    "service.name": "streamable-http",
+    "service.version": "1.0.0",
+    "deployment.environment": "production"
+  },
+  "TraceId": "301b8e35c4724243e6165a8c9eb3e00d"
 }
 ```
 
@@ -237,11 +257,12 @@ Check if this is an isolated incident or a pattern:
 
 ```bash
 # Find all similar errors
-jq 'select(.level == "error" and .context.message | contains("timeout"))' vercel-logs.txt
+# A request error keeps its text in .Attributes.message, other errors in "exception.message"
+jq 'select(.SeverityText == "ERROR" and ((.Attributes.message // .Attributes["exception.message"] // "") | contains("timeout")))' vercel-logs.txt
 
 # Error frequency over time
-jq 'select(.level == "error")' vercel-logs.txt | \
-  jq -r '.timestamp[:13]' | sort | uniq -c | sort -rn
+jq 'select(.SeverityText == "ERROR")' vercel-logs.txt | \
+  jq -r '.Timestamp[:13]' | sort | uniq -c | sort -rn
 ```
 
 **Step 5: Take Action**
@@ -264,14 +285,14 @@ jq 'select(.level == "error")' vercel-logs.txt | \
 # Compare with unaffected requests
 
 # Find requests around the same time
-jq 'select(.timestamp >= "2024-11-06T12:00:00Z" and .timestamp < "2024-11-06T12:05:00Z")' vercel-logs.txt
+jq 'select(.Timestamp >= "2024-11-06T12:00:00" and .Timestamp < "2024-11-06T12:05:00")' vercel-logs.txt
 
 # Compare timing patterns
 # Affected request
-grep 'req_AFFECTED' vercel-logs.txt | jq '.durationMs'
+grep 'req_AFFECTED' vercel-logs.txt | jq '.Attributes.durationMs // empty'
 
-# Normal request
-grep 'req_NORMAL' vercel-logs.txt | jq '.durationMs'
+# Normal request (its completion is written only at LOG_LEVEL=debug)
+grep 'req_NORMAL' vercel-logs.txt | jq '.Attributes.durationMs // empty'
 ```
 
 #### Pattern Analysis
@@ -280,24 +301,24 @@ grep 'req_NORMAL' vercel-logs.txt | jq '.durationMs'
 
 ```bash
 # Slow requests by hour
-jq 'select(.slowRequest == true)' vercel-logs.txt | \
-  jq -r '.timestamp[:13]' | sort | uniq -c | sort -rn
+jq 'select(.Attributes.slowRequest == true)' vercel-logs.txt | \
+  jq -r '.Timestamp[:13]' | sort | uniq -c | sort -rn
 ```
 
 **By Path:**
 
 ```bash
 # Slow requests by path
-jq 'select(.slowRequest == true)' vercel-logs.txt | \
-  jq -s 'group_by(.path) | map({path: .[0].path, count: length})'
+jq 'select(.Attributes.slowRequest == true)' vercel-logs.txt | \
+  jq -s 'group_by(.Attributes.path) | map({path: .[0].Attributes.path, count: length})'
 ```
 
 **By Error Type:**
 
 ```bash
 # Group errors by message
-jq 'select(.level == "error")' logs.txt | \
-  jq -s 'group_by(.context.message) | map({error: .[0].context.message, count: length})'
+jq 'select(.SeverityText == "ERROR") | {error: (.Attributes.message // .Attributes["exception.message"] // .Body)}' logs.txt | \
+  jq -s 'group_by(.error) | map({error: .[0].error, count: length})'
 ```
 
 #### Take Action Based on Patterns
@@ -318,7 +339,7 @@ jq 'select(.level == "error")' logs.txt | \
 1. What action were they trying to perform?
 2. When did it occur (timestamp)?
 3. What error message did they see?
-4. **Most important**: What was the correlation ID? (from response headers or error body)
+4. **Most important**: What was the correlation ID? (from the response headers)
 
 #### Investigation Steps
 
@@ -328,15 +349,15 @@ If client can't provide correlation ID, search by approximate time and user cont
 
 ```bash
 # HTTP - search by time window and user identifier (if logged)
-jq 'select(.timestamp >= "2024-11-06T12:30:00Z" and .timestamp < "2024-11-06T12:35:00Z")' \
-  vercel-logs.txt | jq 'select(.level == "error")'
+jq 'select(.Timestamp >= "2024-11-06T12:30:00" and .Timestamp < "2024-11-06T12:35:00")' \
+  vercel-logs.txt | jq 'select(.SeverityText == "ERROR")'
 ```
 
 **Step 2: Reconstruct Request Lifecycle**
 
 ```bash
 # Get full request lifecycle
-grep '<correlation-id>' logs.txt | jq -s 'sort_by(.timestamp)'
+grep '<correlation-id>' logs.txt | jq -s 'sort_by(.Timestamp)'
 ```
 
 Expected sequence:
@@ -344,13 +365,15 @@ Expected sequence:
 ```json
 [
   {
-    "level": "debug",
-    "message": "Request started",
-    "correlationId": "...",
-    "method": "POST",
-    "path": "/mcp"
+    "SeverityText": "DEBUG",
+    "Body": "Request started",
+    "Attributes": { "correlationId": "...", "method": "POST", "path": "/mcp" }
   },
-  { "level": "error", "message": "Request error", "correlationId": "...", "duration": "2.34s" }
+  {
+    "SeverityText": "ERROR",
+    "Body": "Request error",
+    "Attributes": { "correlationId": "...", "duration": "2.34s" }
+  }
 ]
 ```
 
@@ -489,7 +512,7 @@ filtering — and deployment build logs). The Vercel CLI is forbidden — see
 
 ```bash
 # Filter logs exported from the MCP or the Vercel dashboard
-grep '"level":"error"' logs.txt | jq .
+grep '"SeverityText":"ERROR"' logs.txt | jq .
 grep '"correlationId":"req_123"' logs.txt | jq .
 ```
 
@@ -529,43 +552,43 @@ substring query was noise. Count from a structured field, or not at all.
 cat logs.txt | jq .
 
 # Select by field
-jq 'select(.level == "error")' logs.txt
-jq 'select(.durationMs > 2000)' logs.txt
-jq 'select(.correlationId == "req_123")' logs.txt
+jq 'select(.SeverityText == "ERROR")' logs.txt
+jq 'select(.Attributes.durationMs > 2000)' logs.txt
+jq 'select(.Attributes.correlationId == "req_123")' logs.txt
 
 # Extract specific fields
-jq '{level, message, correlationId, duration}' logs.txt
+jq '{SeverityText, Body, correlationId: .Attributes.correlationId, duration: .Attributes.duration}' logs.txt
 
 # Group and count
-jq -s 'group_by(.level) | map({level: .[0].level, count: length})' logs.txt
+jq -s 'group_by(.SeverityText) | map({level: .[0].SeverityText, count: length})' logs.txt
 
 # Calculate statistics
-jq -s 'map(.durationMs) | {avg: (add/length), min: min, max: max}' logs.txt
+jq -s 'map(.Attributes.durationMs | numbers) | {avg: (add/length), min: min, max: max}' logs.txt
 
 # Time range filtering
-jq 'select(.timestamp >= "2024-11-06T00:00:00Z" and .timestamp < "2024-11-07T00:00:00Z")' logs.txt
+jq 'select(.Timestamp >= "2024-11-06T00:00:00" and .Timestamp < "2024-11-07T00:00:00")' logs.txt
 
 # Sort by field
-jq -s 'sort_by(.durationMs) | reverse | .[0:10]' logs.txt
+jq -s 'sort_by(.Attributes.durationMs) | reverse | .[0:10]' logs.txt
 ```
 
 ### Combining Tools
 
 ```bash
 # Find slow requests, then get their correlation IDs
-grep '"slowRequest":true' logs.txt | jq -r '.correlationId' | \
+grep '"slowRequest":true' logs.txt | jq -r '.Attributes.correlationId' | \
   while read id; do
     echo "=== $id ==="
     grep "$id" logs.txt | jq .
   done
 
 # Count errors per hour
-grep '"level":"error"' logs.txt | \
-  jq -r '.timestamp[:13]' | sort | uniq -c
+grep '"SeverityText":"ERROR"' logs.txt | \
+  jq -r '.Timestamp[:13]' | sort | uniq -c
 
 # Find correlation IDs with multiple errors
-grep '"level":"error"' logs.txt | \
-  jq -r '.correlationId' | sort | uniq -c | sort -rn
+grep '"SeverityText":"ERROR"' logs.txt | \
+  jq -r '.Attributes.correlationId // empty' | sort | uniq -c | sort -rn
 ```
 
 ## Setting Up Alerts
@@ -577,8 +600,8 @@ Set up log drains to send logs to monitoring platforms:
 1. Go to Project Settings → Integrations
 2. Add integration for your monitoring service (Datadog, LogDNA, etc.)
 3. Configure alerts based on log patterns:
-   - `level == "error"` count exceeds threshold
-   - `slowRequest == true` frequency increases
+   - `SeverityText == "ERROR"` count exceeds threshold
+   - `Attributes.slowRequest == true` frequency increases
    - Specific error messages appear
 
 For alerts on errors in Sentry, see [Configure Alerting](./sentry-deployment-runbook.md#step-5-configure-alerting).
@@ -733,7 +756,8 @@ The harness supports three pre-configured test scenarios:
 
 ### Interpreting Harness Logs
 
-The harness emits structured JSON logs. Key patterns to look for:
+The harness emits structured JSON logs: its own lines with `level` and `message`, and the server's
+lines with `SeverityText` and `Body` (shortened below). Key patterns to look for:
 
 **Successful startup:**
 
@@ -743,20 +767,20 @@ The harness emits structured JSON logs. Key patterns to look for:
 {"level":"INFO","message":"Environment loaded successfully"}
 
 # Bootstrap phases complete (from Phase 1 instrumentation)
-{"level":"INFO","message":"bootstrap.phase.finish","phase":"setupBaseMiddleware","durationMs":12.34}
-{"level":"INFO","message":"bootstrap.phase.finish","phase":"createCorsMiddleware","durationMs":1.23}
-{"level":"INFO","message":"bootstrap.phase.finish","phase":"createSecurityHeaders","durationMs":4.44}
+{"SeverityText":"INFO","Body":"bootstrap.phase.finish","Attributes":{"phase":"setupBaseMiddleware","durationMs":12.34}}
+{"SeverityText":"INFO","Body":"bootstrap.phase.finish","Attributes":{"phase":"createCorsMiddleware","durationMs":1.23}}
+{"SeverityText":"INFO","Body":"bootstrap.phase.finish","Attributes":{"phase":"createSecurityHeaders","durationMs":4.44}}
 
 # Server ready
-{"level":"INFO","message":"Server listening","port":3001}
+{"SeverityText":"INFO","Body":"Oak Curriculum MCP Server listening on port 3001"}
 {"level":"INFO","message":"Harness ready for requests"}
 ```
 
 **Hang during startup:**
 
 ```bash
-# Last bootstrap phase logged
-{"level":"DEBUG","message":"bootstrap.phase.start","phase":"setupAuthRoutes"}
+# Last bootstrap phase logged (written only at LOG_LEVEL=debug)
+{"SeverityText":"DEBUG","Body":"bootstrap.phase.start","Attributes":{"phase":"setupAuthRoutes"}}
 
 # No corresponding finish log - indicates hang in auth setup
 # Check for auth.bootstrap.step logs to identify exact step
@@ -765,7 +789,7 @@ The harness emits structured JSON logs. Key patterns to look for:
 **Auth configuration error:**
 
 ```bash
-{"level":"ERROR","message":"auth.bootstrap.step.error","step":"clerkMiddleware.create"}
+{"SeverityText":"ERROR","Body":"auth.bootstrap.step.error","Attributes":{"step":"clerkMiddleware.create"}}
 # Check error details and verify Clerk keys in environment
 ```
 
@@ -796,7 +820,7 @@ ENV_FILE=.env.harness.missing-clerk pnpm prod:harness 2>&1 | tee harness-hang.lo
 tail -f harness-hang.log | grep bootstrap
 
 # Step 4: Identify which phase hangs
-# If hang occurs, find last logged phase
+# If hang occurs, find last logged phase (start lines need LOG_LEVEL=debug)
 grep 'bootstrap.phase.start' harness-hang.log | tail -1
 ```
 
@@ -828,13 +852,13 @@ pnpm build
 ENV_FILE=.env.harness.auth-disabled pnpm prod:harness 2>&1 | tee validation.log
 
 # Verify bootstrap phases logged
-grep 'bootstrap.phase.finish' validation.log | jq '{phase: .phase, duration: .duration}'
+grep 'bootstrap.phase.finish' validation.log | jq -c '{phase: .Attributes.phase, duration: .Attributes.duration}'
 
 # Verify auth setup logged
-grep 'auth.bootstrap.step' validation.log | jq '{step: .step, duration: .duration}'
+grep 'auth.bootstrap.step.finish' validation.log | jq -c '{step: .Attributes.step, duration: .Attributes.duration}'
 
-# Check for errors
-grep '"level":"ERROR"' validation.log
+# Check for errors, from the server and from the harness itself
+grep -E '"(SeverityText|level)":"ERROR"' validation.log
 ```
 
 **Expected output:**
@@ -951,7 +975,7 @@ Exit code: `0` = all tests passed, `1` = one or more tests failed
 cd apps/oak-curriculum-mcp-streamable-http
 
 # Run harness in background, capture logs
-ENV_FILE=.env.harness.auth-disabled pnpm prod:harness 2>&1 > harness.log &
+ENV_FILE=.env.harness.auth-disabled pnpm prod:harness > harness.log 2>&1 &
 HARNESS_PID=$!
 
 # Run tests
@@ -961,7 +985,7 @@ pnpm prod:requests
 kill $HARNESS_PID
 
 # Analyze logs
-cat harness.log | jq 'select(.message | contains("bootstrap"))'
+jq -R 'fromjson? | select((.Body // "") | contains("bootstrap"))' harness.log
 ```
 
 **Custom port to avoid conflicts:**
@@ -990,7 +1014,7 @@ for scenario in auth-disabled auth-enabled missing-clerk; do
   echo "Testing $scenario..."
 
   # Start harness
-  ENV_FILE=.env.harness.$scenario pnpm prod:harness 2>&1 > harness-$scenario.log &
+  ENV_FILE=.env.harness.$scenario pnpm prod:harness > harness-$scenario.log 2>&1 &
   PID=$!
 
   # Wait for ready
