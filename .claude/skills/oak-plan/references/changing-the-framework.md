@@ -19,11 +19,9 @@ Green checks do not show that pages, messages and other repositories' plans stil
    private record. That a plan does not fit is no reason: a limit that moves for one plan holds none.
 2. **Edit the rule, and run it at once over the plans of every repository that uses the rules,** all in one run, since
    some limits count across them. Ask the Coordinator which they are.
-   - Decide now whether it binds plans under way, and say so in the pull request. If it does, mend first each open plan
-     that can meet both the old rule and the new one, and name the others there, with what each needs.
-   - No rule lets a plan pass because it is old, with one exception: a plan that main has in
-     [the older form](planning-ontology.md#how-the-tiers-fit-together), without the five, within the bounds given there.
-     Any other plan that no longer passes is brought into line, or taken out where it
+   - A rule lands only in the change in which every current plan passes it, and no rule compares with the main branch in
+     order to let a plan pass.
+   - No rule lets a plan pass because it is old. A plan that no longer passes is brought into line, or taken out where it
      has ended and nothing in the folder links to it, since git holds it.
 3. **List every place that states the word or the number.** Change every one of them in this pull request, or say in it
    why one stays.
@@ -45,6 +43,8 @@ Green checks do not show that pages, messages and other repositories' plans stil
    - It says what to do next in every situation that sets it off, and not only what is wrong.
    - It advises nothing that another rule or the page refuses, and offers no easy way round a limit.
    - It is true of the new rule: the number, the words, and which plans it speaks of.
+   - One question blocks the change until it is answered: "Whom does this let off, and where are the owner's own words for
+     it?"
 6. **Mend the core's table of tiers (step 2) and the command's own messages.** They say what the check now does and what is
    refused. Where `references/planning-ontology.md` explains what
    has changed, mend it too.

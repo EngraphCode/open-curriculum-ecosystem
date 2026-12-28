@@ -214,7 +214,10 @@ function nameFaults(
     const underlined = sections.find(({ words, isUnderlined }) => isUnderlined && words === key);
     const blank = underlineCure(underlined, firstLine);
     if (!known.has(key)) {
-      const cure = key === title ? ' If it is the title of the plan, write it with one `#`.' : '';
+      const cure =
+        key === title
+          ? ' If it is the title of the plan, write it with one `#`.'
+          : ' What still holds of its text goes under a heading that the template of its level has.';
       const message = `No plan has the heading "${key}".${cure}${blank}`;
       return [{ name: 'unknown-heading', key, message }];
     }

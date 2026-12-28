@@ -1,6 +1,5 @@
 # Compares what a plan says beside the five with its why, its impact, and each part of an entry under `## Who gains`: the paragraph under the title, and the text under `## The vision`, `## How it would be seen`, `## Outcome`, `## Intent` or `## Job`.
 # Only letters and digits count, and a capital is the same as a small letter. It is a comparison of whole texts, so two that share a fact pass.
-# A plan of the older form, with neither `## Why` nor `## Impact`, is passed over.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
@@ -9,7 +8,6 @@ SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject a ?level .
   ?level rdfs:subClassOf plan:Plan .
-  FILTER EXISTS { ?subject plan:why|plan:impact ?said }
   VALUES (?beside ?place ?tells) {
     (plan:theVision "`The vision`" "what the repository is for")
     (plan:howSeen "`How it would be seen`" "what somebody could see if the change came about")

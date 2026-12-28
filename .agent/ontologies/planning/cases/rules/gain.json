@@ -1,20 +1,5 @@
 {
   "steps": {
-    "main has the book in the older form": [
-      {
-        "in": "example/delivery-plans/book.md",
-        "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
-        "to": ""
-      },
-      {
-        "in": "example/delivery-plans/book.md",
-        "from": "- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
-        "to": "- A household can see what may be borrowed.\n"
-      },
-      {
-        "mainHeldThis": true
-      }
-    ],
     "a repair of the size of a delivery plan is live": [
       {
         "write": "example/delivery-plans/mend-1.md",
@@ -207,6 +192,32 @@
               "to": "- ****\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "- **A member who works in the daytime**\n",
+              "to": "- ****\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-why at example/delivery-plans/book.md",
+            "plan-impact at example/delivery-plans/book.md"
+          ]
         }
       ],
       "twins": [
@@ -215,26 +226,6 @@
             "in": "example/delivery-plans/book.md",
             "from": "- **A member who works in the daytime**\n",
             "to": "- **An agent that lends out the tools**\n"
-          }
-        ],
-        [
-          {
-            "do": "main has the book in the older form"
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "- A household can see what may be borrowed.\n",
-            "to": "- **A household**\n"
-          }
-        ],
-        [
-          {
-            "do": "main has the book in the older form"
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "- A household can see what may be borrowed.\n",
-            "to": "- A household can see what may be borrowed.\n- **...**\n"
           }
         ],
         [
@@ -488,6 +479,32 @@
               "to": ""
             }
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-why at example/delivery-plans/book.md",
+            "plan-impact at example/delivery-plans/book.md"
+          ]
         }
       ],
       "twins": [
@@ -496,16 +513,6 @@
             "in": "example/delivery-plans/book.md",
             "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
             "to": "  - **When:** On 2027-02-03 they need a drill, and the shop is shut.\n"
-          }
-        ],
-        [
-          {
-            "do": "main has the book in the older form"
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "- A household can see what may be borrowed.\n",
-            "to": "- **A household**\n"
           }
         ],
         [
@@ -717,6 +724,32 @@
               "to": ""
             }
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Value:** See which drills are in, and book one.\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-why at example/delivery-plans/book.md",
+            "plan-impact at example/delivery-plans/book.md"
+          ]
         }
       ],
       "twins": [
@@ -725,16 +758,6 @@
             "in": "example/delivery-plans/book.md",
             "from": "  - **Value:** See which drills are in, and book one.\n",
             "to": "  - **Value:** Know that a drill is there.\n"
-          }
-        ],
-        [
-          {
-            "do": "main has the book in the older form"
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "- A household can see what may be borrowed.\n",
-            "to": "- **A household**\n"
           }
         ],
         [
@@ -967,6 +990,32 @@
               "to": ""
             }
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-why at example/delivery-plans/book.md",
+            "plan-impact at example/delivery-plans/book.md"
+          ]
         }
       ],
       "twins": [
@@ -975,16 +1024,6 @@
             "in": "example/delivery-plans/book.md",
             "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
             "to": "  - **Not yet:** The page is new.\n"
-          }
-        ],
-        [
-          {
-            "do": "main has the book in the older form"
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "- A household can see what may be borrowed.\n",
-            "to": "- **A household**\n"
           }
         ],
         [],

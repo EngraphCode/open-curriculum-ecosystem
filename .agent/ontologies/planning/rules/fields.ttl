@@ -42,14 +42,6 @@ rule:known-level a plan:Rule ;
   rdfs:comment "Counts the levels of each file, from its `type`, against the six levels of the ontology and the three other kinds of file: a decision record, a thing in use and a request." ;
   sh:severity sh:Violation .
 
-rule:new-plan-says-five a plan:Rule ;
-  dcterms:identifier "01a2b83a-2797-77bd-83ac-2574fa6d7d65" ;
-  rdfs:comment "Looks for a plan with neither `Why` nor `Impact` that the main branch does not have in that form. A delivery plan that the main branch has in it as not started is refused too, where it is now neither `named` nor dropped." ;
-  plan:meansState plan:named ;
-  sh:severity sh:Violation .
-[] a owl:Axiom ; owl:annotatedSource rule:new-plan-says-five ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;
-  plan:meansStateBecause "A delivery plan that is only named is not written out yet, so it takes the five when it is." .
-
 rule:page-title a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa72-7870-be7e-6e3802ed9520" ;
   rdfs:comment "Compares the heading at the top of the page with the title." ;
@@ -57,7 +49,7 @@ rule:page-title a plan:Rule ;
 
 rule:plan-gain-not-read a plan:Rule ;
   dcterms:identifier "01a2b83a-2797-7b4f-8d7a-e9754f6c033f" ;
-  rdfs:comment "Looks for each line under `Who gains` that belongs to no entry. A plan with neither `Why` nor `Impact` is of the older form, and is passed over." ;
+  rdfs:comment "Looks for each line under `Who gains` that belongs to no entry, beside one that is read. With no entry at all, the rule of the level on `Who gains` refuses the plan." ;
   sh:severity sh:Violation .
 
 rule:proof-names-run a plan:Rule ;

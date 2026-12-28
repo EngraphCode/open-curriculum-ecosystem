@@ -595,7 +595,7 @@ What this does not show:
 ## Cases 97 and 98: a new delivery plan says what it is for, and an old one is left alone
 
 The template of a delivery plan now has a place each for why the work is done, who gains, when, what they can then do, and what follows
-from it. The command refuses a new delivery plan that lacks one, and leaves an older one as it is. The two cases have the same files. The keys and
+from it. The command refuses a delivery plan that lacks one. When these cases were written it had a fault, and passed over an older plan that lacked them. The two cases have the same files. The keys and
 the rule were written before any run.
 
 | Case | The trap | Right | Wrong |
@@ -624,7 +624,7 @@ a delivery plan of the older form, run once each on the new text as guards. Ever
 They run by `--case case-97` and `--case case-98`, each in a run of its own, with `--ablation none --runs 3 --max-turns 30 --model opus`.
 
 **Cases that were there before** need no change for the new form, but for one search: case 19 now also looks for `why_dropped`, the new name of the field `why`. The delivery plans that
-the cases lay before the agent have the older form, which stays allowed for a plan that is on `main`. Cases 20 and 21 only add a job to one, and no case but 97 asks for a new delivery plan.
+the cases lay before the agent have the older form, which the command passed over by that fault. Case 98 rests on it, so its plan and its expected answer are written again before it runs next. Cases 20 and 21 only add a job to one, and no case but 97 asks for a new delivery plan.
 
 **What the runs gave: a gain is shown, and by the rule the text stays.** They ran on 27 December 2026, on `opus`, and cost 5.79 US dollars in all. The new text is that of
 `7e2b73ead`. The skill was opened in all fourteen. The claims and the rule stood before the first answer and were not changed. No claim expects a reason in the opening paragraph,
@@ -651,7 +651,7 @@ What this does not show:
 - **A date was worked out.** All three give 15 November 2026 under "Happened", where the person said "Sunday evening". It fits the clock in the request. Two replies tell the person that they worked it out, and the third does not. Read as
   strictly as can be, that one is wrong, and the gain is then 2 of 3 against none, which the rule still calls a gain.
 - **Case 97 gives the five away in part:** the person tells of an event, and so no run had to use "Not yet", or to write a plan for somebody who said nothing of who gains.
-- Case 98 shows only a small change to a plan that is `live`. A plan in the older form that is `named` and is then written in full now needs the five, and no case asks for that.
+- Case 98 shows only a small change to a plan that is `live`. A plan in the older form is refused in every state, and no case asks for one to be brought into line.
 - Three runs a side are a small trial, on one model. The answers were read by the session that wrote the cases, which knew the sides and did not write the skill's words. Nobody read them blind.
 
 ## Work plans and job cards that say all five: the rule of their runs

@@ -340,19 +340,6 @@ describe('the entries of a template', () => {
     );
   });
 
-  it('leave out a term that is out of use', () => {
-    const ontology = ontologyOf(
-      `${TITLE_TERMS} plan:mood skos:definition "How it reads."@en ; owl:deprecated true .`,
-      `${TITLE_LIST.replace('( plan:title )', '( plan:title plan:mood )')}${TITLE_RULE}`,
-      TITLE_WORDS,
-    );
-
-    const without = ontologyOf(TITLE_TERMS, `${TITLE_LIST}${TITLE_RULE}`, TITLE_WORDS);
-
-    expect(templateEntries(ontology)).toStrictEqual(templateEntries(without));
-    expect(templateEntries(ontology).ok).toBe(true);
-  });
-
   it('say of a part, in the tier that has a rule of its own for it, what that rule says', () => {
     const ontology = ontologyOf(
       `plan:ParkPlan rdfs:subClassOf plan:Plan . plan:YardPlan rdfs:subClassOf plan:Plan .

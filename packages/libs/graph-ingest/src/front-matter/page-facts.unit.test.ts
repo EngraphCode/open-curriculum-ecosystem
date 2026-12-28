@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { readPageFacts } from './page-facts.js';
 
+const NOT_KNOWN =
+  'No plan has the heading "Notes". What still holds of its text goes under a heading that the template of its level has.';
 const HEADINGS = ['Job', 'Who gains'];
 
 function pageText(...lines: readonly string[]): string {
@@ -407,7 +409,7 @@ describe('readPageFacts, on counts and faults', () => {
           message:
             'No plan has the heading "The terms". If it is the title of the plan, write it with one `#`.',
         },
-        { key: 'Notes', message: 'No plan has the heading "Notes".' },
+        { key: 'Notes', message: NOT_KNOWN },
       ],
     });
   });
@@ -419,7 +421,7 @@ describe('readPageFacts, on counts and faults', () => {
   ])('says nothing of the title when %s opens the page', (_name, lines) => {
     expect(readPageFacts(pageText(...lines), HEADINGS)).toMatchObject({
       ok: false,
-      error: [{ key: 'Notes', message: 'No plan has the heading "Notes".' }],
+      error: [{ key: 'Notes', message: NOT_KNOWN }],
     });
   });
 

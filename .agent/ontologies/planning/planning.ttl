@@ -1060,24 +1060,6 @@ plan:theVision a owl:DatatypeProperty ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
 
-plan:theChangeWanted a owl:DatatypeProperty ;
-  owl:deprecated true ;
-  dcterms:identifier "01a2ae99-3b9e-7de1-983b-e466ae4d6ceb" ;
-  rdfs:label "The change wanted"@en ;
-  skos:definition "The change wanted in the world."@en ;
-  rdfs:domain plan:Initiative ;
-  rdfs:range xsd:string ;
-  rdfs:subPropertyOf plan:section .
-
-plan:forWhom a owl:DatatypeProperty ;
-  owl:deprecated true ;
-  dcterms:identifier "01a2ae99-3b9e-76d0-9b14-98d7906493bd" ;
-  rdfs:label "For whom"@en ;
-  skos:definition "The people for whom it is wanted."@en ;
-  rdfs:domain plan:Initiative ;
-  rdfs:range xsd:string ;
-  rdfs:subPropertyOf plan:section .
-
 plan:howSeen a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9e-7c68-8074-a4d96a5397c9" ;
   rdfs:label "How it would be seen"@en ;
@@ -1932,10 +1914,6 @@ plan:writesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-77e2-8ffe-68
   plan:staysBecause "The files that a job changes are found as it is done." .
 plan:theVisionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7222-838e-12a49a75dd52" ; plan:ofProperty plan:theVision ; plan:staysFrom plan:never ;
   plan:staysBecause "It is changed when it is seen better, and is then agreed again." .
-plan:theChangeWantedStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7478-9903-f4e5a17e9c1d" ; plan:ofProperty plan:theChangeWanted ; plan:staysFrom plan:never ;
-  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
-plan:forWhomStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7f61-b316-a1853a17c91c" ; plan:ofProperty plan:forWhom ; plan:staysFrom plan:never ;
-  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
 plan:howSeenStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7cc3-a456-548f8b1b6ca7" ; plan:ofProperty plan:howSeen ; plan:staysFrom plan:never ;
   plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
 plan:outcomeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7431-8f95-007ce42ac463" ; plan:ofProperty plan:outcome ; plan:staysFrom plan:never ;
