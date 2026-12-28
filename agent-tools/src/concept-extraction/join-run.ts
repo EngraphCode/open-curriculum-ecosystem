@@ -22,8 +22,8 @@ interface RunSection extends Pick<Section, 'set' | 'ranges'> {
 /** What the scans of a run cover, over all the kinds that there are. */
 export interface RunCoverage extends Omit<Coverage<never>, 'counted'> {
   /**
-   * The kinds that no scan of a section of this run came back for: nobody looked, or every look
-   * failed. No section is named for one that is not a usual kind.
+   * The kinds that no scan of a section of this run came back for: nobody looked, no look came back,
+   * or its journal was not named. No section is named for one that is not a usual kind.
    */
   readonly notLookedFor: readonly string[];
 }

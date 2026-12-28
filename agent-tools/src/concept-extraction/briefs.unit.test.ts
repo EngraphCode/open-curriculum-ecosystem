@@ -2,6 +2,15 @@ import { describe, expect, it } from 'vitest';
 
 import { BRIEFS, renderAllKinds, renderBrief } from './briefs.js';
 
+describe('BRIEFS', () => {
+  it('has each kind once, and gives no two kinds one letter', () => {
+    const kinds = BRIEFS.map(({ kind }) => kind);
+    const letters = BRIEFS.map(({ letter }) => letter);
+    expect(kinds).toStrictEqual([...new Set(kinds)]);
+    expect(letters).toStrictEqual([...new Set(letters)]);
+  });
+});
+
 describe('renderBrief', () => {
   it.each(BRIEFS)('writes the subject and the reader into the brief for $many', (brief) => {
     const text = renderBrief(brief, { subject: 'a ship’s log', reader: 'the next captain' });

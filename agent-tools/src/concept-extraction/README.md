@@ -14,8 +14,8 @@ other steps are commands of this repository.
 
 | Part                        | Where                                                                    |
 | --------------------------- | ------------------------------------------------------------------------ |
-| The splitter and the joiner | `split-text.ts`, `join-findings.ts`, run by `cli.ts`                     |
-| The ten briefs              | `briefs/`, one file each, written out by `briefs.ts`                     |
+| The splitter and the joiner | `split-text.ts`, `join-findings.ts` and `join-run.ts`, run by `cli.ts`   |
+| The briefs                  | `briefs/`, one file each, written out by `briefs.ts`                     |
 | The workflow scripts        | `workflows/`, built into the folder of each run by `split`               |
 | The four types of agent     | `.agent/sub-agents/templates/concept-{scanner,reader,judge,comparer}.md` |
 
@@ -59,12 +59,12 @@ below, `RUN` is that folder.
 Work out the number of agents before you start. Splitting costs nothing and gives the number of sections, and
 joining costs nothing and gives the number of files:
 
-| Step    | Agents                                                                    |
-| ------- | ------------------------------------------------------------------------- |
-| Scan    | one for each section, or one for each of its kinds with `'one-kind'`      |
-| Compare | one comparer for each file of findings, and one judge for each forty gaps |
-| Judge   | one reader for each file of findings, and one judge for each three files  |
-| Score   | one judge for each entry of `texts`                                       |
+| Step    | Agents                                                                                        |
+| ------- | --------------------------------------------------------------------------------------------- |
+| Scan    | one for each section; with `brief: 'one-kind'`, one for each section and each kind looked for |
+| Compare | one comparer for each file of findings, and one judge for each forty gaps                     |
+| Judge   | one reader for each file of findings, and one judge for each three files                      |
+| Score   | one judge for each entry of `texts`                                                           |
 
 This page gives no cost in tokens or money. To learn yours, scan one or two texts first.
 
@@ -118,8 +118,9 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
      nothing. Start the scan again with that list as `only`, then join again with every journal. The eight usual
      kinds are always expected, and `question` and `wish` only where some scan in the journals came back for them.
    - `notLookedFor` names each kind that no scan of this run came back for. After the usual scan alone it holds
-     `question` and `wish`, and that is no fault. If you did start a scan for a kind that it names, every look for
-     that kind failed: start it again.
+     `question` and `wish`, and that is no fault. If you did start a scan for a kind that it names, first see
+     that you gave `join` the journal of that scan. If you did, no look for that kind came back: start it again, and
+     join again with every journal.
    - `notOpened` names the section and kind of each scan whose first words did not match, and `notOpenedScans`
      counts them. Such a scan adds nothing, also where another scan opened the same section, and `notScanned` does
      not name it then. To get that look, start the scan again with those as `only`, and join again with every
@@ -229,7 +230,8 @@ The default is 8,000 characters; `--size` sets another.
 
 Each kind has one file in `briefs/`, and `briefs.ts` holds the words that all the briefs share. A new kind also goes
 into one place in `briefs.ts`: into `USUAL_BRIEFS` if every scan that names no kinds should look for it, and otherwise
-after the usual ones in `BRIEFS`. Its letter, which no other kind may have, goes into `workflows/finding-form.ts`. Then split again, in a new folder, since `split` builds the scripts that hold the briefs.
+after the usual ones in `BRIEFS`. Its letter, which no other kind may have, goes into `workflows/finding-form.ts`.
+Then split again, in a new folder, since `split` builds the scripts that hold the briefs.
 
 Take care with every instruction to leave something out: a small model leaves out more than you meant. Told to leave
 out "information about the file itself", small models also left out what the text said about its own reliability: that
@@ -252,7 +254,12 @@ record in eight sections, scanned with Haiku at medium effort. The check on the 
 opened, and the words of every quotation stood in the text. The try did not test what was missed. The readers, judges
 and comparers were not part of that try.
 
-The briefs for questions and wishes have not been tried with a model.
+The briefs for questions and wishes were tried once, on one short made-up letter in one section, scanned with Haiku at
+medium effort. The scan found both questions, one of them answered in the next sentence, and both wishes of the
+letter's writer. It left out a question that the writer asked only so as to answer it, and advice from a manual. One
+finding changed what the writer meant: "nobody has to rush it" became "so that nobody has to rush". One such letter
+does not show how often the briefs miss something in real texts, nor whether a question counts where the person who
+asks it adds their own view.
 
 These defaults of the kit are not settled: the size of a section, the second set of sections, the briefs and
 the size of a file for a reader. The scanner's model and effort in the call above are the default way to scan. Those of
