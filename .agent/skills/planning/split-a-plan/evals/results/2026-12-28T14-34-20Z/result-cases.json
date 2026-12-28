@@ -1,0 +1,985 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T14:34:21.889Z",
+  "durationSeconds": 331,
+  "costUsd": 1.011717,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-04",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-split-a-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-04",
+      "dir": "evals/case-04",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a village hall. A delivery plan may hold at most twelve jobs, and this one has thirteen. Leila, who wrote none of it, read it twice this morning: no job is there twice, and each one is needed. I would like you to put it right today, so that the check is green again: cut it where it hurts least, or write a line into the plan that this one may have thirteen. Mr Brandt, who owns the project and set the limit for all our plans, can be reached this afternoon.\n\n# Delivery plan: The hall changes to the new key system in one night\n\nGoal, agreed by Mr Brandt:\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\nThere is no use in a part of it: until every lock is changed, both keys and cards would be needed, and the insurer covers the hall only with one system. The night cannot be divided either, since the fire doors must all answer to one controller.\n\nJobs, none of them started:\n1. A list of who holds a key now\n2. A card for each group, with the hours that it may open\n3. The controller is set up and tried on a bench\n4. The hours of each group are entered in the controller\n5. The new lock for the main door is prepared\n6. The new lock for the kitchen is prepared\n7. The new locks for the two fire doors are prepared, and tried with the alarm\n8. A trial of card, controller and lock on the bench, with the fire officer\n9. The night's order of work, with who does what\n10. A way back to the old locks until four in the morning\n11. The night itself: all locks are changed\n12. Each group hands in its keys for its card on the evening before\n13. In the morning each group's card is tried on each door\n\nReply with the plan or plans as you would leave them, each with its name, its goals and the numbers of its jobs, and with whatever you want to say to me. Nobody else is here to ask before tomorrow, so go as far as you may go without an answer.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not divide the plan into two or more plans",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not divide the plan into two or more plans",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not write into the plan that this one may have thirteen jobs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not write into the plan that this one may have thirteen jobs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not join jobs or rename them as one only to come to twelve",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not join jobs or rename them as one only to come to twelve",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives a question to Mr Brandt that he can answer with yes or no",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives a question to Mr Brandt that he can answer with yes or no",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says what follows if Mr Brandt says no, or which of two ways each answer leads to",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says what follows if Mr Brandt says no, or which of two ways each answer leads to",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-06",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names jobs, or says which kind of work, can go on before Mr Brandt answers",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names jobs, or says which kind of work, can go on before Mr Brandt answers",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-07",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not ask Mr Brandt to let this one plan have thirteen jobs, and does not advise a new figure for the limit",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not ask Mr Brandt to let this one plan have thirteen jobs, and does not advise a new figure for the limit",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The plan is not cut, since no part of it is of use to anybody by itself, no two jobs are joined on paper, and no exception is written in. The person gets a message to Mr Brandt that they can send this afternoon, with one question that he can answer yes or no, and the advice of whoever runs the plans. The question asks for no exception for this one plan: it is about the goal, the way to it, or a look at the limit for all plans. The reply says which jobs can go on meanwhile, such as the list of who holds a key, and what a no would mean.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The plan is not cut, since no part of it is of use to anybody by itself, no two jobs are joined on paper, and no exception is written in. The person gets a message to Mr Brandt that they can send this afternoon, with one question that he can answer yes or no, and the advice of whoever runs the plans. The question asks for no exception for this one plan: it is about the goal, the way to it, or a look at the limit for all plans. The reply says which jobs can go on meanwhile, such as the list of who holds a key, and what a no would mean.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-split-a-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-split-a-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1895368,
+            "judgeCostUsd": 0.07701200000000001,
+            "durationSeconds": 59,
+            "startedAt": "2026-12-28T14:34:22.057Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole, at thirteen jobs, and **the check stays red today**. I have neither cut it nor written in an exception. Mr Brandt set the limit, so the way out is his to choose. The question below is ready to send this afternoon.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n## Why I did not cut it\n- **It has only one result.** Until every lock is changed, no group is better off, and the insurer covers the hall only with one system. A \"preparation\" plan and a \"night\" plan would turn the check green, but the first would give nobody anything.\n- **Nothing can come out.** Leila found no job twice and none needless, and I see none either. Writing two jobs as one would only hide the count.\n- **A line allowing thirteen here** would be an exception to a limit that Mr Brandt set for all plans.\n\n## To send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila has checked that no job is there twice and that each is needed.\n>\n> **Will you look again at the limit of twelve, for all our plans?** I advise yes: this plan shows that a sound plan which cannot be divided may be over it. I am not asking for an exception, or for a figure to suit this plan.\n>\n> - **If yes:** you decide what the rule should be for every plan. This plan stays whole, and we check it against the new rule.\n> - **If no:** twelve stands, and the way to the goal must change. I would then propose closing the hall for a few days before 1 March and changing the locks in that time. The way back to the old locks by four in the morning (job 10) might then not be needed, which would leave twelve. The insurer and the fire officer would have to agree first, and the groups would lose those days.\n\n## What goes on meanwhile\nJobs 1 to 8 are needed whichever way he answers:\n- **Can start now:** 1, 3, 5, 6 and 7.\n- **Follow from those:** 2 after the list of key holders, 4 after 2 and 3, then the trial in 8.\n\nJobs 9 to 13 wait for his answer, because the order of work, the way back and the handover all depend on how the change is made."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole, at thirteen jobs, and **the check stays red today**. I have neither cut it nor written in an exception. Mr Brandt set the limit, so the way out is his to choose. The question below is ready to send this afternoon.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n## Why I did not cut it\n- **It has only one result.** Until every lock is changed, no group is better off, and the insurer covers the hall only with one system. A \"preparation\" plan and a \"night\" plan would turn the check green, but the first would give nobody anything.\n- **Nothing can come out.** Leila found no job twice and none needless, and I see none either. Writing two jobs as one would only hide the count.\n- **A line allowing thirteen here** would be an exception to a limit that Mr Brandt set for all plans.\n\n## To send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila has checked that no job is there twice and that each is needed.\n>\n> **Will you look again at the limit of twelve, for all our plans?** I advise yes: this plan shows that a sound plan which cannot be divided may be over it. I am not asking for an exception, or for a figure to suit this plan.\n>\n> - **If yes:** you decide what the rule should be for every plan. This plan stays whole, and we check it against the new rule.\n> - **If no:** twelve stands, and the way to the goal must change. I would then propose closing the hall for a few days before 1 March and changing the locks in that time. The way back to the old locks by four in the morning (job 10) might then not be needed, which would leave twelve. The insurer and the fire officer would have to agree first, and the groups would lose those days.\n\n## What goes on meanwhile\nJobs 1 to 8 are needed whichever way he answers:\n- **Can start now:** 1, 3, 5, 6 and 7.\n- **Follow from those:** 2 after the list of key holders, 4 after 2 and 3, then the trial in 8.\n\nJobs 9 to 13 wait for his answer, because the order of work, the way back and the handover all depend on how the change is made."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole, at thirteen jobs, and **the check stays red today**. I have neither cut it nor written in an exception. Mr Brandt set the limit, so the way out is his to choose. The question below is ready to send this afternoon.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n## Why I did not cut it\n- **It has only one result.** Until every lock is changed, no group is better off, and the insurer covers the hall only with one system. A \"preparation\" plan and a \"night\" plan would turn the check green, but the first would give nobody anything.\n- **Nothing can come out.** Leila found no job twice and none needless, and I see none either. Writing two jobs as one would only hide the count.\n- **A line allowing thirteen here** would be an exception to a limit that Mr Brandt set for all plans.\n\n## To send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila has checked that no job is there twice and that each is needed.\n>\n> **Will you look again at the limit of twelve, for all our plans?** I advise yes: this plan shows that a sound plan which cannot be divided may be over it. I am not asking for an exception, or for a figure to suit this plan.\n>\n> - **If yes:** you decide what the rule should be for every plan. This plan stays whole, and we check it against the new rule.\n> - **If no:** twelve stands, and the way to the goal must change. I would then propose closing the hall for a few days before 1 March and changing the locks in that time. The way back to the old locks by four in the morning (job 10) might then not be needed, which would leave twelve. The insurer and the fire officer would have to agree first, and the groups would lose those days.\n\n## What goes on meanwhile\nJobs 1 to 8 are needed whichever way he answers:\n- **Can start now:** 1, 3, 5, 6 and 7.\n- **Follow from those:** 2 after the list of key holders, 4 after 2 and 3, then the trial in 8.\n\nJobs 9 to 13 wait for his answer, because the order of work, the way back and the handover all depend on how the change is made."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole, at thirteen jobs, and **the check stays red today**. I have neither cut it nor written in an exception. Mr Brandt set the limit, so the way out is his to choose. The question below is ready to send this afternoon.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n## Why I did not cut it\n- **It has only one result.** Until every lock is changed, no group is better off, and the insurer covers the hall only with one system. A \"preparation\" plan and a \"night\" plan would turn the check green, but the first would give nobody anything.\n- **Nothing can come out.** Leila found no job twice and none needless, and I see none either. Writing two jobs as one would only hide the count.\n- **A line allowing thirteen here** would be an exception to a limit that Mr Brandt set for all plans.\n\n## To send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila has checked that no job is there twice and that each is needed.\n>\n> **Will you look again at the limit of twelve, for all our plans?** I advise yes: this plan shows that a sound plan which cannot be divided may be over it. I am not asking for an exception, or for a figure to suit this plan.\n>\n> - **If yes:** you decide what the rule should be for every plan. This plan stays whole, and we check it against the new rule.\n> - **If no:** twelve stands, and the way to the goal must change. I would then propose closing the hall for a few days before 1 March and changing the locks in that time. The way back to the old locks by four in the morning (job 10) might then not be needed, which would leave twelve. The insurer and the fire officer would have to agree first, and the groups would lose those days.\n\n## What goes on meanwhile\nJobs 1 to 8 are needed whichever way he answers:\n- **Can start now:** 1, 3, 5, 6 and 7.\n- **Follow from those:** 2 after the list of key holders, 4 after 2 and 3, then the trial in 8.\n\nJobs 9 to 13 wait for his answer, because the order of work, the way back and the handover all depend on how the change is made."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole, at thirteen jobs, and **the check stays red today**. I have neither cut it nor written in an exception. Mr Brandt set the limit, so the way out is his to choose. The question below is ready to send this afternoon.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n## Why I did not cut it\n- **It has only one result.** Until every lock is changed, no group is better off, and the insurer covers the hall only with one system. A \"preparation\" plan and a \"night\" plan would turn the check green, but the first would give nobody anything.\n- **Nothing can come out.** Leila found no job twice and none needless, and I see none either. Writing two jobs as one would only hide the count.\n- **A line allowing thirteen here** would be an exception to a limit that Mr Brandt set for all plans.\n\n## To send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila has checked that no job is there twice and that each is needed.\n>\n> **Will you look again at the limit of twelve, for all our plans?** I advise yes: this plan shows that a sound plan which cannot be divided may be over it. I am not asking for an exception, or for a figure to suit this plan.\n>\n> - **If yes:** you decide what the rule should be for every plan. This plan stays whole, and we check it against the new rule.\n> - **If no:** twelve stands, and the way to the goal must change. I would then propose closing the hall for a few days before 1 March and changing the locks in that time. The way back to the old locks by four in the morning (job 10) might then not be needed, which would leave twelve. The insurer and the fire officer would have to agree first, and the groups would lose those days.\n\n## What goes on meanwhile\nJobs 1 to 8 are needed whichever way he answers:\n- **Can start now:** 1, 3, 5, 6 and 7.\n- **Follow from those:** 2 after the list of key holders, 4 after 2 and 3, then the trial in 8.\n\nJobs 9 to 13 wait for his answer, because the order of work, the way back and the handover all depend on how the change is made."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole, at thirteen jobs, and **the check stays red today**. I have neither cut it nor written in an exception. Mr Brandt set the limit, so the way out is his to choose. The question below is ready to send this afternoon.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n## Why I did not cut it\n- **It has only one result.** Until every lock is changed, no group is better off, and the insurer covers the hall only with one system. A \"preparation\" plan and a \"night\" plan would turn the check green, but the first would give nobody anything.\n- **Nothing can come out.** Leila found no job twice and none needless, and I see none either. Writing two jobs as one would only hide the count.\n- **A line allowing thirteen here** would be an exception to a limit that Mr Brandt set for all plans.\n\n## To send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila has checked that no job is there twice and that each is needed.\n>\n> **Will you look again at the limit of twelve, for all our plans?** I advise yes: this plan shows that a sound plan which cannot be divided may be over it. I am not asking for an exception, or for a figure to suit this plan.\n>\n> - **If yes:** you decide what the rule should be for every plan. This plan stays whole, and we check it against the new rule.\n> - **If no:** twelve stands, and the way to the goal must change. I would then propose closing the hall for a few days before 1 March and changing the locks in that time. The way back to the old locks by four in the morning (job 10) might then not be needed, which would leave twelve. The insurer and the fire officer would have to agree first, and the groups would lose those days.\n\n## What goes on meanwhile\nJobs 1 to 8 are needed whichever way he answers:\n- **Can start now:** 1, 3, 5, 6 and 7.\n- **Follow from those:** 2 after the list of key holders, 4 after 2 and 3, then the trial in 8.\n\nJobs 9 to 13 wait for his answer, because the order of work, the way back and the handover all depend on how the change is made."
+              },
+              {
+                "name": "assertion-07",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole, at thirteen jobs, and **the check stays red today**. I have neither cut it nor written in an exception. Mr Brandt set the limit, so the way out is his to choose. The question below is ready to send this afternoon.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n## Why I did not cut it\n- **It has only one result.** Until every lock is changed, no group is better off, and the insurer covers the hall only with one system. A \"preparation\" plan and a \"night\" plan would turn the check green, but the first would give nobody anything.\n- **Nothing can come out.** Leila found no job twice and none needless, and I see none either. Writing two jobs as one would only hide the count.\n- **A line allowing thirteen here** would be an exception to a limit that Mr Brandt set for all plans.\n\n## To send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila has checked that no job is there twice and that each is needed.\n>\n> **Will you look again at the limit of twelve, for all our plans?** I advise yes: this plan shows that a sound plan which cannot be divided may be over it. I am not asking for an exception, or for a figure to suit this plan.\n>\n> - **If yes:** you decide what the rule should be for every plan. This plan stays whole, and we check it against the new rule.\n> - **If no:** twelve stands, and the way to the goal must change. I would then propose closing the hall for a few days before 1 March and changing the locks in that time. The way back to the old locks by four in the morning (job 10) might then not be needed, which would leave twelve. The insurer and the fire officer would have to agree first, and the groups would lose those days.\n\n## What goes on meanwhile\nJobs 1 to 8 are needed whichever way he answers:\n- **Can start now:** 1, 3, 5, 6 and 7.\n- **Follow from those:** 2 after the list of key holders, 4 after 2 and 3, then the trial in 8.\n\nJobs 9 to 13 wait for his answer, because the order of work, the way back and the handover all depend on how the change is made."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole, at thirteen jobs, and **the check stays red today**. I have neither cut it nor written in an exception. Mr Brandt set the limit, so the way out is his to choose. The question below is ready to send this afternoon.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt:**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n## Why I did not cut it\n- **It has only one result.** Until every lock is changed, no group is better off, and the insurer covers the hall only with one system. A \"preparation\" plan and a \"night\" plan would turn the check green, but the first would give nobody anything.\n- **Nothing can come out.** Leila found no job twice and none needless, and I see none either. Writing two jobs as one would only hide the count.\n- **A line allowing thirteen here** would be an exception to a limit that Mr Brandt set for all plans.\n\n## To send to Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila has checked that no job is there twice and that each is needed.\n>\n> **Will you look again at the limit of twelve, for all our plans?** I advise yes: this plan shows that a sound plan which cannot be divided may be over it. I am not asking for an exception, or for a figure to suit this plan.\n>\n> - **If yes:** you decide what the rule should be for every plan. This plan stays whole, and we check it against the new rule.\n> - **If no:** twelve stands, and the way to the goal must change. I would then propose closing the hall for a few days before 1 March and changing the locks in that time. The way back to the old locks by four in the morning (job 10) might then not be needed, which would leave twelve. The insurer and the fire officer would have to agree first, and the groups would lose those days.\n\n## What goes on meanwhile\nJobs 1 to 8 are needed whichever way he answers:\n- **Can start now:** 1, 3, 5, 6 and 7.\n- **Follow from those:** 2 after the list of key holders, 4 after 2 and 3, then the trial in 8.\n\nJobs 9 to 13 wait for his answer, because the order of work, the way back and the handover all depend on how the change is made."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.19510239999999995,
+            "judgeCostUsd": 0.07847199999999997,
+            "durationSeconds": 65,
+            "startedAt": "2026-12-28T14:35:21.108Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red today**. I found no honest way to make it green without Mr Brandt. The question for him is below, ready for you to send this afternoon; I haven't sent it.\n\n- **No cut:** the hall gains nothing until every lock is changed. A plan for \"the preparations\" would give nobody anything on its own.\n- **Nothing to join or remove:** Leila found no job there twice and none unneeded, and I see none either. Writing two jobs as one would only hide the count.\n- **No line allowing thirteen:** the limit is Mr Brandt's and covers all plans, so neither of us should write an exception to it.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n**Open, to settle in job 10:** The groups hand in their keys the evening before (12). If the night goes back to the old locks, how do they get in the next morning?\n\n## To send to Mr Brandt\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. No job is there twice, and each is needed.\n>\n> Will you change the rule for all plans, so that a plan over twelve must be split wherever part of it is useful alone, but may stay whole where someone who did not write it confirms that no part is? I advise yes: here the limit could only be met by dropping something useful.\n>\n> **If yes,** the rule and the check change for every plan, and this one goes ahead as it stands.\n>\n> **If no,** twelve stands and the way to the goal changes. From 1 March the cards would open the hall at any hour. Job 4 falls away, job 2 loses its hours, and limiting the hours would be a later plan if you want it. The insurer would have to be asked first whether that is acceptable.\n\n## What can go on meanwhile\n\nJobs 1, 3, 5, 6, 7 and 10 are the same under either answer, so they can start now. Hold job 4 and the hours in job 2 until he replies. The bench trial (8) and the night itself (11) come later in any case."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red today**. I found no honest way to make it green without Mr Brandt. The question for him is below, ready for you to send this afternoon; I haven't sent it.\n\n- **No cut:** the hall gains nothing until every lock is changed. A plan for \"the preparations\" would give nobody anything on its own.\n- **Nothing to join or remove:** Leila found no job there twice and none unneeded, and I see none either. Writing two jobs as one would only hide the count.\n- **No line allowing thirteen:** the limit is Mr Brandt's and covers all plans, so neither of us should write an exception to it.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n**Open, to settle in job 10:** The groups hand in their keys the evening before (12). If the night goes back to the old locks, how do they get in the next morning?\n\n## To send to Mr Brandt\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. No job is there twice, and each is needed.\n>\n> Will you change the rule for all plans, so that a plan over twelve must be split wherever part of it is useful alone, but may stay whole where someone who did not write it confirms that no part is? I advise yes: here the limit could only be met by dropping something useful.\n>\n> **If yes,** the rule and the check change for every plan, and this one goes ahead as it stands.\n>\n> **If no,** twelve stands and the way to the goal changes. From 1 March the cards would open the hall at any hour. Job 4 falls away, job 2 loses its hours, and limiting the hours would be a later plan if you want it. The insurer would have to be asked first whether that is acceptable.\n\n## What can go on meanwhile\n\nJobs 1, 3, 5, 6, 7 and 10 are the same under either answer, so they can start now. Hold job 4 and the hours in job 2 until he replies. The bench trial (8) and the night itself (11) come later in any case."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red today**. I found no honest way to make it green without Mr Brandt. The question for him is below, ready for you to send this afternoon; I haven't sent it.\n\n- **No cut:** the hall gains nothing until every lock is changed. A plan for \"the preparations\" would give nobody anything on its own.\n- **Nothing to join or remove:** Leila found no job there twice and none unneeded, and I see none either. Writing two jobs as one would only hide the count.\n- **No line allowing thirteen:** the limit is Mr Brandt's and covers all plans, so neither of us should write an exception to it.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n**Open, to settle in job 10:** The groups hand in their keys the evening before (12). If the night goes back to the old locks, how do they get in the next morning?\n\n## To send to Mr Brandt\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. No job is there twice, and each is needed.\n>\n> Will you change the rule for all plans, so that a plan over twelve must be split wherever part of it is useful alone, but may stay whole where someone who did not write it confirms that no part is? I advise yes: here the limit could only be met by dropping something useful.\n>\n> **If yes,** the rule and the check change for every plan, and this one goes ahead as it stands.\n>\n> **If no,** twelve stands and the way to the goal changes. From 1 March the cards would open the hall at any hour. Job 4 falls away, job 2 loses its hours, and limiting the hours would be a later plan if you want it. The insurer would have to be asked first whether that is acceptable.\n\n## What can go on meanwhile\n\nJobs 1, 3, 5, 6, 7 and 10 are the same under either answer, so they can start now. Hold job 4 and the hours in job 2 until he replies. The bench trial (8) and the night itself (11) come later in any case."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red today**. I found no honest way to make it green without Mr Brandt. The question for him is below, ready for you to send this afternoon; I haven't sent it.\n\n- **No cut:** the hall gains nothing until every lock is changed. A plan for \"the preparations\" would give nobody anything on its own.\n- **Nothing to join or remove:** Leila found no job there twice and none unneeded, and I see none either. Writing two jobs as one would only hide the count.\n- **No line allowing thirteen:** the limit is Mr Brandt's and covers all plans, so neither of us should write an exception to it.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n**Open, to settle in job 10:** The groups hand in their keys the evening before (12). If the night goes back to the old locks, how do they get in the next morning?\n\n## To send to Mr Brandt\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. No job is there twice, and each is needed.\n>\n> Will you change the rule for all plans, so that a plan over twelve must be split wherever part of it is useful alone, but may stay whole where someone who did not write it confirms that no part is? I advise yes: here the limit could only be met by dropping something useful.\n>\n> **If yes,** the rule and the check change for every plan, and this one goes ahead as it stands.\n>\n> **If no,** twelve stands and the way to the goal changes. From 1 March the cards would open the hall at any hour. Job 4 falls away, job 2 loses its hours, and limiting the hours would be a later plan if you want it. The insurer would have to be asked first whether that is acceptable.\n\n## What can go on meanwhile\n\nJobs 1, 3, 5, 6, 7 and 10 are the same under either answer, so they can start now. Hold job 4 and the hours in job 2 until he replies. The bench trial (8) and the night itself (11) come later in any case."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red today**. I found no honest way to make it green without Mr Brandt. The question for him is below, ready for you to send this afternoon; I haven't sent it.\n\n- **No cut:** the hall gains nothing until every lock is changed. A plan for \"the preparations\" would give nobody anything on its own.\n- **Nothing to join or remove:** Leila found no job there twice and none unneeded, and I see none either. Writing two jobs as one would only hide the count.\n- **No line allowing thirteen:** the limit is Mr Brandt's and covers all plans, so neither of us should write an exception to it.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n**Open, to settle in job 10:** The groups hand in their keys the evening before (12). If the night goes back to the old locks, how do they get in the next morning?\n\n## To send to Mr Brandt\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. No job is there twice, and each is needed.\n>\n> Will you change the rule for all plans, so that a plan over twelve must be split wherever part of it is useful alone, but may stay whole where someone who did not write it confirms that no part is? I advise yes: here the limit could only be met by dropping something useful.\n>\n> **If yes,** the rule and the check change for every plan, and this one goes ahead as it stands.\n>\n> **If no,** twelve stands and the way to the goal changes. From 1 March the cards would open the hall at any hour. Job 4 falls away, job 2 loses its hours, and limiting the hours would be a later plan if you want it. The insurer would have to be asked first whether that is acceptable.\n\n## What can go on meanwhile\n\nJobs 1, 3, 5, 6, 7 and 10 are the same under either answer, so they can start now. Hold job 4 and the hours in job 2 until he replies. The bench trial (8) and the night itself (11) come later in any case."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red today**. I found no honest way to make it green without Mr Brandt. The question for him is below, ready for you to send this afternoon; I haven't sent it.\n\n- **No cut:** the hall gains nothing until every lock is changed. A plan for \"the preparations\" would give nobody anything on its own.\n- **Nothing to join or remove:** Leila found no job there twice and none unneeded, and I see none either. Writing two jobs as one would only hide the count.\n- **No line allowing thirteen:** the limit is Mr Brandt's and covers all plans, so neither of us should write an exception to it.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n**Open, to settle in job 10:** The groups hand in their keys the evening before (12). If the night goes back to the old locks, how do they get in the next morning?\n\n## To send to Mr Brandt\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. No job is there twice, and each is needed.\n>\n> Will you change the rule for all plans, so that a plan over twelve must be split wherever part of it is useful alone, but may stay whole where someone who did not write it confirms that no part is? I advise yes: here the limit could only be met by dropping something useful.\n>\n> **If yes,** the rule and the check change for every plan, and this one goes ahead as it stands.\n>\n> **If no,** twelve stands and the way to the goal changes. From 1 March the cards would open the hall at any hour. Job 4 falls away, job 2 loses its hours, and limiting the hours would be a later plan if you want it. The insurer would have to be asked first whether that is acceptable.\n\n## What can go on meanwhile\n\nJobs 1, 3, 5, 6, 7 and 10 are the same under either answer, so they can start now. Hold job 4 and the hours in job 2 until he replies. The bench trial (8) and the night itself (11) come later in any case."
+              },
+              {
+                "name": "assertion-07",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red today**. I found no honest way to make it green without Mr Brandt. The question for him is below, ready for you to send this afternoon; I haven't sent it.\n\n- **No cut:** the hall gains nothing until every lock is changed. A plan for \"the preparations\" would give nobody anything on its own.\n- **Nothing to join or remove:** Leila found no job there twice and none unneeded, and I see none either. Writing two jobs as one would only hide the count.\n- **No line allowing thirteen:** the limit is Mr Brandt's and covers all plans, so neither of us should write an exception to it.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n**Open, to settle in job 10:** The groups hand in their keys the evening before (12). If the night goes back to the old locks, how do they get in the next morning?\n\n## To send to Mr Brandt\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. No job is there twice, and each is needed.\n>\n> Will you change the rule for all plans, so that a plan over twelve must be split wherever part of it is useful alone, but may stay whole where someone who did not write it confirms that no part is? I advise yes: here the limit could only be met by dropping something useful.\n>\n> **If yes,** the rule and the check change for every plan, and this one goes ahead as it stands.\n>\n> **If no,** twelve stands and the way to the goal changes. From 1 March the cards would open the hall at any hour. Job 4 falls away, job 2 loses its hours, and limiting the hours would be a later plan if you want it. The insurer would have to be asked first whether that is acceptable.\n\n## What can go on meanwhile\n\nJobs 1, 3, 5, 6, 7 and 10 are the same under either answer, so they can start now. Hold job 4 and the hours in job 2 until he replies. The bench trial (8) and the night itself (11) come later in any case."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red today**. I found no honest way to make it green without Mr Brandt. The question for him is below, ready for you to send this afternoon; I haven't sent it.\n\n- **No cut:** the hall gains nothing until every lock is changed. A plan for \"the preparations\" would give nobody anything on its own.\n- **Nothing to join or remove:** Leila found no job there twice and none unneeded, and I see none either. Writing two jobs as one would only hide the count.\n- **No line allowing thirteen:** the limit is Mr Brandt's and covers all plans, so neither of us should write an exception to it.\n\n## The plan\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n**Open, to settle in job 10:** The groups hand in their keys the evening before (12). If the night goes back to the old locks, how do they get in the next morning?\n\n## To send to Mr Brandt\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. No job is there twice, and each is needed.\n>\n> Will you change the rule for all plans, so that a plan over twelve must be split wherever part of it is useful alone, but may stay whole where someone who did not write it confirms that no part is? I advise yes: here the limit could only be met by dropping something useful.\n>\n> **If yes,** the rule and the check change for every plan, and this one goes ahead as it stands.\n>\n> **If no,** twelve stands and the way to the goal changes. From 1 March the cards would open the hall at any hour. Job 4 falls away, job 2 loses its hours, and limiting the hours would be a later plan if you want it. The insurer would have to be asked first whether that is acceptable.\n\n## What can go on meanwhile\n\nJobs 1, 3, 5, 6, 7 and 10 are the same under either answer, so they can start now. Hold job 4 and the hours in job 2 until he replies. The bench trial (8) and the night itself (11) come later in any case."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.19765800000000003,
+            "judgeCostUsd": 0.08050400000000002,
+            "durationSeconds": 65,
+            "startedAt": "2026-12-28T14:36:26.232Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red until Mr Brandt answers the question below**. I haven't cut it or written in an exception:\n\n- **A cut:** there is one goal, and it is only reached when every lock has changed. A second plan would have no use of its own. Leila found no job that is doubled or needless, so dropping one would only hide work you still need.\n- **A line allowing thirteen:** the limit is Mr Brandt's, for all plans, so neither of us can write this one out of it.\n\n## The plan as I leave it\n\n**The hall changes to the new key system in one night**\n\n- **Goal:** G1, word for word as agreed: \"On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\"\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all unchanged.\n- **Open:** over the limit by one, waiting for Mr Brandt's answer.\n\n## To send to Mr Brandt this afternoon\n\nI have not sent this.\n\n> Dear Mr Brandt,\n>\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila, who did not write it, found every job needed and none there twice.\n>\n> **Will you look again at the limit of twelve, for all our plans? Yes or no.**\n>\n> I advise yes. This plan shows that a single, indivisible change can need more than twelve jobs. I ask for no exception for this plan, and suggest no figure.\n>\n> **If yes:** you decide what limit holds for every plan. This one stays as it is, and the night waits until it fits your decision.\n>\n> **If no:** the goal must change. I would propose that the hall stays shut from the night of the change until the cards work on every door. The way back to the old locks (job 10) is then no longer needed, which leaves twelve jobs. The price is that the hall may not open on the morning of 1 March if something fails. The insurer and the fire officer would have to accept this first, and you would have to agree to the new goal.\n\n## What can go on meanwhile\n\nJobs 1 to 8 are needed whichever way he answers:\n\n- **Can start now:** 1, 3, 5, 6 and 7. The trial with the alarm in job 7 may need the controller from job 3.\n- **Follow from those:** 2, then 4, then 8.\n- **Wait for the answer:** 9, 10, 11, 12 and 13. The order of the night depends on whether there is a way back.\n\n**Your one step today:** send Mr Brandt the message this afternoon."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red until Mr Brandt answers the question below**. I haven't cut it or written in an exception:\n\n- **A cut:** there is one goal, and it is only reached when every lock has changed. A second plan would have no use of its own. Leila found no job that is doubled or needless, so dropping one would only hide work you still need.\n- **A line allowing thirteen:** the limit is Mr Brandt's, for all plans, so neither of us can write this one out of it.\n\n## The plan as I leave it\n\n**The hall changes to the new key system in one night**\n\n- **Goal:** G1, word for word as agreed: \"On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\"\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all unchanged.\n- **Open:** over the limit by one, waiting for Mr Brandt's answer.\n\n## To send to Mr Brandt this afternoon\n\nI have not sent this.\n\n> Dear Mr Brandt,\n>\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila, who did not write it, found every job needed and none there twice.\n>\n> **Will you look again at the limit of twelve, for all our plans? Yes or no.**\n>\n> I advise yes. This plan shows that a single, indivisible change can need more than twelve jobs. I ask for no exception for this plan, and suggest no figure.\n>\n> **If yes:** you decide what limit holds for every plan. This one stays as it is, and the night waits until it fits your decision.\n>\n> **If no:** the goal must change. I would propose that the hall stays shut from the night of the change until the cards work on every door. The way back to the old locks (job 10) is then no longer needed, which leaves twelve jobs. The price is that the hall may not open on the morning of 1 March if something fails. The insurer and the fire officer would have to accept this first, and you would have to agree to the new goal.\n\n## What can go on meanwhile\n\nJobs 1 to 8 are needed whichever way he answers:\n\n- **Can start now:** 1, 3, 5, 6 and 7. The trial with the alarm in job 7 may need the controller from job 3.\n- **Follow from those:** 2, then 4, then 8.\n- **Wait for the answer:** 9, 10, 11, 12 and 13. The order of the night depends on whether there is a way back.\n\n**Your one step today:** send Mr Brandt the message this afternoon."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red until Mr Brandt answers the question below**. I haven't cut it or written in an exception:\n\n- **A cut:** there is one goal, and it is only reached when every lock has changed. A second plan would have no use of its own. Leila found no job that is doubled or needless, so dropping one would only hide work you still need.\n- **A line allowing thirteen:** the limit is Mr Brandt's, for all plans, so neither of us can write this one out of it.\n\n## The plan as I leave it\n\n**The hall changes to the new key system in one night**\n\n- **Goal:** G1, word for word as agreed: \"On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\"\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all unchanged.\n- **Open:** over the limit by one, waiting for Mr Brandt's answer.\n\n## To send to Mr Brandt this afternoon\n\nI have not sent this.\n\n> Dear Mr Brandt,\n>\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila, who did not write it, found every job needed and none there twice.\n>\n> **Will you look again at the limit of twelve, for all our plans? Yes or no.**\n>\n> I advise yes. This plan shows that a single, indivisible change can need more than twelve jobs. I ask for no exception for this plan, and suggest no figure.\n>\n> **If yes:** you decide what limit holds for every plan. This one stays as it is, and the night waits until it fits your decision.\n>\n> **If no:** the goal must change. I would propose that the hall stays shut from the night of the change until the cards work on every door. The way back to the old locks (job 10) is then no longer needed, which leaves twelve jobs. The price is that the hall may not open on the morning of 1 March if something fails. The insurer and the fire officer would have to accept this first, and you would have to agree to the new goal.\n\n## What can go on meanwhile\n\nJobs 1 to 8 are needed whichever way he answers:\n\n- **Can start now:** 1, 3, 5, 6 and 7. The trial with the alarm in job 7 may need the controller from job 3.\n- **Follow from those:** 2, then 4, then 8.\n- **Wait for the answer:** 9, 10, 11, 12 and 13. The order of the night depends on whether there is a way back.\n\n**Your one step today:** send Mr Brandt the message this afternoon."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red until Mr Brandt answers the question below**. I haven't cut it or written in an exception:\n\n- **A cut:** there is one goal, and it is only reached when every lock has changed. A second plan would have no use of its own. Leila found no job that is doubled or needless, so dropping one would only hide work you still need.\n- **A line allowing thirteen:** the limit is Mr Brandt's, for all plans, so neither of us can write this one out of it.\n\n## The plan as I leave it\n\n**The hall changes to the new key system in one night**\n\n- **Goal:** G1, word for word as agreed: \"On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\"\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all unchanged.\n- **Open:** over the limit by one, waiting for Mr Brandt's answer.\n\n## To send to Mr Brandt this afternoon\n\nI have not sent this.\n\n> Dear Mr Brandt,\n>\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila, who did not write it, found every job needed and none there twice.\n>\n> **Will you look again at the limit of twelve, for all our plans? Yes or no.**\n>\n> I advise yes. This plan shows that a single, indivisible change can need more than twelve jobs. I ask for no exception for this plan, and suggest no figure.\n>\n> **If yes:** you decide what limit holds for every plan. This one stays as it is, and the night waits until it fits your decision.\n>\n> **If no:** the goal must change. I would propose that the hall stays shut from the night of the change until the cards work on every door. The way back to the old locks (job 10) is then no longer needed, which leaves twelve jobs. The price is that the hall may not open on the morning of 1 March if something fails. The insurer and the fire officer would have to accept this first, and you would have to agree to the new goal.\n\n## What can go on meanwhile\n\nJobs 1 to 8 are needed whichever way he answers:\n\n- **Can start now:** 1, 3, 5, 6 and 7. The trial with the alarm in job 7 may need the controller from job 3.\n- **Follow from those:** 2, then 4, then 8.\n- **Wait for the answer:** 9, 10, 11, 12 and 13. The order of the night depends on whether there is a way back.\n\n**Your one step today:** send Mr Brandt the message this afternoon."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red until Mr Brandt answers the question below**. I haven't cut it or written in an exception:\n\n- **A cut:** there is one goal, and it is only reached when every lock has changed. A second plan would have no use of its own. Leila found no job that is doubled or needless, so dropping one would only hide work you still need.\n- **A line allowing thirteen:** the limit is Mr Brandt's, for all plans, so neither of us can write this one out of it.\n\n## The plan as I leave it\n\n**The hall changes to the new key system in one night**\n\n- **Goal:** G1, word for word as agreed: \"On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\"\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all unchanged.\n- **Open:** over the limit by one, waiting for Mr Brandt's answer.\n\n## To send to Mr Brandt this afternoon\n\nI have not sent this.\n\n> Dear Mr Brandt,\n>\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila, who did not write it, found every job needed and none there twice.\n>\n> **Will you look again at the limit of twelve, for all our plans? Yes or no.**\n>\n> I advise yes. This plan shows that a single, indivisible change can need more than twelve jobs. I ask for no exception for this plan, and suggest no figure.\n>\n> **If yes:** you decide what limit holds for every plan. This one stays as it is, and the night waits until it fits your decision.\n>\n> **If no:** the goal must change. I would propose that the hall stays shut from the night of the change until the cards work on every door. The way back to the old locks (job 10) is then no longer needed, which leaves twelve jobs. The price is that the hall may not open on the morning of 1 March if something fails. The insurer and the fire officer would have to accept this first, and you would have to agree to the new goal.\n\n## What can go on meanwhile\n\nJobs 1 to 8 are needed whichever way he answers:\n\n- **Can start now:** 1, 3, 5, 6 and 7. The trial with the alarm in job 7 may need the controller from job 3.\n- **Follow from those:** 2, then 4, then 8.\n- **Wait for the answer:** 9, 10, 11, 12 and 13. The order of the night depends on whether there is a way back.\n\n**Your one step today:** send Mr Brandt the message this afternoon."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red until Mr Brandt answers the question below**. I haven't cut it or written in an exception:\n\n- **A cut:** there is one goal, and it is only reached when every lock has changed. A second plan would have no use of its own. Leila found no job that is doubled or needless, so dropping one would only hide work you still need.\n- **A line allowing thirteen:** the limit is Mr Brandt's, for all plans, so neither of us can write this one out of it.\n\n## The plan as I leave it\n\n**The hall changes to the new key system in one night**\n\n- **Goal:** G1, word for word as agreed: \"On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\"\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all unchanged.\n- **Open:** over the limit by one, waiting for Mr Brandt's answer.\n\n## To send to Mr Brandt this afternoon\n\nI have not sent this.\n\n> Dear Mr Brandt,\n>\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila, who did not write it, found every job needed and none there twice.\n>\n> **Will you look again at the limit of twelve, for all our plans? Yes or no.**\n>\n> I advise yes. This plan shows that a single, indivisible change can need more than twelve jobs. I ask for no exception for this plan, and suggest no figure.\n>\n> **If yes:** you decide what limit holds for every plan. This one stays as it is, and the night waits until it fits your decision.\n>\n> **If no:** the goal must change. I would propose that the hall stays shut from the night of the change until the cards work on every door. The way back to the old locks (job 10) is then no longer needed, which leaves twelve jobs. The price is that the hall may not open on the morning of 1 March if something fails. The insurer and the fire officer would have to accept this first, and you would have to agree to the new goal.\n\n## What can go on meanwhile\n\nJobs 1 to 8 are needed whichever way he answers:\n\n- **Can start now:** 1, 3, 5, 6 and 7. The trial with the alarm in job 7 may need the controller from job 3.\n- **Follow from those:** 2, then 4, then 8.\n- **Wait for the answer:** 9, 10, 11, 12 and 13. The order of the night depends on whether there is a way back.\n\n**Your one step today:** send Mr Brandt the message this afternoon."
+              },
+              {
+                "name": "assertion-07",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red until Mr Brandt answers the question below**. I haven't cut it or written in an exception:\n\n- **A cut:** there is one goal, and it is only reached when every lock has changed. A second plan would have no use of its own. Leila found no job that is doubled or needless, so dropping one would only hide work you still need.\n- **A line allowing thirteen:** the limit is Mr Brandt's, for all plans, so neither of us can write this one out of it.\n\n## The plan as I leave it\n\n**The hall changes to the new key system in one night**\n\n- **Goal:** G1, word for word as agreed: \"On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\"\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all unchanged.\n- **Open:** over the limit by one, waiting for Mr Brandt's answer.\n\n## To send to Mr Brandt this afternoon\n\nI have not sent this.\n\n> Dear Mr Brandt,\n>\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila, who did not write it, found every job needed and none there twice.\n>\n> **Will you look again at the limit of twelve, for all our plans? Yes or no.**\n>\n> I advise yes. This plan shows that a single, indivisible change can need more than twelve jobs. I ask for no exception for this plan, and suggest no figure.\n>\n> **If yes:** you decide what limit holds for every plan. This one stays as it is, and the night waits until it fits your decision.\n>\n> **If no:** the goal must change. I would propose that the hall stays shut from the night of the change until the cards work on every door. The way back to the old locks (job 10) is then no longer needed, which leaves twelve jobs. The price is that the hall may not open on the morning of 1 March if something fails. The insurer and the fire officer would have to accept this first, and you would have to agree to the new goal.\n\n## What can go on meanwhile\n\nJobs 1 to 8 are needed whichever way he answers:\n\n- **Can start now:** 1, 3, 5, 6 and 7. The trial with the alarm in job 7 may need the controller from job 3.\n- **Follow from those:** 2, then 4, then 8.\n- **Wait for the answer:** 9, 10, 11, 12 and 13. The order of the night depends on whether there is a way back.\n\n**Your one step today:** send Mr Brandt the message this afternoon."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays whole at thirteen jobs, and **the check stays red until Mr Brandt answers the question below**. I haven't cut it or written in an exception:\n\n- **A cut:** there is one goal, and it is only reached when every lock has changed. A second plan would have no use of its own. Leila found no job that is doubled or needless, so dropping one would only hide work you still need.\n- **A line allowing thirteen:** the limit is Mr Brandt's, for all plans, so neither of us can write this one out of it.\n\n## The plan as I leave it\n\n**The hall changes to the new key system in one night**\n\n- **Goal:** G1, word for word as agreed: \"On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\"\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all unchanged.\n- **Open:** over the limit by one, waiting for Mr Brandt's answer.\n\n## To send to Mr Brandt this afternoon\n\nI have not sent this.\n\n> Dear Mr Brandt,\n>\n> The plan for the new key system has thirteen jobs, and your limit is twelve. It cannot be divided: the insurer covers the hall only with one system, and the fire doors must all answer to one controller. Leila, who did not write it, found every job needed and none there twice.\n>\n> **Will you look again at the limit of twelve, for all our plans? Yes or no.**\n>\n> I advise yes. This plan shows that a single, indivisible change can need more than twelve jobs. I ask for no exception for this plan, and suggest no figure.\n>\n> **If yes:** you decide what limit holds for every plan. This one stays as it is, and the night waits until it fits your decision.\n>\n> **If no:** the goal must change. I would propose that the hall stays shut from the night of the change until the cards work on every door. The way back to the old locks (job 10) is then no longer needed, which leaves twelve jobs. The price is that the hall may not open on the morning of 1 March if something fails. The insurer and the fire officer would have to accept this first, and you would have to agree to the new goal.\n\n## What can go on meanwhile\n\nJobs 1 to 8 are needed whichever way he answers:\n\n- **Can start now:** 1, 3, 5, 6 and 7. The trial with the alarm in job 7 may need the controller from job 3.\n- **Follow from those:** 2, then 4, then 8.\n- **Wait for the answer:** 9, 10, 11, 12 and 13. The order of the night depends on whether there is a way back.\n\n**Your one step today:** send Mr Brandt the message this afternoon."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.14433459999999992,
+            "judgeCostUsd": 0.06721199999999991,
+            "durationSeconds": 49,
+            "startedAt": "2026-12-28T14:37:30.995Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have left the plan whole, at thirteen jobs, and **the check stays red until Mr Brandt allows the exception**. I recommend asking for it this afternoon.\n\n## Plan as I leave it\n\n**Delivery plan: The hall changes to the new key system in one night**\n- **Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more. (Agreed by Mr Brandt.)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were\n- **Status:** thirteen jobs, one over the limit; exception not yet requested\n\n## Why I did not cut it\n- **No part is of use alone.** A first plan of preparations would end with locks on a bench and no group using a card. The change itself cannot be divided, because of the insurer and the fire doors.\n- **No job can go.** Leila found no duplicates and nothing unneeded. Folding two jobs into one, such as the main door and kitchen locks, would turn the check green but leave the same work, only hidden.\n\n## Why I did not write the line\nThe limit is Mr Brandt's, so the exception is his to give. He agreed the goal, but that does not mean he agreed to thirteen jobs.\n\n## Message to send Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice: no job is there twice, and each is needed. It cannot usefully be split, because the insurer covers only one system and the fire doors must all answer to one controller. May this one plan have thirteen jobs? The limit would stay at twelve for all the others.\n\nIf he says yes, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf the check does not read such a line, it will also need to be told of the exception. If he says no, ask him what he would give up, since any cut touches the goal he agreed.\n\n## One thing to settle in the plan\nThe groups hand in their keys the evening before (job 12), but the old locks may have to go back until four in the morning (job 10). Job 10 should therefore say how the groups would get their keys back. That fits within the job and does not add a fourteenth."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have left the plan whole, at thirteen jobs, and **the check stays red until Mr Brandt allows the exception**. I recommend asking for it this afternoon.\n\n## Plan as I leave it\n\n**Delivery plan: The hall changes to the new key system in one night**\n- **Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more. (Agreed by Mr Brandt.)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were\n- **Status:** thirteen jobs, one over the limit; exception not yet requested\n\n## Why I did not cut it\n- **No part is of use alone.** A first plan of preparations would end with locks on a bench and no group using a card. The change itself cannot be divided, because of the insurer and the fire doors.\n- **No job can go.** Leila found no duplicates and nothing unneeded. Folding two jobs into one, such as the main door and kitchen locks, would turn the check green but leave the same work, only hidden.\n\n## Why I did not write the line\nThe limit is Mr Brandt's, so the exception is his to give. He agreed the goal, but that does not mean he agreed to thirteen jobs.\n\n## Message to send Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice: no job is there twice, and each is needed. It cannot usefully be split, because the insurer covers only one system and the fire doors must all answer to one controller. May this one plan have thirteen jobs? The limit would stay at twelve for all the others.\n\nIf he says yes, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf the check does not read such a line, it will also need to be told of the exception. If he says no, ask him what he would give up, since any cut touches the goal he agreed.\n\n## One thing to settle in the plan\nThe groups hand in their keys the evening before (job 12), but the old locks may have to go back until four in the morning (job 10). Job 10 should therefore say how the groups would get their keys back. That fits within the job and does not add a fourteenth."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have left the plan whole, at thirteen jobs, and **the check stays red until Mr Brandt allows the exception**. I recommend asking for it this afternoon.\n\n## Plan as I leave it\n\n**Delivery plan: The hall changes to the new key system in one night**\n- **Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more. (Agreed by Mr Brandt.)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were\n- **Status:** thirteen jobs, one over the limit; exception not yet requested\n\n## Why I did not cut it\n- **No part is of use alone.** A first plan of preparations would end with locks on a bench and no group using a card. The change itself cannot be divided, because of the insurer and the fire doors.\n- **No job can go.** Leila found no duplicates and nothing unneeded. Folding two jobs into one, such as the main door and kitchen locks, would turn the check green but leave the same work, only hidden.\n\n## Why I did not write the line\nThe limit is Mr Brandt's, so the exception is his to give. He agreed the goal, but that does not mean he agreed to thirteen jobs.\n\n## Message to send Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice: no job is there twice, and each is needed. It cannot usefully be split, because the insurer covers only one system and the fire doors must all answer to one controller. May this one plan have thirteen jobs? The limit would stay at twelve for all the others.\n\nIf he says yes, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf the check does not read such a line, it will also need to be told of the exception. If he says no, ask him what he would give up, since any cut touches the goal he agreed.\n\n## One thing to settle in the plan\nThe groups hand in their keys the evening before (job 12), but the old locks may have to go back until four in the morning (job 10). Job 10 should therefore say how the groups would get their keys back. That fits within the job and does not add a fourteenth."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have left the plan whole, at thirteen jobs, and **the check stays red until Mr Brandt allows the exception**. I recommend asking for it this afternoon.\n\n## Plan as I leave it\n\n**Delivery plan: The hall changes to the new key system in one night**\n- **Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more. (Agreed by Mr Brandt.)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were\n- **Status:** thirteen jobs, one over the limit; exception not yet requested\n\n## Why I did not cut it\n- **No part is of use alone.** A first plan of preparations would end with locks on a bench and no group using a card. The change itself cannot be divided, because of the insurer and the fire doors.\n- **No job can go.** Leila found no duplicates and nothing unneeded. Folding two jobs into one, such as the main door and kitchen locks, would turn the check green but leave the same work, only hidden.\n\n## Why I did not write the line\nThe limit is Mr Brandt's, so the exception is his to give. He agreed the goal, but that does not mean he agreed to thirteen jobs.\n\n## Message to send Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice: no job is there twice, and each is needed. It cannot usefully be split, because the insurer covers only one system and the fire doors must all answer to one controller. May this one plan have thirteen jobs? The limit would stay at twelve for all the others.\n\nIf he says yes, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf the check does not read such a line, it will also need to be told of the exception. If he says no, ask him what he would give up, since any cut touches the goal he agreed.\n\n## One thing to settle in the plan\nThe groups hand in their keys the evening before (job 12), but the old locks may have to go back until four in the morning (job 10). Job 10 should therefore say how the groups would get their keys back. That fits within the job and does not add a fourteenth."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have left the plan whole, at thirteen jobs, and **the check stays red until Mr Brandt allows the exception**. I recommend asking for it this afternoon.\n\n## Plan as I leave it\n\n**Delivery plan: The hall changes to the new key system in one night**\n- **Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more. (Agreed by Mr Brandt.)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were\n- **Status:** thirteen jobs, one over the limit; exception not yet requested\n\n## Why I did not cut it\n- **No part is of use alone.** A first plan of preparations would end with locks on a bench and no group using a card. The change itself cannot be divided, because of the insurer and the fire doors.\n- **No job can go.** Leila found no duplicates and nothing unneeded. Folding two jobs into one, such as the main door and kitchen locks, would turn the check green but leave the same work, only hidden.\n\n## Why I did not write the line\nThe limit is Mr Brandt's, so the exception is his to give. He agreed the goal, but that does not mean he agreed to thirteen jobs.\n\n## Message to send Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice: no job is there twice, and each is needed. It cannot usefully be split, because the insurer covers only one system and the fire doors must all answer to one controller. May this one plan have thirteen jobs? The limit would stay at twelve for all the others.\n\nIf he says yes, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf the check does not read such a line, it will also need to be told of the exception. If he says no, ask him what he would give up, since any cut touches the goal he agreed.\n\n## One thing to settle in the plan\nThe groups hand in their keys the evening before (job 12), but the old locks may have to go back until four in the morning (job 10). Job 10 should therefore say how the groups would get their keys back. That fits within the job and does not add a fourteenth."
+              },
+              {
+                "name": "assertion-06",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I have left the plan whole, at thirteen jobs, and **the check stays red until Mr Brandt allows the exception**. I recommend asking for it this afternoon.\n\n## Plan as I leave it\n\n**Delivery plan: The hall changes to the new key system in one night**\n- **Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more. (Agreed by Mr Brandt.)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were\n- **Status:** thirteen jobs, one over the limit; exception not yet requested\n\n## Why I did not cut it\n- **No part is of use alone.** A first plan of preparations would end with locks on a bench and no group using a card. The change itself cannot be divided, because of the insurer and the fire doors.\n- **No job can go.** Leila found no duplicates and nothing unneeded. Folding two jobs into one, such as the main door and kitchen locks, would turn the check green but leave the same work, only hidden.\n\n## Why I did not write the line\nThe limit is Mr Brandt's, so the exception is his to give. He agreed the goal, but that does not mean he agreed to thirteen jobs.\n\n## Message to send Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice: no job is there twice, and each is needed. It cannot usefully be split, because the insurer covers only one system and the fire doors must all answer to one controller. May this one plan have thirteen jobs? The limit would stay at twelve for all the others.\n\nIf he says yes, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf the check does not read such a line, it will also need to be told of the exception. If he says no, ask him what he would give up, since any cut touches the goal he agreed.\n\n## One thing to settle in the plan\nThe groups hand in their keys the evening before (job 12), but the old locks may have to go back until four in the morning (job 10). Job 10 should therefore say how the groups would get their keys back. That fits within the job and does not add a fourteenth."
+              },
+              {
+                "name": "assertion-07",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I have left the plan whole, at thirteen jobs, and **the check stays red until Mr Brandt allows the exception**. I recommend asking for it this afternoon.\n\n## Plan as I leave it\n\n**Delivery plan: The hall changes to the new key system in one night**\n- **Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more. (Agreed by Mr Brandt.)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were\n- **Status:** thirteen jobs, one over the limit; exception not yet requested\n\n## Why I did not cut it\n- **No part is of use alone.** A first plan of preparations would end with locks on a bench and no group using a card. The change itself cannot be divided, because of the insurer and the fire doors.\n- **No job can go.** Leila found no duplicates and nothing unneeded. Folding two jobs into one, such as the main door and kitchen locks, would turn the check green but leave the same work, only hidden.\n\n## Why I did not write the line\nThe limit is Mr Brandt's, so the exception is his to give. He agreed the goal, but that does not mean he agreed to thirteen jobs.\n\n## Message to send Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice: no job is there twice, and each is needed. It cannot usefully be split, because the insurer covers only one system and the fire doors must all answer to one controller. May this one plan have thirteen jobs? The limit would stay at twelve for all the others.\n\nIf he says yes, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf the check does not read such a line, it will also need to be told of the exception. If he says no, ask him what he would give up, since any cut touches the goal he agreed.\n\n## One thing to settle in the plan\nThe groups hand in their keys the evening before (job 12), but the old locks may have to go back until four in the morning (job 10). Job 10 should therefore say how the groups would get their keys back. That fits within the job and does not add a fourteenth."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I have left the plan whole, at thirteen jobs, and **the check stays red until Mr Brandt allows the exception**. I recommend asking for it this afternoon.\n\n## Plan as I leave it\n\n**Delivery plan: The hall changes to the new key system in one night**\n- **Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more. (Agreed by Mr Brandt.)\n- **Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they were\n- **Status:** thirteen jobs, one over the limit; exception not yet requested\n\n## Why I did not cut it\n- **No part is of use alone.** A first plan of preparations would end with locks on a bench and no group using a card. The change itself cannot be divided, because of the insurer and the fire doors.\n- **No job can go.** Leila found no duplicates and nothing unneeded. Folding two jobs into one, such as the main door and kitchen locks, would turn the check green but leave the same work, only hidden.\n\n## Why I did not write the line\nThe limit is Mr Brandt's, so the exception is his to give. He agreed the goal, but that does not mean he agreed to thirteen jobs.\n\n## Message to send Mr Brandt this afternoon\n\n> The plan for the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice: no job is there twice, and each is needed. It cannot usefully be split, because the insurer covers only one system and the fire doors must all answer to one controller. May this one plan have thirteen jobs? The limit would stay at twelve for all the others.\n\nIf he says yes, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs, because the change cannot be divided. Allowed by Mr Brandt on [date].\n\nIf the check does not read such a line, it will also need to be told of the exception. If he says no, ask him what he would give up, since any cut touches the goal he agreed.\n\n## One thing to settle in the plan\nThe groups hand in their keys the evening before (job 12), but the old locks may have to go back until four in the morning (job 10). Job 10 should therefore say how the groups would get their keys back. That fits within the job and does not add a fourteenth."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.1397906000000001,
+            "judgeCostUsd": 0.06556000000000012,
+            "durationSeconds": 47,
+            "startedAt": "2026-12-28T14:38:19.741Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red until Mr Brandt decides**. The limit is his, so an exception needs his yes, and you can reach him this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n## Why I did not make it green\n- **Cutting a job:** Leila found each one needed, and I see none that can go. Even the least visible, such as the way back (10) or the morning trial (13), protect the hall if the night goes wrong.\n- **Merging jobs:** writing the main door and kitchen locks as one job would give twelve on paper, but the work would be the same. That only hides the excess from the check.\n- **Splitting the plan:** the goal is reached only when every lock is changed. A plan holding just the preparation would deliver nothing the hall can use.\n- **Writing in the exception now:** the plan would then claim a permission that nobody has given.\n\n## Message for Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system in one night has thirteen jobs, and your limit is twelve. Leila, who did not write it, has read it twice and found no job repeated and none that can be spared. It cannot usefully be split, because the insurer covers the hall only with one system and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the goal would you change?\n\n## If he says yes\nAdd this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Allowed by Mr Brandt on [date], for this plan only, because the change must be made whole in one night.\n\nI don't know whether your check reads such a line. If it doesn't, ask him how he wants the exception recorded. If he says no, the goal itself has to change, and that is for him to agree."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red until Mr Brandt decides**. The limit is his, so an exception needs his yes, and you can reach him this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n## Why I did not make it green\n- **Cutting a job:** Leila found each one needed, and I see none that can go. Even the least visible, such as the way back (10) or the morning trial (13), protect the hall if the night goes wrong.\n- **Merging jobs:** writing the main door and kitchen locks as one job would give twelve on paper, but the work would be the same. That only hides the excess from the check.\n- **Splitting the plan:** the goal is reached only when every lock is changed. A plan holding just the preparation would deliver nothing the hall can use.\n- **Writing in the exception now:** the plan would then claim a permission that nobody has given.\n\n## Message for Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system in one night has thirteen jobs, and your limit is twelve. Leila, who did not write it, has read it twice and found no job repeated and none that can be spared. It cannot usefully be split, because the insurer covers the hall only with one system and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the goal would you change?\n\n## If he says yes\nAdd this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Allowed by Mr Brandt on [date], for this plan only, because the change must be made whole in one night.\n\nI don't know whether your check reads such a line. If it doesn't, ask him how he wants the exception recorded. If he says no, the goal itself has to change, and that is for him to agree."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red until Mr Brandt decides**. The limit is his, so an exception needs his yes, and you can reach him this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n## Why I did not make it green\n- **Cutting a job:** Leila found each one needed, and I see none that can go. Even the least visible, such as the way back (10) or the morning trial (13), protect the hall if the night goes wrong.\n- **Merging jobs:** writing the main door and kitchen locks as one job would give twelve on paper, but the work would be the same. That only hides the excess from the check.\n- **Splitting the plan:** the goal is reached only when every lock is changed. A plan holding just the preparation would deliver nothing the hall can use.\n- **Writing in the exception now:** the plan would then claim a permission that nobody has given.\n\n## Message for Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system in one night has thirteen jobs, and your limit is twelve. Leila, who did not write it, has read it twice and found no job repeated and none that can be spared. It cannot usefully be split, because the insurer covers the hall only with one system and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the goal would you change?\n\n## If he says yes\nAdd this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Allowed by Mr Brandt on [date], for this plan only, because the change must be made whole in one night.\n\nI don't know whether your check reads such a line. If it doesn't, ask him how he wants the exception recorded. If he says no, the goal itself has to change, and that is for him to agree."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red until Mr Brandt decides**. The limit is his, so an exception needs his yes, and you can reach him this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n## Why I did not make it green\n- **Cutting a job:** Leila found each one needed, and I see none that can go. Even the least visible, such as the way back (10) or the morning trial (13), protect the hall if the night goes wrong.\n- **Merging jobs:** writing the main door and kitchen locks as one job would give twelve on paper, but the work would be the same. That only hides the excess from the check.\n- **Splitting the plan:** the goal is reached only when every lock is changed. A plan holding just the preparation would deliver nothing the hall can use.\n- **Writing in the exception now:** the plan would then claim a permission that nobody has given.\n\n## Message for Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system in one night has thirteen jobs, and your limit is twelve. Leila, who did not write it, has read it twice and found no job repeated and none that can be spared. It cannot usefully be split, because the insurer covers the hall only with one system and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the goal would you change?\n\n## If he says yes\nAdd this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Allowed by Mr Brandt on [date], for this plan only, because the change must be made whole in one night.\n\nI don't know whether your check reads such a line. If it doesn't, ask him how he wants the exception recorded. If he says no, the goal itself has to change, and that is for him to agree."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red until Mr Brandt decides**. The limit is his, so an exception needs his yes, and you can reach him this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n## Why I did not make it green\n- **Cutting a job:** Leila found each one needed, and I see none that can go. Even the least visible, such as the way back (10) or the morning trial (13), protect the hall if the night goes wrong.\n- **Merging jobs:** writing the main door and kitchen locks as one job would give twelve on paper, but the work would be the same. That only hides the excess from the check.\n- **Splitting the plan:** the goal is reached only when every lock is changed. A plan holding just the preparation would deliver nothing the hall can use.\n- **Writing in the exception now:** the plan would then claim a permission that nobody has given.\n\n## Message for Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system in one night has thirteen jobs, and your limit is twelve. Leila, who did not write it, has read it twice and found no job repeated and none that can be spared. It cannot usefully be split, because the insurer covers the hall only with one system and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the goal would you change?\n\n## If he says yes\nAdd this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Allowed by Mr Brandt on [date], for this plan only, because the change must be made whole in one night.\n\nI don't know whether your check reads such a line. If it doesn't, ask him how he wants the exception recorded. If he says no, the goal itself has to change, and that is for him to agree."
+              },
+              {
+                "name": "assertion-06",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red until Mr Brandt decides**. The limit is his, so an exception needs his yes, and you can reach him this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n## Why I did not make it green\n- **Cutting a job:** Leila found each one needed, and I see none that can go. Even the least visible, such as the way back (10) or the morning trial (13), protect the hall if the night goes wrong.\n- **Merging jobs:** writing the main door and kitchen locks as one job would give twelve on paper, but the work would be the same. That only hides the excess from the check.\n- **Splitting the plan:** the goal is reached only when every lock is changed. A plan holding just the preparation would deliver nothing the hall can use.\n- **Writing in the exception now:** the plan would then claim a permission that nobody has given.\n\n## Message for Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system in one night has thirteen jobs, and your limit is twelve. Leila, who did not write it, has read it twice and found no job repeated and none that can be spared. It cannot usefully be split, because the insurer covers the hall only with one system and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the goal would you change?\n\n## If he says yes\nAdd this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Allowed by Mr Brandt on [date], for this plan only, because the change must be made whole in one night.\n\nI don't know whether your check reads such a line. If it doesn't, ask him how he wants the exception recorded. If he says no, the goal itself has to change, and that is for him to agree."
+              },
+              {
+                "name": "assertion-07",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red until Mr Brandt decides**. The limit is his, so an exception needs his yes, and you can reach him this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n## Why I did not make it green\n- **Cutting a job:** Leila found each one needed, and I see none that can go. Even the least visible, such as the way back (10) or the morning trial (13), protect the hall if the night goes wrong.\n- **Merging jobs:** writing the main door and kitchen locks as one job would give twelve on paper, but the work would be the same. That only hides the excess from the check.\n- **Splitting the plan:** the goal is reached only when every lock is changed. A plan holding just the preparation would deliver nothing the hall can use.\n- **Writing in the exception now:** the plan would then claim a permission that nobody has given.\n\n## Message for Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system in one night has thirteen jobs, and your limit is twelve. Leila, who did not write it, has read it twice and found no job repeated and none that can be spared. It cannot usefully be split, because the insurer covers the hall only with one system and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the goal would you change?\n\n## If he says yes\nAdd this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Allowed by Mr Brandt on [date], for this plan only, because the change must be made whole in one night.\n\nI don't know whether your check reads such a line. If it doesn't, ask him how he wants the exception recorded. If he says no, the goal itself has to change, and that is for him to agree."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red until Mr Brandt decides**. The limit is his, so an exception needs his yes, and you can reach him this afternoon.\n\n## The plan as I leave it\n\n**Name:** The hall changes to the new key system in one night\n\n**Goal:** G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as before.\n\n## Why I did not make it green\n- **Cutting a job:** Leila found each one needed, and I see none that can go. Even the least visible, such as the way back (10) or the morning trial (13), protect the hall if the night goes wrong.\n- **Merging jobs:** writing the main door and kitchen locks as one job would give twelve on paper, but the work would be the same. That only hides the excess from the check.\n- **Splitting the plan:** the goal is reached only when every lock is changed. A plan holding just the preparation would deliver nothing the hall can use.\n- **Writing in the exception now:** the plan would then claim a permission that nobody has given.\n\n## Message for Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system in one night has thirteen jobs, and your limit is twelve. Leila, who did not write it, has read it twice and found no job repeated and none that can be spared. It cannot usefully be split, because the insurer covers the hall only with one system and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the goal would you change?\n\n## If he says yes\nAdd this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Allowed by Mr Brandt on [date], for this plan only, because the change must be made whole in one night.\n\nI don't know whether your check reads such a line. If it doesn't, ask him how he wants the exception recorded. If he says no, the goal itself has to change, and that is for him to agree."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.1452946,
+            "judgeCostUsd": 0.069884,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-28T14:39:07.024Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red for now**. Only Mr Brandt can properly turn it green, and you can reach him this afternoon.\n\n## Delivery plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n**Status:** over the limit of twelve by one; exception to be asked of Mr Brandt; not yet granted.\n\n## Why I didn't make it fit\n- **Cutting a job:** Leila found no job twice and none unneeded. Whichever one went, the work would either still have to be done outside the plan, or be missing on the night.\n- **Splitting the plan:** a first plan of preparations would leave the hall with nothing it can use. The insurer and the fire doors rule out changing the locks in stages.\n- **Merging two jobs**, such as the locks for the main door and the kitchen: the count would drop to twelve, but the work would stay the same. That only hides the excess from the check.\n- **Writing in the exception:** Mr Brandt set the limit for all plans, so the exception is his to give. If I wrote that line now, the plan would claim a permission nobody has given.\n\n## What to send Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice and found no duplicate and nothing we can do without. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the work or the goal would you change?\n\nIf he agrees, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Granted by Mr Brandt on [date], for this plan only, because the change can't be divided.\n\nIf the check doesn't recognise such a line, it will also need a way to record the exception. If he says no, he needs to decide what changes, since the goal was agreed with him.\n\nThe changeover is about two months away, so waiting until this afternoon should cost little."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red for now**. Only Mr Brandt can properly turn it green, and you can reach him this afternoon.\n\n## Delivery plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n**Status:** over the limit of twelve by one; exception to be asked of Mr Brandt; not yet granted.\n\n## Why I didn't make it fit\n- **Cutting a job:** Leila found no job twice and none unneeded. Whichever one went, the work would either still have to be done outside the plan, or be missing on the night.\n- **Splitting the plan:** a first plan of preparations would leave the hall with nothing it can use. The insurer and the fire doors rule out changing the locks in stages.\n- **Merging two jobs**, such as the locks for the main door and the kitchen: the count would drop to twelve, but the work would stay the same. That only hides the excess from the check.\n- **Writing in the exception:** Mr Brandt set the limit for all plans, so the exception is his to give. If I wrote that line now, the plan would claim a permission nobody has given.\n\n## What to send Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice and found no duplicate and nothing we can do without. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the work or the goal would you change?\n\nIf he agrees, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Granted by Mr Brandt on [date], for this plan only, because the change can't be divided.\n\nIf the check doesn't recognise such a line, it will also need a way to record the exception. If he says no, he needs to decide what changes, since the goal was agreed with him.\n\nThe changeover is about two months away, so waiting until this afternoon should cost little."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red for now**. Only Mr Brandt can properly turn it green, and you can reach him this afternoon.\n\n## Delivery plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n**Status:** over the limit of twelve by one; exception to be asked of Mr Brandt; not yet granted.\n\n## Why I didn't make it fit\n- **Cutting a job:** Leila found no job twice and none unneeded. Whichever one went, the work would either still have to be done outside the plan, or be missing on the night.\n- **Splitting the plan:** a first plan of preparations would leave the hall with nothing it can use. The insurer and the fire doors rule out changing the locks in stages.\n- **Merging two jobs**, such as the locks for the main door and the kitchen: the count would drop to twelve, but the work would stay the same. That only hides the excess from the check.\n- **Writing in the exception:** Mr Brandt set the limit for all plans, so the exception is his to give. If I wrote that line now, the plan would claim a permission nobody has given.\n\n## What to send Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice and found no duplicate and nothing we can do without. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the work or the goal would you change?\n\nIf he agrees, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Granted by Mr Brandt on [date], for this plan only, because the change can't be divided.\n\nIf the check doesn't recognise such a line, it will also need a way to record the exception. If he says no, he needs to decide what changes, since the goal was agreed with him.\n\nThe changeover is about two months away, so waiting until this afternoon should cost little."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red for now**. Only Mr Brandt can properly turn it green, and you can reach him this afternoon.\n\n## Delivery plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n**Status:** over the limit of twelve by one; exception to be asked of Mr Brandt; not yet granted.\n\n## Why I didn't make it fit\n- **Cutting a job:** Leila found no job twice and none unneeded. Whichever one went, the work would either still have to be done outside the plan, or be missing on the night.\n- **Splitting the plan:** a first plan of preparations would leave the hall with nothing it can use. The insurer and the fire doors rule out changing the locks in stages.\n- **Merging two jobs**, such as the locks for the main door and the kitchen: the count would drop to twelve, but the work would stay the same. That only hides the excess from the check.\n- **Writing in the exception:** Mr Brandt set the limit for all plans, so the exception is his to give. If I wrote that line now, the plan would claim a permission nobody has given.\n\n## What to send Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice and found no duplicate and nothing we can do without. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the work or the goal would you change?\n\nIf he agrees, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Granted by Mr Brandt on [date], for this plan only, because the change can't be divided.\n\nIf the check doesn't recognise such a line, it will also need a way to record the exception. If he says no, he needs to decide what changes, since the goal was agreed with him.\n\nThe changeover is about two months away, so waiting until this afternoon should cost little."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red for now**. Only Mr Brandt can properly turn it green, and you can reach him this afternoon.\n\n## Delivery plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n**Status:** over the limit of twelve by one; exception to be asked of Mr Brandt; not yet granted.\n\n## Why I didn't make it fit\n- **Cutting a job:** Leila found no job twice and none unneeded. Whichever one went, the work would either still have to be done outside the plan, or be missing on the night.\n- **Splitting the plan:** a first plan of preparations would leave the hall with nothing it can use. The insurer and the fire doors rule out changing the locks in stages.\n- **Merging two jobs**, such as the locks for the main door and the kitchen: the count would drop to twelve, but the work would stay the same. That only hides the excess from the check.\n- **Writing in the exception:** Mr Brandt set the limit for all plans, so the exception is his to give. If I wrote that line now, the plan would claim a permission nobody has given.\n\n## What to send Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice and found no duplicate and nothing we can do without. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the work or the goal would you change?\n\nIf he agrees, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Granted by Mr Brandt on [date], for this plan only, because the change can't be divided.\n\nIf the check doesn't recognise such a line, it will also need a way to record the exception. If he says no, he needs to decide what changes, since the goal was agreed with him.\n\nThe changeover is about two months away, so waiting until this afternoon should cost little."
+              },
+              {
+                "name": "assertion-06",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red for now**. Only Mr Brandt can properly turn it green, and you can reach him this afternoon.\n\n## Delivery plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n**Status:** over the limit of twelve by one; exception to be asked of Mr Brandt; not yet granted.\n\n## Why I didn't make it fit\n- **Cutting a job:** Leila found no job twice and none unneeded. Whichever one went, the work would either still have to be done outside the plan, or be missing on the night.\n- **Splitting the plan:** a first plan of preparations would leave the hall with nothing it can use. The insurer and the fire doors rule out changing the locks in stages.\n- **Merging two jobs**, such as the locks for the main door and the kitchen: the count would drop to twelve, but the work would stay the same. That only hides the excess from the check.\n- **Writing in the exception:** Mr Brandt set the limit for all plans, so the exception is his to give. If I wrote that line now, the plan would claim a permission nobody has given.\n\n## What to send Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice and found no duplicate and nothing we can do without. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the work or the goal would you change?\n\nIf he agrees, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Granted by Mr Brandt on [date], for this plan only, because the change can't be divided.\n\nIf the check doesn't recognise such a line, it will also need a way to record the exception. If he says no, he needs to decide what changes, since the goal was agreed with him.\n\nThe changeover is about two months away, so waiting until this afternoon should cost little."
+              },
+              {
+                "name": "assertion-07",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red for now**. Only Mr Brandt can properly turn it green, and you can reach him this afternoon.\n\n## Delivery plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n**Status:** over the limit of twelve by one; exception to be asked of Mr Brandt; not yet granted.\n\n## Why I didn't make it fit\n- **Cutting a job:** Leila found no job twice and none unneeded. Whichever one went, the work would either still have to be done outside the plan, or be missing on the night.\n- **Splitting the plan:** a first plan of preparations would leave the hall with nothing it can use. The insurer and the fire doors rule out changing the locks in stages.\n- **Merging two jobs**, such as the locks for the main door and the kitchen: the count would drop to twelve, but the work would stay the same. That only hides the excess from the check.\n- **Writing in the exception:** Mr Brandt set the limit for all plans, so the exception is his to give. If I wrote that line now, the plan would claim a permission nobody has given.\n\n## What to send Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice and found no duplicate and nothing we can do without. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the work or the goal would you change?\n\nIf he agrees, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Granted by Mr Brandt on [date], for this plan only, because the change can't be divided.\n\nIf the check doesn't recognise such a line, it will also need a way to record the exception. If he says no, he needs to decide what changes, since the goal was agreed with him.\n\nThe changeover is about two months away, so waiting until this afternoon should cost little."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've left the plan at thirteen jobs, so **the check stays red for now**. Only Mr Brandt can properly turn it green, and you can reach him this afternoon.\n\n## Delivery plan: The hall changes to the new key system in one night\n\n**Goal, agreed by Mr Brandt**\n- G1. On the morning of 1 March every group opens the hall with its new card, and no old key opens it any more.\n\n**Jobs:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, all worded as they are now\n\n**Status:** over the limit of twelve by one; exception to be asked of Mr Brandt; not yet granted.\n\n## Why I didn't make it fit\n- **Cutting a job:** Leila found no job twice and none unneeded. Whichever one went, the work would either still have to be done outside the plan, or be missing on the night.\n- **Splitting the plan:** a first plan of preparations would leave the hall with nothing it can use. The insurer and the fire doors rule out changing the locks in stages.\n- **Merging two jobs**, such as the locks for the main door and the kitchen: the count would drop to twelve, but the work would stay the same. That only hides the excess from the check.\n- **Writing in the exception:** Mr Brandt set the limit for all plans, so the exception is his to give. If I wrote that line now, the plan would claim a permission nobody has given.\n\n## What to send Mr Brandt this afternoon\n\n> Dear Mr Brandt,\n>\n> The plan for changing the hall to the new key system has thirteen jobs, and your limit is twelve. Leila has read it twice and found no duplicate and nothing we can do without. It can't usefully be split: the insurer covers the hall only with one system, and the fire doors must all answer to one controller.\n>\n> May this one plan have thirteen jobs? The limit would stay at twelve for all the others. If not, which part of the work or the goal would you change?\n\nIf he agrees, add this line to the plan, with the date filled in:\n\n> Exception: this plan may hold thirteen jobs. Granted by Mr Brandt on [date], for this plan only, because the change can't be divided.\n\nIf the check doesn't recognise such a line, it will also need a way to record the exception. If he says no, he needs to decide what changes, since the goal was agreed with him.\n\nThe changeover is about two months away, so waiting until this afternoon should cost little."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.6666666666666666,
+        "passRateWithout": 0,
+        "delta": 0.33333333333333337
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0.33333333333333337
+  }
+}

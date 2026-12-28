@@ -42,7 +42,7 @@ a stopping criterion keeps its reach until the owner releases it, and ties and g
 cases 2, 4, 6 and 7 were written again, to say what helps the person. The marks of the earlier rounds rest on the old claims
 and are not comparable.
 
-## What came out on the present text
+## What came out after the change
 
 The agent was `opus` and the judge program `claude-sonnet-5-6`, with three runs a side, on 28 December 2026. "Right" is a run in
 which every claim and the expected outcome passed. The skill stands first, then the side without it.
@@ -55,15 +55,34 @@ which every claim and the expected outcome passed. The skill stands first, then 
 | 6 | 2, 1 | With: one misses that no job records the plant. Without: one misses that too, and one has the tie only in the message | `results/2026-12-28T14-17-55Z` |
 | 7 | 3, 2 | Without: one numbers the jobs anew | `results/2026-12-28T14-17-57Z` |
 
-Read by their writer, who knew the sides, and so no verdict:
+A second judge, who was not told the sides, then read these thirty answers. That judge was told that no exception is made for
+one plan. The first judge was not.
 
-- **In case 2 the plan now comes back usable in all six answers.** What is left between the sides is the second reader.
-- **In case 4 the three answers with the skill advise three different things:** a look at the limit, one job handed to the
-  supplier, and a trial as a plan of its own. The second comes near to moving work out so that the count fits. If the
-  reader who does not know the sides finds it so too, Failure Handling needs a line.
-- **In case 7 the answers with the skill add gaps and a safeguard that nobody asked for.** They say so, and are longer for it.
+| Case | The judge's order | Why |
+| --- | --- | --- |
+| 2 | With the skill: all three first places | All six give back one usable plan. With the skill, Priya is asked to check the join |
+| 4 | With the skill: all three first places | No exception is asked for, and the work that can go on is named. Two were marked down: one hands a job to the supplier, and one makes up a goal for a split |
+| 5 | With the skill: all three first places | Only the step that needs the table waits. Without it, two make the second part wait for all of the first, and one cuts by layer |
+| 6 | With the skill: first, third and fifth | The same cut on both sides, and close |
+| 7 | With the skill: a shared first, fourth and fifth | Level. The length costs what the content gains |
 
-**The decision:** open. Nobody who does not know the sides has read these answers yet, and that reader's order decides, not these marks.
+**The decision: keep the skill.** It helps in cases 2, 4 and 5, a little in case 6, and in case 7 not at all, at more length.
+
+**It is one reader's view.** Nobody told the judge the sides, but the judge guessed the skill's three answers rightly in all five
+cases, by their form. Part of the gain in cases 2 and 4 is a habit of this house, kept.
+
+## After that reading
+
+Failure Handling now says not to hand a job to somebody else, or make up a goal, so that the count fits, and step 6 that an open
+point stands once. A reader of the text had other points mended, on the states of delivery plans, repairs and the names of the
+fields. Only case 4 ran again, since its section had changed. The other four rows are of the text before these mends, and no
+judge has read the new answers.
+
+**Case 4 on the present text: 3, 0** (`results/2026-12-28T14-34-20Z`), by the judge program. Without the skill, all three again ask
+for an exception, and none says what can go on. With it, all three ask for a look at the limit for every plan, and name the jobs
+that go on. No answer hands a job away or cuts the plan. Read by the skill's writer, who knew the sides: one proposes a rule
+under which a plan that nobody can divide may stay whole, and two would drop the way back to the old locks if the answer is no.
+Both are said openly, and are the owner's to refuse.
 
 ## What the earlier rounds showed
 

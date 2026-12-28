@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-28T14:34:20.140Z",
+  "repo_head": "ff8d964a231dffe2b5d43dc378bb2405da3d7785",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-split-a-plan",
+  "canonical_dir": ".agent/skills/planning/split-a-plan",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "52fb37caa2a8a942191c9f3d04df3ef75e070d29"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "3d21d3a900e5637aed4447d6095812b7bea9354d"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "e6acc4effde135fb04ca75d424a2acee25e6d385"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "3735d028e3df496b5e11b2d36f21d0a99ba57c37"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "a5095f22e085d1c81c89deb34b22a7f7336cce6d"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-04"
+      ],
+      "ran": [
+        "case-04"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-04",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "15",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "opus"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 1.011717,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-04",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            6,
+            7
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 9,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-04",
+          "arm": "without",
+          "run": 2,
+          "assertions": [
+            6,
+            7
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 9,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-04",
+          "arm": "without",
+          "run": 3,
+          "assertions": [
+            6,
+            7
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 9,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}
