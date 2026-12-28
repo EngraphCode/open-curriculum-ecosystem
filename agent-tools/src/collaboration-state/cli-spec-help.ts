@@ -175,10 +175,8 @@ export const commsReplyHelp =
   '(the reply threads to --to-event-id by construction — in_response_to is set ' +
   'from the resolved source and there is no --in-response-to on this verb; ' +
   '--body and --body-file are mutually exclusive; --body-file reads the file ' +
-  'literally and bypasses shell interpretation; --tag is repeatable, accepts the ' +
-  'ADR-183 namespace — a reply quoting a pathogen to correct it needs a capture ' +
-  'tag to pass the comms concept gate, incl. when the inherited "re:" subject ' +
-  'quotes one)';
+  'literally and bypasses shell interpretation; --tag is repeatable and accepts ' +
+  'the ADR-183 namespace)';
 
 export const claimsOpenHelp =
   'claims open --active <path> --thread <thread> ' +

@@ -71,9 +71,6 @@ describe('collaboration-state tui CLI integration', () => {
     const reads: string[] = [];
     const runtime: CliRuntime = {
       io: {
-        // ok([]) deliberately disables the gate — this test exercises path
-        // defaults, not gate behaviour.
-        loadCommsConceptGateBlocks: async () => ok([]),
         readActiveClaimsFile: async (filePath) => {
           reads.push(filePath);
           return ok(activeClaims());
