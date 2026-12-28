@@ -33,8 +33,9 @@ unattended seats). A script that restates a command is a convenience of one sess
 
 ## Who is still at work
 
-- **The claims registry and an agent's messages count together.** Each goes stale without the other, so
-  neither alone shows that an agent has gone. What to do before you say so is in
+- **The claims registry and an agent's messages count together.** Each goes stale without the other, and
+  where agents message each other directly, both can be stale while one works. So neither, nor both together,
+  shows that an agent has gone. Before you say so or act on it, follow
   [when another session falls silent](../../skills/start-right/references/when-a-session-falls-silent.md).
 - **2026-10-02, heartbeats.** A liveness signal is never paused for a peer's gate; the gate that
   fails on a peer's beat is the tooling's fault.
