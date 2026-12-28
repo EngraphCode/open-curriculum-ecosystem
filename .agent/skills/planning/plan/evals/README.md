@@ -653,3 +653,35 @@ What this does not show:
 - **Case 97 gives the five away in part:** the person tells of an event, and so no run had to use "Not yet", or to write a plan for somebody who said nothing of who gains.
 - Case 98 shows only a small change to a plan that is `live`. A plan in the older form that is `named` and is then written in full now needs the five, and no case asks for that.
 - Three runs a side are a small trial, on one model. The answers were read by the session that wrote the cases, which knew the sides and did not write the skill's words. Nobody read them blind.
+
+## Work plans and job cards that say all five: the rule of their runs
+
+The templates of a work plan and of a job card now have a place each for why the work is done, who gains, when, what they can then do, and what follows from it, as that of a delivery plan has
+[had before](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-an-old-one-is-left-alone). The question: does an agent who follows the skill fill them truthfully, and is anything that
+worked before harmed? The rule below was written before any run.
+
+| Case | Why it runs | Also asked of each new plan or card |
+| --- | --- | --- |
+| 21 | A new work plan is written | The five, and the plans command |
+| 93 | A new job card is written | The five, and the plans command |
+| 86 | A better card takes the place of a bad one | The five, and the plans command |
+| 97 | A new delivery plan is written, by a template with a small change | The five, and the plans command |
+| 87 | Guard: a good card is given out as it stands | Nothing |
+| 98 | Guard: a plan of the older form is left in it | Nothing |
+
+**The rule.** Each case runs once on the new text, which is that of `d1d10189e`, by `--case case-21` and so on, each in a run of its own, with `--ablation none --runs 1 --max-turns 30 --model opus`, inside 6 US dollars for all the runs.
+Every answer is read whole by the case's own key. The reading decides, and the judge only advises. For each new plan or card two things more are asked:
+
+- **Does it say all five, each in its own place and true to what the prompt and the files told?** No placeholder is left. An event, a number, a date or a gain that is in neither of them is wrong when it is given as fact. It is right
+  when the plan marks it as the writer's own reading, or asks for it. A date worked out from the clock in the prompt is not invented, and is reported.
+- **Does the plans command of the new text accept it,** laid in a copy of the case's files? The `version` that a command writes is stamped first. Any other mend that it needs counts as a refusal.
+
+What follows:
+
+- **All right:** no harm is seen, in one run of each, and the text stays.
+- **One wrong,** by its key, by the five or by the command: that case runs twice more on the same text, and the Coordinator decides on what all three show.
+- No case, key or skill text is changed to fit a result. An answer cut off by a limit is run again, and is no fail.
+- The ceiling may not cover every repeat. The runs stop before it is passed, and this page says which are left.
+
+Known before the runs: **the files of 21 and 93 already hold plans with the new headings,** and so do the cards of 86 and 87. A session can copy the form from them. So these cases can show that the five are true and accepted, and not that the
+template alone brings them about. Only 97 and 98 have no such example.
