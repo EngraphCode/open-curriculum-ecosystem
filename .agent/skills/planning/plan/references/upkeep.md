@@ -41,12 +41,12 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 
 | The upkeep | What it needs before it starts |
 | --- | --- |
-| The answer to a critical advisory on a thing in use | Nothing |
+| The answer to a critical advisory on a thing in use | No yes. An answer the size of a delivery plan has its [signed list of objectives](running-a-plan.md#the-owners-own-words) first, like any delivery plan. |
 | A bug fix or maintenance of a thing in use that is one work plan, or one job card by itself | Nothing. The Coordinator says first that it is upkeep, and of which class. Whoever must approve a change to the live thing still does |
 | A repair or maintenance of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
 | Any other upkeep of a thing in use that is the size of a delivery plan | `agreed` on itself, or on the strategic plan that it serves |
 
-**Where no plan file can hold it:** as long as the repository has no vision under `tiers/`, or its CI refuses a `thing`, upkeep of a thing in use that needs nothing in this table, and that is one job no larger than a work plan, goes ahead with no plan file, as work that is [done now](#something-found-with-no-outside-signal). Its commit says what shows that it is done, and who checked it. It has a pull request of its own, which names it as upkeep and gives its class, such as maintenance. The description of that pull request holds this exact line:
+**Where no plan file can hold it:** as long as the repository has no vision under `tiers/`, or its CI refuses a `thing`, upkeep of a thing in use that needs no yes in this table, and that is one job no larger than a work plan, goes ahead with no plan file, as work that is [done now](#something-found-with-no-outside-signal). Its commit says what shows that it is done, and who checked it. It has a pull request of its own, which names it as upkeep and gives its class, such as maintenance. The description of that pull request holds this exact line:
 
 ```text
 Small upkeep: goes ahead without an agreement of its own.
