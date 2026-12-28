@@ -30,7 +30,9 @@ falls under.
 
 **The test comes first:** write the failing test before the code that makes it pass, and land both in one commit. In a
 refactor, first see tests that prove the present behaviour pass, and add any that is missing; where a signature changes,
-change the tests' calls first. Step 7 says how.
+change the tests' calls first. Run the new test at once, and see it fail on the behaviour that it names. For behaviour
+that works already, change the product to the wrong behaviour, see the test fail, and write the original text back by hand.
+Step 7 has the rest.
 
 **Put the logic in pure functions,** which take values, return a value and touch nothing else: their tests need only
 values. Read files, settings, the network and the clock at the edge, and pass in what they gave.
@@ -47,22 +49,25 @@ values. Read files, settings, the network and the clock at the edge, and pass in
      with a note to join them later.
    - Validators, authentication and guards of paths and IO are joined in the same change, never after it: when two copies
      part, one stays open.
-   - Open [`references/design.md`](references/design.md) when you find a second user, move code into a library, decide
-     where code belongs, name, replace or delete something, or reach a limit on size.
+   - Open [`references/design.md`](references/design.md) when you find a second user, move code into a library, or
+     replace or delete something.
 3. **Define a closed list of values, a set of entities and their relations, or the shape of a record in a structured data
    file,** never in prose: a JSON Schema, data that one validates, or a machine-readable ontology. No program can check
    prose, so what rests on it drifts. [`references/design.md`](references/design.md) has the rest.
 4. **Write TypeScript as ES modules, and run it from source.** JavaScript exists only compiled from TypeScript, since no
    type check reads what is written by hand.
+   - Where it belongs and what to name it: [`references/design.md`](references/design.md).
    - Put new logic into a `.ts` module in a workspace's `src/`, where it is typed, linted and tested. A script or an entry
      file only calls it.
    - No CommonJS anywhere: no `.cjs` file, no `require`, no `module.exports`.
-   - No dynamic `import()`. One that must stay carries a recorded exemption where it stands.
-   - A shim is a last resort. Where an entry point needs a built package, its TSDoc says so once.
+   - No dynamic `import()`: lint refuses it. Use a static import, or a module at an explicit boundary. One that must stay
+     carries a recorded exemption where it stands.
+   - No shim: do it properly or do something else. Where an entry point needs a built package, its TSDoc says so once.
    - Shell only where it saves much effort. A shell script that grows parsing or branching is ported to TypeScript.
      Python only now and then.
    - [Only in this repository](#only-in-this-repository) names the one place for JavaScript written by hand.
-   - A code generator is product code, since its output is: the same types, lint, logger and tests.
+   - A code generator is product code, since its output is: the same types, lint, logger and tests. No gate
+     exempts one as a "build script".
    - Write TSDoc on every file, function and type. Where a type is missing, mend the generator and not its user. Let
      nothing rest on timing or on order by luck.
 5. **Treat what comes from outside as `unknown` until a schema has validated it to the exact shape.** From then on use the
@@ -71,7 +76,7 @@ values. Read files, settings, the network and the clock at the edge, and pass in
      tool inputs and outputs, hook and command inputs. Its examples come from real data.
    - `as Record<string, unknown>` validates nothing. If a shape of ours is truly open-ended, mend the design.
    - A check that lets something in tests everything that its decision rests on, such as the name and the kind: a symbolic
-     link under an allowed name once passed a refusal of links.
+     link under an allowed name can pass a refusal of links.
    - Hold a table that is looked up by input text as a `Map`. A plain object also answers to `toString`.
    - Let the reader parse and the judge apply the policy. A reader that refuses what the policy should judge hides the
      news.
@@ -80,18 +85,24 @@ values. Read files, settings, the network and the clock at the edge, and pass in
      wrap the call. If we do not need the callback, delete it. Add no further layers.
    - Where an error must leave a boundary, or a caught one is expressed anew, attach the cause. If the check of that is
      wrong for a sound design, correct its setting so that it still finds real faults. Never switch it off.
-   - Let no failure vanish: no empty `catch`, no log and then on as before, no `null` that means "it failed".
+   - Let no failure vanish: no empty `catch`, even with a comment in it, no log and then on as before, no `null` or
+     `undefined` that means "it failed". The message says what went wrong, why, and how to mend it.
    - Never put `void` before a promise: it swallows the rejection. A clean-up promise gets a `.catch` that leads to the
      error path.
-   - Keep apart what means different things: a 404 is not a 451. Each surface has its own type of error.
-   - A shared package returns the result and never logs. The app that uses it knows what to record.
-7. **Before you write or change a test, open [`references/tests.md`](references/tests.md).** Two limits hold for every
-   test:
+   - Never join different HTTP statuses into one kind of error: a 404 is not a 451. Each surface has its own type of
+     error.
+   - A shared package returns the result, never creates a logger, and records no failure only in a log: the app that uses
+     it knows what to record. [Only in this repository](#only-in-this-repository) says which code must also emit.
+7. **Before you write or change a test, open [`references/tests.md`](references/tests.md).** These limits hold for
+   every test:
    - A test that runs in our own process does no IO but standard input and output: not in the test, its helpers or the
      product code that it runs. Otherwise it proves the machine and not the code.
+   - No test reads or changes `process.env`, an ambient env file, `process.cwd()`, a global object or the module cache.
    - A test gives the same result, count and assertions on every machine, alone and in any order.
 8. **Lint the files that you change, by name, after each real edit,** while the cause is still in front of you. Where one
    has an old lint override, mend its cause. If the override covers a folder, first narrow it to the file.
+   - At a size limit, divide by responsibility: [`references/design.md`](references/design.md), "A limit on size is
+     reached". Never cut comments or documentation to get under it.
 
 ## Done When
 
@@ -106,8 +117,14 @@ values. Read files, settings, the network and the clock at the edge, and pass in
   `docs/governance/typescript-practice.md`.
 - **For tests, open** `.agent/directives/testing-strategy.md`: the kinds of test, fakes, refactoring, and what no test may
   do. `docs/engineering/testing-patterns.md` shows how to pass dependencies in.
-- **Every built binary has a smoke check,** and a new one lands with it. A validator script is written only where no test
-  can make the proof. Open `testing-strategy.md` before either.
+- **Every built binary must have a smoke check,** and a new binary lands with its own; the older gap is recorded debt. A
+  validator script is written only where no test can make the proof, which is basically never. Open `testing-strategy.md`
+  before either.
+- **Types, validators and data from the curriculum API are generated:** never edit them. Change the generator, run
+  `pnpm sdk-codegen`, then `pnpm build`: `.agent/directives/schema-first-execution.md`.
+- **In `apps/` and `packages/sdks/`, an exported async function emits** through the logger or the span that it was passed,
+  or gives its reason in `// observability-emission-exempt: <reason>`, straight above it. Lint refuses one that does
+  neither. No other shared package logs.
 - **JavaScript written by hand** stands only in `runtime-only-scripts/`, for a script that must run before `pnpm install`
   can. The bar for another exception is "high, high", and old JavaScript is no precedent: it is rewritten.
 - **Curriculum content, images and files come only through the published API or its SDK,** never straight from the image
@@ -117,14 +134,14 @@ values. Read files, settings, the network and the clock at the edge, and pass in
   included, goes by the skill `update-dependencies`: its sign-off class first, and the rebuild from nothing before the
   pull request.
 - **On a surface that people see,** every design value comes from the design system, and none is written by hand:
-  `docs/governance/design-token-practice.md`. Text, spacing, focus rings and radii are in `rem` or `em`, so that the
-  layout holds when text is at 200% or more; `px` is only for a container's greatest width and the WCAG minimums, such as
-  44px for touch. `docs/governance/accessibility-practice.md` is a gate, also for what shows before hydration.
+  `docs/governance/design-token-practice.md`. Text, spacing, focus rings and radii are in `rem` or `em`; `px` is
+  only for a container's greatest width and the WCAG minimums, such as 44px for touch. Layouts must hold when text is at
+  200% or more. Accessibility is a gate, not a review note: `docs/governance/accessibility-practice.md`. What shows before
+  hydration must pass contrast like any other state.
 - **The configuration of a workspace's tools** extends the shared bases in `@oaknational/workspace-config`, and never
   replaces them: a config of its own can drop a gate and nobody is told. `tsconfig.json` extends from the root. The Vitest
   config of E2E checks may be a workspace's own where the base's paths or setup files do not fit.
 - **A claim about the EEF data** names its path in the data or is marked as reasoning: `docs/governance/DATA-SOURCES.md`,
   part 3.
 - **`Result` and its helpers** are in the package `@oaknational/result`.
-- **Every MCP tool has an input and an output schema.** Runtime checks written by hand stay for now, under the V1
-  deadline, as an exception that is to be looked at again.
+- **Every MCP tool has an input and an output schema.**

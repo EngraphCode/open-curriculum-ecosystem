@@ -68,9 +68,13 @@ Ask: could another app need this? If so, it belongs in a package, and not in the
   people see.
 - **A package owns the domain:** the shapes of queries, how queries and scores are worked out, the lists of fields, the data
   contracts and the types.
-- **An app that holds a copy of such logic imports it instead.** The package is tuned and the copy is not, so the same input
-  soon gives two answers.
-- **Each module has one public door,** its `index.ts`. Build upwards: functions, then modules, then packages.
+- **An app never rebuilds logic that a package has:** it imports it, through the package's public door. The package is tuned
+  and a copy is not, so the same input soon gives two answers.
+- **Build upwards:** functions, then modules, then packages, whose own scales are `foundations`, `core`, `libs` and `apps`.
+  An `index.ts` marks the boundary at each scale, and is the one public door.
+- **Shared tool configuration is a declared dependency,** never a relative path out of the workspace. Only the `extends` of a
+  `tsconfig.json` is a path.
+- **How the repository is laid out,** and which package may depend on which, is in `docs/architecture/README.md`.
 
 ## Code moves into a library
 
@@ -87,8 +91,9 @@ It takes on a library's duties, though no line of it changed. Plan these cures w
    both forms, `-old` or `-v2` file, or note to remove it later. One thing has one name everywhere. A bridge has become the
    architecture before, with new code resting on it.
 3. **Before you would keep both, answer:** who alone owns this behaviour, which callers still use the old form, and why are
-   they not moved now? Time, doubt, "too many calls" and "safer for now" are reasons to do less, not to bridge. If the design
-   truly needs both, have it reviewed before you write code.
+   they not moved now? Time, doubt, "too many calls" and "safer for now" are reasons to do less, not to bridge.
+4. **Write no compatibility layer and no shim,** polyfill or renamed global that makes old code work with a new contract: do it
+   properly or do something else. If the new form is not ready, leave the old code disabled, and do not bridge it.
 
 A part whose real work is to join two live systems is no such bridge. After you bring something in from elsewhere, keep one
 convention: this repository's, as its live manifests have it. Say which you chose.
@@ -96,22 +101,24 @@ convention: this repository's, as its live manifests have it. Say which you chos
 ## A name
 
 Name a thing by why it exists, and not by how it works. `preserveSchemaExamplesInToolsList` says more than
-`overrideToolsListHandler`: a reader can see when it may go.
+`overrideToolsListHandler`. The name should show when the thing may go.
 
 ## A limit on size is reached
 
 The limits on files and functions are there to make you design. So ask where the responsibility belongs, and never how much
 room is left. Divide there, and give each part a clear way in. Out of a long function take the choice between phases, the
-logic with many branches, and the loops that build up a result, each as a small function with a name. `??` and `?.` count as
-branches too.
+logic with many branches, and the loops that build up a result, each as a small, pure function with one responsibility and a
+name. `??` and `?.` count as branches too.
 
-At most 250 lines in a file, 50 in a function and a complexity of 8, wherever the code stands. Never cut comments or
-documentation to get under it.
+The usual limits are 250 lines in a file, 50 in a function and a complexity of 8. In `packages/foundations/` they are 100, 25
+and 4, for tests too, and comments and blank lines count. The workspace's `eslint.config.ts` says what holds there; a wider
+limit in it is no model for new code. Never cut comments or documentation to get under a limit.
 
 ## Nothing dead stays
 
-Delete what nothing uses, what only tests use, and code that is commented out: git keeps it. An unused name is used or
-deleted, never hidden by `void` or an underscore.
+Do not hide a problem: fix it or delete it. Delete what nothing uses, and product code that only tests use: git keeps it. Mend
+or delete code that is commented out. An unused name is used, designed away or deleted, never hidden by `void` or an
+underscore.
 
 ## A definition is data
 
