@@ -1121,7 +1121,7 @@ plan:job a owl:DatatypeProperty ;
 plan:why a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-792d-8924-e22f2c884d85" ;
   rdfs:label "Why"@en ;
-  skos:definition "Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, say in the text that it is your own reading."@en ;
+  skos:definition "Where nobody told you the reason and you worked it out yourself, say in the text that it is your own reading. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked. Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .

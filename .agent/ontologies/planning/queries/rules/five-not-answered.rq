@@ -1,5 +1,5 @@
 # Compares each of the five, and what is said beside them of whether it happened, with words that answer nothing: a short list, the words of the form that the messages of the shapes print, and the definitions that the template prints.
-# The words of the form are read from the messages themselves, so a new wording there is held at once. Where a message on a heading goes on with "Say", what follows that is held too, by itself, with its word "Say", and with the sentence before it. The first sentence is held with its word "write" too. A message that holds none of them is compared whole, and no answer is that. A definition is held whole, by its first sentence, and without its last one, which opens with "Where nobody told you". Only letters and digits count, and a capital is the same as a small letter.
+# The words of the form are read from the messages themselves, so a new wording there is held at once. Where a message on a heading goes on with "Say", what follows that is held too, by itself, with its word "Say", and with the sentence before it. The first sentence is held with its word "write" too. A message that holds none of them is compared whole, and no answer is that. A definition is held whole, and without what it says of the writer's own reading: that opens with "Where nobody told you", and ends the definition or, where it stands first, ends with "is marked". Of what is left, the first sentence is held by itself too. Only letters and digits count, and a capital is the same as a small letter.
 # A text is refused when each of its words is on the list, so signs beside them change nothing. One other word lets it pass, and a number is one: "14 pending → 0 pending" is an answer.
 # It is a comparison of whole texts. A short answer passes, and whether an answer is a good one is for a person to judge.
 PREFIX plan: <https://example.org/oce/planning#>
@@ -53,10 +53,10 @@ WHERE {
     ?part skos:definition ?words .
   } UNION {
     ?part skos:definition ?whole .
-    BIND(STRBEFORE(STR(?whole), ".") AS ?words)
+    BIND(STRBEFORE(REPLACE(STR(?whole), "^Where nobody told you .* is marked\\. ", ""), ".") AS ?words)
   } UNION {
     ?part skos:definition ?whole .
-    BIND(REPLACE(STR(?whole), " Where nobody told you .*$", "") AS ?words)
+    BIND(REPLACE(STR(?whole), "^Where nobody told you .* is marked\\. | Where nobody told you .*$", "") AS ?words)
   }
   BIND(IF(BOUND(?pattern),
     REGEX(LCASE(REPLACE(STR(?text), "[^\\p{L}\\p{N}]+", "-")), ?pattern),

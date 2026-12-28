@@ -64,7 +64,7 @@ Something that matters and is not known is an open question. It stands once, on 
 ## Why
 
 <!--
-Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, say in the text that it is your own reading.
+Where nobody told you the reason and you worked it out yourself, say in the text that it is your own reading. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked. Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`.
 Under `## Why`, write why this repository is there. Say what people would have to live with, or go without, if nobody worked on it.
 -->
 
@@ -79,7 +79,7 @@ The page has the heading `## The vision`, with what the repository is for under 
 
 <!--
 Each user, and what they can then do. Users include the people and the agents who work here.
-The page has the heading `## Who gains`, with an entry for each who gains under it. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here. A page with this heading has `## Why` and `## Impact` too.
+The page has the heading `## Who gains`, with an entry under it for each of the one or two who gain most, since the page is held to 30 lines. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here. A page with this heading has `## Why` and `## Impact` too.
 -->
 
 ## Impact

@@ -25,7 +25,7 @@ Before the first plan of a new repository can be checked, that repository needs 
   - **Why** stands under `## Why`: the reason for the work, and not the work. For changing the battery of a smoke alarm, "The alarm needs a new battery" is the task. "If its battery runs out unnoticed, a fire could start and the alarm would stay silent" is a why.
   - **Who, when and value** stand together in each entry under `## Who gains`: somebody, the situation they are in, and what they can then do. The entry ends with a time when that happened, or with what makes the author expect that it will happen. Nothing but entries stands there.
   - **Impact** stands under `## Impact`: what changes because they can do it.
-  - **A reason or a gain that you worked out yourself is marked as yours, in the text,** such as "Our own reading, which nobody told us: fewer trips are made for nothing." Otherwise whoever reads the plan takes your guess for something known.
+  - **A reason or a gain that you worked out yourself is marked as yours, in the text,** such as "Our own reading: patients miss their appointments because the letter reaches them too late." Otherwise whoever reads the plan takes your guess for something known.
   - **What matters and is not known** is an open question. Step 4 of the skill says [where it stands](../SKILL.md#4-write-what-no-check-can-see).
   - **In a job card,** none of these lines tells whoever carries it out to do anything. What is to be done stands in its `steps`.
 
