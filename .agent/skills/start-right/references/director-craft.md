@@ -38,8 +38,6 @@ well.
 
 ## Before you edit a Practice Core file
 
-- **Open `.agent/skills/knowledge/graduate/references/step-8.md` first.** A directive is edited only while
-  less than 70 per cent of the session's context is used, as measured.
 - **One editor.** First look for the same file or subject in the other lanes and the open pull requests. If
   you find it, one of you makes both edits, or the second waits for the first to merge; in a clash the Lead
   decides or, with none, the pull request opened first goes first.

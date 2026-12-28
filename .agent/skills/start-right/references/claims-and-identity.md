@@ -43,7 +43,7 @@ owner to its Coordinator).
 An overlap is weighed, and is no lock. Go on with care where the parts do not touch; send a message for a plain question; open a
 conversation where both must keep to the answer; escalate when you cannot agree. The holder of a claim is the authority on the state
 of its lane, and where its branch holds the mend already, no second session works on it. Shared records may be written whoever claims
-them. Where several sessions must write in one folder, one of them makes every commit there. A clean look is a snapshot: announce a sweep before it starts, and look again just before you act. A claim counts for four hours
+them. A clean look is a snapshot: announce a sweep before it starts, and look again just before you act. A claim counts for four hours
 from its last heartbeat unless it says otherwise.
 
  A seat whose live peers can all

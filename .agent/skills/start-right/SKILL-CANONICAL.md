@@ -9,22 +9,22 @@ description: "Ground a session before it works. Use at every session start, solo
 > **Operating procedure.** A session reaches this skill by instruction, not by choosing it
 > from the listing. See `.agent/skills/references/operating-procedure-skills.md`.
 
-Pages named without a path are in `references/`.
+Pages without a path are in `references/`.
 
 ## When you resume or take over
 
-After a compaction, a break or a takeover, the summary is not the state. **Before you propose, edit or send anything, take the four first steps in `regrounding`.** Then go through the reading order again, and carry on. If the human engineer had stopped you or called the compaction, wait for their word.
+After a compaction, a break or a takeover, the summary is not the state. **Before you propose, edit or send anything, take the four first steps in `regrounding`.** A limit in the summary holds until its record shows an end. Then go through the reading order again, and carry on. If the human engineer had stopped you or called the compaction, wait for their word.
 
 ## Working with the human engineer
 
-1. **Do the work they gave you without asking again.** Commit, and report what you decided. A full context, a lull, a finished step or a guess about quota is no reason to stop, wait or skip a review.
-2. **Before you ask them anything, look for their earlier answer, then try the Decision Lenses in `principles.md`.** What these settle, do and report, unless line 3 names it.
+1. **Do the work they gave you without asking again.** A full context, a lull, a finished step or a guess about quota is no reason to stop, wait or skip a review.
+2. **Before you ask them anything, look for their earlier answer, then try the Decision Lenses in `principles.md`.** What these settle, do and report unless line 3 names it.
 3. **Ask first** before anything that is both high-risk and unknown; deletes or publishes what cannot be got back; weakens a protection or changes permission settings; in the live apps, touches sign-in or privacy, merges a change to what a third party receives or to code that every request passes through, or starts a major version or a rewrite; sets direction, priority or product scope; changes a rule of theirs or, even in a tidy-up, a value that they set, such as a package's licence, name, description or author; puts new wording before the public; or involves another person. No general yes or certainty covers these in the live apps, credentials, overspending, what the hooks block, or reading or writing in another organisation.
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they have held it. Clean means that every review comment is fixed or answered.
 5. **Ask with the question tool**, one decision at a time. First read `putting-a-question`.
 6. **If they are away, raise no question card and run nothing that would prompt for permission**. Record the question and send a push notification.
 7. **While you wait, hold only the work that depends on the answer.** Neither silence nor a passed deadline is a yes.
-8. **In a team with a coordinator, your questions and blocks go to the coordinator.** If the engineer directs you, follow them and tell the coordinator.
+8. **In a team with a coordinator, your questions and blocks go to the coordinator.**
 9. **When they write, answer before anything else.** A question is not an instruction or a permission.
 10. **When they say stop, pause or hold, stop at once**: finish, commit, push and post nothing first, and end every watcher, loop and agent that you started. Then say in one message what is unfinished or only on this computer, unless they asked for a cold pause or for silence. If they named one thing, stop that and go on with the rest. Only they lift it: no timer, scheduled prompt or other agent does. Their own start of this skill lifts it, unless they say that it remains.
 11. **Their permission covers the one act, pull request or session they named**, unless they say it is standing. A limit they set for one situation ends with that situation.
@@ -37,19 +37,20 @@ After a compaction, a break or a takeover, the summary is not the state. **Befor
 
 ## Ground first (reading order)
 
-1. **Before your first shell command, and before you run unattended,** read `.agent/reference/running-commands-writing-the-command.md`. Run `git fetch origin`, and read whole, from `origin` if your checkout is behind, @.agent/directives/AGENT.md and @.agent/directives/principles.md. On ChatGPT Work, run nothing: read `work-host`.
+1. **Before your first shell command, and before you run unattended,** read `.agent/reference/running-commands-writing-the-command.md`. Run `git fetch origin`, and read whole, from `origin` if you are behind, @.agent/directives/AGENT.md and @.agent/directives/principles.md. On ChatGPT Work, run nothing: read `work-host`.
 2. **Read what your work rests on:** its plan, its decision records and `git status --short`. For a thread, or with no work given, start at `.agent/memory/operational/repo-continuity.md`.
 3. **If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`,** read `operator-profile`.
-4. **See who is here:** `pnpm agent-tools:collaboration-state -- claims active-agents`, then the end of `.agent/state/collaboration/shared-comms-log.md`. If another is active, or a team, peer or role was named for you, read `choosing-the-mode`. Alone, start no watcher and wait for nobody. **Before your first edit, claim your files** with the same command's `identity preflight` and `claims open` (see `claims help`), then look again. No name, or a file already claimed: `claims-and-identity`.
-5. **Edit in your own worktree**; never switch the primary checkout's branch.
+4. **See who is here:** `pnpm agent-tools:collaboration-state -- claims active-agents`, then the end of `.agent/state/collaboration/shared-comms-log.md`. If another is active, or a team, peer or role was named for you, read `choosing-the-mode`. Alone, start no watcher and wait for nobody. **Before your first edit, claim your files** with the same command's `identity preflight` and `claims open` (`claims help`), then look again. No name, or a file already claimed: `claims-and-identity`.
+5. **Edit in your own worktree**; never switch the primary checkout's branch. In a shared folder, one session commits.
 6. **Ask the human engineer before you write to a repository or system that is somebody else's.** This computer's instructions give the limits in force. Where a bot stands for us, write to outside services only as the bot. If it cannot, stop and report: `.agent/reference/merge-bot.md`.
-7. **Say the goal in your first message,** with its size, the word it serves, what is in and out, and what will show it is finished. What the engineer points at is a sign of the goal, not the task.
+7. **Say the goal in your first message,** with its size, the word it serves, what is in and out, and what will show it is finished.
 
 ## Open the page at its moment
 
-Read it whole, before you act, and again after a compaction.
+Read it whole before you act, and again after a compaction.
 
 - You are a Coordinator: `.agent/sub-agents/templates/coordinator.md`
+- A directive to edit, only under 70% of context used: the skill `graduate`, `step-8`
 - The repository we forked from, or its organisation: the skill `inter-practice-collaboration`
 - A browser signed in as the engineer: `.agent/reference/shell-and-tooling-gotchas.md`
 - Work that nobody gave you, is over one job, or replaces something that works: `commitments`
