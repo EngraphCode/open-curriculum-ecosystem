@@ -59,11 +59,3 @@ batched into the next substantive or consolidation pull request, never a dedicat
 request (owner ruling 2026-07-15).** Another repository's records follow that repository's rules. The
 handoff record itself is untracked by design (ADR-203, PDR-094): it stays on the disk of the computer that
 wrote it, and the successor reads it there.
-
-## A task that is still queued
-
-The owner has asked for the definition of this role to be widened, and only they can end the task: Part
-B of [the how-to brief of one
-holder](../../../reports/agentic-engineering/director-howto-and-pdr117-gaps-2026-06-29.md), "missing
-axes of the Director's definition". Two parts of it have no place yet: how to pace your own context, and
-a fairer count of how often the owner is asked.
