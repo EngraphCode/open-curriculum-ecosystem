@@ -132,8 +132,9 @@ detect a vendor-contract violation from inside the codebase.
 
 Existing vendor-specialist reviewers in this Practice include
 `sentry-expert`, `clerk-expert`, `elasticsearch-expert`,
-`vercel:*`, `mcp-expert`. New vendor-specialist reviewers are
-authored as new ones become needed.
+`mcp-expert` and `vercel:*`. The last come with the vendor's own
+plugin: where it is off, switch it on for the review. New
+vendor-specialist reviewers are authored as new ones become needed.
 
 The two review acts compose: vendor-doc review at plan time finds
 the capabilities to use; vendor-specialist review at implementation
