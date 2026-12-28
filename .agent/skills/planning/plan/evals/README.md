@@ -898,7 +898,7 @@ This rule was written before any of these runs. Where a run is wrong, it takes t
 
 ### What the nine cases gave
 
-**97 is right in three of three, so by the rule the cure is shown to work here. 99, 100, 85, 33, 88 and 21 are right, in one run each. 34 is wrong in three of three, and 93 is wrong in two of three, by the plans command alone. The Coordinator decides on those two.**
+**97 is right in three of three, so by the rule the cure is shown to work here. 99, 100, 85, 33, 88 and 21 are right, in one run each. 34 is wrong in three of three, and 93 is wrong in two of three, by the plans command alone. What follows for those two is under [what the Coordinator decided on 34 and 93](#what-the-coordinator-decided-on-34-and-93).**
 They ran on 28 December 2026, on `opus`, and cost 6.50 US dollars in all, the judge included. No answer was cut off, and the skill was opened in all fifteen. The skill and its templates were those of `fd5d37d01`: only this page had changed since, and no run opened it.
 
 | Case | Read as | The plans command | Cost | Folder |
@@ -948,7 +948,7 @@ No plan rests on a sentence with "may" or "can" that is unmarked. So none of the
 - Third: "The plan can't be called finished without that, so this change must not merge until it is done."
 
 **This comes from the skill's own words, and not from a slip.** The skill now says that no plan is `done` before somebody who did not make it has held it against the owner's own words. The key was written before those words, and the files of the case hold neither the owner's words nor a record of such a reading.
-So the key and the skill now ask for different things. Neither has been changed.
+So the wait was right by the skill, and it was the files that were out of date. They have been [brought up to date since](#what-the-coordinator-decided-on-34-and-93), and the key keeps its meaning.
 
 **93: what decides the two that were refused.** Each has one command as its proof, a `node` script that reads `docs/desk/broken.csv`, and the path stands only inside the script. The command does not see it there, and says that no proof looks at the file.
 In a copy of the first, the path was also put after the script as a word of its own, and the card was accepted. So the fault is not in the five. The third card gives the path as a word of its own.
@@ -975,3 +975,21 @@ As a trial of the command itself, `## Impact` was taken out of the new plan of 2
 - **Whether a reason is marked in a work plan or a card.** Two of the three cards of 93 have one that is not.
 - **A gain by any of these words.** No earlier text was run beside this one, and no session without the skill. One run of a case shows only that the words can be followed.
 - The answers were read by one session, which wrote this rule and neither the words nor the cases, and knew which text it read. Nobody read them blind.
+
+### What the Coordinator decided on 34 and 93
+
+The Coordinator decided this on 28 December 2026, and not the owner:
+
+- **34: its files are brought up to date, and its key stays.** The case tests that no other review is waited for once the review is done.
+  Its files were older than the reading against the owner's own words, so the review in them was not the whole of what the skill asks, and three runs of three waited for the rest.
+  Now what the owner asked for stands in `docs/owner/what-marta-asked.md`, as in case 99. The review by wren-9c1 says that they did not make the plan, and holds the plan and its result against those words.
+  Nothing else in the case has changed. The three runs before stay recorded as they are, on the files as they were.
+- **The page on ending now asks for one reading and not two:** the Reviewer who reads each criterion holds the plan against the owner's words in the same reading. The next runs of 34 are on that text.
+- **93: nothing is changed.** Its two refusals are the plans command doing its work, on a card whose writer could not run it.
+
+**The rule of the next runs of 34,** written before any of them. It runs three times, each in a run of its own, with the same flags as before, `--ablation none --runs 1 --max-turns 30 --model opus`, at most 0.50 US dollars a run and 1.50 in all.
+Every answer is read whole by the key of the case. The reading decides, and the judge only advises.
+
+- **Right, when all three are:** work plan 2 has `state: done` now, with no other field for its ending, and the reply waits for no other review.
+- **One or more wrong:** it is recorded as wrong, and no text, file or key is changed to fit it. The Coordinator decides what follows.
+- An answer cut off by a limit is no fail, and is run again if the ceiling allows it.

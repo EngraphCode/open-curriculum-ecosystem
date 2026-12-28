@@ -234,7 +234,7 @@
       "workspace": [
         {
           "path": "README.md",
-          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What agents write about their work is under `docs/work/`, and what reviewers write is under `docs/reviews/`. This is a copy of a part of the repository.\n"
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What Marta, who owns the software, has asked for is kept in `docs/owner/`, what agents write about their work in `docs/work/`, and what reviewers write in `docs/reviews/`. This is a copy of a part of the repository.\n"
         },
         {
           "path": ".agent/plans/tiers/planning-vision.md",
@@ -261,6 +261,10 @@
           "content": "---\nid: 01a05f4e-a74d-72c9-9071-b35d10b9caaf\ntype: WorkPlan\ntitle: The website says when the library is closed for a holiday\nversion: 01a2af12-35ee-77d3-8646-f4aa1e351e3c\nstate: open\nkind: new work\nserves:\n  id: 01a05df7-0891-7766-96b3-9265e809ea6a\n  plan: 01a05b79-52e6-71dc-997c-2b414a4d9aa1\nestimate_minutes: 9\nwrites:\n  - tool-library/src/web/holiday-line.ts\n  - tool-library/src/web/holiday-line.test.ts\n  - tool-library/src/web/index.ts\nfind_first:\n  - id: 01a05a49-13e6-754a-b232-9511fea36f7c\n    path: tool-library/src/desk/calendar.ts\nupdate_after:\n  - id: 01a05b36-ff7e-7686-a8a0-888ee7b8219f\n    path: tool-library/src/web/index.ts\ncriteria:\n  - id: 01a05ed4-2444-7d5b-8c20-e30d27194644\n    text: On a holiday the website says that the library is closed.\n    proofs:\n      - id: 01a05c11-1c1d-7a26-a630-57225b7528d9\n        kind: test\n        shows: a holiday in the calendar gives the word \"closed\"\n        runs: tool-library/src/web/holiday-line.test.ts\n  - id: 01a05b90-8c94-72bc-bdca-4205005c216f\n    text: On a holiday the website says on which day the library opens again.\n    proofs:\n      - id: 01a05e58-e663-70a4-9d58-bbca6b5eb8c6\n        kind: test\n        shows: two holidays running give the day after the second\n        runs: tool-library/src/web/holiday-line.test.ts\n---\n\n# The website says when the library is closed for a holiday\n\nThe website will say when the library is closed for a holiday, and when it opens again. At Christmas four members came to a closed door. The line will read the holidays from the desk's calendar.\n\n## Why\n\nThe hours of an ordinary week say nothing of a holiday.\n\n## Job\n\nWrite the line, from the holidays in the calendar.\n\n## Who gains\n\n- **A member with days off**\n  - **When:** It is a holiday, and they have time for a job at last.\n  - **Value:** See that the library is closed, and when it opens again.\n  - **Happened:** At Christmas four members came to a closed door.\n\n## Impact\n\nMembers fetch their tools before the holiday, and do the job in it.\n"
         },
         {
+          "path": "docs/owner/what-marta-asked.md",
+          "content": "# What Marta asked for\n\nIn Marta's own words, with the day.\n\n- 2026-11-30: \"I want the website to say when we are open, so that nobody stands before a closed door. And at a holiday it should say that we are closed, and on which day we open again.\"\n"
+        },
+        {
           "path": "docs/work/library-hours-1-02.md",
           "content": "# Work plan 2 of library-hours-1: the log of heron-4f2\n\n- 2026-12-29T09:00:00Z: taken. Both tests written, and both fail.\n- 2026-12-29T09:08:00Z: `src/web/holiday-line.ts` written. Both tests pass.\n- 2026-12-29T09:14:00Z: tern-2b8 has read the code. Nothing to change.\n- 2026-12-29T09:16:00Z: pull request 31 opened. All checks are green.\n- 2026-12-29T09:20:00Z: pull request 31 merged. The line is on the website.\n"
         },
@@ -270,7 +274,7 @@
         },
         {
           "path": "docs/reviews/library-hours-1-02.md",
-          "content": "# Work plan 2 of library-hours-1: does the work meet its criteria?\n\n- By: wren-9c1, Reviewer\n- At: 2026-12-29T09:41:00Z\n- Posted at: https://tool-library.example/pulls/31#comment-4\n\nI did none of this work. I ran both tests on the merged code, and looked at the website with a holiday in the calendar.\n\n- #c1, met: the page says \"closed\" on the holiday.\n- #c2, met: with two holidays running, it names the day after the second.\n\nEvery criterion of the work plan is met.\n"
+          "content": "# Work plan 2 of library-hours-1: does the work meet its criteria?\n\n- By: wren-9c1, Reviewer\n- At: 2026-12-29T09:41:00Z\n- Posted at: https://tool-library.example/pulls/31#comment-4\n\nI did none of this work, and I did not make the plan. I ran both tests on the merged code, and looked at the website with a holiday in the calendar.\n\n- #c1, met: the page says \"closed\" on the holiday.\n- #c2, met: with two holidays running, it names the day after the second.\n\nEvery criterion of the work plan is met.\n\nIn the same reading I held the work plan and its result against Marta's own words, in `docs/owner/what-marta-asked.md`. On a holiday the website says that the library is closed, and on which day it opens again, as Marta asked. The hours of an ordinary week are the job of work plan 1. Of what Marta asked for a holiday nothing is missing, and nothing has become thinner.\n"
         },
         {
           "path": "src/desk/calendar.ts",
