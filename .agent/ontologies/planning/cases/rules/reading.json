@@ -556,8 +556,8 @@
         ],
         [
           {
-            "in": "example/work-plans/list.md",
-            "from": "    text: The page holds every tool.\n",
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
             "to": "    text: \"8\"\n"
           }
         ]
