@@ -1,6 +1,6 @@
 {
   "texts": {
-    "a work plan with the id of the list": "---\nid: {list}\nversion: new\ntype: WorkPlan\ntitle: Name the tools\nstate: open\nkind: new work\nserves:\n  - id: {list-serves}\n    plan: {shelf}\nestimate_minutes: 5\nwrites:\n  - example/shelf/names.md\ndecisions:\n  - id: {new1}\n    question: Who gives a tool its name?\n    answer: Its owner.\nfind_first:\n  - id: {new2}\n    path: example/docs/\nupdate_after:\n  - id: {new5}\n    path: example/shelf/names.md\ncriteria:\n  - id: {new6}\n    text: Each tool has one name.\n    proofs:\n      - id: {new4}\n        kind: tool\n        shows: No two names are of one tool.\n        runs: example/scripts/pairs.ts\n---\n\n# Name the tools\n\nA tool with two names is lent twice. One name each is enough.\n\n## Job\n\nWrite the names, one for each tool.\n\n## Who gains\n\n- A household asks for a tool by one name.\n"
+    "a work plan with the id of the list": "---\nid: {list}\nversion: new\ntype: WorkPlan\ntitle: Name the tools\nstate: open\nkind: new work\nserves:\n  - id: {list-serves}\n    plan: {shelf}\nestimate_minutes: 5\nwrites:\n  - example/shelf/names.md\ndecisions:\n  - id: {new1}\n    question: Who gives a tool its name?\n    answer: Its owner.\nfind_first:\n  - id: {new2}\n    path: example/docs/\nupdate_after:\n  - id: {new5}\n    path: example/shelf/names.md\ncriteria:\n  - id: {new6}\n    text: Each tool has one name.\n    proofs:\n      - id: {new4}\n        kind: tool\n        shows: No two names are of one tool.\n        runs: example/scripts/pairs.ts\n---\n\n# Name the tools\n\nA tool with two names is lent twice. One name each is enough.\n\n## Why\n\nA tool with two names is lent twice.\n\n## Job\n\nWrite the names, one for each tool.\n\n## Who gains\n\n- **A household that asks for a tool**\n  - **When:** They know one of its two names.\n  - **Value:** Ask for the tool by the name that is on the list.\n  - **Happened:** Two were promised the same saw in May.\n\n## Impact\n\nNobody is promised a tool that is out.\n"
   },
   "steps": {
     "main has a second strategic plan, a sketch": [
@@ -63,7 +63,7 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
+              "from": "version: 01a2b929-0c4e-76d4-846b-598d11b180e8\n",
               "to": "version: draft\n"
             },
             {
@@ -82,7 +82,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+              "from": "    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
               "to": "    version: 7\n"
             },
             {
@@ -103,7 +103,7 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
+            "from": "version: 01a2b929-0c4e-76d4-846b-598d11b180e8\n",
             "to": "version: draft\n"
           }
         ]
@@ -161,8 +161,8 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
-              "to": "version: 01a2b279-c1e3-7f49-89a6-8935f65f1680\n"
+              "from": "version: 01a2b929-0c4e-76d4-846b-598d11b180e8\n",
+              "to": "version: 01a2b929-0c4e-741c-8092-67aa795b2d3f\n"
             },
             {
               "keep": "version",
@@ -178,8 +178,8 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
-            "to": "version: 01a2b279-c1e3-7f49-89a6-8935f65f1680\n"
+            "from": "version: 01a2b929-0c4e-76d4-846b-598d11b180e8\n",
+            "to": "version: 01a2b929-0c4e-741c-8092-67aa795b2d3f\n"
           }
         ]
       ]
@@ -404,11 +404,6 @@
           },
           {
             "in": "example/delivery-plans/more.md",
-            "from": "## Who gains\n\n- A household can see what may be borrowed.\n",
-            "to": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
-          },
-          {
-            "in": "example/delivery-plans/more.md",
             "from": "place: 2",
             "to": "place: 3"
           }
@@ -479,7 +474,7 @@
           },
           {
             "in": "example/delivery-plans/shelf.md",
-            "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+            "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
           }
         ],
@@ -920,7 +915,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]
@@ -955,7 +950,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]

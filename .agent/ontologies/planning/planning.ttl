@@ -1119,8 +1119,8 @@ plan:job a owl:DatatypeProperty ;
 plan:why a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-792d-8924-e22f2c884d85" ;
   rdfs:label "Why"@en ;
-  skos:definition "Why this work is done, for a reader who does not know. What will be there when it is done stands under `Intent`, what somebody can then do under `Who gains`, and what then changes for people under `Impact`."@en ;
-  rdfs:domain plan:DeliveryPlan ;
+  skos:definition "Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
 
@@ -1128,7 +1128,7 @@ plan:impact a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-7b31-8084-c8405233d785" ;
   rdfs:label "Impact"@en ;
   skos:definition "What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it."@en ;
-  rdfs:domain plan:DeliveryPlan ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
 
@@ -1137,7 +1137,7 @@ plan:impact a owl:DatatypeProperty ;
 plan:summary a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9f-7f10-940d-fc6ff55f2df1" ;
   rdfs:label "summary"@en ;
-  skos:definition "The text of the page between its title and its first section: the change, why it matters, and how it will be done. A delivery plan says why it matters under `Why`, and leaves it out here."@en ;
+  skos:definition "The text of the page between its title and its first section: the change, and how it will be done. Why it matters stands under `Why` in a delivery plan, a work plan and a job card, and any other plan says it here too."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:string .
 
@@ -1476,14 +1476,14 @@ plan:hasGain a owl:ObjectProperty ;
   dcterms:identifier "01a2b83a-2797-7f63-8723-c3c4ba097eeb" ;
   rdfs:label "has gain"@en ;
   skos:definition "An entry under `Who gains`. The program says it."@en ;
-  rdfs:domain plan:DeliveryPlan ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:Gain .
 
 plan:gainNotRead a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-7d95-854f-26d9c43b3cdf" ;
   rdfs:label "gain not read"@en ;
   skos:definition "A line under `Who gains` that belongs to no entry, as it was typed. The program says it."@en ;
-  rdfs:domain plan:DeliveryPlan ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range xsd:string .
 
 plan:who a owl:DatatypeProperty ;
@@ -1949,7 +1949,7 @@ plan:impactStays a plan:Staying ; dcterms:identifier "01a2b83a-2797-76aa-8389-0b
 plan:hasGainStays a plan:Staying ; dcterms:identifier "01a2b83a-2797-7d5d-8c0d-b41c61041e49" ; plan:ofProperty plan:hasGain ; plan:staysFrom plan:never ;
   plan:staysBecause "The program reads it from `Who gains`. More people may be found who gain, and the words may be made clearer." .
 plan:gainNotReadStays a plan:Staying ; dcterms:identifier "01a2b83a-2797-7df9-83f6-2ce799276217" ; plan:ofProperty plan:gainNotRead ; plan:staysFrom plan:never ;
-  plan:staysBecause "The program reads it from `Who gains`, and `delivery-plan-gain-not-read` refuses it." .
+  plan:staysBecause "The program reads it from `Who gains`, and `plan-gain-not-read` refuses it." .
 plan:jobStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-76cc-b379-bf4a52409ae3" ; plan:ofProperty plan:job ; plan:staysFrom plan:never ;
   plan:staysBecause "The words may be made clearer. What the job promised stands in its criteria." .
 plan:summaryStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-722b-a8da-dbb446c0345e" ; plan:ofProperty plan:summary ; plan:staysFrom plan:never ;
