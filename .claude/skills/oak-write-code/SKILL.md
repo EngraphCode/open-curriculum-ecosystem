@@ -1,6 +1,6 @@
 ---
 name: oak-write-code
-description: Write or change code and tests so that input is checked, failures are typed, each behaviour has one owner and tests hold everywhere. Use when you write, edit or review code, a script, a hook or a test. Not for a red gate (commit-and-push).
+description: Write code and tests that hold everywhere. Use when you write, edit, review or mend code, a script, a hook, a schema, a test or tool configuration, or change a dependency, also after a gate refused it. Not for the refusal itself (commit-and-push).
 ---
 
 <!-- Generated from `.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -9,8 +9,10 @@ description: Write or change code and tests so that input is checked, failures a
 
 ## Applicability
 
-- **Use when**: you are about to write, change or review code of any size: a module, a script, a hook, a schema or a test.
-- **Not for**: curing what a gate refused (`commit-and-push`); proving how a page looks (`visual-verification`).
+- **Use when**: you are about to write, change or review code of any size: a module, a script, a hook, a schema, a test, a
+  workspace's tool configuration or a dependency. So too when the cure of what a gate refused is a change of code.
+- **Not for**: the refusal itself, and how to commit or push again (`commit-and-push`); proving how a page looks
+  (`visual-verification`).
 - **Right looks like**: input parsed once where it enters, a failure that its caller can name, and a test that would fail
   on any computer if the behaviour broke.
 - **Wrong looks like**: a cast that quiets the compiler, a second copy with a note, a small script in JavaScript, a test
@@ -22,7 +24,8 @@ The code does what was asked, its types and tests can be believed, and the next 
 
 ## Before You Start
 
-This skill holds what binds only code. What binds all work is in the repository's principles.
+This skill holds what binds only code. What binds all work, and some rules on code, are in
+`.agent/directives/principles.md`: open it too.
 [Only in this repository](#only-in-this-repository) names the pages with more detail. Open the one that your change
 falls under.
 
