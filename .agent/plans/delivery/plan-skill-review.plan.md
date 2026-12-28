@@ -52,7 +52,7 @@ In order:
    that name the skill. No earlier pass has a closeout, so every line is read. The retained
    eval results are read too, each as a run of the text its manifest records.
 2. **Errors are fixed as found**, each as its own commit.
-3. **Each observation is taken through the decision lenses in `principles.md`** and goes to
+3. **Each observation is taken through the decision lenses of the skill `reason`** and goes to
    the owner with the seat's verdict and the ending it proposes. A decision that is his
    goes as a question card.
 4. **The owner rules**, on the verdicts, the cards and the text. His words are recorded
