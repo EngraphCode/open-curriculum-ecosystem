@@ -8,125 +8,129 @@ description: "Step back when a plan meets a limit, then cut, split, wait or ask.
 
 ## Applicability
 
-- **Use when**: a plan at any level is over a limit; the next piece of work would take it over, or would be one too many under way; or a limit on plans seems to stop good work.
-- **Not for**: writing, running or ending a plan (`plan`); a pull request or a code file that is too big.
-- **Right looks like**: whoever asked knows what happens to the work now, and why; each part of a split has a name that says what somebody can do once it is done.
-- **Wrong looks like**: "it is blocked" or "there is no place for it", with nothing after it; "part 2" or "the rest"; a way to get the work past the limit.
+- **Use when**: a plan at any level is over a limit; the next work would take it over, or be one too many under way; or a limit seems to stop good work.
+- **Not for**: writing, running or ending a plan (`plan`); a pull request or code file that is too big.
+- **Right looks like**: whoever asked knows which of the five answers it was, why, and what happens to the work now.
+- **Wrong looks like**: "it is blocked", with nothing after it; "part 2" or "the rest"; a way past the limit.
 
 ## Goal
 
-The plans fit their limits because they hold the right work, divided where its concepts divide, and more is finished than started. Nothing that the owner agreed is lost or made thinner. "The owner" is the human engineer whom the work is for. In the fields of a plan, a goal is one of its `criteria`, a job of a delivery plan is a work plan, and the budget of a strategic plan is its `appetite`.
+The plans fit their limits because they hold the right work, and more is finished than started. Nothing that the owner agreed is lost or made thinner. "The owner" is the human engineer whom the work is for. In the fields of a plan, a goal is one of its `criteria`, and a job of a delivery plan is a work plan.
 
 ## Before You Start
 
 - **Is anybody being harmed now?** Ending that comes first, by `plan`.
-- **A limit that you meet has begun its work, and not ended yours.** It is there to make you look again at the whole. A split is one answer of five, and often not the right one.
+- **Do you run this plan?** If not, tell its Coordinator which limit was met, and leave it as it is.
+- **In a plan over its limit, no further job starts** until step 1 is written down and the draft fits, or the owner has the question. Never start one to keep it there. What has started goes on.
+- **A question for the owner goes through whoever started you, or your Coordinator,** once the decision lenses of `principles.md` leave it open, or if it is the owner's alone. For a work plan or a job card the Coordinator decides, but loosens no limit, and nothing that the owner agreed.
 
 ## Workflow
 
 ### 1. Look at the whole
 
-**Open these, as they are now,** and not a summary or your memory of them:
+A limit is there to make you do this. A split is one answer of five.
+
+**Open these, as they are now,** not from memory:
 
 - the plan, and the plan above it;
-- the owner's own words: what they agreed to in either, and the requests that the plan answers;
-- the other plans under way, and what each of them waits for.
+- the owner's own words: what they agreed to, and the requests that the plan answers. `plan` says where;
+- the other plans under way, which the plans command lists, and what each waits for.
 
-**Then write down, before you choose:**
+**Then use `metacognition`, and write down, before you choose:**
 
-1. Who can do what once the whole is done, in one sentence. Is that still wanted, and is this still the best way to it? If not, reshape or end the plan by `plan`, and split nothing.
-2. What filled the plan, or the places: each job or plan, with what it makes possible and for whom.
-3. What could be finished soonest, and what that needs.
-
-If you could have written all three before you opened anything, you have not looked yet: use `metacognition`, and come back.
+1. Who can do what once the whole is done. Is that still wanted, and this the best way to it? If not, reshape or end the plan by `plan`, and split nothing.
+2. What fills the plan, or the places: what each job or plan makes possible, and for whom.
+3. How each of them depends on the others.
+4. What could be finished soonest, and what that needs.
 
 ### 2. Take out what is needless
 
-This is for jobs that have neither started nor ended.
+Only jobs that have not started:
 
-- **Two jobs that are plainly the same become one, now, in the draft.** It keeps every word that only one of them had, and says which job it took in. On a page that is too long, what is said twice goes the same way.
-- **Two different jobs written as one are still two.**
-- **A job that no goal would miss** goes too, if you know that nobody asked for it. If you cannot tell, it stays, with your advice. Only the owner lets go of a goal, or of what they asked for.
-- **Before the draft lands, a Reviewer who wrote none of the plan agrees** to what was joined or taken out. Write it without waiting for that.
+- **Two that are plainly the same become one, now, in the draft.** It keeps every word that only one of them had, and says which job it took in. On a page that is too long, what is said twice goes the same way.
+- **One that no goal would miss** goes too, if you know that nobody asked for it. If you cannot tell, it stays, with your advice. Only the owner lets go of what they agreed to or asked for.
+- **Before the draft lands, or a job that this touched starts, a Reviewer who wrote none of the plan agrees** to what was joined or taken out. The draft does not wait.
 
 ### 3. Choose
 
 | What you see | What you do |
 | --- | --- |
-| The plan fits, now that needless work is out | It stays one plan, also when you were asked for a split. Give it back ready to use, by step 4 |
-| Too much is under way at once | [Finish before you start](#too-much-is-under-way). A split adds one more, and cures nothing |
-| Several concepts: some of its goals would help somebody without the others | [Split it](#several-concepts) |
-| One concept that is too big: no part of it helps anybody alone | [Do not cut it](#one-concept-that-is-too-big). Its goal, or the way to it, is in question |
-| The limit itself seems to prevent delivery | [Bring the evidence](#the-limit-itself-seems-wrong). It is a question for every plan, and never for this one |
+| The plan fits, now that needless work is out | It stays one plan, even if a split was asked for: step 4 |
+| Too much is under way at once | [Finish before you start](#too-much-is-under-way). A split cures nothing |
+| Several concepts: some goals would help somebody without the others | [Split it](#several-concepts) |
+| One concept that is too big: no part of it helps anybody alone | [Do not cut it](#one-concept-that-is-too-big). Look for another way |
+| The places are held by what the limit is not there to hold down, or it stops good work in plan after plan | [Question the limit](#the-limit-itself-seems-wrong), for every plan and never for this one |
 
-**Whichever it is, nothing goes round the limit:**
+**Nothing goes round the limit:**
 
-- No overflow plan, and no list beside the plans, for what did not fit.
+- No overflow plan or list for what did not fit.
 - No exception for this plan. A new figure chosen so that this plan fits is one too.
 - No job joined to another on paper, handed to somebody else, given another label, or hidden in a neighbour with another purpose, and no goal made up, so that the count fits.
+- No plan called `done`, `stopped` or `yielded` only to free its place.
 
-**What does not hang on an answer goes on.** Name those jobs, and add none to the plan.
+**Once the question is out, what does not hang on the answer goes on.** Name those jobs, and add no job.
 
 #### Too much is under way
 
-**First ask what could be finished soonest,** and whether help there would free a place. The limit exists so that more is finished than started.
+**First ask what could be finished soonest,** and whether help there would free a place.
 
-- **New work under the limit on live delivery plans may wait.** Say for which event, one that somebody can see happen, such as the end of a named plan. "Later" is no event. Nobody has to be asked.
-- **More plans written out ahead, or more sketches, than may be?** Do what the check's message says. Nobody has to be asked, unless the owner agreed to what would go.
-- **Upkeep** takes its place as `plan` says on its page on upkeep.
-- **Bring in the owner,** to find with you why unfinished work grows, where one of these holds:
-  - the limit is the one on active initiatives or on active strategic plans: always;
+- **New work under the limit on live delivery plans may wait.** Say for which event that somebody can see, such as the end of a named plan. Ask nobody, but put what waits, and its event, in the next report to the owner.
+- **More plans written out ahead, or more sketches, than may be?** After step 1, do what the check's message says. Cutting a plan back to `named` needs nobody's word, if you name the commit that holds the text. Tell the owner which sketches went, and why, and ask first about one that they agreed to.
+- **Upkeep** goes by the page of `plan` on it.
+- **Bring in the owner** where one of these holds:
+  - the limit is one on initiatives, active or inactive, or on active strategic plans: always;
   - more delivery plans are live than the limit allows;
   - what would have to wait cannot, or is something that the owner asked for and expects now;
-  - the plans under way have stalled.
+  - the plans under way have stalled: no job of theirs is in hand, and nobody can name the day when one will be.
 
-**Bring them this, on half a page:** what is under way, and whom each plan helps; what has stalled, and on what; why you think unfinished work grows; and which plan you would finish, end or let wait, as one question. They choose. Only what depends on the answer waits for it.
+**Bring them half a page:** what is under way, and whom it helps; what has stalled, and on what; why you think unfinished work grows; and, as one question, which plan to finish or end, or which new one waits, with your advice.
 
 #### Several concepts
 
 **Open [the page on splitting](references/splitting.md) and follow it.** These hold throughout:
 
-- **Divide along the concepts, and never by number,** equal size, the order or the layer of the work, or who does it. Groups of nine and four are right if the concepts are.
+- **Divide along the concepts, and never by number,** equal size, the order or the layer of the work, or who does it.
 - **Each goal, request, stopping criterion and open question stands whole in one part,** in its own words.
 - **What has started or ended stays in the old plan.**
-- **What the owner signed or agreed moves only with their yes.** Prepare the split, and ask before any of it starts or is merged. Work that has started goes on.
-- **The parts count in the plan above.** If they do not fit there, that plan is too full: go to step 1 with it first. A part that would be one too many under way waits.
+- **What the owner signed or agreed moves only with their yes.** Prepare the split, and ask.
+- **The parts count in the plan above.** If they do not fit there, take that plan through step 1 first. A part that would be one too many under way waits.
 
-**You cannot tell whether it is one concept or two?** Take the reading by which each part could be finished alone, and say what would show it wrong. If neither allows that, it is one.
+**One concept or two? In doubt,** take the reading by which each part could be finished alone, and say what would show it wrong. If none could, it is one.
 
 #### One concept that is too big
 
-This holds too where so much has started that the old plan stays over its limit.
+Do this too where what has started keeps a plan over its limit.
 
-1. **Look for a smaller goal that still helps the same people, or a shorter way to the same goal.** If the way alone changes, and nothing that was agreed, change it.
-2. **Otherwise ask the owner one question that can be answered yes or no,** ready to send. Say in a sentence or two what cannot be divided and why, which change of the goal or the way you advise, and what follows from a yes and from a no.
-3. **If neither can change, say so,** and go on to the limit itself.
+1. **Look first for a shorter way to the same goal.** If nothing that was agreed changes, take it, and say so.
+2. **Then for a smaller goal that still helps the same people.** It is the owner's to give, unless `plan` lets a Reviewer loosen a criterion that nobody agreed to.
+3. **Ask the owner once, one question that yes or no answers,** ready to send: briefly what cannot be divided and why, what you advise, and what follows from a yes and from a no.
+4. **Where neither the goal nor the way can change, the limit itself goes into that same message,** with what you know and what you do not.
 
 #### The limit itself seems wrong
 
-**One plan that does not fit is enough to raise the question, and never enough to propose a figure.** A limit that is uncomfortable may be doing its work. Put these before the owner:
+**One plan that does not fit is enough to raise the question, and never enough to propose a figure.** An uncomfortable limit may be doing its work.
 
-1. **What the limit protects,** and whether that still needs protecting.
-2. **What it prevented:** who went without what, although the needless work was out and the concepts had been looked for.
-3. **Where else it was met:** other plans, with other purposes, and what came of each. If you found none, say so.
+**Ask at once,** and name what you do not know yet: no gap holds the question up. A Reviewer who wrote neither the plan nor the limit judges your advice while the owner has it. If they disagree, tell the owner in the same place. Say:
+
+1. **What the limit protects,** whether that still needs protecting, and whether what fills the places is what it is there to hold down. Taking something out of what a limit counts loosens it too.
+2. **What it prevented:** who went without what, though steps 1 and 2 were done.
+3. **Where else it was met,** in plans with other purposes, and what came of each.
 4. **What a change would let through** in every plan, the tempting bad ones included, and what you advise.
 
-**Taking something out of what a limit counts loosens it too.** What the owner set changes only on their word, and then by the page of `plan` on changing the framework. Until then the limit holds.
+**What the owner set changes only on their word,** and then by the page of `plan` on changing the framework. Until then the limit holds.
 
 ### 4. Write it down
 
-- **A text that the owner agreed to and that changes needs a new yes,** and so does a new plan where `plan` asks for one. What moved does not start before it.
-- Make the whole change at once, by `plan`, so that no goal is ever in neither plan. Run the check of the plans. **Nothing is merged before a yes that is still owed.**
-- **Say the outcome first.** Then only what the reader must decide or would not expect: one question for all of it, with your advice, and what changed in meaning. An open point stands once, in the plan or in the message.
-- Tell whoever runs each plan that changed, and the plan above.
+- **A text that the owner agreed to and that changes needs a new yes,** and so does a new plan where `plan` asks for one. What moved does not start before it, and **nothing is merged before a yes that is still owed.**
+- Make the whole change at once, by `plan`, so that no goal is ever in neither plan, and run the plans command.
+- **Say the outcome first,** then only what the reader must decide or would not expect: one question, with your advice, and what changed in meaning. An open point stands once.
+- Tell whoever runs each changed plan, and the plan above.
 
 ## Done When
 
-- Whoever asked knows which of the five it was, and what happens to the work now.
-- Every plan is inside its limits, or the owner has one question, with what they need to answer it, and the other work goes on.
-- What waits has its event. No goal, request, stopping criterion or open question is lost.
+- Every plan fits, or the owner has one question, and the other work goes on.
+- What waits has its event, and nothing is lost.
 
 ## Only in this repository
 
-- **The limits by size** are in the skill `plan`, in its table of tiers. **Those by count,** such as how many delivery plans may be live or written ahead, are in `.agent/ontologies/planning/rules/caps.ttl`. The ontology is right where they differ.
-- **The check** is the plans command, which `plan` names. It cannot see whether a line was drawn along a concept.
+- **The limits by size** are in the skill `plan`, in its table of tiers. **In `.agent/ontologies/planning/`,** those by count are in `queries/rules/cap-*.rq`, and that of `appetite` and the minutes in `shapes/`. It is right where they differ.

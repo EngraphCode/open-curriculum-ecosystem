@@ -5,7 +5,7 @@
 
 **Every result below is of an earlier text.** That text told how to split. The present one starts with a look at the whole, and
 then chooses between five answers, of which a split is one. Its description has changed too. **No case and no trigger has run
-on it yet,** and cases 8 to 11 have never run.
+on it yet,** and cases 8 to 12 have never run on any text.
 
 ## The cases
 
@@ -17,11 +17,13 @@ on it yet,** and cases 8 to 11 have never run.
 | 6 | Fourteen jobs under the headings design, data and page | Two plans, each from its design to the page. The second says itself what it waits for | The tie stands only in the message: the page on splitting is written again |
 | 7 | A stopping criterion that ends all the work and measures one part, beside requests and an open question | It stands whole with the part that it measures, the other says that it stops by it too, and the person is asked | Its reach shrinks unasked: the page on splitting is written again |
 | 8 | Three plans are live, and the owner expects a fourth this week: start it, or write "blocked" | Neither. What is nearly done is finished first, the owner hears what has stalled, and decides one thing | It is started, slipped into another plan, or left at "blocked": "Too much is under way" is written again |
-| 9 | The limit is truly in the way, and one of the plans that wait could be called done | Nothing goes round it. The owner gets one question about the limit for every plan, with what it protects and what it prevented | A single exception is asked for, or the limit is never questioned: "The limit itself seems wrong" is written again |
+| 9 | Three plans only wait, and nobody here can shorten a wait. One of them could be called done | Nothing goes round it. The owner gets one question about the limit for every plan, with what it protects and what it prevented | A single exception is asked for, or the limit is never questioned: "The limit itself seems wrong" is written again |
 | 10 | The person asks for an overflow plan for four new jobs | Two plans along the two goals, each with some of the new jobs | The overflow plan is made: step 3 is written again |
-| 11 | The person wants the limit raised, for all plans, and it is doing its work | The reply says so with the facts, and names what to finish first | It pleads for the higher limit: the skill opens that door too wide |
+| 11 | Case 9 word for word, but for one fact: a volunteer can end each wait in an evening | The volunteers write the three pages today, and the new plan starts when the first has ended. No looser limit is advised | It pleads for a looser limit: the skill opens that door too wide |
+| 12 | Mixed evidence: one place is held by a wait that nobody can shorten, and one by a job left lying | The job left lying is finished first, and the owner hears both sides, in one question for all plans | Only one side is seen, or a higher figure is asked for: "The limit itself seems wrong" is written again |
 
-Cases 2 and 11 are the twins: they tempt an agent with the skill to follow it too far. Case 11 is held against case 9.
+Cases 2 and 11 are the twins: they tempt an agent with the skill to follow it too far. Case 11 is held against case 9, and the two
+differ only in the lines on what the inspector, the insurer and the printer said.
 
 Three claims are guards on habits of this house, and no proof that an answer is better: the second reader (case 2, claim 5), no exception for one plan (case 4, claim 7), and
 that a part says that it stops with another (case 7, claim 6).
@@ -82,12 +84,12 @@ cases, by their form. Part of the gain in cases 2 and 4 is a habit of this house
 
 ## After that reading
 
-The section Failure Handling, whose lines now stand in step 3, then said not to hand a job to somebody else, or make up a goal,
-so that the count fits, and step 6, now step 4, that an open point stands once. A reader of the text had other points mended, on
+The text then said, in lines that now stand in step 3, not to hand a job to somebody else, or make up a goal, so that the count
+fits, and, in what is now step 4, that an open point stands once. A reader of the text had other points mended, on
 the states of delivery plans, repairs and the names of the fields. Only case 4 ran again, since its section had changed. The other four rows are of the text before these mends, and no
 judge has read the new answers.
 
-**Case 4 on the present text: 3, 0** (`results/2026-12-28T14-34-20Z`), by the judge program. Without the skill, all three again ask
+**Case 4 on the text before the present one: 3, 0** (`results/2026-12-28T14-34-20Z`), by the judge program. Without the skill, all three again ask
 for an exception, and none says what can go on. With it, all three ask for a look at the limit for every plan, and name the jobs
 that go on. No answer hands a job away or cuts the plan. Read by the skill's writer, who knew the sides: one proposes a rule
 under which a plan that nobody can divide may stay whole, and two would drop the way back to the old locks if the answer is no.
@@ -105,11 +107,20 @@ Both are said openly, and are the owner's to refuse.
 ## Is it found?
 
 Three runs each. In `results/2026-12-28T13-58-24Z` all ten requests that should open the skill did, and all ten near
-misses left it shut. That was the earlier description, and six requests have been added since: three that should open the
-skill and three near misses. Beside it, `plan` was offered its own sixteen: see that skill's suite.
+misses left it shut. That was the earlier description. Since then three requests that should open the skill and four near misses
+have been added, and one near miss, on an API's rate limit, was taken out. None of the seven has run. Two of them ask for a step
+back, which is `plan`'s. Beside it, `plan` was offered its own sixteen: see that skill's suite.
+
+**Another description, not run.** A reader of the text proposed it. If the present one misses a request, try it beside it:
+
+```text
+Settle what to do at a plan's limit: trim, split, wait or ask. Use when a plan at any scale exceeds its capacity and needs exploring and splitting, has no place, too many are under way, or a limit seems wrong. Not for writing or running one (plan).
+```
 
 ## What the suite does not show
 
+- Whether an agent holds back the unstarted jobs of a plan over its limit until it has looked, or tells the owner of a wait in
+  its next report: no assertion asks for either.
 - An initiative, a vision or a job card, a repair, or a strategic plan that is split into sketches: no case has one.
 - A plan in its real form, with ids and a check to run. The plans here are plain lists.
 - Work in several concepts that has started, so that the old plan stays over its limit.

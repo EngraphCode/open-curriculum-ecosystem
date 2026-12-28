@@ -10,7 +10,7 @@ description: "Write or run a plan: vision, initiative, strategic, delivery or wo
 ## Applicability
 
 - **Use when**: work, a repair included, needs a plan first; or a plan is run, changed, made live or ended.
-- **Not for**: a full plan (`split-a-plan`); what a thing is good for (`user-value`); what it must do or promise (`specification`); tickets (`ticket-management`).
+- **Not for**: a full plan, or no free place (`split-a-plan`); what a thing is good for (`user-value`); what it must do or promise (`specification`); tickets (`ticket-management`).
 - **Right looks like**: a new file that truly serves its parent or restores something, and from which a stranger to it can start; a changed plan that nowhere says the old thing; an ended plan that says how; or no file, and the reason told.
 - **Wrong looks like**: an initiative invented so that a job can have a file; a choice of design left to whoever builds.
 

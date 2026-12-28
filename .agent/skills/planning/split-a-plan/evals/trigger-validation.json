@@ -21,8 +21,8 @@
   {"query": "Split this skill into two, since it covers two activities.", "should_trigger": false},
   {"query": "Who could use this feature and is its value claim justified?", "should_trigger": false},
   {"query": "Write a fixed list of steps for renaming these forty headings that a small, cheap agent can follow.", "should_trigger": false},
-  {"query": "The API says we have hit its rate limit. Work out how to stay under it.", "should_trigger": false},
+  {"query": "The work plan is finished. Do the step back after it before the next one starts.", "should_trigger": false},
   {"query": "This delivery plan waits for an answer from the supplier. Write down what it waits for.", "should_trigger": false},
-  {"query": "Which delivery plans are live at the moment?", "should_trigger": false},
+  {"query": "This would be the third fix in this work plan. Take the step back that is due.", "should_trigger": false},
   {"query": "Is this piece of work too big for what it brings, or is it the right size?", "should_trigger": false}
 ]

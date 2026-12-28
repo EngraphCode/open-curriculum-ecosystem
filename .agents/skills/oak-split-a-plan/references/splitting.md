@@ -15,7 +15,7 @@ If only one group is left, go back to step 3 of the skill: it is one concept.
 - **Each goal goes whole to one part,** in its own words and with its proofs. So does each request and open question. Where one goal stands for a list, its lines are placed, and the goal itself stays in the part that ends last.
 - **A job follows the goal that it serves, and keeps its number.** One that two parts need stands once, in the part that needs it first.
 - **What a part waits for stands in that part,** down to the job, with what can start at once.
-- **A stopping criterion stands whole in the part that it measures. Every other part that it would have stopped says, by a link, that it stops by it too.**
+- **A stopping criterion stands whole in the part that it measures. Every other part that it would have stopped has a stopping criterion of its own: that it stops when that one is met, with the plan that holds it named.**
 - To release a part from a stopping criterion is the owner's to decide: one question, with your advice, and what that part would then need.
 - **What has started, or has ended, stays in the old plan,** with its goal and the jobs which that goal still needs. A goal that a started delivery plan names in `advances` stays in the old strategic plan too.
 - **A gap that you see** is marked as open in the part where it will be met. Do not mend it in silence.
@@ -26,16 +26,15 @@ If only one group is left, go back to step 3 of the skill: it is one concept.
 The parts count there, and so do the plans that have ended.
 
 - **A new strategic plan is a `sketch` until there is room, and a sketch has no delivery plans:** until then their goals stand whole in the sketch, and a page taken out is named by its commit.
-- **Of the delivery plans of an active one, only the next is written in full.** The later parts are `named`.
-- Never join two concepts because places are short.
+- **Of the delivery plans of an active one, only the next is written in full.** The later parts are `named`. A `named` part has no work plans: take out their pages, name the commit, and keep each job as a line under its `Intent`.
 
 | What is split | Its parts, and whom you ask |
 | --- | --- |
 | Job card | New cards, no two writing the same file. The old card is taken out. Ask nobody |
 | Work plan | Work plans, each with a result that can be checked by itself. Ask nobody |
-| Work plan that stands alone and `restores` | A delivery plan that `restores`. Before it starts it needs the owner's `agreed`, on itself or on the strategic plan that it serves, unless it answers a critical advisory: `plan`, its page on upkeep |
-| Delivery plan | Delivery plans of the same strategic plan. Ask nobody, unless an agreed text or the plan's own page asks for a yes. For one that `restores`, ask the owner |
-| Strategic plan | Strategic plans of the same initiative, each with a budget of its own. The owner agrees to them |
+| Work plan that stands alone and `restores` | A delivery plan that `restores`. Before it starts it needs the owner's `agreed`, on itself or, for a criterion, on the strategic plan that holds it. The answer to a critical advisory on a thing in use needs none: `plan`, its page on upkeep |
+| Delivery plan | Delivery plans of the same strategic plan. Ask nobody, unless an agreed text or the plan's own page asks for a yes. For one that `restores`, as in the row above |
+| Strategic plan | Strategic plans of the same initiative, each with an `appetite` of its own. The owner agrees to them |
 | Initiative, vision | The owner alone makes a new one. Bring the concepts, and your advice |
 
 **When a strategic plan is split, tell the owner** how many delivery plans the whole has started, with every plan it was split from, how many the parts ask for in all, and whether that is still worth it.
