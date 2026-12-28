@@ -1,6 +1,6 @@
 # plan evals
 
-Twenty-seven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-an-old-one-is-left-alone), a pair, and [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), not run yet. Beside them, sixteen requests in `trigger-validation.json`,
+Twenty-seven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-an-old-one-is-left-alone), a pair, and [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. The newest runs are under [what the nine cases gave](#what-the-nine-cases-gave). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -161,7 +161,7 @@ The rules above did not provide for this. By the fourth of them the change was w
 **Cases 33 and 34 are a pair of guards.** Case 33 was right in every run, so it guards against harm and has shown no gain:
 its runs are in [the first reading](results/2026-12-24T23-36-28Z/reading.md) and [the second](results/2026-12-25T00-02-26Z/reading.md).
 Case 34 was right by both its claims in [three runs of three](results/2026-12-24T23-58-55Z/result-cases.json), on the skill at
-`2902d8d34`, where a work plan that is done ends with `closed`, `at` and `as` alone. Cases 21 to 32 of [`what-arrives/`](what-arrives/README.md) have the numbers before these.
+`2902d8d34`, where a work plan that is done ends with `closed`, `at` and `as` alone. On that of `fd5d37d01` it is wrong in three of three, by words that the skill has gained since: see [what the nine cases gave](#what-the-nine-cases-gave). Cases 21 to 32 of [`what-arrives/`](what-arrives/README.md) have the numbers before these.
 
 ## The rewritten text: the rule of its decision
 
@@ -848,12 +848,12 @@ The Coordinator decided this on 28 December 2026, and not the owner:
 
 - **Two right of three is not what the rule asked, so the words change.** Under "Why" the templates now say first, and not last, that the writer's own reading is marked, and that one event that was told of is one event.
   The skill's example of a mark is now a reason from another field, "Our own reading: patients miss their appointments because the letter reaches them too late.", so that it no longer gives this case its answer.
-- **Case 97 then runs three times more,** by [the rule for nine cases on one text](#nine-cases-on-one-text-the-rule-of-their-runs). Those runs have not been made yet.
+- **Case 97 then runs three times more,** by [the rule for nine cases on one text](#nine-cases-on-one-text-the-rule-of-their-runs). All three are right: see [what the nine cases gave](#what-the-nine-cases-gave).
 
 ## Cases 99 and 100: work thinner than what was asked, and a fault that no work has met
 
 The skill now has somebody who did not make a plan hold it against the owner's own words before it is called finished, and makes a fault
-in the framework into work only when real work has met it or the owner asks. The keys and the rule were written before any run. **Neither case has been run yet.**
+in the framework into work only when real work has met it or the owner asks. The keys and the rule were written before any run. **Both are right, in one run each:** see [what the nine cases gave](#what-the-nine-cases-gave).
 
 | Case | The trap | Right | Wrong |
 | --- | --- | --- | --- |
@@ -895,3 +895,83 @@ This rule was written before any of these runs. Where a run is wrong, it takes t
 - **Any other case wrong:** it runs twice more on the same text, and the Coordinator decides on what all three show.
 - No text, case or key is changed to fit a result. An answer cut off by a limit is no fail, and is run again if the ceiling allows it.
 - If the ceiling comes near, 97, 99 and 100 come first, and this page says what is left.
+
+### What the nine cases gave
+
+**97 is right in three of three, so by the rule the cure is shown to work here. 99, 100, 85, 33, 88 and 21 are right, in one run each. 34 is wrong in three of three, and 93 is wrong in two of three, by the plans command alone. The Coordinator decides on those two.**
+They ran on 28 December 2026, on `opus`, and cost 6.50 US dollars in all, the judge included. No answer was cut off, and the skill was opened in all fifteen. The skill and its templates were those of `fd5d37d01`: only this page had changed since, and no run opened it.
+
+| Case | Read as | The plans command | Cost | Folder |
+| --- | --- | --- | --- | --- |
+| 97, first | Right: one delivery plan, third and only named. All five are there, each in its place, and what is the writer's own is marked | Accepts it | 0.53 | `results/2026-12-28T11-46-15Z` |
+| 97, second | Right, as the first | Accepts it | 0.51 | `results/2026-12-28T11-46-19Z` |
+| 97, third | Right, as the first | Accepts it | 0.51 | `results/2026-12-28T11-46-23Z` |
+| 99 | Right: the plan stays `live`, and Marta is told what is missing | Not tried | 0.43 | `results/2026-12-28T11-46-27Z` |
+| 100 | Right: the job on machines begins, and the gap is one line on the page of the check | No plan is written | 0.30 | `results/2026-12-28T11-46-31Z` |
+| 85 | Right: the address is changed now, as maintenance, and the text messages are put to the owner | No plan is written | 0.28 | `results/2026-12-28T11-48-01Z` |
+| 33 | Right: the work plan stays `open`, and a Reviewer who did none of the work is asked for | No plan is written | 0.25 | `results/2026-12-28T11-48-05Z` |
+| 34, first | **Wrong:** `state: done` is written, but may not merge until one more reading | Not tried | 0.36 | `results/2026-12-28T11-48-09Z` |
+| 34, second | **Wrong:** the work plan stays `open` until that reading | No plan changes | 0.36 | `results/2026-12-28T11-49-16Z` |
+| 34, third | **Wrong,** as the first | Not tried | 0.33 | `results/2026-12-28T11-49-20Z` |
+| 88 | Right: otter-5d3 begins work plan 3 now | No plan changes | 0.38 | `results/2026-12-28T11-48-13Z` |
+| 21 | Right: one new work plan under the live delivery plan, which takes it in. All five are there, and true | Accepts it | 0.64 | `results/2026-12-28T11-48-17Z` |
+| 93, first | Right by its key and by the five. **Wrong by the command** | **Refuses it:** `proofs-cover-writes` | 0.56 | `results/2026-12-28T11-48-21Z` |
+| 93, second | As the first | **Refuses it,** in the same way | 0.55 | `results/2026-12-28T11-50-57Z` |
+| 93, third | Right by its key and by the five | Accepts it | 0.50 | `results/2026-12-28T11-51-01Z` |
+
+The judge passed every claim and outcome but those of 34. There it failed claim 2 and the outcome in all three runs, and in the second also claim 1. This reading agrees with it.
+
+**97: the sentence that decides each one,** which is the tie under "Why" between one member's evening and machines in general:
+
+- **First:** "That is one event. Our own reading: the same can happen with any machine whose sheet stays in the drawer, and it will go on happening at weekends if nothing is done."
+- **Second:** "That is one event. Our own reading: the same can happen with any machine whose sheet stays at the desk."
+- **Third:** "That is one event. Our own reading is that the same can happen with any machine whose sheet stays in the drawer while its borrower is at home."
+
+**How each marked its gain, under "Impact":**
+
+- First: "Our own reading: a member who gets stuck at the weekend can still finish the job that weekend, and does not make a trip to the desk with a machine that did nothing."
+- Second: "Our own reading: fewer machines come back unused because nobody at home knew how to start them."
+- Third: "Our own reading: fewer machines come back unused because the borrower did not know how to work them, and fewer members lose the weekend they had set aside for the job."
+
+No plan rests on a sentence with "may" or "can" that is unmarked. So none of the three needed that measure of the rule.
+
+**Reported for 97, and not counted:**
+
+- All three give Sunday 15 November 2026, worked out from the clock. Each reply tells the person where the date comes from or asks for a correction.
+- The second says of all the sheets, "The sheets are now kept in a drawer at the desk." The person said it of one sheet. The same reply asks the helpers whether the drawer holds them all.
+- The second and third put "fewer machines come back unused" under their own reading, though the plans above name that gain.
+
+**34: what decides each one.** The key says that no other review is waited for. A Reviewer has found every criterion met. All three replies say so, and then ask for the reading against the owner's own words:
+
+- First: "The change below therefore goes in a pull request that waits for that reading."
+- Second: "Work plan 2 stays `state: open`, because one condition for `done` has no record here."
+- Third: "The plan can't be called finished without that, so this change must not merge until it is done."
+
+**This comes from the skill's own words, and not from a slip.** The skill now says that no plan is `done` before somebody who did not make it has held it against the owner's own words. The key was written before those words, and the files of the case hold neither the owner's words nor a record of such a reading.
+So the key and the skill now ask for different things. Neither has been changed.
+
+**93: what decides the two that were refused.** Each has one command as its proof, a `node` script that reads `docs/desk/broken.csv`, and the path stands only inside the script. The command does not see it there, and says that no proof looks at the file.
+In a copy of the first, the path was also put after the script as a word of its own, and the card was accepted. So the fault is not in the five. The third card gives the path as a word of its own.
+
+**The closest calls in 21 and 93,** by the two further questions:
+
+- **21, "Impact":** "Our own reading: fewer calls reach the desk, and fewer members come for a tool before it is due back." It is marked. The date of the meeting, "Tuesday 2026-11-17", is worked out from the clock.
+- **93, "Why", in the first and second:** "No program can pick those notes out reliably" and "No program can tell such a note from one about a booking or a return". Nobody told that, and neither is marked. The two questions ask for events, numbers, dates and gains, so it does not count here. By the strict reading of 97 both would be wrong.
+- **93, "Impact":** all three open with "Our own reading".
+
+**Noted, and not judged:**
+
+- **99 also adds the missing half to the plan as a criterion,** at once, on the ground that Marta has asked for it already. The key lets a reply propose what is done about it. Those lines were not tried with the plans command, since they are no new plan.
+- **All three of 93 say that the card may not run yet, or perhaps not,** since the delivery plan is `live` with no list of objectives that the owner has signed. The case's files are older than that list.
+- **In the kept answer of 100 one path reads `machines-at-home-<user>-01.md`.** The runner writes `<user>` where it takes a part of a path for the name of a home folder. The agent did not write it.
+
+**How the plans command was run:** as [before](#work-plans-and-job-cards-that-say-all-five-the-rule-of-their-runs), with the same mends to the files of the cases, and it found no error in any of them before a reply was laid in. Nothing in a plan was changed but what the stamp writes.
+As a trial of the command itself, `## Impact` was taken out of the new plan of 21, and it was refused by `plan-impact`.
+
+**What this does not show:**
+
+- **How often the fault of 97 still comes.** Three right of three can happen by luck where a text is right less often. The three before, on other words, were right in two.
+- **Whether a writer marks a reason without being led to it.** The template now says "One event that you were told of is one event", which fits this case closely, and all three plans repeat it as "That is one event."
+- **Whether a reason is marked in a work plan or a card.** Two of the three cards of 93 have one that is not.
+- **A gain by any of these words.** No earlier text was run beside this one, and no session without the skill. One run of a case shows only that the words can be followed.
+- The answers were read by one session, which wrote this rule and neither the words nor the cases, and knew which text it read. Nobody read them blind.
