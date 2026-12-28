@@ -379,73 +379,35 @@
           ],
           "changes": [
             {
-              "mainHeldThis": true
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
             },
             {
-              "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
-          "changes": [
+              "do": "the book is written out, with a work plan of its own"
+            },
             {
               "do": "the book is upkeep of a thing in use"
-            },
-            {
-              "mainHeldThis": true
             },
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n",
               "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
-          "changes": [
+            },
             {
-              "do": "the book is upkeep of a thing in use"
+              "in": "example/work-plans/more.md",
+              "from": "kind: new work",
+              "to": "kind: critical advisory"
             },
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: maintenance\n",
-              "to": "kind: bug fix\n"
-            },
-            {
-              "mainHeldThis": true
+              "from": "state: written\n",
+              "to": "state: live\n"
             },
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n",
-              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
-          "changes": [
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c2}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "    criterion: {strat-c2}\n",
-              "to": "    thing: {thing}\n"
+              "from": "agreed:\n",
+              "to": ""
             }
           ]
         },
@@ -846,6 +808,35 @@
             "in": "example/job-cards/ladder-line.md",
             "from": "criterion: {yard-c}",
             "to": "thing: {thing}"
+          }
+        ],
+        [
+          {
+            "do": "the book is agreed while it is only named"
+          },
+          {
+            "do": "the book is written out, with a work plan of its own"
+          },
+          {
+            "do": "the book is upkeep of a thing in use"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n",
+            "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "kind: new work",
+            "to": "kind: critical advisory"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: written\n",
+            "to": "state: live\n"
+          },
+          {
+            "agree": "example/delivery-plans/book.md"
           }
         ]
       ]
