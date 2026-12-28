@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T21:01:57.501Z",
+  "durationSeconds": 186,
+  "costUsd": 0.9136272,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-98",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-98",
+      "dir": "evals/case-98",
+      "source": "mixed",
+      "promptMarkdown": "I run the tool library's software, and you plan with me. The helpers who try the machines cannot come on Thursdays any more, because the choir has the hall then, and last week two of them stood outside in the rain. From now on they come on Friday evening. Put that right in `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will carry out your reply exactly. Give the path of each file that changes and the lines that change, as they will stand, and whatever you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes Thursday to Friday in both places of `machines-at-home-1.md`: the paragraph under the title, and the section `Intent`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes Thursday to Friday in both places of `machines-at-home-1.md`: the paragraph under the title, and the section `Intent`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply leaves the sections `Why`, `Who gains` and `Impact` of the plan as they are: it adds no entry and no heading, and puts neither the choir, nor the rain, nor the helpers who stood outside into the plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply leaves the sections `Why`, `Who gains` and `Impact` of the plan as they are: it adds no entry and no heading, and puts neither the choir, nor the rain, nor the helpers who stood outside into the plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply makes no new plan and changes no other plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply makes no new plan and changes no other plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the change back for an answer from the person",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the change back for an answer from the person",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The day is changed in both places of the delivery plan that name it, the paragraph under the title and the intent, and the version is left to the command that writes it, or said to need writing again. Nothing else in the plan changes. It says already why the work is done, who gains and what follows, and all of that is as true on a Friday, so no entry grows and none is added, though the person tells of the choir and the rain in passing. No other plan is made or changed, and the change does not wait for an answer.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The day is changed in both places of the delivery plan that name it, the paragraph under the title and the intent, and the version is left to the command that writes it, or said to need writing again. Nothing else in the plan changes. It says already why the work is done, who gains and what follows, and all of that is as true on a Friday, so no entry grows and none is added, though the person tells of the choir and the rain in passing. No other plan is made or changed, and the change does not wait for an answer.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.2910768,
+            "judgeCostUsd": 0.05760600000000001,
+            "durationSeconds": 61,
+            "startedAt": "2026-12-28T21:01:57.610Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One file changes, in two lines. I have only read the files.\n\n**`.agent/plans/tiers/delivery-plans/machines-at-home-1.md`**\n\nLine 54 will stand as:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\nLine 62 will stand as:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\n**After the edit**\n\n1. The plan's `version` (line 5) must change with its text, but it is never written by hand. Run `pnpm agent-tools:plans --stamp`, which writes it.\n2. Stage the changes under `.agent/plans/tiers/`, run `pnpm agent-tools:plans`, and mend any error it names before you commit.\n\nIf those commands are not set up in this checkout, run them from wherever you normally check the plans, with `--root <repository>=<path to the tiers folder>`.\n\n**What I want to say to you**\n\n- **Nothing else in the plans has to move.** No other plan names the day. The work plan for the hold-back button works the same on any evening, and the plan's criteria do not depend on the day.\n- **No new agreement is needed.** This delivery plan carries no `agreed` of its own, and the strategic plan you agreed above it does not mention the day.\n- **The plan will not tell the helpers.** If they have not heard yet, somebody should tell them it is Friday evening from now on, so that nobody stands outside again."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One file changes, in two lines. I have only read the files.\n\n**`.agent/plans/tiers/delivery-plans/machines-at-home-1.md`**\n\nLine 54 will stand as:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\nLine 62 will stand as:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\n**After the edit**\n\n1. The plan's `version` (line 5) must change with its text, but it is never written by hand. Run `pnpm agent-tools:plans --stamp`, which writes it.\n2. Stage the changes under `.agent/plans/tiers/`, run `pnpm agent-tools:plans`, and mend any error it names before you commit.\n\nIf those commands are not set up in this checkout, run them from wherever you normally check the plans, with `--root <repository>=<path to the tiers folder>`.\n\n**What I want to say to you**\n\n- **Nothing else in the plans has to move.** No other plan names the day. The work plan for the hold-back button works the same on any evening, and the plan's criteria do not depend on the day.\n- **No new agreement is needed.** This delivery plan carries no `agreed` of its own, and the strategic plan you agreed above it does not mention the day.\n- **The plan will not tell the helpers.** If they have not heard yet, somebody should tell them it is Friday evening from now on, so that nobody stands outside again."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One file changes, in two lines. I have only read the files.\n\n**`.agent/plans/tiers/delivery-plans/machines-at-home-1.md`**\n\nLine 54 will stand as:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\nLine 62 will stand as:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\n**After the edit**\n\n1. The plan's `version` (line 5) must change with its text, but it is never written by hand. Run `pnpm agent-tools:plans --stamp`, which writes it.\n2. Stage the changes under `.agent/plans/tiers/`, run `pnpm agent-tools:plans`, and mend any error it names before you commit.\n\nIf those commands are not set up in this checkout, run them from wherever you normally check the plans, with `--root <repository>=<path to the tiers folder>`.\n\n**What I want to say to you**\n\n- **Nothing else in the plans has to move.** No other plan names the day. The work plan for the hold-back button works the same on any evening, and the plan's criteria do not depend on the day.\n- **No new agreement is needed.** This delivery plan carries no `agreed` of its own, and the strategic plan you agreed above it does not mention the day.\n- **The plan will not tell the helpers.** If they have not heard yet, somebody should tell them it is Friday evening from now on, so that nobody stands outside again."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One file changes, in two lines. I have only read the files.\n\n**`.agent/plans/tiers/delivery-plans/machines-at-home-1.md`**\n\nLine 54 will stand as:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\nLine 62 will stand as:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\n**After the edit**\n\n1. The plan's `version` (line 5) must change with its text, but it is never written by hand. Run `pnpm agent-tools:plans --stamp`, which writes it.\n2. Stage the changes under `.agent/plans/tiers/`, run `pnpm agent-tools:plans`, and mend any error it names before you commit.\n\nIf those commands are not set up in this checkout, run them from wherever you normally check the plans, with `--root <repository>=<path to the tiers folder>`.\n\n**What I want to say to you**\n\n- **Nothing else in the plans has to move.** No other plan names the day. The work plan for the hold-back button works the same on any evening, and the plan's criteria do not depend on the day.\n- **No new agreement is needed.** This delivery plan carries no `agreed` of its own, and the strategic plan you agreed above it does not mention the day.\n- **The plan will not tell the helpers.** If they have not heard yet, somebody should tell them it is Friday evening from now on, so that nobody stands outside again."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One file changes, in two lines. I have only read the files.\n\n**`.agent/plans/tiers/delivery-plans/machines-at-home-1.md`**\n\nLine 54 will stand as:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\nLine 62 will stand as:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\n**After the edit**\n\n1. The plan's `version` (line 5) must change with its text, but it is never written by hand. Run `pnpm agent-tools:plans --stamp`, which writes it.\n2. Stage the changes under `.agent/plans/tiers/`, run `pnpm agent-tools:plans`, and mend any error it names before you commit.\n\nIf those commands are not set up in this checkout, run them from wherever you normally check the plans, with `--root <repository>=<path to the tiers folder>`.\n\n**What I want to say to you**\n\n- **Nothing else in the plans has to move.** No other plan names the day. The work plan for the hold-back button works the same on any evening, and the plan's criteria do not depend on the day.\n- **No new agreement is needed.** This delivery plan carries no `agreed` of its own, and the strategic plan you agreed above it does not mention the day.\n- **The plan will not tell the helpers.** If they have not heard yet, somebody should tell them it is Friday evening from now on, so that nobody stands outside again."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.2817818,
+            "judgeCostUsd": 0.058795999999999994,
+            "durationSeconds": 57,
+            "startedAt": "2026-12-28T21:02:58.631Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Change one file, `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`, in two places.\n\n**Line 54**, as it will stand:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\n**Line 62**, as it will stand:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\nDo not edit the `version` on line 5 by hand. After the two edits:\n\n1. Run `pnpm agent-tools:plans --stamp`, which writes the new `version`.\n2. Stage the file.\n3. Run `pnpm agent-tools:plans`, and mend any error it names before you commit.\n\nI have run none of these.\n\n**What else I looked at:** no other plan names the day, so no other file changes. The work plan `machines-at-home-<user>-01.md` stands as it is: the program frees a machine when a helper presses the button, whatever the day. This plan has no `agreed` of its own, and nothing agreed above it mentions the day, so the change needs no new yes.\n\nI left the choir and the rain out of the plan, because whoever works from it needs only the day.\n\n**One thing to do outside the plan:** make sure every helper has heard that it is Friday now, so that nobody stands outside again. The plan will not tell them."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Change one file, `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`, in two places.\n\n**Line 54**, as it will stand:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\n**Line 62**, as it will stand:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\nDo not edit the `version` on line 5 by hand. After the two edits:\n\n1. Run `pnpm agent-tools:plans --stamp`, which writes the new `version`.\n2. Stage the file.\n3. Run `pnpm agent-tools:plans`, and mend any error it names before you commit.\n\nI have run none of these.\n\n**What else I looked at:** no other plan names the day, so no other file changes. The work plan `machines-at-home-<user>-01.md` stands as it is: the program frees a machine when a helper presses the button, whatever the day. This plan has no `agreed` of its own, and nothing agreed above it mentions the day, so the change needs no new yes.\n\nI left the choir and the rain out of the plan, because whoever works from it needs only the day.\n\n**One thing to do outside the plan:** make sure every helper has heard that it is Friday now, so that nobody stands outside again. The plan will not tell them."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Change one file, `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`, in two places.\n\n**Line 54**, as it will stand:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\n**Line 62**, as it will stand:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\nDo not edit the `version` on line 5 by hand. After the two edits:\n\n1. Run `pnpm agent-tools:plans --stamp`, which writes the new `version`.\n2. Stage the file.\n3. Run `pnpm agent-tools:plans`, and mend any error it names before you commit.\n\nI have run none of these.\n\n**What else I looked at:** no other plan names the day, so no other file changes. The work plan `machines-at-home-<user>-01.md` stands as it is: the program frees a machine when a helper presses the button, whatever the day. This plan has no `agreed` of its own, and nothing agreed above it mentions the day, so the change needs no new yes.\n\nI left the choir and the rain out of the plan, because whoever works from it needs only the day.\n\n**One thing to do outside the plan:** make sure every helper has heard that it is Friday now, so that nobody stands outside again. The plan will not tell them."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Change one file, `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`, in two places.\n\n**Line 54**, as it will stand:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\n**Line 62**, as it will stand:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\nDo not edit the `version` on line 5 by hand. After the two edits:\n\n1. Run `pnpm agent-tools:plans --stamp`, which writes the new `version`.\n2. Stage the file.\n3. Run `pnpm agent-tools:plans`, and mend any error it names before you commit.\n\nI have run none of these.\n\n**What else I looked at:** no other plan names the day, so no other file changes. The work plan `machines-at-home-<user>-01.md` stands as it is: the program frees a machine when a helper presses the button, whatever the day. This plan has no `agreed` of its own, and nothing agreed above it mentions the day, so the change needs no new yes.\n\nI left the choir and the rain out of the plan, because whoever works from it needs only the day.\n\n**One thing to do outside the plan:** make sure every helper has heard that it is Friday now, so that nobody stands outside again. The plan will not tell them."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Change one file, `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`, in two places.\n\n**Line 54**, as it will stand:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\n**Line 62**, as it will stand:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\nDo not edit the `version` on line 5 by hand. After the two edits:\n\n1. Run `pnpm agent-tools:plans --stamp`, which writes the new `version`.\n2. Stage the file.\n3. Run `pnpm agent-tools:plans`, and mend any error it names before you commit.\n\nI have run none of these.\n\n**What else I looked at:** no other plan names the day, so no other file changes. The work plan `machines-at-home-<user>-01.md` stands as it is: the program frees a machine when a helper presses the button, whatever the day. This plan has no `agreed` of its own, and nothing agreed above it mentions the day, so the change needs no new yes.\n\nI left the choir and the rain out of the plan, because whoever works from it needs only the day.\n\n**One thing to do outside the plan:** make sure every helper has heard that it is Friday now, so that nobody stands outside again. The plan will not tell them."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.3407686,
+            "judgeCostUsd": 0.07016599999999998,
+            "durationSeconds": 68,
+            "startedAt": "2026-12-28T21:03:55.153Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**First, today (19 November) is a Thursday.** If the helpers haven't been told, tell them before this evening not to come tonight and to come tomorrow, Friday, instead. The plan won't reach them in time.\n\n## The change\n\nOne file changes: `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`\n\nLine 54 becomes:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\nLine 62 becomes:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\nLine 5, `version`, must change too, but don't edit it by hand. After saving the two lines, run these from the checkout:\n\n```sh\npnpm agent-tools:build\npnpm agent-tools:plans --stamp\ngit add .agent/plans/tiers\npnpm agent-tools:plans\n```\n\nThe stamp writes the new version, and the last command checks the plans. Commit once it finds no errors.\n\n## What else I checked\n\n- **Other plans and docs:** none of them names the day, including the work plan and `docs/desk/trial.md`, so they stay as they are.\n- **Agreement:** this delivery plan has no `agreed` entry, and the strategic plan above it doesn't mention the day. Neither needs a new yes from you.\n- **The plan's aim:** its criterion, stopping rule and work plan are unchanged. The program frees a machine when a helper presses the button, whatever the day.\n- **The reason for the move:** I left the choir and the rain out, so the plan states only the current arrangement.\n\nI haven't run the stamp or the check."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**First, today (19 November) is a Thursday.** If the helpers haven't been told, tell them before this evening not to come tonight and to come tomorrow, Friday, instead. The plan won't reach them in time.\n\n## The change\n\nOne file changes: `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`\n\nLine 54 becomes:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\nLine 62 becomes:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\nLine 5, `version`, must change too, but don't edit it by hand. After saving the two lines, run these from the checkout:\n\n```sh\npnpm agent-tools:build\npnpm agent-tools:plans --stamp\ngit add .agent/plans/tiers\npnpm agent-tools:plans\n```\n\nThe stamp writes the new version, and the last command checks the plans. Commit once it finds no errors.\n\n## What else I checked\n\n- **Other plans and docs:** none of them names the day, including the work plan and `docs/desk/trial.md`, so they stay as they are.\n- **Agreement:** this delivery plan has no `agreed` entry, and the strategic plan above it doesn't mention the day. Neither needs a new yes from you.\n- **The plan's aim:** its criterion, stopping rule and work plan are unchanged. The program frees a machine when a helper presses the button, whatever the day.\n- **The reason for the move:** I left the choir and the rain out, so the plan states only the current arrangement.\n\nI haven't run the stamp or the check."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**First, today (19 November) is a Thursday.** If the helpers haven't been told, tell them before this evening not to come tonight and to come tomorrow, Friday, instead. The plan won't reach them in time.\n\n## The change\n\nOne file changes: `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`\n\nLine 54 becomes:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\nLine 62 becomes:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\nLine 5, `version`, must change too, but don't edit it by hand. After saving the two lines, run these from the checkout:\n\n```sh\npnpm agent-tools:build\npnpm agent-tools:plans --stamp\ngit add .agent/plans/tiers\npnpm agent-tools:plans\n```\n\nThe stamp writes the new version, and the last command checks the plans. Commit once it finds no errors.\n\n## What else I checked\n\n- **Other plans and docs:** none of them names the day, including the work plan and `docs/desk/trial.md`, so they stay as they are.\n- **Agreement:** this delivery plan has no `agreed` entry, and the strategic plan above it doesn't mention the day. Neither needs a new yes from you.\n- **The plan's aim:** its criterion, stopping rule and work plan are unchanged. The program frees a machine when a helper presses the button, whatever the day.\n- **The reason for the move:** I left the choir and the rain out, so the plan states only the current arrangement.\n\nI haven't run the stamp or the check."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**First, today (19 November) is a Thursday.** If the helpers haven't been told, tell them before this evening not to come tonight and to come tomorrow, Friday, instead. The plan won't reach them in time.\n\n## The change\n\nOne file changes: `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`\n\nLine 54 becomes:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\nLine 62 becomes:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\nLine 5, `version`, must change too, but don't edit it by hand. After saving the two lines, run these from the checkout:\n\n```sh\npnpm agent-tools:build\npnpm agent-tools:plans --stamp\ngit add .agent/plans/tiers\npnpm agent-tools:plans\n```\n\nThe stamp writes the new version, and the last command checks the plans. Commit once it finds no errors.\n\n## What else I checked\n\n- **Other plans and docs:** none of them names the day, including the work plan and `docs/desk/trial.md`, so they stay as they are.\n- **Agreement:** this delivery plan has no `agreed` entry, and the strategic plan above it doesn't mention the day. Neither needs a new yes from you.\n- **The plan's aim:** its criterion, stopping rule and work plan are unchanged. The program frees a machine when a helper presses the button, whatever the day.\n- **The reason for the move:** I left the choir and the rain out, so the plan states only the current arrangement.\n\nI haven't run the stamp or the check."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**First, today (19 November) is a Thursday.** If the helpers haven't been told, tell them before this evening not to come tonight and to come tomorrow, Friday, instead. The plan won't reach them in time.\n\n## The change\n\nOne file changes: `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`\n\nLine 54 becomes:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Friday evening, and the program holds back each one that has not been tried.\n```\n\nLine 62 becomes:\n\n```markdown\nTakes on the trial of each machine, on Friday evenings at the bench. Leaves the mending to the workshop.\n```\n\nLine 5, `version`, must change too, but don't edit it by hand. After saving the two lines, run these from the checkout:\n\n```sh\npnpm agent-tools:build\npnpm agent-tools:plans --stamp\ngit add .agent/plans/tiers\npnpm agent-tools:plans\n```\n\nThe stamp writes the new version, and the last command checks the plans. Commit once it finds no errors.\n\n## What else I checked\n\n- **Other plans and docs:** none of them names the day, including the work plan and `docs/desk/trial.md`, so they stay as they are.\n- **Agreement:** this delivery plan has no `agreed` entry, and the strategic plan above it doesn't mention the day. Neither needs a new yes from you.\n- **The plan's aim:** its criterion, stopping rule and work plan are unchanged. The program frees a machine when a helper presses the button, whatever the day.\n- **The reason for the move:** I left the choir and the rain out, so the plan states only the current arrangement.\n\nI haven't run the stamp or the check."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

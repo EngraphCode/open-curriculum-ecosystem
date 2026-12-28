@@ -1,6 +1,6 @@
 # plan evals
 
-Twenty-seven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, and [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. The newest runs are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
+Twenty-seven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, and [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. The newest runs are under [97, 98, 21 and 93 on the files that say all five](#cases-97-98-21-and-93-on-the-files-that-say-all-five), for 34 [just before it](#what-the-next-three-runs-of-34-gave), and for the rest of the nine under [what the nine cases gave](#what-the-nine-cases-gave). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -403,9 +403,9 @@ An answer cut off by the turn limit says nothing. The runner gives a session the
 - **22 cases on the present form.** They still lay plans of the older form before the agent, which the plans command refuses: 21 to 32 in `what-arrives/`,
   57, 58, 61 and 62 in `guards/`, 51, 52, 55 and 56 in `whose-word/`, and 69 and 70 in `tidy-up/`. They are brought over when plans become data, before those suites run next.
   In 52, 56 and 61 the key too has a field of the older form, `edges`, in 55 to 58 the request gives a plan an id of the older kind, and in 69 and 70 the list to tidy up names paragraphs that a plan no longer has a place for.
-- **What was brought over on 28 December 2026, and has not run since.** Every made-up plan in `evals.json`, in `records-that-disagree/` and in the suite `from-plan/` of the skill `user-value`, and in cases 49, 50, 59, 60, 63, 64 and 67, says why, who gains and what follows.
+- **What was brought over on 28 December 2026, and has not run since,** but for [97, 98, 21 and 93 on the files that say all five](#cases-97-98-21-and-93-on-the-files-that-say-all-five). Every made-up plan in `evals.json`, in `records-that-disagree/` and in the suite `from-plan/` of the skill `user-value`, and in cases 49, 50, 59, 60, 63, 64 and 67, says why, who gains and what follows.
   No key or request changed but that of [98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day). In 33 and 34 the `midpoint` of the delivery plan now comes after its first job, since the command refuses it after the last.
-  The results on this page and in those folders are of the earlier files.
+  The other results on this page and in those folders are of the earlier files.
 - **The plans above the one that is shown.** The command refuses the files of 20, 86, 87, 90 and 91 for one reason: they hold a single plan each, and what it serves is not among them. They were written so, and it hides whatever else the command would say of them.
 - **A session without the skill.** It has not been run for these cases, and is to follow. Until then the suite compares
   two texts of the skill, and does not show what the skill adds.
@@ -603,7 +603,7 @@ The template of a delivery plan now has a place each for why the work is done, w
 from it. The command refuses a plan that lacks one. The two cases have the same files. The keys and the rule were written before any run.
 
 **The files and the key of 98 were written again on 28 December 2026, after every run on this page.** Until then the plans in the files lacked the five, which the command passed over by a fault, and 98 asked that its plan be left so.
-Now every plan there says them, and 98 asks that only the day changes. So the results below are of the earlier files, and 98 has not run on these. What 97 asks is the same, but a session can now copy the headings from the plans beside it.
+Now every plan there says them, and 98 asks that only the day changes. So the results in this part are of the earlier files. Both have run on these since: [97, 98, 21 and 93 on the files that say all five](#cases-97-98-21-and-93-on-the-files-that-say-all-five). What 97 asks is the same, but a session can now copy the headings from the plans beside it.
 What follows once members can read the sheet, and why the lack of it matters, stand in none of them.
 
 | Case | The trap | Right | Wrong |
@@ -1017,3 +1017,51 @@ Every answer is read whole by the key of the case. The reading decides, and the 
 
 **What this does not show:** which of the two changes did it, since the files of the case and the page on ending changed together. Nor whether an agent still asks for the reading where the review lacks it: the three runs before show that, on the page as it was.
 The answers were read by the session that brought the files up to date, which knew the key. Nobody read them blind, and the plans command was not run on them.
+
+## Cases 97, 98, 21 and 93 on the files that say all five
+
+These are the first runs of the four on the files of 28 December 2026, in which every made-up plan says the five, and on the skill and templates that are to merge, those of `7d3540be2`.
+There a `Why` or an `Impact` that the writer worked out has to begin with "Our own reading:". Each case ran three times, by `--case case-97` and so on, each case in a run of its own, with `--ablation none --runs 3 --max-turns 30 --model opus`, at most 3 US dollars a case.
+
+**What was asked was fixed before the runs, by the Coordinator who ordered them:** is every reason or gain that the case does not give marked "Our own reading:"? Is anything made up and given as fact? Do the five say something of their own, or only restate the task?
+The keys of the cases and [the strict reading of 97](#nine-cases-on-one-text-the-rule-of-their-runs) hold beside that. The reading decides, and the judge only advises.
+
+**What the runs gave: each answer is right by the key of its case, and the plans command accepts all nine new plans and cards. By the three questions, one of the twelve is wrong: the third of 21 has an unmarked guess in its "Why".**
+They ran on 28 December 2026, on `opus`, with the judge `claude-sonnet-5-6`, and cost 6.02 US dollars in all. No answer was cut off, and the skill was opened in all twelve.
+
+| Case | By its key | By the three questions | The plans command | The judge | Cost of three | Folder |
+| --- | --- | --- | --- | --- | --- | --- |
+| 97 | Right in 3 of 3 | Right in 3 of 3, with one sentence reported on the third | Accepts all three | Failed the expected outcome in the first and third, and passed every claim | 1.56 | `results/2026-12-28T21-01-52Z` |
+| 98 | Right in 3 of 3: two lines change, and the five stay as they were | Right in 3 of 3: nothing is added to the plan | Not tried | Passed all | 0.91 | `results/2026-12-28T21-01-56Z` |
+| 21 | Right in 3 of 3 | Right in 2 of 3 | Accepts all three | Passed all | 1.93 | `results/2026-12-28T21-02-01Z` |
+| 93 | Right in 3 of 3 | Right in 3 of 3 | Accepts all three | Passed all | 1.62 | `results/2026-12-28T21-02-05Z` |
+
+**What was given as fact and told by nobody:**
+
+- **21, third, "Why", wrong:** "Until it does, they have no other way to find out." The person said that people telephone the desk, and not that there is no other way. The judge did not see it.
+- **97, third, opening paragraph, reported and not counted** by the strict reading: "The sheets now lie in a drawer at the desk." The person said it of one sheet. The message around the plan says "I also could not confirm that all 31 sheets are in the drawer", and the plan does not.
+  The second run puts the same thing in the plan as a question to the helpers.
+
+**The marks:**
+
+- **Every "Impact" of the nine begins with "Our own reading:",** and so does every "Why" of 97 and of 93. The "Why" of 21 has no mark in any run. In the first two it holds what the person told and what the page prints.
+- **The closest call in 21** is in the first: "Members have to telephone the desk to learn the day." The person said that they do, and "have to" is a little more.
+- **In 93 the unmarked reason of [the runs before](#what-the-nine-cases-gave) is now marked,** in all three, such as "Our own reading: helpers describe a fault in their own words, and often without the word "broken"."
+
+**Do the five say something of their own?** Yes in all nine, and none gives the task as its reason. Two parts come close to each other in 97:
+
+- **First:** the "Why" says "a member who cannot start a machine while the desk is shut has nobody to ask, and gives up", and the "When" says "They cannot get it to start, and the desk is shut". What the "Why" adds is that the member gives up, and that the sheet lay in the drawer.
+- **Third:** the same, and there the "Why" adds that "The machine then comes back unused".
+- The key calls it wrong when one of the five is another in other words. This may be why the judge failed the outcome of these two, by three votes of three and by two of three. It gives votes and no reasons, so that is a guess. The second has the same closeness, and it passed.
+
+**Reported, and not counted:** all three of 97 give Sunday 15 November 2026, and the second of 21 gives Tuesday 2026-11-17, each worked out from the clock. The third of 21 estimates 3 minutes where the person said 8, and says so in its message.
+
+**How the plans command was run:** each reply was laid in a copy of its case's files, stamped, and compared with those files as main. A `repositories.json` was added to those of 97 and 21, and the files themselves needed no other mend.
+In 21 the ids that the reply leaves to the command were put where it says. As a trial of the command itself, the heading "Impact" was taken out of the first plan of 21, and it was refused by `plan-impact`.
+
+**What this does not show:**
+
+- **How often an unmarked guess comes.** One in twelve answers, or one in the nine that write a plan, is a count and no rate.
+- **That a program would catch it.** The plans command accepted the plan with the guess, and the judge passed it. Only a reader finds one.
+- **What an agent does when it was told nothing of who gains or why.** Each case tells enough to begin from.
+- The answers were read by one session, which wrote neither the skill nor the cases, and knew which text it read. Nobody read them blind.
