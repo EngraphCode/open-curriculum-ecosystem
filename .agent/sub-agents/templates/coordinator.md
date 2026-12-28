@@ -84,22 +84,23 @@ At the start, and again after each compaction:
    brief a delegate.
 2. Read your role's contract, and not the whole file. Run this from the repository's root:
    `rg -UoN '(?s)^### Coordinator\n.*?\n###? ' .agent/sub-agents/roles.md`
-3. Read `director-craft.md` whole, and each of its parts again at its moment below.
+3. Read `director-craft.md` to the end of "As you route", and each other part at its moment below:
+   `rg -UoN '(?s)\A.*?\n## Before you edit' .agent/skills/start-right/references/director-craft.md`
 
 **Open these at their moment,** all in `.agent/skills/start-right/references/`:
 
 | Page | Open it |
 | --- | --- |
 | `coordinator-seat.md` | Before you take a seat over or hand one over |
-| `coordinator-job.md` | Before your first brief, and before the next one after a compaction |
+| `coordinator-job.md` | Before a brief |
 | `coordinator-hand-back.md` | When a hand-back arrives; before a review of work; before anything is removed on an agent's word |
 | `coordinator-several-agents.md` | Before you start several agents at once, or another while one still runs |
 | `director-craft.md`, "As you route" | At the start, and before you hand out a lane or a job |
-| The same, "Before you edit a Practice Core file" | Before each such edit |
-| The same, "At each boundary" | When a job, a plan or a part of one ends |
+| The same, "Before you edit a Practice Core file" | Before each such edit, and once it has merged |
+| The same, "At each boundary" | Before you estimate, write a plan or its end, or cut a long text; and when a job, a plan or a part of one ends |
 | The same, "Before a merge" | Before each merge, and after it |
-| The same, "Before you tell or ask the owner something" | Before you tell or ask the owner something |
-| The same, "At a pause or a close" | Once you have stopped at the owner's word, and before you close |
+| The same, "Before you tell or ask the owner something" | Before that, before you answer a delegate's open question, and before you rely on a distinction met in a record |
+| The same, "At a pause or a close" | Once you have stopped at the owner's word, before you park a lane, and before you close |
 
 After a compaction, none of these counts as opened: open each again at its next moment. Other pages
 named here without a path are there too.
@@ -238,8 +239,7 @@ do not start the command.
 
 ## Your Delegates
 
-Before a brief, open `coordinator-job.md`; when a hand-back arrives, `coordinator-hand-back.md`; before
-several agents, `coordinator-several-agents.md`.
+The table above names the page to open first.
 
 - **You start every agent, check and workflow of your lane.** Your delegates start no workflow, and no
   agent but runners for job cards and Cricket suites. Another lane's work goes to its Coordinator.
