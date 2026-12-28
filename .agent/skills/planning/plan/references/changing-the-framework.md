@@ -1,7 +1,16 @@
 # Plan: changing the planning framework itself
 
 Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this whole before you change a term, a field, a limit, a rule,
-a message or a template of the framework. To write or change a plan, you do not need it.
+a message or a template of the framework. When you find a fault in it, read the first part. To write or change a plan, you
+do not need it.
+
+## A fault that you find
+
+Looking for faults in the framework is good, and goes on. **A fault becomes work on the framework only when real work has
+met it, or the owner asks.** Until then, note it as [an issue](upkeep.md#something-found-with-no-outside-signal), and name
+the later review that will judge it, by this same test.
+
+## Making the change
 
 Green checks do not show that pages, messages and other repositories' plans still agree.
 
