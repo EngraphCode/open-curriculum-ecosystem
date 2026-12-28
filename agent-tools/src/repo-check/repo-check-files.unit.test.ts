@@ -68,6 +68,29 @@ describe('parseSymlinkPaths', () => {
   });
 });
 
+describe('prettierArgs', () => {
+  const check = prettierArgs('check', ['a.md']);
+  const repair = prettierArgs('write', ['a.md']);
+
+  it('makes a check read-only, and has it skip the files prettier cannot parse', () => {
+    expect(check).toContain('--check');
+    expect(check).toContain('--ignore-unknown');
+    expect(check).not.toContain('--write');
+  });
+
+  it("keeps a check off the repair's cache: it names another place, and asks for no cache", () => {
+    const repairCache = 'node_modules/.cache/prettier/.prettier-cache';
+    expect(check).toContain('--cache-location');
+    expect(check).not.toContain(repairCache);
+    expect(check).not.toContain('--cache');
+  });
+
+  it('leaves the repair on the default cache, which prettier mends when it is damaged', () => {
+    expect(repair).toContain('--cache');
+    expect(repair).not.toContain('--cache-location');
+  });
+});
+
 describe('trackedCheckFiles', () => {
   it('drops tracked paths gone from the working tree and symbolic links, keeping order', () => {
     expect(

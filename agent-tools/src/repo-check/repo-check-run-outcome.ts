@@ -17,6 +17,14 @@ export function combinedExitCode(statuses: readonly number[]): number {
   return statuses.find((status) => status !== 0) ?? 0;
 }
 
+/**
+ * The exit code of a run that has ended. The system gives a killed run no exit
+ * status, and a run that never finished has proved nothing, so it failed.
+ */
+export function exitCodeOfEnd(end: { readonly status: number | null }): number {
+  return end.status ?? 1;
+}
+
 /** The files a planned run is given: every argument after the first `--`. */
 export function filesOfRun(args: readonly string[]): readonly string[] {
   return args.slice(args.indexOf('--') + 1);

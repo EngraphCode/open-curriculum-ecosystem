@@ -80,12 +80,26 @@ const CHECKS_AT_ONCE = 4;
  */
 const REPAIRS_AT_ONCE = 1;
 
+/** Where a tracked gate's own lines go: what failed or was refused, and what it did. */
+export interface GateLines {
+  readonly failure: (line: string) => void;
+  readonly summary: (line: string) => void;
+}
+
+const terminalLines: GateLines = { failure: writeErrorLine, summary: writeLine };
+
+/** What a tracked gate reaches the world through. */
+interface GateEdge {
+  readonly runtime: RepoCheckRuntime;
+  readonly lines: GateLines;
+}
+
 /** One run's exit status; a run that throws says why, and counts as failed. */
-async function statusOf(runtime: RepoCheckRuntime, args: readonly string[]): Promise<number> {
+async function statusOf({ runtime, lines }: GateEdge, args: readonly string[]): Promise<number> {
   try {
     return await runtime.runInherited('pnpm', args);
   } catch (error: unknown) {
-    writeErrorLine(`pnpm: ${error instanceof Error ? error.message : String(error)}`);
+    lines.failure(`pnpm: ${error instanceof Error ? error.message : String(error)}`);
     return 1;
   }
 }
@@ -100,14 +114,14 @@ async function statusOf(runtime: RepoCheckRuntime, args: readonly string[]): Pro
  */
 async function runUpTo(
   atOnce: number,
-  runtime: RepoCheckRuntime,
+  edge: GateEdge,
   runs: readonly (readonly string[])[],
 ): Promise<readonly number[]> {
   const statuses: number[] = [];
   const waiting = runs.entries();
   const lane = async (): Promise<void> => {
     for (const [index, args] of waiting) {
-      statuses[index] = await statusOf(runtime, args);
+      statuses[index] = await statusOf(edge, args);
     }
   };
   await Promise.all(Array.from({ length: atOnce }, lane));
@@ -146,31 +160,32 @@ function planUnlessLost(lost: readonly string[], plan: () => GatePlan): GatePlan
 
 /** Read the tracked tree, plan the gate's runs over it, and run them. */
 async function runTrackedGate(
-  runtime: RepoCheckRuntime,
+  edge: GateEdge,
   label: string,
   atOnce: number,
   plan: (reading: TrackedTreeReading) => GatePlan,
 ): Promise<number> {
+  const { runtime, lines } = edge;
   const reading = readTrackedTreeResult(runtime);
   if (!reading.ok) {
-    writeErrorLine(`repo-check ${label}: ${reading.error}; the gate checked nothing.`);
+    lines.failure(`repo-check ${label}: ${reading.error}; the gate checked nothing.`);
     return 1;
   }
   const runs = plan(reading.value);
   if (!runs.ok) {
-    writeErrorLine(`repo-check ${label}: ${runs.error}`);
+    lines.failure(`repo-check ${label}: ${runs.error}`);
     return 1;
   }
   if (runs.value.length === 0) {
-    writeLine(`repo-check ${label}: no files`);
+    lines.summary(`repo-check ${label}: no files`);
     return 0;
   }
-  const statuses = await runUpTo(atOnce, runtime, runs.value);
+  const statuses = await runUpTo(atOnce, edge, runs.value);
   failedRunLines(runs.value, statuses).forEach((line) => {
-    writeErrorLine(`repo-check ${label}: ${line}`);
+    lines.failure(`repo-check ${label}: ${line}`);
   });
   const given = runs.value.reduce((sum, args) => sum + filesOfRun(args).length, 0);
-  writeLine(`repo-check ${label}: gave ${given} files to ${runs.value.length} runs`);
+  lines.summary(`repo-check ${label}: gave ${given} files to ${runs.value.length} runs`);
   return combinedExitCode(statuses);
 }
 
@@ -179,9 +194,10 @@ export async function runPrettierTracked(
   mode: PrettierMode,
   runtime: RepoCheckRuntime = defaultRuntime,
   platform: NodeJS.Platform = process.platform,
+  lines: GateLines = terminalLines,
 ): Promise<number> {
   const atOnce = mode === 'check' ? CHECKS_AT_ONCE : REPAIRS_AT_ONCE;
-  return runTrackedGate(runtime, 'prettier-tracked', atOnce, (reading) => {
+  return runTrackedGate({ runtime, lines }, 'prettier-tracked', atOnce, (reading) => {
     const runs = (): GatePlan => ok(trackedPrettierRuns(mode, reading, argvBudgetBytes(platform)));
     return mode === 'check' ? planUnlessLost(unstagedLoss(reading), runs) : runs();
   });
@@ -195,9 +211,10 @@ export async function runMarkdownlintTracked(
   mode: MarkdownlintMode,
   runtime: RepoCheckRuntime = defaultRuntime,
   platform: NodeJS.Platform = process.platform,
+  lines: GateLines = terminalLines,
 ): Promise<number> {
   const atOnce = mode === 'check' ? CHECKS_AT_ONCE : REPAIRS_AT_ONCE;
-  return runTrackedGate(runtime, 'markdownlint-tracked', atOnce, (reading) => {
+  return runTrackedGate({ runtime, lines }, 'markdownlint-tracked', atOnce, (reading) => {
     const runs = (): GatePlan => {
       const globbed = globSignificantPaths(markdownOnly(trackedCheckFiles(reading)));
       return globbed.length > 0

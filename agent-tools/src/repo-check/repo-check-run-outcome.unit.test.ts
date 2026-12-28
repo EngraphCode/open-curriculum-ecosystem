@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { markdownlintArgs, prettierArgs } from './repo-check-files.js';
-import { combinedExitCode, failedRunLines } from './repo-check-run-outcome.js';
+import { combinedExitCode, exitCodeOfEnd, failedRunLines } from './repo-check-run-outcome.js';
 
 describe('failedRunLines', () => {
   it('names each failed run by its place, its exit status and its first and last file', () => {
@@ -18,6 +18,17 @@ describe('failedRunLines', () => {
 
   it('names none when every run passed', () => {
     expect(failedRunLines([markdownlintArgs('check', ['a.md'])], [0])).toStrictEqual([]);
+  });
+});
+
+describe('exitCodeOfEnd', () => {
+  it('counts a run that was killed as failed', () => {
+    expect(exitCodeOfEnd({ status: null })).toBe(1);
+  });
+
+  it('keeps the exit status of a run that ended by itself', () => {
+    expect(exitCodeOfEnd({ status: 0 })).toBe(0);
+    expect(exitCodeOfEnd({ status: 2 })).toBe(2);
   });
 });
 

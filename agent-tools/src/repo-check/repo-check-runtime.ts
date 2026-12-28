@@ -12,6 +12,7 @@ import { writeErrorLine } from '../core/terminal-output.js';
 import { childEnvironment } from '../spawn/child-environment.js';
 import { signalProcessGroup, type SignalOutcome } from '../spawn/process-group.js';
 
+import { exitCodeOfEnd } from './repo-check-run-outcome.js';
 import type { RepoCheckRuntime } from './repo-check-types.js';
 
 /** How an inherited-stdio child ended: an exit status, or the signal that killed it. */
@@ -89,7 +90,7 @@ async function runInheritedProcess(command: string, args: readonly string[]): Pr
   if (end.signal !== null) {
     writeErrorLine(`${command}: killed by ${end.signal}`);
   }
-  return end.status ?? 1;
+  return exitCodeOfEnd(end);
 }
 
 function runCapturedProcess(command: string, args: readonly string[]): SpawnSyncReturns<string> {
