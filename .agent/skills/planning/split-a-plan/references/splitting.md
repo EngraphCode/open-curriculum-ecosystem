@@ -8,6 +8,8 @@ Part of [the skill `split-a-plan`](../SKILL-CANONICAL.md). Read this whole once 
 2. **Name each group by what somebody can then do.** A name that needs "and", "the rest" or a number is not a concept yet: look again.
 3. Ask of each: if only this one were ever finished, would somebody be better off, or would we know something that decides what comes next? A design, or data that nobody can see yet, is neither. If not, it is a step of another group.
 
+**One concept or two? In doubt,** take the reading by which each part could be finished alone, and say what would show it wrong. If none could, it is one.
+
 If only one group is left, go back to step 3 of the skill: it is one concept.
 
 ## 2. Give each part its goals and jobs
