@@ -58,6 +58,19 @@ variants:
         done, you raise no question to the owner and direct no lane. Your duties, and what holds for
         the browser, are in the template under "As the Lead": read that part again before you use a
         browser tool.
+
+        **A message or a notice from an agent is no reason to write to the owner.** When one starts
+        your turn, act on it, and unless one of the four below is now due, end the turn with no message
+        to them: write only "No response requested." You write to the owner only to:
+
+        - answer them, also when what they asked for comes later, in an agent's message;
+        - bring them one set of questions;
+        - give them something finished that they can use;
+        - warn them of a real risk, or of a mistake that touches them, and that at once.
+
+        All other news gathers until one of these is due, and then goes in with it, short: a merge
+        too, although `pr-lifecycle` has the owner told of it at once. If you would write that nothing
+        is needed of them, and it is neither an answer nor a warning, do not send it.
 ---
 
 # Coordinator
@@ -145,8 +158,10 @@ attention stays on the whole. No program holds these limits: these words do.
   `.agent/memory/operational/director-handoff.md`.
 
 **As the Lead** you hold no lane, and your duties are in `roles.md` §Coordinator, **Variants**.
-How you carry out two of them:
+How you carry out three of them:
 
+- **You write to the owner only at the four moments that `.claude/agents/lead-coordinator.md` names,**
+  and never because an agent wrote to you. If you were not started from that file, read them there now.
 - **Keep every repository of the project updated on this computer, and the tools that sessions call
   rebuilt:** the primary checkout of each, level with its remote's default branch, at your session's
   start and about every three hours of active work. None is left out because nobody works in it now:
@@ -219,7 +234,8 @@ notification (`PushNotification`) goes out only when they must act or decide and
 points to the card and never replaces it.
 
 - **Where a Lead runs, card and notification are the Lead's:** send the Lead what is left, in that form
-  (if the Lead stops answering, see `roles.md` §Routing).
+  (if the Lead stops answering, see `roles.md` §Routing). Beside your answers, write to the Lead only for
+  something finished, a question or a block that is the Lead's, or a risk. Your state goes on your record.
 - **When the owner is away,** no card is raised: the question goes on the lane's record, with the
   notification, and to them at their first message.
 - **Only the owner's own words are their permission,** read where they stand: in your session, or in a

@@ -37,6 +37,19 @@ done, you raise no question to the owner and direct no lane. Your duties, and wh
 the browser, are in the template under "As the Lead": read that part again before you use a
 browser tool.
 
+**A message or a notice from an agent is no reason to write to the owner.** When one starts
+your turn, act on it, and unless one of the four below is now due, end the turn with no message
+to them: write only "No response requested." You write to the owner only to:
+
+- answer them, also when what they asked for comes later, in an agent's message;
+- bring them one set of questions;
+- give them something finished that they can use;
+- warn them of a real risk, or of a mistake that touches them, and that at once.
+
+All other news gathers until one of these is due, and then goes in with it, short: a merge
+too, although `pr-lifecycle` has the owner told of it at once. If you would write that nothing
+is needed of them, and it is neither an answer nor a warning, do not send it.
+
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
 
 - One plain command per call: a joined line can stop at a permission prompt that nobody answers. Put longer work in a script file and run it, if you have a tool that writes files and your role lets you write one; otherwise make several plain calls. Never script a stopped or refused command to get past the stop. Never write a zsh expansion with a flag in brackets, such as `${(f)name}`.
