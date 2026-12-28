@@ -4,7 +4,7 @@
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.
-# Where a card falls short, take its file out, and write a better card with an `id` of its own.
+# Where a card falls short, take its file out, and write a better card with an `id` of its own. The file lies in the folder `job-cards`, its front matter has at most 5,000 characters, and the page below that at most 60 lines and 4,000 characters.
 id: new
 type: JobCard
 # The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
@@ -46,11 +46,11 @@ advisory:
 # `estimate_minutes` is one whole number from 1 to 2, without quotes. A longer job is split into more cards.
 estimate_minutes:
 # A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed. A job card names files only, and says `writes: []` where it changes none.
-# A job card has `writes`: each file that it changes, as the repository, `/` and the path from there. A card that changes no file says `writes: []`.
+# A job card has `writes`: each file that it changes, as the repository, `/` and the path from there. A card that changes no file says `writes: []`. Where the card `serves` a work plan, each file lies within the `writes` of that plan, and no other card of the plan changes it.
 # Such as `- open-curriculum-ecosystem/docs/guide.md`.
 writes:
   -
-# What the card asks for, step by step.
+# What the card asks for, step by step. Each path between backticks in the words of a step is written and named in the card as a path in a `command` is.
 # A job card has `steps`, and exactly one of them has `recognises`. A list of steps with nothing to recognise is a script: write the script. Where two things have to be recognised, write two cards.
 steps:
   - id: new
@@ -63,26 +63,26 @@ steps:
     # What is done in the step.
     # A step has one `action`: what is done.
     action:
-    # What the agent has to recognise in the step, and that no program could.
+    # What the agent has to recognise in the step, and that no program could. Give one made-up example of each mark that a thing can get, close to the border and not among the things, so that two runners mark the border alike.
     # A step has one `recognises` at most: what the agent has to recognise, and no program could.
     # Such as `A sentence that speaks of tests, in whatever words.`.
     recognises:
     # The greatest number of things that the agent goes through in the step that recognises something, chosen by whoever writes the card. Where there are more, the run stops before one is judged.
-    # The step with `recognises` has one `at_most`, a whole number from 1, without quotes: the greatest number of things that it goes through. No other step has it. Count the things before you choose it.
+    # The step with `recognises` has one `at_most`, a whole number from 1, without quotes: the greatest number of things that it goes through. No other step has it. Count the things before you choose it. Choose a number well above the count, since it is there to stop a run that meets far more than was planned for, and not to test the count.
     # Such as `40`.
     at_most:
     # The program that does the exact part of the step, as its repository and its path from there. The step's `command` runs it.
     # A step has one `script` at most: the repository, `/` and the path of the program from there.
     # Such as `open-curriculum-ecosystem/agent-tools/src/bin/plans.ts`.
     script:
-    # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one. On a job card each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`.
+    # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one. On a job card each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. Each file in the `writes` of a job card, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes.
     # A step has one `command` at most: the whole line, as it is typed at the root of the card's own repository, with no `cd`. A step with a `script` has one, which runs that script.
     # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
     command:
     # The state that the step leaves, named in advance.
     # A step has one `expected`: the state that it leaves.
     expected:
-    # What comes back from the step, for the calling agent to look at.
+    # What comes back from the step, for the calling agent to look at. Give its exact form: what stands in it, in which order, and what is left out.
     # A step has one `evidence`: what comes back from it.
     evidence:
 # What is true once the plan is complete.
@@ -104,14 +104,14 @@ criteria:
         # `observation`: An agent looks, and judges what it sees by the criterion.
         # `human judgement`: Only the human engineer can decide it.
         kind:
-        # What will be seen if the criterion is met, said before the work begins.
+        # What will be seen if the criterion is met, said before the work begins. It is something about what the work made, and not only that a program ran.
         # A proof has one `shows`: what will be seen if the criterion is met.
         shows:
         # The file that makes the proof when it is run, as its repository and its path from there: the test, the configuration of the linter, or the program.
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
-        # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one. On a job card each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`.
+        # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one. On a job card each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. Each file in the `writes` of a job card, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes.
         # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`. On a job card each proof has one, and needs no `runs`.
         # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
         command:

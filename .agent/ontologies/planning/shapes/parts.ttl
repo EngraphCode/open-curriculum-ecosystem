@@ -355,7 +355,7 @@ rule:step-at-most a sh:NodeShape ;
       [ sh:path plan:atMost ; sh:maxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "The step with `recognises` has one `at_most`, a whole number from 1, without quotes: the greatest number of things that it goes through. No other step has it. Count the things before you choose it." .
+  sh:message "The step with `recognises` has one `at_most`, a whole number from 1, without quotes: the greatest number of things that it goes through. No other step has it. Count the things before you choose it. Choose a number well above the count, since it is there to stop a run that meets far more than was planned for, and not to test the count." .
 
 rule:step-script a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa64-7f23-af12-6f83a3ae509e" ;

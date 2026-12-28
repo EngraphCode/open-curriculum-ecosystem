@@ -92,7 +92,7 @@ rule:job-card-writes a sh:NodeShape ;
     [ sh:path plan:leftEmpty ; sh:hasValue "writes" ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "A job card has `writes`: each file that it changes, as the repository, `/` and the path from there. A card that changes no file says `writes: []`." .
+  sh:message "A job card has `writes`: each file that it changes, as the repository, `/` and the path from there. A card that changes no file says `writes: []`. Where the card `serves` a work plan, each file lies within the `writes` of that plan, and no other card of the plan changes it." .
 
 rule:job-card-steps a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5d-78fb-b261-facd030b2842" ;

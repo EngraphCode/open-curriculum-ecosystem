@@ -92,7 +92,7 @@ plan:JobCard a owl:Class ;
   plan:maxLines 60 ;
   plan:maxCharacters 4000 ;
   plan:maxFrontMatter 5000 ;
-  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own."@en .
+  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own. The file lies in the folder `job-cards`, its front matter has at most 5,000 characters, and the page below that at most 60 lines and 4,000 characters."@en .
 
 # ---------------- what a plan holds
 
@@ -657,7 +657,7 @@ plan:hasPullRequest a owl:ObjectProperty ;
 plan:hasStep a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b98-7679-a1c8-f1e84dcdc12f" ;
   rdfs:label "steps"@en ;
-  skos:definition "What the card asks for, step by step."@en ;
+  skos:definition "What the card asks for, step by step. Each path between backticks in the words of a step is written and named in the card as a path in a `command` is."@en ;
   rdfs:domain plan:JobCard ;
   rdfs:range plan:Step ;
   rdfs:subPropertyOf plan:holds .
@@ -928,7 +928,7 @@ plan:text a owl:DatatypeProperty ;
 plan:shows a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7e89-8a0c-548c35967f77" ;
   rdfs:label "shows"@en ;
-  skos:definition "What will be seen if the criterion is met, said before the work begins."@en ;
+  skos:definition "What will be seen if the criterion is met, said before the work begins. It is something about what the work made, and not only that a program ran."@en ;
   rdfs:domain plan:Proof ;
   rdfs:range xsd:string .
 
@@ -1007,14 +1007,14 @@ plan:expected a owl:DatatypeProperty ;
 plan:evidence a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9d-733b-92d9-f39e70c447ed" ;
   rdfs:label "evidence"@en ;
-  skos:definition "What comes back from the step, for the calling agent to look at."@en ;
+  skos:definition "What comes back from the step, for the calling agent to look at. Give its exact form: what stands in it, in which order, and what is left out."@en ;
   rdfs:domain plan:Step ;
   rdfs:range xsd:string .
 
 plan:recognises a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9d-726a-91b9-e65abf98c2e2" ;
   rdfs:label "recognises"@en ;
-  skos:definition "What the agent has to recognise in the step, and that no program could."@en ;
+  skos:definition "What the agent has to recognise in the step, and that no program could. Give one made-up example of each mark that a thing can get, close to the border and not among the things, so that two runners mark the border alike."@en ;
   rdfs:domain plan:Step ;
   rdfs:range xsd:string ;
   skos:example "A sentence that speaks of tests, in whatever words." .
@@ -1038,7 +1038,7 @@ plan:script a owl:DatatypeProperty ;
 plan:command a owl:DatatypeProperty ;
   dcterms:identifier "01a2b2c5-d84f-7fbd-8a07-4bebcde8f728" ;
   rdfs:label "command"@en ;
-  skos:definition "The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one. On a job card each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`."@en ;
+  skos:definition "The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one. On a job card each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. Each file in the `writes` of a job card, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Step plan:Proof ) ] ;
   rdfs:range xsd:string ;
   skos:example "node scripts/count-pairs.mjs notes/pairs.md" .
