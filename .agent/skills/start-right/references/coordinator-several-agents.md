@@ -42,12 +42,12 @@ session that starts them. First go through "Start a Fleet" in
 
 ## When you read and join what they found
 
-- **Critically assess every result AND its cited sources first-hand,** a workflow's report included. A
-  mistake arrives in the same sure voice as a finding, and mistakes are common. Read the sources before a
-  report shapes your view, and open each figure, place and state again before it enters a record or a
-  message; mark what you could not open as not verified. An agent's correction of your own finding is
-  checked too. Take a reviewer's findings to the live files, the weightiest first, and look for what the
-  reviewer could not see.
+- **Check their work and claims yourself.** A mistake arrives in the same sure voice as a finding, and
+  mistakes are common. Read the sources that matter before a report shapes your view, and open each
+  figure, place and state again before it enters a record or a message; mark the rest as not verified. An
+  agent's correction of your own finding is checked too. Of a reviewer's findings, take the weightiest to
+  the live files, and look for what the reviewer could not see. Critically assess every result of a
+  workflow AND its cited sources first-hand.
 - **Where cheaper agents read and one top-tier agent writes,** the writer opens the source of every claim
   that it writes. What it cannot open is not written, and nothing cites the notes.
 - **After a wide search by the top tier,** send a few cheaper agents at what it did not find, aimed by its

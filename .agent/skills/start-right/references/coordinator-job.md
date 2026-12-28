@@ -6,9 +6,9 @@ your first brief. It holds for any session that starts an agent.
 ## Who gets it
 
 First check the live claims and the open pull requests. Before you send an agent more work, verify its
-current state right then, by its claim's freshness (`claims active-agents`, in `coordinator-seat.md`),
-not the state from minutes prior. Send none to one that was told to close or whose context is high, but
-to a fresh one: starting such a session again does not refresh it.
+current state right then, by its claim's freshness (`claims active-agents`, in `coordinator-seat.md`)
+and its messages, not the state from minutes prior. Send none to one that was told to close or whose
+context is high, but to a fresh one: starting such a session again does not refresh it.
 
 - `implementer`: volume work, such as long reading, mending files and records not yours, commits,
   pushes, pull requests and gates.
