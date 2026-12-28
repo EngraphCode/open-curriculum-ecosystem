@@ -106,13 +106,15 @@ describe('comms sends a message whatever its words', () => {
         '--created-at',
         NOW,
         '--title',
-        'coordination',
+        'the parked lane',
         '--body',
         body,
       ]);
 
       expect(result).toMatchObject(SENT);
-      expect(events).toContainEqual(expect.objectContaining({ event_id: 'sent-1', body }));
+      expect(events).toContainEqual(
+        expect.objectContaining({ event_id: 'sent-1', title: 'the parked lane', body }),
+      );
     },
   );
 
@@ -153,7 +155,7 @@ describe('comms sends a message whatever its words', () => {
       '--kind',
       'ack',
       '--body',
-      'thank you, understood',
+      'understood, the lane stays parked',
     ]);
 
     expect(result).toMatchObject(SENT);
@@ -161,7 +163,7 @@ describe('comms sends a message whatever its words', () => {
       expect.objectContaining({
         event_id: 'sent-1',
         subject: 're: the lane is parked',
-        body: 'thank you, understood',
+        body: 'understood, the lane stays parked',
       }),
     );
   });

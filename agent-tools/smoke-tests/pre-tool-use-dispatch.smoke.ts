@@ -31,7 +31,8 @@ import { hermeticGitEnv } from './hermetic-git-env';
  * answers, so no file is touched.
  *
  * It asks a main session's write of "parked" into a plan of this checkout, which the list in the
- * real policy refuses, so that a list which lost those words is seen here.
+ * real policy refuses, so that a list which lost those words is seen here. The name "Sparking",
+ * which only holds such a word, passes.
  *
  * Last, it asks about `gh` writes in a checkout made for it, whose own list closes a made-up
  * repository: refused there, passed anywhere else, and passed with a note once the list is malformed.
@@ -102,17 +103,15 @@ for (const [act, payload] of [
     );
   }
 }
-const deferral = await ask(
+const planWrite = (content: string): string =>
   JSON.stringify({
     cwd: repoRoot,
     tool_name: 'Write',
-    tool_input: {
-      file_path: resolve(repoRoot, '.agent/plans/smoke.plan.md'),
-      content: 'This item is parked.\n',
-    },
+    tool_input: { file_path: resolve(repoRoot, '.agent/plans/smoke.plan.md'), content },
     agent_type: 'smoke',
-  }),
-);
+  });
+await expectPass('a name that holds a listed word', planWrite('Sparking Magma joins the lane.\n'));
+const deferral = await ask(planWrite('This item is parked.\n'));
 if (
   !deferral.stdout.includes('"permissionDecision":"deny"') ||
   !deferral.stdout.includes('indefinite-deferral')
@@ -230,5 +229,5 @@ if (!judged.stdout.includes('"permissionDecision":"deny"')) {
   fail(`pre-tool-use-dispatch smoke expected the other entries to refuse, got:\n${judged.stdout}`);
 }
 process.stdout.write(
-  'pre-tool-use-dispatch smoke OK: twenty passes and thirteen refusals, exit 0\n',
+  'pre-tool-use-dispatch smoke OK: twenty-one passes and thirteen refusals, exit 0\n',
 );
