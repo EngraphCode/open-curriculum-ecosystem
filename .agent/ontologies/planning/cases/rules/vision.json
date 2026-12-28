@@ -379,6 +379,90 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": [
+            "another/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "repository": "another"
+            },
+            {
+              "copy": "example/planning-vision.md",
+              "to": "another/planning-vision.md"
+            },
+            {
+              "listOf": "example",
+              "readWith": [
+                "example",
+                "another"
+              ]
+            },
+            {
+              "listOf": "another",
+              "readWith": [
+                "another",
+                "example"
+              ]
+            },
+            {
+              "in": "another/planning-vision.md",
+              "from": "## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+              "to": ""
+            },
+            {
+              "in": "example/planning-vision.md",
+              "from": "\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-gain at another/planning-vision.md",
+            "plan-impact at example/planning-vision.md"
+          ]
+        },
+        {
+          "at": [
+            "another/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "repository": "another"
+            },
+            {
+              "copy": "example/planning-vision.md",
+              "to": "another/planning-vision.md"
+            },
+            {
+              "listOf": "example",
+              "readWith": [
+                "example",
+                "another"
+              ]
+            },
+            {
+              "listOf": "another",
+              "readWith": [
+                "another",
+                "example"
+              ]
+            },
+            {
+              "in": "another/planning-vision.md",
+              "from": "## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+              "to": ""
+            },
+            {
+              "in": "example/planning-vision.md",
+              "from": "## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-gain at another/planning-vision.md",
+            "vision-section-why at example/planning-vision.md"
+          ]
         }
       ],
       "twins": [

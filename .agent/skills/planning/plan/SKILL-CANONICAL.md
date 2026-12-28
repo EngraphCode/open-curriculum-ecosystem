@@ -33,7 +33,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 - **New to the framework?** Read the first part of [the planning ontology](references/planning-ontology.md).
 - **Running a plan?** Read [the page on it](references/running-a-plan.md).
 - **In another repository,** read its own rules first, in its `AGENTS.md` or `CLAUDE.md`: they say whether and how you may write there.
-- **Changing a term, a field, a limit, a check, a message or a template of the planning framework itself?** Plan it like any other work, by [its own page](references/changing-the-framework.md). What the owner set or agreed changes only on the owner's word. For a fault that you find there, read [its first part](references/changing-the-framework.md#a-fault-that-you-find).
+- **Changing a term, a field, a limit, a check, a message or a template of the planning framework itself?** Plan it like any other work, by [its own page](references/changing-the-framework.md). What the owner set or agreed changes only on the owner's word. For a fault you find there, read [its first part](references/changing-the-framework.md#a-fault-that-you-find).
 
 ## Workflow
 

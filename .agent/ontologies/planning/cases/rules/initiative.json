@@ -764,6 +764,68 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": [
+            "example/initiatives/lending.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/initiatives/borrowing.md",
+              "to": "example/initiatives/lending.md",
+              "title": "Neighbours lend what they own"
+            },
+            {
+              "in": "example/initiatives/lending.md",
+              "from": "priority: 1\n",
+              "to": "priority: 2\n"
+            },
+            {
+              "in": "example/initiatives/lending.md",
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Impact\n\nNeighbours look in the library before they look in a shop.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-gain at example/initiatives/lending.md",
+            "plan-impact at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/lending.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/initiatives/borrowing.md",
+              "to": "example/initiatives/lending.md",
+              "title": "Neighbours lend what they own"
+            },
+            {
+              "in": "example/initiatives/lending.md",
+              "from": "priority: 1\n",
+              "to": "priority: 2\n"
+            },
+            {
+              "in": "example/initiatives/lending.md",
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-gain at example/initiatives/lending.md",
+            "initiative-section-why at example/initiatives/borrowing.md"
+          ]
         }
       ],
       "twins": [

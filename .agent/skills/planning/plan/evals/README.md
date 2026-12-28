@@ -765,6 +765,7 @@ No answer was cut off, the skill was opened in all eight, and the judge passed e
 - **97, by the five, in two runs of three, on a strict reading.** The first run ends "and fewer trips to the desk are made for nothing", and the second "and fewer jobs at home are left undone because a loan was wasted". Each is drawn from the one Sunday that the person told of.
   Neither is in the prompt or the files as a gain, and neither plan, nor its reply, says that it is the writer's own. The rule calls that wrong. The run on the earlier text had such a line too, "fewer weekend jobs are left undone", and
   is wrong by the same measure. So the fault was there before the new words.
+  By the same strict reading the third run is a close call, though it stands as right: its "Impact" says "Fewer machines come back on Monday with the job at home still not done". The plans above name the machines that come back unused, and nobody told of the job.
 
 **Noted, and not judged:**
 
@@ -840,6 +841,14 @@ So the fault for which the words were changed, an unmarked gain, came in none of
 - Whether a reason is marked as reliably as a gain. Here one of the three marked it.
 - Whether the mark is made in a work plan, a card or the levels above, or on another model. Only a delivery plan was asked for.
 - How often the fault still comes. Three runs are few, and the answers were read by one session, which wrote this rule and knew which text it read. Nobody read them blind.
+
+#### What the Coordinator decided after these three runs
+
+The Coordinator decided this on 28 December 2026, and not the owner:
+
+- **Two right of three is not what the rule asked, so the words change.** Under "Why" the templates now say first, and not last, that the writer's own reading is marked, and that one event that was told of is one event.
+  The skill's example of a mark is now a reason from another field, "Our own reading: patients miss their appointments because the letter reaches them too late.", so that it no longer gives this case its answer.
+- **Case 97 then runs three times more,** by the same rule. Those runs have not been made yet.
 
 ## Cases 99 and 100: work thinner than what was asked, and a fault that no work has met
 
