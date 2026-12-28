@@ -226,7 +226,7 @@ are defined in `agent-tools/src/merge-bot/token-scopes.ts`:
 | `pull-request-merge`   | `pull_requests: write`, `contents: write`                     | the merge act (what `merge-bot merge` mints itself); in another repository, `merge-bot gh -- pr merge`, `merge-bot gh -- pr create` and `merge-bot gh -- pr ready`                     |
 | `code-scanning-alerts` | `security_events: read`                                       | reading code-scanning alerts                                                  |
 | `workflow-dispatch`    | `actions: write`                                              | dispatching a workflow; re-running a failed job                               |
-| `issue-work`           | `issues: write`                                               | opening, labelling and closing an issue ([the commands](#on-an-issue))        |
+| `issue-work`           | `issues: write`                                               | opening, commenting on, labelling and closing an issue ([the commands](#on-an-issue)) |
 | `branch-retire`        | `contents: write`                                             | deleting a merged branch ref (what `merge-bot retire` mints itself)           |
 | `branch-read`          | `contents: read`                                              | reading a repository's default branch and a branch ref; no write of any kind  |
 
@@ -484,9 +484,9 @@ Afterwards the timeline shows who acted.
 
 ### On an issue
 
-An agent opens, labels and closes an issue as the bot. The scope is `issue-work`, `issues: write` alone, for the one
-repository that you name, where the bot must be installed. These four lines come first, in the same call as the act. They
-keep the token in a variable, prove that it is the bot's, and never print it:
+An agent opens, comments on, labels and closes an issue as the bot. The scope is `issue-work`, `issues: write` alone, for
+the one repository that you name, where the bot must be installed. These four lines come first, in the same call as the
+act. They keep the token in a variable, prove that it is the bot's, and never print it:
 
 ```bash
 token=$(pnpm --silent agent-tools merge-bot mint-token --scope issue-work --repo <owner>/<name>) || exit 1
@@ -504,21 +504,29 @@ Then one of these. Give `labels[]` once for each label.
   GH_TOKEN="$token" gh api -X POST repos/<owner>/<name>/issues -f title='<title>' -F body=@<path> -f 'labels[]=<label>' --jq .number
   ```
 
+- **Comment on an issue.** The file's text is sent word for word, and ends as [every post of the bot's](#on-a-pull-request)
+  does. It prints the new comment's address:
+
+  ```bash
+  GH_TOKEN="$token" gh api -X POST repos/<owner>/<name>/issues/<n>/comments -F body=@<path> --jq .html_url
+  ```
+
 - **Add labels** to an issue that is there. Those that it has stay. It prints all that it now has:
 
   ```bash
   GH_TOKEN="$token" gh api -X POST repos/<owner>/<name>/issues/<n>/labels -f 'labels[]=<label>' --jq '.[].name'
   ```
 
-- **Close an issue** that has been dealt with, or with `state_reason=not_planned` one that will not be done. It prints
-  `closed`:
+- **Close an issue** that has been dealt with, or with `state_reason=not_planned` one that will not be done. Comment first, as
+  above, in one or two plain sentences: what became of it, and where to see it. The close prints `closed`:
 
   ```bash
   GH_TOKEN="$token" gh api -X PATCH repos/<owner>/<name>/issues/<n> -f state=closed -f state_reason=completed --jq .state
   ```
 
-**Before the act,** read the issue that you name, with the last command below: a pull request takes its number from the
-same sequence, and has its own commands, so go on only where `is_pull_request` is `false`. Read the repository's labels too. GitHub's pages on issues and labels, read on 2026-12-27, do not say what happens
+**Before the act,** read the issue that you name, with the first command under **After it** below: a pull request
+takes its number from the same sequence, and has its own commands, so go on only where `is_pull_request` is `false`.
+Read the repository's labels too. GitHub's pages on issues and labels, read on 2026-12-27, do not say what happens
 to a label that does not exist yet, so it is not known here: use only those that this lists.
 
 ```bash
@@ -530,6 +538,12 @@ drops them in silence from a new issue whose opener may not set them.
 
 ```bash
 gh api repos/<owner>/<name>/issues/<n> --jq '{is_pull_request: (.pull_request != null), title, body, labels: [.labels[].name], opened_by: .user.login, state, state_reason, closed_by: .closed_by.login}'
+```
+
+After a comment, read the issue's comments too:
+
+```bash
+gh api --paginate repos/<owner>/<name>/issues/<n>/comments --jq '.[] | {by: .user.login, body, html_url}'
 ```
 
 ### On a pull request

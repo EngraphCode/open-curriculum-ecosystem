@@ -2,7 +2,7 @@
 title: 'Strategy — How we align with Oak, and the streams as a system'
 type: strategy
 status: active
-last_updated: 2026-09-03
+last_updated: 2026-12-27
 governed_by:
   - docs/strategy/README.md
 ---
@@ -38,8 +38,8 @@ here.
 **The four pillars are constraints we honour** (our derivation of what each asks of us, in
 our own words):
 
-- **Independent** — we ground in Oak's evidence-informed, independently-created curriculum,
-  and we're transparent about how the work is produced.
+- **Independent** — we ground in Oak's independently created curriculum, and we're
+  transparent about how the work is produced.
 - **Optional** — we inform the teacher's choice and never lock them in; choosing something
   other than Oak is a first-class outcome our products respect.
 - **Adaptable** — what we surface is built to be adapted to a teacher's context, not

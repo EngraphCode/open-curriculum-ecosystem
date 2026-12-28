@@ -135,16 +135,11 @@ export function argvChunks(
 }
 
 /**
- * One exit status for a gate that ran its tool several times: the first
- * failure, so every chunk's findings are shown and the gate still fails.
- *
- * @param statuses - Each run's exit status, in run order.
- * @returns 0 when every run passed or none ran; otherwise the first non-zero
- *   status.
+ * The cache place that a check names, where nothing ever writes. With none named, a
+ * check deletes the repair's cache, and all but one of several side by side find it
+ * gone and stop. With the repair's own named, a damaged cache stops the check.
  */
-export function combinedExitCode(statuses: readonly number[]): number {
-  return statuses.find((status) => status !== 0) ?? 0;
-}
+const CACHE_PLACE_NEVER_WRITTEN = 'node_modules/.cache/repo-check/prettier-check-never-writes-this';
 
 /** Prettier runs read-only (`check`) or as the repair (`write`). */
 export type PrettierMode = 'check' | 'write';
@@ -156,15 +151,20 @@ export type PrettierMode = 'check' | 'write';
  * still a file. `--ignore-unknown` is load-bearing: the tracked universe carries every file
  * type the repository holds, and prettier must skip what it has no parser for
  * rather than fail. `.prettierignore` still applies to explicitly named
- * paths, so ownership exclusions hold. The write mode keeps prettier's cache;
- * a check never reads one, so a proof of the tree is never a proof of a cache.
+ * paths, so ownership exclusions hold. The write mode keeps its cache in prettier's default place,
+ * where prettier replaces a damaged one; a check neither reads nor deletes it, so a proof of the
+ * tree is never a proof of a cache. A check prints its warnings alone: on a terminal prettier
+ * otherwise shows each file's name and wipes it, and would wipe another run's findings.
  *
  * @param mode - Read-only check or the repair.
  * @param files - Repo-relative paths to format.
  * @returns Arguments for `pnpm`.
  */
 export function prettierArgs(mode: PrettierMode, files: readonly string[]): readonly string[] {
-  const modeArgs = mode === 'check' ? ['--check'] : ['--write', '--cache'];
+  const modeArgs =
+    mode === 'check'
+      ? ['--check', '--log-level', 'warn', '--cache-location', CACHE_PLACE_NEVER_WRITTEN]
+      : ['--write', '--cache'];
   return ['exec', 'prettier', ...modeArgs, '--ignore-unknown', '--', ...files];
 }
 

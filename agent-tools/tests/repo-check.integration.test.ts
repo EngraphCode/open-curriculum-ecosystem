@@ -78,6 +78,17 @@ function gateRuntime(input: {
   };
 }
 
+/** What one Prettier run was asked to do: the tool, whether it only checks, and its files. */
+function prettierRun({ command, args }: CommandCall) {
+  const end = args.indexOf('--');
+  const options = args.slice(0, end);
+  return {
+    tool: [command, ...options.slice(0, 2)],
+    readOnly: options.includes('--check') && !options.includes('--write'),
+    files: args.slice(end + 1),
+  };
+}
+
 /** A fake runtime answering every captured run with the given result and every inherited run with exit 0. */
 function knipRuntime(input: {
   readonly status: number | null;
@@ -130,18 +141,11 @@ describe('repo-check staged scanners', () => {
         args: ['ls-files', '--cached', '-s', '-z'],
       },
     ]);
-    expect(inheritedCalls).toStrictEqual([
+    expect(inheritedCalls.map(prettierRun)).toStrictEqual([
       {
-        command: 'pnpm',
-        args: [
-          'exec',
-          'prettier',
-          '--check',
-          '--ignore-unknown',
-          '--',
-          'docs/staged-clean.md',
-          'agent-tools/src/repo-check/repo-check.ts',
-        ],
+        tool: ['pnpm', 'exec', 'prettier'],
+        readOnly: true,
+        files: ['docs/staged-clean.md', 'agent-tools/src/repo-check/repo-check.ts'],
       },
     ]);
   });
@@ -180,11 +184,8 @@ describe('repo-check staged scanners', () => {
 
     await expect(runPrettierStaged(runtime)).resolves.toBe(1);
 
-    expect(inheritedCalls).toStrictEqual([
-      {
-        command: 'pnpm',
-        args: ['exec', 'prettier', '--check', '--ignore-unknown', '--', 'docs/staged-bad.md'],
-      },
+    expect(inheritedCalls.map(prettierRun)).toStrictEqual([
+      { tool: ['pnpm', 'exec', 'prettier'], readOnly: true, files: ['docs/staged-bad.md'] },
     ]);
   });
 
