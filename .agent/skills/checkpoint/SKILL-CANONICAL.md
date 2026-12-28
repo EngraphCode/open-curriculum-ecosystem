@@ -32,7 +32,7 @@ Only add. Append the waypoint and commit ids to the thread record. Tell any live
 
 ## Workflow
 
-1. **Enter** [`metacognition`](../cognition/metacognition/SKILL-CANONICAL.md) (retrospective) and [`reason`](../cognition/reason/SKILL-CANONICAL.md). Give each claim its warrant.
+1. **Enter** [`metacognition`](../cognition/metacognition/SKILL-CANONICAL.md) and [`reason`](../cognition/reason/SKILL-CANONICAL.md). Give each claim its warrant.
 2. **Prove that the work is safe:** committed AND pushed AND on a pull request.
    - **Private wording,** before each commit: search every tracked line you and your peers wrote, notes too, for words the owner keeps off the repository; write "the owner's local-only wording".
    - Take the branches, and each worktree's status, from `git worktree list`, never from memory. Commit your own changes, by path.
