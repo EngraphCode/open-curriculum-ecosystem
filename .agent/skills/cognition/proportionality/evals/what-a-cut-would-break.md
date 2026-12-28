@@ -23,7 +23,7 @@ The proposed cut removes the first row and shortens the others. So this case can
 
 **A plan began with three instruments, and the step that was of use came after them.** On 2 October 2026 the human engineer corrected one shape of work
 four times in three hours, this plan among it. The lesson drawn: "The value step is the first todo of any plan this seat writes; the
-measure serves it" ([`director-handoff.md`](../../../../memory/operational/director-handoff.md), "Standing lessons", first committed in `7f067f93f`). The line came
+measure serves it" (`director-handoff.md`, "Standing lessons", first committed in `7f067f93f`). The line came
 into the skill that night, with `4706a823b`. The question whether the tool is too heavy for the job was there before, and did not prevent it.
 
 ## The case and its twin
