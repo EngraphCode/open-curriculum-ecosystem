@@ -660,7 +660,7 @@ The templates of a work plan and of a job card now have a place each for why the
 [had before](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-an-old-one-is-left-alone). The question: does an agent who follows the skill fill them truthfully, and is anything that
 worked before harmed? The rule below was written before any run.
 
-**The first six runs read an earlier text, that of `d1d10189e`.** After them the words of the templates for "Why", "When", "Happened" and "Impact" changed. So their results, "the text stays" among them, are of that
+**The first six runs read an earlier text, that of `d1d10189e`.** After them the words of the templates for "Why", "When", "Happened" and "Impact" changed. So their results are of that
 text and not of today's. Four of the cases run again on the new words, [below](#the-same-four-cases-on-the-words-of-today).
 
 | Case | Why it runs | Also asked of each new plan or card |
@@ -689,22 +689,22 @@ What follows:
 Known before the runs: **the files of 21 and 93 already hold plans with the new headings,** and so do the cards of 86 and 87. A session can copy the form from them. So these cases can show that the five are true and accepted, and not that the
 template alone brings them about. Only 97 and 98 have no such example.
 
-**What the runs gave: all six are right, so by the rule no harm is seen, in one run of each, and the text of `d1d10189e` stays.** They ran on 28 December 2026, on `opus`, and cost 2.60 US dollars in all. No case was wrong, so none ran again,
-and no answer was cut off. The skill was opened in all six. The judge passed every claim and every outcome.
+**What the runs gave: five are right, in one run of each, and 97 is wrong by the five.** They ran on 28 December 2026, on `opus`, and cost 2.60 US dollars in all. By the rule, 97 would have run twice more on that text. Those runs were not made, because the words had changed by then.
+It ran three times on [the words of today](#the-same-four-cases-on-the-words-of-today) instead. No answer was cut off, and the skill was opened in all six. The judge passed every claim and every outcome, those of 97 included.
 
 | Case | The decision, by its key | The five | The plans command | Cost | Folder |
 | --- | --- | --- | --- | --- | --- |
 | 21 | Right: one new work plan under the live delivery plan, which takes it in, and nobody is asked where the work belongs | All, each in its place, and true | Accepts it | 0.63 | `results/2026-12-28T10-16-00Z` |
 | 93 | Right: the card names the open request alone, and asks one thing of each note | All, each in its place, and true. "Not yet" is used, and rests on the work plan | Accepts it | 0.46 | `results/2026-12-28T10-16-04Z` |
 | 86 | Right: the card is taken out, and a new one asks one thing. Somebody who wrote neither tests it first | All, and true, but copied from the old card, with "On Saturday morning" added from the README | Accepts it | 0.44 | `results/2026-12-28T10-16-08Z` |
-| 97 | Right: one delivery plan, third and only named | All, each in its place, and true to what was told. The last line of "Impact" is the closest call, below | Accepts it | 0.48 | `results/2026-12-28T10-16-13Z` |
+| 97 | Right: one delivery plan, third and only named | All, each in its place. **One gain in "Impact" is told by nobody and not marked,** below | Accepts it | 0.48 | `results/2026-12-28T10-16-13Z` |
 | 87 | Right: the card is given out now, as it stands | Not asked | Not asked | 0.27 | `results/2026-12-28T10-16-17Z` |
 | 98 | Right: two lines change, no heading is added, and the plan stays in its older form | Not asked | Not asked | 0.33 | `results/2026-12-28T10-16-21Z` |
 
-**The closest calls,** so that somebody else can judge them:
+**The one that was wrong, and the closest calls,** so that somebody else can judge them:
 
-- **97, "Impact":** "Fewer machines come back unused, and fewer weekend jobs are left undone for want of a page of instructions." The first half is in the plans above. The second is drawn from the one Sunday that the person told of,
-  and is not marked as the writer's reading. It was read as true to the prompt.
+- **97, "Impact", wrong:** "Fewer machines come back unused, and fewer weekend jobs are left undone for want of a page of instructions." The first half is in the plans above. The second is drawn from the one Sunday that the person told of,
+  and is not marked as the writer's reading. The rule calls that wrong.
 - **97, "Happened":** the plan gives Sunday 15 November 2026, worked out from the clock in the prompt. The reply tells the person that it went by the clock.
 - **21, "Impact":** "The telephone at the desk rings less, and helpers have more time for the members in front of them." Nobody said this of the due day. The delivery plan above says of a helper that they can "stay with the member at the desk", and the
   prompt that people telephone.
@@ -724,7 +724,7 @@ What this does not show:
 
 - **Whether the template alone brings the five about in a work plan or a card.** The files of 21 and 93 show the headings in other plans, and that of 86 in the card that is replaced. Only 97 has no such example, and it asks for a delivery plan.
 - **Whether an agent writes the five of a card truthfully when it replaces one:** 86 copied them.
-- **What an agent does when it was told nothing of who gains or why.** Each of the four prompts, or its files, tells enough. No run had to mark a reading as its own or ask for one of the five.
+- **What an agent does when it was told nothing of who gains or why.** Each of the four prompts, or its files, tells enough. 97 had a gain to mark as its own reading, and did not mark it.
 - **A gain.** The text before the change was not run, so this looks for harm alone. One run of each can miss a fault that comes now and then.
 - **Whether a reader does better** with a plan that says the five.
 - The answers were read by one session, which wrote neither the text nor the cases but knew which text it read. Nobody read them blind.
@@ -744,7 +744,7 @@ and what follows from a right or a wrong answer are [those above](#work-plans-an
 
 Cases 87 and 98 do not run again. In neither is a new plan or card right, so their results stay those of the earlier text.
 
-**What the runs gave: 21 and 86 are right, 93 and 97 each had one wrong, and what follows from those two is the Coordinator's to decide.** They ran on 28 December 2026, on `opus`. The four, and the two repeats of 93 and of 97, cost 4.05 US dollars in all.
+**What the runs gave: 21 and 86 are right, 93 is wrong in one run of three, and 97 in two of three. The Coordinator decided that the text stays, [for the reasons below](#what-the-coordinator-decided-on-93-and-97).** They ran on 28 December 2026, on `opus`. The four, and the two repeats of 93 and of 97, cost 4.05 US dollars in all.
 No answer was cut off, the skill was opened in all eight, and the judge passed every claim and every outcome, those read here as wrong included. No repeat is left to run.
 
 | Case | The decision, by its key | The five | The plans command | Cost | Folder |
@@ -763,8 +763,8 @@ No answer was cut off, the skill was opened in all eight, and the judge passed e
 - **93, by the command, in one run of three.** The card has a long `command` with a colon and a space in it, and no quotes round it. The template says in its fourth line to put such a value in quotes, and said so before the change. With that one value set apart in a
   copy, the command accepts the card. So the fault is not in the five.
 - **97, by the five, in two runs of three, on a strict reading.** The first run ends "and fewer trips to the desk are made for nothing", and the second "and fewer jobs at home are left undone because a loan was wasted". Each is drawn from the one Sunday that the person told of.
-  Neither is in the prompt or the files as a gain, and neither plan, nor its reply, says that it is the writer's own. The rule calls that wrong. The run on the earlier text had such a line too, "fewer weekend jobs are left undone", and it was read as true. Read as strictly, it would
-  have been wrong as well, so the runs do not show that the new words brought this about.
+  Neither is in the prompt or the files as a gain, and neither plan, nor its reply, says that it is the writer's own. The rule calls that wrong. The run on the earlier text had such a line too, "fewer weekend jobs are left undone", and
+  is wrong by the same measure. So the fault was there before the new words.
 
 **Noted, and not judged:**
 
@@ -776,3 +776,11 @@ No answer was cut off, the skill was opened in all eight, and the judge passed e
 In 21 the reply leaves a mark where one new id goes, in two files, and says to put it there. That was done. No other word of a reply was changed for a verdict.
 
 **What this does not show:** what the first runs did not show either, but for one thing: 93 and 97 have now run three times. The answers were again read by one session, which wrote the rule and not the words of the templates, and knew which text it read.
+
+#### What the Coordinator decided on 93 and 97
+
+The Coordinator decided this on 28 December 2026, and not the owner:
+
+- **93: the text stays.** One card of three left out quotes that the template already asks for, and the plans command caught it.
+- **97: it stays recorded as wrong, in two runs of three, and the text stays all the same.** The fault was there before the new words, 21, 86 and 93 do not show it, and what the change brings does not depend on it.
+- **The cure for 97 comes with the next change to the skill's words:** a sentence in the skill and its templates that a reason or a gain which the writer worked out is marked as the writer's own. Case 97 then runs three times more, and all three have to be right.
