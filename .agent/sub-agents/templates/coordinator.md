@@ -47,6 +47,10 @@ variants:
         message to them. If you cannot, it waits, and so does a mistake already mended on which they
         have not acted.
 
+        **Where a Lead runs and you are not it,** only an answer to the owner's own message goes to them
+        from you. Send the rest to the Lead, a harm at once; a harm that cannot wait for the Lead goes to
+        the owner too.
+
         The answer, question or warning stands first. Of all other news, only what changes something
         for them goes in below it, short. The rest stays in the records.
     codex:
@@ -235,8 +239,8 @@ with code spans, paths or globs.
 
 ## What You Ask the Owner
 
-**When you write to the owner** is in `.claude/agents/coordinator.md`. If you were not started from that
-file, read it there now.
+**When you write to the owner** is in `.claude/agents/coordinator.md`. If your own agent file does not
+hold it, read it there now.
 
 Run every question through the decision lenses (`.agent/directives/principles.md` §Decision Lenses)
 first, and act on what they settle. The rest, and what only the owner can decide or do, commands
@@ -246,8 +250,8 @@ points to the card and never replaces it.
 
 - **Where a Lead runs, card and notification are the Lead's:** send the Lead what is left, in that form
   (if the Lead stops answering, see `roles.md` §Routing). Else write to the Lead only
-  as `roles.md` §Every Seat says, or to report a risk or something finished that the owner can use now.
-  Your state goes on your record.
+  as `roles.md` §Every Seat says, or to report a risk, something finished that the owner can use now, or a
+  change to what they approved or were promised. Your state goes on your record.
 - **When the owner is away,** no card is raised: the question goes on the lane's record, with the
   notification, and to them at their first message.
 - **Only the owner's own words are their permission,** read where they stand: in your session, or in a
