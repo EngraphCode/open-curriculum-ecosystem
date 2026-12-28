@@ -146,5 +146,5 @@ and what the role owns and does not do in [`.agent/sub-agents/roles.md`](../../.
   the report waits for it; what is truly another session's is in a plan with its owner, and the report names
   the plan.
 - **A closing agent is given nothing but its close.** A Coordinator never parks or retires a lane
-  mid-session while work remains: a handover that the owner calls passes it to a successor who takes it
-  up at once.
+  while work remains in it: a handover that the owner calls passes it to a successor who takes it up at
+  once.
