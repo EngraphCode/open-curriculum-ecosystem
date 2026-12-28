@@ -84,7 +84,8 @@ At the start, and again after each compaction:
    brief a delegate.
 2. Read your role's contract, and not the whole file. Run this from the repository's root:
    `rg -UoN '(?s)^### Coordinator\n.*?\n###? ' .agent/sub-agents/roles.md`
-3. Read `director-craft.md` whole, and each of its parts again at its moment below.
+3. Read `director-craft.md` to the end of "As you route", and each other part at its moment below:
+   `rg -UoN '(?s)\A.*?\n## Before you edit' .agent/skills/start-right/references/director-craft.md`
 
 **Open these at their moment,** all in `.agent/skills/start-right/references/`:
 
