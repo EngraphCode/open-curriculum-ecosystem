@@ -158,6 +158,8 @@ Practice Core package.
 - **Why.** The entry said that an agreed initiative was enough for some upkeep, and the host's check
   refuses that.
 - **What a receiving repo does.** Adopt the entry as it now stands, if it adopted the earlier one.
+- **Corrected on 2026-12-28.** The answer to a critical advisory no longer goes ahead at any size. A
+  repo that adopted this entry before that date adopts it again.
 
 ## [open-curriculum-ecosystem] 2026-12-26 — letters and experience files are private
 
