@@ -138,7 +138,7 @@ graduations, entries left in each buffer in scope, and the open and landed items
 does not move them as not moving them. Then:
 
 - what knowledge reached which permanent home, and what behaviour it changes;
-- each decision the pass met, as made (`principles.md` §Decision Lenses). For what that section reserves to the owner:
+- each decision the pass met, as made (skill `reason`, decision lenses). For what that page reserves to the owner:
   the answer, or that it is unanswered and what waits on it;
 - what was found beyond the scope, for the owner to decide;
 - any fitness file still worse than soft, as a live signal, and what it points to;

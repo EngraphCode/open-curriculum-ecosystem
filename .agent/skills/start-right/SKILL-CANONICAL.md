@@ -22,7 +22,7 @@ description: "Ground a session before it works. Use at every session start, solo
    manage. Do not put work off or leave out a review for them, and report a real quota error as a
    plain fact.
 2. **Before you ask them anything, look for their earlier answer in the records, then try the
-   Decision Lenses in `principles.md`.** If the lenses settle it, act and tell the engineer, unless
+   Decision Lenses of the skill `reason`.** If the lenses settle it, act and tell the engineer, unless
    line 3 names it.
 3. **Ask the engineer first** before anything that is both high-risk and unknown; deletes or
    publishes what cannot be got back; weakens a protection or changes permission settings; in the

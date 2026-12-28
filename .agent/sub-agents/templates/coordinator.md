@@ -211,7 +211,7 @@ with code spans, paths or globs.
 
 ## What You Ask the Owner
 
-Run every question through the decision lenses (`.agent/directives/principles.md` §Decision Lenses)
+Run every question through the decision lenses (skill `reason`)
 first, and act on what they settle. The rest, and what only the owner can decide or do, commands
 included, goes on a question card (`AskUserQuestion`), as `putting-a-question.md` says. A push
 notification (`PushNotification`) goes out only when they must act or decide and may not be looking; it
