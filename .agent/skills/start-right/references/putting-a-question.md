@@ -52,24 +52,28 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
 
 ## What the card holds
 
-It goes on a card because they are not notified of a question written in a message. While they are away
-no card is raised, since it would hold you until they are back, as a permission prompt would.
+A question in a message does not notify them; a card does, on their phone too. With no card tool, write it in
+your message and on the pull request or your record, and notify if you can.
 
+- **The card has these three lines, or it does not go out:** cards still ask what they have answered, or less than
+  they asked for. A Coordinator or the Lead sends back one without them. A harm that grows goes out at once, with the
+  second alone.
+  1. Their own question or request, copied from the record with its time; if none, where you looked.
+  2. Which lens left it open, between which choices, or what makes it theirs; and what you checked.
+  3. What they asked for that this card leaves out: each part of the first that no choice gives; "nothing" only when
+     every part has one.
 - **One decision, in plain words that stand alone,** with your recommendation, the fact that decides it
   and anything they might object to.
 - **An act or a sign-in goes on a card too**, and so does what does not block you. You owe one when
   your message says "your call", "shall I" or "say the word", or lays two paths before them.
-- **Each choice is an act, with what it costs.** Say which lens left it open, or why it is theirs, and
-  what you checked. An agent's question that lacks this goes back to that agent.
-- **A command that only they can run** stands there exactly, with two choices: they run it now, or
-  leave it. Neither answer lets you run it.
-- **An open question** has likely answers, and room for their own. More questions than one card holds
-  go on one card after another.
+- **Each choice is an act, with what it costs.** A command that only they can run stands there exactly, with two
+  choices: run it now, or leave it. Neither lets you run it.
+- **An open question** has likely answers, and room for their own.
 - **Name once what only they can give**, and set no watch that only their act can end. Settle every other condition
   meanwhile.
-- **When a wait becomes theirs** (a review, their word for a merge, their yes to a plan or a design), put it on a card
-  in that same turn, even when it holds up nothing, and again in any later turn that would only say that you stand by.
-  While they are away, raise no card: write the question down and go on with other work.
+- **When a wait becomes theirs and they are here** (a review, their word for a merge, their yes to a plan or a design),
+  put it on a card in that same turn, even when it holds up nothing, and again in any later turn that would only say
+  that you stand by.
 
 ## When they have already decided
 
@@ -112,15 +116,14 @@ frame it differently.
   Run it at that moment, and read the word, not the exit code: only `here` means here. If it prints `unknown` or
   cannot run, only a recent message of theirs counts, and they are away when they have typed nothing for fifteen minutes
   or write from another device. Whatever it prints, they are away once you have tried to get their
-  attention and had no answer for ten minutes. A monitor's line, a CI event, a notification or your own output never
-  shows that they are here.
+  attention and had no answer for ten minutes. No event or output of yours shows that they are here.
 - **When they say that they are away or back, record it:** `pnpm agent-tools:presence away` or `back`. `away`
   outranks whatever is measured.
-- **Send a notification when something truly waits for them and when a long task has ended;** in doubt, send it. One
-  was held back because they seemed to be watching, and the work waited for nobody.
+- **Send a notification when something truly waits for them and when a long task has ended;** in doubt too:
+  one was held back, and the work waited for nobody.
 - **Say beforehand what you are about to do** where it destroys, publishes or reaches somebody else.
-- **Write beside the question** its facts, the answer that you propose, and what may run out
-  meanwhile, such as a claim or the date of a branch, with what you do first if it has. In a public place, say only that a question is
-  open.
-- **When they are back, put it on a card if it is still open**, unless they have put it off.
-  "Standing by" tells them nothing.
+- **While they are away, card only what you really need them for;** the rest goes on the list of what waits, and on a
+  card when they are back. A card holds your session: first hand on what others need from you, then raise it. If they
+  are asleep, or said that nothing is to reach them, only a harm that grows does, by card or notification. Raise none on
+  what they have put off.
+- **Say on the card what may run out meanwhile**, and what you then do first. In public, say only that a question is open.
