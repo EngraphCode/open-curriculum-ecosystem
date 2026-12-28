@@ -2,6 +2,21 @@
 
 Detailed operational documentation for the Oak Curriculum MCP HTTP server.
 
+## Before You Trust an Empty Answer
+
+Before you read an empty answer as "nothing happened", count the levels in the same file:
+
+```bash
+jq -r '.SeverityText' logs.txt | sort | uniq -c
+```
+
+It must list levels, with no parse error. `null` or a parse error means that the filters are not
+reading this file. jq stops at the first line that is no JSON; to skip such lines, read the file
+with `jq -R 'fromjson? | select(...)'`.
+
+These filters expect one logger JSON object per line. The form of a hosting provider's export has not
+been proved.
+
 ## Request Tracing with Correlation IDs
 
 The HTTP server automatically generates unique correlation IDs for each request to enable end-to-end request tracing and debugging.
@@ -136,7 +151,7 @@ jq 'select(.Attributes.durationMs > 1000)' logs/server.log
 **Average request duration:**
 
 ```bash
-# Below LOG_LEVEL=debug only slow request completions are written
+# At LOG_LEVEL=INFO or WARN only slow request completions are written
 jq -s 'map(select(.Body == "Request completed") | .Attributes.durationMs) | add/length' logs/server.log
 ```
 
@@ -153,7 +168,7 @@ The server emits structured diagnostics while building the Express app so you ca
 - `bootstrap.phase.start` / `bootstrap.phase.finish` – wraps key startup phases (`setupBaseMiddleware`, `createCorsMiddleware`, `createSecurityHeaders`, `initializeCoreEndpoints`, `setupAuthRoutes`)
 - `auth.bootstrap.step.start` / `auth.bootstrap.step.finish` / `auth.bootstrap.step.error` – instruments Clerk/OAuth setup (middleware creation, registration, unauthenticated fallback)
 
-> Tip: set `LOG_LEVEL=debug` locally or in staging to see the corresponding `*.start` entries. Finish/error logs are emitted at `info`/`error` regardless of log level so they remain visible in production.
+> Tip: set `LOG_LEVEL=debug` locally or in staging to see the corresponding `*.start` entries. Finish lines are written at `info` and error lines at `error`, so `LOG_LEVEL=WARN` or higher drops the finish lines; `*.start` lines need `debug`.
 
 ### Inspecting bootstrap performance
 
@@ -231,7 +246,7 @@ grep -C 5 '"SeverityText":"ERROR".*req_1699123456789_a3f2c9' logs/server.log
 ### Example curl request with error response
 
 ```bash
-curl -v https://your-server.com/mcp/v1/messages \
+curl -v https://your-server.com/mcp \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{"invalid": "request"}'
@@ -542,16 +557,16 @@ Use log drain integrations to send logs to monitoring platforms that support ale
 
 ## Production Diagnostics
 
-The built-server harness allows you to test the production build locally under multiple configuration scenarios to diagnose deployment issues and validate instrumentation before deploying to Vercel.
+The harness runs the server from source under multiple configuration scenarios, to diagnose startup issues and validate instrumentation before deploying to Vercel.
 
 ### Quick Start
 
-The harness executes the built production deploy bundle (`dist/server.js`) with
-configurable environment files, wrapping the deployed handler in a local
-`http.createServer(...)` so the request boundary matches Vercel's import shape:
+`scripts/server-harness.ts` starts the server from source with configurable
+environment files, on a local `http.createServer(...)`. It does not run the built
+bundle, so it proves neither the built bundle nor a host's import of it:
 
 ```bash
-# Step 1: Build the production bundle
+# Step 1: Build (the harness runs from source, not from this bundle)
 cd apps/oak-curriculum-mcp-streamable-http
 pnpm build
 
@@ -735,7 +750,7 @@ with `SeverityText` and `Body` (shortened below). Key log messages to look for:
 
 **Check:**
 
-1. **Build artifacts exist**: Verify `dist/server.js` exists (run `pnpm build`)
+1. **Workspace packages are built**: The harness imports their built output (run `pnpm build` from the repository root)
 2. **Environment file loaded**: Look for "Environment loaded successfully" in logs
 3. **Configuration issues**: Check "Configuration snapshot" log for missing/invalid values
 4. **Port already in use**: Change `PORT=3001` to another port in env file
@@ -803,15 +818,15 @@ curl -v -X POST http://localhost:3001/mcp \
 
 ### Comparing with Vercel Behavior
 
-The harness mirrors Vercel's invocation pattern:
+The harness does not mirror Vercel's invocation:
 
-| Aspect           | Vercel Serverless                      | Local Harness                                    |
-| ---------------- | -------------------------------------- | ------------------------------------------------ |
-| Entry point      | `dist/server.js` default export        | Same deployed handler wrapped in `createServer`  |
-| Node version     | Latest match of `engines.node` (26.x)  | Uses local Node version                          |
-| Environment      | Vercel env vars                        | Local `.env.harness.*` files                     |
-| Logging          | stdout captured by Vercel              | stdout to terminal                               |
-| Request handling | Per-request handler import + execution | Long-running local server calling the same entry |
+| Aspect           | Vercel Serverless                      | Local Harness                            |
+| ---------------- | -------------------------------------- | ---------------------------------------- |
+| Entry point      | `dist/server.js` default export        | `scripts/server-harness.ts`, from source |
+| Node version     | Latest match of `engines.node` (26.x)  | Uses local Node version                  |
+| Environment      | Vercel env vars                        | Local `.env.harness.*` files             |
+| Logging          | stdout captured by Vercel              | stdout to terminal                       |
+| Request handling | Per-request handler import + execution | Long-running local server                |
 
 **Key differences:**
 

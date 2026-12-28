@@ -77,6 +77,21 @@ The Oak MCP server includes comprehensive instrumentation for production debuggi
 }
 ```
 
+### Before You Trust an Empty Answer
+
+Before you read an empty answer as "nothing happened", count the levels in the same file:
+
+```bash
+jq -r '.SeverityText' logs.txt | sort | uniq -c
+```
+
+It must list levels, with no parse error. `null` or a parse error means that the filters are not
+reading this file. jq stops at the first line that is no JSON; to skip such lines, read the file
+with `jq -R 'fromjson? | select(...)'`.
+
+These filters expect one logger JSON object per line. The form of a hosting provider's export has not
+been proved.
+
 ### Bootstrap Diagnostics
 
 The HTTP server now logs explicit bootstrap phases so you can pinpoint where startup time is spent (or where it fails):
@@ -257,8 +272,8 @@ Check if this is an isolated incident or a pattern:
 
 ```bash
 # Find all similar errors
-# A request error keeps its text in .Attributes.message, other errors in "exception.message"
-jq 'select(.SeverityText == "ERROR" and ((.Attributes.message // .Attributes["exception.message"] // "") | contains("timeout")))' vercel-logs.txt
+# The text of an error may be in the Body, a message attribute or errorKind, so search them all
+jq 'select(.SeverityText == "ERROR" and ([.Body, .Attributes.message, .Attributes["exception.message"], .Attributes.errorKind] | map(. // "") | join(" ") | contains("timeout")))' vercel-logs.txt
 
 # Error frequency over time
 jq 'select(.SeverityText == "ERROR")' vercel-logs.txt | \
@@ -683,16 +698,16 @@ For alerts on errors in Sentry, see [Configure Alerting](./sentry-deployment-run
 
 ## Local Production Build Testing
 
-The built-server harness allows you to test the production build locally before deploying to Vercel, helping diagnose deployment issues and validate instrumentation in a production-like environment.
+The harness (`scripts/server-harness.ts`) runs the server from source on your machine, to help diagnose startup issues and validate instrumentation before deploying to Vercel. It does not run the built bundle, so it proves neither the built bundle nor a host's import of it.
 
 ### When to Use the Harness
 
-Use the built-server harness when:
+Use the harness when:
 
-- **Pre-deployment validation**: Test production build before pushing to Vercel
+- **Pre-deployment validation**: Exercise the server from source before pushing to Vercel
 - **Deployment hang diagnosis**: Reproduce and diagnose server startup issues
 - **Configuration testing**: Validate different auth scenarios (enabled, disabled, misconfigured)
-- **Instrumentation verification**: Confirm Phase 1 bootstrap logs work in production build
+- **Instrumentation verification**: Confirm Phase 1 bootstrap logs are written
 - **Performance baseline**: Measure bootstrap timing before deploying
 
 **Don't use the harness for:**
@@ -707,7 +722,7 @@ Use the built-server harness when:
 # Navigate to HTTP server directory
 cd apps/oak-curriculum-mcp-streamable-http
 
-# Build production bundle
+# Build (the harness runs from source, not from this bundle)
 pnpm build
 
 # Set up environment (first time only)
@@ -720,17 +735,17 @@ ENV_FILE=.env.harness.auth-disabled pnpm prod:harness
 pnpm prod:requests
 ```
 
-### Comparing Dev Server vs Built Harness
+### Comparing Dev Server vs Harness
 
-| Aspect      | Dev Server (`pnpm dev`)       | Built Harness (the `prod:harness` script) |
-| ----------- | ----------------------------- | ----------------------------------------- |
-| Purpose     | Active development            | Pre-deployment validation                 |
-| Build       | TypeScript via tsx (no build) | Production bundle (dist/)                 |
-| Speed       | Fast (hot reload)             | Slower (requires build)                   |
-| Environment | Development                   | Production-like                           |
-| Auth        | Usually disabled              | Configurable scenarios                    |
-| Logs        | Debug level, verbose          | Production format (JSON)                  |
-| Use case    | Feature development           | Deployment diagnosis                      |
+| Aspect      | Dev Server (`pnpm dev`)       | Harness (the `prod:harness` script) |
+| ----------- | ----------------------------- | ----------------------------------- |
+| Purpose     | Active development            | Pre-deployment validation           |
+| Build       | TypeScript via tsx (no build) | TypeScript via tsx (no bundle)      |
+| Speed       | Fast (hot reload)             | No hot reload                       |
+| Environment | Development                   | Production-like                     |
+| Auth        | Usually disabled              | Configurable scenarios              |
+| Logs        | Debug level, verbose          | Production format (JSON)            |
+| Use case    | Feature development           | Deployment diagnosis                |
 
 ### Available Configuration Scenarios
 
@@ -808,7 +823,7 @@ lines with `SeverityText` and `Body` (shortened below). Key patterns to look for
 ```bash
 cd apps/oak-curriculum-mcp-streamable-http
 
-# Step 1: Build locally
+# Step 1: Build (the harness runs from source, not from this bundle)
 pnpm build
 
 # Step 2: Run harness with same config as Vercel
@@ -840,7 +855,7 @@ If the harness reproduces the hang:
 
 #### Scenario 2: Validating Instrumentation Before Deploy
 
-**Goal:** Confirm Phase 1 instrumentation logs work correctly in production build.
+**Goal:** Confirm Phase 1 instrumentation logs are written, running from source.
 
 **Workflow:**
 
@@ -945,7 +960,7 @@ Exit code: `0` = all tests passed, `1` = one or more tests failed
 
 **What the harness simulates:**
 
-- ✅ Production bundle execution
+- ✅ The server's startup and request code, run from source
 - ✅ Environment variable configuration
 - ✅ Bootstrap sequence and timing
 - ✅ Request handling logic
@@ -953,6 +968,7 @@ Exit code: `0` = all tests passed, `1` = one or more tests failed
 
 **What the harness does NOT simulate:**
 
+- ❌ The built bundle, or a host's import of it
 - ❌ Vercel cold starts (harness stays warm)
 - ❌ Vercel's network layer (CDN, edge network)
 - ❌ Vercel's automatic scaling (harness is single-instance)
@@ -1044,7 +1060,7 @@ For detailed harness documentation, see the HTTP server README:
 For tracking diagnostic improvements, see:
 
 - Phase 1 instrumentation: Bootstrap and auth timing (complete)
-- Phase 2 harness: Built-server testing (complete)
+- Phase 2 harness: Local server testing (complete)
 
 ## Further Reading
 
