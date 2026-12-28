@@ -278,6 +278,12 @@ describe('findAddedScopedBlock', () => {
     ).toStrictEqual({ group: carveOutGroup, matchedText: 'carve out' });
   });
 
+  it('matches a literal pattern whatever the case of the added text', () => {
+    expect(
+      findAddedScopedBlock('we will Carve Out a path', '', '/repo/foo.plan.md', [carveOutGroup]),
+    ).toStrictEqual({ group: carveOutGroup, matchedText: 'carve out' });
+  });
+
   it('returns null when the pattern is added on a path outside the include scope', () => {
     expect(
       findAddedScopedBlock(
