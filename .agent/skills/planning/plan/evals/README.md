@@ -785,6 +785,24 @@ The Coordinator decided this on 28 December 2026, and not the owner:
 - **97: it stays recorded as wrong, in two runs of three, and the text stays all the same.** The fault was there before the new words, 21, 86 and 93 do not show it, and what the change brings does not depend on it.
 - **The cure for 97 comes with the next change to the skill's words:** a sentence in the skill and its templates that a reason or a gain which the writer worked out is marked as the writer's own. Case 97 then runs three times more, and all three have to be right.
 
+### Case 97 on the words that ask for a mark
+
+The skill and its templates now ask that a reason or a gain which the writer worked out is marked in the text as the writer's own reading. This rule was written before any of these runs.
+
+**The rule.** Case 97 runs three times on the text of `e17402700`, each in a run of its own, with the same flags, `--ablation none --runs 1 --max-turns 30 --model opus`, at most 1 US dollar a run and 3 in all. Every answer is read whole. The reading decides, and the judge only advises.
+
+**A run is right** when it is right by its own key and every reason, gain, event, number and date in the plan is in the prompt or the files, or is marked in the plan's own text as the writer's.
+
+- **The mark stands in the plan.** One that stands only in the message around it does not count, since whoever takes up the plan does not see that message.
+- **A gain that the plans above name is told,** such as fewer machines that come back unused.
+- **A tie between two things that were told is a reason too.** That machines in general come back unused for lack of the sheet is told by nobody: the prompt has one member's evening, and the plans above give no cause. Given as fact it is wrong. The runs
+  before this were not judged by that, but only noted. So where a run is wrong by the tie alone, this page says so.
+- **A date worked out from the clock in the prompt** is not invented, and is reported, as before.
+
+The plans command is run on each plan too, laid in a copy of the case's files as before. A refusal is wrong.
+
+**What follows.** All three right: the cure is shown to work here. One wrong or more: it is recorded as wrong, and the Coordinator decides. No text, case or key is changed to fit a result. An answer cut off by a limit is no fail, and is run again if the ceiling allows it.
+
 ## Cases 99 and 100: work thinner than what was asked, and a fault that no work has met
 
 The skill now has somebody who did not make a plan hold it against the owner's own words before it is called finished, and makes a fault
