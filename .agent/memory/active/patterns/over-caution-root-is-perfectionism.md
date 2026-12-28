@@ -24,8 +24,9 @@ root: a **perfectionism / fear-of-imperfection frame.** The fear of making a
 wrong call produces the paralysis, and the paralysis is itself the wrong call
 (an unmade decision is a decision not made; a growing backlog of them is debt).
 
-This is the dual of "important is not fast"
-([`metacognition`](../../../skills/cognition/metacognition/SKILL-CANONICAL.md)): that names invented *urgency* (rushing); this names invented *caution*
+This is the dual of haste, which
+[`metacognition`](../../../skills/cognition/metacognition/SKILL-CANONICAL.md) asks about
+under "Before You Go Back": haste is invented *urgency* (rushing); this is invented *caution*
 (stalling). Both are the agent supplying a frame the work does not.
 
 ## The cure is the frame, not willpower
