@@ -29,7 +29,7 @@ rule:five-say-five a plan:Rule ;
 
 rule:five-say-other-text a plan:Rule ;
   dcterms:identifier "01a2b86d-4738-7c41-a846-39610e5580ad" ;
-  rdfs:comment "Compares the paragraph under the title of a plan, and the text under `The vision`, `Outcome`, `Intent` or `Job`, with its why, its impact, and each part of an entry under `Who gains`, by their letters and digits alone." ;
+  rdfs:comment "Compares the paragraph under the title of a plan, and the text under `The vision`, `How it would be seen`, `Outcome`, `Intent` or `Job`, with its why, its impact, and each part of an entry under `Who gains`, by their letters and digits alone." ;
   sh:severity sh:Violation .
 
 rule:human-proof-below a plan:Rule ;
