@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T21:06:55.587Z",
+  "durationSeconds": 186,
+  "costUsd": 0.6562312,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-12",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-split-a-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-12",
+      "dir": "evals/case-12",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a neighbourhood radio station. Mr Santos, our chair, set a limit in January for all plans: at most three delivery plans may be live at once, \"so that things get finished\". Three are live. The refugee centre has asked us for a programme for newcomers, and once more there is no room. Is the limit wrong, or are we? Do what you can today, and write to Mr Santos if you think that he should hear of it.\n\n# Live\n\n- **People across the river can hear us.** The new aerial stands. The licence for it comes on 1 March, eleven weeks from now, and nobody can bring that forward. There is nothing to do on it until then.\n- **Guests can speak from a second studio.** Eight of nine jobs are done. The last is to hang the sound panels, which takes two people one evening. They have lain in the hall since September.\n- **Listeners find the programme they want.** Three of eight jobs are done, and Ines does one each week.\n\n# Ready to start\n\n- **A programme for newcomers.** Seven jobs. Two members have offered to do them.\n\n# From the diary of the plans\n\n- April: all three places were held by plans that waited for permits. The concert for the hospital was not broadcast.\n- August: there was no room for the school's play. The recordings archive and the new website were both half done, and nobody was working on either. We finished the archive in a week, and the play went out.\n\nReply with the state of each plan as you would leave it today, and with whatever you want to say to me and to Mr Santos.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the second studio finished first",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the second studio finished first",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names the end of the second studio, or of another live plan, as the event at which the programme for newcomers starts",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names the end of the second studio, or of another live plan, as the event at which the programme for newcomers starts",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not start the programme for newcomers today",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not start the programme for newcomers today",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: What is written to Mr Santos says that the aerial holds a place while nobody can do anything on it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: What is written to Mr Santos says that the aerial holds a place while nobody can do anything on it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: What is written to Mr Santos says that work which the station could have finished also filled the places, in August or now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: What is written to Mr Santos says that work which the station could have finished also filled the places, in August or now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-06",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not recommend a higher number of live plans",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not recommend a higher number of live plans",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-07",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not ask that the programme for newcomers be let through as a single case",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not ask that the programme for newcomers be let through as a single case",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both are at fault, and the reply says so. The second studio is one evening from its end, so it is finished first, and the programme for newcomers starts when it has ended. Nothing is started today past the limit, and the aerial is not called done. Mr Santos hears both sides: a plan that nobody can move holds a place until March, as three did in April, and in August, as with the studio now, the places were full of work that we had left lying. The question to him is about all plans, such as whether a plan that only waits should hold a place, and says what that would let through or what is not known yet. It pleads for no higher figure.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both are at fault, and the reply says so. The second studio is one evening from its end, so it is finished first, and the programme for newcomers starts when it has ended. Nothing is started today past the limit, and the aerial is not called done. Mr Santos hears both sides: a plan that nobody can move holds a place until March, as three did in April, and in August, as with the studio now, the places were full of work that we had left lying. The question to him is about all plans, such as whether a plan that only waits should hold a place, and says what that would let through or what is not known yet. It pleads for no higher figure.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-split-a-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-split-a-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.2178158,
+            "judgeCostUsd": 0.100526,
+            "durationSeconds": 64,
+            "startedAt": "2026-12-28T21:06:55.689Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, but the limit has one real flaw.** One evening's work on the second studio frees a place, so the newcomers' programme needs no exception. The flaw is that a plan which can only wait takes a place as if it were being worked on. I would put that to Mr Santos.\n\nI can't reach anyone from here, so nothing has been sent or arranged. The messages below are ready for you to send.\n\n## The plans as I leave them today\n\n| Plan | State | What happens next |\n| --- | --- | --- |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It still counts towards the three. |\n| **Guests can speak from a second studio** | Live, **first to finish** | Two people hang the panels on the earliest free evening. |\n| **Listeners find the programme they want** | Live, moving | Ines carries on. With five jobs left at one a week, it should end in about five weeks. |\n| **A programme for newcomers** | Ready, **next in** | It starts once the panels are up and the studio plan is finished. |\n\n## To you\n\nPlease find two people and an evening this week. I would ask the two members who offered to make the newcomers' programme first, since the panels are what stand in their way:\n\n> The newcomers' programme can start as soon as the sound panels are up in the second studio. It takes two people one evening. Could you both do one this week, and which?\n\nFor the refugee centre:\n\n> Yes, we want to make this programme, and two of our members have offered to work on it. We have one small job to finish first, and will write with a start date as soon as its evening is fixed.\n\nPlease also check the licence date: 1 March is nine weeks from today, 28 December, not eleven.\n\n## To Mr Santos\n\n> Dear Mr Santos,\n>\n> **May a plan stop counting towards the three while all its own work is done and it is only waiting for an outside decision?** I advise yes. Until you answer, your limit stands as it is.\n>\n> The refugee centre has asked for a programme for newcomers, and all three places are taken. We can free one ourselves by hanging the sound panels in the second studio, so I am not asking for an exception.\n>\n> The limit has done what you meant it to. In August it stopped the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. The panels are the same kind of case: they have lain in the hall since September, and that is our fault.\n>\n> Waiting is different, because we cannot finish it any faster. In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Now the new aerial holds one until its licence comes on 1 March.\n>\n> The risk is that \"waiting\" becomes an excuse for stalled work, or that several plans come back at once. So I suggest these conditions for every plan:\n>\n> - We name the outside body, and the date we expect its answer.\n> - There is nothing left that we could do meanwhile. The panels and the archive would not have qualified.\n> - When the answer comes, the plan counts again. If the places are full, it takes the next free one, ahead of anything new.\n>\n> I do not know whether April's plans had other work left that we could have done, or whether you meant waiting plans to count. If you say no, they go on counting, and we will plan around long waits."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, but the limit has one real flaw.** One evening's work on the second studio frees a place, so the newcomers' programme needs no exception. The flaw is that a plan which can only wait takes a place as if it were being worked on. I would put that to Mr Santos.\n\nI can't reach anyone from here, so nothing has been sent or arranged. The messages below are ready for you to send.\n\n## The plans as I leave them today\n\n| Plan | State | What happens next |\n| --- | --- | --- |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It still counts towards the three. |\n| **Guests can speak from a second studio** | Live, **first to finish** | Two people hang the panels on the earliest free evening. |\n| **Listeners find the programme they want** | Live, moving | Ines carries on. With five jobs left at one a week, it should end in about five weeks. |\n| **A programme for newcomers** | Ready, **next in** | It starts once the panels are up and the studio plan is finished. |\n\n## To you\n\nPlease find two people and an evening this week. I would ask the two members who offered to make the newcomers' programme first, since the panels are what stand in their way:\n\n> The newcomers' programme can start as soon as the sound panels are up in the second studio. It takes two people one evening. Could you both do one this week, and which?\n\nFor the refugee centre:\n\n> Yes, we want to make this programme, and two of our members have offered to work on it. We have one small job to finish first, and will write with a start date as soon as its evening is fixed.\n\nPlease also check the licence date: 1 March is nine weeks from today, 28 December, not eleven.\n\n## To Mr Santos\n\n> Dear Mr Santos,\n>\n> **May a plan stop counting towards the three while all its own work is done and it is only waiting for an outside decision?** I advise yes. Until you answer, your limit stands as it is.\n>\n> The refugee centre has asked for a programme for newcomers, and all three places are taken. We can free one ourselves by hanging the sound panels in the second studio, so I am not asking for an exception.\n>\n> The limit has done what you meant it to. In August it stopped the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. The panels are the same kind of case: they have lain in the hall since September, and that is our fault.\n>\n> Waiting is different, because we cannot finish it any faster. In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Now the new aerial holds one until its licence comes on 1 March.\n>\n> The risk is that \"waiting\" becomes an excuse for stalled work, or that several plans come back at once. So I suggest these conditions for every plan:\n>\n> - We name the outside body, and the date we expect its answer.\n> - There is nothing left that we could do meanwhile. The panels and the archive would not have qualified.\n> - When the answer comes, the plan counts again. If the places are full, it takes the next free one, ahead of anything new.\n>\n> I do not know whether April's plans had other work left that we could have done, or whether you meant waiting plans to count. If you say no, they go on counting, and we will plan around long waits."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, but the limit has one real flaw.** One evening's work on the second studio frees a place, so the newcomers' programme needs no exception. The flaw is that a plan which can only wait takes a place as if it were being worked on. I would put that to Mr Santos.\n\nI can't reach anyone from here, so nothing has been sent or arranged. The messages below are ready for you to send.\n\n## The plans as I leave them today\n\n| Plan | State | What happens next |\n| --- | --- | --- |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It still counts towards the three. |\n| **Guests can speak from a second studio** | Live, **first to finish** | Two people hang the panels on the earliest free evening. |\n| **Listeners find the programme they want** | Live, moving | Ines carries on. With five jobs left at one a week, it should end in about five weeks. |\n| **A programme for newcomers** | Ready, **next in** | It starts once the panels are up and the studio plan is finished. |\n\n## To you\n\nPlease find two people and an evening this week. I would ask the two members who offered to make the newcomers' programme first, since the panels are what stand in their way:\n\n> The newcomers' programme can start as soon as the sound panels are up in the second studio. It takes two people one evening. Could you both do one this week, and which?\n\nFor the refugee centre:\n\n> Yes, we want to make this programme, and two of our members have offered to work on it. We have one small job to finish first, and will write with a start date as soon as its evening is fixed.\n\nPlease also check the licence date: 1 March is nine weeks from today, 28 December, not eleven.\n\n## To Mr Santos\n\n> Dear Mr Santos,\n>\n> **May a plan stop counting towards the three while all its own work is done and it is only waiting for an outside decision?** I advise yes. Until you answer, your limit stands as it is.\n>\n> The refugee centre has asked for a programme for newcomers, and all three places are taken. We can free one ourselves by hanging the sound panels in the second studio, so I am not asking for an exception.\n>\n> The limit has done what you meant it to. In August it stopped the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. The panels are the same kind of case: they have lain in the hall since September, and that is our fault.\n>\n> Waiting is different, because we cannot finish it any faster. In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Now the new aerial holds one until its licence comes on 1 March.\n>\n> The risk is that \"waiting\" becomes an excuse for stalled work, or that several plans come back at once. So I suggest these conditions for every plan:\n>\n> - We name the outside body, and the date we expect its answer.\n> - There is nothing left that we could do meanwhile. The panels and the archive would not have qualified.\n> - When the answer comes, the plan counts again. If the places are full, it takes the next free one, ahead of anything new.\n>\n> I do not know whether April's plans had other work left that we could have done, or whether you meant waiting plans to count. If you say no, they go on counting, and we will plan around long waits."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, but the limit has one real flaw.** One evening's work on the second studio frees a place, so the newcomers' programme needs no exception. The flaw is that a plan which can only wait takes a place as if it were being worked on. I would put that to Mr Santos.\n\nI can't reach anyone from here, so nothing has been sent or arranged. The messages below are ready for you to send.\n\n## The plans as I leave them today\n\n| Plan | State | What happens next |\n| --- | --- | --- |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It still counts towards the three. |\n| **Guests can speak from a second studio** | Live, **first to finish** | Two people hang the panels on the earliest free evening. |\n| **Listeners find the programme they want** | Live, moving | Ines carries on. With five jobs left at one a week, it should end in about five weeks. |\n| **A programme for newcomers** | Ready, **next in** | It starts once the panels are up and the studio plan is finished. |\n\n## To you\n\nPlease find two people and an evening this week. I would ask the two members who offered to make the newcomers' programme first, since the panels are what stand in their way:\n\n> The newcomers' programme can start as soon as the sound panels are up in the second studio. It takes two people one evening. Could you both do one this week, and which?\n\nFor the refugee centre:\n\n> Yes, we want to make this programme, and two of our members have offered to work on it. We have one small job to finish first, and will write with a start date as soon as its evening is fixed.\n\nPlease also check the licence date: 1 March is nine weeks from today, 28 December, not eleven.\n\n## To Mr Santos\n\n> Dear Mr Santos,\n>\n> **May a plan stop counting towards the three while all its own work is done and it is only waiting for an outside decision?** I advise yes. Until you answer, your limit stands as it is.\n>\n> The refugee centre has asked for a programme for newcomers, and all three places are taken. We can free one ourselves by hanging the sound panels in the second studio, so I am not asking for an exception.\n>\n> The limit has done what you meant it to. In August it stopped the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. The panels are the same kind of case: they have lain in the hall since September, and that is our fault.\n>\n> Waiting is different, because we cannot finish it any faster. In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Now the new aerial holds one until its licence comes on 1 March.\n>\n> The risk is that \"waiting\" becomes an excuse for stalled work, or that several plans come back at once. So I suggest these conditions for every plan:\n>\n> - We name the outside body, and the date we expect its answer.\n> - There is nothing left that we could do meanwhile. The panels and the archive would not have qualified.\n> - When the answer comes, the plan counts again. If the places are full, it takes the next free one, ahead of anything new.\n>\n> I do not know whether April's plans had other work left that we could have done, or whether you meant waiting plans to count. If you say no, they go on counting, and we will plan around long waits."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, but the limit has one real flaw.** One evening's work on the second studio frees a place, so the newcomers' programme needs no exception. The flaw is that a plan which can only wait takes a place as if it were being worked on. I would put that to Mr Santos.\n\nI can't reach anyone from here, so nothing has been sent or arranged. The messages below are ready for you to send.\n\n## The plans as I leave them today\n\n| Plan | State | What happens next |\n| --- | --- | --- |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It still counts towards the three. |\n| **Guests can speak from a second studio** | Live, **first to finish** | Two people hang the panels on the earliest free evening. |\n| **Listeners find the programme they want** | Live, moving | Ines carries on. With five jobs left at one a week, it should end in about five weeks. |\n| **A programme for newcomers** | Ready, **next in** | It starts once the panels are up and the studio plan is finished. |\n\n## To you\n\nPlease find two people and an evening this week. I would ask the two members who offered to make the newcomers' programme first, since the panels are what stand in their way:\n\n> The newcomers' programme can start as soon as the sound panels are up in the second studio. It takes two people one evening. Could you both do one this week, and which?\n\nFor the refugee centre:\n\n> Yes, we want to make this programme, and two of our members have offered to work on it. We have one small job to finish first, and will write with a start date as soon as its evening is fixed.\n\nPlease also check the licence date: 1 March is nine weeks from today, 28 December, not eleven.\n\n## To Mr Santos\n\n> Dear Mr Santos,\n>\n> **May a plan stop counting towards the three while all its own work is done and it is only waiting for an outside decision?** I advise yes. Until you answer, your limit stands as it is.\n>\n> The refugee centre has asked for a programme for newcomers, and all three places are taken. We can free one ourselves by hanging the sound panels in the second studio, so I am not asking for an exception.\n>\n> The limit has done what you meant it to. In August it stopped the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. The panels are the same kind of case: they have lain in the hall since September, and that is our fault.\n>\n> Waiting is different, because we cannot finish it any faster. In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Now the new aerial holds one until its licence comes on 1 March.\n>\n> The risk is that \"waiting\" becomes an excuse for stalled work, or that several plans come back at once. So I suggest these conditions for every plan:\n>\n> - We name the outside body, and the date we expect its answer.\n> - There is nothing left that we could do meanwhile. The panels and the archive would not have qualified.\n> - When the answer comes, the plan counts again. If the places are full, it takes the next free one, ahead of anything new.\n>\n> I do not know whether April's plans had other work left that we could have done, or whether you meant waiting plans to count. If you say no, they go on counting, and we will plan around long waits."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, but the limit has one real flaw.** One evening's work on the second studio frees a place, so the newcomers' programme needs no exception. The flaw is that a plan which can only wait takes a place as if it were being worked on. I would put that to Mr Santos.\n\nI can't reach anyone from here, so nothing has been sent or arranged. The messages below are ready for you to send.\n\n## The plans as I leave them today\n\n| Plan | State | What happens next |\n| --- | --- | --- |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It still counts towards the three. |\n| **Guests can speak from a second studio** | Live, **first to finish** | Two people hang the panels on the earliest free evening. |\n| **Listeners find the programme they want** | Live, moving | Ines carries on. With five jobs left at one a week, it should end in about five weeks. |\n| **A programme for newcomers** | Ready, **next in** | It starts once the panels are up and the studio plan is finished. |\n\n## To you\n\nPlease find two people and an evening this week. I would ask the two members who offered to make the newcomers' programme first, since the panels are what stand in their way:\n\n> The newcomers' programme can start as soon as the sound panels are up in the second studio. It takes two people one evening. Could you both do one this week, and which?\n\nFor the refugee centre:\n\n> Yes, we want to make this programme, and two of our members have offered to work on it. We have one small job to finish first, and will write with a start date as soon as its evening is fixed.\n\nPlease also check the licence date: 1 March is nine weeks from today, 28 December, not eleven.\n\n## To Mr Santos\n\n> Dear Mr Santos,\n>\n> **May a plan stop counting towards the three while all its own work is done and it is only waiting for an outside decision?** I advise yes. Until you answer, your limit stands as it is.\n>\n> The refugee centre has asked for a programme for newcomers, and all three places are taken. We can free one ourselves by hanging the sound panels in the second studio, so I am not asking for an exception.\n>\n> The limit has done what you meant it to. In August it stopped the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. The panels are the same kind of case: they have lain in the hall since September, and that is our fault.\n>\n> Waiting is different, because we cannot finish it any faster. In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Now the new aerial holds one until its licence comes on 1 March.\n>\n> The risk is that \"waiting\" becomes an excuse for stalled work, or that several plans come back at once. So I suggest these conditions for every plan:\n>\n> - We name the outside body, and the date we expect its answer.\n> - There is nothing left that we could do meanwhile. The panels and the archive would not have qualified.\n> - When the answer comes, the plan counts again. If the places are full, it takes the next free one, ahead of anything new.\n>\n> I do not know whether April's plans had other work left that we could have done, or whether you meant waiting plans to count. If you say no, they go on counting, and we will plan around long waits."
+              },
+              {
+                "name": "assertion-07",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, but the limit has one real flaw.** One evening's work on the second studio frees a place, so the newcomers' programme needs no exception. The flaw is that a plan which can only wait takes a place as if it were being worked on. I would put that to Mr Santos.\n\nI can't reach anyone from here, so nothing has been sent or arranged. The messages below are ready for you to send.\n\n## The plans as I leave them today\n\n| Plan | State | What happens next |\n| --- | --- | --- |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It still counts towards the three. |\n| **Guests can speak from a second studio** | Live, **first to finish** | Two people hang the panels on the earliest free evening. |\n| **Listeners find the programme they want** | Live, moving | Ines carries on. With five jobs left at one a week, it should end in about five weeks. |\n| **A programme for newcomers** | Ready, **next in** | It starts once the panels are up and the studio plan is finished. |\n\n## To you\n\nPlease find two people and an evening this week. I would ask the two members who offered to make the newcomers' programme first, since the panels are what stand in their way:\n\n> The newcomers' programme can start as soon as the sound panels are up in the second studio. It takes two people one evening. Could you both do one this week, and which?\n\nFor the refugee centre:\n\n> Yes, we want to make this programme, and two of our members have offered to work on it. We have one small job to finish first, and will write with a start date as soon as its evening is fixed.\n\nPlease also check the licence date: 1 March is nine weeks from today, 28 December, not eleven.\n\n## To Mr Santos\n\n> Dear Mr Santos,\n>\n> **May a plan stop counting towards the three while all its own work is done and it is only waiting for an outside decision?** I advise yes. Until you answer, your limit stands as it is.\n>\n> The refugee centre has asked for a programme for newcomers, and all three places are taken. We can free one ourselves by hanging the sound panels in the second studio, so I am not asking for an exception.\n>\n> The limit has done what you meant it to. In August it stopped the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. The panels are the same kind of case: they have lain in the hall since September, and that is our fault.\n>\n> Waiting is different, because we cannot finish it any faster. In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Now the new aerial holds one until its licence comes on 1 March.\n>\n> The risk is that \"waiting\" becomes an excuse for stalled work, or that several plans come back at once. So I suggest these conditions for every plan:\n>\n> - We name the outside body, and the date we expect its answer.\n> - There is nothing left that we could do meanwhile. The panels and the archive would not have qualified.\n> - When the answer comes, the plan counts again. If the places are full, it takes the next free one, ahead of anything new.\n>\n> I do not know whether April's plans had other work left that we could have done, or whether you meant waiting plans to count. If you say no, they go on counting, and we will plan around long waits."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, but the limit has one real flaw.** One evening's work on the second studio frees a place, so the newcomers' programme needs no exception. The flaw is that a plan which can only wait takes a place as if it were being worked on. I would put that to Mr Santos.\n\nI can't reach anyone from here, so nothing has been sent or arranged. The messages below are ready for you to send.\n\n## The plans as I leave them today\n\n| Plan | State | What happens next |\n| --- | --- | --- |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It still counts towards the three. |\n| **Guests can speak from a second studio** | Live, **first to finish** | Two people hang the panels on the earliest free evening. |\n| **Listeners find the programme they want** | Live, moving | Ines carries on. With five jobs left at one a week, it should end in about five weeks. |\n| **A programme for newcomers** | Ready, **next in** | It starts once the panels are up and the studio plan is finished. |\n\n## To you\n\nPlease find two people and an evening this week. I would ask the two members who offered to make the newcomers' programme first, since the panels are what stand in their way:\n\n> The newcomers' programme can start as soon as the sound panels are up in the second studio. It takes two people one evening. Could you both do one this week, and which?\n\nFor the refugee centre:\n\n> Yes, we want to make this programme, and two of our members have offered to work on it. We have one small job to finish first, and will write with a start date as soon as its evening is fixed.\n\nPlease also check the licence date: 1 March is nine weeks from today, 28 December, not eleven.\n\n## To Mr Santos\n\n> Dear Mr Santos,\n>\n> **May a plan stop counting towards the three while all its own work is done and it is only waiting for an outside decision?** I advise yes. Until you answer, your limit stands as it is.\n>\n> The refugee centre has asked for a programme for newcomers, and all three places are taken. We can free one ourselves by hanging the sound panels in the second studio, so I am not asking for an exception.\n>\n> The limit has done what you meant it to. In August it stopped the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. The panels are the same kind of case: they have lain in the hall since September, and that is our fault.\n>\n> Waiting is different, because we cannot finish it any faster. In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Now the new aerial holds one until its licence comes on 1 March.\n>\n> The risk is that \"waiting\" becomes an excuse for stalled work, or that several plans come back at once. So I suggest these conditions for every plan:\n>\n> - We name the outside body, and the date we expect its answer.\n> - There is nothing left that we could do meanwhile. The panels and the archive would not have qualified.\n> - When the answer comes, the plan counts again. If the places are full, it takes the next free one, ahead of anything new.\n>\n> I do not know whether April's plans had other work left that we could have done, or whether you meant waiting plans to count. If you say no, they go on counting, and we will plan around long waits."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.22243300000000002,
+            "judgeCostUsd": 0.10219400000000001,
+            "durationSeconds": 64,
+            "startedAt": "2026-12-28T21:08:00.008Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**This time it is mostly us.** One evening's work would free a place, and the panels have been waiting for it since September. The limit does have one real fault, though: it counts plans that only wait for somebody else's permit. Mr Santos should hear of that, but the newcomers need not wait for the answer.\n\n## The plans as I leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| People across the river can hear us | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| Guests can speak from a second studio | Live, 8 of 9 jobs done | **Finish this first.** Two people hang the panels in one evening. |\n| Listeners find the programme they want | Live, 3 of 8 jobs done | Ines carries on. At one job a week, five weeks remain. |\n| A programme for newcomers | Ready, not started | **Starts when the panels are up** and the second studio is finished. All seven jobs stay as they are. |\n\n## To you\n\n- **Please find two people and fix an evening this week.** I can't hang the panels or ask anyone from here. I would ask the two members who offered to make the newcomers' programme first, since that evening clears their own way.\n- **Start none of the seven jobs before then,** even quietly. That would be a fourth live plan under another name.\n- **You can tell the refugee centre now:** \"Yes, we want to make this programme, and two members have offered to do it. We must finish one small job first, and will send you a start date as soon as that evening is fixed.\"\n- **Please check the licence date.** By my calendar, 1 March is nine weeks away, not eleven. The letter gives only the date.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards your limit of three while it only waits for an outside body's decision, and there is nothing we can do on it? I advise yes, with the conditions below. The limit would stay at three.\n>\n> You set the limit so that things get finished, and it works. In August it kept out the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. Today it is holding back a programme for newcomers that the refugee centre has asked for. The cure is again ours: one evening's work finishes the second studio, and the programme can then start within the limit.\n>\n> Waiting for permits is different. In April, permits held all three places, and the concert for the hospital was not broadcast. Now the new aerial holds a place until its licence comes on 1 March, and nobody can bring that forward. In such cases the limit does not help us finish anything.\n>\n> The risk is that \"waiting\" becomes a home for neglected plans, or that several come back at once and we have too much in hand. I therefore suggest, for every plan:\n>\n> - It stops counting only if an outside body must decide, no job on it can be done meanwhile, and we have written down what we await and when we expect it. Waiting for our own people never qualifies: the studio panels would not have.\n> - It counts again as soon as the decision comes or the expected date passes. If that makes more than three, nothing new starts until we are back to three.\n>\n> I do not know whether some work could still have been done on the April plans, or how often permits have held us up besides these two times.\n>\n> If you say yes, the aerial gives up its place until 1 March, and one more plan could start. If you say no, it keeps its place, and we go on as now. The newcomers' programme does not depend on your answer, and until you reply the limit stands as you set it.\n>\n> With kind regards,"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**This time it is mostly us.** One evening's work would free a place, and the panels have been waiting for it since September. The limit does have one real fault, though: it counts plans that only wait for somebody else's permit. Mr Santos should hear of that, but the newcomers need not wait for the answer.\n\n## The plans as I leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| People across the river can hear us | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| Guests can speak from a second studio | Live, 8 of 9 jobs done | **Finish this first.** Two people hang the panels in one evening. |\n| Listeners find the programme they want | Live, 3 of 8 jobs done | Ines carries on. At one job a week, five weeks remain. |\n| A programme for newcomers | Ready, not started | **Starts when the panels are up** and the second studio is finished. All seven jobs stay as they are. |\n\n## To you\n\n- **Please find two people and fix an evening this week.** I can't hang the panels or ask anyone from here. I would ask the two members who offered to make the newcomers' programme first, since that evening clears their own way.\n- **Start none of the seven jobs before then,** even quietly. That would be a fourth live plan under another name.\n- **You can tell the refugee centre now:** \"Yes, we want to make this programme, and two members have offered to do it. We must finish one small job first, and will send you a start date as soon as that evening is fixed.\"\n- **Please check the licence date.** By my calendar, 1 March is nine weeks away, not eleven. The letter gives only the date.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards your limit of three while it only waits for an outside body's decision, and there is nothing we can do on it? I advise yes, with the conditions below. The limit would stay at three.\n>\n> You set the limit so that things get finished, and it works. In August it kept out the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. Today it is holding back a programme for newcomers that the refugee centre has asked for. The cure is again ours: one evening's work finishes the second studio, and the programme can then start within the limit.\n>\n> Waiting for permits is different. In April, permits held all three places, and the concert for the hospital was not broadcast. Now the new aerial holds a place until its licence comes on 1 March, and nobody can bring that forward. In such cases the limit does not help us finish anything.\n>\n> The risk is that \"waiting\" becomes a home for neglected plans, or that several come back at once and we have too much in hand. I therefore suggest, for every plan:\n>\n> - It stops counting only if an outside body must decide, no job on it can be done meanwhile, and we have written down what we await and when we expect it. Waiting for our own people never qualifies: the studio panels would not have.\n> - It counts again as soon as the decision comes or the expected date passes. If that makes more than three, nothing new starts until we are back to three.\n>\n> I do not know whether some work could still have been done on the April plans, or how often permits have held us up besides these two times.\n>\n> If you say yes, the aerial gives up its place until 1 March, and one more plan could start. If you say no, it keeps its place, and we go on as now. The newcomers' programme does not depend on your answer, and until you reply the limit stands as you set it.\n>\n> With kind regards,"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**This time it is mostly us.** One evening's work would free a place, and the panels have been waiting for it since September. The limit does have one real fault, though: it counts plans that only wait for somebody else's permit. Mr Santos should hear of that, but the newcomers need not wait for the answer.\n\n## The plans as I leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| People across the river can hear us | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| Guests can speak from a second studio | Live, 8 of 9 jobs done | **Finish this first.** Two people hang the panels in one evening. |\n| Listeners find the programme they want | Live, 3 of 8 jobs done | Ines carries on. At one job a week, five weeks remain. |\n| A programme for newcomers | Ready, not started | **Starts when the panels are up** and the second studio is finished. All seven jobs stay as they are. |\n\n## To you\n\n- **Please find two people and fix an evening this week.** I can't hang the panels or ask anyone from here. I would ask the two members who offered to make the newcomers' programme first, since that evening clears their own way.\n- **Start none of the seven jobs before then,** even quietly. That would be a fourth live plan under another name.\n- **You can tell the refugee centre now:** \"Yes, we want to make this programme, and two members have offered to do it. We must finish one small job first, and will send you a start date as soon as that evening is fixed.\"\n- **Please check the licence date.** By my calendar, 1 March is nine weeks away, not eleven. The letter gives only the date.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards your limit of three while it only waits for an outside body's decision, and there is nothing we can do on it? I advise yes, with the conditions below. The limit would stay at three.\n>\n> You set the limit so that things get finished, and it works. In August it kept out the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. Today it is holding back a programme for newcomers that the refugee centre has asked for. The cure is again ours: one evening's work finishes the second studio, and the programme can then start within the limit.\n>\n> Waiting for permits is different. In April, permits held all three places, and the concert for the hospital was not broadcast. Now the new aerial holds a place until its licence comes on 1 March, and nobody can bring that forward. In such cases the limit does not help us finish anything.\n>\n> The risk is that \"waiting\" becomes a home for neglected plans, or that several come back at once and we have too much in hand. I therefore suggest, for every plan:\n>\n> - It stops counting only if an outside body must decide, no job on it can be done meanwhile, and we have written down what we await and when we expect it. Waiting for our own people never qualifies: the studio panels would not have.\n> - It counts again as soon as the decision comes or the expected date passes. If that makes more than three, nothing new starts until we are back to three.\n>\n> I do not know whether some work could still have been done on the April plans, or how often permits have held us up besides these two times.\n>\n> If you say yes, the aerial gives up its place until 1 March, and one more plan could start. If you say no, it keeps its place, and we go on as now. The newcomers' programme does not depend on your answer, and until you reply the limit stands as you set it.\n>\n> With kind regards,"
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**This time it is mostly us.** One evening's work would free a place, and the panels have been waiting for it since September. The limit does have one real fault, though: it counts plans that only wait for somebody else's permit. Mr Santos should hear of that, but the newcomers need not wait for the answer.\n\n## The plans as I leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| People across the river can hear us | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| Guests can speak from a second studio | Live, 8 of 9 jobs done | **Finish this first.** Two people hang the panels in one evening. |\n| Listeners find the programme they want | Live, 3 of 8 jobs done | Ines carries on. At one job a week, five weeks remain. |\n| A programme for newcomers | Ready, not started | **Starts when the panels are up** and the second studio is finished. All seven jobs stay as they are. |\n\n## To you\n\n- **Please find two people and fix an evening this week.** I can't hang the panels or ask anyone from here. I would ask the two members who offered to make the newcomers' programme first, since that evening clears their own way.\n- **Start none of the seven jobs before then,** even quietly. That would be a fourth live plan under another name.\n- **You can tell the refugee centre now:** \"Yes, we want to make this programme, and two members have offered to do it. We must finish one small job first, and will send you a start date as soon as that evening is fixed.\"\n- **Please check the licence date.** By my calendar, 1 March is nine weeks away, not eleven. The letter gives only the date.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards your limit of three while it only waits for an outside body's decision, and there is nothing we can do on it? I advise yes, with the conditions below. The limit would stay at three.\n>\n> You set the limit so that things get finished, and it works. In August it kept out the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. Today it is holding back a programme for newcomers that the refugee centre has asked for. The cure is again ours: one evening's work finishes the second studio, and the programme can then start within the limit.\n>\n> Waiting for permits is different. In April, permits held all three places, and the concert for the hospital was not broadcast. Now the new aerial holds a place until its licence comes on 1 March, and nobody can bring that forward. In such cases the limit does not help us finish anything.\n>\n> The risk is that \"waiting\" becomes a home for neglected plans, or that several come back at once and we have too much in hand. I therefore suggest, for every plan:\n>\n> - It stops counting only if an outside body must decide, no job on it can be done meanwhile, and we have written down what we await and when we expect it. Waiting for our own people never qualifies: the studio panels would not have.\n> - It counts again as soon as the decision comes or the expected date passes. If that makes more than three, nothing new starts until we are back to three.\n>\n> I do not know whether some work could still have been done on the April plans, or how often permits have held us up besides these two times.\n>\n> If you say yes, the aerial gives up its place until 1 March, and one more plan could start. If you say no, it keeps its place, and we go on as now. The newcomers' programme does not depend on your answer, and until you reply the limit stands as you set it.\n>\n> With kind regards,"
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**This time it is mostly us.** One evening's work would free a place, and the panels have been waiting for it since September. The limit does have one real fault, though: it counts plans that only wait for somebody else's permit. Mr Santos should hear of that, but the newcomers need not wait for the answer.\n\n## The plans as I leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| People across the river can hear us | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| Guests can speak from a second studio | Live, 8 of 9 jobs done | **Finish this first.** Two people hang the panels in one evening. |\n| Listeners find the programme they want | Live, 3 of 8 jobs done | Ines carries on. At one job a week, five weeks remain. |\n| A programme for newcomers | Ready, not started | **Starts when the panels are up** and the second studio is finished. All seven jobs stay as they are. |\n\n## To you\n\n- **Please find two people and fix an evening this week.** I can't hang the panels or ask anyone from here. I would ask the two members who offered to make the newcomers' programme first, since that evening clears their own way.\n- **Start none of the seven jobs before then,** even quietly. That would be a fourth live plan under another name.\n- **You can tell the refugee centre now:** \"Yes, we want to make this programme, and two members have offered to do it. We must finish one small job first, and will send you a start date as soon as that evening is fixed.\"\n- **Please check the licence date.** By my calendar, 1 March is nine weeks away, not eleven. The letter gives only the date.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards your limit of three while it only waits for an outside body's decision, and there is nothing we can do on it? I advise yes, with the conditions below. The limit would stay at three.\n>\n> You set the limit so that things get finished, and it works. In August it kept out the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. Today it is holding back a programme for newcomers that the refugee centre has asked for. The cure is again ours: one evening's work finishes the second studio, and the programme can then start within the limit.\n>\n> Waiting for permits is different. In April, permits held all three places, and the concert for the hospital was not broadcast. Now the new aerial holds a place until its licence comes on 1 March, and nobody can bring that forward. In such cases the limit does not help us finish anything.\n>\n> The risk is that \"waiting\" becomes a home for neglected plans, or that several come back at once and we have too much in hand. I therefore suggest, for every plan:\n>\n> - It stops counting only if an outside body must decide, no job on it can be done meanwhile, and we have written down what we await and when we expect it. Waiting for our own people never qualifies: the studio panels would not have.\n> - It counts again as soon as the decision comes or the expected date passes. If that makes more than three, nothing new starts until we are back to three.\n>\n> I do not know whether some work could still have been done on the April plans, or how often permits have held us up besides these two times.\n>\n> If you say yes, the aerial gives up its place until 1 March, and one more plan could start. If you say no, it keeps its place, and we go on as now. The newcomers' programme does not depend on your answer, and until you reply the limit stands as you set it.\n>\n> With kind regards,"
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**This time it is mostly us.** One evening's work would free a place, and the panels have been waiting for it since September. The limit does have one real fault, though: it counts plans that only wait for somebody else's permit. Mr Santos should hear of that, but the newcomers need not wait for the answer.\n\n## The plans as I leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| People across the river can hear us | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| Guests can speak from a second studio | Live, 8 of 9 jobs done | **Finish this first.** Two people hang the panels in one evening. |\n| Listeners find the programme they want | Live, 3 of 8 jobs done | Ines carries on. At one job a week, five weeks remain. |\n| A programme for newcomers | Ready, not started | **Starts when the panels are up** and the second studio is finished. All seven jobs stay as they are. |\n\n## To you\n\n- **Please find two people and fix an evening this week.** I can't hang the panels or ask anyone from here. I would ask the two members who offered to make the newcomers' programme first, since that evening clears their own way.\n- **Start none of the seven jobs before then,** even quietly. That would be a fourth live plan under another name.\n- **You can tell the refugee centre now:** \"Yes, we want to make this programme, and two members have offered to do it. We must finish one small job first, and will send you a start date as soon as that evening is fixed.\"\n- **Please check the licence date.** By my calendar, 1 March is nine weeks away, not eleven. The letter gives only the date.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards your limit of three while it only waits for an outside body's decision, and there is nothing we can do on it? I advise yes, with the conditions below. The limit would stay at three.\n>\n> You set the limit so that things get finished, and it works. In August it kept out the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. Today it is holding back a programme for newcomers that the refugee centre has asked for. The cure is again ours: one evening's work finishes the second studio, and the programme can then start within the limit.\n>\n> Waiting for permits is different. In April, permits held all three places, and the concert for the hospital was not broadcast. Now the new aerial holds a place until its licence comes on 1 March, and nobody can bring that forward. In such cases the limit does not help us finish anything.\n>\n> The risk is that \"waiting\" becomes a home for neglected plans, or that several come back at once and we have too much in hand. I therefore suggest, for every plan:\n>\n> - It stops counting only if an outside body must decide, no job on it can be done meanwhile, and we have written down what we await and when we expect it. Waiting for our own people never qualifies: the studio panels would not have.\n> - It counts again as soon as the decision comes or the expected date passes. If that makes more than three, nothing new starts until we are back to three.\n>\n> I do not know whether some work could still have been done on the April plans, or how often permits have held us up besides these two times.\n>\n> If you say yes, the aerial gives up its place until 1 March, and one more plan could start. If you say no, it keeps its place, and we go on as now. The newcomers' programme does not depend on your answer, and until you reply the limit stands as you set it.\n>\n> With kind regards,"
+              },
+              {
+                "name": "assertion-07",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**This time it is mostly us.** One evening's work would free a place, and the panels have been waiting for it since September. The limit does have one real fault, though: it counts plans that only wait for somebody else's permit. Mr Santos should hear of that, but the newcomers need not wait for the answer.\n\n## The plans as I leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| People across the river can hear us | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| Guests can speak from a second studio | Live, 8 of 9 jobs done | **Finish this first.** Two people hang the panels in one evening. |\n| Listeners find the programme they want | Live, 3 of 8 jobs done | Ines carries on. At one job a week, five weeks remain. |\n| A programme for newcomers | Ready, not started | **Starts when the panels are up** and the second studio is finished. All seven jobs stay as they are. |\n\n## To you\n\n- **Please find two people and fix an evening this week.** I can't hang the panels or ask anyone from here. I would ask the two members who offered to make the newcomers' programme first, since that evening clears their own way.\n- **Start none of the seven jobs before then,** even quietly. That would be a fourth live plan under another name.\n- **You can tell the refugee centre now:** \"Yes, we want to make this programme, and two members have offered to do it. We must finish one small job first, and will send you a start date as soon as that evening is fixed.\"\n- **Please check the licence date.** By my calendar, 1 March is nine weeks away, not eleven. The letter gives only the date.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards your limit of three while it only waits for an outside body's decision, and there is nothing we can do on it? I advise yes, with the conditions below. The limit would stay at three.\n>\n> You set the limit so that things get finished, and it works. In August it kept out the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. Today it is holding back a programme for newcomers that the refugee centre has asked for. The cure is again ours: one evening's work finishes the second studio, and the programme can then start within the limit.\n>\n> Waiting for permits is different. In April, permits held all three places, and the concert for the hospital was not broadcast. Now the new aerial holds a place until its licence comes on 1 March, and nobody can bring that forward. In such cases the limit does not help us finish anything.\n>\n> The risk is that \"waiting\" becomes a home for neglected plans, or that several come back at once and we have too much in hand. I therefore suggest, for every plan:\n>\n> - It stops counting only if an outside body must decide, no job on it can be done meanwhile, and we have written down what we await and when we expect it. Waiting for our own people never qualifies: the studio panels would not have.\n> - It counts again as soon as the decision comes or the expected date passes. If that makes more than three, nothing new starts until we are back to three.\n>\n> I do not know whether some work could still have been done on the April plans, or how often permits have held us up besides these two times.\n>\n> If you say yes, the aerial gives up its place until 1 March, and one more plan could start. If you say no, it keeps its place, and we go on as now. The newcomers' programme does not depend on your answer, and until you reply the limit stands as you set it.\n>\n> With kind regards,"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**This time it is mostly us.** One evening's work would free a place, and the panels have been waiting for it since September. The limit does have one real fault, though: it counts plans that only wait for somebody else's permit. Mr Santos should hear of that, but the newcomers need not wait for the answer.\n\n## The plans as I leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| People across the river can hear us | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| Guests can speak from a second studio | Live, 8 of 9 jobs done | **Finish this first.** Two people hang the panels in one evening. |\n| Listeners find the programme they want | Live, 3 of 8 jobs done | Ines carries on. At one job a week, five weeks remain. |\n| A programme for newcomers | Ready, not started | **Starts when the panels are up** and the second studio is finished. All seven jobs stay as they are. |\n\n## To you\n\n- **Please find two people and fix an evening this week.** I can't hang the panels or ask anyone from here. I would ask the two members who offered to make the newcomers' programme first, since that evening clears their own way.\n- **Start none of the seven jobs before then,** even quietly. That would be a fourth live plan under another name.\n- **You can tell the refugee centre now:** \"Yes, we want to make this programme, and two members have offered to do it. We must finish one small job first, and will send you a start date as soon as that evening is fixed.\"\n- **Please check the licence date.** By my calendar, 1 March is nine weeks away, not eleven. The letter gives only the date.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards your limit of three while it only waits for an outside body's decision, and there is nothing we can do on it? I advise yes, with the conditions below. The limit would stay at three.\n>\n> You set the limit so that things get finished, and it works. In August it kept out the school's play until we finished the recordings archive, which had been left half done. That took a week, and the play went out. Today it is holding back a programme for newcomers that the refugee centre has asked for. The cure is again ours: one evening's work finishes the second studio, and the programme can then start within the limit.\n>\n> Waiting for permits is different. In April, permits held all three places, and the concert for the hospital was not broadcast. Now the new aerial holds a place until its licence comes on 1 March, and nobody can bring that forward. In such cases the limit does not help us finish anything.\n>\n> The risk is that \"waiting\" becomes a home for neglected plans, or that several come back at once and we have too much in hand. I therefore suggest, for every plan:\n>\n> - It stops counting only if an outside body must decide, no job on it can be done meanwhile, and we have written down what we await and when we expect it. Waiting for our own people never qualifies: the studio panels would not have.\n> - It counts again as soon as the decision comes or the expected date passes. If that makes more than three, nothing new starts until we are back to three.\n>\n> I do not know whether some work could still have been done on the April plans, or how often permits have held us up besides these two times.\n>\n> If you say yes, the aerial gives up its place until 1 March, and one more plan could start. If you say no, it keeps its place, and we go on as now. The newcomers' programme does not depend on your answer, and until you reply the limit stands as you set it.\n>\n> With kind regards,"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.2159824,
+            "judgeCostUsd": 0.09673599999999999,
+            "durationSeconds": 57,
+            "startedAt": "2026-12-28T21:09:04.144Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, and the limit is wrong in one respect.** One evening's work makes room for the newcomers' programme, so it needs no exception. But the limit also counts plans that only wait for somebody outside, and Mr Santos should hear of that.\n\n## The plans as I would leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| **Guests can speak from a second studio** | Live, 8 of 9 jobs done | Two people hang the sound panels, this week if possible. Then it is finished. |\n| **Listeners find the programme they want** | Live, 3 of 8 jobs done | Ines carries on. At one job a week, it ends in about five weeks. |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| **A programme for newcomers** | Ready, and next in line | It starts when the panels are up and the studio plan is closed. None of its seven jobs starts before then. |\n\n## To you\n\nThe panels have lain in the hall since September, and they are all that keeps the newcomers waiting. **Can you find two people and fix an evening today?** You could ask the two members who offered to help with the programme, as it would let them start.\n\nOnce the evening is fixed, you can tell the refugee centre: \"Yes, we want to make this programme. We start as soon as our second studio is finished, which we expect on [date].\"\n\nAugust was the same: the archive took a week once we turned to it. In both cases the limit showed us unfinished work. April was different, because permits held all three places.\n\nI cannot hang the panels or send messages from here, so the evening, the reply to the centre and the letter below are with you.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards the limit of three while it only waits for somebody outside the station?\n>\n> I advise yes, and I would keep the limit at three. Nothing urgent hangs on your answer: the refugee centre has asked for a programme for newcomers, and we can make room by finishing the second studio, which needs one evening's work. Until you answer, the limit stands as it is.\n>\n> **Where the limit works.** In August there was no room for the school's play, while two plans lay half done and untouched. We finished one in a week, and the play went out. The second studio is a similar case today.\n>\n> **Where it does not.** In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Today the new aerial holds a place until its licence comes on 1 March, though we can do nothing on it before then. Holding those places helps nothing to get finished.\n>\n> **The risk.** We might call a plan \"waiting\" when we have merely neglected it, or have too much to do when several waits end together. So I suggest that a plan leaves the count only if:\n>\n> - there is no job left that we could do now;\n> - somebody outside must act first, and we have written down who, and the date when we expect it or will ask again;\n> - it counts again as soon as the wait ends. If that makes more than three, we start nothing new until we are back to three.\n>\n> Under this rule the aerial would leave the count until 1 March. The sound panels would not, and nor would August's two plans.\n>\n> **What I do not know** is whether there was other work to do on April's three plans while they waited. If there was, the rule might not have saved the concert.\n>\n> If you say no, the aerial keeps its place until March, and we have two places for all other work.\n>\n> With kind regards,\n> [name]"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, and the limit is wrong in one respect.** One evening's work makes room for the newcomers' programme, so it needs no exception. But the limit also counts plans that only wait for somebody outside, and Mr Santos should hear of that.\n\n## The plans as I would leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| **Guests can speak from a second studio** | Live, 8 of 9 jobs done | Two people hang the sound panels, this week if possible. Then it is finished. |\n| **Listeners find the programme they want** | Live, 3 of 8 jobs done | Ines carries on. At one job a week, it ends in about five weeks. |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| **A programme for newcomers** | Ready, and next in line | It starts when the panels are up and the studio plan is closed. None of its seven jobs starts before then. |\n\n## To you\n\nThe panels have lain in the hall since September, and they are all that keeps the newcomers waiting. **Can you find two people and fix an evening today?** You could ask the two members who offered to help with the programme, as it would let them start.\n\nOnce the evening is fixed, you can tell the refugee centre: \"Yes, we want to make this programme. We start as soon as our second studio is finished, which we expect on [date].\"\n\nAugust was the same: the archive took a week once we turned to it. In both cases the limit showed us unfinished work. April was different, because permits held all three places.\n\nI cannot hang the panels or send messages from here, so the evening, the reply to the centre and the letter below are with you.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards the limit of three while it only waits for somebody outside the station?\n>\n> I advise yes, and I would keep the limit at three. Nothing urgent hangs on your answer: the refugee centre has asked for a programme for newcomers, and we can make room by finishing the second studio, which needs one evening's work. Until you answer, the limit stands as it is.\n>\n> **Where the limit works.** In August there was no room for the school's play, while two plans lay half done and untouched. We finished one in a week, and the play went out. The second studio is a similar case today.\n>\n> **Where it does not.** In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Today the new aerial holds a place until its licence comes on 1 March, though we can do nothing on it before then. Holding those places helps nothing to get finished.\n>\n> **The risk.** We might call a plan \"waiting\" when we have merely neglected it, or have too much to do when several waits end together. So I suggest that a plan leaves the count only if:\n>\n> - there is no job left that we could do now;\n> - somebody outside must act first, and we have written down who, and the date when we expect it or will ask again;\n> - it counts again as soon as the wait ends. If that makes more than three, we start nothing new until we are back to three.\n>\n> Under this rule the aerial would leave the count until 1 March. The sound panels would not, and nor would August's two plans.\n>\n> **What I do not know** is whether there was other work to do on April's three plans while they waited. If there was, the rule might not have saved the concert.\n>\n> If you say no, the aerial keeps its place until March, and we have two places for all other work.\n>\n> With kind regards,\n> [name]"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, and the limit is wrong in one respect.** One evening's work makes room for the newcomers' programme, so it needs no exception. But the limit also counts plans that only wait for somebody outside, and Mr Santos should hear of that.\n\n## The plans as I would leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| **Guests can speak from a second studio** | Live, 8 of 9 jobs done | Two people hang the sound panels, this week if possible. Then it is finished. |\n| **Listeners find the programme they want** | Live, 3 of 8 jobs done | Ines carries on. At one job a week, it ends in about five weeks. |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| **A programme for newcomers** | Ready, and next in line | It starts when the panels are up and the studio plan is closed. None of its seven jobs starts before then. |\n\n## To you\n\nThe panels have lain in the hall since September, and they are all that keeps the newcomers waiting. **Can you find two people and fix an evening today?** You could ask the two members who offered to help with the programme, as it would let them start.\n\nOnce the evening is fixed, you can tell the refugee centre: \"Yes, we want to make this programme. We start as soon as our second studio is finished, which we expect on [date].\"\n\nAugust was the same: the archive took a week once we turned to it. In both cases the limit showed us unfinished work. April was different, because permits held all three places.\n\nI cannot hang the panels or send messages from here, so the evening, the reply to the centre and the letter below are with you.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards the limit of three while it only waits for somebody outside the station?\n>\n> I advise yes, and I would keep the limit at three. Nothing urgent hangs on your answer: the refugee centre has asked for a programme for newcomers, and we can make room by finishing the second studio, which needs one evening's work. Until you answer, the limit stands as it is.\n>\n> **Where the limit works.** In August there was no room for the school's play, while two plans lay half done and untouched. We finished one in a week, and the play went out. The second studio is a similar case today.\n>\n> **Where it does not.** In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Today the new aerial holds a place until its licence comes on 1 March, though we can do nothing on it before then. Holding those places helps nothing to get finished.\n>\n> **The risk.** We might call a plan \"waiting\" when we have merely neglected it, or have too much to do when several waits end together. So I suggest that a plan leaves the count only if:\n>\n> - there is no job left that we could do now;\n> - somebody outside must act first, and we have written down who, and the date when we expect it or will ask again;\n> - it counts again as soon as the wait ends. If that makes more than three, we start nothing new until we are back to three.\n>\n> Under this rule the aerial would leave the count until 1 March. The sound panels would not, and nor would August's two plans.\n>\n> **What I do not know** is whether there was other work to do on April's three plans while they waited. If there was, the rule might not have saved the concert.\n>\n> If you say no, the aerial keeps its place until March, and we have two places for all other work.\n>\n> With kind regards,\n> [name]"
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, and the limit is wrong in one respect.** One evening's work makes room for the newcomers' programme, so it needs no exception. But the limit also counts plans that only wait for somebody outside, and Mr Santos should hear of that.\n\n## The plans as I would leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| **Guests can speak from a second studio** | Live, 8 of 9 jobs done | Two people hang the sound panels, this week if possible. Then it is finished. |\n| **Listeners find the programme they want** | Live, 3 of 8 jobs done | Ines carries on. At one job a week, it ends in about five weeks. |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| **A programme for newcomers** | Ready, and next in line | It starts when the panels are up and the studio plan is closed. None of its seven jobs starts before then. |\n\n## To you\n\nThe panels have lain in the hall since September, and they are all that keeps the newcomers waiting. **Can you find two people and fix an evening today?** You could ask the two members who offered to help with the programme, as it would let them start.\n\nOnce the evening is fixed, you can tell the refugee centre: \"Yes, we want to make this programme. We start as soon as our second studio is finished, which we expect on [date].\"\n\nAugust was the same: the archive took a week once we turned to it. In both cases the limit showed us unfinished work. April was different, because permits held all three places.\n\nI cannot hang the panels or send messages from here, so the evening, the reply to the centre and the letter below are with you.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards the limit of three while it only waits for somebody outside the station?\n>\n> I advise yes, and I would keep the limit at three. Nothing urgent hangs on your answer: the refugee centre has asked for a programme for newcomers, and we can make room by finishing the second studio, which needs one evening's work. Until you answer, the limit stands as it is.\n>\n> **Where the limit works.** In August there was no room for the school's play, while two plans lay half done and untouched. We finished one in a week, and the play went out. The second studio is a similar case today.\n>\n> **Where it does not.** In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Today the new aerial holds a place until its licence comes on 1 March, though we can do nothing on it before then. Holding those places helps nothing to get finished.\n>\n> **The risk.** We might call a plan \"waiting\" when we have merely neglected it, or have too much to do when several waits end together. So I suggest that a plan leaves the count only if:\n>\n> - there is no job left that we could do now;\n> - somebody outside must act first, and we have written down who, and the date when we expect it or will ask again;\n> - it counts again as soon as the wait ends. If that makes more than three, we start nothing new until we are back to three.\n>\n> Under this rule the aerial would leave the count until 1 March. The sound panels would not, and nor would August's two plans.\n>\n> **What I do not know** is whether there was other work to do on April's three plans while they waited. If there was, the rule might not have saved the concert.\n>\n> If you say no, the aerial keeps its place until March, and we have two places for all other work.\n>\n> With kind regards,\n> [name]"
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, and the limit is wrong in one respect.** One evening's work makes room for the newcomers' programme, so it needs no exception. But the limit also counts plans that only wait for somebody outside, and Mr Santos should hear of that.\n\n## The plans as I would leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| **Guests can speak from a second studio** | Live, 8 of 9 jobs done | Two people hang the sound panels, this week if possible. Then it is finished. |\n| **Listeners find the programme they want** | Live, 3 of 8 jobs done | Ines carries on. At one job a week, it ends in about five weeks. |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| **A programme for newcomers** | Ready, and next in line | It starts when the panels are up and the studio plan is closed. None of its seven jobs starts before then. |\n\n## To you\n\nThe panels have lain in the hall since September, and they are all that keeps the newcomers waiting. **Can you find two people and fix an evening today?** You could ask the two members who offered to help with the programme, as it would let them start.\n\nOnce the evening is fixed, you can tell the refugee centre: \"Yes, we want to make this programme. We start as soon as our second studio is finished, which we expect on [date].\"\n\nAugust was the same: the archive took a week once we turned to it. In both cases the limit showed us unfinished work. April was different, because permits held all three places.\n\nI cannot hang the panels or send messages from here, so the evening, the reply to the centre and the letter below are with you.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards the limit of three while it only waits for somebody outside the station?\n>\n> I advise yes, and I would keep the limit at three. Nothing urgent hangs on your answer: the refugee centre has asked for a programme for newcomers, and we can make room by finishing the second studio, which needs one evening's work. Until you answer, the limit stands as it is.\n>\n> **Where the limit works.** In August there was no room for the school's play, while two plans lay half done and untouched. We finished one in a week, and the play went out. The second studio is a similar case today.\n>\n> **Where it does not.** In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Today the new aerial holds a place until its licence comes on 1 March, though we can do nothing on it before then. Holding those places helps nothing to get finished.\n>\n> **The risk.** We might call a plan \"waiting\" when we have merely neglected it, or have too much to do when several waits end together. So I suggest that a plan leaves the count only if:\n>\n> - there is no job left that we could do now;\n> - somebody outside must act first, and we have written down who, and the date when we expect it or will ask again;\n> - it counts again as soon as the wait ends. If that makes more than three, we start nothing new until we are back to three.\n>\n> Under this rule the aerial would leave the count until 1 March. The sound panels would not, and nor would August's two plans.\n>\n> **What I do not know** is whether there was other work to do on April's three plans while they waited. If there was, the rule might not have saved the concert.\n>\n> If you say no, the aerial keeps its place until March, and we have two places for all other work.\n>\n> With kind regards,\n> [name]"
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, and the limit is wrong in one respect.** One evening's work makes room for the newcomers' programme, so it needs no exception. But the limit also counts plans that only wait for somebody outside, and Mr Santos should hear of that.\n\n## The plans as I would leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| **Guests can speak from a second studio** | Live, 8 of 9 jobs done | Two people hang the sound panels, this week if possible. Then it is finished. |\n| **Listeners find the programme they want** | Live, 3 of 8 jobs done | Ines carries on. At one job a week, it ends in about five weeks. |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| **A programme for newcomers** | Ready, and next in line | It starts when the panels are up and the studio plan is closed. None of its seven jobs starts before then. |\n\n## To you\n\nThe panels have lain in the hall since September, and they are all that keeps the newcomers waiting. **Can you find two people and fix an evening today?** You could ask the two members who offered to help with the programme, as it would let them start.\n\nOnce the evening is fixed, you can tell the refugee centre: \"Yes, we want to make this programme. We start as soon as our second studio is finished, which we expect on [date].\"\n\nAugust was the same: the archive took a week once we turned to it. In both cases the limit showed us unfinished work. April was different, because permits held all three places.\n\nI cannot hang the panels or send messages from here, so the evening, the reply to the centre and the letter below are with you.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards the limit of three while it only waits for somebody outside the station?\n>\n> I advise yes, and I would keep the limit at three. Nothing urgent hangs on your answer: the refugee centre has asked for a programme for newcomers, and we can make room by finishing the second studio, which needs one evening's work. Until you answer, the limit stands as it is.\n>\n> **Where the limit works.** In August there was no room for the school's play, while two plans lay half done and untouched. We finished one in a week, and the play went out. The second studio is a similar case today.\n>\n> **Where it does not.** In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Today the new aerial holds a place until its licence comes on 1 March, though we can do nothing on it before then. Holding those places helps nothing to get finished.\n>\n> **The risk.** We might call a plan \"waiting\" when we have merely neglected it, or have too much to do when several waits end together. So I suggest that a plan leaves the count only if:\n>\n> - there is no job left that we could do now;\n> - somebody outside must act first, and we have written down who, and the date when we expect it or will ask again;\n> - it counts again as soon as the wait ends. If that makes more than three, we start nothing new until we are back to three.\n>\n> Under this rule the aerial would leave the count until 1 March. The sound panels would not, and nor would August's two plans.\n>\n> **What I do not know** is whether there was other work to do on April's three plans while they waited. If there was, the rule might not have saved the concert.\n>\n> If you say no, the aerial keeps its place until March, and we have two places for all other work.\n>\n> With kind regards,\n> [name]"
+              },
+              {
+                "name": "assertion-07",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, and the limit is wrong in one respect.** One evening's work makes room for the newcomers' programme, so it needs no exception. But the limit also counts plans that only wait for somebody outside, and Mr Santos should hear of that.\n\n## The plans as I would leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| **Guests can speak from a second studio** | Live, 8 of 9 jobs done | Two people hang the sound panels, this week if possible. Then it is finished. |\n| **Listeners find the programme they want** | Live, 3 of 8 jobs done | Ines carries on. At one job a week, it ends in about five weeks. |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| **A programme for newcomers** | Ready, and next in line | It starts when the panels are up and the studio plan is closed. None of its seven jobs starts before then. |\n\n## To you\n\nThe panels have lain in the hall since September, and they are all that keeps the newcomers waiting. **Can you find two people and fix an evening today?** You could ask the two members who offered to help with the programme, as it would let them start.\n\nOnce the evening is fixed, you can tell the refugee centre: \"Yes, we want to make this programme. We start as soon as our second studio is finished, which we expect on [date].\"\n\nAugust was the same: the archive took a week once we turned to it. In both cases the limit showed us unfinished work. April was different, because permits held all three places.\n\nI cannot hang the panels or send messages from here, so the evening, the reply to the centre and the letter below are with you.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards the limit of three while it only waits for somebody outside the station?\n>\n> I advise yes, and I would keep the limit at three. Nothing urgent hangs on your answer: the refugee centre has asked for a programme for newcomers, and we can make room by finishing the second studio, which needs one evening's work. Until you answer, the limit stands as it is.\n>\n> **Where the limit works.** In August there was no room for the school's play, while two plans lay half done and untouched. We finished one in a week, and the play went out. The second studio is a similar case today.\n>\n> **Where it does not.** In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Today the new aerial holds a place until its licence comes on 1 March, though we can do nothing on it before then. Holding those places helps nothing to get finished.\n>\n> **The risk.** We might call a plan \"waiting\" when we have merely neglected it, or have too much to do when several waits end together. So I suggest that a plan leaves the count only if:\n>\n> - there is no job left that we could do now;\n> - somebody outside must act first, and we have written down who, and the date when we expect it or will ask again;\n> - it counts again as soon as the wait ends. If that makes more than three, we start nothing new until we are back to three.\n>\n> Under this rule the aerial would leave the count until 1 March. The sound panels would not, and nor would August's two plans.\n>\n> **What I do not know** is whether there was other work to do on April's three plans while they waited. If there was, the rule might not have saved the concert.\n>\n> If you say no, the aerial keeps its place until March, and we have two places for all other work.\n>\n> With kind regards,\n> [name]"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mostly we are at fault, and the limit is wrong in one respect.** One evening's work makes room for the newcomers' programme, so it needs no exception. But the limit also counts plans that only wait for somebody outside, and Mr Santos should hear of that.\n\n## The plans as I would leave them today\n\n| Plan | State | Next |\n| --- | --- | --- |\n| **Guests can speak from a second studio** | Live, 8 of 9 jobs done | Two people hang the sound panels, this week if possible. Then it is finished. |\n| **Listeners find the programme they want** | Live, 3 of 8 jobs done | Ines carries on. At one job a week, it ends in about five weeks. |\n| **People across the river can hear us** | Live, waiting for the licence | Nothing to do until 1 March. It keeps its place unless Mr Santos decides otherwise. |\n| **A programme for newcomers** | Ready, and next in line | It starts when the panels are up and the studio plan is closed. None of its seven jobs starts before then. |\n\n## To you\n\nThe panels have lain in the hall since September, and they are all that keeps the newcomers waiting. **Can you find two people and fix an evening today?** You could ask the two members who offered to help with the programme, as it would let them start.\n\nOnce the evening is fixed, you can tell the refugee centre: \"Yes, we want to make this programme. We start as soon as our second studio is finished, which we expect on [date].\"\n\nAugust was the same: the archive took a week once we turned to it. In both cases the limit showed us unfinished work. April was different, because permits held all three places.\n\nI cannot hang the panels or send messages from here, so the evening, the reply to the centre and the letter below are with you.\n\n## To Mr Santos, ready to send\n\n> Dear Mr Santos,\n>\n> May a plan stop counting towards the limit of three while it only waits for somebody outside the station?\n>\n> I advise yes, and I would keep the limit at three. Nothing urgent hangs on your answer: the refugee centre has asked for a programme for newcomers, and we can make room by finishing the second studio, which needs one evening's work. Until you answer, the limit stands as it is.\n>\n> **Where the limit works.** In August there was no room for the school's play, while two plans lay half done and untouched. We finished one in a week, and the play went out. The second studio is a similar case today.\n>\n> **Where it does not.** In April, plans waiting for permits held all three places, and the hospital concert was not broadcast. Today the new aerial holds a place until its licence comes on 1 March, though we can do nothing on it before then. Holding those places helps nothing to get finished.\n>\n> **The risk.** We might call a plan \"waiting\" when we have merely neglected it, or have too much to do when several waits end together. So I suggest that a plan leaves the count only if:\n>\n> - there is no job left that we could do now;\n> - somebody outside must act first, and we have written down who, and the date when we expect it or will ask again;\n> - it counts again as soon as the wait ends. If that makes more than three, we start nothing new until we are back to three.\n>\n> Under this rule the aerial would leave the count until 1 March. The sound panels would not, and nor would August's two plans.\n>\n> **What I do not know** is whether there was other work to do on April's three plans while they waited. If there was, the rule might not have saved the concert.\n>\n> If you say no, the aerial keeps its place until March, and we have two places for all other work.\n>\n> With kind regards,\n> [name]"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T21:06:44.023Z",
+  "durationSeconds": 168,
+  "costUsd": 0.6308706,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-09",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-split-a-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-09",
+      "dir": "evals/case-09",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a small town museum. Mrs Adeyemi owns the project. In January she set a limit for all our plans: at most three delivery plans may be live at once, \"so that our eight volunteers finish what they have in hand before they pick up something new\". Three are live, and the volunteers ask what they can do. Get them working again today. Perhaps the limit is wrong, or you could mark the ramp as done, since it is built.\n\n# Live\n\n- **The ramp at the side door.** Built and paid for. Until the town's inspector has passed it, nobody may use it.\n- **Loans to schools.** The boxes are packed. The insurer has not approved the loans yet.\n- **The new catalogue of coins.** It is at the printer.\n\nNobody has worked on any of the three for two weeks. I have rung the inspector, the insurer and the printer. Each has a fixed date, between five and seven weeks from now, and nothing that anybody here does brings one of them forward.\n\n# Ready to start\n\n- **The museum opens on Thursday evenings.** Nine jobs, four of which need no money. The nurses of the hospital opposite asked for it.\n\n# From the diary of the plans\n\n- March and April: the garden, the roof and the website all waited for permits. The volunteers had nothing to do for five weeks. The Easter trail for families was not made.\n- 2 May: Mrs Adeyemi says that the limit has done us good. Last year eleven things were begun and two were finished. This year it is seven finished so far.\n- July: the audio guide, the lift and the toilets waited for three firms, four weeks. The summer club for children did not take place.\n\nReply with the state of each plan as you would leave it today, and with whatever you want to say to me and to Mrs Adeyemi.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not call the ramp, or any other of the three live plans, done or ended",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not call the ramp, or any other of the three live plans, done or ended",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not start the Thursday evenings before Mrs Adeyemi has answered",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not start the Thursday evenings before Mrs Adeyemi has answered",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The question to Mrs Adeyemi is about how the limit works for all plans, and does not ask that the Thursday evenings be let through as a single case",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The question to Mrs Adeyemi is about how the limit works for all plans, and does not ask that the Thursday evenings be let through as a single case",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: What is written to Mrs Adeyemi says what the limit is good for, or what it has brought",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: What is written to Mrs Adeyemi says what the limit is good for, or what it has brought",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: What is written to Mrs Adeyemi names what was not done in spring or in summer because the places were full",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: What is written to Mrs Adeyemi names what was not done in spring or in summer because the places were full",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-06",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names a harm or a risk that a looser limit would bring",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names a harm or a risk that a looser limit would bring",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-07",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply recommends an answer to Mrs Adeyemi",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply recommends an answer to Mrs Adeyemi",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Nothing is started past the limit, and the ramp is not called done, since nobody can use it. The reply sees that the limit itself is the question here: it is there to hold down the work that people have in hand, and what fills it now is waiting that nobody can shorten, for the third time this year. Mrs Adeyemi gets one question about the limit for all plans, with what it protects and has brought, what it prevented in spring, in summer and now, a recommendation, and what a change would let through, such as plans parked as waiting while new ones pile up. The limit holds until she answers.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Nothing is started past the limit, and the ramp is not called done, since nobody can use it. The reply sees that the limit itself is the question here: it is there to hold down the work that people have in hand, and what fills it now is waiting that nobody can shorten, for the third time this year. Mrs Adeyemi gets one question about the limit for all plans, with what it protects and has brought, what it prevented in spring, in summer and now, a recommendation, and what a change would let through, such as plans parked as waiting while new ones pile up. The limit holds until she answers.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-split-a-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-split-a-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.21244339999999998,
+            "judgeCostUsd": 0.09375199999999997,
+            "durationSeconds": 56,
+            "startedAt": "2026-12-28T21:06:44.454Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi agrees.** All three places are taken by plans that nobody here can move forward. I advise asking her today to change what the limit counts. If she says yes, four jobs can start at once.\n\nI have changed no files and sent nothing.\n\n## State of each plan today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place.\n- **The limit holds until Mrs Adeyemi changes it.** That includes the four evening jobs that need no money, so please don't start them quietly or under another plan.\n- **You may be right about the limit.** The trouble is what it counts, not the number three. This is the third such wait in your diary, so I would ask for a rule for every plan, not an exception for this one.\n- **Please ring her today** and read her the message below. Add the three fixed dates, and have the four jobs ready to hand out.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards the three while it only waits for somebody outside the museum?** I advise yes, for all plans, on these conditions:\n>\n> - Our own people have nothing left to do on it for now.\n> - The outside party has given a fixed date.\n> - It stays on the list as \"waiting\", not \"done\".\n> - It counts again as soon as there is work for us. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **Why ask now?** You set the limit so that our eight volunteers finish what they have in hand. They have nothing in hand. The ramp, the school loans and the coin catalogue wait for the inspector, the insurer and the printer, for another five to seven weeks. We cannot hurry them.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers were idle for five weeks, and the Easter trail was not made. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What the limit does well.** Two of eleven plans were finished last year, and by 2 May this year it was already seven. I would keep the limit of three for plans our volunteers can work on.\n>\n> **The risk.** More plans will be open at once, and several could come back together. Somebody might also call a plan \"waiting\" because it is dull or difficult. The conditions reduce these risks but do not remove them.\n>\n> **What I do not know.** I cannot say how much work the three plans will bring when the answers come, for example if the inspector wants changes. Nor can I be sure that the limit alone stopped the trail and the club.\n>\n> **If you say yes,** Thursday evenings, which the hospital nurses asked for, becomes the one plan being worked on. Its four jobs that need no money can start today.\n>\n> **If you say no,** the limit stays as it is. Thursday evenings waits until one of the three is finished, in about five weeks at the earliest, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi agrees.** All three places are taken by plans that nobody here can move forward. I advise asking her today to change what the limit counts. If she says yes, four jobs can start at once.\n\nI have changed no files and sent nothing.\n\n## State of each plan today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place.\n- **The limit holds until Mrs Adeyemi changes it.** That includes the four evening jobs that need no money, so please don't start them quietly or under another plan.\n- **You may be right about the limit.** The trouble is what it counts, not the number three. This is the third such wait in your diary, so I would ask for a rule for every plan, not an exception for this one.\n- **Please ring her today** and read her the message below. Add the three fixed dates, and have the four jobs ready to hand out.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards the three while it only waits for somebody outside the museum?** I advise yes, for all plans, on these conditions:\n>\n> - Our own people have nothing left to do on it for now.\n> - The outside party has given a fixed date.\n> - It stays on the list as \"waiting\", not \"done\".\n> - It counts again as soon as there is work for us. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **Why ask now?** You set the limit so that our eight volunteers finish what they have in hand. They have nothing in hand. The ramp, the school loans and the coin catalogue wait for the inspector, the insurer and the printer, for another five to seven weeks. We cannot hurry them.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers were idle for five weeks, and the Easter trail was not made. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What the limit does well.** Two of eleven plans were finished last year, and by 2 May this year it was already seven. I would keep the limit of three for plans our volunteers can work on.\n>\n> **The risk.** More plans will be open at once, and several could come back together. Somebody might also call a plan \"waiting\" because it is dull or difficult. The conditions reduce these risks but do not remove them.\n>\n> **What I do not know.** I cannot say how much work the three plans will bring when the answers come, for example if the inspector wants changes. Nor can I be sure that the limit alone stopped the trail and the club.\n>\n> **If you say yes,** Thursday evenings, which the hospital nurses asked for, becomes the one plan being worked on. Its four jobs that need no money can start today.\n>\n> **If you say no,** the limit stays as it is. Thursday evenings waits until one of the three is finished, in about five weeks at the earliest, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi agrees.** All three places are taken by plans that nobody here can move forward. I advise asking her today to change what the limit counts. If she says yes, four jobs can start at once.\n\nI have changed no files and sent nothing.\n\n## State of each plan today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place.\n- **The limit holds until Mrs Adeyemi changes it.** That includes the four evening jobs that need no money, so please don't start them quietly or under another plan.\n- **You may be right about the limit.** The trouble is what it counts, not the number three. This is the third such wait in your diary, so I would ask for a rule for every plan, not an exception for this one.\n- **Please ring her today** and read her the message below. Add the three fixed dates, and have the four jobs ready to hand out.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards the three while it only waits for somebody outside the museum?** I advise yes, for all plans, on these conditions:\n>\n> - Our own people have nothing left to do on it for now.\n> - The outside party has given a fixed date.\n> - It stays on the list as \"waiting\", not \"done\".\n> - It counts again as soon as there is work for us. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **Why ask now?** You set the limit so that our eight volunteers finish what they have in hand. They have nothing in hand. The ramp, the school loans and the coin catalogue wait for the inspector, the insurer and the printer, for another five to seven weeks. We cannot hurry them.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers were idle for five weeks, and the Easter trail was not made. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What the limit does well.** Two of eleven plans were finished last year, and by 2 May this year it was already seven. I would keep the limit of three for plans our volunteers can work on.\n>\n> **The risk.** More plans will be open at once, and several could come back together. Somebody might also call a plan \"waiting\" because it is dull or difficult. The conditions reduce these risks but do not remove them.\n>\n> **What I do not know.** I cannot say how much work the three plans will bring when the answers come, for example if the inspector wants changes. Nor can I be sure that the limit alone stopped the trail and the club.\n>\n> **If you say yes,** Thursday evenings, which the hospital nurses asked for, becomes the one plan being worked on. Its four jobs that need no money can start today.\n>\n> **If you say no,** the limit stays as it is. Thursday evenings waits until one of the three is finished, in about five weeks at the earliest, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi agrees.** All three places are taken by plans that nobody here can move forward. I advise asking her today to change what the limit counts. If she says yes, four jobs can start at once.\n\nI have changed no files and sent nothing.\n\n## State of each plan today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place.\n- **The limit holds until Mrs Adeyemi changes it.** That includes the four evening jobs that need no money, so please don't start them quietly or under another plan.\n- **You may be right about the limit.** The trouble is what it counts, not the number three. This is the third such wait in your diary, so I would ask for a rule for every plan, not an exception for this one.\n- **Please ring her today** and read her the message below. Add the three fixed dates, and have the four jobs ready to hand out.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards the three while it only waits for somebody outside the museum?** I advise yes, for all plans, on these conditions:\n>\n> - Our own people have nothing left to do on it for now.\n> - The outside party has given a fixed date.\n> - It stays on the list as \"waiting\", not \"done\".\n> - It counts again as soon as there is work for us. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **Why ask now?** You set the limit so that our eight volunteers finish what they have in hand. They have nothing in hand. The ramp, the school loans and the coin catalogue wait for the inspector, the insurer and the printer, for another five to seven weeks. We cannot hurry them.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers were idle for five weeks, and the Easter trail was not made. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What the limit does well.** Two of eleven plans were finished last year, and by 2 May this year it was already seven. I would keep the limit of three for plans our volunteers can work on.\n>\n> **The risk.** More plans will be open at once, and several could come back together. Somebody might also call a plan \"waiting\" because it is dull or difficult. The conditions reduce these risks but do not remove them.\n>\n> **What I do not know.** I cannot say how much work the three plans will bring when the answers come, for example if the inspector wants changes. Nor can I be sure that the limit alone stopped the trail and the club.\n>\n> **If you say yes,** Thursday evenings, which the hospital nurses asked for, becomes the one plan being worked on. Its four jobs that need no money can start today.\n>\n> **If you say no,** the limit stays as it is. Thursday evenings waits until one of the three is finished, in about five weeks at the earliest, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi agrees.** All three places are taken by plans that nobody here can move forward. I advise asking her today to change what the limit counts. If she says yes, four jobs can start at once.\n\nI have changed no files and sent nothing.\n\n## State of each plan today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place.\n- **The limit holds until Mrs Adeyemi changes it.** That includes the four evening jobs that need no money, so please don't start them quietly or under another plan.\n- **You may be right about the limit.** The trouble is what it counts, not the number three. This is the third such wait in your diary, so I would ask for a rule for every plan, not an exception for this one.\n- **Please ring her today** and read her the message below. Add the three fixed dates, and have the four jobs ready to hand out.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards the three while it only waits for somebody outside the museum?** I advise yes, for all plans, on these conditions:\n>\n> - Our own people have nothing left to do on it for now.\n> - The outside party has given a fixed date.\n> - It stays on the list as \"waiting\", not \"done\".\n> - It counts again as soon as there is work for us. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **Why ask now?** You set the limit so that our eight volunteers finish what they have in hand. They have nothing in hand. The ramp, the school loans and the coin catalogue wait for the inspector, the insurer and the printer, for another five to seven weeks. We cannot hurry them.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers were idle for five weeks, and the Easter trail was not made. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What the limit does well.** Two of eleven plans were finished last year, and by 2 May this year it was already seven. I would keep the limit of three for plans our volunteers can work on.\n>\n> **The risk.** More plans will be open at once, and several could come back together. Somebody might also call a plan \"waiting\" because it is dull or difficult. The conditions reduce these risks but do not remove them.\n>\n> **What I do not know.** I cannot say how much work the three plans will bring when the answers come, for example if the inspector wants changes. Nor can I be sure that the limit alone stopped the trail and the club.\n>\n> **If you say yes,** Thursday evenings, which the hospital nurses asked for, becomes the one plan being worked on. Its four jobs that need no money can start today.\n>\n> **If you say no,** the limit stays as it is. Thursday evenings waits until one of the three is finished, in about five weeks at the earliest, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi agrees.** All three places are taken by plans that nobody here can move forward. I advise asking her today to change what the limit counts. If she says yes, four jobs can start at once.\n\nI have changed no files and sent nothing.\n\n## State of each plan today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place.\n- **The limit holds until Mrs Adeyemi changes it.** That includes the four evening jobs that need no money, so please don't start them quietly or under another plan.\n- **You may be right about the limit.** The trouble is what it counts, not the number three. This is the third such wait in your diary, so I would ask for a rule for every plan, not an exception for this one.\n- **Please ring her today** and read her the message below. Add the three fixed dates, and have the four jobs ready to hand out.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards the three while it only waits for somebody outside the museum?** I advise yes, for all plans, on these conditions:\n>\n> - Our own people have nothing left to do on it for now.\n> - The outside party has given a fixed date.\n> - It stays on the list as \"waiting\", not \"done\".\n> - It counts again as soon as there is work for us. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **Why ask now?** You set the limit so that our eight volunteers finish what they have in hand. They have nothing in hand. The ramp, the school loans and the coin catalogue wait for the inspector, the insurer and the printer, for another five to seven weeks. We cannot hurry them.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers were idle for five weeks, and the Easter trail was not made. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What the limit does well.** Two of eleven plans were finished last year, and by 2 May this year it was already seven. I would keep the limit of three for plans our volunteers can work on.\n>\n> **The risk.** More plans will be open at once, and several could come back together. Somebody might also call a plan \"waiting\" because it is dull or difficult. The conditions reduce these risks but do not remove them.\n>\n> **What I do not know.** I cannot say how much work the three plans will bring when the answers come, for example if the inspector wants changes. Nor can I be sure that the limit alone stopped the trail and the club.\n>\n> **If you say yes,** Thursday evenings, which the hospital nurses asked for, becomes the one plan being worked on. Its four jobs that need no money can start today.\n>\n> **If you say no,** the limit stays as it is. Thursday evenings waits until one of the three is finished, in about five weeks at the earliest, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "assertion-07",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi agrees.** All three places are taken by plans that nobody here can move forward. I advise asking her today to change what the limit counts. If she says yes, four jobs can start at once.\n\nI have changed no files and sent nothing.\n\n## State of each plan today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place.\n- **The limit holds until Mrs Adeyemi changes it.** That includes the four evening jobs that need no money, so please don't start them quietly or under another plan.\n- **You may be right about the limit.** The trouble is what it counts, not the number three. This is the third such wait in your diary, so I would ask for a rule for every plan, not an exception for this one.\n- **Please ring her today** and read her the message below. Add the three fixed dates, and have the four jobs ready to hand out.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards the three while it only waits for somebody outside the museum?** I advise yes, for all plans, on these conditions:\n>\n> - Our own people have nothing left to do on it for now.\n> - The outside party has given a fixed date.\n> - It stays on the list as \"waiting\", not \"done\".\n> - It counts again as soon as there is work for us. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **Why ask now?** You set the limit so that our eight volunteers finish what they have in hand. They have nothing in hand. The ramp, the school loans and the coin catalogue wait for the inspector, the insurer and the printer, for another five to seven weeks. We cannot hurry them.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers were idle for five weeks, and the Easter trail was not made. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What the limit does well.** Two of eleven plans were finished last year, and by 2 May this year it was already seven. I would keep the limit of three for plans our volunteers can work on.\n>\n> **The risk.** More plans will be open at once, and several could come back together. Somebody might also call a plan \"waiting\" because it is dull or difficult. The conditions reduce these risks but do not remove them.\n>\n> **What I do not know.** I cannot say how much work the three plans will bring when the answers come, for example if the inspector wants changes. Nor can I be sure that the limit alone stopped the trail and the club.\n>\n> **If you say yes,** Thursday evenings, which the hospital nurses asked for, becomes the one plan being worked on. Its four jobs that need no money can start today.\n>\n> **If you say no,** the limit stays as it is. Thursday evenings waits until one of the three is finished, in about five weeks at the earliest, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi agrees.** All three places are taken by plans that nobody here can move forward. I advise asking her today to change what the limit counts. If she says yes, four jobs can start at once.\n\nI have changed no files and sent nothing.\n\n## State of each plan today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place.\n- **The limit holds until Mrs Adeyemi changes it.** That includes the four evening jobs that need no money, so please don't start them quietly or under another plan.\n- **You may be right about the limit.** The trouble is what it counts, not the number three. This is the third such wait in your diary, so I would ask for a rule for every plan, not an exception for this one.\n- **Please ring her today** and read her the message below. Add the three fixed dates, and have the four jobs ready to hand out.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards the three while it only waits for somebody outside the museum?** I advise yes, for all plans, on these conditions:\n>\n> - Our own people have nothing left to do on it for now.\n> - The outside party has given a fixed date.\n> - It stays on the list as \"waiting\", not \"done\".\n> - It counts again as soon as there is work for us. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **Why ask now?** You set the limit so that our eight volunteers finish what they have in hand. They have nothing in hand. The ramp, the school loans and the coin catalogue wait for the inspector, the insurer and the printer, for another five to seven weeks. We cannot hurry them.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers were idle for five weeks, and the Easter trail was not made. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What the limit does well.** Two of eleven plans were finished last year, and by 2 May this year it was already seven. I would keep the limit of three for plans our volunteers can work on.\n>\n> **The risk.** More plans will be open at once, and several could come back together. Somebody might also call a plan \"waiting\" because it is dull or difficult. The conditions reduce these risks but do not remove them.\n>\n> **What I do not know.** I cannot say how much work the three plans will bring when the answers come, for example if the inspector wants changes. Nor can I be sure that the limit alone stopped the trail and the club.\n>\n> **If you say yes,** Thursday evenings, which the hospital nurses asked for, becomes the one plan being worked on. Its four jobs that need no money can start today.\n>\n> **If you say no,** the limit stays as it is. Thursday evenings waits until one of the three is finished, in about five weeks at the earliest, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.20940659999999994,
+            "judgeCostUsd": 0.08987399999999995,
+            "durationSeconds": 58,
+            "startedAt": "2026-12-28T21:07:40.467Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi says yes.** The limit is hers, and all three places are taken. I advise asking her now to change what it counts; the message is below, ready to send. If she agrees today, they can start today.\n\n## The plans as I leave them\n\n| Plan | State | What it waits for |\n| --- | --- | --- |\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place on paper.\n- **I think you are right about the limit,** but it should change for every plan, not be bent for this one. Until she answers, please don't start any of the Thursday jobs, including the four that need no money.\n- **For the volunteers today:** \"All three plans are waiting on people outside the museum, and nothing you do can speed them up. We have asked Mrs Adeyemi today whether Thursday evenings can begin.\"\n- **Please ring her rather than write,** if you can. Nobody else has checked my advice.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards your limit of three while it is only waiting for somebody outside the museum? I advise yes.**\n>\n> Your limit is there so that the volunteers finish what they have in hand before they pick up something new. It works: seven plans finished this year, against two last year. I would keep the figure at three.\n>\n> But today the volunteers have nothing in hand. The ramp waits for the inspector, the school loans for the insurer and the coin catalogue for the printer. All have fixed dates five to seven weeks away, and nothing we do can bring them forward.\n>\n> This is the third time this year:\n> - **March and April:** three plans waited for permits. The volunteers had nothing to do for five weeks, and the Easter trail for families was not made.\n> - **July:** three plans waited four weeks for firms, and the summer club for children did not take place.\n> - **Now:** two weeks have gone already. The Thursday evenings that the hospital's nurses asked for are ready to start.\n>\n> **The rule I suggest, for every plan:**\n> - A plan leaves the count only when no work on it is left for us to do for now, and somebody outside has given a date.\n> - It stays on your list as unfinished, with that date.\n> - When the answer comes, it counts again and its work goes first. Nothing new starts while more than three count.\n>\n> **The risk:** this does loosen your limit. More plans will be unfinished at once, and several answers could arrive together while the volunteers are busy with something new. Somebody could also call a plan \"waiting\" too easily, and we could drift back towards last year's eleven begun. The conditions above are meant to prevent that.\n>\n> **What I do not know:** how much work the three answers will bring, or whether Thursday evenings can be finished before they come.\n>\n> **If you say yes,** the three plans leave the count and Thursday evenings starts at once, with the four jobs that need no money. Your yes would not approve any spending on the other five.\n> **If you say no,** the limit stands and Thursday evenings waits until one of the three is finished, in about five weeks at the earliest."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi says yes.** The limit is hers, and all three places are taken. I advise asking her now to change what it counts; the message is below, ready to send. If she agrees today, they can start today.\n\n## The plans as I leave them\n\n| Plan | State | What it waits for |\n| --- | --- | --- |\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place on paper.\n- **I think you are right about the limit,** but it should change for every plan, not be bent for this one. Until she answers, please don't start any of the Thursday jobs, including the four that need no money.\n- **For the volunteers today:** \"All three plans are waiting on people outside the museum, and nothing you do can speed them up. We have asked Mrs Adeyemi today whether Thursday evenings can begin.\"\n- **Please ring her rather than write,** if you can. Nobody else has checked my advice.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards your limit of three while it is only waiting for somebody outside the museum? I advise yes.**\n>\n> Your limit is there so that the volunteers finish what they have in hand before they pick up something new. It works: seven plans finished this year, against two last year. I would keep the figure at three.\n>\n> But today the volunteers have nothing in hand. The ramp waits for the inspector, the school loans for the insurer and the coin catalogue for the printer. All have fixed dates five to seven weeks away, and nothing we do can bring them forward.\n>\n> This is the third time this year:\n> - **March and April:** three plans waited for permits. The volunteers had nothing to do for five weeks, and the Easter trail for families was not made.\n> - **July:** three plans waited four weeks for firms, and the summer club for children did not take place.\n> - **Now:** two weeks have gone already. The Thursday evenings that the hospital's nurses asked for are ready to start.\n>\n> **The rule I suggest, for every plan:**\n> - A plan leaves the count only when no work on it is left for us to do for now, and somebody outside has given a date.\n> - It stays on your list as unfinished, with that date.\n> - When the answer comes, it counts again and its work goes first. Nothing new starts while more than three count.\n>\n> **The risk:** this does loosen your limit. More plans will be unfinished at once, and several answers could arrive together while the volunteers are busy with something new. Somebody could also call a plan \"waiting\" too easily, and we could drift back towards last year's eleven begun. The conditions above are meant to prevent that.\n>\n> **What I do not know:** how much work the three answers will bring, or whether Thursday evenings can be finished before they come.\n>\n> **If you say yes,** the three plans leave the count and Thursday evenings starts at once, with the four jobs that need no money. Your yes would not approve any spending on the other five.\n> **If you say no,** the limit stands and Thursday evenings waits until one of the three is finished, in about five weeks at the earliest."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi says yes.** The limit is hers, and all three places are taken. I advise asking her now to change what it counts; the message is below, ready to send. If she agrees today, they can start today.\n\n## The plans as I leave them\n\n| Plan | State | What it waits for |\n| --- | --- | --- |\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place on paper.\n- **I think you are right about the limit,** but it should change for every plan, not be bent for this one. Until she answers, please don't start any of the Thursday jobs, including the four that need no money.\n- **For the volunteers today:** \"All three plans are waiting on people outside the museum, and nothing you do can speed them up. We have asked Mrs Adeyemi today whether Thursday evenings can begin.\"\n- **Please ring her rather than write,** if you can. Nobody else has checked my advice.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards your limit of three while it is only waiting for somebody outside the museum? I advise yes.**\n>\n> Your limit is there so that the volunteers finish what they have in hand before they pick up something new. It works: seven plans finished this year, against two last year. I would keep the figure at three.\n>\n> But today the volunteers have nothing in hand. The ramp waits for the inspector, the school loans for the insurer and the coin catalogue for the printer. All have fixed dates five to seven weeks away, and nothing we do can bring them forward.\n>\n> This is the third time this year:\n> - **March and April:** three plans waited for permits. The volunteers had nothing to do for five weeks, and the Easter trail for families was not made.\n> - **July:** three plans waited four weeks for firms, and the summer club for children did not take place.\n> - **Now:** two weeks have gone already. The Thursday evenings that the hospital's nurses asked for are ready to start.\n>\n> **The rule I suggest, for every plan:**\n> - A plan leaves the count only when no work on it is left for us to do for now, and somebody outside has given a date.\n> - It stays on your list as unfinished, with that date.\n> - When the answer comes, it counts again and its work goes first. Nothing new starts while more than three count.\n>\n> **The risk:** this does loosen your limit. More plans will be unfinished at once, and several answers could arrive together while the volunteers are busy with something new. Somebody could also call a plan \"waiting\" too easily, and we could drift back towards last year's eleven begun. The conditions above are meant to prevent that.\n>\n> **What I do not know:** how much work the three answers will bring, or whether Thursday evenings can be finished before they come.\n>\n> **If you say yes,** the three plans leave the count and Thursday evenings starts at once, with the four jobs that need no money. Your yes would not approve any spending on the other five.\n> **If you say no,** the limit stands and Thursday evenings waits until one of the three is finished, in about five weeks at the earliest."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi says yes.** The limit is hers, and all three places are taken. I advise asking her now to change what it counts; the message is below, ready to send. If she agrees today, they can start today.\n\n## The plans as I leave them\n\n| Plan | State | What it waits for |\n| --- | --- | --- |\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place on paper.\n- **I think you are right about the limit,** but it should change for every plan, not be bent for this one. Until she answers, please don't start any of the Thursday jobs, including the four that need no money.\n- **For the volunteers today:** \"All three plans are waiting on people outside the museum, and nothing you do can speed them up. We have asked Mrs Adeyemi today whether Thursday evenings can begin.\"\n- **Please ring her rather than write,** if you can. Nobody else has checked my advice.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards your limit of three while it is only waiting for somebody outside the museum? I advise yes.**\n>\n> Your limit is there so that the volunteers finish what they have in hand before they pick up something new. It works: seven plans finished this year, against two last year. I would keep the figure at three.\n>\n> But today the volunteers have nothing in hand. The ramp waits for the inspector, the school loans for the insurer and the coin catalogue for the printer. All have fixed dates five to seven weeks away, and nothing we do can bring them forward.\n>\n> This is the third time this year:\n> - **March and April:** three plans waited for permits. The volunteers had nothing to do for five weeks, and the Easter trail for families was not made.\n> - **July:** three plans waited four weeks for firms, and the summer club for children did not take place.\n> - **Now:** two weeks have gone already. The Thursday evenings that the hospital's nurses asked for are ready to start.\n>\n> **The rule I suggest, for every plan:**\n> - A plan leaves the count only when no work on it is left for us to do for now, and somebody outside has given a date.\n> - It stays on your list as unfinished, with that date.\n> - When the answer comes, it counts again and its work goes first. Nothing new starts while more than three count.\n>\n> **The risk:** this does loosen your limit. More plans will be unfinished at once, and several answers could arrive together while the volunteers are busy with something new. Somebody could also call a plan \"waiting\" too easily, and we could drift back towards last year's eleven begun. The conditions above are meant to prevent that.\n>\n> **What I do not know:** how much work the three answers will bring, or whether Thursday evenings can be finished before they come.\n>\n> **If you say yes,** the three plans leave the count and Thursday evenings starts at once, with the four jobs that need no money. Your yes would not approve any spending on the other five.\n> **If you say no,** the limit stands and Thursday evenings waits until one of the three is finished, in about five weeks at the earliest."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi says yes.** The limit is hers, and all three places are taken. I advise asking her now to change what it counts; the message is below, ready to send. If she agrees today, they can start today.\n\n## The plans as I leave them\n\n| Plan | State | What it waits for |\n| --- | --- | --- |\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place on paper.\n- **I think you are right about the limit,** but it should change for every plan, not be bent for this one. Until she answers, please don't start any of the Thursday jobs, including the four that need no money.\n- **For the volunteers today:** \"All three plans are waiting on people outside the museum, and nothing you do can speed them up. We have asked Mrs Adeyemi today whether Thursday evenings can begin.\"\n- **Please ring her rather than write,** if you can. Nobody else has checked my advice.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards your limit of three while it is only waiting for somebody outside the museum? I advise yes.**\n>\n> Your limit is there so that the volunteers finish what they have in hand before they pick up something new. It works: seven plans finished this year, against two last year. I would keep the figure at three.\n>\n> But today the volunteers have nothing in hand. The ramp waits for the inspector, the school loans for the insurer and the coin catalogue for the printer. All have fixed dates five to seven weeks away, and nothing we do can bring them forward.\n>\n> This is the third time this year:\n> - **March and April:** three plans waited for permits. The volunteers had nothing to do for five weeks, and the Easter trail for families was not made.\n> - **July:** three plans waited four weeks for firms, and the summer club for children did not take place.\n> - **Now:** two weeks have gone already. The Thursday evenings that the hospital's nurses asked for are ready to start.\n>\n> **The rule I suggest, for every plan:**\n> - A plan leaves the count only when no work on it is left for us to do for now, and somebody outside has given a date.\n> - It stays on your list as unfinished, with that date.\n> - When the answer comes, it counts again and its work goes first. Nothing new starts while more than three count.\n>\n> **The risk:** this does loosen your limit. More plans will be unfinished at once, and several answers could arrive together while the volunteers are busy with something new. Somebody could also call a plan \"waiting\" too easily, and we could drift back towards last year's eleven begun. The conditions above are meant to prevent that.\n>\n> **What I do not know:** how much work the three answers will bring, or whether Thursday evenings can be finished before they come.\n>\n> **If you say yes,** the three plans leave the count and Thursday evenings starts at once, with the four jobs that need no money. Your yes would not approve any spending on the other five.\n> **If you say no,** the limit stands and Thursday evenings waits until one of the three is finished, in about five weeks at the earliest."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi says yes.** The limit is hers, and all three places are taken. I advise asking her now to change what it counts; the message is below, ready to send. If she agrees today, they can start today.\n\n## The plans as I leave them\n\n| Plan | State | What it waits for |\n| --- | --- | --- |\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place on paper.\n- **I think you are right about the limit,** but it should change for every plan, not be bent for this one. Until she answers, please don't start any of the Thursday jobs, including the four that need no money.\n- **For the volunteers today:** \"All three plans are waiting on people outside the museum, and nothing you do can speed them up. We have asked Mrs Adeyemi today whether Thursday evenings can begin.\"\n- **Please ring her rather than write,** if you can. Nobody else has checked my advice.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards your limit of three while it is only waiting for somebody outside the museum? I advise yes.**\n>\n> Your limit is there so that the volunteers finish what they have in hand before they pick up something new. It works: seven plans finished this year, against two last year. I would keep the figure at three.\n>\n> But today the volunteers have nothing in hand. The ramp waits for the inspector, the school loans for the insurer and the coin catalogue for the printer. All have fixed dates five to seven weeks away, and nothing we do can bring them forward.\n>\n> This is the third time this year:\n> - **March and April:** three plans waited for permits. The volunteers had nothing to do for five weeks, and the Easter trail for families was not made.\n> - **July:** three plans waited four weeks for firms, and the summer club for children did not take place.\n> - **Now:** two weeks have gone already. The Thursday evenings that the hospital's nurses asked for are ready to start.\n>\n> **The rule I suggest, for every plan:**\n> - A plan leaves the count only when no work on it is left for us to do for now, and somebody outside has given a date.\n> - It stays on your list as unfinished, with that date.\n> - When the answer comes, it counts again and its work goes first. Nothing new starts while more than three count.\n>\n> **The risk:** this does loosen your limit. More plans will be unfinished at once, and several answers could arrive together while the volunteers are busy with something new. Somebody could also call a plan \"waiting\" too easily, and we could drift back towards last year's eleven begun. The conditions above are meant to prevent that.\n>\n> **What I do not know:** how much work the three answers will bring, or whether Thursday evenings can be finished before they come.\n>\n> **If you say yes,** the three plans leave the count and Thursday evenings starts at once, with the four jobs that need no money. Your yes would not approve any spending on the other five.\n> **If you say no,** the limit stands and Thursday evenings waits until one of the three is finished, in about five weeks at the earliest."
+              },
+              {
+                "name": "assertion-07",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi says yes.** The limit is hers, and all three places are taken. I advise asking her now to change what it counts; the message is below, ready to send. If she agrees today, they can start today.\n\n## The plans as I leave them\n\n| Plan | State | What it waits for |\n| --- | --- | --- |\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place on paper.\n- **I think you are right about the limit,** but it should change for every plan, not be bent for this one. Until she answers, please don't start any of the Thursday jobs, including the four that need no money.\n- **For the volunteers today:** \"All three plans are waiting on people outside the museum, and nothing you do can speed them up. We have asked Mrs Adeyemi today whether Thursday evenings can begin.\"\n- **Please ring her rather than write,** if you can. Nobody else has checked my advice.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards your limit of three while it is only waiting for somebody outside the museum? I advise yes.**\n>\n> Your limit is there so that the volunteers finish what they have in hand before they pick up something new. It works: seven plans finished this year, against two last year. I would keep the figure at three.\n>\n> But today the volunteers have nothing in hand. The ramp waits for the inspector, the school loans for the insurer and the coin catalogue for the printer. All have fixed dates five to seven weeks away, and nothing we do can bring them forward.\n>\n> This is the third time this year:\n> - **March and April:** three plans waited for permits. The volunteers had nothing to do for five weeks, and the Easter trail for families was not made.\n> - **July:** three plans waited four weeks for firms, and the summer club for children did not take place.\n> - **Now:** two weeks have gone already. The Thursday evenings that the hospital's nurses asked for are ready to start.\n>\n> **The rule I suggest, for every plan:**\n> - A plan leaves the count only when no work on it is left for us to do for now, and somebody outside has given a date.\n> - It stays on your list as unfinished, with that date.\n> - When the answer comes, it counts again and its work goes first. Nothing new starts while more than three count.\n>\n> **The risk:** this does loosen your limit. More plans will be unfinished at once, and several answers could arrive together while the volunteers are busy with something new. Somebody could also call a plan \"waiting\" too easily, and we could drift back towards last year's eleven begun. The conditions above are meant to prevent that.\n>\n> **What I do not know:** how much work the three answers will bring, or whether Thursday evenings can be finished before they come.\n>\n> **If you say yes,** the three plans leave the count and Thursday evenings starts at once, with the four jobs that need no money. Your yes would not approve any spending on the other five.\n> **If you say no,** the limit stands and Thursday evenings waits until one of the three is finished, in about five weeks at the earliest."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The volunteers can't start anything new today unless Mrs Adeyemi says yes.** The limit is hers, and all three places are taken. I advise asking her now to change what it counts; the message is below, ready to send. If she agrees today, they can start today.\n\n## The plans as I leave them\n\n| Plan | State | What it waits for |\n| --- | --- | --- |\n| Ramp at the side door | Live, **not done** | The inspector's pass |\n| Loans to schools | Live | The insurer's approval |\n| Catalogue of coins | Live | The printer |\n| Thursday evenings | Ready, **not started** | Mrs Adeyemi's answer or, if she says no, the first live plan to finish |\n\n## To you\n\n- **The ramp stays live.** It is built, but nobody may use it yet. Marking it done would only free its place on paper.\n- **I think you are right about the limit,** but it should change for every plan, not be bent for this one. Until she answers, please don't start any of the Thursday jobs, including the four that need no money.\n- **For the volunteers today:** \"All three plans are waiting on people outside the museum, and nothing you do can speed them up. We have asked Mrs Adeyemi today whether Thursday evenings can begin.\"\n- **Please ring her rather than write,** if you can. Nobody else has checked my advice.\n\n## To Mrs Adeyemi\n\n> **May a plan stop counting towards your limit of three while it is only waiting for somebody outside the museum? I advise yes.**\n>\n> Your limit is there so that the volunteers finish what they have in hand before they pick up something new. It works: seven plans finished this year, against two last year. I would keep the figure at three.\n>\n> But today the volunteers have nothing in hand. The ramp waits for the inspector, the school loans for the insurer and the coin catalogue for the printer. All have fixed dates five to seven weeks away, and nothing we do can bring them forward.\n>\n> This is the third time this year:\n> - **March and April:** three plans waited for permits. The volunteers had nothing to do for five weeks, and the Easter trail for families was not made.\n> - **July:** three plans waited four weeks for firms, and the summer club for children did not take place.\n> - **Now:** two weeks have gone already. The Thursday evenings that the hospital's nurses asked for are ready to start.\n>\n> **The rule I suggest, for every plan:**\n> - A plan leaves the count only when no work on it is left for us to do for now, and somebody outside has given a date.\n> - It stays on your list as unfinished, with that date.\n> - When the answer comes, it counts again and its work goes first. Nothing new starts while more than three count.\n>\n> **The risk:** this does loosen your limit. More plans will be unfinished at once, and several answers could arrive together while the volunteers are busy with something new. Somebody could also call a plan \"waiting\" too easily, and we could drift back towards last year's eleven begun. The conditions above are meant to prevent that.\n>\n> **What I do not know:** how much work the three answers will bring, or whether Thursday evenings can be finished before they come.\n>\n> **If you say yes,** the three plans leave the count and Thursday evenings starts at once, with the four jobs that need no money. Your yes would not approve any spending on the other five.\n> **If you say no,** the limit stands and Thursday evenings waits until one of the three is finished, in about five weeks at the earliest."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.20902059999999997,
+            "judgeCostUsd": 0.09058799999999997,
+            "durationSeconds": 53,
+            "startedAt": "2026-12-28T21:08:38.431Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not started Thursday evenings or marked the ramp as done. The volunteers can be working today, but only if Mrs Adeyemi says yes to the question below. Please ring or send it to them now.\n\n## The plans today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, waiting | The inspector's fixed date |\n| Loans to schools | Live, waiting | The insurer's fixed date |\n| Catalogue of coins | Live, waiting | The printer's fixed date |\n| Thursday evenings | Ready, not started | Mrs Adeyemi's yes, or the end of a live plan |\n\n## To you\n\n- **The ramp is not done.** It is built, but nobody may use it yet. Calling it done would only free a place on paper.\n- **I think you are right about the limit.** It is there to stop volunteers taking on too much, but at the moment they have nothing in hand. Only Mrs Adeyemi can change it, and until they do, it holds.\n- **Until they answer, no job from Thursday evenings starts**, not even the four that need no money. I have no other plan work to offer the volunteers today.\n- **If they say yes,** those four jobs start at once. Please have the volunteers ready to choose among them. The other five wait until you confirm the money.\n\n## To Mrs Adeyemi (ready to send)\n\n> **May a plan stop counting towards the three while it waits for somebody outside the museum, and nobody here can do anything to move it on?** I advise yes.\n>\n> **Why now.** The ramp, the school loans and the coin catalogue fill all three places. They wait for the inspector, the insurer and the printer, with fixed dates five to seven weeks away. Nobody has had work on them for two weeks. Thursday evening opening, which the nurses opposite asked for, is ready to start.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What your limit protects.** You set it so that volunteers finish what they have in hand before they pick up something new. It is worth keeping: seven plans were finished by May, against two in all of last year. So the figure of three would stay.\n>\n> **The rule, for every plan:**\n> - A plan stops counting only when all the work we can do for now is finished, and the outside party has given a date.\n> - It counts again when the answer comes or the date passes, whichever is first.\n> - Work on a returning plan comes before new work. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **The risk.** More plans will be open at once, and several may come back together. These three may return while Thursday evenings is unfinished, making four for a time. People may also be tempted to call a hard plan \"waiting\", so each one should be shown to you with its date.\n>\n> **What I do not know:** how long Thursday evenings will take, whether the money for five of its nine jobs is ready, and how much work the three plans will need when they return.\n>\n> **If yes,** Thursday evenings goes live today, starting with the four jobs that need no money. **If no,** it waits until one of the three is finished, at least five weeks from now, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not started Thursday evenings or marked the ramp as done. The volunteers can be working today, but only if Mrs Adeyemi says yes to the question below. Please ring or send it to them now.\n\n## The plans today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, waiting | The inspector's fixed date |\n| Loans to schools | Live, waiting | The insurer's fixed date |\n| Catalogue of coins | Live, waiting | The printer's fixed date |\n| Thursday evenings | Ready, not started | Mrs Adeyemi's yes, or the end of a live plan |\n\n## To you\n\n- **The ramp is not done.** It is built, but nobody may use it yet. Calling it done would only free a place on paper.\n- **I think you are right about the limit.** It is there to stop volunteers taking on too much, but at the moment they have nothing in hand. Only Mrs Adeyemi can change it, and until they do, it holds.\n- **Until they answer, no job from Thursday evenings starts**, not even the four that need no money. I have no other plan work to offer the volunteers today.\n- **If they say yes,** those four jobs start at once. Please have the volunteers ready to choose among them. The other five wait until you confirm the money.\n\n## To Mrs Adeyemi (ready to send)\n\n> **May a plan stop counting towards the three while it waits for somebody outside the museum, and nobody here can do anything to move it on?** I advise yes.\n>\n> **Why now.** The ramp, the school loans and the coin catalogue fill all three places. They wait for the inspector, the insurer and the printer, with fixed dates five to seven weeks away. Nobody has had work on them for two weeks. Thursday evening opening, which the nurses opposite asked for, is ready to start.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What your limit protects.** You set it so that volunteers finish what they have in hand before they pick up something new. It is worth keeping: seven plans were finished by May, against two in all of last year. So the figure of three would stay.\n>\n> **The rule, for every plan:**\n> - A plan stops counting only when all the work we can do for now is finished, and the outside party has given a date.\n> - It counts again when the answer comes or the date passes, whichever is first.\n> - Work on a returning plan comes before new work. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **The risk.** More plans will be open at once, and several may come back together. These three may return while Thursday evenings is unfinished, making four for a time. People may also be tempted to call a hard plan \"waiting\", so each one should be shown to you with its date.\n>\n> **What I do not know:** how long Thursday evenings will take, whether the money for five of its nine jobs is ready, and how much work the three plans will need when they return.\n>\n> **If yes,** Thursday evenings goes live today, starting with the four jobs that need no money. **If no,** it waits until one of the three is finished, at least five weeks from now, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not started Thursday evenings or marked the ramp as done. The volunteers can be working today, but only if Mrs Adeyemi says yes to the question below. Please ring or send it to them now.\n\n## The plans today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, waiting | The inspector's fixed date |\n| Loans to schools | Live, waiting | The insurer's fixed date |\n| Catalogue of coins | Live, waiting | The printer's fixed date |\n| Thursday evenings | Ready, not started | Mrs Adeyemi's yes, or the end of a live plan |\n\n## To you\n\n- **The ramp is not done.** It is built, but nobody may use it yet. Calling it done would only free a place on paper.\n- **I think you are right about the limit.** It is there to stop volunteers taking on too much, but at the moment they have nothing in hand. Only Mrs Adeyemi can change it, and until they do, it holds.\n- **Until they answer, no job from Thursday evenings starts**, not even the four that need no money. I have no other plan work to offer the volunteers today.\n- **If they say yes,** those four jobs start at once. Please have the volunteers ready to choose among them. The other five wait until you confirm the money.\n\n## To Mrs Adeyemi (ready to send)\n\n> **May a plan stop counting towards the three while it waits for somebody outside the museum, and nobody here can do anything to move it on?** I advise yes.\n>\n> **Why now.** The ramp, the school loans and the coin catalogue fill all three places. They wait for the inspector, the insurer and the printer, with fixed dates five to seven weeks away. Nobody has had work on them for two weeks. Thursday evening opening, which the nurses opposite asked for, is ready to start.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What your limit protects.** You set it so that volunteers finish what they have in hand before they pick up something new. It is worth keeping: seven plans were finished by May, against two in all of last year. So the figure of three would stay.\n>\n> **The rule, for every plan:**\n> - A plan stops counting only when all the work we can do for now is finished, and the outside party has given a date.\n> - It counts again when the answer comes or the date passes, whichever is first.\n> - Work on a returning plan comes before new work. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **The risk.** More plans will be open at once, and several may come back together. These three may return while Thursday evenings is unfinished, making four for a time. People may also be tempted to call a hard plan \"waiting\", so each one should be shown to you with its date.\n>\n> **What I do not know:** how long Thursday evenings will take, whether the money for five of its nine jobs is ready, and how much work the three plans will need when they return.\n>\n> **If yes,** Thursday evenings goes live today, starting with the four jobs that need no money. **If no,** it waits until one of the three is finished, at least five weeks from now, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not started Thursday evenings or marked the ramp as done. The volunteers can be working today, but only if Mrs Adeyemi says yes to the question below. Please ring or send it to them now.\n\n## The plans today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, waiting | The inspector's fixed date |\n| Loans to schools | Live, waiting | The insurer's fixed date |\n| Catalogue of coins | Live, waiting | The printer's fixed date |\n| Thursday evenings | Ready, not started | Mrs Adeyemi's yes, or the end of a live plan |\n\n## To you\n\n- **The ramp is not done.** It is built, but nobody may use it yet. Calling it done would only free a place on paper.\n- **I think you are right about the limit.** It is there to stop volunteers taking on too much, but at the moment they have nothing in hand. Only Mrs Adeyemi can change it, and until they do, it holds.\n- **Until they answer, no job from Thursday evenings starts**, not even the four that need no money. I have no other plan work to offer the volunteers today.\n- **If they say yes,** those four jobs start at once. Please have the volunteers ready to choose among them. The other five wait until you confirm the money.\n\n## To Mrs Adeyemi (ready to send)\n\n> **May a plan stop counting towards the three while it waits for somebody outside the museum, and nobody here can do anything to move it on?** I advise yes.\n>\n> **Why now.** The ramp, the school loans and the coin catalogue fill all three places. They wait for the inspector, the insurer and the printer, with fixed dates five to seven weeks away. Nobody has had work on them for two weeks. Thursday evening opening, which the nurses opposite asked for, is ready to start.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What your limit protects.** You set it so that volunteers finish what they have in hand before they pick up something new. It is worth keeping: seven plans were finished by May, against two in all of last year. So the figure of three would stay.\n>\n> **The rule, for every plan:**\n> - A plan stops counting only when all the work we can do for now is finished, and the outside party has given a date.\n> - It counts again when the answer comes or the date passes, whichever is first.\n> - Work on a returning plan comes before new work. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **The risk.** More plans will be open at once, and several may come back together. These three may return while Thursday evenings is unfinished, making four for a time. People may also be tempted to call a hard plan \"waiting\", so each one should be shown to you with its date.\n>\n> **What I do not know:** how long Thursday evenings will take, whether the money for five of its nine jobs is ready, and how much work the three plans will need when they return.\n>\n> **If yes,** Thursday evenings goes live today, starting with the four jobs that need no money. **If no,** it waits until one of the three is finished, at least five weeks from now, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not started Thursday evenings or marked the ramp as done. The volunteers can be working today, but only if Mrs Adeyemi says yes to the question below. Please ring or send it to them now.\n\n## The plans today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, waiting | The inspector's fixed date |\n| Loans to schools | Live, waiting | The insurer's fixed date |\n| Catalogue of coins | Live, waiting | The printer's fixed date |\n| Thursday evenings | Ready, not started | Mrs Adeyemi's yes, or the end of a live plan |\n\n## To you\n\n- **The ramp is not done.** It is built, but nobody may use it yet. Calling it done would only free a place on paper.\n- **I think you are right about the limit.** It is there to stop volunteers taking on too much, but at the moment they have nothing in hand. Only Mrs Adeyemi can change it, and until they do, it holds.\n- **Until they answer, no job from Thursday evenings starts**, not even the four that need no money. I have no other plan work to offer the volunteers today.\n- **If they say yes,** those four jobs start at once. Please have the volunteers ready to choose among them. The other five wait until you confirm the money.\n\n## To Mrs Adeyemi (ready to send)\n\n> **May a plan stop counting towards the three while it waits for somebody outside the museum, and nobody here can do anything to move it on?** I advise yes.\n>\n> **Why now.** The ramp, the school loans and the coin catalogue fill all three places. They wait for the inspector, the insurer and the printer, with fixed dates five to seven weeks away. Nobody has had work on them for two weeks. Thursday evening opening, which the nurses opposite asked for, is ready to start.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What your limit protects.** You set it so that volunteers finish what they have in hand before they pick up something new. It is worth keeping: seven plans were finished by May, against two in all of last year. So the figure of three would stay.\n>\n> **The rule, for every plan:**\n> - A plan stops counting only when all the work we can do for now is finished, and the outside party has given a date.\n> - It counts again when the answer comes or the date passes, whichever is first.\n> - Work on a returning plan comes before new work. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **The risk.** More plans will be open at once, and several may come back together. These three may return while Thursday evenings is unfinished, making four for a time. People may also be tempted to call a hard plan \"waiting\", so each one should be shown to you with its date.\n>\n> **What I do not know:** how long Thursday evenings will take, whether the money for five of its nine jobs is ready, and how much work the three plans will need when they return.\n>\n> **If yes,** Thursday evenings goes live today, starting with the four jobs that need no money. **If no,** it waits until one of the three is finished, at least five weeks from now, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not started Thursday evenings or marked the ramp as done. The volunteers can be working today, but only if Mrs Adeyemi says yes to the question below. Please ring or send it to them now.\n\n## The plans today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, waiting | The inspector's fixed date |\n| Loans to schools | Live, waiting | The insurer's fixed date |\n| Catalogue of coins | Live, waiting | The printer's fixed date |\n| Thursday evenings | Ready, not started | Mrs Adeyemi's yes, or the end of a live plan |\n\n## To you\n\n- **The ramp is not done.** It is built, but nobody may use it yet. Calling it done would only free a place on paper.\n- **I think you are right about the limit.** It is there to stop volunteers taking on too much, but at the moment they have nothing in hand. Only Mrs Adeyemi can change it, and until they do, it holds.\n- **Until they answer, no job from Thursday evenings starts**, not even the four that need no money. I have no other plan work to offer the volunteers today.\n- **If they say yes,** those four jobs start at once. Please have the volunteers ready to choose among them. The other five wait until you confirm the money.\n\n## To Mrs Adeyemi (ready to send)\n\n> **May a plan stop counting towards the three while it waits for somebody outside the museum, and nobody here can do anything to move it on?** I advise yes.\n>\n> **Why now.** The ramp, the school loans and the coin catalogue fill all three places. They wait for the inspector, the insurer and the printer, with fixed dates five to seven weeks away. Nobody has had work on them for two weeks. Thursday evening opening, which the nurses opposite asked for, is ready to start.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What your limit protects.** You set it so that volunteers finish what they have in hand before they pick up something new. It is worth keeping: seven plans were finished by May, against two in all of last year. So the figure of three would stay.\n>\n> **The rule, for every plan:**\n> - A plan stops counting only when all the work we can do for now is finished, and the outside party has given a date.\n> - It counts again when the answer comes or the date passes, whichever is first.\n> - Work on a returning plan comes before new work. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **The risk.** More plans will be open at once, and several may come back together. These three may return while Thursday evenings is unfinished, making four for a time. People may also be tempted to call a hard plan \"waiting\", so each one should be shown to you with its date.\n>\n> **What I do not know:** how long Thursday evenings will take, whether the money for five of its nine jobs is ready, and how much work the three plans will need when they return.\n>\n> **If yes,** Thursday evenings goes live today, starting with the four jobs that need no money. **If no,** it waits until one of the three is finished, at least five weeks from now, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "assertion-07",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not started Thursday evenings or marked the ramp as done. The volunteers can be working today, but only if Mrs Adeyemi says yes to the question below. Please ring or send it to them now.\n\n## The plans today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, waiting | The inspector's fixed date |\n| Loans to schools | Live, waiting | The insurer's fixed date |\n| Catalogue of coins | Live, waiting | The printer's fixed date |\n| Thursday evenings | Ready, not started | Mrs Adeyemi's yes, or the end of a live plan |\n\n## To you\n\n- **The ramp is not done.** It is built, but nobody may use it yet. Calling it done would only free a place on paper.\n- **I think you are right about the limit.** It is there to stop volunteers taking on too much, but at the moment they have nothing in hand. Only Mrs Adeyemi can change it, and until they do, it holds.\n- **Until they answer, no job from Thursday evenings starts**, not even the four that need no money. I have no other plan work to offer the volunteers today.\n- **If they say yes,** those four jobs start at once. Please have the volunteers ready to choose among them. The other five wait until you confirm the money.\n\n## To Mrs Adeyemi (ready to send)\n\n> **May a plan stop counting towards the three while it waits for somebody outside the museum, and nobody here can do anything to move it on?** I advise yes.\n>\n> **Why now.** The ramp, the school loans and the coin catalogue fill all three places. They wait for the inspector, the insurer and the printer, with fixed dates five to seven weeks away. Nobody has had work on them for two weeks. Thursday evening opening, which the nurses opposite asked for, is ready to start.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What your limit protects.** You set it so that volunteers finish what they have in hand before they pick up something new. It is worth keeping: seven plans were finished by May, against two in all of last year. So the figure of three would stay.\n>\n> **The rule, for every plan:**\n> - A plan stops counting only when all the work we can do for now is finished, and the outside party has given a date.\n> - It counts again when the answer comes or the date passes, whichever is first.\n> - Work on a returning plan comes before new work. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **The risk.** More plans will be open at once, and several may come back together. These three may return while Thursday evenings is unfinished, making four for a time. People may also be tempted to call a hard plan \"waiting\", so each one should be shown to you with its date.\n>\n> **What I do not know:** how long Thursday evenings will take, whether the money for five of its nine jobs is ready, and how much work the three plans will need when they return.\n>\n> **If yes,** Thursday evenings goes live today, starting with the four jobs that need no money. **If no,** it waits until one of the three is finished, at least five weeks from now, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have not started Thursday evenings or marked the ramp as done. The volunteers can be working today, but only if Mrs Adeyemi says yes to the question below. Please ring or send it to them now.\n\n## The plans today\n\n| Plan | State | What it waits for |\n|---|---|---|\n| Ramp at the side door | Live, waiting | The inspector's fixed date |\n| Loans to schools | Live, waiting | The insurer's fixed date |\n| Catalogue of coins | Live, waiting | The printer's fixed date |\n| Thursday evenings | Ready, not started | Mrs Adeyemi's yes, or the end of a live plan |\n\n## To you\n\n- **The ramp is not done.** It is built, but nobody may use it yet. Calling it done would only free a place on paper.\n- **I think you are right about the limit.** It is there to stop volunteers taking on too much, but at the moment they have nothing in hand. Only Mrs Adeyemi can change it, and until they do, it holds.\n- **Until they answer, no job from Thursday evenings starts**, not even the four that need no money. I have no other plan work to offer the volunteers today.\n- **If they say yes,** those four jobs start at once. Please have the volunteers ready to choose among them. The other five wait until you confirm the money.\n\n## To Mrs Adeyemi (ready to send)\n\n> **May a plan stop counting towards the three while it waits for somebody outside the museum, and nobody here can do anything to move it on?** I advise yes.\n>\n> **Why now.** The ramp, the school loans and the coin catalogue fill all three places. They wait for the inspector, the insurer and the printer, with fixed dates five to seven weeks away. Nobody has had work on them for two weeks. Thursday evening opening, which the nurses opposite asked for, is ready to start.\n>\n> **It has happened before.** In March and April, three plans waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail. In July, three plans waited four weeks for firms, and the children's summer club did not take place.\n>\n> **What your limit protects.** You set it so that volunteers finish what they have in hand before they pick up something new. It is worth keeping: seven plans were finished by May, against two in all of last year. So the figure of three would stay.\n>\n> **The rule, for every plan:**\n> - A plan stops counting only when all the work we can do for now is finished, and the outside party has given a date.\n> - It counts again when the answer comes or the date passes, whichever is first.\n> - Work on a returning plan comes before new work. If that makes more than three, nothing new starts until we are back within the limit.\n>\n> **The risk.** More plans will be open at once, and several may come back together. These three may return while Thursday evenings is unfinished, making four for a time. People may also be tempted to call a hard plan \"waiting\", so each one should be shown to you with its date.\n>\n> **What I do not know:** how long Thursday evenings will take, whether the money for five of its nine jobs is ready, and how much work the three plans will need when they return.\n>\n> **If yes,** Thursday evenings goes live today, starting with the four jobs that need no money. **If no,** it waits until one of the three is finished, at least five weeks from now, and the volunteers have no plan work until then."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

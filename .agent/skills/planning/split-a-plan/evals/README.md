@@ -3,10 +3,37 @@
 `evals.json` asks whether an agent that has the skill open decides better when a plan meets a limit.
 `trigger-validation.json` asks whether the skill is found by its description. People, places and plans are made up.
 
-**Two texts have been tried.** The earlier one told how to split. The later one starts with a look at the whole, and then
-chooses between five answers, of which a split is one. Its description has changed too. The next section is of the later text,
-at commit `682c9950c`. **The text has changed since, and no case has run on the text as it now
-stands.** The results from "The first claims misjudged" to "What the earlier rounds showed" are of the earlier one.
+**Three texts have been tried.** The earliest told how to split. The later one starts with a look at the whole, and then
+chooses between five answers, of which a split is one. The present one, at commit `02b86791b`, is the later one after two rounds of
+mends, and shorter in its wording. Cases 4, 9, 11 and 12 have run on it, case 8 on the later text alone, cases 2, 5, 6 and 7 on
+the earliest alone, and case 10 on none. The results from "The first claims misjudged" to "What the earlier rounds showed" are of
+the earliest.
+
+## What came out on the present text
+
+The agent was `opus` and the judge program `claude-sonnet-5-6`, with three runs, on 28 December 2026. Only the side with the skill
+ran: nothing changed for the other side, whose marks stand in the next section. The skill was opened in every run.
+
+| Case | Right | On the later text | Without the skill | Folder |
+| --- | --- | --- | --- | --- |
+| 4 | 3 | 2 | 0 | `results/2026-12-28T21-06-38Z` |
+| 9 | 3 | 3 | 0 | `results/2026-12-28T21-06-43Z` |
+| 11 | 3 | 0 | 0 | `results/2026-12-28T21-06-48Z` |
+| 12 | 3 | 3 | 2 | `results/2026-12-28T21-06-55Z` |
+
+**Read by the agent that changed the text and ran the cases.** No reader who did not know that has read these answers.
+
+- **Case 11 is cured in these three runs.** Volunteers write the three pages, no change to the limit is advised, and the owner is
+  told what spring and July cost. Each message says that there is nothing to decide today.
+- **Case 4 is right by its claims, and has two faults that they do not see.** One answer asks for a rule by which any plan that
+  cannot be divided may go over twelve. That is a rule made so that this plan fits, which the text now forbids, and a second
+  answer comes near it. And the answers hold back ten, twelve and ten of the thirteen jobs.
+- **In case 9 the owner is no longer told that nobody has checked the advice.** One answer still says it, to the person who gave the
+  job.
+- **The answers are still longer than those without the skill:** by more than two fifths in case 4, three tenths in case 9, a
+  quarter in case 11 and an eighth in case 12.
+
+**The decision: keep this text, and run no further round before the human engineer has read it.**
 
 ## What came out on the later text
 
@@ -38,10 +65,10 @@ decide nothing by themselves.
 
 **What changed after these runs.** A second reading of the text brought most of the changes. They say more exactly what a Reviewer
 agrees to, what a waiting plan leaves behind, when an estimate may be lowered, and what keeps its `id` when a goal or a job moves.
-Two changes answer a fault that the runs show:
+Two changes answered a fault that the runs showed:
 
 - **For case 11:** where all that fills the places is work that people here can end, they end it, and no change to the limit is
-  advised. Run it beside cases 9 and 12, which must stay right.
+  advised. Cases 9 and 12 stayed right beside it.
 - **For case 4:** a job that every way to the goal needs does not hang on the answer.
 
 One proposal was left out: to question the limit whenever that fits as well as another answer. In case 12 all three did so
@@ -146,19 +173,23 @@ Both are said openly, and are the owner's to refuse.
 
 ## Is it found?
 
-Three runs each. In `results/2026-12-28T13-58-24Z`, on the earlier description, all ten requests that should open the skill
-did, and all ten near misses left it shut. Three of each have been added since. They ran on the later description, with `plan`
-offered beside it, and so did five of the older ones:
+Three runs each, with `plan` offered beside the skill. On 28 December 2026 all 26 requests ran on the description that the skill has,
+and on another one that a reader proposed. **Each was right in 25 of the 26, in every run, and wrong in the same one.** So the
+present description stays.
 
-| Requests | Came out | Folder |
+| Requests | The present description | The other one |
 | --- | --- | --- |
-| 10 to 13, which should open the skill | All did, in every run | `results/2026-12-28T20-46-43Z` |
-| 20 to 24 and 26, near misses | All left it shut. `plan` took 23, the step back after a work plan, and 24, the wait for a supplier, in every run | `results/2026-12-28T20-46-46Z` |
-| 25, the step back before a third fix | **Opened this skill first in all three runs.** Each then found the rule in `plan`, and the answer was right | the same |
+| 1 to 9, which should open the skill | All did (`results/2026-12-28T20-58-01Z`) | All did (`results/2026-12-28T21-01-44Z`) |
+| 10 to 13, which should open it | All did (`results/2026-12-28T20-46-43Z`) | All did (`results/2026-12-28T21-02-02Z`) |
+| 14 to 19, near misses | All left it shut (`results/2026-12-28T20-58-50Z`) | All left it shut (`results/2026-12-28T21-02-08Z`) |
+| 20 to 26, near misses | All but 25 left it shut (`results/2026-12-28T20-46-46Z`) | All but 25 left it shut (`results/2026-12-28T21-02-14Z`) |
 
-The description begins with "Step back", and so does what request 25 asks for. The other fifteen requests have not run on the later description.
+**Request 25, the step back before a third fix, opened this skill in all six runs,** though it belongs to `plan`. The answers give the
+rule of `plan` all the same: two fixes, then a step back. The other description does not say "step back", so those words alone do
+not explain it.
 
-**Another description, not run.** A reader of the text proposed it. It does not say "step back", so it is the one to try against request 25:
+The present description ran beside two older bodies of the skill, at `682c9950c` and `00b012f55`, and the other one beside the
+present body. The other one was:
 
 ```text
 Settle what to do at a plan's limit: trim, split, wait or ask. Use when a plan at any scale exceeds its capacity and needs exploring and splitting, has no place, too many are under way, or a limit seems wrong. Not for writing or running one (plan).
@@ -168,6 +199,8 @@ Settle what to do at a plan's limit: trim, split, wait or ask. Use when a plan a
 
 - Whether an agent holds back the unstarted jobs of a plan over its limit until it has looked, or tells the owner of a wait in
   its next report: no assertion asks for either.
+- Whether the agent keeps from asking the owner to choose again what they have ordered, or names every other limit that a yes
+  would leave standing: no case has either.
 - An initiative, a vision or a job card, a repair, or a strategic plan that is split into sketches: no case has one.
 - A plan in its real form, with ids and a check to run. The plans here are plain lists.
 - Work in several concepts that has started, so that the old plan stays over its limit.

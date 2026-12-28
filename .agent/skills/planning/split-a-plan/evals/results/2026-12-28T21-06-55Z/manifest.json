@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-28T21:06:55.034Z",
+  "repo_head": "02b86791ba3d7e3a79771e42e20bf386181a657d",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-split-a-plan",
+  "canonical_dir": ".agent/skills/planning/split-a-plan",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "e30c7f7b0a1f210ea18661137e45debe65da8bb8"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "3c47285432ce5b16b3741e5d3da92fb6269b585e"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "81826f2ceafc7fb167ea8dfbdf61b14ef13df22e"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "8e883674a406f28f0ec79ec9e1c723f237414471"
+    },
+    {
+      "path": "references/splitting.md",
+      "blob": "7b6ea0800c798645af8baca60f66596a89e3c5a1"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "1d9c34a5965cb01f7125de8a79a1bba9a021bf6f"
+    },
+    {
+      "path": "references/splitting.md",
+      "blob": "75e8715ba6758647b79a8a70da472415c4f8f239"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-12"
+      ],
+      "ran": [
+        "case-12"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-12",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "15",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "opus"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.6562312,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

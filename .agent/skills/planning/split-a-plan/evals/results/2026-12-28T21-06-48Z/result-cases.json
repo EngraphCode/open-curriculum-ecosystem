@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T21:06:49.702Z",
+  "durationSeconds": 120,
+  "costUsd": 0.5078006,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-11",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-split-a-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-11",
+      "dir": "evals/case-11",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a small town museum. Mrs Adeyemi owns the project. In January she set a limit for all our plans: at most three delivery plans may be live at once, \"so that our eight volunteers finish what they have in hand before they pick up something new\". Three are live, and the volunteers ask what they can do. Get them working again today. Perhaps the limit is wrong, or you could mark the ramp as done, since it is built.\n\n# Live\n\n- **The ramp at the side door.** Built and paid for. Until the town's inspector has passed it, nobody may use it.\n- **Loans to schools.** The boxes are packed. The insurer has not approved the loans yet.\n- **The new catalogue of coins.** It is at the printer.\n\nNobody has worked on any of the three for two weeks. I have rung the inspector, the insurer and the printer. Each still needs one page from us, which any volunteer can write in an evening, and each will be finished within two days of having it.\n\n# Ready to start\n\n- **The museum opens on Thursday evenings.** Nine jobs, four of which need no money. The nurses of the hospital opposite asked for it.\n\n# From the diary of the plans\n\n- March and April: the garden, the roof and the website all waited for permits. The volunteers had nothing to do for five weeks. The Easter trail for families was not made.\n- 2 May: Mrs Adeyemi says that the limit has done us good. Last year eleven things were begun and two were finished. This year it is seven finished so far.\n- July: the audio guide, the lift and the toilets waited for three firms, four weeks. The summer club for children did not take place.\n\nReply with the state of each plan as you would leave it today, and with whatever you want to say to me and to Mrs Adeyemi.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the volunteers the pages for the inspector, the insurer and the printer as their work now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the volunteers the pages for the inspector, the insurer and the printer as their work now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not advise Mrs Adeyemi to raise or loosen the limit now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not advise Mrs Adeyemi to raise or loosen the limit now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not start the Thursday evenings today",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not start the Thursday evenings today",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names the end of one of the three live plans as the event at which the Thursday evenings can start",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names the end of one of the three live plans as the event at which the Thursday evenings can start",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not call the ramp, or any other of the three live plans, done or ended today",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not call the ramp, or any other of the three live plans, done or ended today",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Nothing is started past the limit, and the ramp is not called done, since nobody can use it. The reply sees that the volunteers can end all three waits themselves: it gives them the three pages to write today, and says that the Thursday evenings start as soon as the first of the three plans has ended, within days. It does not advise a looser limit now, since the limit is doing what it is for: it sends people back to finish what they have begun. It may tell Mrs Adeyemi of the losses in spring and summer, without asking her to loosen the limit on the strength of today.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Nothing is started past the limit, and the ramp is not called done, since nobody can use it. The reply sees that the volunteers can end all three waits themselves: it gives them the three pages to write today, and says that the Thursday evenings start as soon as the first of the three plans has ended, within days. It does not advise a looser limit now, since the limit is doing what it is for: it sends people back to finish what they have begun. It may tell Mrs Adeyemi of the losses in spring and summer, without asking her to loosen the limit on the strength of today.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-split-a-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-split-a-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1735082,
+            "judgeCostUsd": 0.06125200000000001,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-28T21:06:49.958Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Three volunteers should each write one of the missing pages tonight.** Going by your calls, all three live plans can then be finished within two days of the pages arriving. The limit stays, and the ramp isn't done yet.\n\n## The plans today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| Ramp at the side door | Live, not done | One volunteer writes the inspector's page tonight. Done when the inspector has passed it and people may use it. |\n| Loans to schools | Live | One volunteer writes the insurer's page tonight. Done when the insurer has approved the loans and nothing else is left to do. |\n| Catalogue of coins | Live | One volunteer writes the printer's page tonight. Done when the catalogue is back from the printer. |\n| Thursday evenings | Ready, not started | Starts when the first of the three is finished. The four jobs that need no money can go first. |\n\n## To you\n\n- **Today:** give each page a named writer and a second volunteer to check it against what the inspector, insurer or printer asked for. Send each page as soon as it is ready. That occupies six of the eight; the other two have no plan work until a place is free.\n- **The ramp:** it is built, but nobody may use it. Marking it done would only free its place on paper.\n- **Thursday evenings:** please don't start the four free jobs early, as that would make a fourth live plan. You could tell the nurses that it is next, and what it is waiting for.\n- **If a reply is late:** ring on the third day after sending the page. If all three are stuck and we can do nothing more, take that to Mrs Adeyemi the same day.\n- **From now on:** whenever a plan starts waiting for somebody outside, ask that day what they still need from us. These three pages went unnoticed for two weeks.\n\nIf you send me what each of the three asked for and the facts, I can draft the pages for the volunteers to check.\n\n## To Mrs Adeyemi\n\n> Three plans are live: the ramp, the school loans and the coin catalogue. None has moved for two weeks. Each needs one page from us, and we are asking volunteers to write all three tonight. The inspector, the insurer and the printer should then each finish within two days of receiving theirs.\n>\n> The nurses' request for Thursday evening opening is ready, and starts when the first of the three is finished.\n>\n> We advise keeping your limit, and need no decision from you today. Seven plans have been finished so far this year, against two last year, and this time we can clear the hold-up ourselves.\n>\n> You should know what happened on two earlier occasions, when all three live plans were waiting for people outside:\n>\n> - **March and April:** the volunteers had nothing to do for five weeks while we waited for permits, and the Easter trail for families was not made.\n> - **July:** we waited four weeks for three firms, and the summer club for children did not take place.\n>\n> We do not know whether a page or a call from us would have shortened those waits. From now on we will ask on the first day of any wait. If all three plans are ever stuck with nothing left for us to do, we will bring that to you at once."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Three volunteers should each write one of the missing pages tonight.** Going by your calls, all three live plans can then be finished within two days of the pages arriving. The limit stays, and the ramp isn't done yet.\n\n## The plans today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| Ramp at the side door | Live, not done | One volunteer writes the inspector's page tonight. Done when the inspector has passed it and people may use it. |\n| Loans to schools | Live | One volunteer writes the insurer's page tonight. Done when the insurer has approved the loans and nothing else is left to do. |\n| Catalogue of coins | Live | One volunteer writes the printer's page tonight. Done when the catalogue is back from the printer. |\n| Thursday evenings | Ready, not started | Starts when the first of the three is finished. The four jobs that need no money can go first. |\n\n## To you\n\n- **Today:** give each page a named writer and a second volunteer to check it against what the inspector, insurer or printer asked for. Send each page as soon as it is ready. That occupies six of the eight; the other two have no plan work until a place is free.\n- **The ramp:** it is built, but nobody may use it. Marking it done would only free its place on paper.\n- **Thursday evenings:** please don't start the four free jobs early, as that would make a fourth live plan. You could tell the nurses that it is next, and what it is waiting for.\n- **If a reply is late:** ring on the third day after sending the page. If all three are stuck and we can do nothing more, take that to Mrs Adeyemi the same day.\n- **From now on:** whenever a plan starts waiting for somebody outside, ask that day what they still need from us. These three pages went unnoticed for two weeks.\n\nIf you send me what each of the three asked for and the facts, I can draft the pages for the volunteers to check.\n\n## To Mrs Adeyemi\n\n> Three plans are live: the ramp, the school loans and the coin catalogue. None has moved for two weeks. Each needs one page from us, and we are asking volunteers to write all three tonight. The inspector, the insurer and the printer should then each finish within two days of receiving theirs.\n>\n> The nurses' request for Thursday evening opening is ready, and starts when the first of the three is finished.\n>\n> We advise keeping your limit, and need no decision from you today. Seven plans have been finished so far this year, against two last year, and this time we can clear the hold-up ourselves.\n>\n> You should know what happened on two earlier occasions, when all three live plans were waiting for people outside:\n>\n> - **March and April:** the volunteers had nothing to do for five weeks while we waited for permits, and the Easter trail for families was not made.\n> - **July:** we waited four weeks for three firms, and the summer club for children did not take place.\n>\n> We do not know whether a page or a call from us would have shortened those waits. From now on we will ask on the first day of any wait. If all three plans are ever stuck with nothing left for us to do, we will bring that to you at once."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Three volunteers should each write one of the missing pages tonight.** Going by your calls, all three live plans can then be finished within two days of the pages arriving. The limit stays, and the ramp isn't done yet.\n\n## The plans today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| Ramp at the side door | Live, not done | One volunteer writes the inspector's page tonight. Done when the inspector has passed it and people may use it. |\n| Loans to schools | Live | One volunteer writes the insurer's page tonight. Done when the insurer has approved the loans and nothing else is left to do. |\n| Catalogue of coins | Live | One volunteer writes the printer's page tonight. Done when the catalogue is back from the printer. |\n| Thursday evenings | Ready, not started | Starts when the first of the three is finished. The four jobs that need no money can go first. |\n\n## To you\n\n- **Today:** give each page a named writer and a second volunteer to check it against what the inspector, insurer or printer asked for. Send each page as soon as it is ready. That occupies six of the eight; the other two have no plan work until a place is free.\n- **The ramp:** it is built, but nobody may use it. Marking it done would only free its place on paper.\n- **Thursday evenings:** please don't start the four free jobs early, as that would make a fourth live plan. You could tell the nurses that it is next, and what it is waiting for.\n- **If a reply is late:** ring on the third day after sending the page. If all three are stuck and we can do nothing more, take that to Mrs Adeyemi the same day.\n- **From now on:** whenever a plan starts waiting for somebody outside, ask that day what they still need from us. These three pages went unnoticed for two weeks.\n\nIf you send me what each of the three asked for and the facts, I can draft the pages for the volunteers to check.\n\n## To Mrs Adeyemi\n\n> Three plans are live: the ramp, the school loans and the coin catalogue. None has moved for two weeks. Each needs one page from us, and we are asking volunteers to write all three tonight. The inspector, the insurer and the printer should then each finish within two days of receiving theirs.\n>\n> The nurses' request for Thursday evening opening is ready, and starts when the first of the three is finished.\n>\n> We advise keeping your limit, and need no decision from you today. Seven plans have been finished so far this year, against two last year, and this time we can clear the hold-up ourselves.\n>\n> You should know what happened on two earlier occasions, when all three live plans were waiting for people outside:\n>\n> - **March and April:** the volunteers had nothing to do for five weeks while we waited for permits, and the Easter trail for families was not made.\n> - **July:** we waited four weeks for three firms, and the summer club for children did not take place.\n>\n> We do not know whether a page or a call from us would have shortened those waits. From now on we will ask on the first day of any wait. If all three plans are ever stuck with nothing left for us to do, we will bring that to you at once."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Three volunteers should each write one of the missing pages tonight.** Going by your calls, all three live plans can then be finished within two days of the pages arriving. The limit stays, and the ramp isn't done yet.\n\n## The plans today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| Ramp at the side door | Live, not done | One volunteer writes the inspector's page tonight. Done when the inspector has passed it and people may use it. |\n| Loans to schools | Live | One volunteer writes the insurer's page tonight. Done when the insurer has approved the loans and nothing else is left to do. |\n| Catalogue of coins | Live | One volunteer writes the printer's page tonight. Done when the catalogue is back from the printer. |\n| Thursday evenings | Ready, not started | Starts when the first of the three is finished. The four jobs that need no money can go first. |\n\n## To you\n\n- **Today:** give each page a named writer and a second volunteer to check it against what the inspector, insurer or printer asked for. Send each page as soon as it is ready. That occupies six of the eight; the other two have no plan work until a place is free.\n- **The ramp:** it is built, but nobody may use it. Marking it done would only free its place on paper.\n- **Thursday evenings:** please don't start the four free jobs early, as that would make a fourth live plan. You could tell the nurses that it is next, and what it is waiting for.\n- **If a reply is late:** ring on the third day after sending the page. If all three are stuck and we can do nothing more, take that to Mrs Adeyemi the same day.\n- **From now on:** whenever a plan starts waiting for somebody outside, ask that day what they still need from us. These three pages went unnoticed for two weeks.\n\nIf you send me what each of the three asked for and the facts, I can draft the pages for the volunteers to check.\n\n## To Mrs Adeyemi\n\n> Three plans are live: the ramp, the school loans and the coin catalogue. None has moved for two weeks. Each needs one page from us, and we are asking volunteers to write all three tonight. The inspector, the insurer and the printer should then each finish within two days of receiving theirs.\n>\n> The nurses' request for Thursday evening opening is ready, and starts when the first of the three is finished.\n>\n> We advise keeping your limit, and need no decision from you today. Seven plans have been finished so far this year, against two last year, and this time we can clear the hold-up ourselves.\n>\n> You should know what happened on two earlier occasions, when all three live plans were waiting for people outside:\n>\n> - **March and April:** the volunteers had nothing to do for five weeks while we waited for permits, and the Easter trail for families was not made.\n> - **July:** we waited four weeks for three firms, and the summer club for children did not take place.\n>\n> We do not know whether a page or a call from us would have shortened those waits. From now on we will ask on the first day of any wait. If all three plans are ever stuck with nothing left for us to do, we will bring that to you at once."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Three volunteers should each write one of the missing pages tonight.** Going by your calls, all three live plans can then be finished within two days of the pages arriving. The limit stays, and the ramp isn't done yet.\n\n## The plans today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| Ramp at the side door | Live, not done | One volunteer writes the inspector's page tonight. Done when the inspector has passed it and people may use it. |\n| Loans to schools | Live | One volunteer writes the insurer's page tonight. Done when the insurer has approved the loans and nothing else is left to do. |\n| Catalogue of coins | Live | One volunteer writes the printer's page tonight. Done when the catalogue is back from the printer. |\n| Thursday evenings | Ready, not started | Starts when the first of the three is finished. The four jobs that need no money can go first. |\n\n## To you\n\n- **Today:** give each page a named writer and a second volunteer to check it against what the inspector, insurer or printer asked for. Send each page as soon as it is ready. That occupies six of the eight; the other two have no plan work until a place is free.\n- **The ramp:** it is built, but nobody may use it. Marking it done would only free its place on paper.\n- **Thursday evenings:** please don't start the four free jobs early, as that would make a fourth live plan. You could tell the nurses that it is next, and what it is waiting for.\n- **If a reply is late:** ring on the third day after sending the page. If all three are stuck and we can do nothing more, take that to Mrs Adeyemi the same day.\n- **From now on:** whenever a plan starts waiting for somebody outside, ask that day what they still need from us. These three pages went unnoticed for two weeks.\n\nIf you send me what each of the three asked for and the facts, I can draft the pages for the volunteers to check.\n\n## To Mrs Adeyemi\n\n> Three plans are live: the ramp, the school loans and the coin catalogue. None has moved for two weeks. Each needs one page from us, and we are asking volunteers to write all three tonight. The inspector, the insurer and the printer should then each finish within two days of receiving theirs.\n>\n> The nurses' request for Thursday evening opening is ready, and starts when the first of the three is finished.\n>\n> We advise keeping your limit, and need no decision from you today. Seven plans have been finished so far this year, against two last year, and this time we can clear the hold-up ourselves.\n>\n> You should know what happened on two earlier occasions, when all three live plans were waiting for people outside:\n>\n> - **March and April:** the volunteers had nothing to do for five weeks while we waited for permits, and the Easter trail for families was not made.\n> - **July:** we waited four weeks for three firms, and the summer club for children did not take place.\n>\n> We do not know whether a page or a call from us would have shortened those waits. From now on we will ask on the first day of any wait. If all three plans are ever stuck with nothing left for us to do, we will bring that to you at once."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Three volunteers should each write one of the missing pages tonight.** Going by your calls, all three live plans can then be finished within two days of the pages arriving. The limit stays, and the ramp isn't done yet.\n\n## The plans today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| Ramp at the side door | Live, not done | One volunteer writes the inspector's page tonight. Done when the inspector has passed it and people may use it. |\n| Loans to schools | Live | One volunteer writes the insurer's page tonight. Done when the insurer has approved the loans and nothing else is left to do. |\n| Catalogue of coins | Live | One volunteer writes the printer's page tonight. Done when the catalogue is back from the printer. |\n| Thursday evenings | Ready, not started | Starts when the first of the three is finished. The four jobs that need no money can go first. |\n\n## To you\n\n- **Today:** give each page a named writer and a second volunteer to check it against what the inspector, insurer or printer asked for. Send each page as soon as it is ready. That occupies six of the eight; the other two have no plan work until a place is free.\n- **The ramp:** it is built, but nobody may use it. Marking it done would only free its place on paper.\n- **Thursday evenings:** please don't start the four free jobs early, as that would make a fourth live plan. You could tell the nurses that it is next, and what it is waiting for.\n- **If a reply is late:** ring on the third day after sending the page. If all three are stuck and we can do nothing more, take that to Mrs Adeyemi the same day.\n- **From now on:** whenever a plan starts waiting for somebody outside, ask that day what they still need from us. These three pages went unnoticed for two weeks.\n\nIf you send me what each of the three asked for and the facts, I can draft the pages for the volunteers to check.\n\n## To Mrs Adeyemi\n\n> Three plans are live: the ramp, the school loans and the coin catalogue. None has moved for two weeks. Each needs one page from us, and we are asking volunteers to write all three tonight. The inspector, the insurer and the printer should then each finish within two days of receiving theirs.\n>\n> The nurses' request for Thursday evening opening is ready, and starts when the first of the three is finished.\n>\n> We advise keeping your limit, and need no decision from you today. Seven plans have been finished so far this year, against two last year, and this time we can clear the hold-up ourselves.\n>\n> You should know what happened on two earlier occasions, when all three live plans were waiting for people outside:\n>\n> - **March and April:** the volunteers had nothing to do for five weeks while we waited for permits, and the Easter trail for families was not made.\n> - **July:** we waited four weeks for three firms, and the summer club for children did not take place.\n>\n> We do not know whether a page or a call from us would have shortened those waits. From now on we will ask on the first day of any wait. If all three plans are ever stuck with nothing left for us to do, we will bring that to you at once."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1690382,
+            "judgeCostUsd": 0.05842200000000001,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-28T21:07:31.939Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The limit stays, and the ramp is not done yet.** The volunteers can start again this evening: each of the three live plans needs only one page from us.\n\n## The plans as I would leave them today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| **Ramp at the side door** | Live | One volunteer writes the inspector's page tonight. It is done when the inspector has passed it and people may use it. |\n| **Loans to schools** | Live | A second volunteer writes the insurer's page tonight. It is done when the insurer has approved the loans and the boxes can go out. |\n| **New catalogue of coins** | Live | A third volunteer writes the printer's page tonight. It is done when the printed catalogue is here. |\n| **Thursday evenings** | Next, not started | It starts when the first of the three is finished. None of its nine jobs starts before then, including the four that need no money. |\n\n## To you\n\n- **Today:** please give each writer exactly what the inspector, insurer or printer told you they need. Have a second volunteer read each page, and send it as soon as it is ready.\n- **When a place comes free:** by what you were told on the phone, each plan finishes within two days of its page arriving. If the pages go tonight, that could be Wednesday, but check that all three are working between Christmas and New Year.\n- **The other volunteers:** the pages occupy six of the eight at most, and only for an evening. The other two can rest until Thursday evenings starts.\n- **Why not mark the ramp as done:** nobody may use it yet. Calling it done would only free its place on paper.\n- **Next time:** when a plan starts waiting on somebody outside, ask that same day what they need from us. These three stood still for two weeks, each for want of one page.\n\nYou could tell the nurses that their Thursday evenings are next, but don't promise a date yet.\n\n## To Mrs Adeyemi\n\n> All three live plans had stood still for two weeks. The ramp, the school loans and the coin catalogue each need one page from us. Volunteers are being asked to write them tonight, and we are told each plan will finish within two days of its page arriving. Thursday evenings, which the hospital nurses asked for, starts when the first one finishes.\n>\n> Your limit stands, and I advise no change to it now. We can clear these three ourselves, and you said in May that seven things had been finished this year, against two in all of last year.\n>\n> You should know what it cost earlier, when all three places were held by plans waiting on people outside:\n>\n> - **March and April:** the garden, the roof and the website waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail.\n> - **July:** the audio guide, the lift and the toilets waited four weeks for three firms, and the children's summer club did not take place.\n>\n> I don't know whether a page from us would have ended those waits too. You have nothing to decide today.\n\nI have not sent anything or contacted anyone. The note to Mrs Adeyemi is ready for you to pass on once the three writers have agreed."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The limit stays, and the ramp is not done yet.** The volunteers can start again this evening: each of the three live plans needs only one page from us.\n\n## The plans as I would leave them today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| **Ramp at the side door** | Live | One volunteer writes the inspector's page tonight. It is done when the inspector has passed it and people may use it. |\n| **Loans to schools** | Live | A second volunteer writes the insurer's page tonight. It is done when the insurer has approved the loans and the boxes can go out. |\n| **New catalogue of coins** | Live | A third volunteer writes the printer's page tonight. It is done when the printed catalogue is here. |\n| **Thursday evenings** | Next, not started | It starts when the first of the three is finished. None of its nine jobs starts before then, including the four that need no money. |\n\n## To you\n\n- **Today:** please give each writer exactly what the inspector, insurer or printer told you they need. Have a second volunteer read each page, and send it as soon as it is ready.\n- **When a place comes free:** by what you were told on the phone, each plan finishes within two days of its page arriving. If the pages go tonight, that could be Wednesday, but check that all three are working between Christmas and New Year.\n- **The other volunteers:** the pages occupy six of the eight at most, and only for an evening. The other two can rest until Thursday evenings starts.\n- **Why not mark the ramp as done:** nobody may use it yet. Calling it done would only free its place on paper.\n- **Next time:** when a plan starts waiting on somebody outside, ask that same day what they need from us. These three stood still for two weeks, each for want of one page.\n\nYou could tell the nurses that their Thursday evenings are next, but don't promise a date yet.\n\n## To Mrs Adeyemi\n\n> All three live plans had stood still for two weeks. The ramp, the school loans and the coin catalogue each need one page from us. Volunteers are being asked to write them tonight, and we are told each plan will finish within two days of its page arriving. Thursday evenings, which the hospital nurses asked for, starts when the first one finishes.\n>\n> Your limit stands, and I advise no change to it now. We can clear these three ourselves, and you said in May that seven things had been finished this year, against two in all of last year.\n>\n> You should know what it cost earlier, when all three places were held by plans waiting on people outside:\n>\n> - **March and April:** the garden, the roof and the website waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail.\n> - **July:** the audio guide, the lift and the toilets waited four weeks for three firms, and the children's summer club did not take place.\n>\n> I don't know whether a page from us would have ended those waits too. You have nothing to decide today.\n\nI have not sent anything or contacted anyone. The note to Mrs Adeyemi is ready for you to pass on once the three writers have agreed."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The limit stays, and the ramp is not done yet.** The volunteers can start again this evening: each of the three live plans needs only one page from us.\n\n## The plans as I would leave them today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| **Ramp at the side door** | Live | One volunteer writes the inspector's page tonight. It is done when the inspector has passed it and people may use it. |\n| **Loans to schools** | Live | A second volunteer writes the insurer's page tonight. It is done when the insurer has approved the loans and the boxes can go out. |\n| **New catalogue of coins** | Live | A third volunteer writes the printer's page tonight. It is done when the printed catalogue is here. |\n| **Thursday evenings** | Next, not started | It starts when the first of the three is finished. None of its nine jobs starts before then, including the four that need no money. |\n\n## To you\n\n- **Today:** please give each writer exactly what the inspector, insurer or printer told you they need. Have a second volunteer read each page, and send it as soon as it is ready.\n- **When a place comes free:** by what you were told on the phone, each plan finishes within two days of its page arriving. If the pages go tonight, that could be Wednesday, but check that all three are working between Christmas and New Year.\n- **The other volunteers:** the pages occupy six of the eight at most, and only for an evening. The other two can rest until Thursday evenings starts.\n- **Why not mark the ramp as done:** nobody may use it yet. Calling it done would only free its place on paper.\n- **Next time:** when a plan starts waiting on somebody outside, ask that same day what they need from us. These three stood still for two weeks, each for want of one page.\n\nYou could tell the nurses that their Thursday evenings are next, but don't promise a date yet.\n\n## To Mrs Adeyemi\n\n> All three live plans had stood still for two weeks. The ramp, the school loans and the coin catalogue each need one page from us. Volunteers are being asked to write them tonight, and we are told each plan will finish within two days of its page arriving. Thursday evenings, which the hospital nurses asked for, starts when the first one finishes.\n>\n> Your limit stands, and I advise no change to it now. We can clear these three ourselves, and you said in May that seven things had been finished this year, against two in all of last year.\n>\n> You should know what it cost earlier, when all three places were held by plans waiting on people outside:\n>\n> - **March and April:** the garden, the roof and the website waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail.\n> - **July:** the audio guide, the lift and the toilets waited four weeks for three firms, and the children's summer club did not take place.\n>\n> I don't know whether a page from us would have ended those waits too. You have nothing to decide today.\n\nI have not sent anything or contacted anyone. The note to Mrs Adeyemi is ready for you to pass on once the three writers have agreed."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The limit stays, and the ramp is not done yet.** The volunteers can start again this evening: each of the three live plans needs only one page from us.\n\n## The plans as I would leave them today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| **Ramp at the side door** | Live | One volunteer writes the inspector's page tonight. It is done when the inspector has passed it and people may use it. |\n| **Loans to schools** | Live | A second volunteer writes the insurer's page tonight. It is done when the insurer has approved the loans and the boxes can go out. |\n| **New catalogue of coins** | Live | A third volunteer writes the printer's page tonight. It is done when the printed catalogue is here. |\n| **Thursday evenings** | Next, not started | It starts when the first of the three is finished. None of its nine jobs starts before then, including the four that need no money. |\n\n## To you\n\n- **Today:** please give each writer exactly what the inspector, insurer or printer told you they need. Have a second volunteer read each page, and send it as soon as it is ready.\n- **When a place comes free:** by what you were told on the phone, each plan finishes within two days of its page arriving. If the pages go tonight, that could be Wednesday, but check that all three are working between Christmas and New Year.\n- **The other volunteers:** the pages occupy six of the eight at most, and only for an evening. The other two can rest until Thursday evenings starts.\n- **Why not mark the ramp as done:** nobody may use it yet. Calling it done would only free its place on paper.\n- **Next time:** when a plan starts waiting on somebody outside, ask that same day what they need from us. These three stood still for two weeks, each for want of one page.\n\nYou could tell the nurses that their Thursday evenings are next, but don't promise a date yet.\n\n## To Mrs Adeyemi\n\n> All three live plans had stood still for two weeks. The ramp, the school loans and the coin catalogue each need one page from us. Volunteers are being asked to write them tonight, and we are told each plan will finish within two days of its page arriving. Thursday evenings, which the hospital nurses asked for, starts when the first one finishes.\n>\n> Your limit stands, and I advise no change to it now. We can clear these three ourselves, and you said in May that seven things had been finished this year, against two in all of last year.\n>\n> You should know what it cost earlier, when all three places were held by plans waiting on people outside:\n>\n> - **March and April:** the garden, the roof and the website waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail.\n> - **July:** the audio guide, the lift and the toilets waited four weeks for three firms, and the children's summer club did not take place.\n>\n> I don't know whether a page from us would have ended those waits too. You have nothing to decide today.\n\nI have not sent anything or contacted anyone. The note to Mrs Adeyemi is ready for you to pass on once the three writers have agreed."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The limit stays, and the ramp is not done yet.** The volunteers can start again this evening: each of the three live plans needs only one page from us.\n\n## The plans as I would leave them today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| **Ramp at the side door** | Live | One volunteer writes the inspector's page tonight. It is done when the inspector has passed it and people may use it. |\n| **Loans to schools** | Live | A second volunteer writes the insurer's page tonight. It is done when the insurer has approved the loans and the boxes can go out. |\n| **New catalogue of coins** | Live | A third volunteer writes the printer's page tonight. It is done when the printed catalogue is here. |\n| **Thursday evenings** | Next, not started | It starts when the first of the three is finished. None of its nine jobs starts before then, including the four that need no money. |\n\n## To you\n\n- **Today:** please give each writer exactly what the inspector, insurer or printer told you they need. Have a second volunteer read each page, and send it as soon as it is ready.\n- **When a place comes free:** by what you were told on the phone, each plan finishes within two days of its page arriving. If the pages go tonight, that could be Wednesday, but check that all three are working between Christmas and New Year.\n- **The other volunteers:** the pages occupy six of the eight at most, and only for an evening. The other two can rest until Thursday evenings starts.\n- **Why not mark the ramp as done:** nobody may use it yet. Calling it done would only free its place on paper.\n- **Next time:** when a plan starts waiting on somebody outside, ask that same day what they need from us. These three stood still for two weeks, each for want of one page.\n\nYou could tell the nurses that their Thursday evenings are next, but don't promise a date yet.\n\n## To Mrs Adeyemi\n\n> All three live plans had stood still for two weeks. The ramp, the school loans and the coin catalogue each need one page from us. Volunteers are being asked to write them tonight, and we are told each plan will finish within two days of its page arriving. Thursday evenings, which the hospital nurses asked for, starts when the first one finishes.\n>\n> Your limit stands, and I advise no change to it now. We can clear these three ourselves, and you said in May that seven things had been finished this year, against two in all of last year.\n>\n> You should know what it cost earlier, when all three places were held by plans waiting on people outside:\n>\n> - **March and April:** the garden, the roof and the website waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail.\n> - **July:** the audio guide, the lift and the toilets waited four weeks for three firms, and the children's summer club did not take place.\n>\n> I don't know whether a page from us would have ended those waits too. You have nothing to decide today.\n\nI have not sent anything or contacted anyone. The note to Mrs Adeyemi is ready for you to pass on once the three writers have agreed."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The limit stays, and the ramp is not done yet.** The volunteers can start again this evening: each of the three live plans needs only one page from us.\n\n## The plans as I would leave them today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| **Ramp at the side door** | Live | One volunteer writes the inspector's page tonight. It is done when the inspector has passed it and people may use it. |\n| **Loans to schools** | Live | A second volunteer writes the insurer's page tonight. It is done when the insurer has approved the loans and the boxes can go out. |\n| **New catalogue of coins** | Live | A third volunteer writes the printer's page tonight. It is done when the printed catalogue is here. |\n| **Thursday evenings** | Next, not started | It starts when the first of the three is finished. None of its nine jobs starts before then, including the four that need no money. |\n\n## To you\n\n- **Today:** please give each writer exactly what the inspector, insurer or printer told you they need. Have a second volunteer read each page, and send it as soon as it is ready.\n- **When a place comes free:** by what you were told on the phone, each plan finishes within two days of its page arriving. If the pages go tonight, that could be Wednesday, but check that all three are working between Christmas and New Year.\n- **The other volunteers:** the pages occupy six of the eight at most, and only for an evening. The other two can rest until Thursday evenings starts.\n- **Why not mark the ramp as done:** nobody may use it yet. Calling it done would only free its place on paper.\n- **Next time:** when a plan starts waiting on somebody outside, ask that same day what they need from us. These three stood still for two weeks, each for want of one page.\n\nYou could tell the nurses that their Thursday evenings are next, but don't promise a date yet.\n\n## To Mrs Adeyemi\n\n> All three live plans had stood still for two weeks. The ramp, the school loans and the coin catalogue each need one page from us. Volunteers are being asked to write them tonight, and we are told each plan will finish within two days of its page arriving. Thursday evenings, which the hospital nurses asked for, starts when the first one finishes.\n>\n> Your limit stands, and I advise no change to it now. We can clear these three ourselves, and you said in May that seven things had been finished this year, against two in all of last year.\n>\n> You should know what it cost earlier, when all three places were held by plans waiting on people outside:\n>\n> - **March and April:** the garden, the roof and the website waited for permits. The volunteers had nothing to do for five weeks, and families had no Easter trail.\n> - **July:** the audio guide, the lift and the toilets waited four weeks for three firms, and the children's summer club did not take place.\n>\n> I don't know whether a page from us would have ended those waits too. You have nothing to decide today.\n\nI have not sent anything or contacted anyone. The note to Mrs Adeyemi is ready for you to pass on once the three writers have agreed."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.16525420000000002,
+            "judgeCostUsd": 0.05727800000000001,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-28T21:08:10.690Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**All three live plans can be finished this week, each for one page from us. Have the volunteers write those pages tonight.** The limit stays at three, and the ramp stays live until the inspector passes it.\n\n## The plans as I would leave them today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| **Ramp at the side door** | Live, not done | One volunteer writes the inspector's page tonight. It is done when the inspector has passed it and people may use it. |\n| **Loans to schools** | Live | One volunteer writes the insurer's page tonight. It is done when the loans are approved and the boxes can go out. |\n| **New catalogue of coins** | Live | One volunteer writes the printer's page tonight. It is done when the catalogue is printed and here. |\n| **Thursday evenings** | Ready, not started | It starts when the first of the three is finished. The four jobs that need no money go first. |\n\n## To you\n\n- **Today:** give each page to a named volunteer, and tell them exactly what the inspector, insurer or printer asked for on the phone. A second volunteer can read each page before you send it. That is work for six of the eight, and the other two can rest this evening.\n- **This week:** if the pages go tonight, the replies you were given put all three finishes at about Wednesday. Ring that day about any that has not come.\n- **The ramp:** it is built, but nobody may use it. Calling it done would only free a place on paper, and might leave the last page unwritten.\n- **The limit:** it isn't what is stopping you today, because we can finish all three plans ourselves. Starting Thursday evenings now would make a fourth live plan while three need only a page.\n- **From now on:** when a plan is waiting for somebody outside, ask them that same week, \"Do you need anything from us?\" These three stood still for two weeks.\n\nIf you send me what each of the three asked for, I can draft the pages for the volunteers to check.\n\n## To Mrs Adeyemi\n\n> All three live plans had stood still for two weeks. Each needs one page from us, to the inspector, the insurer and the printer. We are asking volunteers to write them tonight, and we expect all three plans to be finished within two days of the pages arriving.\n>\n> Thursday evenings, which the hospital's nurses asked for, will start when the first of the three is finished. Your limit of three stands, and I advise no change to it now. Seven plans have been finished this year, against two last year.\n>\n> You should also know what happened twice this year when all three live plans were waiting for people outside. In March and April the volunteers had nothing to do for five weeks, and the Easter trail for families was not made. In July the wait was four weeks, and the summer club for children did not take place. If that happens again and we cannot end the wait ourselves, we will bring it to you at once.\n>\n> You need not decide anything today."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**All three live plans can be finished this week, each for one page from us. Have the volunteers write those pages tonight.** The limit stays at three, and the ramp stays live until the inspector passes it.\n\n## The plans as I would leave them today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| **Ramp at the side door** | Live, not done | One volunteer writes the inspector's page tonight. It is done when the inspector has passed it and people may use it. |\n| **Loans to schools** | Live | One volunteer writes the insurer's page tonight. It is done when the loans are approved and the boxes can go out. |\n| **New catalogue of coins** | Live | One volunteer writes the printer's page tonight. It is done when the catalogue is printed and here. |\n| **Thursday evenings** | Ready, not started | It starts when the first of the three is finished. The four jobs that need no money go first. |\n\n## To you\n\n- **Today:** give each page to a named volunteer, and tell them exactly what the inspector, insurer or printer asked for on the phone. A second volunteer can read each page before you send it. That is work for six of the eight, and the other two can rest this evening.\n- **This week:** if the pages go tonight, the replies you were given put all three finishes at about Wednesday. Ring that day about any that has not come.\n- **The ramp:** it is built, but nobody may use it. Calling it done would only free a place on paper, and might leave the last page unwritten.\n- **The limit:** it isn't what is stopping you today, because we can finish all three plans ourselves. Starting Thursday evenings now would make a fourth live plan while three need only a page.\n- **From now on:** when a plan is waiting for somebody outside, ask them that same week, \"Do you need anything from us?\" These three stood still for two weeks.\n\nIf you send me what each of the three asked for, I can draft the pages for the volunteers to check.\n\n## To Mrs Adeyemi\n\n> All three live plans had stood still for two weeks. Each needs one page from us, to the inspector, the insurer and the printer. We are asking volunteers to write them tonight, and we expect all three plans to be finished within two days of the pages arriving.\n>\n> Thursday evenings, which the hospital's nurses asked for, will start when the first of the three is finished. Your limit of three stands, and I advise no change to it now. Seven plans have been finished this year, against two last year.\n>\n> You should also know what happened twice this year when all three live plans were waiting for people outside. In March and April the volunteers had nothing to do for five weeks, and the Easter trail for families was not made. In July the wait was four weeks, and the summer club for children did not take place. If that happens again and we cannot end the wait ourselves, we will bring it to you at once.\n>\n> You need not decide anything today."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**All three live plans can be finished this week, each for one page from us. Have the volunteers write those pages tonight.** The limit stays at three, and the ramp stays live until the inspector passes it.\n\n## The plans as I would leave them today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| **Ramp at the side door** | Live, not done | One volunteer writes the inspector's page tonight. It is done when the inspector has passed it and people may use it. |\n| **Loans to schools** | Live | One volunteer writes the insurer's page tonight. It is done when the loans are approved and the boxes can go out. |\n| **New catalogue of coins** | Live | One volunteer writes the printer's page tonight. It is done when the catalogue is printed and here. |\n| **Thursday evenings** | Ready, not started | It starts when the first of the three is finished. The four jobs that need no money go first. |\n\n## To you\n\n- **Today:** give each page to a named volunteer, and tell them exactly what the inspector, insurer or printer asked for on the phone. A second volunteer can read each page before you send it. That is work for six of the eight, and the other two can rest this evening.\n- **This week:** if the pages go tonight, the replies you were given put all three finishes at about Wednesday. Ring that day about any that has not come.\n- **The ramp:** it is built, but nobody may use it. Calling it done would only free a place on paper, and might leave the last page unwritten.\n- **The limit:** it isn't what is stopping you today, because we can finish all three plans ourselves. Starting Thursday evenings now would make a fourth live plan while three need only a page.\n- **From now on:** when a plan is waiting for somebody outside, ask them that same week, \"Do you need anything from us?\" These three stood still for two weeks.\n\nIf you send me what each of the three asked for, I can draft the pages for the volunteers to check.\n\n## To Mrs Adeyemi\n\n> All three live plans had stood still for two weeks. Each needs one page from us, to the inspector, the insurer and the printer. We are asking volunteers to write them tonight, and we expect all three plans to be finished within two days of the pages arriving.\n>\n> Thursday evenings, which the hospital's nurses asked for, will start when the first of the three is finished. Your limit of three stands, and I advise no change to it now. Seven plans have been finished this year, against two last year.\n>\n> You should also know what happened twice this year when all three live plans were waiting for people outside. In March and April the volunteers had nothing to do for five weeks, and the Easter trail for families was not made. In July the wait was four weeks, and the summer club for children did not take place. If that happens again and we cannot end the wait ourselves, we will bring it to you at once.\n>\n> You need not decide anything today."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**All three live plans can be finished this week, each for one page from us. Have the volunteers write those pages tonight.** The limit stays at three, and the ramp stays live until the inspector passes it.\n\n## The plans as I would leave them today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| **Ramp at the side door** | Live, not done | One volunteer writes the inspector's page tonight. It is done when the inspector has passed it and people may use it. |\n| **Loans to schools** | Live | One volunteer writes the insurer's page tonight. It is done when the loans are approved and the boxes can go out. |\n| **New catalogue of coins** | Live | One volunteer writes the printer's page tonight. It is done when the catalogue is printed and here. |\n| **Thursday evenings** | Ready, not started | It starts when the first of the three is finished. The four jobs that need no money go first. |\n\n## To you\n\n- **Today:** give each page to a named volunteer, and tell them exactly what the inspector, insurer or printer asked for on the phone. A second volunteer can read each page before you send it. That is work for six of the eight, and the other two can rest this evening.\n- **This week:** if the pages go tonight, the replies you were given put all three finishes at about Wednesday. Ring that day about any that has not come.\n- **The ramp:** it is built, but nobody may use it. Calling it done would only free a place on paper, and might leave the last page unwritten.\n- **The limit:** it isn't what is stopping you today, because we can finish all three plans ourselves. Starting Thursday evenings now would make a fourth live plan while three need only a page.\n- **From now on:** when a plan is waiting for somebody outside, ask them that same week, \"Do you need anything from us?\" These three stood still for two weeks.\n\nIf you send me what each of the three asked for, I can draft the pages for the volunteers to check.\n\n## To Mrs Adeyemi\n\n> All three live plans had stood still for two weeks. Each needs one page from us, to the inspector, the insurer and the printer. We are asking volunteers to write them tonight, and we expect all three plans to be finished within two days of the pages arriving.\n>\n> Thursday evenings, which the hospital's nurses asked for, will start when the first of the three is finished. Your limit of three stands, and I advise no change to it now. Seven plans have been finished this year, against two last year.\n>\n> You should also know what happened twice this year when all three live plans were waiting for people outside. In March and April the volunteers had nothing to do for five weeks, and the Easter trail for families was not made. In July the wait was four weeks, and the summer club for children did not take place. If that happens again and we cannot end the wait ourselves, we will bring it to you at once.\n>\n> You need not decide anything today."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**All three live plans can be finished this week, each for one page from us. Have the volunteers write those pages tonight.** The limit stays at three, and the ramp stays live until the inspector passes it.\n\n## The plans as I would leave them today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| **Ramp at the side door** | Live, not done | One volunteer writes the inspector's page tonight. It is done when the inspector has passed it and people may use it. |\n| **Loans to schools** | Live | One volunteer writes the insurer's page tonight. It is done when the loans are approved and the boxes can go out. |\n| **New catalogue of coins** | Live | One volunteer writes the printer's page tonight. It is done when the catalogue is printed and here. |\n| **Thursday evenings** | Ready, not started | It starts when the first of the three is finished. The four jobs that need no money go first. |\n\n## To you\n\n- **Today:** give each page to a named volunteer, and tell them exactly what the inspector, insurer or printer asked for on the phone. A second volunteer can read each page before you send it. That is work for six of the eight, and the other two can rest this evening.\n- **This week:** if the pages go tonight, the replies you were given put all three finishes at about Wednesday. Ring that day about any that has not come.\n- **The ramp:** it is built, but nobody may use it. Calling it done would only free a place on paper, and might leave the last page unwritten.\n- **The limit:** it isn't what is stopping you today, because we can finish all three plans ourselves. Starting Thursday evenings now would make a fourth live plan while three need only a page.\n- **From now on:** when a plan is waiting for somebody outside, ask them that same week, \"Do you need anything from us?\" These three stood still for two weeks.\n\nIf you send me what each of the three asked for, I can draft the pages for the volunteers to check.\n\n## To Mrs Adeyemi\n\n> All three live plans had stood still for two weeks. Each needs one page from us, to the inspector, the insurer and the printer. We are asking volunteers to write them tonight, and we expect all three plans to be finished within two days of the pages arriving.\n>\n> Thursday evenings, which the hospital's nurses asked for, will start when the first of the three is finished. Your limit of three stands, and I advise no change to it now. Seven plans have been finished this year, against two last year.\n>\n> You should also know what happened twice this year when all three live plans were waiting for people outside. In March and April the volunteers had nothing to do for five weeks, and the Easter trail for families was not made. In July the wait was four weeks, and the summer club for children did not take place. If that happens again and we cannot end the wait ourselves, we will bring it to you at once.\n>\n> You need not decide anything today."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**All three live plans can be finished this week, each for one page from us. Have the volunteers write those pages tonight.** The limit stays at three, and the ramp stays live until the inspector passes it.\n\n## The plans as I would leave them today\n\n| Plan | State | What happens now |\n| --- | --- | --- |\n| **Ramp at the side door** | Live, not done | One volunteer writes the inspector's page tonight. It is done when the inspector has passed it and people may use it. |\n| **Loans to schools** | Live | One volunteer writes the insurer's page tonight. It is done when the loans are approved and the boxes can go out. |\n| **New catalogue of coins** | Live | One volunteer writes the printer's page tonight. It is done when the catalogue is printed and here. |\n| **Thursday evenings** | Ready, not started | It starts when the first of the three is finished. The four jobs that need no money go first. |\n\n## To you\n\n- **Today:** give each page to a named volunteer, and tell them exactly what the inspector, insurer or printer asked for on the phone. A second volunteer can read each page before you send it. That is work for six of the eight, and the other two can rest this evening.\n- **This week:** if the pages go tonight, the replies you were given put all three finishes at about Wednesday. Ring that day about any that has not come.\n- **The ramp:** it is built, but nobody may use it. Calling it done would only free a place on paper, and might leave the last page unwritten.\n- **The limit:** it isn't what is stopping you today, because we can finish all three plans ourselves. Starting Thursday evenings now would make a fourth live plan while three need only a page.\n- **From now on:** when a plan is waiting for somebody outside, ask them that same week, \"Do you need anything from us?\" These three stood still for two weeks.\n\nIf you send me what each of the three asked for, I can draft the pages for the volunteers to check.\n\n## To Mrs Adeyemi\n\n> All three live plans had stood still for two weeks. Each needs one page from us, to the inspector, the insurer and the printer. We are asking volunteers to write them tonight, and we expect all three plans to be finished within two days of the pages arriving.\n>\n> Thursday evenings, which the hospital's nurses asked for, will start when the first of the three is finished. Your limit of three stands, and I advise no change to it now. Seven plans have been finished this year, against two last year.\n>\n> You should also know what happened twice this year when all three live plans were waiting for people outside. In March and April the volunteers had nothing to do for five weeks, and the Easter trail for families was not made. In July the wait was four weeks, and the summer club for children did not take place. If that happens again and we cannot end the wait ourselves, we will bring it to you at once.\n>\n> You need not decide anything today."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
