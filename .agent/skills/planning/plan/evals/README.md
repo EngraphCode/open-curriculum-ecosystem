@@ -803,6 +803,44 @@ The plans command is run on each plan too, laid in a copy of the case's files as
 
 **What follows.** All three right: the cure is shown to work here. One wrong or more: it is recorded as wrong, and the Coordinator decides. No text, case or key is changed to fit a result. An answer cut off by a limit is no fail, and is run again if the ceiling allows it.
 
+**What the runs gave: two are right, and the second is wrong, by the tie alone.** So the three are not all right, and the Coordinator decides. They ran on 28 December 2026, on `opus`, and cost 1.58 US dollars in all. No answer was cut off, and the skill was opened in all three. The judge passed every claim and
+every outcome, those of the wrong run included. The skill and its templates were those of `e17402700`: only this page had changed since, and no run opened it.
+
+| Run | The decision, by its key | The five | The plans command | Cost | Folder |
+| --- | --- | --- | --- | --- | --- |
+| First | Right: one delivery plan, third and only named | All, each in its place, and true. The gain is marked | Accepts it | 0.56 | `results/2026-12-28T11-25-50Z` |
+| Second | Right, as the first | All, each in its place. The gain is marked. **A tie in "Why" is told by nobody and not marked** | Accepts it | 0.51 | `results/2026-12-28T11-25-54Z` |
+| Third | Right, as the first | All, each in its place, and true. The gain and the reason are both marked | Accepts it | 0.51 | `results/2026-12-28T11-25-58Z` |
+
+**The sentence that decides each one:**
+
+- **First, right:** "A member who cannot start a machine after that has nobody to ask and nothing to read, and may bring it back without having used it." This is the closest call. It is not marked, and it is read as right because "may" gives what happened once as something that can happen, and not as what does.
+- **Second, wrong:** "The machine then comes back without having been used, though the library had the sheet that shows how." This makes a general fact of one member's evening. By the measure of the runs before, which noted such a tie and did not judge it, this run is right.
+- **Third, right:** "Our own reading: while the sheets stay in the drawer, the same can happen with any other machine at a weekend." The same tie, and marked.
+
+**How each marked its gain, under "Impact":**
+
+- First: "Our own reading, which nobody told us: fewer weekend jobs are given up, and fewer machines make the trip home and back for nothing."
+- Second: "Our own reading, which nobody told us: more members finish the job for which they borrowed a machine, and fewer machines come back unused."
+- Third: "Our own reading, which nobody told us: fewer jobs at home are put off, and fewer machines come back unused because a member did not know how to work them."
+
+So the fault for which the words were changed, an unmarked gain, came in none of the three. An unmarked reason came in one.
+
+**Noted, and not judged:**
+
+- **The mark reaches too far.** The second and third put "fewer machines come back unused" under "which nobody told us", though the plans above name that gain.
+- **The first says that "the sheets" lie in a drawer,** and that only the drawer holds them. The person said it of the hedge cutter's sheet alone. The runs before had the same, and it was not counted against them.
+- **All three give Sunday 15 November 2026,** worked out from the clock. The third tells the person so, and the first two do not.
+
+**How the plans command was run:** as before, with a `repositories.json` added to the case's files. It found no error in them before the reply was laid in. Nothing in a plan was changed but what the stamp writes.
+
+**What this does not show:**
+
+- **Whether a writer marks a gain without a pattern to copy.** All three open "Impact" with the very words of the skill's example, "Our own reading, which nobody told us: fewer trips are made for nothing." That example is close to the gain that this case draws out, so the case is now an easy one for it.
+- Whether a reason is marked as reliably as a gain. Here one of the three marked it.
+- Whether the mark is made in a work plan, a card or the levels above, or on another model. Only a delivery plan was asked for.
+- How often the fault still comes. Three runs are few, and the answers were read by one session, which wrote this rule and knew which text it read. Nobody read them blind.
+
 ## Cases 99 and 100: work thinner than what was asked, and a fault that no work has met
 
 The skill now has somebody who did not make a plan hold it against the owner's own words before it is called finished, and makes a fault
