@@ -41,6 +41,7 @@ const GARDEN: TierEntries = {
   type: 'GardenPlan',
   name: 'garden-plan',
   note: 'Keep it to one garden.',
+  limits: { lines: 20, characters: 12000, frontMatter: 900 },
   fields: [
     field('title'),
     field('helps', { message: undefined, example: '- <the id of a plan>', many: true }),
@@ -70,6 +71,7 @@ const GARDEN_TEXT = `---
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after \`Such as\`. Where only some values are allowed, a line for each says what it means.
 # Leave each \`id: new\` as it is: \`pnpm agent-tools:plans --stamp\` writes an id in its place, and the \`version\`. Only where another plan, or another line of this file, points to that id, write it now, in both places: \`pnpm agent-tools:plans --ids 5\` prints five new ones.
+# The front matter has at most 900 characters, and the page below it at most 20 lines and 12,000 characters.
 # Keep it to one garden.
 id: new
 type: GardenPlan
@@ -139,6 +141,7 @@ const BARE: TierEntries = {
   type: 'NotePlan',
   name: 'note-plan',
   note: undefined,
+  limits: undefined,
   fields: [],
   headings: [],
 };
@@ -157,6 +160,16 @@ describe('the text of a template', () => {
     expect(other).toContain('about 80 words: the change, then how it will be done.');
     expect(other).not.toContain('what the repository holds');
   });
+
+  it.each(['Vision', 'Initiative'])(
+    'says where an open question goes before a plan can hold it, on a level above: %s',
+    (type) => {
+      const before = 'Until there is such a plan, write the question on no page';
+
+      expect(renderTemplate({ ...BARE, type })).toContain(before);
+      expect(renderTemplate(BARE)).not.toContain(before);
+    },
+  );
 
   it('has no line for a note that the tier does not have', () => {
     const noted = renderTemplate({ ...BARE, note: 'Keep it short.' });

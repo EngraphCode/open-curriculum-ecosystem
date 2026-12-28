@@ -4,6 +4,7 @@
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.
+# The front matter has at most 1,000 characters, and the page below it at most 30 lines and 1,500 characters.
 id: new
 type: Vision
 # The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
@@ -58,7 +59,7 @@ documents:
 <!--
 The title, the same as `title` above, letter for letter.
 Under it, one paragraph with no labels, about 80 words: what the repository holds, and whom it is for. The vision itself stands under `## The vision`. Write it for somebody who has nothing else open. No section below repeats it.
-Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it.
+Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Until there is such a plan, write the question on no page, and put it to the owner together with this page, when they are asked to agree to it.
 -->
 
 ## Why

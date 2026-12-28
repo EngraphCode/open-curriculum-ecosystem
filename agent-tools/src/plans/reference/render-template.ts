@@ -4,12 +4,14 @@
  * Every value is left empty, since the loader refuses an empty value and names its line, where a
  * sample would pass and stay. What an author is told of a field or a section is the ontology's: words
  * that do not make it clear are mended there, and never here. The words of the opening are here, since
- * they are the same for every tier but a vision, whose first paragraph says something else.
+ * they are the same for every tier, but for the first paragraph of a vision, and for an open question
+ * on a level whose pages are agreed before there is a plan that could hold it.
  *
  * @packageDocumentation
  */
 
 import type { FieldEntry, PartEntry, TemplateEntry, TierEntries } from './template-entries.js';
+import type { SizeLimits } from './tier-facts.js';
 
 const HEAD = [
   'Fill in every value left empty, or take out the field, the entry or the heading where its words let you.',
@@ -25,6 +27,13 @@ const SUMMARY_OF_VISION =
 const SUMMARY_OF_OTHERS =
   'the change, then how it will be done. Why it matters stands under `## Why`.';
 
+/** The levels above those whose pages hold open questions, by what an author writes as `type`. */
+const ABOVE_THE_QUESTIONS: ReadonlySet<string> = new Set([VISION, 'Initiative']);
+const OPEN_QUESTION =
+  'Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it.';
+const NO_PLAN_YET =
+  ' Until there is such a plan, write the question on no page, and put it to the owner together with this page, when they are asked to agree to it.';
+
 /** The title and the summary. The heading is left empty, so a template that nobody filled in is refused. */
 const opening = (type: string): readonly string[] => [
   '',
@@ -33,9 +42,14 @@ const opening = (type: string): readonly string[] => [
   '<!--',
   'The title, the same as `title` above, letter for letter.',
   `Under it, one paragraph with no labels, about 80 words: ${type === VISION ? SUMMARY_OF_VISION : SUMMARY_OF_OTHERS} Write it for somebody who has nothing else open. No section below repeats it.`,
-  'Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it.',
+  `${OPEN_QUESTION}${ABOVE_THE_QUESTIONS.has(type) ? NO_PLAN_YET : ''}`,
   '-->',
 ];
+
+const COUNT = new Intl.NumberFormat('en-GB');
+
+const limitsLine = ({ lines, characters, frontMatter }: SizeLimits): string =>
+  `The front matter has at most ${COUNT.format(frontMatter)} characters, and the page below it at most ${COUNT.format(lines)} lines and ${COUNT.format(characters)} characters.`;
 
 const INDENT = '  ';
 const ITEM = '- ';
@@ -95,8 +109,12 @@ function headingLines(heading: TemplateEntry): readonly string[] {
 }
 
 /** Write the template of a tier: its front matter, with the words of each field above it, its opening, and its headings. */
-export function renderTemplate({ type, note, fields, headings }: TierEntries): string {
-  const head = [...HEAD, ...(note === undefined ? [] : [note])];
+export function renderTemplate({ type, note, limits, fields, headings }: TierEntries): string {
+  const head = [
+    ...HEAD,
+    ...(limits === undefined ? [] : [limitsLine(limits)]),
+    ...(note === undefined ? [] : [note]),
+  ];
   const lines = [
     '---',
     ...head.map(comment),
