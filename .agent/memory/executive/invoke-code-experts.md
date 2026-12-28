@@ -214,16 +214,21 @@ independent instances), so the external lens is the working instrument.
 
 ## Reviewer Model Tier
 
-Every expert-reviewer dispatch passes `model: opus` explicitly — reviewer
-verdicts steer dispositions, so the judgement tier is not left to the
-default (owner standing direction; bulk mechanical sweeps may tier
-per-leg, but REVIEW legs stay on Opus). Under a live provider-overload
-wave the owner ruled a conditional fallback (2026-07-30, verbatim: *"if
-Opus is still overloaded, we can fall back to Fable-low, but critically
-assess all output"*): fall back UP in capability at lower effort — never
-downgrade to a smaller tier, never drop the review — and treat every
-fallback verdict as needing first-hand critical assessment before it
-steers a disposition.
+Reviewers run on Sonnet, several at once, each a named expert with its
+own perspective and question, in place of one on Opus. The owner,
+2026-12-28: "Multiple Sonnet reviewers from different perspectives may
+be more effective than a single Opus reviewer, or fairer to say they
+will miss different things". An Opus reviewer stands beside them where
+the change guards something, or can delete or publish, and as the
+challenger of the frame that the stance gradient below asks for. Every
+dispatch names its model, since a launch inherits the session's in
+silence. Under a live provider-overload wave the owner ruled a
+conditional fallback (2026-07-30, verbatim: *"if Opus is still
+overloaded, we can fall back to Fable-low, but critically assess all
+output"*): fall back UP in capability at lower effort — never downgrade
+to a smaller tier, never drop the review — and treat every fallback
+verdict as needing first-hand critical assessment before it steers a
+disposition.
 
 **Generalised (owner word, 2026-07-31): the fallback rule binds ALL
 model-unavailability cases, not only review legs** — where a model is
