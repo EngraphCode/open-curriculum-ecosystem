@@ -113,8 +113,9 @@ branches too.
 
 Split a file that exceeds 250 lines, and a function that exceeds 50. These two bind in every workspace, wherever the lint
 happens to be wired: a wider limit in a workspace's `eslint.config.ts` is a fault to mend, and no permission. The usual
-limit on complexity is 8. In `packages/foundations/` the three are 100, 25 and 4, for tests too, and comments and blank
-lines count. Never cut comments or documentation to get under a limit.
+limit on complexity is 8; a wider one in a workspace's settings is no model for new code. In `packages/foundations/` the
+three are 100, 25 and 4, for tests too, and comments and blank lines count. Never cut comments or documentation to get
+under a limit.
 
 ## Nothing dead stays
 
