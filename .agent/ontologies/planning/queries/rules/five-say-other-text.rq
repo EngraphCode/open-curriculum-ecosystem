@@ -1,4 +1,4 @@
-# Compares what a plan says beside the five with its why, its impact, and each part of an entry under `## Who gains`: the paragraph under the title, and the text under `## The vision`, `## How it would be seen`, `## Outcome`, `## Intent` or `## Job`.
+# Compares what a plan says beside the five with its why, its impact, and each part of an entry under `## Who gains`: the paragraph under the title, and the text under `## The vision`, `## Outcome`, `## Intent` or `## Job`.
 # Only letters and digits count, and a capital is the same as a small letter. It is a comparison of whole texts, so two that share a fact pass.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -10,7 +10,6 @@ WHERE {
   ?level rdfs:subClassOf plan:Plan .
   VALUES (?beside ?place ?tells) {
     (plan:theVision "`The vision`" "what the repository is for")
-    (plan:howSeen "`How it would be seen`" "what somebody could see if the change came about")
     (plan:outcome "`Outcome`" "the one thing that the plan bets on")
     (plan:intent "`Intent`" "what will be there when the delivery is done")
     (plan:job "`Job`" "what is to be done")

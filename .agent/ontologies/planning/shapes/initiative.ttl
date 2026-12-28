@@ -57,14 +57,6 @@ rule:initiative-section-why a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "Under `## Why`, write why this change is wanted. Say what is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes." .
 
-rule:initiative-section-how-it-would-be-seen a sh:PropertyShape ;
-  dcterms:identifier "01a2ae9d-fa56-7e08-a48f-b4bb2abe23d2" ;
-  rdfs:comment "Reads the text under `## How it would be seen`." ;
-  sh:targetClass plan:Initiative ;
-  sh:path plan:howSeen ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
-  sh:severity sh:Violation ;
-  sh:message "The page has the heading `## How it would be seen`, with what would be seen under it." .
-
 rule:initiative-section-who-gains a sh:NodeShape ;
   dcterms:identifier "01a2b940-de73-7cd3-8291-4b6eb5c26a95" ;
   rdfs:comment "Counts the entries under `## Who gains`. A line in another form makes none." ;
@@ -83,7 +75,7 @@ rule:initiative-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
     plan:hasTheme plan:state plan:whyDropped plan:reconsiderWhen plan:priority plan:serves plan:hasCriterion plan:hasStoppingCriterion plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
-    plan:why plan:whoGains plan:impact plan:howSeen plan:hasGain plan:gainNotRead
+    plan:why plan:whoGains plan:impact plan:hasGain plan:gainNotRead
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath
   ) ;

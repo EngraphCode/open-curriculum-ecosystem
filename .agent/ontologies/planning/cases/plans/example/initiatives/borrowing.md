@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-000000000004
-version: 01a2b941-3aee-799e-847d-95a2fad55435
+version: 01a2bce5-0d9c-7bb8-88b8-a5bcc73a408b
 type: Initiative
 title: Neighbours borrow before they buy
 state: active
@@ -18,7 +18,7 @@ criteria:
 agreed:
   - id: 01a2b000-0000-7000-8000-000000000008
     at: 2026-01-05T09:00:00Z
-    version: 01a2b941-3aee-725a-8089-f226542a0d63
+    version: 01a2bce5-644b-7c9c-8e75-487223590216
 ---
 
 # Neighbours borrow before they buy
@@ -39,7 +39,3 @@ Households spend money on tools that they use once, and then have nowhere to kee
 ## Impact
 
 Neighbours look in the library before they look in a shop.
-
-## How it would be seen
-
-The loans book fills, and fewer new tools are bought.

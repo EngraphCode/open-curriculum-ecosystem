@@ -44,7 +44,7 @@ plan:Vision a owl:Class ;
 plan:Initiative a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7af3-bfa6-9e0152021638" ;
   rdfs:label "Initiative"@en ;
-  skos:definition "One impact intent: the change wanted, for named people, and how it would be seen. It is long-lived."@en ;
+  skos:definition "One impact intent: the change wanted, for named people, with criteria that say how it would be seen. It is long-lived."@en ;
   rdfs:subClassOf plan:Plan ;
   plan:filePattern "^initiatives/[^/]+[.]md$" ;
   plan:maxLines 40 ;
@@ -1060,14 +1060,6 @@ plan:theVision a owl:DatatypeProperty ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
 
-plan:howSeen a owl:DatatypeProperty ;
-  dcterms:identifier "01a2ae99-3b9e-7c68-8074-a4d96a5397c9" ;
-  rdfs:label "How it would be seen"@en ;
-  skos:definition "What would be seen if it came about."@en ;
-  rdfs:domain plan:Initiative ;
-  rdfs:range xsd:string ;
-  rdfs:subPropertyOf plan:section .
-
 plan:outcome a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9e-77d8-ad82-892c151fe18c" ;
   rdfs:label "Outcome"@en ;
@@ -1914,8 +1906,6 @@ plan:writesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-77e2-8ffe-68
   plan:staysBecause "The files that a job changes are found as it is done." .
 plan:theVisionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7222-838e-12a49a75dd52" ; plan:ofProperty plan:theVision ; plan:staysFrom plan:never ;
   plan:staysBecause "It is changed when it is seen better, and is then agreed again." .
-plan:howSeenStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7cc3-a456-548f8b1b6ca7" ; plan:ofProperty plan:howSeen ; plan:staysFrom plan:never ;
-  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
 plan:outcomeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7431-8f95-007ce42ac463" ; plan:ofProperty plan:outcome ; plan:staysFrom plan:never ;
   plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
 plan:whoGainsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7647-a981-8c0c55b3f6fd" ; plan:ofProperty plan:whoGains ; plan:staysFrom plan:never ;

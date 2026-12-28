@@ -2587,21 +2587,6 @@
         },
         {
           "at": [
-            "example/initiatives/borrowing.md"
-          ],
-          "changes": [
-            {
-              "in": "example/initiatives/borrowing.md",
-              "from": "Neighbours look in the library before they look in a shop.",
-              "to": "THE LOANS BOOK FILLS, AND FEWER NEW TOOLS ARE BOUGHT"
-            }
-          ],
-          "says": {
-            "example/initiatives/borrowing.md": "`Impact` says the same as `How it would be seen`. There stands what somebody could see if the change came about, and that is not what `Impact` is for. Say in `Impact` what it alone answers."
-          }
-        },
-        {
-          "at": [
             "example/delivery-plans/book.md"
           ],
           "changes": [
@@ -2685,13 +2670,6 @@
             "in": "example/strategic-plans/first-loans.md",
             "from": "The library has tools and no loans yet, so nobody knows whether a street will share.",
             "to": "Nobody has done this: Nothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow."
-          }
-        ],
-        [
-          {
-            "in": "example/initiatives/borrowing.md",
-            "from": "Neighbours look in the library before they look in a shop.",
-            "to": "The street keeps its money: The loans book fills, and fewer new tools are bought."
           }
         ]
       ]

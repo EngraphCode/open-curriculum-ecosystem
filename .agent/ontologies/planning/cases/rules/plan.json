@@ -899,7 +899,7 @@
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
-              "from": "## Impact\n\nNeighbours look in the library before they look in a shop.\n\n",
+              "from": "## Impact\n\nNeighbours look in the library before they look in a shop.\n",
               "to": ""
             }
           ]

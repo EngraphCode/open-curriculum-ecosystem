@@ -140,10 +140,3 @@ The page has the heading `## Who gains`, with an entry for each who gains under 
 What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Where nobody told you of a gain and you worked it out yourself, say in the text that it is your own reading.
 Under `## Impact`, write what changes for people, or in the world, once those who gain can do what their `Value` says.
 -->
-
-## How it would be seen
-
-<!--
-What would be seen if it came about.
-The page has the heading `## How it would be seen`, with what would be seen under it.
--->

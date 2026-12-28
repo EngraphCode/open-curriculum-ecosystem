@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { readPageFacts } from './page-facts.js';
 
 const NOT_KNOWN =
-  'No plan has the heading "Notes". What still holds of its text goes under a heading that the template of its level has.';
+  'No plan has the heading "Notes". What still holds of its text goes in the field, or under the heading, that the template of its level has for it.';
 const HEADINGS = ['Job', 'Who gains'];
 
 function pageText(...lines: readonly string[]): string {

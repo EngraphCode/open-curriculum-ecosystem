@@ -1563,33 +1563,33 @@
         [
           {
             "ontology": "planning.ttl",
-            "from": "plan:howSeen a owl:DatatypeProperty ;",
-            "to": "<https://example.org/ways#howSeen> a owl:DatatypeProperty ;"
+            "from": "plan:outcome a owl:DatatypeProperty ;",
+            "to": "<https://example.org/ways#outcome> a owl:DatatypeProperty ;"
           },
           {
             "ontology": "planning.ttl",
-            "from": "plan:ofProperty plan:howSeen ;",
-            "to": "plan:ofProperty <https://example.org/ways#howSeen> ;"
+            "from": "plan:ofProperty plan:outcome ;",
+            "to": "plan:ofProperty <https://example.org/ways#outcome> ;"
           },
           {
-            "ontology": "initiative.ttl",
-            "from": "sh:path plan:howSeen ;",
-            "to": "sh:path <https://example.org/ways#howSeen> ;"
+            "ontology": "strategic-plan.ttl",
+            "from": "sh:path plan:outcome ;",
+            "to": "sh:path <https://example.org/ways#outcome> ;"
           },
           {
-            "ontology": "initiative.ttl",
-            "from": "plan:impact plan:howSeen",
-            "to": "plan:impact <https://example.org/ways#howSeen>"
+            "ontology": "strategic-plan.ttl",
+            "from": "plan:why plan:outcome",
+            "to": "plan:why <https://example.org/ways#outcome>"
           },
           {
             "ontology": "five-say-other-text.rq",
-            "from": "(plan:howSeen ",
-            "to": "(<https://example.org/ways#howSeen> "
+            "from": "(plan:outcome ",
+            "to": "(<https://example.org/ways#outcome> "
           },
           {
             "ontology": "context.jsonld",
-            "from": "https://example.org/oce/planning#howSeen",
-            "to": "https://example.org/ways#howSeen"
+            "from": "https://example.org/oce/planning#outcome",
+            "to": "https://example.org/ways#outcome"
           },
           {
             "stampOntology": true
