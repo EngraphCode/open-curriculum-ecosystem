@@ -71,7 +71,7 @@ your message and on the pull request or your record, and notify if you can.
 - **An open question** has likely answers, and room for their own.
 - **Name once what only they can give**, and set no watch that only their act can end. Settle every other condition
   meanwhile.
-- **When a wait becomes theirs and they are here** (a review, their word for a merge, their yes to a plan or a design),
+- **When a wait becomes theirs** (a review, their word for a merge, their yes to a plan or a design) and they are here,
   put it on a card in that same turn, even when it holds up nothing, and again in any later turn that would only say
   that you stand by.
 

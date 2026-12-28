@@ -98,8 +98,10 @@ that a held change is not left waiting behind a queue that keeps growing.
 When the owner is away, the question goes on a card at once only if other work
 waits on it or it loses something by waiting, and otherwise when they are back
 ([how to ask](../../.agent/skills/start-right/references/putting-a-question.md)).
-The change stays held, only work that needs no go-ahead carries on, and no
-further class C pull request is opened until the first is answered.
+Either way the agent writes the question on the pull request, with the facts and
+its recommendation. A scheduled or unattended run raises no card. The change
+stays held, only work that needs no go-ahead carries on, and no further class C
+pull request is opened until the first is answered.
 
 ### Class D: major version or rewrite on a production path
 
