@@ -91,8 +91,9 @@ It takes on a library's duties, though no line of it changed. Plan these cures w
    both forms, `-old` or `-v2` file, or note to remove it later. One thing has one name everywhere. A bridge has become the
    architecture before, with new code resting on it.
 3. **Before you would keep both, answer:** who alone owns this behaviour, which callers still use the old form, and why are
-   they not moved now? Time, doubt, "too many calls" and "safer for now" are reasons to do less, not to bridge. If the design
-   truly needs both, have it reviewed before you write code.
+   they not moved now? Time, doubt, "too many calls" and "safer for now" are reasons to do less, not to bridge. If both
+   are truly needed, they are two live things and not an old and a new: have that reviewed before you write code. No
+   review allows a bridge.
 
 A part whose real work is to join two live systems is no such bridge. After you bring something in from elsewhere, keep one
 convention: this repository's, as its live manifests have it. Say which you chose.

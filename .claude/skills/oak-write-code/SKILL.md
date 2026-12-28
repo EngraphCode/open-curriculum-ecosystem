@@ -65,10 +65,12 @@ values. Read files, settings, the network and the clock at the edge, and pass in
    - No CommonJS anywhere: no `.cjs` file, no `require`, no `module.exports`.
    - No dynamic `import()`: lint refuses it. Use a static import, or a module at an explicit boundary. One that must stay
      carries a recorded exemption where it stands.
-   - Build no bridge between old and new: no shim, polyfill or wrapper whose purpose is to make old code work with a new
-     contract. Replace the old code. If the replacement is not ready, leave the old code disabled.
-   - A starter file written by hand in JavaScript, such as one that launches a hook, is a last resort. Where an entry
-     point needs a built package, its TSDoc says so once.
+   - Build no bridge between old and new: no shim, polyfill, renamed global, compatibility wrapper or any other mechanism
+     whose purpose is to make old code work with a new contract. Replace the old code. If the replacement is not ready,
+     leave the old code disabled.
+   - Write a new hook in TypeScript, with no starter file written by hand in JavaScript. Such a file is a last resort
+     anywhere, and those that survive are candidates for deletion, not templates. Where an entry point needs a built
+     package, its TSDoc says so once.
    - Shell only where it saves much effort. A shell script that grows parsing or branching is ported to TypeScript.
      Python only now and then.
    - [Only in this repository](#only-in-this-repository) names the one place for JavaScript written by hand.
