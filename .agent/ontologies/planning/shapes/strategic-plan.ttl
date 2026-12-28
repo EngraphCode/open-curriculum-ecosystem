@@ -57,6 +57,17 @@ rule:strategic-plan-criteria a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "It has at least one of `criteria`, with its `id`, its `text` and its `proofs`." .
 
+rule:strategic-plan-section-why a sh:NodeShape ;
+  dcterms:identifier "01a2bc44-9066-7c41-8ba2-f21b9696b08b" ;
+  rdfs:comment "Reads the text under `## Why`. A plan with neither `Why` nor `Impact` is of the older form, and is passed over." ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:or (
+    [ sh:property [ sh:path plan:why ; sh:maxCount 0 ] , [ sh:path plan:impact ; sh:maxCount 0 ] ]
+    [ sh:property [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "Under `## Why`, write why this bet is made. Say what is wrong or missing, and what goes on, or gets worse, for as long as nothing is done." .
+
 rule:strategic-plan-section-outcome a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa57-7fa0-a2af-c14e6020c771" ;
   rdfs:comment "Reads the text under `## Outcome`." ;

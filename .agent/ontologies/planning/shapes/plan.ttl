@@ -33,8 +33,8 @@ rule:plan-summary a sh:PropertyShape ;
 
 rule:plan-why a sh:NodeShape ;
   dcterms:identifier "01a2b83a-2797-770a-8dfa-7356ce8d7305" ;
-  rdfs:comment "Reads the text under `## Why`. A plan with neither `Why` nor `Impact` is of the older form, and is passed over." ;
-  sh:targetClass plan:Plan ;
+  rdfs:comment "Reads the text under `## Why` of a delivery plan, a work plan or a job card. Each other level lasts longer, and has a rule of its own that asks for it in other words. A plan with neither `Why` nor `Impact` is of the older form, and is passed over." ;
+  sh:targetClass plan:DeliveryPlan , plan:WorkPlan , plan:JobCard ;
   sh:or (
     [ sh:property [ sh:path plan:why ; sh:maxCount 0 ] , [ sh:path plan:impact ; sh:maxCount 0 ] ]
     [ sh:property [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ] ]

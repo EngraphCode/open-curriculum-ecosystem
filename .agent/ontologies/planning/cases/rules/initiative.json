@@ -214,6 +214,123 @@
       ]
     },
     {
+      "rule": "initiative-section-why",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+              "to": "<!-- to be written -->"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+              "to": "..."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+              "to": "1"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Impact\n\nNeighbours look in the library before they look in a shop.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-impact at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{init}> plan:why \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "do": "the initiative is in the older form"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ]
+      ]
+    },
+    {
       "rule": "initiative-section-the-change-wanted",
       "refused": [
         {
@@ -279,6 +396,67 @@
               "in": "example/initiatives/borrowing.md",
               "from": "## How it would be seen",
               "to": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n## How it would be seen"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## How it would be seen",
+              "to": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n## How it would be seen"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "initiative-section-why at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## How it would be seen",
+              "to": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n## How it would be seen"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Impact\n\nNeighbours look in the library before they look in a shop.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-impact at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "do": "the initiative is in the older form"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{init}> plan:theChangeWanted \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
             }
           ]
         }
@@ -373,6 +551,67 @@
               "to": "## For whom\n\nThe households of the street, those with no shed first.\n\n## How it would be seen"
             }
           ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## How it would be seen",
+              "to": "## For whom\n\nThe households of the street, those with no shed first.\n\n## How it would be seen"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "initiative-section-why at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## How it would be seen",
+              "to": "## For whom\n\nThe households of the street, those with no shed first.\n\n## How it would be seen"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Impact\n\nNeighbours look in the library before they look in a shop.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-impact at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "do": "the initiative is in the older form"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{init}> plan:forWhom \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
@@ -460,6 +699,63 @@
             },
             {
               "mainHeldThis": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-gain at example/initiatives/borrowing.md",
+            "initiative-section-why at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Impact\n\nNeighbours look in the library before they look in a shop.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-gain at example/initiatives/borrowing.md",
+            "plan-impact at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{init}> plan:whoGains \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
             }
           ]
         }

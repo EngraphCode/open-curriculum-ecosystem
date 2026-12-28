@@ -1702,6 +1702,141 @@
           "says": {
             "example/delivery-plans/book.md": "`Why` says \"Why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.",
+              "to": "Why this repository is there."
+            }
+          ],
+          "says": {
+            "example/planning-vision.md": "`Why` says \"Why this repository is there.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.",
+              "to": "What people would have to live with, or go without, if nobody worked on it."
+            }
+          ],
+          "says": {
+            "example/planning-vision.md": "`Why` says \"What people would have to live with, or go without, if nobody worked on it.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.",
+              "to": "Why this repository is there. Say what people would have to live with, or go without, if nobody worked on it."
+            }
+          ],
+          "says": {
+            "example/planning-vision.md": "`Why` says \"Why this repository is there. Say what people would have to live with, or go without, if nobody worked on it.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+              "to": "Why this change is wanted."
+            }
+          ],
+          "says": {
+            "example/initiatives/borrowing.md": "`Why` says \"Why this change is wanted.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+              "to": "What is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes."
+            }
+          ],
+          "says": {
+            "example/initiatives/borrowing.md": "`Why` says \"What is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+              "to": "Why this change is wanted. Say what is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes."
+            }
+          ],
+          "says": {
+            "example/initiatives/borrowing.md": "`Why` says \"Why this change is wanted. Say what is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "The library has tools and no loans yet, so nobody knows whether a street will share.",
+              "to": "Why this bet is made."
+            }
+          ],
+          "says": {
+            "example/strategic-plans/first-loans.md": "`Why` says \"Why this bet is made.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "The library has tools and no loans yet, so nobody knows whether a street will share.",
+              "to": "What is wrong or missing, and what goes on, or gets worse, for as long as nothing is done."
+            }
+          ],
+          "says": {
+            "example/strategic-plans/first-loans.md": "`Why` says \"What is wrong or missing, and what goes on, or gets worse, for as long as nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "The library has tools and no loans yet, so nobody knows whether a street will share.",
+              "to": "Why this bet is made. Say what is wrong or missing, and what goes on, or gets worse, for as long as nothing is done."
+            }
+          ],
+          "says": {
+            "example/strategic-plans/first-loans.md": "`Why` says \"Why this bet is made. Say what is wrong or missing, and what goes on, or gets worse, for as long as nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
         }
       ],
       "twins": [
@@ -2697,7 +2832,10 @@
             {
               "do": "the vision is in the older form"
             }
-          ]
+          ],
+          "says": {
+            "example/planning-vision.md": "This plan does not say why, who, when, impact and value. It needs the headings `## Why`, `## Who gains` and `## Impact`: add each that is missing. Under `## Why`, write why this repository is there. Say what people would have to live with, or go without, if nobody worked on it. Under `## Who gains` stands at least one entry, of this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Under `## Impact`, write what changes for people, or in the world, once those who gain can do what their `Value` says. A plan with neither `## Why` nor `## Impact` is of the older form. A vision, an initiative or a strategic plan stays in it only where the main branch has it in that form."
+          }
         },
         {
           "at": [
@@ -2725,7 +2863,10 @@
             {
               "do": "the initiative is in the older form"
             }
-          ]
+          ],
+          "says": {
+            "example/initiatives/borrowing.md": "This plan does not say why, who, when, impact and value. It needs the headings `## Why`, `## Who gains` and `## Impact`: add each that is missing. Under `## Why`, write why this change is wanted. Say what is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes. Under `## Who gains` stands at least one entry, of this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Under `## Impact`, write what changes for people, or in the world, once those who gain can do what their `Value` says. A plan with neither `## Why` nor `## Impact` is of the older form. A vision, an initiative or a strategic plan stays in it only where the main branch has it in that form. What stands under `## The change wanted` goes under `## Impact`, and what stands under `## For whom` goes under `## Who gains`, each in place of the older heading."
+          }
         },
         {
           "at": [
@@ -2753,7 +2894,10 @@
             {
               "do": "the strategic plan is in the older form"
             }
-          ]
+          ],
+          "says": {
+            "example/strategic-plans/first-loans.md": "This plan does not say why, who, when, impact and value. It needs the headings `## Why`, `## Who gains` and `## Impact`: add each that is missing. Under `## Why`, write why this bet is made. Say what is wrong or missing, and what goes on, or gets worse, for as long as nothing is done. Under `## Who gains` stands at least one entry, of this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Under `## Impact`, write what changes for people, or in the world, once those who gain can do what their `Value` says. A plan with neither `## Why` nor `## Impact` is of the older form. A vision, an initiative or a strategic plan stays in it only where the main branch has it in that form."
+          }
         },
         {
           "at": [

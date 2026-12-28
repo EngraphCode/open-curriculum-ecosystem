@@ -231,6 +231,8 @@ its order. The address of a gain ends in its place on the page, so a message tha
 A plan with neither `Why` nor `Impact` is of the older form, and the shapes pass over it. `new-plan-says-five` refuses that form where the
 main branch does not have the plan in it, so no plan comes in the older form or goes back to it. A delivery plan whose work had not started there is refused too, unless it is `named` now or was dropped: so one that is `written` there is refused as it stands. A repair is held by its level as any other plan is.
 
+Why is asked in the words of the level. `plan-why` asks it of a delivery plan, a work plan and a job card. An initiative and a strategic plan last longer, so theirs ask what goes on for as long as nothing changes. That of a vision asks what people would have to live with, or go without, if nobody worked on the repository, since a vision may take up a chance and mend no fault. Its answer also stays true once much is done. `new-plan-says-five` finds the rule of a level by the words that open its message, ``Under `## Why`, write``.
+
 `The change wanted` and `For whom` are out of use, by `owl:deprecated`: no template prints them, and only an initiative of the older form has them. `Impact` and `Who gains` stand in their place.
 
 `five-not-answered` refuses a text that holds the place of an answer. It reads the words of the form from the messages of the shapes, so a message that shows the form

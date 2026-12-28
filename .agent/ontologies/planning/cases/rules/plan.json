@@ -225,42 +225,6 @@
               "to": ""
             }
           ]
-        },
-        {
-          "at": [
-            "example/planning-vision.md"
-          ],
-          "changes": [
-            {
-              "in": "example/planning-vision.md",
-              "from": "## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n",
-              "to": ""
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
-          "changes": [
-            {
-              "in": "example/initiatives/borrowing.md",
-              "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n",
-              "to": ""
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
-          "changes": [
-            {
-              "in": "example/strategic-plans/first-loans.md",
-              "from": "## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n",
-              "to": ""
-            }
-          ]
         }
       ],
       "twins": [
@@ -292,27 +256,6 @@
           {
             "in": "example/job-cards/which-names.md",
             "from": "Two entries in the list may be one tool, and no program can tell.",
-            "to": "Something else, in other words."
-          }
-        ],
-        [
-          {
-            "in": "example/planning-vision.md",
-            "from": "Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.",
-            "to": "Something else, in other words."
-          }
-        ],
-        [
-          {
-            "in": "example/initiatives/borrowing.md",
-            "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
-            "to": "Something else, in other words."
-          }
-        ],
-        [
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "The library has tools and no loans yet, so nobody knows whether a street will share.",
             "to": "Something else, in other words."
           }
         ]
