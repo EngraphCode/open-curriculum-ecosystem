@@ -565,7 +565,7 @@ plan:hasDecisionRecord a owl:ObjectProperty ;
 plan:answersRequest a owl:ObjectProperty ;
   dcterms:identifier "01a2b0de-6d9b-74fc-8fe6-cac6da064a78" ;
   rdfs:label "requests"@en ;
-  skos:definition "Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card."@en ;
+  skos:definition "Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard plan:DecisionRecord ) ] ;
   rdfs:range plan:RequestLink ;
   rdfs:subPropertyOf plan:holds ;
@@ -1097,7 +1097,7 @@ plan:outcome a owl:DatatypeProperty ;
 plan:whoGains a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9e-74a8-a78c-a6cda598072f" ;
   rdfs:label "Who gains"@en ;
-  skos:definition "Each user, and what they can then do. Users include the people and the agents who work here."@en ;
+  skos:definition "Who gains, and what they can then do. Users include the people and the agents who work here."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .

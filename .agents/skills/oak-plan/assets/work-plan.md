@@ -177,7 +177,7 @@ agreed:
   # The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
   # `agreed` has one `version`: that of what was agreed to.
   version:
-# Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
+# Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
 # Such as `- request: ...`.
 requests:
   - id: new
@@ -225,7 +225,7 @@ The page has the heading `## Job`, with what is to be done under it.
 ## Who gains
 
 <!--
-Each user, and what they can then do. Users include the people and the agents who work here.
+Who gains, and what they can then do. Users include the people and the agents who work here.
 The page has the heading `## Who gains`, with an entry for each who gains under it. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here.
 -->
 

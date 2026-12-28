@@ -42,7 +42,7 @@ rule:job-card-state a sh:PropertyShape ;
   sh:targetClass plan:JobCard ;
   sh:path plan:state ; sh:maxCount 1 ; sh:class plan:JobCardState ;
   sh:severity sh:Violation ;
-  sh:message "The `state` is one of: `open`, `done`. A card that is not wanted any more is taken out." .
+  sh:message "Only a card that `restores` something has a `state`, which is one of: `open`, `done`. A card that `serves` a work plan has none: take the field out. A card that is not wanted any more is taken out." .
 
 rule:job-card-kind a sh:PropertyShape ;
   dcterms:identifier "01a2b0fd-b000-7233-8739-823c3b085cdf" ;
@@ -50,7 +50,7 @@ rule:job-card-kind a sh:PropertyShape ;
   sh:targetClass plan:JobCard ;
   sh:path plan:workKind ; sh:maxCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix plan:maintenance ) ;
   sh:severity sh:Violation ;
-  sh:message "The `kind` of a job card is one of: `critical advisory`, `bug fix`, `maintenance`. New work is a work plan that `serves` a delivery plan." .
+  sh:message "Only a card that `restores` something has a `kind`, which is one of: `critical advisory`, `bug fix`, `maintenance`. A card that `serves` a work plan has none: take the field out. New work is a work plan that `serves` a delivery plan." .
 
 rule:job-card-restores a sh:NodeShape ;
   dcterms:identifier "01a2b0fd-b000-76c6-854f-a27e13e07fb8" ;

@@ -14,12 +14,12 @@ title:
 # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
 version:
 # What is now intended of the plan.
-# The `state` is one of: `open`, `done`. A card that is not wanted any more is taken out.
+# Only a card that `restores` something has a `state`, which is one of: `open`, `done`. A card that `serves` a work plan has none: take the field out. A card that is not wanted any more is taken out.
 # `open`: To be carried out.
 # `done`: Ended with every criterion met.
 state:
 # Whether the work is new or is upkeep.
-# The `kind` of a job card is one of: `critical advisory`, `bug fix`, `maintenance`. New work is a work plan that `serves` a delivery plan.
+# Only a card that `restores` something has a `kind`, which is one of: `critical advisory`, `bug fix`, `maintenance`. A card that `serves` a work plan has none: take the field out. New work is a work plan that `serves` a delivery plan.
 kind:
 # The plan one level up, for the sake of which this plan exists.
 # `serves` has one entry at most, whose `plan` is the `id` of one work plan.
@@ -122,7 +122,7 @@ stopping_criteria:
     # The words of the criterion.
     # A stopping criterion has one `text`: what ends the work early.
     text:
-# Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
+# Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
 # Such as `- request: ...`.
 requests:
   - id: new
@@ -156,7 +156,7 @@ Under `## Why`, write why this work is done. Say what is wrong or missing today,
 ## Who gains
 
 <!--
-Each user, and what they can then do. Users include the people and the agents who work here.
+Who gains, and what they can then do. Users include the people and the agents who work here.
 The page has the heading `## Who gains`, with an entry for each who gains under it. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here.
 -->
 
