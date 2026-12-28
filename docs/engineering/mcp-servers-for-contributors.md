@@ -31,7 +31,7 @@ file. The rows below name the plugin where one applies.
 | Server                              | Purpose                                                                    | How to enable                                                                                                                                                                                                              |
 | ----------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **SonarQube**                       | Code quality and security scanning aligned with Oak's SonarQube project    | Install the plugin (`sonarqube@claude-plugins-official`), then `/sonarqube:sonar-integrate` (Claude Code) installs the CLI and integration; ask the team for the project access token                                      |
-| **Vercel**                          | Deployments, environment variables, build logs for Oak-hosted apps         | Project-scoped Vercel MCP plugin, signed in to the Oak Vercel team. **The Vercel CLI is forbidden** — the project-scoped MCP is the only sanctioned path                                                                   |
+| **Vercel**                          | Deployments, environment variables, build logs for Oak-hosted apps         | The plugin (`vercel@claude-plugins-official`) is off; agents use [the command-line tool](#the-vercel-command-line-tool)                                                                                                    |
 | **Sentry (Oak Open Curriculum)**    | Sentry issues, events, releases, and Seer for the Open Curriculum projects | Install the plugin (`sentry@claude-plugins-official`), authenticate it against the Oak Sentry organisation; ask the team for org access. MCP server development uses `mcp-server-dev@claude-plugins-official` the same way |
 | **GitHub**                          | PRs, issues, reviews, branches                                             | GitHub MCP plugin authenticated via `gh auth login`; works against the standard Oak GitHub access                                                                                                                          |
 | **Linear**                          | Issue tracking: issues, projects, cycles, comments in the Oak workspace    | Install the plugin (`linear@claude-plugins-official`), then authenticate via `/mcp`                                                                                                                                        |
@@ -60,13 +60,10 @@ contributor installs for themselves, so the vendor's updates reach it directly.
   official plugin, so each contributor who wants it installs it at the machine
   level; [Setup](setup.md) gives both commands.
 
-## Forbidden / out-of-scope tooling
+## The Vercel command-line tool
 
-- **Vercel CLI** — never use directly (`vercel`, `npx vercel`), for any
-  purpose. The CLI carries full project authority and can take destructive
-  actions across deployments and configuration; the project-scoped MCP
-  plugin is the only sanctioned surface. If a Vercel-shaped task cannot be
-  done via the MCP, surface that to the owner — never fall back to the CLI.
+Agents read with the Vercel command-line tool on Engraph's account, and change something at the
+owner's word.
 
 ## Verifying setup
 

@@ -132,16 +132,10 @@ curl -i https://your-server.com/mcp \
 # X-Correlation-ID: req_1699123456789_a3f2c9
 ```
 
-**The Vercel plugin is off in this repository's settings. To switch it on, run
-`claude plugin install vercel@claude-plugins-official --scope local` in the main checkout, which
-records the entry in your own `.claude/settings.local.json` and serves its worktrees too; check
-that `"vercel@claude-plugins-official": true` stands under `enabledPlugins` there, and set it if
-not; then start a new session, or run `/reload-plugins` in an open terminal session, with `--force`
-if it asks.**
+Logs are read with the Vercel command-line tool: see
+[the rule for it](../engineering/mcp-servers-for-contributors.md#the-vercel-command-line-tool).
 
-Or find slow requests in logs (fetch runtime logs via the project-scoped
-Vercel MCP — the Vercel CLI is forbidden; see
-[MCP servers for contributors](../engineering/mcp-servers-for-contributors.md)):
+Or find slow requests in logs:
 
 ```bash
 # Downloaded/exported logs
@@ -489,17 +483,8 @@ concluding the request left no trace anywhere.
 
 ### Vercel Log Access
 
-**The Vercel plugin is off in this repository's settings. To switch it on, run
-`claude plugin install vercel@claude-plugins-official --scope local` in the main checkout, which
-records the entry in your own `.claude/settings.local.json` and serves its worktrees too; check
-that `"vercel@claude-plugins-official": true` stands under `enabledPlugins` there, and set it if
-not; then start a new session, or run `/reload-plugins` in an open terminal session, with `--force`
-if it asks.**
-
-Fetch runtime logs, deployment state, and build logs through the
-project-scoped Vercel MCP tools (runtime logs — including error-level
-filtering — and deployment build logs). The Vercel CLI is forbidden — see
-[MCP servers for contributors](../engineering/mcp-servers-for-contributors.md).
+Logs are read with the Vercel command-line tool: see
+[the rule for it](../engineering/mcp-servers-for-contributors.md#the-vercel-command-line-tool).
 
 ```bash
 # Filter logs exported from the MCP or the Vercel dashboard
