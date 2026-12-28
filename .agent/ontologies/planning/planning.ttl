@@ -1119,7 +1119,7 @@ plan:job a owl:DatatypeProperty ;
 plan:why a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-792d-8924-e22f2c884d85" ;
   rdfs:label "Why"@en ;
-  skos:definition "Why this work is done, for a reader who does not know. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`."@en ;
+  skos:definition "Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
@@ -1137,7 +1137,7 @@ plan:impact a owl:DatatypeProperty ;
 plan:summary a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9f-7f10-940d-fc6ff55f2df1" ;
   rdfs:label "summary"@en ;
-  skos:definition "The text of the page between its title and its first section: the change, why it matters, and how it will be done. A delivery plan says why it matters under `Why`, and leaves it out here."@en ;
+  skos:definition "The text of the page between its title and its first section: the change, and how it will be done. Why it matters stands under `Why` in a delivery plan, a work plan and a job card, and any other plan says it here too."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:string .
 
