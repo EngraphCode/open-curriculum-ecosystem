@@ -67,7 +67,7 @@ describe('joinRun', () => {
     });
   });
 
-  it('expects the usual kinds alone where nobody looked for any', () => {
+  it('names each section for a usual kind with no scan, and none for questions or wishes', () => {
     const { coverage } = joinOf(journal(both, usualButDuty));
     expect(coverage).toMatchObject({
       notScanned: ['s001 duty', 's002 duty'],
