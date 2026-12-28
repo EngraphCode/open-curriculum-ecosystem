@@ -41,8 +41,11 @@ every run.
   runs, but it can hold one against the other: `findings.txt` of one run can be the `list` of the other. Both number
   their findings from 1, so put a prefix before each id of the list.
 - **Where people speak in the texts,** as in letters or the notes of a meeting, two more kinds find what they ask and
-  what they want: `question` and `wish`. No scan looks for them unless `kinds` or `only` names them. Start a scan of
-  their own with `kinds: ['question', 'wish']`, and give its journal to `join` with that of the usual scan.
+  what they want: `question` and `wish`. No scan looks for them unless `kinds` or `only` names them. Make the call of
+  step 2 once more on the same `RUN` folder, with `kinds: ['question', 'wish']` added, and give both journals to
+  `join`. What they order or ask for outright stays with `decision` in the usual scan, so run both. A folder that was
+  split before the kit had these kinds refuses them: split the same texts again, in the same order and with the same
+  `--size`, into a new folder, scan there for the two, and join there with the old journals too.
 - **Do not give a small model a long text whole,** nor one agent the whole collection. The more an agent holds at once,
   the more easily it passes over something, and nothing in its answer shows it.
 
@@ -98,7 +101,7 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
    `parts`, such as 4, and its own `part`, from 1. `kinds: ['duty', 'harm']` looks only for those. A scan that
    names neither `kinds` nor `only` looks for the eight usual ones: duty, moment, harm, decision, fact, idea,
    procedure and exclusion.
-   All the rest of a run is the same for both ways, and one join takes journals of both.
+   All the rest of a run is the same for both values of `brief`, and one join takes journals of both.
 
    Claude Code finds the four types of agent in the checkout that its session was started in. Where they are not
    there, `agentType` beside `model` and `effort` names another type to use, such as `corpus-mapper`, which also
@@ -113,8 +116,10 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
    - `notScanned` names each section and kind that no scan came back for, or none that opened the section. Each
      scanner copies the first words of its section, and the join looks for them there. A scan without them adds
      nothing. Start the scan again with that list as `only`, then join again with every journal. The eight usual
-     kinds are always expected, and `question` and `wish` only where some scan in the journals looked for them. So
-     where every scan for one of those two failed, only the scan's own `failed` names it.
+     kinds are always expected, and `question` and `wish` only where some scan in the journals came back for them.
+   - `notLookedFor` names each kind that no scan of this run came back for. After the usual scan alone it holds
+     `question` and `wish`, and that is no fault. If you did start a scan for a kind that it names, every look for
+     that kind failed: start it again.
    - `notOpened` names the section and kind of each scan whose first words did not match, and `notOpenedScans`
      counts them. Such a scan adds nothing, also where another scan opened the same section, and `notScanned` does
      not name it then. To get that look, start the scan again with those as `only`, and join again with every
@@ -223,8 +228,8 @@ The default is 8,000 characters; `--size` sets another.
 ## Changing a brief or writing a new one
 
 Each kind has one file in `briefs/`, and `briefs.ts` holds the words that all the briefs share. A new kind also goes
-into the list `BRIEFS` in `briefs.ts`, and its letter into `workflows/finding-form.ts`. Put it into `USUAL_BRIEFS` only
-if every scan that names no kinds should look for it. Then split again, in a new folder, since `split` builds the scripts that hold the briefs.
+into one place in `briefs.ts`: into `USUAL_BRIEFS` if every scan that names no kinds should look for it, and otherwise
+after the usual ones in `BRIEFS`. Its letter, which no other kind may have, goes into `workflows/finding-form.ts`. Then split again, in a new folder, since `split` builds the scripts that hold the briefs.
 
 Take care with every instruction to leave something out: a small model leaves out more than you meant. Told to leave
 out "information about the file itself", small models also left out what the text said about its own reliability: that
@@ -249,7 +254,7 @@ and comparers were not part of that try.
 
 The briefs for questions and wishes have not been tried with a model.
 
-These defaults of the kit are not settled: the size of a section, the second set of sections, the eight briefs and
+These defaults of the kit are not settled: the size of a section, the second set of sections, the briefs and
 the size of a file for a reader. The scanner's model and effort in the call above are the default way to scan. Those of
 the comparer, the reader and the judge are examples.
 

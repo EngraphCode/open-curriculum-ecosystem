@@ -27,8 +27,8 @@ split   Cut the texts named into overlapping sections, and write them into the f
           --size <characters>       The most that a section may hold (default ${SECTION_SIZE}).
 join    Join the findings in the scan workflows' journals named, and write them into the folder
         for the readers. Prints the totals, the mark of this join, the scans that are still to be
-        done, the scans that did not open their section, and the sections in which nothing was
-        found.
+        done, the kinds that no scan came back for, the scans that did not open their section,
+        and the sections in which nothing was found.
           --read-size <characters>  The most that a file of findings may hold (default ${READ_SIZE}).
 settle  Put the findings back into the verdicts of the judges in the judge workflow's journal named,
         which give ids alone, and write settled.md into the folder.

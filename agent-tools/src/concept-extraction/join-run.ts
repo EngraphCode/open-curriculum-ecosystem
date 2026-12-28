@@ -19,12 +19,21 @@ interface RunSection extends Pick<Section, 'set' | 'ranges'> {
   readonly body: string;
 }
 
+/** What the scans of a run cover, over all the kinds that there are. */
+export interface RunCoverage extends Omit<Coverage<never>, 'counted'> {
+  /**
+   * The kinds that no scan of a section of this run came back for: nobody looked, or every look
+   * failed. No section is named for one that is not a usual kind.
+   */
+  readonly notLookedFor: readonly string[];
+}
+
 /** What a join came to, before anything is written. */
 interface JoinedRun {
   readonly named: readonly NamedFinding[];
   /** How many scans opened their section. */
   readonly scans: number;
-  readonly coverage: Omit<Coverage<never>, 'counted'>;
+  readonly coverage: RunCoverage;
 }
 
 const idOf = (kind: string, count: number): string =>
@@ -51,17 +60,21 @@ function nameFindings(
 }
 
 /**
- * The pairs of a section and a kind that the run should have looked through: the usual kinds, and each
- * other kind that some scan of the run looked for.
+ * The pairs of a section and a kind that the run should have looked through, which are those of the
+ * usual kinds and of each other kind that some scan of the run came back for, and the kinds that none
+ * came back for.
  */
-function pairsOf(
+function lookedFor(
   sections: readonly RunSection[],
   scans: ReturnType<typeof scansIn>,
-): readonly string[] {
+): { readonly pairs: readonly string[]; readonly notLookedFor: readonly string[] } {
   const ids = new Set(sections.map(({ id }) => id));
   const looked = new Set(scans.filter(({ section }) => ids.has(section)).map(({ kind }) => kind));
   const kinds = BRIEFS.filter((brief) => USUAL_BRIEFS.includes(brief) || looked.has(brief.kind));
-  return sections.flatMap(({ id }) => kinds.map(({ kind }) => `${id} ${kind}`));
+  return {
+    pairs: sections.flatMap(({ id }) => kinds.map(({ kind }) => `${id} ${kind}`)),
+    notLookedFor: BRIEFS.map(({ kind }) => kind).filter((kind) => !looked.has(kind)),
+  };
 }
 
 /** Join the scans among some results, over all the texts of the run. */
@@ -71,8 +84,9 @@ export function joinRun(run: {
   readonly results: readonly unknown[];
 }): JoinedRun {
   const scans = scansIn(run.results);
+  const { pairs, notLookedFor } = lookedFor(run.sections, scans);
   const { counted, ...coverage } = coverageOf({
-    pairs: pairsOf(run.sections, scans),
+    pairs,
     sections: run.sections,
     scans,
   });
@@ -82,5 +96,9 @@ export function joinRun(run: {
     const findings = findingsInSections(counted, own);
     return { name, findings: joinFindings({ text, sections, findings }) };
   });
-  return { named: nameFindings(joined), scans: counted.length, coverage };
+  return {
+    named: nameFindings(joined),
+    scans: counted.length,
+    coverage: { ...coverage, notLookedFor },
+  };
 }

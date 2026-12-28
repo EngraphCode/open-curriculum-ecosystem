@@ -26,10 +26,14 @@ const found = (quote: string) => ({
 });
 
 /** A journal with one line for each section: what its scanner found, under the name of each kind. */
-const journal = (sections: readonly string[], lists: Readonly<Record<string, unknown>>): string =>
+const journal = (
+  sections: readonly string[],
+  lists: Readonly<Record<string, unknown>>,
+  firstWords = 'Sweep the floor each night.',
+): string =>
   sections
     .map((section) => {
-      const result = { section, first_words: 'Sweep the floor each night.', ...lists };
+      const result = { section, first_words: firstWords, ...lists };
       return JSON.stringify({ type: 'result', result });
     })
     .join('\n');
@@ -62,13 +66,43 @@ describe('joinRun', () => {
       ['W0001', both],
     ]);
     expect(scans).toBe(20);
-    expect(coverage).toMatchObject({ notScanned: [], notOfThisRun: [], scannedAgain: 0 });
+    expect(coverage).toMatchObject({
+      notScanned: [],
+      notLookedFor: [],
+      notOfThisRun: [],
+      scannedAgain: 0,
+    });
   });
 
-  it('misses no question or wish where no scan looked for one', () => {
+  it('says that nobody looked for questions or wishes, and names no section for it', () => {
     const { named, coverage } = joinOf(journal(both, eightKinds));
     expect(named.map(({ id }) => id)).toStrictEqual(['D0001']);
-    expect(coverage).toMatchObject({ notScanned: [], notOfThisRun: [] });
+    expect(coverage).toMatchObject({
+      notScanned: [],
+      notLookedFor: ['question', 'wish'],
+      notOfThisRun: [],
+    });
+  });
+
+  it('says which of the two kinds no scan came back for', () => {
+    const { coverage } = joinOf(journal(both, eightKinds), journal(both, { wish: [] }));
+    expect(coverage).toMatchObject({ notScanned: [], notLookedFor: ['question'] });
+  });
+
+  it('names each section that a look for questions and wishes failed to open', () => {
+    const unopened = journal(both, { question: [], wish: [] }, 'not read');
+    const pairs = ['s001 question', 's001 wish', 's002 question', 's002 wish'];
+    const { coverage } = joinOf(journal(both, eightKinds), unopened);
+    expect(coverage).toMatchObject({ notScanned: pairs, notOpened: pairs, notLookedFor: [] });
+  });
+
+  it('expects no question or wish for a scan of a section that the run does not have', () => {
+    const { coverage } = joinOf(journal(both, eightKinds), journal(['s009'], twoKinds));
+    expect(coverage).toMatchObject({
+      notScanned: [],
+      notLookedFor: ['question', 'wish'],
+      notOfThisRun: ['s009 question', 's009 wish'],
+    });
   });
 
   it('names the section in which a kind was not looked for, where a scan of another section did', () => {
@@ -80,6 +114,25 @@ describe('joinRun', () => {
     expect(joinOf(journal(both, allButDuty)).coverage.notScanned).toStrictEqual([
       's001 duty',
       's002 duty',
+    ]);
+  });
+
+  it('numbers the findings of a kind through all the texts, and names what may match by id', () => {
+    const shop = { id: 's003', text: 'shop', set: 1 as const, ranges: whole, body: text };
+    const two = [found('Sweep the floor each night.'), found('Sweep the floor')];
+    const { results } = readJournals([
+      journal(['s001'], { duty: two }),
+      journal(['s003'], { duty: [found('Sweep the floor each night.')] }),
+    ]);
+    const { named } = joinRun({
+      texts: [...run.texts, { name: 'shop', text }],
+      sections: [...run.sections, shop],
+      results,
+    });
+    expect(named.map((one) => [one.id, one.text, one.mayMatch])).toStrictEqual([
+      ['D0001', 'bakery', ['D0002']],
+      ['D0002', 'bakery', ['D0001']],
+      ['D0003', 'shop', []],
     ]);
   });
 });

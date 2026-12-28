@@ -11,7 +11,6 @@ import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import { BRIEFS } from './briefs.js';
-import type { Coverage } from './coverage.js';
 import {
   comparedIn,
   judgementsIn,
@@ -21,7 +20,7 @@ import {
   type Journals,
 } from './journals.js';
 import { markOf, resultsOfOtherJoins } from './join-mark.js';
-import { joinRun } from './join-run.js';
+import { joinRun, type RunCoverage } from './join-run.js';
 import { findingLine, findingsInPlace, intoFiles, type NamedFinding } from './reading-files.js';
 import { settle } from './settle.js';
 
@@ -56,7 +55,7 @@ const openJournals = (paths: readonly string[]): Journals =>
 export const number = (count: number, width: number): string => String(count).padStart(width, '0');
 
 /** What a join came to. */
-interface JoinTotals extends Omit<Coverage<never>, 'counted'> {
+interface JoinTotals extends RunCoverage {
   /** The mark of this join, which the later workflows are given and give back. */
   readonly join: string;
   readonly scans: number;

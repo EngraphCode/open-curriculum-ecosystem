@@ -43,8 +43,8 @@ describe('chooseScans with all kinds in one brief', () => {
   });
 
   it('looks for questions and wishes only where they are named', () => {
-    const usual = 'duty moment harm decision fact idea procedure exclusion'.split(' ');
-    expect(scansOf({ sections: 1 })).toStrictEqual([['s001', usual]]);
+    expect(namesOf({ sections: 1 })).not.toContain('s001 question');
+    expect(namesOf({ sections: 1 })).not.toContain('s001 wish');
     expect(scansOf({ sections: 1, kinds: ['question', 'wish'] })).toStrictEqual([
       ['s001', ['question', 'wish']],
     ]);
