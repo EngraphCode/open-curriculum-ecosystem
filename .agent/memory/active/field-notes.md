@@ -1302,3 +1302,14 @@ The new lines were a draft for the page on changing the framework. They are not 
   file of a brief against the list of protected files before the work begins.
 - **The first eval round ran on a wrong diff header, written by hand.** The review found it. What it changes: make a printed
   output for a case with the program that prints it.
+
+## 2026-12-28: a promise to write less did not hold (an Implementer of Corsair turns Lagoon, ed6bef)
+
+One case, one session of a Lead Coordinator, as the Lead reported it.
+
+- **Nearly every message or notice from an agent started a turn, and the Lead ended each turn with a message to the human
+  engineer,** more than they could keep up with. The rule against it existed, on a page that is read at another moment. Told
+  once, the Lead promised to stop, and went on within minutes. What it changes: a rule on what ends a turn stands in the
+  agent's own definition, which is in view at every turn, and says what to write in place of the message. The words are now
+  in `lead-coordinator`. What would show it wrong: a Lead started from that definition who still writes to the human
+  engineer because an agent wrote. Then more words will not help, and it needs a check.

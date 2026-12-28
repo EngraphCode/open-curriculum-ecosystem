@@ -6,7 +6,8 @@ anything is removed on an agent's word. It holds for any session that starts an 
 
 ## The hand-back, read against the brief
 
-Read every return before you use any.
+Read every return before you use any. If you are the Lead, a return is no reason to write to the owner:
+`.claude/agents/lead-coordinator.md` says when you do.
 
 - **Name first each agent that died, returned a stub or says its safety check could not run,** and rerun
   it or check its claims yourself. Message a dead agent by its id at once, to read its files again first;
