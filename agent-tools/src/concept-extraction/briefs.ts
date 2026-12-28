@@ -40,14 +40,11 @@ const BY_LETTER = {
   W: wish,
 };
 
-/** Those named here run only where a scan names them. */
-const { Q, W, ...usual } = BY_LETTER;
+/** Every brief, in the order in which they are run. */
+export const BRIEFS: readonly Brief[] = typeSafeValues(BY_LETTER);
 
 /** The briefs that a scan runs where it names no kinds, in their order. */
-export const USUAL_BRIEFS: readonly Brief[] = typeSafeValues(usual);
-
-/** Every brief, in the order in which they are run. */
-export const BRIEFS: readonly Brief[] = [...USUAL_BRIEFS, Q, W];
+export const USUAL_BRIEFS: readonly Brief[] = BRIEFS.filter(({ onRequest }) => !onRequest);
 
 /** The letter that opens the id of each finding of a kind, if there is a brief for that kind. */
 export const letterOf = (kind: string): string | undefined =>

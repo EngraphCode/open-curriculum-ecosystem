@@ -40,10 +40,10 @@ const journal = (
     .join('\n');
 
 const both = ['s001', 's002'];
-const usualKinds = {
-  ...Object.fromEntries(USUAL_BRIEFS.map(({ kind }) => [kind, []])),
-  duty: [found('Sweep the floor each night.')],
-};
+const usualButDuty = Object.fromEntries(
+  USUAL_BRIEFS.filter(({ kind }) => kind !== 'duty').map(({ kind }) => [kind, []]),
+);
+const usualKinds = { ...usualButDuty, duty: [found('Sweep the floor each night.')] };
 const twoKinds = {
   question: [found('do we need the old oven?')],
   wish: [found('The baker would like a bigger table.')],
@@ -67,13 +67,11 @@ describe('joinRun', () => {
     });
   });
 
-  it('says that nobody looked for questions or wishes, and names no section for it', () => {
-    const { named, coverage } = joinOf(journal(both, usualKinds));
-    expect(named.map(({ id }) => id)).toStrictEqual(['D0001']);
+  it('expects the usual kinds alone where nobody looked for any', () => {
+    const { coverage } = joinOf(journal(both, usualButDuty));
     expect(coverage).toMatchObject({
-      notScanned: [],
-      notLookedFor: ['question', 'wish'],
-      notOfThisRun: [],
+      notScanned: ['s001 duty', 's002 duty'],
+      notLookedFor: ['duty', 'question', 'wish'],
     });
   });
 

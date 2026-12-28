@@ -5,6 +5,7 @@
  */
 
 import { BRIEFS, letterOf, USUAL_BRIEFS } from './briefs.js';
+import type { Brief } from './briefs/brief.js';
 import { coverageOf, type Coverage } from './coverage.js';
 import { joinFindings, type JoinedFinding } from './join-findings.js';
 import { findingsInSections, scansIn } from './journals.js';
@@ -23,7 +24,8 @@ interface RunSection extends Pick<Section, 'set' | 'ranges'> {
 export interface RunCoverage extends Omit<Coverage<never>, 'counted'> {
   /**
    * The kinds that no scan of a section of this run came back for: nobody looked, no look came back,
-   * or its journal was not named. No section is named for one that is not a usual kind.
+   * or its journal was not named. A usual kind among them is also in `notScanned`, once for each
+   * section; another is not.
    */
   readonly notLookedFor: readonly string[];
 }
@@ -60,12 +62,15 @@ function nameFindings(
 }
 
 /** The names of some briefs' kinds. */
-const kindsOf = (briefs: typeof BRIEFS): readonly string[] => briefs.map(({ kind }) => kind);
+const kindsOf = (briefs: readonly Brief[]): readonly string[] => briefs.map(({ kind }) => kind);
 
 /**
- * The pairs of a section and a kind that the run should have looked through, which are those of the
- * usual kinds and of each other kind that some scan of the run came back for, and the kinds that none
- * came back for.
+ * What a run should have looked for, and what nobody looked for.
+ *
+ * @remarks
+ * A run should look for every usual kind. It should look for another kind only if some scan of the
+ * run came back for it. `pairs` holds each section with each of those kinds. `notLookedFor` holds
+ * every kind, usual or not, that no scan of the run came back for.
  */
 export function lookedFor(run: {
   /** The ids of the sections that the run has. */

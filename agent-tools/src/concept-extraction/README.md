@@ -229,10 +229,10 @@ The default is 8,000 characters; `--size` sets another.
 ## Changing a brief or writing a new one
 
 Each kind has one file in `briefs/`, and `briefs.ts` holds the words that all the briefs share. A new kind also goes
-into `BY_LETTER` in `briefs.ts`, under a letter of its own: the compiler refuses one that another kind has. Every scan
-that names no kinds then looks for it. If a scan should look for it only where it is named, name its letter beside `Q`
-and `W` too, in the two lines that hold them below `BY_LETTER`. Its letter also goes into `workflows/finding-form.ts`.
-Then split again, in a new folder, since `split` builds the scripts that hold the briefs.
+into `BY_LETTER` in `briefs.ts`, under a letter of its own: the compiler refuses one that another kind has. Its brief
+says in `onRequest` whether a scan looks for it only where it is named (`true`), or also where a scan names no kinds
+(`false`): the compiler refuses a brief that does not say. Its letter also goes into `workflows/finding-form.ts`. Then
+split again, in a new folder, since `split` builds the scripts that hold the briefs.
 
 Take care with every instruction to leave something out: a small model leaves out more than you meant. Told to leave
 out "information about the file itself", small models also left out what the text said about its own reliability: that
