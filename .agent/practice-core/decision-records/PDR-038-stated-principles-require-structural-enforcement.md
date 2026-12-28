@@ -111,8 +111,7 @@ The discipline has three concrete moves:
 - **Pending register entries get a stricter shape.** Bare "PDR
   candidate" entries are not self-contained — the candidate
   enforcement surface must be named (e.g. "trigger: clear answer from
-  the decision lenses; surface: a host-local rule file under the host's
-  canonical rules path").
+  the decision lenses; surface: a new validator script").
 
 ## Implementation Notes
 
