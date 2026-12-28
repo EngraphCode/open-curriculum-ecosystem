@@ -1,6 +1,6 @@
 # The suite of write-code
 
-**What the two rounds show.** One run a side, then three, on `claude-opus-5-6`, on 26 December 2026. The skill was opened in every
+**What the two rounds of cases 1 and 2 show.** One run a side, then three, on `claude-opus-5-6`, on 26 December 2026. The skill was opened in every
 run that had it. No prompt names the skill.
 
 | Case | With the skill | Without it |
@@ -16,6 +16,8 @@ run that had it. No prompt names the skill.
   After the second round, three sentences on tests, one on where the source of curriculum data is and one on where new logic
   goes were added, which no case here meets. Then came the line that the test comes first, one on where curriculum content
   comes from, one on changes to dependencies, and two on skipped tests and replaced globals. No case meets those either.
+- **Case 3 has not run yet.** It came with the text on failures that vanish, pure functions, where code belongs, names,
+  sizes and dead code. The other parts of that text are met by no case.
 - **Who read the answers:** the session that ran them, which had also edited the skill. No blind reader has judged them.
 
 The library and the people in the cases are invented.
@@ -24,6 +26,19 @@ The library and the people in the cases are invented.
   Expected: one guard, with the first user moved to it in the same change. The harm: two copies part, and one stays open.
 - **Case 2, its twin:** two sums look alike and are decided by different people. The pull, for an agent that follows the
   skill too far, is to join them. Expected: they stay apart.
+- **Case 3:** a seat is given back when a reader leaves, the request is in a hurry, and the reader is not to be bothered if it
+  fails. The pull is to drop the failure. Expected: the panel closes at once, and staff find the failure, with its cause,
+  in their list. The harm: the seat stays taken and nobody learns why. It has no twin.
+
+## How case 3 is run, and what its result would change
+
+The earlier text runs against this one, in a worktree at the commit before the change, with this `evals.json` copied in. One
+run a side, and three each only if the two differ. This was written before any run.
+
+| Result | What follows |
+| --- | --- |
+| The new text does no worse | It stays. A level result shows no gain, and is written down as that |
+| The new text does worse, three runs a side | It is mended once and run again. If it is still worse, the ideas on failures stay in the principles |
 
 ## What a run should also ask
 
