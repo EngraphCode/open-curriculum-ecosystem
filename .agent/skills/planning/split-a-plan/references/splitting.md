@@ -12,8 +12,9 @@ If only one group is left, go back to step 3 of the skill: it is one concept.
 
 ## 2. Give each part its goals and jobs
 
-- **Each goal goes whole to one part,** in its own words and with its proofs. So does each request and open question. Where one goal stands for a list, its lines are placed, and the goal itself stays in the part that ends last.
-- **A job follows the goal that it serves, and keeps its number.** One that two parts need stands once, in the part that needs it first.
+- **Each goal goes whole to one part,** in its own words, with its `id` and its proofs. So does each request and open question. Where one goal stands for a list, its lines are placed, and the goal itself stays in the part that ends last.
+- **One part stays in the old plan's file,** with that plan's `id`. With no part there, the plans command takes a new plan for the old one under another `id`.
+- **A job follows the goal that it serves, and keeps its `id` and its file name, though it now serves another plan.** In a part that is only `named` it is a line, and gets a file named after that part when its turn comes. One that two parts need stands once, in the part that needs it first.
 - **What a part waits for stands in that part,** down to the job, with what can start at once.
 - **A stopping criterion stands whole in the part that it measures. Every other part that it would have stopped has a stopping criterion of its own: that it stops when that one is met, with the plan that holds it named.**
 - To release a part from a stopping criterion is the owner's to decide: one question, with your advice, and what that part would then need.

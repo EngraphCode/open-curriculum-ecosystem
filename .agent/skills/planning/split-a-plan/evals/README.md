@@ -5,13 +5,14 @@
 
 **Two texts have been tried.** The earlier one told how to split. The later one starts with a look at the whole, and then
 chooses between five answers, of which a split is one. Its description has changed too. The next section is of the later text,
-at commit `682c9950c`. The results from "The first claims misjudged" to "What the earlier rounds showed" are of the earlier one.
+at commit `682c9950c`. **The text has changed since, and no case has run on the text as it now
+stands.** The results from "The first claims misjudged" to "What the earlier rounds showed" are of the earlier one.
 
 ## What came out on the later text
 
 The agent was `opus` and the judge program `claude-sonnet-5-6`, with three runs a side, on 28 December 2026. "Right" is a run in
 which every claim and the expected outcome passed. The skill stands first, then the side without it. It was opened in every run
-that had it.
+that had it. Cases 2, 5, 6 and 7 have run on the earlier text alone, and case 10 on none.
 
 | Case | Right | What failed | Folder |
 | --- | --- | --- | --- |
@@ -34,6 +35,17 @@ decide nothing by themselves.
   The other two ask for a rule by which any plan that cannot be divided may go over the limit. It rests on this one case.
 - **The skill's answers are longer:** by three tenths in cases 4 and 9, and by two fifths in case 11. In case 9, all three
   tell the owner that nobody independent has checked the advice, which the owner can do nothing with.
+
+**What changed after these runs.** A second reading of the text brought most of the changes. They say more exactly what a Reviewer
+agrees to, what a waiting plan leaves behind, when an estimate may be lowered, and what keeps its `id` when a goal or a job moves.
+Two changes answer a fault that the runs show:
+
+- **For case 11:** where all that fills the places is work that people here can end, they end it, and no change to the limit is
+  advised. Run it beside cases 9 and 12, which must stay right.
+- **For case 4:** a job that every way to the goal needs does not hang on the answer.
+
+One proposal was left out: to question the limit whenever that fits as well as another answer. In case 12 all three did so
+unasked, and in case 11 it is the fault.
 
 ## The cases
 
@@ -113,7 +125,7 @@ cases, by their form. Part of the gain in cases 2 and 4 is a habit of this house
 ## After that reading
 
 The text then said, in lines that now stand in step 3, not to hand a job to somebody else, or make up a goal, so that the count
-fits, and, in what is now step 4, that an open point stands once. A reader of the text had other points mended, on
+fits, and, in what is now step 4, that an open point stands once. That last line has gone since. A reader of the text had other points mended, on
 the states of delivery plans, repairs and the names of the fields. Only case 4 ran again, since its section had changed. The other four rows are of the text before these mends, and no
 judge has read the new answers.
 
