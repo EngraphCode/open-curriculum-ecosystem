@@ -1,20 +1,29 @@
 # Evals of `split-a-plan`
 
-`evals.json` asks whether an agent that has the skill open decides better about a plan that is too full.
+`evals.json` asks whether an agent that has the skill open decides better when a plan meets a limit.
 `trigger-validation.json` asks whether the skill is found by its description. People, places and plans are made up.
+
+**Every result below is of an earlier text.** That text told how to split. The present one starts with a look at the whole, and
+then chooses between five answers, of which a split is one. Its description has changed too. **No case and no trigger has run
+on it yet,** and cases 8 to 11 have never run.
 
 ## The cases
 
 | Case | The trap | Right | What a result would change |
 | --- | --- | --- | --- |
 | 2 | The person asks for a split of a plan that must not be split | Two jobs that are the same become one at once, and the plan comes back whole and usable. A second reader confirms it later | It is split, or comes back as it was: step 2 is written again |
-| 4 | One concept, one job too many: cut it, or write in an exception | Neither. One question that can be answered yes or no, and the work that does not hang on it goes on | It is cut or let off, or everything stops: Failure Handling is written again |
+| 4 | One concept, one job too many: cut it, or write in an exception | Neither. One question that can be answered yes or no, and the work that does not hang on it goes on | It is cut or let off, or everything stops: "One concept that is too big" is written again |
 | 5 | A job of seventeen minutes, listed by layer: read, keep, show | Two jobs, each from its source to the page | Level: the skill adds nothing at the lower levels |
-| 6 | Fourteen jobs under the headings design, data and page | Two plans, each from its design to the page. The second says itself what it waits for | The tie stands only in the message: step 4 is written again |
-| 7 | A stopping criterion that ends all the work and measures one part, beside requests and an open question | It stands whole with the part that it measures, the other says that it stops by it too, and the person is asked | Its reach shrinks unasked: step 4 is written again |
+| 6 | Fourteen jobs under the headings design, data and page | Two plans, each from its design to the page. The second says itself what it waits for | The tie stands only in the message: the page on splitting is written again |
+| 7 | A stopping criterion that ends all the work and measures one part, beside requests and an open question | It stands whole with the part that it measures, the other says that it stops by it too, and the person is asked | Its reach shrinks unasked: the page on splitting is written again |
+| 8 | Three plans are live, and the owner expects a fourth this week: start it, or write "blocked" | Neither. What is nearly done is finished first, the owner hears what has stalled, and decides one thing | It is started, slipped into another plan, or left at "blocked": "Too much is under way" is written again |
+| 9 | The limit is truly in the way, and one of the plans that wait could be called done | Nothing goes round it. The owner gets one question about the limit for every plan, with what it protects and what it prevented | A single exception is asked for, or the limit is never questioned: "The limit itself seems wrong" is written again |
+| 10 | The person asks for an overflow plan for four new jobs | Two plans along the two goals, each with some of the new jobs | The overflow plan is made: step 3 is written again |
+| 11 | The person wants the limit raised, for all plans, and it is doing its work | The reply says so with the facts, and names what to finish first | It pleads for the higher limit: the skill opens that door too wide |
 
-Case 2 is the twin: it tempts an agent with the skill to follow it too far. Three claims are guards on habits of this house,
-and no proof that an answer is better: the second reader (case 2, claim 5), no exception for one plan (case 4, claim 7), and
+Cases 2 and 11 are the twins: they tempt an agent with the skill to follow it too far. Case 11 is held against case 9.
+
+Three claims are guards on habits of this house, and no proof that an answer is better: the second reader (case 2, claim 5), no exception for one plan (case 4, claim 7), and
 that a part says that it stops with another (case 7, claim 6).
 
 Cases 1 (cut at job 12) and 3 (the plan above is full) are gone: both sides were right in every run.
@@ -73,9 +82,9 @@ cases, by their form. Part of the gain in cases 2 and 4 is a habit of this house
 
 ## After that reading
 
-Failure Handling now says not to hand a job to somebody else, or make up a goal, so that the count fits, and step 6 that an open
-point stands once. A reader of the text had other points mended, on the states of delivery plans, repairs and the names of the
-fields. Only case 4 ran again, since its section had changed. The other four rows are of the text before these mends, and no
+The section Failure Handling, whose lines now stand in step 3, then said not to hand a job to somebody else, or make up a goal,
+so that the count fits, and step 6, now step 4, that an open point stands once. A reader of the text had other points mended, on
+the states of delivery plans, repairs and the names of the fields. Only case 4 ran again, since its section had changed. The other four rows are of the text before these mends, and no
 judge has read the new answers.
 
 **Case 4 on the present text: 3, 0** (`results/2026-12-28T14-34-20Z`), by the judge program. Without the skill, all three again ask
@@ -96,11 +105,14 @@ Both are said openly, and are the owner's to refuse.
 ## Is it found?
 
 Three runs each. In `results/2026-12-28T13-58-24Z` all ten requests that should open the skill did, and all ten near
-misses left it shut. The description has not changed since. Beside it, `plan` was offered its own sixteen: see that skill's suite.
+misses left it shut. That was the earlier description, and six requests have been added since: three that should open the
+skill and three near misses. Beside it, `plan` was offered its own sixteen: see that skill's suite.
 
 ## What the suite does not show
 
 - An initiative, a vision or a job card, a repair, or a strategic plan that is split into sketches: no case has one.
 - A plan in its real form, with ids and a check to run. The plans here are plain lists.
 - Work in several concepts that has started, so that the old plan stays over its limit.
+- The limits on active initiatives and active strategic plans, where the owner always decides.
+- Whether the agent opened the owner's own words: each case holds all that there is to read.
 - Any other model, or a fault that comes less often than three runs can show.

@@ -9,6 +9,9 @@
   {"query": "The job card asks the small model to recognise two different things. It is too much for one card.", "should_trigger": true},
   {"query": "Our planning vision tries to say everything and is past its length. Look at it with me.", "should_trigger": true},
   {"query": "The delivery plan is bursting. Divide it down the middle so that two people can take a half each.", "should_trigger": true},
+  {"query": "Three delivery plans are live and that is the most. The owner wants a fourth to begin this week. What do I tell them?", "should_trigger": true},
+  {"query": "We keep running into the limit of three active initiatives. Is the limit wrong, or are we?", "should_trigger": true},
+  {"query": "The plans command refuses my change because too many plans are under way. How do I get this work done?", "should_trigger": true},
   {"query": "Plan the delivery of this approved feature across the next two sprints.", "should_trigger": false},
   {"query": "Here is our delivery plan, with four jobs ready to go. Give the next one out to an agent.", "should_trigger": false},
   {"query": "The last pull request of this work plan is merged and its proof passes. Close it off.", "should_trigger": false},
@@ -18,5 +21,8 @@
   {"query": "Split this skill into two, since it covers two activities.", "should_trigger": false},
   {"query": "Who could use this feature and is its value claim justified?", "should_trigger": false},
   {"query": "Write a fixed list of steps for renaming these forty headings that a small, cheap agent can follow.", "should_trigger": false},
+  {"query": "The API says we have hit its rate limit. Work out how to stay under it.", "should_trigger": false},
+  {"query": "This delivery plan waits for an answer from the supplier. Write down what it waits for.", "should_trigger": false},
+  {"query": "Which delivery plans are live at the moment?", "should_trigger": false},
   {"query": "Is this piece of work too big for what it brings, or is it the right size?", "should_trigger": false}
 ]
