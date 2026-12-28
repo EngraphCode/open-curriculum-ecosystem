@@ -66,8 +66,8 @@ harvest, give each seed one second look: keep what still hums, and
 association is proof the guard ran; a harvest with no discards, ever, is
 suspicious. The second look is metacognition's fluency tripwire applied to
 associations — the smoother a connection arrived, the harder the look
-([`metacognition`](../metacognition/SKILL-CANONICAL.md) §Fluency Is a Warning,
-Not a Confirmation); the harvest is the one
+([`metacognition`](../metacognition/SKILL-CANONICAL.md) §What Is in Front of You);
+the harvest is the one
 moment play borrows the foundational pair, and only there.
 
 ## Routing the Harvest
