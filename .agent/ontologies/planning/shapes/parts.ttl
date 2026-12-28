@@ -22,9 +22,9 @@ rule:criterion-text a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5e-74ff-8bec-1d061d92340b" ;
   rdfs:comment "Reads `text` of each criterion." ;
   sh:targetClass plan:Criterion ;
-  sh:path plan:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:path plan:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
   sh:severity sh:Violation ;
-  sh:message "A criterion has one `text`: what is true once the plan is complete." .
+  sh:message "A criterion has one `text`: what is true once the plan is complete, in words." .
 
 rule:criterion-proofs a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5f-7df0-b5e0-19139522f833" ;
@@ -119,9 +119,9 @@ rule:proof-shows a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa60-7fea-8c4b-1ba549f6fbae" ;
   rdfs:comment "Reads `shows` of each proof." ;
   sh:targetClass plan:Proof ;
-  sh:path plan:shows ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:path plan:shows ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
   sh:severity sh:Violation ;
-  sh:message "A proof has one `shows`: what will be seen if the criterion is met." .
+  sh:message "A proof has one `shows`: what will be seen if the criterion is met, in words." .
 
 rule:proof-runs a sh:PropertyShape ;
   dcterms:identifier "01a2aea3-12ff-7e69-bea8-58e9c3b58a67" ;

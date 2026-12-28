@@ -414,21 +414,6 @@
             "from": "The library has tools and no loans yet, so nobody knows whether a street will share.",
             "to": "Something else, in other words."
           }
-        ],
-        [
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n",
-            "to": ""
-          },
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n",
-            "to": "- A household with no drill can hang a shelf.\n"
-          },
-          {
-            "mainHeldThis": true
-          }
         ]
       ]
     },
@@ -530,6 +515,21 @@
               "in": "example/strategic-plans/first-loans.md",
               "from": "- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n",
               "to": "- A household can borrow a tool.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009> plan:whoGains \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
             }
           ]
         }

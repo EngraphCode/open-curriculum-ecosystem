@@ -1,5 +1,6 @@
 /**
- * What the ontology says of each tier by itself: its note, its closed shape and its limits of size.
+ * What the ontology says of each tier by itself: its note, its closed shape, its limits of size, where
+ * its file lies, and what its five answers add.
  *
  * @packageDocumentation
  */
@@ -9,10 +10,12 @@ import type { Row } from '@oaknational/graph-validate';
 import { textOf } from '../answer-rows.js';
 
 /** Each tier, with its closed shape. */
-export const TIERS_QUESTION = `SELECT ?tier ?note ?shape ?lines ?characters ?frontMatter {
+export const TIERS_QUESTION = `SELECT ?tier ?note ?shape ?pattern ?answers ?lines ?characters ?frontMatter {
     ?tier rdfs:subClassOf plan:Plan .
     OPTIONAL { ?tier skos:scopeNote ?note }
     OPTIONAL { ?shape sh:targetClass ?tier ; sh:closed true }
+    OPTIONAL { ?tier plan:filePattern ?pattern }
+    OPTIONAL { ?tier plan:ownAnswers ?answers }
     OPTIONAL { ?tier plan:maxLines ?lines ; plan:maxCharacters ?characters ; plan:maxFrontMatter ?frontMatter }
   } ORDER BY ?tier`;
 
@@ -34,7 +37,18 @@ export interface TierFacts {
   readonly shape: string | undefined;
   /** Its limits of size. That every tier has each is a rule of the ontology itself, `ontology-levels`. */
   readonly limits: SizeLimits | undefined;
+  /** Where its file lies in the folder of plans, such as `work-plans/<name>.md`. */
+  readonly file: string | undefined;
+  /** What the five answers say at this tier, and the plan above does not. */
+  readonly answers: string | undefined;
 }
+
+/** The form of a path in words that an author reads, from the regular expression that a rule matches. */
+const pathOf = (pattern: string): string =>
+  pattern
+    .replaceAll(/^\^|\$$/gu, '')
+    .replaceAll('[^/]+', '<name>')
+    .replaceAll('[.]', '.');
 
 function readLimits(row: Row): SizeLimits | undefined {
   const lines = textOf(row, 'lines');
@@ -51,10 +65,13 @@ function readLimits(row: Row): SizeLimits | undefined {
 
 /** Read a row of {@link TIERS_QUESTION}. */
 export function readTierFacts(row: Row): TierFacts {
+  const pattern = textOf(row, 'pattern');
   return {
     tier: textOf(row, 'tier') ?? '',
     note: textOf(row, 'note'),
     shape: textOf(row, 'shape'),
     limits: readLimits(row),
+    file: pattern === undefined ? undefined : pathOf(pattern),
+    answers: textOf(row, 'answers'),
   };
 }

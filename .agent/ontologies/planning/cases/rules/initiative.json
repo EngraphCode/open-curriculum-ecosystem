@@ -380,14 +380,14 @@
           {
             "in": "example/initiatives/borrowing.md",
             "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n\n## Impact\n\nNeighbours look in the library before they look in a shop.\n",
-            "to": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n## For whom\n\nThe households of the street, those with no shed first.\n\n"
+            "to": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n## For whom\n\nThe households of the street, those with no shed first.\n\n## How it would be seen\n\nThe loans book fills.\n\n"
           },
           {
             "mainHeldThis": true
           },
           {
             "in": "example/initiatives/borrowing.md",
-            "from": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n## For whom\n\nThe households of the street, those with no shed first.\n\n",
+            "from": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n## For whom\n\nThe households of the street, those with no shed first.\n\n## How it would be seen\n\nThe loans book fills.\n\n",
             "to": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n\n## Impact\n\nNeighbours look in the library before they look in a shop.\n"
           },
           {
