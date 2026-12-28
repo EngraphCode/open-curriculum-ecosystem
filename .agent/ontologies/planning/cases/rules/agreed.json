@@ -4,8 +4,8 @@
     "strategic plan agreed": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
     "new work for the shelf": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
     "agreed again": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n",
-    "another initiative agreed": "agreed:\n  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-725a-8089-f226542a0d63\n",
-    "the initiative agreed": "agreed:\n  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-725a-8089-f226542a0d63\n",
+    "another initiative agreed": "agreed:\n  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2bce5-644b-7c9c-8e75-487223590216\n",
+    "the initiative agreed": "agreed:\n  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2bce5-644b-7c9c-8e75-487223590216\n",
     "stages of the book": "checkpoints:\n  - id: {new1}\n    when: after first work plan\n    after:\n      id: {new2}\n      plan: b0000009-0000-7000-8000-000000000018\n  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\n  - id: {new5}\n    when: before pull request\n    before:\n      id: {new6}\n      pull_request: {new7}\nstages:\n  - id: {new8}\n    place: 1\n    pull_requests:\n      - id: {new7}\n        place: 1\n        work_plans:\n          - id: 01a2b000-0000-7000-8000-00000000fff1\n            plan: b0000009-0000-7000-8000-000000000018\n",
     "why it was dropped": "why_dropped: Nobody came.\nreconsider_when: Somebody asks.\n"
   },
@@ -1086,7 +1086,7 @@
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
-              "from": "725a-8089-f226542a0d63",
+              "from": "7c9c-8e75-487223590216",
               "to": "7561-856c-924088b2e623"
             },
             {

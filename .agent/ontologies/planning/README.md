@@ -237,7 +237,7 @@ Why is asked in the words of the level. `plan-why` asks it of a delivery plan, a
 keeps its spelling: `` `- **When:** the situation in which they need it` ``, or a sentence that opens with ``Under `## Why`, write``. A case goes red when the words can no longer be found.
 Its list of words is matched word by word: `TBD, TODO` is refused, and one word that is not on the list lets a text pass. A number is such a word.
 
-`five-say-five` compares the five with each other, and `five-say-other-text` compares each of them, and `Happened` and `Not yet`, with the paragraph under the title, and with `The vision`, `Outcome`, `Intent` or `Job`.
+`five-say-five` compares the five with each other, and `five-say-other-text` compares each of them, and `Happened` and `Not yet`, with the paragraph under the title, with the `text` and the `shows` of each criterion, and with `The vision`, `Outcome`, `Intent` or `Job`. All three leave out the words `Our own reading:` that open a text, and judge what follows. `five-not-answered` reads the `text` and the `shows` of each criterion too.
 
 ## Which files a job card speaks of
 

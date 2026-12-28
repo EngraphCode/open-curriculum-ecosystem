@@ -39,7 +39,8 @@ plan:Vision a owl:Class ;
   plan:filePattern "^planning-vision[.]md$" ;
   plan:maxLines 30 ;
   plan:maxCharacters 1500 ;
-  plan:maxFrontMatter 1000 .
+  plan:maxFrontMatter 1000 ;
+  plan:ownAnswers "No plan stands above this one. Its five hold for the whole repository, for as long as it is there: why it exists at all, who gains from everything in it, and what then changes for them." .
 
 plan:Initiative a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7af3-bfa6-9e0152021638" ;
@@ -49,7 +50,8 @@ plan:Initiative a owl:Class ;
   plan:filePattern "^initiatives/[^/]+[.]md$" ;
   plan:maxLines 40 ;
   plan:maxCharacters 2000 ;
-  plan:maxFrontMatter 4000 .
+  plan:maxFrontMatter 4000 ;
+  plan:ownAnswers "What the five add here to the vision: why this one change is wanted before others, who gains from it, of all whom the vision speaks of, and what changes for them that would not without it. Repeat none of what stands above." .
 
 plan:StrategicPlan a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7c9b-9723-bf91d2e963b9" ;
@@ -60,6 +62,7 @@ plan:StrategicPlan a owl:Class ;
   plan:maxLines 130 ;
   plan:maxCharacters 10000 ;
   plan:maxFrontMatter 6000 ;
+  plan:ownAnswers "What the five add here to the initiative: why this bet is expected to bring its change nearer, who gains from this outcome alone, and what is different once it is there. Repeat none of what stands above." ;
   skos:scopeNote "It holds only what stays true across the step backs of its delivery plans."@en .
 
 plan:DeliveryPlan a owl:Class ;
@@ -71,6 +74,7 @@ plan:DeliveryPlan a owl:Class ;
   plan:maxLines 120 ;
   plan:maxCharacters 15000 ;
   plan:maxFrontMatter 10000 ;
+  plan:ownAnswers "What the five add here to the plan above: why this part is worth having by itself, who can use what it delivers, before anything later is there, and what that changes for them. Repeat none of what stands above." ;
   skos:scopeNote "With `state: named`, leave out `checkpoints` and `stages`: only the next delivery plan is written in full."@en .
 
 plan:WorkPlan a owl:Class ;
@@ -81,7 +85,8 @@ plan:WorkPlan a owl:Class ;
   plan:filePattern "^work-plans/[^/]+[.]md$" ;
   plan:maxLines 40 ;
   plan:maxCharacters 4500 ;
-  plan:maxFrontMatter 6000 .
+  plan:maxFrontMatter 6000 ;
+  plan:ownAnswers "What the five add here to the plan above: what is missing without this one job, who uses what it leaves, often whoever does the next job, and what they need no longer do or go without. Repeat none of what stands above." .
 
 plan:JobCard a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7186-880b-cba9e776808b" ;
@@ -92,7 +97,8 @@ plan:JobCard a owl:Class ;
   plan:maxLines 60 ;
   plan:maxCharacters 4000 ;
   plan:maxFrontMatter 5000 ;
-  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own. A card's file lies in the folder `job-cards`."@en .
+  plan:ownAnswers "What the five add here to the plan above: what goes wrong without these steps, who uses their result, and what is different for them as soon as the card has been run. Repeat none of what stands above." ;
+  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own."@en .
 
 # ---------------- what a plan holds
 
@@ -548,7 +554,7 @@ plan:hasWording a owl:ObjectProperty ;
 plan:hasAgreement a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7da2-ace1-f8e4cb98adb2" ;
   rdfs:label "agreed"@en ;
-  skos:definition "The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself."@en ;
+  skos:definition "The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Until they have agreed, leave the field out."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Agreement ;
   rdfs:subPropertyOf plan:holds .
@@ -816,7 +822,7 @@ plan:standing a owl:ObjectProperty ;
 plan:hasTheme a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b9a-7146-a5d4-f27476e71197" ;
   rdfs:label "themes"@en ;
-  skos:definition "An area of concern that does not end, by its name on the list of themes of the plan's repository."@en ;
+  skos:definition "An area of concern that does not end, by its name on the list of themes of the plan's repository. The lists are in `.agent/ontologies/planning/themes.ttl`, in the repository that the check is run in. Where your repository has none there, take the field out."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range skos:Concept ;
   skos:example "- practice-and-estate" .
@@ -957,7 +963,7 @@ plan:answer a owl:DatatypeProperty ;
 plan:path a owl:DatatypeProperty ;
   dcterms:identifier "01a2aea2-f82f-7c55-8339-4c4c2802e6ee" ;
   rdfs:label "path"@en ;
-  skos:definition "A file or a folder, as its repository and its path from there, with no pattern in it."@en ;
+  skos:definition "A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:FileLink plan:ThingInUse ) ] ;
   rdfs:range xsd:string .
 
@@ -1071,7 +1077,7 @@ plan:outcome a owl:DatatypeProperty ;
 plan:whoGains a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9e-74a8-a78c-a6cda598072f" ;
   rdfs:label "Who gains"@en ;
-  skos:definition "Who gains, and what they can then do. Users include the people and the agents who work here."@en ;
+  skos:definition "Who gains from this very piece of work, and what they can then do. Users include the people and the agents who work here."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
@@ -1095,7 +1101,7 @@ plan:job a owl:DatatypeProperty ;
 plan:why a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-792d-8924-e22f2c884d85" ;
   rdfs:label "Why"@en ;
-  skos:definition "Where nobody told you the reason and you worked it out yourself, say in the text that it is your own reading. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked. Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`."@en ;
+  skos:definition "Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, the text begins with `Our own reading:`. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
@@ -1103,7 +1109,7 @@ plan:why a owl:DatatypeProperty ;
 plan:impact a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-7b31-8084-c8405233d785" ;
   rdfs:label "Impact"@en ;
-  skos:definition "What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Where nobody told you of a gain and you worked it out yourself, say in the text that it is your own reading."@en ;
+  skos:definition "What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round. Where nobody told you of a gain and you worked it out yourself, the text begins with `Our own reading:`."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
@@ -1287,6 +1293,13 @@ plan:filePattern a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3ba0-7765-8e67-f7cff51f9093" ;
   rdfs:label "file pattern"@en ;
   skos:definition "The form of the path of a file of this level, as a regular expression."@en ;
+  rdfs:domain owl:Class ;
+  rdfs:range xsd:string .
+
+plan:ownAnswers a owl:DatatypeProperty ;
+  dcterms:identifier "01a2bd06-f87d-7a3e-8cf8-bbdf7a41f6a1" ;
+  rdfs:label "own answers"@en ;
+  skos:definition "What the why, the who gains and the impact of a plan of this level say that the plan above it does not. The template of the level says it. Whether an answer does so is for a person to judge, and no rule compares the levels for it."@en ;
   rdfs:domain owl:Class ;
   rdfs:range xsd:string .
 

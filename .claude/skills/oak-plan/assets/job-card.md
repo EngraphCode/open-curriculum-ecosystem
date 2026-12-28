@@ -5,7 +5,8 @@
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.
 # The front matter has at most 5,000 characters, and the page below it at most 60 lines and 4,000 characters.
-# Where a card falls short, take its file out, and write a better card with an `id` of its own. A card's file lies in the folder `job-cards`.
+# The file lies at `job-cards/<name>.md` in the folder of its repository's plans. To check it, run `pnpm agent-tools:plans` with `--root <repository>=<that folder>` for its repository, and for each that its plans are read with.
+# Where a card falls short, take its file out, and write a better card with an `id` of its own.
 id: new
 type: JobCard
 # The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
@@ -94,7 +95,7 @@ steps:
 criteria:
   - id: new
     # The words of the criterion.
-    # A criterion has one `text`: what is true once the plan is complete.
+    # A criterion has one `text`: what is true once the plan is complete, in words.
     text:
     # What shows that the criterion is met. In a work plan and a job card each one that a program gives, a `test`, a `lint` or a `tool`, is in place before the rest of the work starts, in the file that it `runs`.
     # A criterion has at least one of `proofs`, with its `id`, its `kind` and what it `shows`.
@@ -107,7 +108,7 @@ criteria:
         # `tool`: Another program gives the answer.
         kind:
         # What will be seen if the criterion is met, said before the work begins. It is something about what was made or what people did, and never only that a program ran.
-        # A proof has one `shows`: what will be seen if the criterion is met.
+        # A proof has one `shows`: what will be seen if the criterion is met, in words.
         shows:
         # The file that makes the proof when it is run, as its repository and its path from there: the test, the configuration of the linter, or the program.
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
@@ -135,7 +136,7 @@ requests:
 # Such as `- path: open-curriculum-ecosystem/docs/guide.md`.
 documents:
   - id: new
-    # A file or a folder, as its repository and its path from there, with no pattern in it.
+    # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
     # A link has one `path`: the repository, `/` and the path from there.
     path:
 ---
@@ -146,25 +147,26 @@ documents:
 The title, the same as `title` above, letter for letter.
 Under it, one paragraph with no labels, about 80 words: the change, then how it will be done. Why it matters stands under `## Why`. Write it for somebody who has nothing else open. No section below repeats it.
 Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it.
+What the five add here to the plan above: what goes wrong without these steps, who uses their result, and what is different for them as soon as the card has been run. Repeat none of what stands above.
 -->
 
 ## Why
 
 <!--
-Where nobody told you the reason and you worked it out yourself, say in the text that it is your own reading. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked. Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`.
+Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, the text begins with `Our own reading:`. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so.
 Under `## Why`, write why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done.
 -->
 
 ## Who gains
 
 <!--
-Who gains, and what they can then do. Users include the people and the agents who work here.
+Who gains from this very piece of work, and what they can then do. Users include the people and the agents who work here.
 The page has the heading `## Who gains`, with an entry for each who gains under it. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here. A line in another form makes no entry.
 -->
 
 ## Impact
 
 <!--
-What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Where nobody told you of a gain and you worked it out yourself, say in the text that it is your own reading.
+What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round. Where nobody told you of a gain and you worked it out yourself, the text begins with `Our own reading:`.
 Under `## Impact`, write what changes for people, or in the world, once those who gain can do what their `Value` says.
 -->

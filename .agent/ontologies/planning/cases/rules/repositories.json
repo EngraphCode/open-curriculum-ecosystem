@@ -464,7 +464,7 @@
             },
             {
               "in": "another/initiatives/lending.md",
-              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-725a-8089-f226542a0d63\n",
+              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2bce5-644b-7c9c-8e75-487223590216\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]

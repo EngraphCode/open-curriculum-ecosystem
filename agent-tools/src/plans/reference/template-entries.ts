@@ -58,6 +58,10 @@ export interface TierEntries {
   readonly note: string | undefined;
   /** The most that its file may hold. */
   readonly limits: SizeLimits | undefined;
+  /** Where its file lies in the folder of plans, such as `work-plans/<name>.md`. */
+  readonly file: string | undefined;
+  /** What the five answers say at this tier, and the plan above does not. */
+  readonly answers: string | undefined;
   readonly fields: readonly FieldEntry[];
   readonly headings: readonly TemplateEntry[];
 }
@@ -194,10 +198,7 @@ function readPart(term: string, shape: string, { tier, facts, words }: Place): R
   return fields.ok ? ok({ fields: fields.value }) : fields;
 }
 
-function readTier(
-  { tier, note, shape, limits }: TierFacts,
-  facts: OntologyFacts,
-): Read<TierEntries> {
+function readTier({ tier, shape, ...said }: TierFacts, facts: OntologyFacts): Read<TierEntries> {
   const { words } = facts;
   const type = wordOf(tier, words)?.[0];
   if (type === undefined || shape === undefined) {
@@ -214,7 +215,7 @@ function readTier(
   const fields = together(inFront.map((term) => readField(term, place)));
   const headings = together(terms.filter(isHeading).map((term) => readEntry(term, place)));
   return fields.ok && headings.ok
-    ? ok({ type, name, note, limits, fields: fields.value, headings: headings.value })
+    ? ok({ type, name, ...said, fields: fields.value, headings: headings.value })
     : err([...gapsOf(fields), ...gapsOf(headings)]);
 }
 

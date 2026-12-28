@@ -41,6 +41,8 @@ const GARDEN: TierEntries = {
   type: 'GardenPlan',
   name: 'garden-plan',
   note: 'Keep it to one garden.',
+  file: 'garden-plans/<name>.md',
+  answers: 'The five say what this garden adds.',
   limits: { lines: 20, characters: 12000, frontMatter: 900 },
   fields: [
     field('title'),
@@ -72,6 +74,7 @@ const GARDEN_TEXT = `---
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after \`Such as\`. Where only some values are allowed, a line for each says what it means.
 # Leave each \`id: new\` as it is: \`pnpm agent-tools:plans --stamp\` writes an id in its place, and the \`version\`. Only where another plan, or another line of this file, points to that id, write it now, in both places: \`pnpm agent-tools:plans --ids 5\` prints five new ones.
 # The front matter has at most 900 characters, and the page below it at most 20 lines and 12,000 characters.
+# The file lies at \`garden-plans/<name>.md\` in the folder of its repository's plans. To check it, run \`pnpm agent-tools:plans\` with \`--root <repository>=<that folder>\` for its repository, and for each that its plans are read with.
 # Keep it to one garden.
 id: new
 type: GardenPlan
@@ -120,6 +123,7 @@ agreed:
 The title, the same as \`title\` above, letter for letter.
 Under it, one paragraph with no labels, about 80 words: the change, then how it will be done. Why it matters stands under \`## Why\`. Write it for somebody who has nothing else open. No section below repeats it.
 Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins \`Open, for the owner:\`, or says who else answers it.
+The five say what this garden adds.
 -->
 
 ## Why grow it
@@ -141,6 +145,8 @@ const BARE: TierEntries = {
   type: 'NotePlan',
   name: 'note-plan',
   note: undefined,
+  file: undefined,
+  answers: undefined,
   limits: undefined,
   fields: [],
   headings: [],
@@ -177,6 +183,17 @@ describe('the text of a template', () => {
 
     expect(noted).toContain('\n# Keep it short.\n');
     expect(renderTemplate(BARE)).toBe(noted.replace('# Keep it short.\n', ''));
+  });
+
+  it('has no line for what the ontology does not say of the file or of the five', () => {
+    const { file, answers } = GARDEN;
+    const said = renderTemplate({ ...BARE, file, answers });
+    const isBare = (line: string): boolean => renderTemplate(BARE).split('\n').includes(line);
+
+    expect(said.split('\n').filter((line) => !isBare(line))).toStrictEqual([
+      expect.stringContaining('garden-plans/<name>.md'),
+      answers,
+    ]);
   });
 
   it('keeps words of more than one line inside the comment', () => {
