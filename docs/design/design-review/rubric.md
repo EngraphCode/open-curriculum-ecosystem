@@ -40,8 +40,9 @@ Three legs judge every checkpoint render BEFORE it reaches the owner:
 3. an INDEPENDENT fresh-context design-system-expert leg (per
    `invoke-design-system-expert`; never the authoring seat).
 
-BOTH expert legs dispatch on Sonnet (`invoke-code-experts`, Reviewer Model
-Tier); fallback goes UP in capability at lower effort, never down.
+BOTH expert legs dispatch on opus, the model on which this rubric was
+calibrated (the 2026-08-08 Director ruling at its minting); fallback goes UP in
+capability at lower effort, never down.
 
 Each leg judges against the criteria below AND free-form, returning
 PASS / FAIL / ITERATE per page WITH a verdict for every one of the seven
