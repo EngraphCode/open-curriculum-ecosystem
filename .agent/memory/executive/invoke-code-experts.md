@@ -214,15 +214,19 @@ independent instances), so the external lens is the working instrument.
 
 ## Reviewer Model Tier
 
-Reviewers run on Sonnet, several at once, each a named expert with its
-own perspective and question, in place of one on Opus. The owner,
-2026-12-28: "Multiple Sonnet reviewers from different perspectives may
+Use the reviewer types that are defined, each with its own perspective
+and question. The owner, 2026-12-28: "We have a number of types of
+reviewer defined in the OCE subagent definitions, please make sure that
+they are used. Multiple Sonnet reviewers from different perspectives may
 be more effective than a single Opus reviewer, or fairer to say they
-will miss different things". An Opus reviewer stands beside them where
-the change guards something, or can delete or publish, and as the
-challenger of the frame that the stance gradient below asks for. Every
-dispatch names its model, since a launch inherits the session's in
-silence. Under a live provider-overload wave the owner ruled a
+will miss different things". Our reading: the named experts run on
+Sonnet, several where the change warrants it, and the general `reviewer`
+stays on Opus, as he asked on 2026-12-20. An Opus reviewer stands beside
+the experts where the change touches a guard, sign-in, privacy or
+secrets, or can delete or publish, and as the challenger of the frame
+that the stance gradient below asks for. Every dispatch of a definition
+that pins no model names one, since it otherwise inherits the session's
+in silence. Under a live provider-overload wave the owner ruled a
 conditional fallback (2026-07-30, verbatim: *"if Opus is still
 overloaded, we can fall back to Fable-low, but critically assess all
 output"*): fall back UP in capability at lower effort — never downgrade
