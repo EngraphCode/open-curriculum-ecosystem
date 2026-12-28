@@ -58,9 +58,11 @@ failed try does not show that the bot cannot do the thing, since the cause may b
 - **Trace a protection through every layer to the one that decides,** and make sure that no other layer answered first. Find which
   code runs and uses the value: a match in a search shows only that a word is there.
 - **Test bad news as you test good.**
+- A principle that you value makes you see the fault that it names. Measure before you explain, above all when the explanation came at once.
 - **Before you build a repair, find the fact that would show it to be wrong.** If you find none, you do not yet understand the fault.
 - **Take two things as signs that a cure sits in the wrong place:** it needs a note of the risk that is left over, or a suppression that
   must be put back after each change. The right cure usually leaves nothing over, and the second is a defect in the code.
+- **Where a page can drift from the thing that it describes, have the page made from the thing,** and do not only mend the copy.
 
 ## Before you write missing, clean, none or untouched
 
@@ -95,6 +97,7 @@ session for your own edits.
   elsewhere or inferred. Something that you were told never stands in a sentence that says you saw it.
 - **What others will act on and you only heard goes on as a question** to whoever owns it. What nobody has read is called a guess. A
   finding bears the name of the one who saw it.
+- **What you expect is written as what you expect.** "It should still pass" is a prediction and no finding: say what will show it, and let nothing that cannot be undone rest on it before then.
 
 ## Is it named already?
 
