@@ -81,7 +81,7 @@ count.
 | `plan` | directive `AGENT` |
 | `pr-lifecycle` | directive `AGENT`; a pull request opened, reviewed or merged; workflow `start-right`, `checkpoint` |
 | `proportionality` | directive `principles` |
-| `reason` | directive `principles`; skill `metacognition`; workflow `start-right`, `checkpoint` |
+| `reason` | directive `principles`; workflow `start-right`, `checkpoint` |
 | `retrospective` | workflow `checkpoint` |
 | `semantic-merge` | directive `continuity-practice`; a merge that touches memory or state files |
 | `set-up-worktree-lane` | directive `AGENT`; a worktree cut for a lane; reference `cloud-environment-routing` |
