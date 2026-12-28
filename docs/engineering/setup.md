@@ -29,8 +29,10 @@ is installed inside WSL, never in PowerShell.
   `frontend-design`, `posthog`, `vercel`, `elastic` and `sentry-cli`. Enabling a plugin does not
   install it: install SonarQube's once, with
   `claude plugin install sonarqube@claude-plugins-official --scope local`. To switch one of the
-  others on for this folder, set `"<entry>": true` under `enabledPlugins` in
-  `.claude/settings.local.json`, and run `claude plugin install <entry> --scope local`, where
+  others on, run `claude plugin install <entry> --scope local` in the main checkout, which records
+  the entry in your own `.claude/settings.local.json` and serves its worktrees too; check that
+  `"<entry>": true` stands under `enabledPlugins` there, and set it if not; then start a new
+  session, or run `/reload-plugins` in an open terminal session, with `--force` if it asks.
   `<entry>` is the key exactly as it appears in the tracked file. The part after `@` names the
   marketplace the plugin comes from: most are
   `@claude-plugins-official`, and some (the Elastic and Sentry CLI plugins) are

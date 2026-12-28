@@ -21,10 +21,12 @@ its own MCP server for end users — see the
 
 The tracked `.claude/settings.json` switches on SonarQube's plugin alone, and switches off the
 other eight that it names, `sentry`, `mcp-server-dev`, `vercel` and `linear` among them. Enabling
-a plugin does not install it: install each one you use once, with
-`claude plugin install <entry> --scope local`, where `<entry>` is its key in that file. To switch
-on one that is off, first set `"<entry>": true` under `enabledPlugins` in
-`.claude/settings.local.json`. The rows below name the plugin where one applies.
+a plugin does not install it: for each one you use, run
+`claude plugin install <entry> --scope local` in the main checkout, which records the entry in your
+own `.claude/settings.local.json` and serves its worktrees too; check that `"<entry>": true` stands
+under `enabledPlugins` there, and set it if not; then start a new session, or run `/reload-plugins`
+in an open terminal session, with `--force` if it asks. `<entry>` is the plugin's key in the tracked
+file. The rows below name the plugin where one applies.
 
 | Server                              | Purpose                                                                    | How to enable                                                                                                                                                                                                              |
 | ----------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
