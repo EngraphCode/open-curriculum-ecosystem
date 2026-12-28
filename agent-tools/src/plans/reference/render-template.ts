@@ -32,7 +32,7 @@ const ABOVE_THE_QUESTIONS: ReadonlySet<string> = new Set([VISION, 'Initiative'])
 const OPEN_QUESTION =
   'Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it.';
 const NO_PLAN_YET =
-  ' Until there is such a plan, write the question on no page, and put it to the owner together with this page, when they are asked to agree to it.';
+  ' Until there is such a plan, write the question in the description of the pull request that brings this page, and put it to the owner when they are asked to agree to the page.';
 
 /** The title and the summary. The heading is left empty, so a template that nobody filled in is refused. */
 const opening = (type: string): readonly string[] => [

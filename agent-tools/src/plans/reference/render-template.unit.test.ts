@@ -164,7 +164,8 @@ describe('the text of a template', () => {
   it.each(['Vision', 'Initiative'])(
     'says where an open question goes before a plan can hold it, on a level above: %s',
     (type) => {
-      const before = 'Until there is such a plan, write the question on no page';
+      const before =
+        'Until there is such a plan, write the question in the description of the pull request';
 
       expect(renderTemplate({ ...BARE, type })).toContain(before);
       expect(renderTemplate(BARE)).not.toContain(before);

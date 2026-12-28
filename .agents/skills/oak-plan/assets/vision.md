@@ -59,7 +59,7 @@ documents:
 <!--
 The title, the same as `title` above, letter for letter.
 Under it, one paragraph with no labels, about 80 words: what the repository holds, and whom it is for. The vision itself stands under `## The vision`. Write it for somebody who has nothing else open. No section below repeats it.
-Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Until there is such a plan, write the question on no page, and put it to the owner together with this page, when they are asked to agree to it.
+Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Until there is such a plan, write the question in the description of the pull request that brings this page, and put it to the owner when they are asked to agree to the page.
 -->
 
 ## Why
