@@ -71,6 +71,18 @@ restores:
 # A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, and any other plan has none.
 # Such as `https://github.com/advisories/GHSA-c2qf-rxjj-qqgw`.
 advisory:
+# Only for upkeep that is `live`, only while the three ordinary places are taken by work that can neither be paused safely, nor be stopped or finished first, and only for one plan at a time. Any other plan leaves this out. The agreement does not cover this field, since it says where the plan runs and not what it promises.
+# A delivery plan has one `extra_place` at most, with its `id`, a `because` and an `until`.
+extra_place:
+  id: new
+  # Why none of the live plans can be paused safely, or be stopped or finished first, so that a person can judge whether it is so. No program does.
+  # An `extra_place` has one `because`: why none of the live plans can be paused safely, or be stopped or finished first. If one of them can, pause or finish that one, and take this field out.
+  # Such as `The other three are each half way through a move of data, and none can stop there safely.`.
+  because:
+  # What ends the extra place, as something that a reader could see has happened. It ends sooner where an ordinary place is free, which this plan then has.
+  # An `extra_place` has one `until`: what ends it, as something that a reader could see has happened. The place is lent for a time, and never kept.
+  # Such as `The sign-in works again.`.
+  until:
 # The position in the order of its parent, counted from 1.
 # A delivery plan with `serves` has one `place`, a whole number from 1, and one with `restores` has none.
 place:
@@ -196,14 +208,14 @@ conflicts_with:
     # The `id` of the plan that the link leads to.
     # A link has one `plan`: the `id` of the plan that it leads to.
     plan:
-# The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Until they have agreed, leave the field out.
+# The human engineer's agreement to this plan: when it was given, and to which text. Upkeep of a thing in use that is one work plan or one job card by itself needs none. Upkeep the size of a delivery plan needs one like any other, the answer to a critical advisory too. Until they have agreed, leave the field out.
 # A delivery plan has one `agreed` at most. Work goes on under a delivery plan that is agreed, or whose strategic plan is agreed.
 agreed:
   id: new
   # The time of the agreement, read from the record of the human engineer's words.
   # `agreed` has one `at`, a time with its zone, such as 2001-02-03T04:05:06Z.
   at:
-  # The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+  # The version of what was agreed to: the plan as it stood, without its `state`, its `requests` and its `extra_place`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
   # `agreed` has one `version`: that of what was agreed to.
   version:
 # Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.

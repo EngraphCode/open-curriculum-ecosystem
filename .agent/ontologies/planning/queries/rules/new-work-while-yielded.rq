@@ -1,4 +1,5 @@
-# Looks for a delivery plan that has yielded, for each one of new work that is live in the same strategic plan, or that was not live on the main branch and has a place that the other could take. It passes over one that conflicts with another live plan, since that one cannot take a place.
+# Looks for a delivery plan that has yielded, for each one of new work that is live in the same strategic plan, or that was not live on the main branch and has a place that the other could take.
+# A place is free for a plan only where that plan may run there, so not beside a live plan that it conflicts with.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -29,7 +30,7 @@ WHERE {
         FILTER(?before IN (plan:live, plan:yielded))
       })
   )
-  # One that conflicts with another live plan cannot take the place. A conflict with this very plan is no excuse for it.
+  # Beside this very plan the other could not run either, and that is no reason to pass this one: the place was the other's first.
   FILTER NOT EXISTS {
     ?other (plan:conflictsWith/plan:toPlan)|(^plan:toPlan/^plan:conflictsWith) ?against .
     ?against plan:state plan:live .

@@ -22,14 +22,14 @@ repository:
 # Such as `- practice-and-estate`.
 themes:
   -
-# The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Until they have agreed, leave the field out.
+# The human engineer's agreement to this plan: when it was given, and to which text. Upkeep of a thing in use that is one work plan or one job card by itself needs none. Upkeep the size of a delivery plan needs one like any other, the answer to a critical advisory too. Until they have agreed, leave the field out.
 # A vision stands only by the word of the human engineer. Give the time at which they agreed to it, once, in `agreed`. Until they have agreed, leave `agreed` out, put the page to them, and keep it off the main branch: this error stands until then.
 agreed:
   id: new
   # The time of the agreement, read from the record of the human engineer's words.
   # `agreed` has one `at`, a time with its zone, such as 2001-02-03T04:05:06Z.
   at:
-  # The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+  # The version of what was agreed to: the plan as it stood, without its `state`, its `requests` and its `extra_place`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
   # `agreed` has one `version`: that of what was agreed to.
   version:
 # Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.

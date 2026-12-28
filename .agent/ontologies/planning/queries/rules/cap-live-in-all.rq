@@ -1,4 +1,4 @@
-# Counts the live delivery plans over every repository read.
+# Counts the live delivery plans over every repository read, but for one that has the extra place, which `one-extra-place` counts.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -10,10 +10,11 @@ WHERE {
       BIND(plan:DeliveryPlan AS ?subject)
       ?one a ?subject ;
         plan:state plan:live .
+      FILTER NOT EXISTS { ?one plan:hasExtraPlace ?extra }
     }
     GROUP BY ?subject
   }
   FILTER(?count > 3)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("There are ", STR(?count), " live delivery plans over every repository read, and the most is 3. End one before another goes live. Before you mend this, look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
+  BIND(CONCAT("There are ", STR(?count), " live delivery plans in the ordinary places over every repository read, and the most is 3. Upkeep takes a place like any other work. End one before another goes live or, where upkeep needs the place, have the one that is lowest in the order yield. Only where none of the others can be paused safely, or be stopped or finished first, does one plan of upkeep have the `extra_place`. Before you mend this, look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
 }

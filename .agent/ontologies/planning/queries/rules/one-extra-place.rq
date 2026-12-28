@@ -1,0 +1,15 @@
+# Counts the delivery plans that have an extra place, over every repository read.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT (COUNT(DISTINCT ?one) AS ?count)
+    WHERE { ?one a plan:DeliveryPlan ; plan:hasExtraPlace ?extra . }
+  }
+  FILTER(?count > 1)
+  ?subject a plan:DeliveryPlan ; plan:hasExtraPlace ?its .
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("There are ", STR(?count), " delivery plans with an `extra_place` over every repository read, and there is never more than one. Leave it with the one that can wait least. Take it out of this one, and put this one back to the `state` that it had, `named` or `written`, until a place is free. If both have started, one of them becomes `yielded` as soon as it can stop safely.") AS ?message)
+}

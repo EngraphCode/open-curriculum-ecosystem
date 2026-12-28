@@ -2027,6 +2027,204 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "extra-place-because",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "title: The shelf and its list\n",
+              "to": "title: The shelf and its list\nextra_place:\n  - id: {new7}\n    until: The lock of the shed closes again.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "title: The shelf and its list\n",
+            "to": "title: The shelf and its list\nextra_place:\n  - id: {new7}\n    because: The other three are each half way through moving the tools, and none can stop there safely.\n    until: The lock of the shed closes again.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "extra-place-until",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "title: The shelf and its list\n",
+              "to": "title: The shelf and its list\nextra_place:\n  - id: {new7}\n    because: The other three are each half way through moving the tools, and none can stop there safely.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "title: The shelf and its list\n",
+            "to": "title: The shelf and its list\nextra_place:\n  - id: {new7}\n    because: The other three are each half way through moving the tools, and none can stop there safely.\n    until: The lock of the shed closes again.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "extra-place-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "title: The shelf and its list\n",
+              "to": "title: The shelf and its list\nextra_place:\n  - id: {new7}\n    because: The other three are each half way through moving the tools, and none can stop there safely.\n    until: The lock of the shed closes again.\n    title: And more.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "title: The shelf and its list\n",
+            "to": "title: The shelf and its list\nextra_place:\n  - id: {new7}\n    because: The other three are each half way through moving the tools, and none can stop there safely.\n    until: The lock of the shed closes again.\n"
+          }
+        ]
+      ]
     }
   ]
 }

@@ -8,8 +8,7 @@
 [PDR-145](../../../.agent/practice-core/decision-records/PDR-145-schemas-and-ontologies-are-structured-data.md) — why the rules are data
 
 **Whose points these are**: the human engineer agreed to three. An agreement carries its time (23 December 2026). A
-small repair goes straight ahead with no place in a delivery plan, and the Coordinator says what counts as one (24
-December 2026). Small maintenance goes ahead without asking them, and is listed (26 December 2026). Everything else here is
+small repair goes ahead without asking them, and the Coordinator says what counts as one (24 December 2026). Small maintenance goes ahead without asking them, and is listed (26 December 2026). Everything else here is
 the Practice's own.
 
 ## Context
@@ -27,12 +26,14 @@ beside them in `queries/rules/`. What they decide:
 
 1. **Work needs an agreement to its delivery plan, or to the strategic plan above it.** One agreement carries the
    work below it. An agreement to the vision or to an initiative starts no work.
-2. **Some upkeep of a thing in use needs none:** the answer to a critical advisory, of any size, and a bug fix or
-   maintenance that is one work plan or one job card by itself. The plans command lists what goes ahead so.
+2. **Small upkeep of a thing in use needs none:** a bug fix, maintenance or the answer to a critical advisory that is
+   one work plan or one job card by itself. The plans command lists what goes ahead so. Upkeep the size of a delivery
+   plan needs an agreement like any other, the answer to a critical advisory too. Harm to people that is happening now
+   is ended first, before any plan.
    Upkeep of a criterion rests on the agreement to the strategic plan that holds it. Upkeep that is one work plan by
    itself may have an agreement of its own instead. A job card can hold none.
 3. **The agreement is a time and a mark.** The mark is worked out from what the plan states, not from how its file
-   is typed. It covers everything but the `state` and the `requests`. For a delivery plan agreed as an outline,
+   is typed. It covers everything but the `state`, the `requests` and the `extra_place`. For a delivery plan agreed as an outline,
    it leaves out two fields more, which point 5 names.
 4. **A changed text ends the agreement.** Either the old text is put back, or the human engineer agrees to the new
    one. A new agreement has a later time and an `id` of its own, and none moves to another plan.
@@ -65,6 +66,9 @@ beside them in `queries/rules/`. What they decide:
   for each step, so one line changes the answer.
 - **The requests in the mark.** A request that the plan already answers may be found later, and to add it changes
   nothing that was agreed.
+- **The extra place of upkeep in the mark.** It says where a plan runs for a time, and not what the plan promises. The
+  rules give it once their conditions hold, so to ask anew each time would add a question and protect nothing. Any other
+  change to the same plan still ends the agreement.
 - **Every plan written out before it is agreed.** Only the next delivery plan is written in full, so that a bet
   that fails has little built on it.
 

@@ -58,7 +58,7 @@ rule:cap-inactive-initiatives a plan:Rule ;
 
 rule:cap-live-in-all a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6d-7697-a6c6-73e5665a2e7e" ;
-  rdfs:comment "Counts the live delivery plans over every repository read." ;
+  rdfs:comment "Counts the live delivery plans over every repository read, but for one that has the extra place." ;
   plan:meansState plan:live ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:cap-live-in-all ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
@@ -87,7 +87,7 @@ rule:cap-written-ahead a plan:Rule ;
 
 rule:cap-yielded a plan:Rule ;
   dcterms:identifier "01a2aeed-37c4-7676-8525-790314f66f1f" ;
-  rdfs:comment "Counts the delivery plans that have yielded, and compares the number with that of the live delivery plans of upkeep." ;
+  rdfs:comment "Counts the delivery plans that have yielded and could run now, and compares the number with that of the live delivery plans of upkeep in the ordinary places." ;
   plan:meansState plan:yielded , plan:live ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:cap-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
@@ -95,15 +95,28 @@ rule:cap-yielded a plan:Rule ;
 [] a owl:Axiom ; owl:annotatedSource rule:cap-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
   plan:meansStateBecause "A plan yields to a plan of upkeep that has its live place, so those are what the number is held against." .
 
+rule:extra-place-while-one-is-free a plan:Rule ;
+  dcterms:identifier "01a2bce3-2474-7704-8efd-16df916d84e5" ;
+  rdfs:comment "Counts the ordinary live places that are taken over every repository read, for each delivery plan that has the extra one." ;
+  plan:meansState plan:live ;
+  sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:extra-place-while-one-is-free ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
+  plan:meansStateBecause "A place is taken by a plan that is `live`, and by no other." .
+
 rule:new-work-while-yielded a plan:Rule ;
   dcterms:identifier "01a2b0b5-074b-7afb-9c3b-026cbf02d0ff" ;
-  rdfs:comment "Looks for a delivery plan that has yielded, for each one of new work that is live in the same strategic plan, or that was not live on the main branch and has a place that the other could take. It passes over one that conflicts with another live plan, since that one cannot take a place." ;
+  rdfs:comment "Looks for a delivery plan that has yielded, for each one of new work that is live in the same strategic plan, or that was not live on the main branch and has a place that the other could take. A place is free for a plan only where that plan may run there." ;
   plan:meansState plan:live , plan:yielded ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:new-work-while-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
   plan:meansStateBecause "Only a plan that is `live` takes a place." .
 [] a owl:Axiom ; owl:annotatedSource rule:new-work-while-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
   plan:meansStateBecause "Only a plan that has `yielded` waits for a place that it had." .
+
+rule:one-extra-place a plan:Rule ;
+  dcterms:identifier "01a2bce3-2474-74c5-8a89-90997559c2f6" ;
+  rdfs:comment "Counts the delivery plans that have an extra place, over every repository read." ;
+  sh:severity sh:Violation .
 
 rule:over-size a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa72-708a-874f-fe7146532395" ;
@@ -112,7 +125,7 @@ rule:over-size a plan:Rule ;
 
 rule:yielded-with-a-place-free a plan:Rule ;
   dcterms:identifier "01a2b0b5-074b-7b6c-8979-d90e11e9b3eb" ;
-  rdfs:comment "Counts the live places that are taken over every repository read, and looks whether the one of its own strategic plan is, for each delivery plan that has yielded." ;
+  rdfs:comment "Counts the live places that are taken over every repository read, and looks whether one is free for each delivery plan that has yielded. A place is free for a plan only where that plan may run there." ;
   plan:meansState plan:yielded , plan:live ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:yielded-with-a-place-free ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;

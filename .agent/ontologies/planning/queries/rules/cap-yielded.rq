@@ -1,5 +1,5 @@
-# Counts the delivery plans that have yielded, and compares the number with that of the live delivery plans of upkeep.
-# One that conflicts with a live plan cannot come back, so it is neither counted nor named.
+# Counts the delivery plans that have yielded and could run now, and compares the number with that of the live delivery plans of upkeep in the ordinary places.
+# A place is free for a plan only where that plan may run there, so not beside a live plan that it conflicts with. One with the extra place took nobody's.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -20,6 +20,7 @@ WHERE {
     WHERE {
       ?one a plan:DeliveryPlan ; plan:state plan:live ; plan:workKind ?kind .
       FILTER(?kind != plan:newWork)
+      FILTER NOT EXISTS { ?one plan:hasExtraPlace ?extra }
     }
   }
   FILTER(?out > ?upkeep)
@@ -31,5 +32,5 @@ WHERE {
     ?beside plan:state plan:live .
   }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("Delivery plans that have yielded, without those that conflict with a live plan: ", STR(?out), ". Live delivery plans of upkeep: ", STR(?upkeep), ". A plan yields its live place to upkeep alone, one plan for each, and takes it back when that upkeep ends. Make this one `live`, or end it. Before you mend this, look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
+  BIND(CONCAT("Delivery plans that have yielded, and that conflict with no live plan: ", STR(?out), ". Live delivery plans of upkeep in the ordinary places: ", STR(?upkeep), ". A plan yields its live place to upkeep alone, one plan for each, and takes it back when that upkeep ends. Make this one `live`, or end it. Before you mend this, look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
 }

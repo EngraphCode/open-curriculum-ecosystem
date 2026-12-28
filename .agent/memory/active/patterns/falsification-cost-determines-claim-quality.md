@@ -143,5 +143,5 @@ should survive long enough to reach a durable surface or a colleague.** The
   — the general form of "remember at the right moment is not a mechanism".
 - [`verify-dont-trust` § Name the Instrument](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/verify-dont-trust.md)
   — the action-moment rule surface.
-- [`metacognition`](../../../skills/cognition/metacognition/SKILL-CANONICAL.md), "Important is not
-  fast" — the tempo axis as standing doctrine.
+- [`metacognition`](../../../skills/cognition/metacognition/SKILL-CANONICAL.md), "Before You
+  Go Back" — asks what is hurrying you, and which step you were about to shorten.

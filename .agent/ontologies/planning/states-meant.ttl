@@ -19,6 +19,10 @@ rule:delivery-plan-stages plan:meansState plan:named , plan:stopped .
 [] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-stages ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:stopped ;
   plan:meansStateBecause "A delivery plan may be stopped before it was written in full, and is then without its stages." .
 
+rule:delivery-plan-extra-place-state plan:meansState plan:live .
+[] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-extra-place-state ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
+  plan:meansStateBecause "A place is taken by a plan that is `live`, and by no other, so no other needs an extra one." .
+
 answer:candidates plan:meansState plan:live .
 [] a owl:Axiom ; owl:annotatedSource answer:candidates ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
   plan:meansStateBecause "Only a plan that has its live place gives out work." .
