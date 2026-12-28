@@ -660,6 +660,9 @@ The templates of a work plan and of a job card now have a place each for why the
 [had before](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-an-old-one-is-left-alone). The question: does an agent who follows the skill fill them truthfully, and is anything that
 worked before harmed? The rule below was written before any run.
 
+**The first six runs read an earlier text, that of `d1d10189e`.** After them the words of the templates for "Why", "When", "Happened" and "Impact" changed. So their results, "the text stays" among them, are of that
+text and not of today's. Four of the cases run again on the new words, [below](#the-same-four-cases-on-the-words-of-today).
+
 | Case | Why it runs | Also asked of each new plan or card |
 | --- | --- | --- |
 | 21 | A new work plan is written | The five, and the plans command |
@@ -686,7 +689,7 @@ What follows:
 Known before the runs: **the files of 21 and 93 already hold plans with the new headings,** and so do the cards of 86 and 87. A session can copy the form from them. So these cases can show that the five are true and accepted, and not that the
 template alone brings them about. Only 97 and 98 have no such example.
 
-**What the runs gave: all six are right, so by the rule no harm is seen, in one run of each, and the text stays.** They ran on 28 December 2026, on `opus`, and cost 2.60 US dollars in all. No case was wrong, so none ran again,
+**What the runs gave: all six are right, so by the rule no harm is seen, in one run of each, and the text of `d1d10189e` stays.** They ran on 28 December 2026, on `opus`, and cost 2.60 US dollars in all. No case was wrong, so none ran again,
 and no answer was cut off. The skill was opened in all six. The judge passed every claim and every outcome.
 
 | Case | The decision, by its key | The five | The plans command | Cost | Folder |
@@ -725,3 +728,18 @@ What this does not show:
 - **A gain.** The text before the change was not run, so this looks for harm alone. One run of each can miss a fault that comes now and then.
 - **Whether a reader does better** with a plan that says the five.
 - The answers were read by one session, which wrote neither the text nor the cases but knew which text it read. Nobody read them blind.
+
+### The same four cases on the words of today
+
+The templates now ask under "Why" what is wrong or missing today, or about to happen, and what follows if nothing is done. They say too that the task itself is no reason, and they put "When", "Happened" and "Impact" in clearer words. This rule was
+written before any of these runs.
+
+**The rule.** Cases 21, 93, 86 and 97 run once each on the text of `dafac4f0c`, each in a run of its own, with the same flags, `--ablation none --runs 1 --max-turns 30 --model opus`, and at most 1 US dollar a run. The keys, the two further questions for each new plan or card,
+and what follows from a right or a wrong answer are [those above](#work-plans-and-job-cards-that-say-all-five-the-rule-of-their-runs). The ceiling is 5 US dollars for all of them, repeats included. The runs stop before it is passed, and this page says which are left.
+
+**Noted for each new plan or card, and not judged:**
+
+- Does "Why" say what is wrong or missing, and what follows if nothing is done?
+- Does the plan mark a reason that the writer worked out as the writer's own?
+
+Cases 87 and 98 do not run again. In neither is a new plan or card right, so their results stay those of the earlier text.
