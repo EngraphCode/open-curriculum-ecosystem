@@ -1582,6 +1582,11 @@
             "to": "plan:impact <https://example.org/ways#howSeen>"
           },
           {
+            "ontology": "five-say-other-text.rq",
+            "from": "(plan:howSeen ",
+            "to": "(<https://example.org/ways#howSeen> "
+          },
+          {
             "ontology": "context.jsonld",
             "from": "https://example.org/oce/planning#howSeen",
             "to": "https://example.org/ways#howSeen"
