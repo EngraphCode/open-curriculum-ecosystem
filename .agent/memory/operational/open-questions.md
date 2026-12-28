@@ -27,7 +27,7 @@ fitness_content_role: drainable-buffer
 
 Register of **strategic, genuinely-open architectural / design questions** — the
 kind that name a fork in future direction, have no decisive answer yet (the
-[decision lenses](../../directives/principles.md#decision-lenses--order-of-resolution)
+[decision lenses](../../skills/cognition/reason/references/decision-lenses.md)
 do not resolve them), and are not blocking a current cycle. Each names the
 question, why it shapes future work, why it is not cheaply answerable now, its
 owning artefact, and a status with a resolution trigger. They are surfaced to the

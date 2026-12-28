@@ -14,7 +14,8 @@ Practice Core package.
   2026-12-28 that the lenses move from the principles into a skill, to be opened when there is
   something to decide.
 - **What a receiving repo does.** It looks for the earlier definition in its own testing texts. It may
-  keep the lenses where its agents find them, as long as its start page says to use them first.
+  keep the lenses where its agents find them, as long as a page that every agent reads at its start says to use
+  them first.
 
 ## [open-curriculum-ecosystem] 2026-12-27 — the entry files welcome, and `AGENT.md` is an index by moment
 

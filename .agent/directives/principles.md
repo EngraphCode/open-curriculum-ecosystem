@@ -13,7 +13,7 @@ fitness_rationale: >-
   2026-09-09 at ≈41.9k chars / 760 lines, past the limits; the owner ruled the
   same day that a dedicated curation lane graduates elaborated guidance later and
   that no landing trims substance to fit ("we can always iterate later").
-split_strategy: "This file is the source of truth for all principles. Extract only elaborated guidance to governance docs, never the principles themselves. The principles are operationalised through several mechanisms, including rules, sub-agents, and tooling."
+split_strategy: "This file is the source of truth for all principles. Elaborated guidance goes to governance docs, and ideas that a certain moment calls for go to the skill of that moment (the owner agreed, 2026-12-28). No principle is dropped. The principles are operationalised through several mechanisms, including rules, sub-agents, and tooling."
 ---
 
 # Principles
@@ -24,8 +24,8 @@ All of these principles MUST be followed at all times.
 
 **When a question comes up, or two or more options are open, use the
 [decision lenses](../skills/cognition/reason/references/decision-lenses.md) first,** in the skill
-`reason`. A question reaches the owner only when the lenses leave it open, or when the decision is
-the owner's, for example product or feature scope. That page also holds the decision matrix, and says
+`reason`. A question reaches the owner only when all five lenses, truly tried, leave it open, or when
+the decision is the owner's, for example product or feature scope. That page also holds the decision matrix, and says
 when to explore a concept and when to size the work before you decide. Excellent developer experience,
 excellent agent experience and the highest levels of software engineering excellence are never traded
 away.
@@ -311,12 +311,6 @@ provenance discipline that keeps learning distinct from adapting, and
 keeps the class's whole-life effort saving an empirical hypothesis
 measured through delivered capabilities and their later changes; what
 that measurement reopens is the owner's decision, never a seat's.
-
-**Capability Foundations are built ahead of need, on purpose** (the owner, 2026-12-24): "the
-audience is future agents building innovations quickly and at low cost". So no principle on this
-page that asks who needs a thing today applies inside them. That "there are not consumers for it
-today" is no reason there to refuse a part, or to collapse layers or other separations.
-
 A thin highest-specificity layer is also a detachable one (owner-directed
 2026-08-19): an Oak product surface built as configuration, styling, and
 experience tuning on general machinery can be handed off to a product

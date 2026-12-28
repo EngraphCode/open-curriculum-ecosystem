@@ -39,8 +39,9 @@ and every check the test-expert applies, derives from it.
 2. **Test and product code are co-defined.** You cannot cleanly write
    the test without already understanding the shape of the product
    code; you cannot cleanly write the product code without understanding
-   what observable behaviour is being instantiated. The atomic landing
-   is therefore a TDD *invariant*, not a process step.
+   what observable behaviour is being instantiated. That the two land
+   in one commit is a rule of its own: a TDD *invariant*, not a process
+   step.
 3. **Where a user's result rests on how parts are joined, a unit test is
    not enough to show that value is delivered.** Scales (unit /
    integration / E2E / UI / a11y / visual) are complementary
@@ -82,9 +83,7 @@ slip):
   without a description; the description will arrive after the fact
   (an audit, not a design).
 - A batch of failing tests committed ahead of the product code that
-  greens them. This is the same shape as above, in reverse: the test
-  has been written without a path, and the path will be designed to
-  match.
+  greens them. Every commit ends green.
 
 **Refactoring TDD**: when refactoring does not change public API
 (runtime behaviour unchanged), the RED phase is compiler errors from
@@ -219,9 +218,8 @@ behaviour loses its only proof.
   parallel-cycle sequencing for multi-level deliveries, refactoring
   TDD edge cases) lives in the recipes file and grows over time.
 - **It is not a process checklist.** It is a description of what TDD
-  *is*. The atomic landing invariant has process consequences, but
-  the invariant exists because of the foundational definition, not
-  because process discipline is intrinsically valuable.
+  *is*. The atomic landing invariant is a rule of its own, with process
+  consequences; process discipline is not valuable in itself.
 - **It is not negotiable per session.** Foundational definitions do
   not bend under closure pressure, deadline pressure, or "this case
   is special" reasoning. The first question — *could it be simpler

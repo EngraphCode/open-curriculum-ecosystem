@@ -47,7 +47,8 @@ re-deriving it wrong, as the verify-after-the-fact default.
 
 A test does not verify code. **A test describes a system state, and
 product code is the path that guides the system into that state.**
-Every downstream rule in this PDR derives from this definition.
+Every other rule in this PDR but the atomic landing derives from this
+definition.
 
 **Amended 2026-12-28.** The definition no longer says that a test and its
 product code are one act of design: the owner called that thought "an
@@ -57,13 +58,13 @@ design methodology that forces proper encapsulation and interface design"
 
 ### The atomic-landing invariant
 
-Because test and product code are *co-defined* — neither can be cleanly
-written without understanding the shape of the other — they are one
-landing unit. **Every TDD cycle lands as one commit: the failing test,
+Test and product code are *co-defined*: neither can be cleanly written
+without understanding the shape of the other. That they are one landing
+unit is a rule of its own. **Every TDD cycle lands as one commit: the failing test,
 the product code that greens it, and any refactor, together. Test and
 product code never travel in separate commits.** The atomic landing is a
 TDD *invariant*, not a process convenience: a test that arrives in a
-later commit than its code can only audit it.
+later commit than its code was not there to shape it.
 
 If a cycle cannot be greened in a single landing, the slice is too big:
 decompose into smaller test+code pairs and land each as its own cycle. A
