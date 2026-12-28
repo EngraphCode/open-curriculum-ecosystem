@@ -27,7 +27,7 @@ is installed inside WSL, never in PowerShell.
   [`.claude/settings.json`](../../.claude/settings.json) switches on SonarQube's plugin alone,
   under `enabledPlugins`. The other eight are off: `sentry`, `mcp-server-dev`, `linear`,
   `frontend-design`, `posthog`, `vercel`, `elastic` and `sentry-cli`. Enabling a plugin does not
-  install it: install SonarQube's once, with
+  install it: install SonarQube's once, in the main checkout, with
   `claude plugin install sonarqube@claude-plugins-official --scope local`. To switch one of the
   others on, run `claude plugin install <entry> --scope local` in the main checkout, which records
   the entry in your own `.claude/settings.local.json` and serves its worktrees too; check that
