@@ -232,12 +232,13 @@ documents:
 <!--
 The title, the same as `title` above, letter for letter.
 Under it, one paragraph with no labels, about 80 words. In a vision: what the repository holds, and whom it is for. The vision itself stands under `## The vision`. In any other plan: the change, then how it will be done. Why it matters stands under `## Why`. Write it for somebody who has nothing else open. No section below repeats it.
+Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it.
 -->
 
 ## Why
 
 <!--
-Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`.
+Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, say in the text that it is your own reading.
 Under `## Why`, write why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done.
 -->
 
@@ -258,6 +259,6 @@ The page has the heading `## Who gains`, with an entry for each who gains under 
 ## Impact
 
 <!--
-What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it.
+What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Where nobody told you of a gain and you worked it out yourself, say in the text that it is your own reading.
 Under `## Impact`, write what changes for people, or in the world, once those who gain can do what their `Value` says.
 -->
