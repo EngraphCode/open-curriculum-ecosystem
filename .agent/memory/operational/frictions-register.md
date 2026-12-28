@@ -1510,7 +1510,7 @@ commit SHA and the closing plan reference.
   `as const` tuple for the concept list, and calling `scanLinesForRegex` directly instead of
   the empty-prior trick.
 - **Target surface**: `agent-tools/src/collaboration-state/comms-concept-gate.ts` + its tests.
-- **Status**: open.
+- **Status**: closed 2026-12-28: the message check that both points are about is removed.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-130 — no mechanical merge-ready check exists; "checks green" gets declared as "merge-ready" despite the loaded rule
@@ -3910,8 +3910,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 ### F-241 — a machine-local path written into a channel file blocks another seat's commit (2026-09-25)
 
 - **Source**: seats' comms events of 2026-09-25 (OCE, 11:23Z and 15:24Z) and 2026-09-26.
-- **Surface**: tracked ARC channel files; `validate-no-machine-local-paths` (OCE's pre-commit hook);
-  the comms concept gate's path-scoped `machine-local-path` concept (`comms-concept-gate.ts`).
+- **Surface**: tracked ARC channel files; `validate-no-machine-local-paths` (OCE's pre-commit hook).
 - **Observed**: temporary-directory prefixes written into a pairing channel by two seats sat in
   the tracked file until another seat's commit and coordination-branch push were refused by the
   validator; two commit tries failed before the prefixes were replaced by a placeholder (twice
@@ -3919,8 +3918,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   `important-state-not-in-temp-files` that day). By the source's read, the concept gate checks
   comms events only.
 - **Expected**: the writer meets the refusal when the channel is written.
-- **Candidate cure**: extend the concept gate's `machine-local-path` concept, or a write hook, to
-  ARC channel appends.
+- **Candidate cure**: a write hook that reads ARC channel appends.
 - **Target surface**: agent-tools CLI (`collaboration-state`); hooks.
 - **Status**: open; two instances, one day.
 - **Owner direction status**: standing; the no-machine-local-paths principle is the owner's
