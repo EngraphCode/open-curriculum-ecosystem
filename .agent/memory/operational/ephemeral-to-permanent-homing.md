@@ -56,7 +56,7 @@ of these:
 | **Strategic, genuinely-open** architectural / design question (lenses do not resolve it; not blocking) | `.agent/memory/operational/open-questions.md` (flow-control register — answered/withdrawn entries are removed, the answer lives in its home) |
 | **Future work** / a build to do later (including trigger-gated "do X when Y") | a plan, by the skill `plan`, or it is not done, with the reason — NOT pending-graduations, and no list of later |
 | **Operational "what next" / where-are-we** | `.agent/memory/operational/repo-continuity.md` (Next Safe Steps) or the owning thread record — NOT open-questions |
-| **A decision met in the work** | made as `.agent/directives/principles.md` §Decision Lenses says and recorded as made in the owning plan or thread record; what that section reserves for the owner is asked at the moment it gates the work, and the answer is recorded in the same place |
+| **A decision met in the work** | made as the decision lenses of the skill `reason` say and recorded as made in the owning plan or thread record; what that page reserves for the owner is asked at the moment it gates the work, and the answer is recorded in the same place |
 | **Proposal / feasibility finding** (a design awaiting owner GO) | `.agent/reports/` or `.agent/research/`, which becomes a plan once the owner has agreed to it |
 | **Tooling / ergonomics gap** | the frictions register (`.agent/memory/operational/frictions-register.md`)     |
 | Repo-wide principles                                           | `.agent/directives/principles.md`                                               |

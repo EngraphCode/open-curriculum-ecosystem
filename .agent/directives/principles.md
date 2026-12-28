@@ -27,7 +27,9 @@ All of these principles MUST be followed at all times. No exceptions are allowed
 [decision lenses](../skills/cognition/reason/references/decision-lenses.md) first,** in the skill
 `reason`. A question reaches the owner only when all five lenses, truly tried, leave it open, or when
 the decision is the owner's, for example product or feature scope. That page also holds the decision matrix, and says
-when to explore a concept and when to size the work before you decide. Excellent developer experience,
+when to size the work before you decide. When work begins as raw observations, a recurring phenomenon
+or an unshaped ask, or an early list of options may hide the real question, open that page too: it
+says how to explore before you choose. Excellent developer experience,
 excellent agent experience and the highest levels of software engineering excellence are never traded
 away.
 

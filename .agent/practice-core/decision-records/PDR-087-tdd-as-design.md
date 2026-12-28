@@ -62,7 +62,8 @@ Test and product code are *co-defined*: neither can be cleanly written
 without understanding the shape of the other. That they are one landing
 unit is a rule of its own. **Every TDD cycle lands as one commit: the failing test,
 the product code that greens it, and any refactor, together. Test and
-product code never travel in separate commits.** The atomic landing is a
+product code never travel in separate commits.** Writing them separately,
+in either order, is a category error. The atomic landing is a
 TDD *invariant*, not a process convenience: a test that arrives in a
 later commit than its code was not there to shape it.
 

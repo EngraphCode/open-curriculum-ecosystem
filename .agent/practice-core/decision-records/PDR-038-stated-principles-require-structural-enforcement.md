@@ -260,6 +260,9 @@ bridged via the practice-index Rules section.
 
 ## Amendment Log
 
+- **2026-12-28**: a new rule file is no longer an example of a candidate
+  surface, and the decision lenses are named in the skill `reason`, where
+  they now stand.
 - **2026-12-25**: a pending candidate waits for a clear answer from the
   decision lenses or for the owner's direction, never for a count alone,
   to agree with the `one-instance-is-an-observation` rule.

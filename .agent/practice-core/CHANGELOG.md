@@ -9,7 +9,9 @@ Practice Core package.
 - **The change.** PDR-087: the definition drops "two halves of one act of design", and gives the
   owner's words: "test driven development is a design methodology that forces proper encapsulation and
   interface design". That a test and its product code land in one commit stands. PDR-038 names the
-  skill `reason` as the place of the Decision Lenses.
+  skill `reason` as the place of the Decision Lenses, and no longer gives a new rule file as an
+  example of a candidate surface. PDR-011 names a change to a skill, or a new check, where it named a
+  new rule.
 - **Why.** The owner called the earlier thought "an oversimplification" on 2026-12-26. They agreed on
   2026-12-28 that the lenses move from the principles into a skill, to be opened when there is
   something to decide.

@@ -23,7 +23,8 @@ sits below `principles.md` for any question about repository-wide rules.
 > product code is the path that **guides the system into that state**.
 > "test driven development is a design methodology that forces proper
 > encapsulation and interface design" (the owner, 2026-12-26). A test and
-> its product code land in one commit.
+> its product code land in one commit. Writing them separately, in either
+> order, is a category error.
 
 This is the load-bearing definition. The atomic landing is a rule of its
 own; every other rule in this directive, and every check the test-expert

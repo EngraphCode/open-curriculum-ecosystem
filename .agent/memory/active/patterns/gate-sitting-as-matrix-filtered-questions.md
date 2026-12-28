@@ -22,8 +22,8 @@ barrier:
 When a gate sitting or decision packet reaches the owner:
 
 1. **Run every question through the Decision Lenses**
-   (`principles.md` §Decision Lenses) and the corpus of prior owner rulings
-   first.
+   (the decision lenses of the skill `reason`) and the corpus of prior owner
+   rulings first.
 2. **Record what they decisively resolve** as resolved, with the lens or
    ruling cited — these are presented as verdicts, not questions
    (`start-right`, its page on putting a question).
