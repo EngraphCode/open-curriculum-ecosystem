@@ -1017,7 +1017,7 @@ plan:recognises a owl:DatatypeProperty ;
   skos:definition "What the agent has to recognise in the step, and that no program could. Give one made-up example of each mark that a thing can get, close to the border and not among the things, so that two runners mark the border alike."@en ;
   rdfs:domain plan:Step ;
   rdfs:range xsd:string ;
-  skos:example "A sentence that speaks of tests, in whatever words." .
+  skos:example "A message that reports a fault in a bicycle, in whatever words. 'The lamp goes out when I brake' is marked fault. 'I wish the lamp were brighter' is marked no fault, since the lamp works as it was made." .
 
 plan:atMost a owl:DatatypeProperty ;
   dcterms:identifier "01a2b2b3-e13f-7609-8b64-0c9c5382000d" ;

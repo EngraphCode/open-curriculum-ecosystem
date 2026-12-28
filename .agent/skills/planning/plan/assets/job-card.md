@@ -65,7 +65,7 @@ steps:
     action:
     # What the agent has to recognise in the step, and that no program could. Give one made-up example of each mark that a thing can get, close to the border and not among the things, so that two runners mark the border alike.
     # A step has one `recognises` at most: what the agent has to recognise, and no program could.
-    # Such as `A sentence that speaks of tests, in whatever words.`.
+    # Such as `A message that reports a fault in a bicycle, in whatever words. 'The lamp goes out when I brake' is marked fault. 'I wish the lamp were brighter' is marked no fault, since the lamp works as it was made.`.
     recognises:
     # The greatest number of things that the agent goes through in the step that recognises something, chosen by whoever writes the card. Where there are more, the run stops before one is judged.
     # The step with `recognises` has one `at_most`, a whole number from 1, without quotes: the greatest number of things that it goes through. No other step has it. Count the things before you choose it. Choose a number well above the count, since it is there to stop a run that meets far more than was planned for, and not to test the count.
