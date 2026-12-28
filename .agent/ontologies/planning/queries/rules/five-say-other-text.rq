@@ -16,7 +16,7 @@ WHERE {
     (plan:outcome "`Outcome`" "the one thing that the plan bets on")
     (plan:intent "`Intent`" "what will be there when the delivery is done")
     (plan:job "`Job`" "what is to be done")
-    (plan:summary "the paragraph under the title" "what the change is, and how it will be done")
+    (plan:summary "the paragraph under the title" "what the plan is, for a reader who has nothing else open")
   }
   ?subject ?beside ?other .
   { ?subject plan:why ?text . BIND(plan:why AS ?part) }

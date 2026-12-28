@@ -116,7 +116,7 @@ agreed:
 
 <!--
 The title, the same as \`title\` above, letter for letter.
-Under it, one paragraph with no labels, about 80 words: the change, then how it will be done. Why it matters stands under \`## Why\`. Write it for somebody who has nothing else open. No section below repeats it.
+Under it, one paragraph with no labels, about 80 words. In a vision: what the repository holds, and whom it is for. The vision itself stands under \`## The vision\`. In any other plan: the change, then how it will be done. Why it matters stands under \`## Why\`. Write it for somebody who has nothing else open. No section below repeats it.
 -->
 
 ## Why grow it

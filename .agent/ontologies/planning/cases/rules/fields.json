@@ -2402,7 +2402,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says the same as the paragraph under the title. There stands what the change is, and how it will be done, and that is not what `Why` is for. Say in `Why` what it alone answers."
+            "example/delivery-plans/book.md": "`Why` says the same as the paragraph under the title. There stands what the plan is, for a reader who has nothing else open, and that is not what `Why` is for. Say in `Why` what it alone answers."
           }
         },
         {
@@ -2417,7 +2417,7 @@
             }
           ],
           "says": {
-            "example/work-plans/list.md": "`Why` says the same as the paragraph under the title. There stands what the change is, and how it will be done, and that is not what `Why` is for. Say in `Why` what it alone answers."
+            "example/work-plans/list.md": "`Why` says the same as the paragraph under the title. There stands what the plan is, for a reader who has nothing else open, and that is not what `Why` is for. Say in `Why` what it alone answers."
           }
         },
         {
@@ -2432,7 +2432,7 @@
             }
           ],
           "says": {
-            "example/job-cards/which-names.md": "`Why` says the same as the paragraph under the title. There stands what the change is, and how it will be done, and that is not what `Why` is for. Say in `Why` what it alone answers."
+            "example/job-cards/which-names.md": "`Why` says the same as the paragraph under the title. There stands what the plan is, for a reader who has nothing else open, and that is not what `Why` is for. Say in `Why` what it alone answers."
           }
         },
         {

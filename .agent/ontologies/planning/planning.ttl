@@ -1139,7 +1139,7 @@ plan:impact a owl:DatatypeProperty ;
 plan:summary a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9f-7f10-940d-fc6ff55f2df1" ;
   rdfs:label "summary"@en ;
-  skos:definition "The text of the page between its title and its first section: the change, and how it will be done. Why it matters stands under `Why`."@en ;
+  skos:definition "The text of the page between its title and its first section. In a vision: what the repository holds, and whom it is for. The vision itself stands under `The vision`. In any other plan: the change, and how it will be done. Why it matters stands under `Why`."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:string .
 

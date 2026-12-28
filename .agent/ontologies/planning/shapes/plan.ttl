@@ -29,7 +29,7 @@ rule:plan-summary a sh:PropertyShape ;
   sh:targetClass plan:Plan ;
   sh:path plan:summary ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
   sh:severity sh:Violation ;
-  sh:message "Under the title, and above the first `##`, stands a paragraph that says what the plan is, to a reader who has nothing else open: the change, and how it will be done. Why it matters stands under `## Why`." .
+  sh:message "Under the title, and above the first `##`, stands a paragraph that says what the plan is, to a reader who has nothing else open. In a vision: what the repository holds, and whom it is for. The vision itself stands under `## The vision`. In any other plan: the change, and how it will be done. Why it matters stands under `## Why`." .
 
 rule:plan-why a sh:NodeShape ;
   dcterms:identifier "01a2b83a-2797-770a-8dfa-7356ce8d7305" ;
