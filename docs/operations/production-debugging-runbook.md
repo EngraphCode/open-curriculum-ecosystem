@@ -90,7 +90,8 @@ reading this file. jq stops at the first line that is no JSON; to skip such line
 with `jq -R 'fromjson? | select(...)'`.
 
 These filters expect one logger JSON object per line. The form of a hosting provider's export has not
-been proved.
+been proved. A level that `LOG_LEVEL` drops is never written: at `LOG_LEVEL=ERROR` a search for slow
+requests finds nothing, even if requests are slow.
 
 ### Bootstrap Diagnostics
 
