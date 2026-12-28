@@ -2393,14 +2393,47 @@
         ],
         [
           {
-            "copy": "example/delivery-plans/book.md",
-            "to": "example/delivery-plans/more.md",
-            "title": "One more book"
+            "in": "example/delivery-plans/shelf.md",
+            "from": "## Why\n\nThe tools lie in four sheds, and two of them were lost last year.\n\n",
+            "to": ""
           },
           {
-            "in": "example/delivery-plans/more.md",
-            "from": "place: 2\n",
-            "to": "place: 3\n"
+            "in": "example/delivery-plans/shelf.md",
+            "from": "- **A neighbour with one evening free**\n  - **When:** They want to mend a chair, and do not know who has a saw.\n  - **Value:** Find the saw in one place, and take it home.\n  - **Happened:** In May, one neighbour asked at five doors for a saw.\n\n## Impact\n\nNeighbours borrow what they need once, and fewer tools are bought twice.\n",
+            "to": "- A household can borrow a tool.\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "One thing that",
+            "to": "Something that"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/ladder.md",
+            "from": "## Why\n\nThe only ladder stands in a shed, and one house has the key.\n\n",
+            "to": ""
+          },
+          {
+            "in": "example/delivery-plans/ladder.md",
+            "from": "- **A household with a full gutter**\n  - **When:** It rains, and the house with the key is empty.\n  - **Value:** Take the ladder with no key.\n  - **Happened:** Two gutters ran over in March while the ladder was locked in.\n\n## Impact\n\nSmall repairs are done on the day, before they become large ones.\n",
+            "to": "- A household can take the ladder.\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/ladder.md",
+            "from": "A ladder that any",
+            "to": "One ladder that any"
           }
         ],
         [
