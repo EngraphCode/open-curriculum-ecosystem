@@ -349,7 +349,10 @@
             {
               "mainHeldThis": true
             }
-          ]
+          ],
+          "says": {
+            "example/initiatives/borrowing.md": "Put the change that is wanted under `## Impact`, and take out the heading `## The change wanted`, if it is there. Only an initiative that the main branch has in the older form, with neither `## Why` nor `## Impact`, keeps that heading, with the change under it."
+          }
         },
         {
           "at": [
@@ -502,7 +505,10 @@
             {
               "mainHeldThis": true
             }
-          ]
+          ],
+          "says": {
+            "example/initiatives/borrowing.md": "Give the people for whom it is wanted an entry each under `## Who gains`, and take out the heading `## For whom`, if it is there. Only an initiative that the main branch has in the older form, with neither `## Why` nor `## Impact`, keeps that heading, with the people under it."
+          }
         },
         {
           "at": [

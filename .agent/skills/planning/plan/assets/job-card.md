@@ -142,7 +142,7 @@ documents:
 
 <!--
 The title, the same as `title` above, letter for letter.
-Under it, one paragraph with no labels, about 80 words. In a vision: what the repository holds, and whom it is for. The vision itself stands under `## The vision`. In any other plan: the change, then how it will be done. Why it matters stands under `## Why`. Write it for somebody who has nothing else open. No section below repeats it.
+Under it, one paragraph with no labels, about 80 words: the change, then how it will be done. Why it matters stands under `## Why`. Write it for somebody who has nothing else open. No section below repeats it.
 Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it.
 -->
 

@@ -116,7 +116,7 @@ agreed:
 
 <!--
 The title, the same as \`title\` above, letter for letter.
-Under it, one paragraph with no labels, about 80 words. In a vision: what the repository holds, and whom it is for. The vision itself stands under \`## The vision\`. In any other plan: the change, then how it will be done. Why it matters stands under \`## Why\`. Write it for somebody who has nothing else open. No section below repeats it.
+Under it, one paragraph with no labels, about 80 words: the change, then how it will be done. Why it matters stands under \`## Why\`. Write it for somebody who has nothing else open. No section below repeats it.
 Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins \`Open, for the owner:\`, or says who else answers it.
 -->
 
@@ -146,6 +146,16 @@ const BARE: TierEntries = {
 describe('the text of a template', () => {
   it('has every field with its words above it, then the opening, and then every heading', () => {
     expect(renderTemplate(GARDEN)).toBe(GARDEN_TEXT);
+  });
+
+  it('says of the opening paragraph only what holds for its own level', () => {
+    const vision = renderTemplate({ ...BARE, type: 'Vision' });
+    const other = renderTemplate(BARE);
+
+    expect(vision).toContain('about 80 words: what the repository holds, and whom it is for.');
+    expect(vision).not.toContain('the change, then how it will be done');
+    expect(other).toContain('about 80 words: the change, then how it will be done.');
+    expect(other).not.toContain('what the repository holds');
   });
 
   it('has no line for a note that the tier does not have', () => {

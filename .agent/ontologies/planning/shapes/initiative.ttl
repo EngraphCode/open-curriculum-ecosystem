@@ -69,7 +69,7 @@ rule:initiative-section-the-change-wanted a sh:NodeShape ;
     [ sh:or ( [ sh:path plan:why ; sh:minCount 1 ] [ sh:path plan:impact ; sh:minCount 1 ] ) ; sh:property [ sh:path plan:theChangeWanted ; sh:maxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "Put the change that is wanted under `## Impact`, and take out the heading `## The change wanted`. Only an initiative that the main branch has in the older form, with neither `## Why` nor `## Impact`, keeps that heading, with the change under it." .
+  sh:message "Put the change that is wanted under `## Impact`, and take out the heading `## The change wanted`, if it is there. Only an initiative that the main branch has in the older form, with neither `## Why` nor `## Impact`, keeps that heading, with the change under it." .
 
 rule:initiative-section-for-whom a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa56-7e6d-8faa-7f5a1658dd6d" ;
@@ -80,7 +80,7 @@ rule:initiative-section-for-whom a sh:NodeShape ;
     [ sh:or ( [ sh:path plan:why ; sh:minCount 1 ] [ sh:path plan:impact ; sh:minCount 1 ] ) ; sh:property [ sh:path plan:forWhom ; sh:maxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "Give the people for whom it is wanted an entry each under `## Who gains`, and take out the heading `## For whom`. Only an initiative that the main branch has in the older form, with neither `## Why` nor `## Impact`, keeps that heading, with the people under it." .
+  sh:message "Give the people for whom it is wanted an entry each under `## Who gains`, and take out the heading `## For whom`, if it is there. Only an initiative that the main branch has in the older form, with neither `## Why` nor `## Impact`, keeps that heading, with the people under it." .
 
 rule:initiative-section-how-it-would-be-seen a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa56-7e08-a48f-b4bb2abe23d2" ;

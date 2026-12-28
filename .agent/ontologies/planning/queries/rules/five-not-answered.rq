@@ -1,5 +1,5 @@
 # Compares each of the five, and what is said beside them of whether it happened, with words that answer nothing: a short list, the words of the form that the messages of the shapes print, and the definitions that the template prints.
-# The words of the form are read from the messages themselves, so a new wording there is held at once. Where a message on a heading goes on with "Say", what follows that is held too, by itself and with the sentence before it. A message that holds none of them is compared whole, and no answer is that. A definition is held whole, by its first sentence, and without its last one, which opens with "Where nobody told you". Only letters and digits count, and a capital is the same as a small letter.
+# The words of the form are read from the messages themselves, so a new wording there is held at once. Where a message on a heading goes on with "Say", what follows that is held too, by itself, with its word "Say", and with the sentence before it. The first sentence is held with its word "write" too. A message that holds none of them is compared whole, and no answer is that. A definition is held whole, by its first sentence, and without its last one, which opens with "Where nobody told you". Only letters and digits count, and a capital is the same as a small letter.
 # A text is refused when each of its words is on the list, so signs beside them change nothing. One other word lets it pass, and a number is one: "14 pending → 0 pending" is an answer.
 # It is a comparison of whole texts. A short answer passes, and whether an answer is a good one is for a person to judge.
 PREFIX plan: <https://example.org/oce/planning#>
@@ -39,7 +39,13 @@ WHERE {
     BIND(REPLACE(?form, "^Under `## [^`]+`, write ([^.]+)\\..*$", "$1") AS ?words)
   } UNION {
     ?shape sh:message ?form .
+    BIND(REPLACE(?form, "^Under `## [^`]+`, (write [^.]+)\\..*$", "$1") AS ?words)
+  } UNION {
+    ?shape sh:message ?form .
     BIND(REPLACE(?form, "^Under `## [^`]+`, write [^.]+\\. Say ([^.]+)\\..*$", "$1") AS ?words)
+  } UNION {
+    ?shape sh:message ?form .
+    BIND(REPLACE(?form, "^Under `## [^`]+`, write [^.]+\\. (Say [^.]+)\\..*$", "$1") AS ?words)
   } UNION {
     ?shape sh:message ?form .
     BIND(REPLACE(?form, "^Under `## [^`]+`, write (.+)$", "$1") AS ?words)

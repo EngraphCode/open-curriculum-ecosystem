@@ -4,7 +4,7 @@
  * Every value is left empty, since the loader refuses an empty value and names its line, where a
  * sample would pass and stay. What an author is told of a field or a section is the ontology's: words
  * that do not make it clear are mended there, and never here. The words of the opening are here, since
- * they are the same for every tier.
+ * they are the same for every tier but a vision, whose first paragraph says something else.
  *
  * @packageDocumentation
  */
@@ -18,14 +18,21 @@ const HEAD = [
   'Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.',
   'Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.',
 ];
+/** What the first paragraph of a vision holds, by what an author writes as its `type`. */
+const VISION = 'Vision';
+const SUMMARY_OF_VISION =
+  'what the repository holds, and whom it is for. The vision itself stands under `## The vision`.';
+const SUMMARY_OF_OTHERS =
+  'the change, then how it will be done. Why it matters stands under `## Why`.';
+
 /** The title and the summary. The heading is left empty, so a template that nobody filled in is refused. */
-const OPENING = [
+const opening = (type: string): readonly string[] => [
   '',
   '#',
   '',
   '<!--',
   'The title, the same as `title` above, letter for letter.',
-  'Under it, one paragraph with no labels, about 80 words. In a vision: what the repository holds, and whom it is for. The vision itself stands under `## The vision`. In any other plan: the change, then how it will be done. Why it matters stands under `## Why`. Write it for somebody who has nothing else open. No section below repeats it.',
+  `Under it, one paragraph with no labels, about 80 words: ${type === VISION ? SUMMARY_OF_VISION : SUMMARY_OF_OTHERS} Write it for somebody who has nothing else open. No section below repeats it.`,
   'Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it.',
   '-->',
 ];
@@ -97,7 +104,7 @@ export function renderTemplate({ type, note, fields, headings }: TierEntries): s
     `type: ${type}`,
     ...fields.flatMap(fieldLines),
     '---',
-    ...OPENING,
+    ...opening(type),
     ...headings.flatMap(headingLines),
   ];
   return `${lines.join('\n')}\n`;
