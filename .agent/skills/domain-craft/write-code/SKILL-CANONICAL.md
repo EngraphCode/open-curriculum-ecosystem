@@ -109,8 +109,9 @@ values. Read files, settings, the network and the clock at the edge, and pass in
    - A test gives the same result, count and assertions on every machine, alone and in any order.
 8. **Lint the files that you change, by name, after each real edit,** while the cause is still in front of you. Where one
    has an old lint override, mend its cause. If the override covers a folder, first narrow it to the file.
-   - At a size limit, divide by responsibility: [`references/design.md`](references/design.md), "A limit on size is
-     reached". Never cut comments or documentation to get under it.
+   - Split a file that exceeds 250 lines, and a function that exceeds 50, by responsibility. A wider limit in a
+     workspace's settings is a fault to mend, and no permission: [`references/design.md`](references/design.md), "A limit
+     on size is reached", which has the tighter limits too. Never cut comments or documentation to get under one.
 
 ## Done When
 

@@ -17,8 +17,8 @@ Read every return before you use any.
   checkpoint records and in the brief of the `built` or `impact` review already due, which judges it. One
   that changes an outcome, a proof or a ruling is sent back, or goes up by `roles.md` §Routing. None
   stands because it is declared.
-- **Read an agent's diff, and its sources, before you rely on it.** Nothing is called done until the
-  thing itself is read back.
+- **Critically assess every result AND its cited sources first-hand,** an agent's diff and a workflow's
+  report included, before you rely on it. Nothing is called done until the thing itself is read back.
 
 ## A review of work
 

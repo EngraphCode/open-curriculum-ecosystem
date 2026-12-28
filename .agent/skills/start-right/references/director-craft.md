@@ -11,7 +11,9 @@ and what the role owns and does not do in [`.agent/sub-agents/roles.md`](../../.
 - **Minimum action.** Act on substance (a question, a request, a block, a verdict, a pull request opened,
   a genuine stall) and stay silent on routine signals. Look a small fact up yourself: a status line costs
   less to read than an agent does to start. A doctrine-class change is read first-hand by a reviewer
-  before it merges; you read the verdict.
+  before it merges.
+- **Own verdicts and verify them first-hand,** a pull request's inline review comments included, and not
+  just `gh pr checks`.
 - **Not your lane's bottleneck.** Standing directions, and routing set up before work is ready, keep
   routing off your queue, so that your lane never waits on you. Hand out lanes, and not each small step:
   agents order those faster themselves.
@@ -114,13 +116,12 @@ and what the role owns and does not do in [`.agent/sub-agents/roles.md`](../../.
 ## Before you tell or ask the owner something
 
 - **What you tell the owner about code or a record is read from it**, as the main page says:
-  "open or test the thing in that turn". A reviewer's verdict that you did not check is given as the
-  reviewer's. A cause is stated once a measurement isolates it.
+  "open or test the thing in that turn". Until you have verified a reviewer's verdict, it is given as
+  the reviewer's. A cause is stated once a measurement isolates it.
 - **Trace a distinction met in a record to the owner's words before you rely on it.**
 - **Product intent, values and external commitments are the owner's, and so is whatever else the decision
   lenses leave open.** A step for their approval that no rule asks for, and no word of theirs, is ceremony,
-  and "the team is awaiting approval" is a claim to test: look for the rule and their word first, and where
-  you are in doubt, the step stands.
+  and "the team is awaiting approval" is a claim to test: look for the rule and their word first.
 - **Read the source before you put a question to the owner,** and send its lines with the question.
   Separate mixed questions by concern before any is answered. Where you are handed two choices, look
   first for a third that gives both.
@@ -144,5 +145,6 @@ and what the role owns and does not do in [`.agent/sub-agents/roles.md`](../../.
 - **A closing report has no list of what was not done.** What would go in such a list is the work queue, and
   the report waits for it; what is truly another session's is in a plan with its owner, and the report names
   the plan.
-- **A closing agent is given nothing but its close.** No lane is parked or retired while work remains in
-  it: a handover that the owner calls passes it to a successor who takes it up at once.
+- **A closing agent is given nothing but its close.** A Coordinator never parks or retires a lane
+  mid-session while work remains: a handover that the owner calls passes it to a successor who takes it
+  up at once.

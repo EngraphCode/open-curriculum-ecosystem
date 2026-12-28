@@ -5,9 +5,10 @@ your first brief. It holds for any session that starts an agent.
 
 ## Who gets it
 
-First check the live claims and the open pull requests. Read an agent's state just before you send them
-more work, and send none to one that was told to close or whose context is high, but to a fresh one:
-starting such a session again does not refresh it.
+First check the live claims and the open pull requests. Before you send an agent more work, verify its
+current state right then, by its claim's freshness (`claims active-agents`, in `coordinator-seat.md`),
+not the state from minutes prior. Send none to one that was told to close or whose context is high, but
+to a fresh one: starting such a session again does not refresh it.
 
 - `implementer`: volume work, such as long reading, mending files and records not yours, commits,
   pushes, pull requests and gates.
@@ -66,4 +67,6 @@ owed (`nobody-can-answer.md` and `sweeps-when-unreviewed.md` in
 ## The checks it owes
 
 A check is a second pair of eyes for the person who did the work. `roles.md` §Coordinator, **Checks**,
-lists what a job and a delivery plan owe: go down it at each of its moments.
+lists what a job and a delivery plan owe: go down it at each of its moments. A job that a later one
+builds on is reviewed before that one starts, and high-risk work keeps its specialist review, in a
+delivery plan or not.

@@ -111,9 +111,10 @@ and give each part a clear way in. Out of a long function take the choice betwee
 the loops that build up a result, each as a small, pure function with one responsibility and a name. `??` and `?.` count as
 branches too.
 
-The usual limits are 250 lines in a file, 50 in a function and a complexity of 8. In `packages/foundations/` they are 100, 25
-and 4, for tests too, and comments and blank lines count. The workspace's `eslint.config.ts` says what holds there; a wider
-limit in it is no model for new code. Never cut comments or documentation to get under a limit.
+Split a file that exceeds 250 lines, and a function that exceeds 50. The usual limit on complexity is 8. In
+`packages/foundations/` the three are 100, 25 and 4, for tests too, and comments and blank lines count. They bind in every
+workspace, wherever the lint happens to be wired: a wider limit in a workspace's `eslint.config.ts` is a fault to mend, and
+no permission. Never cut comments or documentation to get under a limit.
 
 ## Nothing dead stays
 
