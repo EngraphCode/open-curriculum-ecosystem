@@ -21,6 +21,10 @@ how-do-I-direct-the-work guide is
 - **Pull requests and tickets** — the work's outward projection: PRs
   carry the change and its review; Linear tickets carry schedule state
   and point at repository knowledge, never replace it.
+- **Claude Code plugins** — the project settings switch on SonarQube's alone.
+  The others come back when needed: `frontend-design` with work on the
+  frontend, `elastic` when a search service is built, and the rest when work
+  needs information from a live service.
 
 ## The feedback loops that answer your changes
 
