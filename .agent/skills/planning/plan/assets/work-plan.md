@@ -132,7 +132,7 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
-        # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
+        # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one. On a job card each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`.
         # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`. On a job card each proof has one, and needs no `runs`.
         # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
         command:

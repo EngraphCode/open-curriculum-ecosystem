@@ -1038,7 +1038,7 @@ plan:script a owl:DatatypeProperty ;
 plan:command a owl:DatatypeProperty ;
   dcterms:identifier "01a2b2c5-d84f-7fbd-8a07-4bebcde8f728" ;
   rdfs:label "command"@en ;
-  skos:definition "The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one."@en ;
+  skos:definition "The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one. On a job card each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Step plan:Proof ) ] ;
   rdfs:range xsd:string ;
   skos:example "node scripts/count-pairs.mjs notes/pairs.md" .
