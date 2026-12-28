@@ -25,8 +25,9 @@ sits below `principles.md` for any question about repository-wide rules.
 > encapsulation and interface design" (the owner, 2026-12-26). A test and
 > its product code land in one commit.
 
-This is the load-bearing definition. Every other rule in this directive,
-and every check the test-expert applies, derives from it.
+This is the load-bearing definition. The atomic landing is a rule of its
+own; every other rule in this directive, and every check the test-expert
+applies, derives from the definition.
 
 ## Three Corollaries
 
