@@ -13,7 +13,7 @@ last_reviewed: 2026-09-08
 This file is an index of architectural decisions made during the development of this repository. The wider system that governs how these decisions are authored, propagated, and reviewed is **the Practice** — see [Practice Core](../../../.agent/practice-core/index.md) for the portable definition and [Practice Index](../../../.agent/practice-index.md) for this repository's local bridge.
 
 Current framing: the ADR corpus supports the repository goal of making Oak's
-openly licenced, fully sequenced and resourced curriculum reusable through
+openly licensed, fully sequenced and resourced curriculum reusable through
 generated SDKs, MCP and MCP Apps, the OpenAPI-to-MCP pipeline, hybrid semantic
 search, knowledge graphs, and the reusable agentic-first Practice.
 

@@ -201,9 +201,10 @@ export const TOKEN_SCOPES = {
   },
 
   /**
-   * The bot's work on issues: opening, labelling and closing one. GitHub's
-   * permission list, read 2026-12-27, names `issues: write` for each. Named
-   * for the whole span: the permission also edits and comments.
+   * The bot's work on issues: opening, commenting on, labelling and closing
+   * one. GitHub's permission list names `issues: write` for each (read
+   * 2026-12-27, and for commenting 2026-12-28). Named for the whole span: the
+   * permission also edits.
    */
   'issue-work': {
     issues: 'write',

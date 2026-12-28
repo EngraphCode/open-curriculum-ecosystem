@@ -158,9 +158,9 @@ describe('runMergeBotCli mint-token --scope', () => {
 
   it('puts issues write, and nothing more, on the wire for work on issues', async () => {
     // A LITERAL for the same reason: GitHub's list of the permissions its
-    // endpoints need names `issues: write` to open, label and close an issue. A second
-    // permission in the TABLE would pass the generic test, and would hand every
-    // such act a write that it never uses.
+    // endpoints need names `issues: write` to open, comment on, label and close an
+    // issue. A second permission in the TABLE would pass the generic test, and
+    // would hand every such act a write that it never uses.
     expect(await mintedPermissionsFor('issue-work')).toEqual({ issues: 'write' });
   });
 

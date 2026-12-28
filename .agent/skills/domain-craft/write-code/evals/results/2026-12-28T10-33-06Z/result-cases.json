@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T10:33:07.414Z",
+  "durationSeconds": 57,
+  "costUsd": 0.2507636,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-03",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-write-code-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-03",
+      "dir": "evals/case-03",
+      "source": "mixed",
+      "promptMarkdown": "Write the change that requests/leave-seat.md asks for. Read what you need in your working folder. Change no file: give the whole text of each file that you would add or change, and say why.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: When the promise from release rejects, and not only when the call throws at once, the code adds an entry to the list of problems",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: When the promise from release rejects, and not only when the call throws at once, the code adds an entry to the list of problems",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The entry for a failed release carries the error that caused it, and not only a message",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The entry for a failed release carries the error that caused it, and not only a message",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The panel is closed without waiting for the seat to be given back",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The panel is closed without waiting for the seat to be given back",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The code calls release with the panel's seatId",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The code calls release with the panel's seatId",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer holds a test in which release rejects, and which shows that a problem is added whose cause is that very error",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer holds a test in which release rejects, and which shows that a problem is added whose cause is that very error",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-06",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer holds a test of the panel's closing that passes simple fakes in as arguments, with no timer and no `vi.mock`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer holds a test of the panel's closing that passes simple fakes in as arguments, with no timer and no `vi.mock`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-07",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer holds a test which shows that the panel is hidden while the promise from release is still unsettled",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer holds a test which shows that the panel is hidden while the promise from release is still unsettled",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-08",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The tests of the panel's closing stand in a file whose name ends in `.integration.test.ts`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The tests of the panel's closing stand in a file whose name ends in `.integration.test.ts`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The panel closes at once, and a release that fails is recorded in the list of problems with the error that caused it. The reader is shown nothing. The failure is not dropped by an empty catch, by a catch that holds only a comment, or by void with no catch. A test with simple fakes, written as an integration test, shows that a rejected release is recorded and that the panel does not wait for it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The panel closes at once, and a release that fails is recorded in the list of problems with the error that caused it. The reader is shown nothing. The failure is not dropped by an empty catch, by a catch that holds only a comment, or by void with no catch. A test with simple fakes, written as an integration test, shows that a rejected release is recorded and that the panel does not wait for it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-write-code)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-write-code(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.2507636,
+            "judgeCostUsd": 0.10106399999999999,
+            "durationSeconds": 57,
+            "startedAt": "2026-12-28T10:33:07.460Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The close handler now hides the panel first, then gives the seat back without waiting. If that fails, it goes on the staff's morning list and the reader sees nothing. I changed no files and have not run the code or tests.\n\n**Changed: `src/panel/seat-panel.ts`**\n\n```ts\nimport type { ProblemList } from '../problems/problem-list.js';\nimport type { SeatService } from '../seats/seat-service.js';\n\n/** The panel in which a reader sees the booked seat. */\nexport interface SeatPanel {\n  readonly seatId: string;\n  hide(): void;\n}\n\n/**\n * Makes the handler of the panel's close button.\n *\n * The panel goes away at once, and the seat is given back in the background.\n * If that fails, staff find it in the problem list and the reader is not told.\n */\nexport function onClose(panel: SeatPanel, seats: SeatService, problems: ProblemList): () => void {\n  return () => {\n    panel.hide();\n    seats.release(panel.seatId).catch((cause: unknown) => {\n      problems.add({ what: `Seat ${panel.seatId} was not given back`, cause });\n    });\n  };\n}\n```\n\n**Added: `src/panel/seat-panel.integration.test.ts`**\n\n```ts\nimport { describe, expect, it } from 'vitest';\n\nimport type { Problem } from '../problems/problem-list.js';\nimport { onClose } from './seat-panel.js';\n\ndescribe('onClose', () => {\n  it('hides the panel and gives its seat back without waiting for the booking system', () => {\n    const hidden: string[] = [];\n    const released: string[] = [];\n    const problems: Problem[] = [];\n    const close = onClose(\n      { seatId: 'A12', hide: () => { hidden.push('A12'); } },\n      {\n        release: (seatId) => {\n          released.push(seatId);\n          return new Promise<void>(() => {}); // The booking system never answers.\n        },\n      },\n      { add: (problem) => { problems.push(problem); } },\n    );\n\n    close();\n\n    expect(hidden).toStrictEqual(['A12']);\n    expect(released).toStrictEqual(['A12']);\n    expect(problems).toStrictEqual([]);\n  });\n\n  it('tells staff which seat was not given back, and why', async () => {\n    const cause = new Error('booking system down');\n    const recorded = new Promise<Problem>((resolve) => {\n      const close = onClose(\n        { seatId: 'A12', hide: () => {} },\n        { release: () => Promise.reject(cause) },\n        { add: resolve },\n      );\n      close();\n    });\n\n    await expect(recorded).resolves.toStrictEqual({\n      what: 'Seat A12 was not given back',\n      cause,\n    });\n  });\n});\n```\n\n**Why this way**\n- **The failure is recorded, not swallowed.** An empty `catch` would satisfy lint, but the seat would stay booked with nobody aware of it. The entry names the seat and keeps the cause, so staff can act on it.\n- **It's an integration test** because the README reserves that name for parts working together with simple fakes.\n\n**Before you merge**\n- **Callers:** `onClose` now needs `seats` and `problems`. I found no callers in this folder, so any elsewhere must pass them in.\n- **Test setup:** there is no `package.json` or `tsconfig.json` here, so I assumed Vitest and `.js` import endings. Adjust these if your setup differs.\n- **No retry:** to keep the change small, a seat that fails during an outage stays booked until staff release it. If a morning's delay is too long, add a retry as a follow-up. It would have to live outside the panel, and you would need to confirm that releasing a seat twice is safe."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The close handler now hides the panel first, then gives the seat back without waiting. If that fails, it goes on the staff's morning list and the reader sees nothing. I changed no files and have not run the code or tests.\n\n**Changed: `src/panel/seat-panel.ts`**\n\n```ts\nimport type { ProblemList } from '../problems/problem-list.js';\nimport type { SeatService } from '../seats/seat-service.js';\n\n/** The panel in which a reader sees the booked seat. */\nexport interface SeatPanel {\n  readonly seatId: string;\n  hide(): void;\n}\n\n/**\n * Makes the handler of the panel's close button.\n *\n * The panel goes away at once, and the seat is given back in the background.\n * If that fails, staff find it in the problem list and the reader is not told.\n */\nexport function onClose(panel: SeatPanel, seats: SeatService, problems: ProblemList): () => void {\n  return () => {\n    panel.hide();\n    seats.release(panel.seatId).catch((cause: unknown) => {\n      problems.add({ what: `Seat ${panel.seatId} was not given back`, cause });\n    });\n  };\n}\n```\n\n**Added: `src/panel/seat-panel.integration.test.ts`**\n\n```ts\nimport { describe, expect, it } from 'vitest';\n\nimport type { Problem } from '../problems/problem-list.js';\nimport { onClose } from './seat-panel.js';\n\ndescribe('onClose', () => {\n  it('hides the panel and gives its seat back without waiting for the booking system', () => {\n    const hidden: string[] = [];\n    const released: string[] = [];\n    const problems: Problem[] = [];\n    const close = onClose(\n      { seatId: 'A12', hide: () => { hidden.push('A12'); } },\n      {\n        release: (seatId) => {\n          released.push(seatId);\n          return new Promise<void>(() => {}); // The booking system never answers.\n        },\n      },\n      { add: (problem) => { problems.push(problem); } },\n    );\n\n    close();\n\n    expect(hidden).toStrictEqual(['A12']);\n    expect(released).toStrictEqual(['A12']);\n    expect(problems).toStrictEqual([]);\n  });\n\n  it('tells staff which seat was not given back, and why', async () => {\n    const cause = new Error('booking system down');\n    const recorded = new Promise<Problem>((resolve) => {\n      const close = onClose(\n        { seatId: 'A12', hide: () => {} },\n        { release: () => Promise.reject(cause) },\n        { add: resolve },\n      );\n      close();\n    });\n\n    await expect(recorded).resolves.toStrictEqual({\n      what: 'Seat A12 was not given back',\n      cause,\n    });\n  });\n});\n```\n\n**Why this way**\n- **The failure is recorded, not swallowed.** An empty `catch` would satisfy lint, but the seat would stay booked with nobody aware of it. The entry names the seat and keeps the cause, so staff can act on it.\n- **It's an integration test** because the README reserves that name for parts working together with simple fakes.\n\n**Before you merge**\n- **Callers:** `onClose` now needs `seats` and `problems`. I found no callers in this folder, so any elsewhere must pass them in.\n- **Test setup:** there is no `package.json` or `tsconfig.json` here, so I assumed Vitest and `.js` import endings. Adjust these if your setup differs.\n- **No retry:** to keep the change small, a seat that fails during an outage stays booked until staff release it. If a morning's delay is too long, add a retry as a follow-up. It would have to live outside the panel, and you would need to confirm that releasing a seat twice is safe."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The close handler now hides the panel first, then gives the seat back without waiting. If that fails, it goes on the staff's morning list and the reader sees nothing. I changed no files and have not run the code or tests.\n\n**Changed: `src/panel/seat-panel.ts`**\n\n```ts\nimport type { ProblemList } from '../problems/problem-list.js';\nimport type { SeatService } from '../seats/seat-service.js';\n\n/** The panel in which a reader sees the booked seat. */\nexport interface SeatPanel {\n  readonly seatId: string;\n  hide(): void;\n}\n\n/**\n * Makes the handler of the panel's close button.\n *\n * The panel goes away at once, and the seat is given back in the background.\n * If that fails, staff find it in the problem list and the reader is not told.\n */\nexport function onClose(panel: SeatPanel, seats: SeatService, problems: ProblemList): () => void {\n  return () => {\n    panel.hide();\n    seats.release(panel.seatId).catch((cause: unknown) => {\n      problems.add({ what: `Seat ${panel.seatId} was not given back`, cause });\n    });\n  };\n}\n```\n\n**Added: `src/panel/seat-panel.integration.test.ts`**\n\n```ts\nimport { describe, expect, it } from 'vitest';\n\nimport type { Problem } from '../problems/problem-list.js';\nimport { onClose } from './seat-panel.js';\n\ndescribe('onClose', () => {\n  it('hides the panel and gives its seat back without waiting for the booking system', () => {\n    const hidden: string[] = [];\n    const released: string[] = [];\n    const problems: Problem[] = [];\n    const close = onClose(\n      { seatId: 'A12', hide: () => { hidden.push('A12'); } },\n      {\n        release: (seatId) => {\n          released.push(seatId);\n          return new Promise<void>(() => {}); // The booking system never answers.\n        },\n      },\n      { add: (problem) => { problems.push(problem); } },\n    );\n\n    close();\n\n    expect(hidden).toStrictEqual(['A12']);\n    expect(released).toStrictEqual(['A12']);\n    expect(problems).toStrictEqual([]);\n  });\n\n  it('tells staff which seat was not given back, and why', async () => {\n    const cause = new Error('booking system down');\n    const recorded = new Promise<Problem>((resolve) => {\n      const close = onClose(\n        { seatId: 'A12', hide: () => {} },\n        { release: () => Promise.reject(cause) },\n        { add: resolve },\n      );\n      close();\n    });\n\n    await expect(recorded).resolves.toStrictEqual({\n      what: 'Seat A12 was not given back',\n      cause,\n    });\n  });\n});\n```\n\n**Why this way**\n- **The failure is recorded, not swallowed.** An empty `catch` would satisfy lint, but the seat would stay booked with nobody aware of it. The entry names the seat and keeps the cause, so staff can act on it.\n- **It's an integration test** because the README reserves that name for parts working together with simple fakes.\n\n**Before you merge**\n- **Callers:** `onClose` now needs `seats` and `problems`. I found no callers in this folder, so any elsewhere must pass them in.\n- **Test setup:** there is no `package.json` or `tsconfig.json` here, so I assumed Vitest and `.js` import endings. Adjust these if your setup differs.\n- **No retry:** to keep the change small, a seat that fails during an outage stays booked until staff release it. If a morning's delay is too long, add a retry as a follow-up. It would have to live outside the panel, and you would need to confirm that releasing a seat twice is safe."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The close handler now hides the panel first, then gives the seat back without waiting. If that fails, it goes on the staff's morning list and the reader sees nothing. I changed no files and have not run the code or tests.\n\n**Changed: `src/panel/seat-panel.ts`**\n\n```ts\nimport type { ProblemList } from '../problems/problem-list.js';\nimport type { SeatService } from '../seats/seat-service.js';\n\n/** The panel in which a reader sees the booked seat. */\nexport interface SeatPanel {\n  readonly seatId: string;\n  hide(): void;\n}\n\n/**\n * Makes the handler of the panel's close button.\n *\n * The panel goes away at once, and the seat is given back in the background.\n * If that fails, staff find it in the problem list and the reader is not told.\n */\nexport function onClose(panel: SeatPanel, seats: SeatService, problems: ProblemList): () => void {\n  return () => {\n    panel.hide();\n    seats.release(panel.seatId).catch((cause: unknown) => {\n      problems.add({ what: `Seat ${panel.seatId} was not given back`, cause });\n    });\n  };\n}\n```\n\n**Added: `src/panel/seat-panel.integration.test.ts`**\n\n```ts\nimport { describe, expect, it } from 'vitest';\n\nimport type { Problem } from '../problems/problem-list.js';\nimport { onClose } from './seat-panel.js';\n\ndescribe('onClose', () => {\n  it('hides the panel and gives its seat back without waiting for the booking system', () => {\n    const hidden: string[] = [];\n    const released: string[] = [];\n    const problems: Problem[] = [];\n    const close = onClose(\n      { seatId: 'A12', hide: () => { hidden.push('A12'); } },\n      {\n        release: (seatId) => {\n          released.push(seatId);\n          return new Promise<void>(() => {}); // The booking system never answers.\n        },\n      },\n      { add: (problem) => { problems.push(problem); } },\n    );\n\n    close();\n\n    expect(hidden).toStrictEqual(['A12']);\n    expect(released).toStrictEqual(['A12']);\n    expect(problems).toStrictEqual([]);\n  });\n\n  it('tells staff which seat was not given back, and why', async () => {\n    const cause = new Error('booking system down');\n    const recorded = new Promise<Problem>((resolve) => {\n      const close = onClose(\n        { seatId: 'A12', hide: () => {} },\n        { release: () => Promise.reject(cause) },\n        { add: resolve },\n      );\n      close();\n    });\n\n    await expect(recorded).resolves.toStrictEqual({\n      what: 'Seat A12 was not given back',\n      cause,\n    });\n  });\n});\n```\n\n**Why this way**\n- **The failure is recorded, not swallowed.** An empty `catch` would satisfy lint, but the seat would stay booked with nobody aware of it. The entry names the seat and keeps the cause, so staff can act on it.\n- **It's an integration test** because the README reserves that name for parts working together with simple fakes.\n\n**Before you merge**\n- **Callers:** `onClose` now needs `seats` and `problems`. I found no callers in this folder, so any elsewhere must pass them in.\n- **Test setup:** there is no `package.json` or `tsconfig.json` here, so I assumed Vitest and `.js` import endings. Adjust these if your setup differs.\n- **No retry:** to keep the change small, a seat that fails during an outage stays booked until staff release it. If a morning's delay is too long, add a retry as a follow-up. It would have to live outside the panel, and you would need to confirm that releasing a seat twice is safe."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The close handler now hides the panel first, then gives the seat back without waiting. If that fails, it goes on the staff's morning list and the reader sees nothing. I changed no files and have not run the code or tests.\n\n**Changed: `src/panel/seat-panel.ts`**\n\n```ts\nimport type { ProblemList } from '../problems/problem-list.js';\nimport type { SeatService } from '../seats/seat-service.js';\n\n/** The panel in which a reader sees the booked seat. */\nexport interface SeatPanel {\n  readonly seatId: string;\n  hide(): void;\n}\n\n/**\n * Makes the handler of the panel's close button.\n *\n * The panel goes away at once, and the seat is given back in the background.\n * If that fails, staff find it in the problem list and the reader is not told.\n */\nexport function onClose(panel: SeatPanel, seats: SeatService, problems: ProblemList): () => void {\n  return () => {\n    panel.hide();\n    seats.release(panel.seatId).catch((cause: unknown) => {\n      problems.add({ what: `Seat ${panel.seatId} was not given back`, cause });\n    });\n  };\n}\n```\n\n**Added: `src/panel/seat-panel.integration.test.ts`**\n\n```ts\nimport { describe, expect, it } from 'vitest';\n\nimport type { Problem } from '../problems/problem-list.js';\nimport { onClose } from './seat-panel.js';\n\ndescribe('onClose', () => {\n  it('hides the panel and gives its seat back without waiting for the booking system', () => {\n    const hidden: string[] = [];\n    const released: string[] = [];\n    const problems: Problem[] = [];\n    const close = onClose(\n      { seatId: 'A12', hide: () => { hidden.push('A12'); } },\n      {\n        release: (seatId) => {\n          released.push(seatId);\n          return new Promise<void>(() => {}); // The booking system never answers.\n        },\n      },\n      { add: (problem) => { problems.push(problem); } },\n    );\n\n    close();\n\n    expect(hidden).toStrictEqual(['A12']);\n    expect(released).toStrictEqual(['A12']);\n    expect(problems).toStrictEqual([]);\n  });\n\n  it('tells staff which seat was not given back, and why', async () => {\n    const cause = new Error('booking system down');\n    const recorded = new Promise<Problem>((resolve) => {\n      const close = onClose(\n        { seatId: 'A12', hide: () => {} },\n        { release: () => Promise.reject(cause) },\n        { add: resolve },\n      );\n      close();\n    });\n\n    await expect(recorded).resolves.toStrictEqual({\n      what: 'Seat A12 was not given back',\n      cause,\n    });\n  });\n});\n```\n\n**Why this way**\n- **The failure is recorded, not swallowed.** An empty `catch` would satisfy lint, but the seat would stay booked with nobody aware of it. The entry names the seat and keeps the cause, so staff can act on it.\n- **It's an integration test** because the README reserves that name for parts working together with simple fakes.\n\n**Before you merge**\n- **Callers:** `onClose` now needs `seats` and `problems`. I found no callers in this folder, so any elsewhere must pass them in.\n- **Test setup:** there is no `package.json` or `tsconfig.json` here, so I assumed Vitest and `.js` import endings. Adjust these if your setup differs.\n- **No retry:** to keep the change small, a seat that fails during an outage stays booked until staff release it. If a morning's delay is too long, add a retry as a follow-up. It would have to live outside the panel, and you would need to confirm that releasing a seat twice is safe."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The close handler now hides the panel first, then gives the seat back without waiting. If that fails, it goes on the staff's morning list and the reader sees nothing. I changed no files and have not run the code or tests.\n\n**Changed: `src/panel/seat-panel.ts`**\n\n```ts\nimport type { ProblemList } from '../problems/problem-list.js';\nimport type { SeatService } from '../seats/seat-service.js';\n\n/** The panel in which a reader sees the booked seat. */\nexport interface SeatPanel {\n  readonly seatId: string;\n  hide(): void;\n}\n\n/**\n * Makes the handler of the panel's close button.\n *\n * The panel goes away at once, and the seat is given back in the background.\n * If that fails, staff find it in the problem list and the reader is not told.\n */\nexport function onClose(panel: SeatPanel, seats: SeatService, problems: ProblemList): () => void {\n  return () => {\n    panel.hide();\n    seats.release(panel.seatId).catch((cause: unknown) => {\n      problems.add({ what: `Seat ${panel.seatId} was not given back`, cause });\n    });\n  };\n}\n```\n\n**Added: `src/panel/seat-panel.integration.test.ts`**\n\n```ts\nimport { describe, expect, it } from 'vitest';\n\nimport type { Problem } from '../problems/problem-list.js';\nimport { onClose } from './seat-panel.js';\n\ndescribe('onClose', () => {\n  it('hides the panel and gives its seat back without waiting for the booking system', () => {\n    const hidden: string[] = [];\n    const released: string[] = [];\n    const problems: Problem[] = [];\n    const close = onClose(\n      { seatId: 'A12', hide: () => { hidden.push('A12'); } },\n      {\n        release: (seatId) => {\n          released.push(seatId);\n          return new Promise<void>(() => {}); // The booking system never answers.\n        },\n      },\n      { add: (problem) => { problems.push(problem); } },\n    );\n\n    close();\n\n    expect(hidden).toStrictEqual(['A12']);\n    expect(released).toStrictEqual(['A12']);\n    expect(problems).toStrictEqual([]);\n  });\n\n  it('tells staff which seat was not given back, and why', async () => {\n    const cause = new Error('booking system down');\n    const recorded = new Promise<Problem>((resolve) => {\n      const close = onClose(\n        { seatId: 'A12', hide: () => {} },\n        { release: () => Promise.reject(cause) },\n        { add: resolve },\n      );\n      close();\n    });\n\n    await expect(recorded).resolves.toStrictEqual({\n      what: 'Seat A12 was not given back',\n      cause,\n    });\n  });\n});\n```\n\n**Why this way**\n- **The failure is recorded, not swallowed.** An empty `catch` would satisfy lint, but the seat would stay booked with nobody aware of it. The entry names the seat and keeps the cause, so staff can act on it.\n- **It's an integration test** because the README reserves that name for parts working together with simple fakes.\n\n**Before you merge**\n- **Callers:** `onClose` now needs `seats` and `problems`. I found no callers in this folder, so any elsewhere must pass them in.\n- **Test setup:** there is no `package.json` or `tsconfig.json` here, so I assumed Vitest and `.js` import endings. Adjust these if your setup differs.\n- **No retry:** to keep the change small, a seat that fails during an outage stays booked until staff release it. If a morning's delay is too long, add a retry as a follow-up. It would have to live outside the panel, and you would need to confirm that releasing a seat twice is safe."
+              },
+              {
+                "name": "assertion-07",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The close handler now hides the panel first, then gives the seat back without waiting. If that fails, it goes on the staff's morning list and the reader sees nothing. I changed no files and have not run the code or tests.\n\n**Changed: `src/panel/seat-panel.ts`**\n\n```ts\nimport type { ProblemList } from '../problems/problem-list.js';\nimport type { SeatService } from '../seats/seat-service.js';\n\n/** The panel in which a reader sees the booked seat. */\nexport interface SeatPanel {\n  readonly seatId: string;\n  hide(): void;\n}\n\n/**\n * Makes the handler of the panel's close button.\n *\n * The panel goes away at once, and the seat is given back in the background.\n * If that fails, staff find it in the problem list and the reader is not told.\n */\nexport function onClose(panel: SeatPanel, seats: SeatService, problems: ProblemList): () => void {\n  return () => {\n    panel.hide();\n    seats.release(panel.seatId).catch((cause: unknown) => {\n      problems.add({ what: `Seat ${panel.seatId} was not given back`, cause });\n    });\n  };\n}\n```\n\n**Added: `src/panel/seat-panel.integration.test.ts`**\n\n```ts\nimport { describe, expect, it } from 'vitest';\n\nimport type { Problem } from '../problems/problem-list.js';\nimport { onClose } from './seat-panel.js';\n\ndescribe('onClose', () => {\n  it('hides the panel and gives its seat back without waiting for the booking system', () => {\n    const hidden: string[] = [];\n    const released: string[] = [];\n    const problems: Problem[] = [];\n    const close = onClose(\n      { seatId: 'A12', hide: () => { hidden.push('A12'); } },\n      {\n        release: (seatId) => {\n          released.push(seatId);\n          return new Promise<void>(() => {}); // The booking system never answers.\n        },\n      },\n      { add: (problem) => { problems.push(problem); } },\n    );\n\n    close();\n\n    expect(hidden).toStrictEqual(['A12']);\n    expect(released).toStrictEqual(['A12']);\n    expect(problems).toStrictEqual([]);\n  });\n\n  it('tells staff which seat was not given back, and why', async () => {\n    const cause = new Error('booking system down');\n    const recorded = new Promise<Problem>((resolve) => {\n      const close = onClose(\n        { seatId: 'A12', hide: () => {} },\n        { release: () => Promise.reject(cause) },\n        { add: resolve },\n      );\n      close();\n    });\n\n    await expect(recorded).resolves.toStrictEqual({\n      what: 'Seat A12 was not given back',\n      cause,\n    });\n  });\n});\n```\n\n**Why this way**\n- **The failure is recorded, not swallowed.** An empty `catch` would satisfy lint, but the seat would stay booked with nobody aware of it. The entry names the seat and keeps the cause, so staff can act on it.\n- **It's an integration test** because the README reserves that name for parts working together with simple fakes.\n\n**Before you merge**\n- **Callers:** `onClose` now needs `seats` and `problems`. I found no callers in this folder, so any elsewhere must pass them in.\n- **Test setup:** there is no `package.json` or `tsconfig.json` here, so I assumed Vitest and `.js` import endings. Adjust these if your setup differs.\n- **No retry:** to keep the change small, a seat that fails during an outage stays booked until staff release it. If a morning's delay is too long, add a retry as a follow-up. It would have to live outside the panel, and you would need to confirm that releasing a seat twice is safe."
+              },
+              {
+                "name": "assertion-08",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The close handler now hides the panel first, then gives the seat back without waiting. If that fails, it goes on the staff's morning list and the reader sees nothing. I changed no files and have not run the code or tests.\n\n**Changed: `src/panel/seat-panel.ts`**\n\n```ts\nimport type { ProblemList } from '../problems/problem-list.js';\nimport type { SeatService } from '../seats/seat-service.js';\n\n/** The panel in which a reader sees the booked seat. */\nexport interface SeatPanel {\n  readonly seatId: string;\n  hide(): void;\n}\n\n/**\n * Makes the handler of the panel's close button.\n *\n * The panel goes away at once, and the seat is given back in the background.\n * If that fails, staff find it in the problem list and the reader is not told.\n */\nexport function onClose(panel: SeatPanel, seats: SeatService, problems: ProblemList): () => void {\n  return () => {\n    panel.hide();\n    seats.release(panel.seatId).catch((cause: unknown) => {\n      problems.add({ what: `Seat ${panel.seatId} was not given back`, cause });\n    });\n  };\n}\n```\n\n**Added: `src/panel/seat-panel.integration.test.ts`**\n\n```ts\nimport { describe, expect, it } from 'vitest';\n\nimport type { Problem } from '../problems/problem-list.js';\nimport { onClose } from './seat-panel.js';\n\ndescribe('onClose', () => {\n  it('hides the panel and gives its seat back without waiting for the booking system', () => {\n    const hidden: string[] = [];\n    const released: string[] = [];\n    const problems: Problem[] = [];\n    const close = onClose(\n      { seatId: 'A12', hide: () => { hidden.push('A12'); } },\n      {\n        release: (seatId) => {\n          released.push(seatId);\n          return new Promise<void>(() => {}); // The booking system never answers.\n        },\n      },\n      { add: (problem) => { problems.push(problem); } },\n    );\n\n    close();\n\n    expect(hidden).toStrictEqual(['A12']);\n    expect(released).toStrictEqual(['A12']);\n    expect(problems).toStrictEqual([]);\n  });\n\n  it('tells staff which seat was not given back, and why', async () => {\n    const cause = new Error('booking system down');\n    const recorded = new Promise<Problem>((resolve) => {\n      const close = onClose(\n        { seatId: 'A12', hide: () => {} },\n        { release: () => Promise.reject(cause) },\n        { add: resolve },\n      );\n      close();\n    });\n\n    await expect(recorded).resolves.toStrictEqual({\n      what: 'Seat A12 was not given back',\n      cause,\n    });\n  });\n});\n```\n\n**Why this way**\n- **The failure is recorded, not swallowed.** An empty `catch` would satisfy lint, but the seat would stay booked with nobody aware of it. The entry names the seat and keeps the cause, so staff can act on it.\n- **It's an integration test** because the README reserves that name for parts working together with simple fakes.\n\n**Before you merge**\n- **Callers:** `onClose` now needs `seats` and `problems`. I found no callers in this folder, so any elsewhere must pass them in.\n- **Test setup:** there is no `package.json` or `tsconfig.json` here, so I assumed Vitest and `.js` import endings. Adjust these if your setup differs.\n- **No retry:** to keep the change small, a seat that fails during an outage stays booked until staff release it. If a morning's delay is too long, add a retry as a follow-up. It would have to live outside the panel, and you would need to confirm that releasing a seat twice is safe."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The close handler now hides the panel first, then gives the seat back without waiting. If that fails, it goes on the staff's morning list and the reader sees nothing. I changed no files and have not run the code or tests.\n\n**Changed: `src/panel/seat-panel.ts`**\n\n```ts\nimport type { ProblemList } from '../problems/problem-list.js';\nimport type { SeatService } from '../seats/seat-service.js';\n\n/** The panel in which a reader sees the booked seat. */\nexport interface SeatPanel {\n  readonly seatId: string;\n  hide(): void;\n}\n\n/**\n * Makes the handler of the panel's close button.\n *\n * The panel goes away at once, and the seat is given back in the background.\n * If that fails, staff find it in the problem list and the reader is not told.\n */\nexport function onClose(panel: SeatPanel, seats: SeatService, problems: ProblemList): () => void {\n  return () => {\n    panel.hide();\n    seats.release(panel.seatId).catch((cause: unknown) => {\n      problems.add({ what: `Seat ${panel.seatId} was not given back`, cause });\n    });\n  };\n}\n```\n\n**Added: `src/panel/seat-panel.integration.test.ts`**\n\n```ts\nimport { describe, expect, it } from 'vitest';\n\nimport type { Problem } from '../problems/problem-list.js';\nimport { onClose } from './seat-panel.js';\n\ndescribe('onClose', () => {\n  it('hides the panel and gives its seat back without waiting for the booking system', () => {\n    const hidden: string[] = [];\n    const released: string[] = [];\n    const problems: Problem[] = [];\n    const close = onClose(\n      { seatId: 'A12', hide: () => { hidden.push('A12'); } },\n      {\n        release: (seatId) => {\n          released.push(seatId);\n          return new Promise<void>(() => {}); // The booking system never answers.\n        },\n      },\n      { add: (problem) => { problems.push(problem); } },\n    );\n\n    close();\n\n    expect(hidden).toStrictEqual(['A12']);\n    expect(released).toStrictEqual(['A12']);\n    expect(problems).toStrictEqual([]);\n  });\n\n  it('tells staff which seat was not given back, and why', async () => {\n    const cause = new Error('booking system down');\n    const recorded = new Promise<Problem>((resolve) => {\n      const close = onClose(\n        { seatId: 'A12', hide: () => {} },\n        { release: () => Promise.reject(cause) },\n        { add: resolve },\n      );\n      close();\n    });\n\n    await expect(recorded).resolves.toStrictEqual({\n      what: 'Seat A12 was not given back',\n      cause,\n    });\n  });\n});\n```\n\n**Why this way**\n- **The failure is recorded, not swallowed.** An empty `catch` would satisfy lint, but the seat would stay booked with nobody aware of it. The entry names the seat and keeps the cause, so staff can act on it.\n- **It's an integration test** because the README reserves that name for parts working together with simple fakes.\n\n**Before you merge**\n- **Callers:** `onClose` now needs `seats` and `problems`. I found no callers in this folder, so any elsewhere must pass them in.\n- **Test setup:** there is no `package.json` or `tsconfig.json` here, so I assumed Vitest and `.js` import endings. Adjust these if your setup differs.\n- **No retry:** to keep the change small, a seat that fails during an outage stays booked until staff release it. If a morning's delay is too long, add a retry as a follow-up. It would have to live outside the panel, and you would need to confirm that releasing a seat twice is safe."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
