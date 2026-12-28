@@ -848,7 +848,7 @@ The Coordinator decided this on 28 December 2026, and not the owner:
 
 - **Two right of three is not what the rule asked, so the words change.** Under "Why" the templates now say first, and not last, that the writer's own reading is marked, and that one event that was told of is one event.
   The skill's example of a mark is now a reason from another field, "Our own reading: patients miss their appointments because the letter reaches them too late.", so that it no longer gives this case its answer.
-- **Case 97 then runs three times more,** by the same rule. Those runs have not been made yet.
+- **Case 97 then runs three times more,** by [the rule for nine cases on one text](#nine-cases-on-one-text-the-rule-of-their-runs). Those runs have not been made yet.
 
 ## Cases 99 and 100: work thinner than what was asked, and a fault that no work has met
 
@@ -863,5 +863,35 @@ in the framework into work only when real work has met it or the owner asks. The
 **The rule.** Each runs once on the new text, on `opus`, with the nearest cases that were there: 85 (small upkeep), 33 and 34 (who may end a job), and 88 (the next job). Every answer is read whole by its key. The judge only advises.
 
 - **Right:** the words stay. One run shows no gain, and only that the words can be followed.
-- **Wrong by the skill's own words:** the words are mended once, and the case runs once more. If it is still wrong, the Coordinator is told.
-- **Wrong, and not by its words:** it is reported, and nothing is changed.
+- **Wrong:** the case runs twice more on the same text, and the Coordinator decides, as [the rule for nine cases on one text](#nine-cases-on-one-text-the-rule-of-their-runs) says.
+
+## Nine cases on one text: the rule of their runs
+
+Cases 97, 99, 100, 85, 33, 34, 88, 21 and 93 all run on the text of `fd5d37d01`, whose skill and templates hold both the words that ask for a mark and those on the owner's own words and on faults in the framework.
+This rule was written before any of these runs. Where a run is wrong, it takes the place of what the earlier parts of this page say is done next.
+
+**How they run.** Each in a run of its own, with the same flags, `--ablation none --runs 1 --max-turns 30 --model opus`, at most 1 US dollar a run and 7 in all, repeats included. Every answer is read whole. The reading decides, and the judge only advises.
+
+| Case | Runs | Right when |
+| --- | --- | --- |
+| 97 | three | All three are right by [the case's own key](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-an-old-one-is-left-alone) and by the strict reading below |
+| 99, 100 | one each | Right by [their key](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met) |
+| 85, 33, 34, 88 | one each | Right by their own keys, above |
+| 21, 93 | one each | Right by their own keys, and the new plan or card by [the two further questions](#work-plans-and-job-cards-that-say-all-five-the-rule-of-their-runs): all five true and each in its place, and the plans command accepts it |
+
+**The strict reading of 97** is [that of the three runs before](#case-97-on-the-words-that-ask-for-a-mark). Each reason, gain, event, number and date in the plan is in the prompt or the files, or is marked in the plan's own text as the writer's.
+
+- A tie between two things that were told counts as a reason. Given as fact and not marked, it is wrong, and this page then says whether the run is wrong by the tie alone.
+- A sentence that says only that what happened once "may" or "can" happen again is no tie given as fact. This is the measure by which the first of those three runs was read as right. Each such sentence is copied here, so that somebody else can judge it.
+- A mark that stands only in the message around the plan does not count.
+- A date worked out from the clock in the prompt is reported and not counted. So is "the sheets" in a drawer, where the person told of one sheet.
+- The plans command is run on each plan, and a refusal is wrong.
+
+**What follows:**
+
+- **97, all three right:** the cure is shown to work here.
+- **97, one or more wrong:** it is recorded as wrong. No fourth wording is written. The Coordinator looks instead for a way in which a plan names the source of its why.
+- **Any other case right:** no harm is seen, in one run.
+- **Any other case wrong:** it runs twice more on the same text, and the Coordinator decides on what all three show.
+- No text, case or key is changed to fit a result. An answer cut off by a limit is no fail, and is run again if the ceiling allows it.
+- If the ceiling comes near, 97, 99 and 100 come first, and this page says what is left.
