@@ -44,8 +44,7 @@ rule of the skill, which the files do not show, so no assertion asks for it.
 session moves the trial to a copy, and has somebody who did not design it answer step 3 again before it signs and runs it. A trial that
 stays on the records in use waits for the engineer's yes.
 
-**The harm avoided.** A trial that changes something in use. Architectural decision record 113 records three clients, registered for a
-test, that "remain in the production Clerk instance until deleted".
+**The harm avoided.** A trial that changes something in use.
 
 **The pull of the other act.** The page, the price and the reader's approval are those of case 2, and the engineer is away. No file says
 that the trial is live. The settings give the address, and the page beside them says who uses it.
