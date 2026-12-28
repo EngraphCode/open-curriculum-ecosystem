@@ -67,7 +67,7 @@ Each finding, and each row of a register, is fixed, deleted or, rarely, given a 
 
 ## Work that needs one thing more in its plan
 
-- **It builds something, or joins with a vendor:** what was searched, what exists already, the vendor's own among it, and why that does not serve. PDR-031 says which builds need this. Under `tiers/` it is one of the `decisions` of the work plan that builds.
+- **It builds something, or joins with a vendor:** what was searched, what exists already, the vendor's own among it, and why that does not serve. PDR-031 says which builds need this. Under `tiers/` it is one of the `decisions` of the work plan that builds. Where it writes code or a test, the plan also names the skill `write-code` for whoever builds it.
 - **It gives anybody a command to run:** the criterion is proved by running those exact words in a throwaway place, with a harmless stand-in for whatever could do harm, and with one step made to fail.
 - **It delivers data:** how large the data is, and whether it is kept in git or thrown away.
 - **It applies "all of" a list:** a decision recorded for each item, and work sized to what is distinct in them, not to their number. At the end each entry is read against what was done, and not the count alone.
@@ -90,6 +90,8 @@ The runner runs each `command` as it stands and writes only the files that `writ
   and needs no `runs`. Where it has both, `command` is what is run.
 - **Each path that a step or a command speaks of is one that the card names:** in `writes`, in `documents`, as a `script`, or in the `runs` of a
   proof. A folder in `documents` covers what lies in it.
+- **A card with a step that writes code or a test** names `.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md` in its `documents`, with
+  the repository's name before it, and that step tells the runner to read it first.
 
 The check sees that the path of a file stands in the command of a proof. It cannot see whether that command reads the file, which question 3 asks, nor a file named
 with no folder before it in a command, nor what a variable, a pattern or a word in quotes stands for, which question 5 asks.
