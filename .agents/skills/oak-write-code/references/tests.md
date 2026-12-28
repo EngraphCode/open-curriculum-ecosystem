@@ -46,7 +46,10 @@ put no guard round the assertion.
   meets the five conditions in the testing strategy.
 - **To check an effect,** read as a value the record that a simple fake kept of what the product sent out. Assert return
   values, public behaviour or that record, and never which calls were made, how often or in what order.
-- **Use no complex helper that the test does not own,** and write none.
+- **Use no complex helper that the test does not own,** and write none. Put no complex logic in the test itself either: it
+  would need a test of its own. Make the code and the test simpler.
+- **When one change edits a copy of something and also the test that pins it, a pass proves nothing.** Read what changed in
+  the test.
 - **Prove something about the product:** not the scaffolding, not types alone, not that a name equals itself, and not that a
   fake returns what it was told to.
 - **Class a test by the boundary that it crosses, then cure it,** and make its name match. A suffix never decides the kind.
@@ -58,7 +61,7 @@ put no guard round the assertion.
   swallows one: the test then passes because nothing was checked.
 - **No test is skipped, pending or a todo:** mend it or delete it.
 - **Never use `vi.mock`, `vi.doMock`, `vi.stubGlobal`, `vi.useFakeTimers` or `vi.setSystemTime`:** pass the dependency or the
-  clock in.
+  clock in. Never change a global object or the module cache.
 - **To narrow a value, first lift the result out or parse it at the boundary.** Where a guard is still needed, it is an
   `expect` that carries a message, before the narrowed assertions. It fails where an `if` skips. It is not a throw.
 - **Assert no one computer's spelling or ability,** such as a POSIX path or a symbolic link. Assert what holds on each, or name

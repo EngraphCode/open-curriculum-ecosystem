@@ -22,15 +22,18 @@ The code does what was asked, its types and tests can be believed, and the next 
 
 ## Before You Start
 
-This skill holds what the two directives on code and on tests do not say, and the few limits that must be met every
-time. [Only in this repository](#only-in-this-repository) names the directives. Open the one that your change falls
-under.
+This skill holds what binds only code. What binds all work is in the repository's principles.
+[Only in this repository](#only-in-this-repository) names the pages with more detail. Open the one that your change
+falls under.
 
 ## Workflow
 
 **The test comes first:** write the failing test before the code that makes it pass, and land both in one commit. In a
 refactor, first see tests that prove the present behaviour pass, and add any that is missing; where a signature changes,
 change the tests' calls first. Step 7 says how.
+
+**Put the logic in pure functions,** which take values, return a value and touch nothing else: their tests need only
+values. Read files, settings, the network and the clock at the edge, and pass in what they gave.
 
 1. **In Next.js work, read the installed package's own page before the first edit,** debugging included: the framework
    changes faster than what a model remembers.
@@ -44,7 +47,8 @@ change the tests' calls first. Step 7 says how.
      with a note to join them later.
    - Validators, authentication and guards of paths and IO are joined in the same change, never after it: when two copies
      part, one stays open.
-   - Open [`references/design.md`](references/design.md) when you find a second user, or move code into a library.
+   - Open [`references/design.md`](references/design.md) when you find a second user, move code into a library, decide
+     where code belongs, name, replace or delete something, or reach a limit on size.
 3. **Define a closed list of values, a set of entities and their relations, or the shape of a record in a structured data
    file,** never in prose: a JSON Schema, data that one validates, or a machine-readable ontology. No program can check
    prose, so what rests on it drifts. [`references/design.md`](references/design.md) has the rest.
@@ -58,6 +62,9 @@ change the tests' calls first. Step 7 says how.
    - Shell only where it saves much effort. A shell script that grows parsing or branching is ported to TypeScript.
      Python only now and then.
    - [Only in this repository](#only-in-this-repository) names the one place for JavaScript written by hand.
+   - A code generator is product code, since its output is: the same types, lint, logger and tests.
+   - Write TSDoc on every file, function and type. Where a type is missing, mend the generator and not its user. Let
+     nothing rest on timing or on order by luck.
 5. **Treat what comes from outside as `unknown` until a schema has validated it to the exact shape.** From then on use the
    validated type, and never widen it.
    - Every boundary that we own has a schema: content and configuration that we read, environment values, fetched data,
@@ -73,11 +80,18 @@ change the tests' calls first. Step 7 says how.
      wrap the call. If we do not need the callback, delete it. Add no further layers.
    - Where an error must leave a boundary, or a caught one is expressed anew, attach the cause. If the check of that is
      wrong for a sound design, correct its setting so that it still finds real faults. Never switch it off.
+   - Let no failure vanish: no empty `catch`, no log and then on as before, no `null` that means "it failed".
+   - Never put `void` before a promise: it swallows the rejection. A clean-up promise gets a `.catch` that leads to the
+     error path.
+   - Keep apart what means different things: a 404 is not a 451. Each surface has its own type of error.
+   - A shared package returns the result and never logs. The app that uses it knows what to record.
 7. **Before you write or change a test, open [`references/tests.md`](references/tests.md).** Two limits hold for every
    test:
    - A test that runs in our own process does no IO but standard input and output: not in the test, its helpers or the
      product code that it runs. Otherwise it proves the machine and not the code.
    - A test gives the same result, count and assertions on every machine, alone and in any order.
+8. **Lint the files that you change, by name, after each real edit,** while the cause is still in front of you. Where one
+   has an old lint override, mend its cause. If the override covers a folder, first narrow it to the file.
 
 ## Done When
 
@@ -88,10 +102,12 @@ change the tests' calls first. Step 7 says how.
 
 ## Only in this repository
 
-- **For code, open** `.agent/directives/principles.md`: test first, small functions, no compatibility layers, errors and
-  their causes, when to factor out. `.agent/directives/validation-strategy.md` has types and validation in detail.
+- **For types and validation in detail, open** `.agent/directives/validation-strategy.md` and
+  `docs/governance/typescript-practice.md`.
 - **For tests, open** `.agent/directives/testing-strategy.md`: the kinds of test, fakes, refactoring, and what no test may
   do. `docs/engineering/testing-patterns.md` shows how to pass dependencies in.
+- **Every built binary has a smoke check,** and a new one lands with it. A validator script is written only where no test
+  can make the proof. Open `testing-strategy.md` before either.
 - **JavaScript written by hand** stands only in `runtime-only-scripts/`, for a script that must run before `pnpm install`
   can. The bar for another exception is "high, high", and old JavaScript is no precedent: it is rewritten.
 - **Curriculum content, images and files come only through the published API or its SDK,** never straight from the image
@@ -101,7 +117,12 @@ change the tests' calls first. Step 7 says how.
   included, goes by the skill `update-dependencies`: its sign-off class first, and the rebuild from nothing before the
   pull request.
 - **On a surface that people see,** every design value comes from the design system, and none is written by hand:
-  `docs/governance/design-token-practice.md`.
+  `docs/governance/design-token-practice.md`. Text, spacing, focus rings and radii are in `rem` or `em`, so that the
+  layout holds when text is at 200% or more; `px` is only for a container's greatest width and the WCAG minimums, such as
+  44px for touch. `docs/governance/accessibility-practice.md` is a gate, also for what shows before hydration.
+- **The configuration of a workspace's tools** extends the shared bases in `@oaknational/workspace-config`, and never
+  replaces them: a config of its own can drop a gate and nobody is told. `tsconfig.json` extends from the root. The Vitest
+  config of E2E checks may be a workspace's own where the base's paths or setup files do not fit.
 - **A claim about the EEF data** names its path in the data or is marked as reasoning: `docs/governance/DATA-SOURCES.md`,
   part 3.
 - **`Result` and its helpers** are in the package `@oaknational/result`.

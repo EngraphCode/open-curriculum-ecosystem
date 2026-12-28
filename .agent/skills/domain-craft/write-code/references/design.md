@@ -2,7 +2,8 @@
 
 Part of [the `write-code` skill](../SKILL-CANONICAL.md). Read this when you settle the shape of something new, when you
 make a type, a field or a flag optional or general, when a second place needs what one place has, when you move code into a
-library, when you replace something, or when you define a vocabulary, entities or the shape of a record.
+library, when you decide where code belongs, when you name, replace or delete something, when a limit on size is reached, or
+when you define a vocabulary, entities or the shape of a record.
 
 ## Design from the need
 
@@ -56,6 +57,21 @@ empty case for ever, and the imagined case seldom comes. When a real second one 
    authentication, or a guard of a path or of IO there is no "or": it is joined in this change.
 3. **Do the same inside one change.** What you would mend in two places is written once and called twice.
 
+You need not wait for a second user: take code out whenever the design is better for it. What comes out must carry something
+of its own. If it only passes calls through, it is one more thing to follow and to keep, so put it back inline.
+
+## Where code belongs
+
+Ask: could another app need this? If so, it belongs in a package, and not in the app that needed it first.
+
+- **An app is thin.** It owns its commands, the putting together of its requests, its operations such as ingestion, and what
+  people see.
+- **A package owns the domain:** the shapes of queries, how queries and scores are worked out, the lists of fields, the data
+  contracts and the types.
+- **An app that holds a copy of such logic imports it instead.** The package is tuned and the copy is not, so the same input
+  soon gives two answers.
+- **Each module has one public door,** its `index.ts`. Build upwards: functions, then modules, then packages.
+
 ## Code moves into a library
 
 It takes on a library's duties, though no line of it changed. Plan these cures with the move:
@@ -76,6 +92,26 @@ It takes on a library's duties, though no line of it changed. Plan these cures w
 
 A part whose real work is to join two live systems is no such bridge. After you bring something in from elsewhere, keep one
 convention: this repository's, as its live manifests have it. Say which you chose.
+
+## A name
+
+Name a thing by why it exists, and not by how it works. `preserveSchemaExamplesInToolsList` says more than
+`overrideToolsListHandler`: a reader can see when it may go.
+
+## A limit on size is reached
+
+The limits on files and functions are there to make you design. So ask where the responsibility belongs, and never how much
+room is left. Divide there, and give each part a clear way in. Out of a long function take the choice between phases, the
+logic with many branches, and the loops that build up a result, each as a small function with a name. `??` and `?.` count as
+branches too.
+
+At most 250 lines in a file, 50 in a function and a complexity of 8, wherever the code stands. Never cut comments or
+documentation to get under it.
+
+## Nothing dead stays
+
+Delete what nothing uses, what only tests use, and code that is commented out: git keeps it. An unused name is used or
+deleted, never hidden by `void` or an underscore.
 
 ## A definition is data
 
