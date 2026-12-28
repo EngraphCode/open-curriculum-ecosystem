@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 
-import { BRIEFS } from '../briefs.js';
+import { BRIEFS, USUAL_BRIEFS } from '../briefs.js';
 import { numbered } from './run-args.js';
 
 /** How the briefs are given out: one to each scanner, or all of them to one scanner of a section. */
@@ -26,7 +26,10 @@ function refuseUnknown(what: string, named: readonly string[], known: readonly s
   }
 }
 
-/** The scans that one workflow runs. Whole scans are shared out over the parts. */
+/**
+ * The scans that one workflow runs. Whole scans are shared out over the parts. A run that names
+ * neither `kinds` nor `only` looks for the usual kinds.
+ */
 export function chooseScans(run: {
   readonly brief: (typeof BRIEF_FORMS)[number];
   readonly sections: number;
@@ -49,12 +52,13 @@ export function chooseScans(run: {
   if (run.part > run.parts) {
     throw new RangeError(`the argument "part" is ${run.part}, and there are ${run.parts} parts`);
   }
+  const offered = run.kinds.length === 0 && run.only.length === 0 ? USUAL_BRIEFS : BRIEFS;
   const asked = (section: string, kind: string): boolean =>
     (run.kinds.length === 0 || run.kinds.includes(kind)) &&
     (run.only.length === 0 || run.only.includes(`${section} ${kind}`));
   return sections
     .flatMap((section) => {
-      const briefs = BRIEFS.filter(({ kind }) => asked(section, kind));
+      const briefs = offered.filter(({ kind }) => asked(section, kind));
       const groups = run.brief === 'all-kinds' ? [briefs] : briefs.map((brief) => [brief]);
       return groups.map((group) => ({
         section,
