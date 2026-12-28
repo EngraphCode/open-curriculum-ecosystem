@@ -32,7 +32,7 @@ beside them in `queries/rules/`. What they decide:
    Upkeep of a criterion rests on the agreement to the strategic plan that holds it. Upkeep that is one work plan by
    itself may have an agreement of its own instead. A job card can hold none.
 3. **The agreement is a time and a mark.** The mark is worked out from what the plan states, not from how its file
-   is typed. It covers everything but the `state` and the `requests`. For a delivery plan agreed as an outline,
+   is typed. It covers everything but the `state`, the `requests` and the `extra_place`. For a delivery plan agreed as an outline,
    it leaves out two fields more, which point 5 names.
 4. **A changed text ends the agreement.** Either the old text is put back, or the human engineer agrees to the new
    one. A new agreement has a later time and an `id` of its own, and none moves to another plan.
@@ -65,6 +65,9 @@ beside them in `queries/rules/`. What they decide:
   for each step, so one line changes the answer.
 - **The requests in the mark.** A request that the plan already answers may be found later, and to add it changes
   nothing that was agreed.
+- **The extra place of upkeep in the mark.** It says where a plan runs for a time, and not what the plan promises. The
+  rules give it once their conditions hold, so to ask anew each time would add a question and protect nothing. Any other
+  change to the same plan still ends the agreement.
 - **Every plan written out before it is agreed.** Only the next delivery plan is written in full, so that a bet
   that fails has little built on it.
 

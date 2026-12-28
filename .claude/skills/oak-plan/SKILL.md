@@ -25,7 +25,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 - **Only the owner loosens, drops or leaves unmet what the owner agreed,** and only the owner ends an initiative. Any other criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate. The owner is told.
 - **Whoever takes up a work plan puts its checks in place first:** each `test`, `lint` and `tool` of its criteria, in the file that it `runs`.
 - **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met.
-- **Upkeep goes to the owner** when it is bigger than one delivery plan, or when only wording decides whether it is upkeep. So does removing the cause, at the third repair of one thing; the repair itself goes ahead.
+- **Upkeep is ordinary work, and every item [takes a place](../../../.agent/skills/planning/plan/references/upkeep.md#what-it-takes).** It goes to the owner when it is bigger than one delivery plan, or when only wording decides whether it is upkeep. So does removing the cause, at the third repair of one thing; the repair itself goes ahead.
 - **Whoever runs the work keeps its limit:** two fixes and reruns. A mend that ends harm to people never waits for the count.
 
 ## Before You Start
@@ -33,7 +33,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 - **Is anybody being harmed now?** Ending that comes before any plan. Whoever must approve a change to the live thing still does.
 - **New to the framework?** Read the first part of [the planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md).
 - **Running a plan?** Read [the page on it](../../../.agent/skills/planning/plan/references/running-a-plan.md).
-- **In another repository,** read its own rules first, in its `AGENTS.md` or `CLAUDE.md`: they decide whether you may write there, and how.
+- **In another repository,** read its own rules first, in its `AGENTS.md` or `CLAUDE.md`: they say whether and how you may write there.
 - **Changing a term, a field, a limit, a check, a message or a template of the planning framework itself?** Plan that work like any other, and make the change by [its own page](../../../.agent/skills/planning/plan/references/changing-the-framework.md). What the owner set or agreed changes only on the owner's word.
 
 ## Workflow
@@ -42,7 +42,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 **A repair, an advisory or maintenance goes by [the page on upkeep](../../../.agent/skills/planning/plan/references/upkeep.md) first.**
 
-**For a work plan under a given delivery plan, or a job card under a given work plan,** read what that plan links to and the register of requests, and no more. If a fact you need is not there, look for it as below, the record of the owner's answers first, before you ask. Then go to step 2. For all other work:
+**For a work plan under a given delivery plan, or a job card under a given work plan,** read only what that plan links to and the register of requests. If a fact you need is not there, look for it as below, the record of the owner's answers first, before you ask. Then go to step 2. For all other work:
 
 1. Search the plans, ended ones too, the decision records, the skills and the record of the owner's answers for the plan's central noun, not your own words for the idea. **If the thing is there, was declined, or stopped and what would reopen it has not happened, write no plan:** tell whoever asked, with the place. Else cite what is agreed, and add only what it lacks. The owner's word now beats an old plan or refusal: name it, dated, and go on. Safety limits and standing bans hold.
 2. For a vision, an initiative or a strategic plan, and for any request that names a solution ("we need X"), first write down the gap, whom it harms, why you think it happens, and what success looks like.
@@ -53,7 +53,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 ### 2. Find where the work belongs
 
-Where a plan needs a parent, none exists that it can truly serve, and it restores nothing, **write no plan file, name no false parent, and put the question of its place to the owner.** Ask only that, and say what you looked at and where the work might belong. Small work may need no plan file: `start-right` says when, under "Work Shape and Simple Plan". Only a vision and a standing runbook need no parent. **A new vision or initiative is written only at the owner's word.**
+Where a plan needs a parent, none exists that it can truly serve, and it restores nothing, **write no plan file, name no false parent, and ask the owner where it belongs.** Ask only that; say what you looked at and where it might fit. Small work may need no plan file: `start-right` says when, under "Work Shape and Simple Plan". Only a vision and a standing runbook need no parent. **A new vision or initiative is written only at the owner's word.**
 
 **As long as `tiers/planning-vision.md` is missing, only a vision goes there:** any other plan, even a repair, is an older node. With a vision there, a plan goes where the plan it serves is. An initiative, and a plan that `restores` something, go under `tiers/`. A work plan serves only a delivery plan under `tiers/`.
 
@@ -74,9 +74,9 @@ A delivery plan takes the name of its strategic plan, with the next number that 
 
 A job card asks for one thing to be recognised, never for a choice. Only its `requests`, and the `state` of a repair by itself, are ever edited: a better card is a new file, and the old one is taken out. No two cards of one work plan write the same file.
 
-Where a request could mean plans at two tiers, say which you take, and why. Never take the higher one by default.
+Where a request could mean two tiers, say which you take, and why: never the higher by default.
 
-**Is there room?** Where the delivery plan already has twelve work plans, counting those ended, add none: stop, and tell the Coordinator who runs it. A fix or a rerun inside a work plan is not counted.
+**Is there room?** Where the delivery plan has twelve work plans, ended ones too, add none: stop, and tell its Coordinator. A fix or rerun in a work plan is not counted.
 
 ### 3. Make the file
 

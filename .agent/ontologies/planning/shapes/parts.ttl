@@ -442,6 +442,33 @@ rule:criterion-link-no-other a sh:NodeShape ;
   sh:severity sh:Violation ;
   sh:message "This criterion link has a field that belongs elsewhere. It has `id`, `criterion` and no other." .
 
+rule:extra-place-because a sh:PropertyShape ;
+  dcterms:identifier "01a2bce3-2474-76a9-8b89-c27d157991c1" ;
+  rdfs:comment "Reads `because` of each extra place." ;
+  sh:targetClass plan:ExtraPlace ;
+  sh:path plan:noOtherCanStop ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "An `extra_place` has one `because`: why none of the live plans can be paused safely, or be stopped or finished first. If one of them can, pause or finish that one, and take this field out." .
+
+rule:extra-place-until a sh:PropertyShape ;
+  dcterms:identifier "01a2bce3-2474-7c67-8e12-57bbe99ceb7c" ;
+  rdfs:comment "Reads `until` of each extra place." ;
+  sh:targetClass plan:ExtraPlace ;
+  sh:path plan:extraUntil ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "An `extra_place` has one `until`: what ends it, as something that a reader could see has happened. The place is lent for a time, and never kept." .
+
+rule:extra-place-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2bce3-2474-7a2a-80f1-86700835df0c" ;
+  rdfs:comment "Compares each field of the extra place with the ones that it may have." ;
+  sh:targetClass plan:ExtraPlace ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:noOtherCanStop plan:extraUntil
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This `extra_place` has a field that belongs elsewhere. It has `id`, `because`, `until` and no other." .
+
 rule:restored-link-one a sh:NodeShape ;
   dcterms:identifier "01a2aeb8-0b0c-7dd5-8eae-2437547c29cd" ;
   rdfs:comment "Counts what each link to something restored leads to." ;

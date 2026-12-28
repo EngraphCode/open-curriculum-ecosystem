@@ -77,9 +77,19 @@ Ending harm waits for none of these.
 
 ## What it takes
 
-- **An item the size of a work plan takes no place in any delivery plan,** so it goes ahead also when every live one is full. It takes a place among the work that its Coordinator has in hand, and has two fixes and reruns of its own. A job card that is upkeep by itself has the same. Maintenance that a live plan needs is the exception: it is one of that plan's twelve.
-- **An item the size of a delivery plan takes one of the three live places.**
-- **Where no live place is free,** the lowest-priority live work yields, at the end of the work plan or job card in hand. A delivery plan that gives up its live place is `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. The command refuses it where no live delivery plan of upkeep has the place.
+Upkeep is ordinary work, however often it comes back. **Every item takes one of the three live places, a small one too,** until it ends.
+
+- **An item the size of a delivery plan** takes its place by being `live`.
+- **A work plan or a job card that is upkeep by itself** takes a place that the command does not count, so the Coordinator counts it. It has two fixes and reruns of its own. Maintenance that a live plan needs is no item by itself: it is one of that plan's twelve.
+- **Where no place is free, other work makes room.** The lowest-priority live work stops at the end of the work plan or job card in hand, or is finished first. For upkeep the size of a delivery plan, the plan that stops becomes `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. For a smaller item that plan stays `live`, since the command refuses `yielded` there, and starts no job until the item has ended.
+- **A place is free for a plan only where that plan may run there:** not beside another live plan of its strategic plan, nor beside a live plan that it conflicts with. This holds for every plan. So a plan that has yielded may rightly wait beside a place that stands empty.
+- **There is one extra place, and only where all four of these hold:**
+  1. None of the live plans can be paused safely, or be stopped or finished first.
+  2. It is lent for a time, and ends with the upkeep or as soon as an ordinary place is free.
+  3. No other plan has it. There is never a second.
+  4. The work is upkeep.
+
+  A live delivery plan of upkeep takes it with the field `extra_place`: `because` says why the first holds, and `until` says what ends it. The command refuses the field where one of the two is missing, on new work, on a plan that is not `live`, on a second plan and, in a run over every repository of the project, while an ordinary place is free. **It does not judge whether `because` is true: the Coordinator and the reviewer do.** The limit of one live plan in a strategic plan holds here too. A smaller item has no such field, and waits until other work makes room.
 - But for the batch of maintenance, upkeep counts against no initiative's limits and no strategic plan's appetite.
 
 ## The order of priority
@@ -113,7 +123,7 @@ Two things are not yet work:
 
 ## Judgement, not machinery
 
-Upkeep is never split, merged, relabelled or reclassified to fit a tier, a cap or the order. The reviewer of upkeep asks:
+Upkeep that is over a limit is split along its concepts, as any plan is. The parts still need the agreement that the whole needed. It is never merged, relabelled or reclassified to fit a tier, a cap or the order. The reviewer of upkeep asks:
 
 - What behaviour that worked before does it restore, or what does it keep working while nothing is broken? A bug fix adds its proof first.
 - Can any user now do something that they could not before?

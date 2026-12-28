@@ -137,6 +137,12 @@ plan:Agreement a owl:Class ;
   skos:definition "The human engineer's agreement to a plan."@en ;
   rdfs:subClassOf plan:Part .
 
+plan:ExtraPlace a owl:Class ;
+  dcterms:identifier "01a2bce3-2474-7242-8862-9bc4f6205556" ;
+  rdfs:label "Extra place"@en ;
+  skos:definition "The one live place beyond the ordinary ones, for upkeep that cannot wait while no other work can stop."@en ;
+  rdfs:subClassOf plan:Part .
+
 plan:Checkpoint a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7dc0-9c05-4e2a4414bf1a" ;
   rdfs:label "Checkpoint"@en ;
@@ -680,6 +686,14 @@ plan:restores a owl:ObjectProperty ;
   rdfs:range plan:RestoredLink ;
   rdfs:subPropertyOf plan:holds .
 
+plan:hasExtraPlace a owl:ObjectProperty ;
+  dcterms:identifier "01a2bce3-2474-73a5-8372-cb3ef2fd2fd8" ;
+  rdfs:label "extra place"@en ;
+  skos:definition "Only for upkeep that is `live`, only while the three ordinary places are taken by work that can neither be paused safely, nor be stopped or finished first, and only for one plan at a time. Any other plan leaves this out. The agreement does not cover this field, since it says where the plan runs and not what it promises."@en ;
+  rdfs:domain plan:DeliveryPlan ;
+  rdfs:range plan:ExtraPlace ;
+  rdfs:subPropertyOf plan:holds .
+
 plan:advances a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b98-7c81-bcdf-cf626964bd94" ;
   rdfs:label "advances"@en ;
@@ -792,7 +806,7 @@ plan:toRequest a owl:ObjectProperty ;
 plan:agreesTo a owl:ObjectProperty ;
   dcterms:identifier "01a2aea2-f82e-717a-a09b-dc0b30f883d0" ;
   rdfs:label "version"@en ;
-  skos:definition "The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version."@en ;
+  skos:definition "The version of what was agreed to: the plan as it stood, without its `state`, its `requests` and its `extra_place`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version."@en ;
   rdfs:domain plan:Agreement ;
   rdfs:range plan:Version ;
   rdfs:subPropertyOf plan:holds .
@@ -902,6 +916,22 @@ plan:advisory a owl:DatatypeProperty ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range xsd:string ;
   skos:example "https://github.com/advisories/GHSA-c2qf-rxjj-qqgw" .
+
+plan:noOtherCanStop a owl:DatatypeProperty ;
+  dcterms:identifier "01a2bce3-2474-7ae8-86a5-4bc61b8082ed" ;
+  rdfs:label "because"@en ;
+  skos:definition "Why none of the live plans can be paused safely, or be stopped or finished first, so that a person can judge whether it is so. No program does."@en ;
+  rdfs:domain plan:ExtraPlace ;
+  rdfs:range xsd:string ;
+  skos:example "The other three are each half way through a move of data, and none can stop there safely." .
+
+plan:extraUntil a owl:DatatypeProperty ;
+  dcterms:identifier "01a2bce3-2474-77fc-8949-9bb7727909e6" ;
+  rdfs:label "until"@en ;
+  skos:definition "What ends the extra place, as something that a reader could see has happened. It ends sooner where an ordinary place is free, which this plan then has."@en ;
+  rdfs:domain plan:ExtraPlace ;
+  rdfs:range xsd:string ;
+  skos:example "The sign-in works again." .
 
 plan:estimateMinutes a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-734b-b245-0369e5b29aa5" ;
@@ -1191,7 +1221,7 @@ plan:textMark a owl:DatatypeProperty ;
 plan:agreementMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b00e-29db-765d-8ce1-f0814a1eab00" ;
   rdfs:label "agreement mark"@en ;
-  skos:definition "The mark that an agreement to a plan carries: the text mark with `state` and `requests` left out too, so that every other part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
+  skos:definition "The mark that an agreement to a plan carries: the text mark with `state`, `requests` and `extra_place` left out too, so that every other part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 
@@ -1271,6 +1301,7 @@ plan:hasCheckpoint plan:onlyInPlans true .
 plan:hasStage plan:onlyInPlans true .
 plan:hasStep plan:onlyInPlans true .
 plan:restores plan:onlyInPlans true .
+plan:hasExtraPlace plan:onlyInPlans true .
 plan:advances plan:onlyInPlans true .
 plan:leavesUnmet plan:onlyInPlans true .
 plan:waitsFor plan:onlyInPlans true .
@@ -1924,6 +1955,8 @@ plan:reconsiderWhenStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7bb5
   plan:staysBecause "What would change the decision may be seen better later." .
 plan:advisoryStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7d2d-8612-26c0cd2d750f" ; plan:ofProperty plan:advisory ; plan:staysFrom plan:never ;
   plan:staysBecause "One advisory may be known by several numbers and addresses. What it exposes stands in `restores`, which stays." .
+plan:hasExtraPlaceStays a plan:Staying ; dcterms:identifier "01a2bce3-2474-7547-8ddd-b9e7fe4d60c8" ; plan:ofProperty plan:hasExtraPlace ; plan:staysFrom plan:never ;
+  plan:staysBecause "It comes when no other work can stop, and goes when a place is free." .
 plan:estimateMinutesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7cb7-a214-daa22d82bba6" ; plan:ofProperty plan:estimateMinutes ; plan:staysFrom plan:never ;
   plan:staysBecause "An estimate is made better as more is known." .
 plan:writesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-77e2-8ffe-68c5cd8723ef" ; plan:ofProperty plan:writes ; plan:staysFrom plan:never ;

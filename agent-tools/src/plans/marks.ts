@@ -37,8 +37,12 @@ const OF_THE_FILE = ofPlan(
 );
 /** Which text this is, and who agreed to it. The plan's own id is left out too, as an address. */
 const OF_THE_TEXT = ofPlan('hasVersion', 'hasAgreement');
-/** What may change in a plan that is agreed: its state, and which requests it answers. */
-const NOT_AGREED = ofPlan('state', 'answersRequest');
+/**
+ * What may change in a plan that is agreed: its state, which requests it answers, and the extra
+ * place that upkeep has for a time. That says where the plan runs and not what it promises, and it
+ * is given by rules that ask nobody anew.
+ */
+const NOT_AGREED = ofPlan('state', 'answersRequest', 'hasExtraPlace');
 const TITLE = `${PLAN}pageHeading`;
 const SUMMARY = `${PLAN}summary`;
 /** What writing an agreed outline out adds to it. A plan that is only named has neither. */
@@ -52,7 +56,7 @@ export interface Marks {
    * that it holds is named there by its id, and has a mark of its own.
    */
   readonly text: string;
-  /** That of what an agreement to a plan covers: its text without its `state` and its `requests`. A part has none. */
+  /** That of what an agreement to a plan covers: its text without its `state`, its `requests` and its `extra_place`. A part has none. */
   readonly agreement?: string;
   /** That of what an agreement to a plan covers, without its `checkpoints` and its `stages`. A part has none. */
   readonly outline?: string;

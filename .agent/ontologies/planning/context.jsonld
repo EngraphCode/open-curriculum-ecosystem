@@ -87,6 +87,13 @@
       }
     },
     "advisory": "https://example.org/oce/planning#advisory",
+    "extra_place": {
+      "@id": "https://example.org/oce/planning#hasExtraPlace",
+      "@context": {
+        "because": "https://example.org/oce/planning#noOtherCanStop",
+        "until": "https://example.org/oce/planning#extraUntil"
+      }
+    },
     "unmet": {
       "@id": "https://example.org/oce/planning#leavesUnmet",
       "@context": {

@@ -359,6 +359,20 @@
         "from": "title: Garden tools, their list\n",
         "to": "title: Garden tools, their list\nconflicts_with:\n  - id: {new9}\n    plan: {shelf}\n"
       }
+    ],
+    "the first repair has the extra place": [
+      {
+        "in": "example/delivery-plans/mend-1.md",
+        "from": "title: Mend the first tool\n",
+        "to": "title: Mend the first tool\nextra_place:\n  - id: {new7}\n    because: The other three are each half way through moving the tools, and none can stop there safely.\n    until: The lock of the shed closes again.\n"
+      }
+    ],
+    "the second repair has the extra place": [
+      {
+        "in": "example/delivery-plans/mend-2.md",
+        "from": "title: Mend the second tool\n",
+        "to": "title: Mend the second tool\nextra_place:\n  - id: {new8}\n    because: The other three are each half way through moving the tools, and none can stop there safely.\n    until: The lock of the shed closes again.\n"
+      }
     ]
   },
   "cases": [
@@ -1495,6 +1509,44 @@
           "also": [
             "cap-active-strategic-plans at all plans"
           ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the first repair is live"
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "the second repair is live"
+            },
+            {
+              "do": "the first repair has the extra place"
+            }
+          ]
         }
       ],
       "twins": [
@@ -1638,6 +1690,20 @@
             "in": "example/delivery-plans/more-2.md",
             "from": "criterion: {strat-c2}",
             "to": "criterion: b000000d-0000-7000-8000-00000000000d"
+          }
+        ],
+        [
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the first repair is live"
+          },
+          {
+            "do": "the first repair has the extra place"
           }
         ]
       ]
@@ -2402,6 +2468,46 @@
           "also": [
             "yielded-with-a-place-free at example/delivery-plans/kitchen.md"
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md",
+            "example/delivery-plans/mend-3.md"
+          ],
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "the second repair is live"
+            },
+            {
+              "do": "the third repair is live"
+            },
+            {
+              "do": "the first repair has the extra place"
+            },
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/mend-3.md",
+              "from": "state: live\n",
+              "to": "state: yielded\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -2923,6 +3029,107 @@
           },
           {
             "do": "the second repair and the shelf conflict"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "one-extra-place",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/mend-1.md",
+            "example/delivery-plans/mend-2.md"
+          ],
+          "changes": [
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "the second repair is live"
+            },
+            {
+              "do": "the first repair has the extra place"
+            },
+            {
+              "do": "the second repair has the extra place"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the first repair is live"
+          },
+          {
+            "do": "the first repair has the extra place"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "extra-place-while-one-is-free",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/mend-1.md"
+          ],
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "the first repair has the extra place"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the first repair is live"
+          },
+          {
+            "do": "the first repair has the extra place"
+          }
+        ],
+        [
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the first repair is live"
+          },
+          {
+            "do": "the first repair has the extra place"
           }
         ]
       ]

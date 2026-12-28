@@ -82,6 +82,36 @@ rule:delivery-plan-advisory a sh:NodeShape ;
   sh:severity sh:Violation ;
   sh:message "A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, and any other plan has none." .
 
+rule:delivery-plan-extra-place a sh:PropertyShape ;
+  dcterms:identifier "01a2bce3-2474-7408-8969-92c554100496" ;
+  rdfs:comment "Counts the extra places of the plan." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path plan:hasExtraPlace ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A delivery plan has one `extra_place` at most, with its `id`, a `because` and an `until`." .
+
+rule:delivery-plan-extra-place-kind a sh:NodeShape ;
+  dcterms:identifier "01a2bce3-2474-7aed-8f0e-5f5e319089a5" ;
+  rdfs:comment "Reads the kind of the work of each plan with an extra place." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:property [ sh:path plan:hasExtraPlace ; sh:maxCount 0 ] ]
+    [ sh:property [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix plan:maintenance ) ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "Only upkeep has an `extra_place`, and this plan is `new work`. Take the field out. New work waits until one of the three ordinary places is free." .
+
+rule:delivery-plan-extra-place-state a sh:NodeShape ;
+  dcterms:identifier "01a2bce3-2474-738f-82d7-0f1b9abce0a1" ;
+  rdfs:comment "Reads the state of each plan with an extra place." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:property [ sh:path plan:hasExtraPlace ; sh:maxCount 0 ] ]
+    [ sh:property [ sh:path plan:state ; sh:minCount 1 ; sh:in ( plan:live ) ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "Only a plan that is `live` has an `extra_place`, since the place ends with the upkeep that it was given for. Take the field out. A plan that has not started gets it in the change that makes it `live`." .
+
 rule:delivery-plan-place a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa58-70d5-b13f-40a88f55bb16" ;
   rdfs:comment "Compares whether the plan serves with whether it has a place." ;
@@ -205,7 +235,7 @@ rule:delivery-plan-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
-    plan:hasTheme plan:state plan:whyDropped plan:reconsiderWhen plan:leavesUnmet plan:workKind plan:serves plan:restores plan:advisory plan:place plan:advances plan:hasCriterion plan:hasStoppingCriterion plan:hasCheckpoint plan:hasStage plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
+    plan:hasTheme plan:state plan:whyDropped plan:reconsiderWhen plan:leavesUnmet plan:workKind plan:serves plan:restores plan:advisory plan:hasExtraPlace plan:place plan:advances plan:hasCriterion plan:hasStoppingCriterion plan:hasCheckpoint plan:hasStage plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
     plan:why plan:intent plan:whoGains plan:impact plan:hasGain plan:gainNotRead
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath

@@ -1,4 +1,5 @@
-# Counts the live places that are taken over every repository read, and looks whether the one of its own strategic plan is, for each delivery plan that has yielded.
+# Counts the live places that are taken over every repository read, and looks whether one is free for each delivery plan that has yielded.
+# A place is free for a plan only where that plan may run there: beside no live plan of its strategic plan, and beside none that it conflicts with.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -16,7 +17,6 @@ WHERE {
       plan:state plan:live ;
       plan:serves/plan:toPlan ?above .
   }
-  # One that conflicts with a live plan cannot take the place.
   FILTER NOT EXISTS {
     ?subject (plan:conflictsWith/plan:toPlan)|(^plan:toPlan/^plan:conflictsWith) ?against .
     ?against plan:state plan:live .
@@ -24,5 +24,5 @@ WHERE {
   # What took the place may be in a repository that this run did not read. The print says so.
   FILTER EXISTS { ?run plan:readsRepository ?read , ?another . FILTER(?read != ?another) }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This delivery plan has yielded its live place, and a live place is free: ", STR(?count), " of the 3 are taken over every repository read, and no other delivery plan of its strategic plan is live. A plan yields only while upkeep needs a place and none is free. Make this one `live`, or end it.") AS ?message)
+  BIND(CONCAT("This delivery plan has yielded its live place, and a live place is free for it: ", STR(?count), " of the 3 are taken over every repository read, no other delivery plan of its strategic plan is live, and it conflicts with no live plan. A plan yields only while upkeep needs a place and none is free. Make this one `live`, or end it.") AS ?message)
 }
