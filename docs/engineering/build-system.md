@@ -522,10 +522,18 @@ inputs leave out. It cannot see what an external import opens, so it refuses a n
 one until somebody has added it to the list in `planning-run-reads.ts`. No turbo
 task runs that validator, so no cache replays its verdict.
 
-In CI the job `planning-ontology` does not use the remote cache. Each push to
-`main` runs the cases in full and, when they pass, stores turbo's local cache in
-GitHub's own cache. A pull request brings the newest store back, so it replays
-that pass while the task's hash is the same, and runs the cases when the hash
+In CI the job `planning-ontology` judges the cases in shares, each on a runner of
+its own. It gives the task `--share <at>/<of>`, from the runner's place in the
+job's matrix and the number of runners in it, so the matrix alone says how many
+shares there are. Turbo hashes a task's arguments, so each share has a hash of its
+own, and the whole run, which has no such argument, has another. A share fails
+unless it judged each of its own cases once, and when it has none.
+
+That job does not use the remote cache. Each push to
+`main` runs the cases in full, and each share that passes stores turbo's local
+cache in GitHub's own cache, under a key that names the share. A pull request
+brings the newest store of each share back, so it replays
+that pass while the task's hash is the same, and runs the share when the hash
 differs or no store is found. Turbo does not hash `ci.yml` or the setup action,
 so a change to either asks for a new store and the cases run. A pull request
 stores nothing: one that changes what the cases read runs them at each push.
