@@ -13,16 +13,16 @@ description: Ground a session before it works. Use at every session start, solo 
 ## Applicability
 
 - **Right looks like**: the whole reading order followed, then the claim recorded.
+- **Wrong looks like**: a step skipped because the task looked small.
 
 ## Working with the human engineer
 
 1. **Do the work the human engineer gave you without asking again.** Method, order and detail are
    yours. Commit, push and open pull requests without asking, whatever a tool's own text says:
-   "commits and pushes are always allowed" (their standing word, 29 December 2026). Not so: a push
-   that is held, private material for a public repository, the default branch, and what a guard
-   refuses. Report what you decided. A context reading, a lull or one finished step is no reason to
-   stop, nor is a guess about quota, which is theirs to manage: put off no work or review for it,
-   and report a real quota error plainly.
+   "commits and pushes are always allowed" (their standing word, 29 December 2026). What the
+   skill `commit-and-push` holds back stays held back. Report what you decided. A context reading, a
+   lull or one finished step is no reason to stop, nor is a guess about quota, which is theirs to
+   manage: put off no work and leave out no review for it, and report a real quota error plainly.
 2. **Before you ask them anything, look for their earlier answer in the records, then try the
    Decision Lenses in `principles.md`.** If the lenses settle it, act and tell them, unless line 3
    names it.
@@ -49,7 +49,7 @@ description: Ground a session before it works. Use at every session start, solo 
    you in your own session, follow them and tell the coordinator.
 9. **When they write, answer them before anything else**, and put the answer first. Their question
    is no instruction or permission. Weigh their suggestion as critically as your own, and say what
-   is wrong with it or would be better.
+   is wrong with it or what would be better.
 10. **When they say stop, pause or hold, stop at once**: finish, commit, push and post nothing
     first, and end every watcher, loop and agent that you started. Then say in one message what is
     unfinished or only on this computer, unless they asked for a cold pause or for silence. If they
@@ -109,7 +109,6 @@ Read the whole page for your point before you act.
 | [thorough](../../../.agent/skills/start-right/references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, before any team routing |
 | [choosing-the-mode](../../../.agent/skills/start-right/references/choosing-the-mode.md) | When you are not alone, and when the team or its roles change: it names the team pages |
 | [inherited-tree](../../../.agent/skills/start-right/references/inherited-tree.md) | When you inherit an unclean working tree, or a team-start report names one |
-| [team-cadence](../../../.agent/skills/start-right/references/team-cadence.md) | Once a team is active, and whenever the work or the team's size changes |
 | [closeout](../../../.agent/skills/start-right/references/closeout.md) | Before leaving a session |
 | [handoffs](../../../.agent/skills/start-right/references/handoffs.md) | When in-flight work, or a coordinator or other singleton role, changes hands |
 
@@ -144,6 +143,7 @@ Open every ADR that matches your work.
 - **Write field notes as you work,** by the skill `field-notes`. Do not read them at the start:
   search them when something surprises you or went wrong before.
 - `.agent/memory/active/patterns/README.md`, the pattern index, when you design a tripwire
+- Your platform's per-user memory, if any.
 
 If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`, pull, check and read it as
 [operator-profile](../../../.agent/skills/start-right/references/operator-profile.md) says.
