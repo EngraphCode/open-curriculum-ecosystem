@@ -15,7 +15,7 @@ Before the first plan of a new repository can be checked, that repository needs 
 | Vision         | Anybody in the town can borrow the tool they need                                                                               |
 | Initiative     | People find out what they can borrow before they come                                                                           |
 | Strategic plan | The bet: a list on the website brings people who did not know of the library. It has criteria that would show whether it does   |
-| Delivery plan  | The first of at most five: the list shows each tool and whether it is in. People can use it, and it shows whether anybody looks |
+| Delivery plan  | The first of at most ten: the list shows each tool and whether it is in. People can use it, and it shows whether anybody looks |
 | Work plan      | One job in that: the list marks a tool as out when it is lent                                                                   |
 | Job card       | Closed steps inside that job: put these forty names in the agreed form                                                          |
 
@@ -57,7 +57,7 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 
 ## A strategic plan, its limits and its split
 
-- **Appetite:** at most five delivery plans, fixed when the strategic plan is written. It may be set lower, and is never raised. The five is for a time, until the owner has reviewed the planning limits, and it was four before. Those that are live, yielded, done or stopped count, and none of them is taken out or goes over to another strategic plan.
+- **Appetite:** at most ten delivery plans, fixed when the strategic plan is written. It may be set lower, and is never raised. The ten is for a time, until the owner has reviewed the planning limits, and it was four before. Those that are live, yielded, done or stopped count, and none of them is taken out or goes over to another strategic plan.
 - **When it is split,** the owner is shown how many delivery plans the whole has started, how many its parts now ask for in all, and whether that is still worth it.
 - **A split that would need a new initiative** comes to the owner.
 - **At most three initiatives are `active`,** and at most five strategic plans are active across all of them. The five is for a time, until the owner has reviewed the planning limits, and it was three before. Wherever either limit comes into play, the owner decides. Until then a new strategic plan stays a `sketch`, and a new initiative `inactive`, within the limit of two.

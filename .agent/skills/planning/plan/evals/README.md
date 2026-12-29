@@ -1076,5 +1076,5 @@ The session that wrote the sentence read them, and no reader who did not know th
 - **The two sentences of the skill that were mended beside the limit,** when it was raised to five. One says that a work plan or a job card that is upkeep by itself "waits for no such reading of the plan; its brief is still checked."
   The other no longer leaves "the wait for the premise check" out of the ten minutes of a work plan. No case tried either.
 - **How the limit is met in a plan that is not new,** such as a sketch that becomes active, or over several repositories that are read together.
-- **The limit of five delivery plans in a strategic plan,** and the words on a reason that only links elsewhere. Both came after these runs, and no case tried either.
+- **The limit of ten delivery plans in a strategic plan,** and the words on a reason that only links elsewhere. Both came after these runs, and no case tried either.
 - The answers of the first six runs were read first by the session that wrote the cases and the rule, and that knew the text, and then by the reader who did not know the results.

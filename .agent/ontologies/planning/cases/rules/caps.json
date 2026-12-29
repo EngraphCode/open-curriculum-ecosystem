@@ -324,7 +324,7 @@
         "to": ""
       }
     ],
-    "the first strategic plan has five delivery plans": [
+    "the first strategic plan has ten delivery plans": [
       {
         "copy": "example/delivery-plans/book.md",
         "to": "example/delivery-plans/more-1.md",
@@ -354,6 +354,56 @@
         "in": "example/delivery-plans/more-3.md",
         "from": "place: 2",
         "to": "place: 5"
+      },
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-4.md",
+        "title": "More of it 4"
+      },
+      {
+        "in": "example/delivery-plans/more-4.md",
+        "from": "place: 2",
+        "to": "place: 6"
+      },
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-5.md",
+        "title": "More of it 5"
+      },
+      {
+        "in": "example/delivery-plans/more-5.md",
+        "from": "place: 2",
+        "to": "place: 7"
+      },
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-6.md",
+        "title": "More of it 6"
+      },
+      {
+        "in": "example/delivery-plans/more-6.md",
+        "from": "place: 2",
+        "to": "place: 8"
+      },
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-7.md",
+        "title": "More of it 7"
+      },
+      {
+        "in": "example/delivery-plans/more-7.md",
+        "from": "place: 2",
+        "to": "place: 9"
+      },
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-8.md",
+        "title": "More of it 8"
+      },
+      {
+        "in": "example/delivery-plans/more-8.md",
+        "from": "place: 2",
+        "to": "place: 10"
       }
     ],
     "the second repair and the shelf conflict": [
@@ -381,17 +431,17 @@
           ],
           "changes": [
             {
-              "do": "the first strategic plan has five delivery plans"
+              "do": "the first strategic plan has ten delivery plans"
             },
             {
               "copy": "example/delivery-plans/book.md",
-              "to": "example/delivery-plans/more-4.md",
-              "title": "More of it 4"
+              "to": "example/delivery-plans/more-9.md",
+              "title": "More of it 9"
             },
             {
-              "in": "example/delivery-plans/more-4.md",
+              "in": "example/delivery-plans/more-9.md",
               "from": "place: 2",
-              "to": "place: 6"
+              "to": "place: 11"
             }
           ]
         }
@@ -399,7 +449,7 @@
       "twins": [
         [
           {
-            "do": "the first strategic plan has five delivery plans"
+            "do": "the first strategic plan has ten delivery plans"
           }
         ]
       ]

@@ -186,7 +186,7 @@
             {
               "in": "example/strategic-plans/first-loans.md",
               "from": "appetite: 3\n",
-              "to": "appetite: 6\n"
+              "to": "appetite: 11\n"
             }
           ]
         },
@@ -211,7 +211,7 @@
           {
             "in": "example/strategic-plans/first-loans.md",
             "from": "appetite: 3\n",
-            "to": "appetite: 5\n"
+            "to": "appetite: 10\n"
           }
         ]
       ]
