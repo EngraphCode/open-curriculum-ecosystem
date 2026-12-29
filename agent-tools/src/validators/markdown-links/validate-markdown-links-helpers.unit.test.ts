@@ -53,8 +53,15 @@ describe('selectScanSources', () => {
   });
 
   it('keeps an accented file whose name the disk and git spell in different Unicode forms', () => {
-    const onDisk = 'docs/cafe\u0301.md';
-    expect(selectScanSources([onDisk], ['docs/caf\u00e9.md'])).toEqual([onDisk]);
+    const decomposed = 'docs/cafe\u0301.md';
+    const composed = 'docs/caf\u00e9.md';
+    expect(selectScanSources([decomposed], [composed])).toEqual([decomposed]);
+    expect(selectScanSources([composed], [decomposed])).toEqual([composed]);
+  });
+
+  it('keeps a file whose name the disk and git spell in different letter case', () => {
+    expect(selectScanSources(['docs/Guide.md'], ['docs/guide.md'])).toEqual(['docs/Guide.md']);
+    expect(selectScanSources(['docs/guide.md'], ['docs/Guide.md'])).toEqual(['docs/guide.md']);
   });
 });
 

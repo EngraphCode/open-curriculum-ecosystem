@@ -69,7 +69,10 @@ const INVENTORY_IGNORE_GLOBS = [
   '.github/copilot-worktrees/**',
 ] as const;
 
-/** Additional non-live or generated Markdown sources excluded from validation. */
+/**
+ * Additional sources excluded from validation: files that git can hold but whose
+ * links are not policed. What git ignores needs no entry ({@link selectScanSources}).
+ */
 const SOURCE_IGNORE_GLOBS = [
   ...INVENTORY_IGNORE_GLOBS,
   '**/archive/**',
@@ -82,18 +85,6 @@ const SOURCE_IGNORE_GLOBS = [
   // output preserved word-for-word quoting a README's sibling link);
   // link integrity is not a property frozen records can or should hold.
   '.agent/state/collaboration/handoffs/**',
-  // Machine-local scratch at the repo root (gitignored): agent working
-  // trees and review workspaces land here and are never live sources.
-  'tmp/**',
-  // design-sync working surfaces (gitignored, regenerated per sync): the
-  // staged converter scripts and the built upload bundle. The bundle's
-  // generated Markdown resolves links against the UPLOADED project layout,
-  // not this repo's, so repo-relative validation is meaningless for it.
-  '.ds-sync/**',
-  'ds-bundle/**',
-  // Same class: the curation sync's per-sync staging of direct-write drafts
-  // (MCP-160) — their links resolve against the studio project layout.
-  'packages/design/oak-design-system/.sync-staging/**',
   // Retained skill eval results: a model's answers and the runner's records
   // of them, frozen as evidence. An answer can write a placeholder link as
   // an example (`[ADR-NNN](…)`), and a record is never corrected to pass.
@@ -201,7 +192,10 @@ async function main(): Promise<void> {
   const report = findBrokenLinks(files, repoPaths, trackedPaths.value);
 
   if (report.totals.brokenLinks === 0) {
-    writeLine('validate-markdown-links: OK (no broken internal links in scanned surfaces).');
+    writeLine(
+      `validate-markdown-links: OK (no broken internal links in ` +
+        `${String(report.totals.filesScanned)} scanned files).`,
+    );
     return;
   }
 

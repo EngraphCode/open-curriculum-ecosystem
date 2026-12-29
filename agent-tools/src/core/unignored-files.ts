@@ -30,9 +30,9 @@ const UNIGNORED_FILES_ARGS = [
  * @remarks
  * The rules are this clone's, never the developer's global excludes file. A
  * tracked file that a rule matches is listed, and so is one deleted from the
- * disk but not yet from the index. git never looks inside a nested checkout, so
- * none of its files is listed. A file in an unfinished merge can be listed more
- * than once.
+ * disk but not yet from the index. git never looks inside a nested checkout: an
+ * untracked one is a single entry that ends in `/`, and none of its files is
+ * listed. A file in an unfinished merge can be listed more than once.
  *
  * @param repoRoot - The top of the checkout to list.
  * @returns The repo-relative paths, or why git could not list them.

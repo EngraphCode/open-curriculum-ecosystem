@@ -26,7 +26,7 @@ const NUL = '\u0000';
 /** Room for the whole listing of a large repository in one read. */
 const MAX_GIT_OUTPUT_BYTES = 64 * 1024 * 1024;
 
-/** Never the developer's global excludes file, so that every machine reads the same rules. */
+/** Never the developer's global excludes file; the clone's own `.git/info/exclude` still applies. */
 export const NO_GLOBAL_EXCLUDES = ['-c', 'core.excludesFile=/dev/null'] as const;
 
 /** What one git run gave back. */

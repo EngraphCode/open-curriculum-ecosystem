@@ -57,8 +57,9 @@ export function isExcludedPath(repoRelPath: string): boolean {
  *
  * Output that git ignores reaches no commit, so a broken link in it is no fault
  * of the repository. A file inside a nested checkout is dropped too, since git
- * lists none of its files. Names are compared in one Unicode form, because a Mac
- * can hold an accented name on disk in another form than the one git lists.
+ * lists none of its files. Names are compared in one Unicode form and one letter
+ * case, because a Mac can hold a name on disk in another form or case than the
+ * one git lists, and the file would then go unchecked in silence.
  *
  * @param foundPaths - Repo-relative Markdown paths found on disk.
  * @param unignoredFiles - Every file that git tracks or would let be added.
@@ -68,8 +69,13 @@ export function selectScanSources(
   foundPaths: readonly string[],
   unignoredFiles: readonly string[],
 ): string[] {
-  const unignored = new Set(unignoredFiles.map((file) => file.normalize('NFC')));
-  return foundPaths.filter((found) => unignored.has(found.normalize('NFC')));
+  const unignored = new Set(unignoredFiles.map(spellingKey));
+  return foundPaths.filter((found) => unignored.has(spellingKey(found)));
+}
+
+/** One key for every spelling of a name that a Mac's disk takes for the same file. */
+function spellingKey(name: string): string {
+  return name.normalize('NFC').toLowerCase();
 }
 
 /**
