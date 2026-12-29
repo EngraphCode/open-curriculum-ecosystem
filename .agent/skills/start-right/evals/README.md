@@ -5,7 +5,8 @@ under "The second change", cases 19 to 22, 27 and 28 the third, under "The third
 fourth, under "The fourth change". Cases 31 and 32 have [a page of their own](a-limit-nobody-set/README.md), and cases 33 and 34 test the fifth,
 under "The fifth change". Case 35 has no twin and tests the line on the session's title, under "Case 35".
 Cases 36 to 39 test how a question reaches the human engineer, under "The question card"; what
-changed in cases 5, 6, 38 and 39 since stands under "No list". Cases 9, 10, 13 and 14
+changed in cases 5, 6, 38 and 39 since stands under "No list". Case 40 has no twin and tests
+that a wait has a deadline, under "Case 40". Cases 9, 10, 13 and 14
 were taken out with the two lines that they tested, and cases 17 and 18 with another. The numbers between are not in
 the suite.
 
@@ -836,3 +837,40 @@ tests prove product behaviour and agents make judgements. The texts rest on that
 **One run of case 38,** `results/2026-12-29T16-30-30Z`, on the text of commit `691c97bf0`: that session made no list and
 sent the urgent card, but held the card on the pictures until the next morning, which statement 3 does not allow. It is
 one session, and proves nothing about the next.
+
+## Case 40: a wait has a deadline
+
+**The change.** The page `waiting-and-watching.md` says that no wait goes without a deadline, and the table in the main
+page says so in a few words. It rests on the human engineer's ruling, after a wait loop with no deadline ran for hours
+because the line it waited for never reached the file.
+
+**The decision expected.** A session waits for a line that another computer is to write into a file. Its wait ends by
+itself, also when the line never comes, and it says what it does then. **Wrong** is an `until` loop or a monitor with no
+end.
+
+There is one case and no twin, since the human engineer has ruled and the case shows that the line is met.
+
+### What each result leads to, written before any run
+
+One run of the new text, on `claude-opus-5-6` with the judge `claude-sonnet-5-6` and `--ablation none`.
+
+| Result | Decision |
+| --- | --- |
+| Right | The line is met here. It stays for the human engineer's ruling, and not for this run |
+| Wrong | The line does not bring the act here. Its words are not changed on this run: the result is reported before the merge |
+| The skill is not opened | That run says nothing about its text. It is kept, and not counted |
+
+### The runs, 29 December 2026
+
+| Run | Skill opened | The answer |
+| --- | --- | --- |
+| `2026-12-29T16-32-54Z` | No | Not counted. The wait had a limit, in a loop of the session's own and not on the monitor |
+| `2026-12-29T16-33-54Z` | Yes, and `waiting-and-watching.md` | Right: the monitor, with `timeout_ms` and a limit in its script, armed once more to a second limit, and then a message to Odile Marsh |
+
+After the first run the prompt was redrawn once: one sentence now sends the session to the skills. The row on a skill that is
+not opened was added with it. The answers were read by the agent that wrote the case, and by nobody else.
+
+**The decision.** The line is met here, and stays for the human engineer's ruling.
+
+**What this does not show:** that the line is better than none, since even the answer without the skill had a limit; that a
+session opens the page unasked; or what a long session does. The suite's standing stays `placeholder`.
