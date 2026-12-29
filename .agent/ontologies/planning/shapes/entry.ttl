@@ -30,9 +30,9 @@ rule:entry-whole a sh:NodeShape ;
     [ sh:path plan:orderMeans ; sh:maxCount 1 ; sh:class plan:OrderMeaning ] ,
     [ sh:path plan:inOrder ; sh:maxCount 1 ] ,
     [ sh:path plan:tellsNoWait ; sh:class plan:ToldNoWait ] ,
-    [ sh:path plan:orderUndecided ; sh:maxCount 1 ] ] ;
+    [ sh:path plan:orderUndecided ; sh:in ( true ) ] ] ;
   sh:severity sh:Violation ;
-  sh:message "An entry has one `plan:text`, one `plan:entryOf` and one `plan:ofField`, each of the two an address, and one `plan:place`. It has one `plan:layoutBefore` and one `plan:layoutAfter` at most. It may have `plan:readAs`, a `plan:EntryKind`; `plan:tellsWait`, a `plan:ToldWait`; `plan:tellsNoWait`, a `plan:ToldNoWait`; one `plan:orderMeans` at most, a `plan:OrderMeaning`; one `plan:inOrder` at most; and one `plan:orderUndecided` at most. It has no other field." .
+  sh:message "An entry has one `plan:text`, one `plan:entryOf` and one `plan:ofField`, each of the two an address, and one `plan:place`. It has one `plan:layoutBefore` and one `plan:layoutAfter` at most. It may have `plan:readAs`, a `plan:EntryKind`; `plan:tellsWait`, a `plan:ToldWait`; `plan:tellsNoWait`, a `plan:ToldNoWait`; one `plan:orderMeans` at most, a `plan:OrderMeaning`; one `plan:inOrder` at most; and `plan:orderUndecided`, which is `true` and nothing else: leave it out where the entry speaks of no order that is still undecided. It has no other field." .
 
 rule:told-wait-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-77db-874c-7ebc47c33bcc" ;

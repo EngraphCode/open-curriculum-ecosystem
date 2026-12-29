@@ -326,6 +326,21 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:orderUndecided false .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
               "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:orderMeans plan:asWhy .\n\nplan:Entry a owl:Class ;"
             },
             {
