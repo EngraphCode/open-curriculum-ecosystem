@@ -1583,7 +1583,8 @@ plan:asResult a plan:EntryKind ;
 plan:asImpact a plan:EntryKind ;
   dcterms:identifier "01a2c318-5344-7dcd-8bf4-ecd2492eb99c" ;
   rdfs:label "as impact"@en ;
-  skos:definition "What changes for people, or what somebody can then do, because the result is there."@en .
+  skos:definition "What changes for people, or what somebody can then do, because the result is there."@en ;
+  skos:scopeNote "Wider than `plan:impact`: it also takes what `plan:value` takes."@en .
 
 plan:asGoal a plan:EntryKind ;
   dcterms:identifier "01a2c318-5344-768f-8f17-5b4286585464" ;
@@ -1696,7 +1697,7 @@ plan:holdsBack a owl:ObjectProperty ;
 plan:HeldPart a owl:Class ;
   dcterms:identifier "01a2c318-5344-715b-8798-808494b52969" ;
   rdfs:label "Held part"@en ;
-  skos:definition "How much of a thing a wait holds back."@en ;
+  skos:definition "What of a thing a wait holds back."@en ;
   rdfs:subClassOf plan:ListedValue .
 
 plan:toStart a plan:HeldPart ;
@@ -1750,7 +1751,7 @@ plan:ListOrder a owl:Class ;
 plan:orderIn a owl:ObjectProperty ;
   dcterms:identifier "01a2c318-5344-73bd-8209-bec75b495aa5" ;
   rdfs:label "order in"@en ;
-  skos:definition "The plan whose list it is."@en ;
+  skos:definition "The plan, or the part of one, that holds the list."@en ;
   rdfs:domain plan:ListOrder ;
   rdfs:range owl:Thing .
 
