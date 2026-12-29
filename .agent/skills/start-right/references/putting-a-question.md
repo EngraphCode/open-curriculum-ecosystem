@@ -124,18 +124,21 @@ frame it differently.
 - **Send a notification when something truly waits for them and when a long task has ended;** in doubt too, but never while
   they are asleep, save for a harm that grows: one was held back, and the work waited for nobody.
 - **Say beforehand what you are about to do** where it destroys, publishes or reaches somebody else.
-- **An unknown goes through the decision lenses at once.** What does not survive them, you decide or do. What survives,
-  or is blocked on something that only they can do, goes on a card at once, through the Lead where one runs. It waits
-  for no list and for no return: a card reaches their phone, so this holds while they are away too.
+- **An unknown goes through the decision lenses at once.** What does not survive them, you decide or do,
+  unless line 3 of the main page names it. What survives, or is blocked on something that only they can do, goes on a
+  card at once, through the Lead where one runs. It waits for no list and for no return: a card reaches their phone, so
+  this holds while they are away too.
 - **A card holds your session's turn:** first do the work that does not depend on the answer, and hand on what others
   need from you. Then raise it, in that same turn, and while the answer can still come in time.
 - **At night, or once they said that nothing is to reach them, hold the card until morning,** or until the time that
   they named, also when work is blocked on it. Only a harm that grows reaches them then, by card or notification: that
   exception is our reading, and not their word. Take them as asleep at night by their clock, unless they have just
   written.
-- **In real harm,** such as a runaway process that spends credits, you may shut down the service of our own that causes
-  it, and you tell them at once. This is their standing leave for that act alone, and line 3 of the main page does not
-  hold it back. That it holds at any hour, and without asking first, is our reading.
+- **In real harm,** such as a runaway process that spends credits, the Lead may shut down the service of our own that
+  causes it, and tells them at once. They gave this leave to the Lead alone, and for that act alone. That it is standing,
+  holds at any hour and needs no asking first, so that line 3 of the main page does not hold it back, is our reading.
+  - Any other session that sees such a harm does not shut the service down itself. It tells the Lead at once, or the
+    human engineer where no Lead runs or answers.
   - Stopping the service is all that it allows. Delete nothing. A refusal, a hook's block and the limits on other
     organisations hold as ever.
 - **A card that ends without an answer** is raised again when they are next there. Raise none on what they have put off.

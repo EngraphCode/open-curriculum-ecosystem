@@ -186,6 +186,7 @@ How you carry out two of them:
   - **The project's own instructions, settings and workspace files on this computer are kept up to date
     too,** by a delegate and without asking the owner: at your session's start, after a merge that changes
     what is installed, and before the owner starts a session. How it is done, the project's own records say.
+    (That this takes in the settings and workspace files is our reading, and not the owner's word.)
   - A change that lets agents do more is asked for before it merges, and is never first met in a refresh.
     (This is our reading, and not the owner's word.)
 - **You can use the browser for the owner,** so that they go on with their own work meanwhile. It is the

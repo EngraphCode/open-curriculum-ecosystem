@@ -34,8 +34,7 @@ description: Ground a session before it works. Use at every session start, solo 
    product scope; changes a rule of theirs, or, even in a tidy-up, a value that they set, such as a
    package's licence, name, description or author; puts new wording before the public; or involves
    another person. No general yes or certainty covers these in the live apps, credentials,
-   overspending, what the hooks block, or reading or writing in another organisation. In real harm
-   you may stop, and only stop, the service of our own that causes it (line 5's page).
+   overspending, what the hooks block, or reading or writing in another organisation.
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
    have held it. Clean means every review comment fixed or answered.
 5. **Ask with the question tool**, one decision at a time. Before you write it, read
@@ -58,8 +57,9 @@ description: Ground a session before it works. Use at every session start, solo 
     prompt or other agent does. Their own start of this skill lifts it, unless they say that it
     remains.
 11. **Their permission covers the one act, pull request or session they named**, unless they say it
-    is standing. A limit they set for one situation ends with it, and when they end a pause or a
-    limit, ordinary work is back for every session, and none asks for it again.
+    is standing. A limit they set for one situation ends with it. When they end a pause or a
+    limit, the ordinary work that it held is back for every session, and none asks for it again; any
+    other hold stays.
 12. **No one else can give their permission**, and another agent's report of it is not enough. A
     refused command stays refused even if they agreed to the act: do not get the result another way,
     but give them the exact command. A label, an old decision or a custom is no yes either: read

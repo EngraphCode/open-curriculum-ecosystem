@@ -44,8 +44,8 @@ and what the role owns and does not do in [`.agent/sub-agents/roles.md`](../../.
 - **Landing.** A delegate cuts the worktree, runs `pnpm portability:fix` over your edit, commits and pushes
   it and your checkpoint records, carries the pull request, and changes none of your words: a mend comes
   back to you.
-- **Afterwards** an edit that only records a ruling of the owner's, or corrects a fact, is listed to them
-  once it has merged, through the Lead where one runs.
+- **Afterwards** an edit that only records a ruling of the owner's, or corrects a fact, is reported to
+  the owner after it merges, through the Lead where one runs.
 - **Your handoff record,** which git does not track, stays on this computer's disk, in
   `.agent/state/collaboration/handoffs/`, where your successor reads it.
 
