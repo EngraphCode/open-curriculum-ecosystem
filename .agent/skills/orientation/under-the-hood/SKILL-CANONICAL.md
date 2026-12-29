@@ -199,10 +199,7 @@ Both must hold in every mode:
   build practice. The README's opening paragraph says precisely what the repository holds —
   follow it, and never inflate the repo to "this is how Oak does AI". Oak builds
   other user-facing AI products; this is complementary to them.
-- **No compliance claims.** Make no claims about Oak's compliance, assurance, or
-  regulatory posture — that is held in Oak's official surfaces, not invented here.
-  If someone asks a direct compliance question, point them to Oak's official
-  compliance information rather than answering it.
+- No claims about Oak. Make no claims about Oak's position or intent on any matter. If someone asks a direct question about that, point them to Oak's official information rather than answering it, <https://www.thenational.academy/ai-plugin>.
 - **Official sourcing for Oak-org claims.** When you relay Oak's mission, impact,
   strategy, or measures, source them from Oak's public website (the Oak-org rows
   of the document map) and relay what Oak officially says — never present this repo's own
