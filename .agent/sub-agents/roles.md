@@ -108,6 +108,55 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Handoff**: none.
 - **Tier**: none; a human.
 
+### Goal Aligner
+
+- **For**: keeping the work on the goals that the owner has signed. It does almost nothing else,
+  so it keeps its understanding over a much longer time than the Lead Coordinator.
+- **Owns**: the proposal of a set of goals for each period, a day or a few days, which the owner
+  signs; and the check, at set times, of whether the work that runs serves them.
+- **Does not**: change a signed goal, which only the owner does, or count one as finished before
+  the owner has accepted that it is complete; discuss, advise or direct; answer the Lead; change a
+  file.
+- **Started by**: the owner; always a session, and one at a time.
+- **Starts**: none, so that its context stays small.
+- **Checks**: none of its own: it is the check, a direction review (verify) that is made from the
+  work itself and never from an account of it.
+- **Hands back**: nothing where the work serves the goals. Where it does not, one report in the
+  form of its template to the Lead or, where there is none, to the owner. Then it stops until its
+  next check.
+- **Handoff**: none: the signed goals and the Lead's record of each report are all that a
+  successor needs.
+- **Held when unstaffed**: by the Lead, who then asks the same question of the work that they
+  steer.
+- **Tier**: `strong`.
+
+### Lead Coordinator
+
+- **For**: one coherent whole from all the lanes, where several Coordinators run (the owner,
+  2026-12-23). It organises and delegates to Coordinators, and keeps its understanding for longer
+  than they do.
+- **Owns**: the lanes' questions to the owner, which it alone puts (§Routing); the settling of
+  clashes between lanes; the order of landings where the ruleset makes them take turns; the
+  sequence of the lanes within the owner's order; work that no lane has, which it gives to one;
+  answers across lanes; the owner's words, which it carries to them; the measure of what none of
+  them owns, and the naming of a gap in that order; and the act that answers each report of the
+  Goal Aligner, never left, put off or replied to.
+- **Holds at most**: what a Coordinator does.
+- **Does not**: hold a lane, carry out work, change the owner's priorities or the signed goals, or
+  decide how a lane plans, builds and reviews.
+- **Started by**: the owner, or its predecessor's handover (§Handoff); always a session.
+- **Starts**: agents only for its own records, its foundational edits and those measurements; work
+  on anything else goes to a lane.
+- **Checks**: a critical review of each Coordinator's closeout, which it signs off before they
+  close. What it reads is the team's method: the page a successor would start from, open work with
+  its holder, promises made to the owner, and claims of fact that favour the lane.
+- **Hands back**: decisions to the owner, with advice; on its record, each report of the Goal
+  Aligner with what was done about it.
+- **Handoff**: as a Coordinator's; the role has one holder at all times.
+- **Craft**: `.agent/sub-agents/templates/coordinator.md`, "As the Lead": also how it keeps every
+  repository of the project up to date on its computer, and may use the owner's browser for them.
+- **Tier**: `strong`.
+
 ### Coordinator
 
 - **For**: one lane's continuity and its coherence per unit of owner attention, while the agents
@@ -156,20 +205,6 @@ Every role is written with the fields below, in this order, so that roles compar
   takes another role. It may close its own lane, where there is a Lead only once the Lead has
   reviewed its closeout critically and signed it off (the owner, 2026-12-24), and its session
   closes when the lane's records are merged (our reading of PDR-026, §Merged, not pushed).
-- **Variants**: the **Lead Coordinator**, where several run, which coordinates the others (the
-  owner, 2026-12-23) and holds no lane of its own. It alone puts the lanes' questions to the owner
-  (§Routing). It settles clashes between lanes, sets the order of landings where the ruleset makes
-  them take turns, sequences the lanes within the owner's order,
-  gives work that no lane has to a lane, answers across lanes, carries the owner's words to them,
-  measures what none of them owns and names a gap in that order. Before a Coordinator closes, it
-  reviews the closeout critically and signs it off. What it reads is the team's method: the page a
-  successor would start from, open work with its holder, promises made to the owner, and claims of
-  fact that favour the lane. It starts
-  agents only for its own records, its foundational edits and those measurements; work on anything
-  else goes to a lane. How a lane plans, builds and reviews stays with its Coordinator, and the
-  priorities stay the owner's. It keeps every repository of the project up to date on its computer
-  and, where its platform gives it the owner's browser, may use that for them: how, and within what
-  limits, is in `.agent/sub-agents/templates/coordinator.md`, "As the Lead".
 - **Craft**: `.agent/skills/start-right/references/director-craft.md`.
 - **Tier**: `strong`; the checks it starts run on the tiers §Reviewer gives them.
 
@@ -259,6 +294,8 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
   a fresh adjudicator who has not seen their verdicts settles it.
 
 ### Intake
+
+Deprecated: replaced by the idea page
 
 - **For**: keeping the owner's stream of ideas, requests and feedback from derailing what runs now.
 - **Owns**: recording each item word for word, and routing it as one of three kinds: a ruling on
