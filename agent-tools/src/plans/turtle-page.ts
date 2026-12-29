@@ -9,6 +9,7 @@
  * @packageDocumentation
  */
 
+import type { Quad } from '@oaknational/graph-core/term';
 import { err, map, ok, type Result } from '@oaknational/result';
 import { stringify } from 'yaml';
 
@@ -17,7 +18,7 @@ import type { TextFile } from './file-system.js';
 import type { PageTerms } from './page-terms.js';
 import { readTurtle } from './read-turtle.js';
 import { misreadIn } from './turtle-as-read.js';
-import { bodyOf, SUMMARY, type Body } from './turtle-body.js';
+import { bodyOf, SUMMARY } from './turtle-body.js';
 import { fieldsIn, LEFT_EMPTY, leaveEmpty, refuseUnplaced, type Walk } from './turtle-fields.js';
 import { isUntyped, levelsIn, plansIn, saidIn } from './turtle-subjects.js';
 import { PLAN } from './vocabulary.js';
@@ -27,17 +28,21 @@ const TURTLE = /\.ttl$/iu;
 /** Whether a file is Turtle, by its name. */
 export const isTurtle = (file: string): boolean => TURTLE.test(file);
 
-/** Whether a text of Turtle can speak of a plan at all, before it is parsed: every term of one starts with this. */
+/**
+ * Whether a text of Turtle can speak of a plan at all, before it is parsed: every term of one starts
+ * with this. A plan written with a base address and a prefix relative to it would be missed. No file
+ * of ours is written so.
+ */
 export const speaksOfPlans = (text: string): boolean => text.includes(PLAN);
 
-/** The text of a page, and what stands under its front matter. */
+/** The text of a page, and the statements that it is made from. */
 interface Page {
   readonly text: string;
-  readonly body: Body;
+  readonly quads: readonly Quad[];
 }
 
 /** The page of the one plan that a file holds. */
-function pageOf(plan: string, walk: Walk): Page {
+function pageOf(plan: string, walk: Walk): string {
   const { terms, said, faults } = walk;
   const own = said.get(plan) ?? [];
   const front = fieldsIn(plan, walk, new Set([SUMMARY, LEFT_EMPTY, ...terms.headings.keys()]));
@@ -46,7 +51,7 @@ function pageOf(plan: string, walk: Walk): Page {
   refuseUnplaced(walk);
   // No line is folded, and no list is set in, so that the front matter is as short as it can be read.
   const yaml = stringify(front, { lineWidth: 0, indentSeq: false, singleQuote: true });
-  return { text: `---\n${yaml}---\n\n${body.text}\n`, body };
+  return `---\n${yaml}---\n\n${body}\n`;
 }
 
 /** Say of a file, by the name that a person is told it by, what is wrong in it, each thing once. */
@@ -79,7 +84,7 @@ export function typesFromTurtle(
   );
 }
 
-/** Make the page of the plan that a file of Turtle holds, with what went into it. */
+/** Make the page of the plan that a file of Turtle holds, with the statements of the file. */
 function pageIn(
   { text }: TextFile,
   terms: PageTerms,
@@ -107,7 +112,9 @@ function pageIn(
   const words = new Set(terms.words.values());
   const walk: Walk = { terms, words, said, placed: new Set(), passedOn: [], faults: [] };
   const page = pageOf(plan, walk);
-  return walk.faults.length === 0 ? ok(page) : refused(place, walk.faults);
+  return walk.faults.length === 0
+    ? ok({ text: page, quads: quads.value })
+    : refused(place, walk.faults);
 }
 
 /**
@@ -137,7 +144,7 @@ export async function pageAsRead(
   if (page.value === undefined) {
     return ok(undefined);
   }
-  const { text, body } = page.value;
-  const misread = await misreadIn(body, terms);
+  const { text, quads } = page.value;
+  const misread = await misreadIn(text, quads, terms);
   return misread.length === 0 ? ok({ path: file.path, text }) : refused(place, misread);
 }

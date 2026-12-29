@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { pageTermsOf } from './page-terms.js';
 import { readTurtle } from './read-turtle.js';
-import { pageFromTurtle, typesFromTurtle } from './turtle-page.js';
+import { pageAsRead, pageFromTurtle, typesFromTurtle } from './turtle-page.js';
 import { PLAN } from './vocabulary.js';
 
 const PREFIXES = `
@@ -174,12 +174,16 @@ Because: it is so.
     expect(page).toContain('\nlimit: two\n');
   });
 
-  it('opens its page with a title of one line, and keeps the line break in the field', () => {
-    const page = unwrap(read(':one a p:WorkPlan ; p:title "Mend\\n the lamp" .'))?.text;
+  it.each([String.raw`Mend\n the lamp`, String.raw`Mend the lamp\n`, String.raw`Mend\rthe lamp`])(
+    'is refused with the title "%s", which is more than one line',
+    async (title) => {
+      const text = `${PREFIXES}:one a p:WorkPlan ; p:title "${title}" .`;
+      const result = await pageAsRead({ path: 'a.ttl', text }, terms, 'alpha/a.ttl');
 
-    expect(page).toContain('\n# Mend the lamp\n');
-    expect(page).toContain('title: |-\n  Mend\n   the lamp\n');
-  });
+      expect(result).toMatchObject({ ok: false, error: { name: 'bad-plan' } });
+      expect(!result.ok && result.error.message).toContain('is to be one line');
+    },
+  );
 
   it.each([
     ['a field that the program works out', 'p:lineCount 7', 'lines: 7'],
@@ -221,12 +225,6 @@ Because: it is so.
     ['a part in two places', 'p:hasCriterion :two ; p:hasAgreement :two', '', 'two places'],
     ['a part that holds itself', 'p:hasCriterion :one', '', 'two places'],
     ['an address that is no term where a word stands', 'p:state :two', '', '`state` of <'],
-    [
-      'two properties that have one word',
-      'p:hasAgreement :yes',
-      ':yes p:hasVersion v:a ; p:agreesTo v:b .',
-      '`version` of <',
-    ],
     [
       'a time of another type',
       'p:hasAgreement :yes',

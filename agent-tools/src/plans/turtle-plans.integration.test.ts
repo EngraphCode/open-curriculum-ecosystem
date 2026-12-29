@@ -31,6 +31,50 @@ const LISTS = '/alpha/.agent/plans/repositories.json';
 const PLANS = '/alpha/.agent/plans/tiers';
 const DELIVERY = `${PLANS}/delivery-plan.md`;
 
+/** The sample ontology with every level, and with the words that stand for one property here and another there. */
+const everyLevel: Tree = {
+  '/repo/.agent/ontologies/planning/context.jsonld': ontologyFiles.context.text
+    .replace('"agreed_at":', '"at":')
+    .replace(
+      `"version":"${PLAN}hasVersion"`,
+      `"Vision":"${PLAN}Vision","Initiative":"${PLAN}Initiative","StrategicPlan":"${PLAN}StrategicPlan","JobCard":"${PLAN}JobCard",
+      "place":"${PLAN}place","version":{"@id":"${PLAN}hasVersion","@type":"@id"},
+      "agreed":{"@id":"${PLAN}hasAgreement","@context":{"version":{"@id":"${PLAN}agreesTo","@type":"@id"}}},
+      "kind":{"@id":"${PLAN}workKind","@type":"@vocab","@context":{"new work":"${PLAN}newWork"}}`,
+    ),
+  '/repo/.agent/ontologies/planning/planning.ttl': `${ontologyFiles.terms[0]?.text ?? ''}
+plan:Vision rdfs:subClassOf plan:Plan .
+plan:Initiative rdfs:subClassOf plan:Plan .
+plan:StrategicPlan rdfs:subClassOf plan:Plan .
+plan:JobCard rdfs:subClassOf plan:Plan .
+plan:hasAgreement rdfs:subPropertyOf plan:holds .
+`,
+};
+
+/** A plan with a version, an agreement and a proof, any of which can be said by another property. Its place and its summary are in a form that a page does not keep. */
+const planTurtle = ({
+  level = 'WorkPlan',
+  version = 'p:hasVersion',
+  kind = 'p:proofKind',
+  agreement = 'p:agreedAt "2026-01-01T09:00:00Z"^^xsd:dateTime ; p:agreesTo :nine',
+}): string => String.raw`
+@prefix : <${PLAN_BASE}> .
+@prefix p: <${PLAN}> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+:${WORK_PLAN} a p:${level} ;
+  p:title "Write the terms" ;
+  ${version} :nine ;
+  p:workKind p:newWork ;
+  p:place 02 ;
+  p:summary " They are written down.\r\nAll of them. " ;
+  p:intent "Everybody uses *one* list." ;
+  p:hasAgreement :01900000-0000-7000-8000-000000000005 ;
+  p:hasCriterion :${CRITERION} .
+:01900000-0000-7000-8000-000000000005 ${agreement} .
+:${CRITERION} p:place 1 ; p:text "The terms load" ; p:hasProof :01900000-0000-7000-8000-000000000004 .
+:01900000-0000-7000-8000-000000000004 ${kind} p:test .
+`;
+
 /** The sample work plan as Turtle. */
 const workPlanTurtle = (proofKind = 'test', summary = 'They are written down.'): string => `
 @prefix : <${PLAN_BASE}> .
@@ -161,14 +205,14 @@ describe('a plan in Turtle', () => {
       `${PLANS}/work/a.ttl`,
       workPlanTurtle('test', String.raw`Written.\n\n## Intent\n\nNobody stated it.`),
       'bad-plan',
-      `<${PLAN}intent> is not read from the page as it is said here.`,
+      `Read, and not written: <${PLAN}intent> "Nobody stated it."`,
     ],
     [
-      'has a title that is no plain words',
+      'has a title of two lines',
       '/alpha/docs/a.ttl',
-      workPlanTurtle().replace('"Write the terms"', '"Write *the* terms"'),
+      workPlanTurtle().replace('"Write the terms"', String.raw`"Write\nthe terms"`),
       'bad-plan',
-      `<${PLAN}pageHeading> is not read from the page as it is said here.`,
+      'is to be one line',
     ],
   ])('ends the run by its path, where a file %s', async (_, file, text, name, words) => {
     const { exitCode, output, errors } = await run({ [file]: text });
@@ -177,6 +221,70 @@ describe('a plan in Turtle', () => {
     expect(errors.join('\n')).toContain(`${name}: `);
     expect(errors.join('\n')).toContain(`${file}: `);
     expect(errors.join('\n')).toContain(words);
+  });
+
+  it.each(['Write `the` terms', 'Write *the* terms'])(
+    'may have the title "%s", as a page may',
+    async (title) => {
+      const turtle = workPlanTurtle().replace('Write the terms', title);
+      const page = workPlanText()
+        .replace('title: Write the terms', `title: '${title}'`)
+        .replace('# Write the terms', `# ${title}`);
+      const ofTurtle = await run({ [`${PLANS}/work-plan.ttl`]: turtle });
+
+      expect(ofTurtle.exitCode).toBe(0);
+      expect(asPage(ofTurtle)).toStrictEqual(
+        asPage(await run({ [`${PLANS}/work-plan.md`]: page })),
+      );
+    },
+  );
+
+  it('may have no summary, as a page may', async () => {
+    const text = workPlanTurtle().replace('p:summary "They are written down."', 'p:place 1');
+    const { exitCode, errors } = await run({ ...everyLevel, [`${PLANS}/a.ttl`]: text });
+
+    expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
+  });
+
+  it.each(['Vision', 'Initiative', 'StrategicPlan', 'DeliveryPlan', 'WorkPlan', 'JobCard'])(
+    'passes where it is a %s and each statement is read as it stands',
+    async (level) => {
+      const { exitCode, errors } = await run({
+        ...everyLevel,
+        [`${PLANS}/a.ttl`]: planTurtle({ level }),
+      });
+
+      expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
+    },
+  );
+
+  it.each([
+    ['the version of an agreement on the plan', { version: 'p:agreesTo' }, 'agreesTo'],
+    ['the kind of a job on a proof', { kind: 'p:workKind' }, 'workKind'],
+    [
+      'the version of a plan on an agreement',
+      { agreement: 'p:agreedAt "2026-01-01T09:00:00Z"^^xsd:dateTime ; p:hasVersion :nine' },
+      'hasVersion',
+    ],
+    [
+      'the time of a wording on an agreement',
+      { agreement: 'p:agreesTo :nine ; p:saidAt "2026-01-01T09:00:00Z"^^xsd:dateTime' },
+      'saidAt',
+    ],
+    [
+      'two properties that have one word',
+      { agreement: 'p:agreesTo :nine ; p:hasVersion :ten' },
+      'hasVersion',
+    ],
+  ])('is refused with %s, and names what would be read as another', async (_, parts, property) => {
+    const { exitCode, errors } = await run({
+      ...everyLevel,
+      [`${PLANS}/a.ttl`]: planTurtle(parts),
+    });
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toContain(`${PLANS}/a.ttl: `);
+    expect(errors.join('\n')).toContain(`Not read as written: <${PLAN}${property}> `);
   });
 
   it.each([

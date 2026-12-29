@@ -109,11 +109,6 @@ export function fieldsIn(
     if (stated.length === 0 || notGiven.has(property)) {
       continue;
     }
-    if (out.has(field.word)) {
-      faults.push(
-        `\`${field.word}\` of <${address}> is the word of <${property}> and of another property that it has, and a page can say only one of them. Take out the one that does not belong there.`,
-      );
-    }
     out.set(field.word, together(valuesOf(stated, property, field, walk)));
   }
   passOn(own, out, walk);
