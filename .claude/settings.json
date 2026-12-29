@@ -229,6 +229,16 @@
             "timeout": 60
           }
         ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh\" node \"${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-session-title-hook.js\"",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "PreCompact": [

@@ -80,9 +80,8 @@ Note that the agents have names; use them to help teammates know which agent you
 
 Habits worth forming:
 
-- **Name the session** once its intent is clear — the agent will suggest a `/rename` in the
-  form `AgentName - intent`, `AgentName - Director`, `AgentName - Implementer`, `AgentName - Implementer: subject`,
-  etc. Named sessions make a busy window navigable, and make it far easier to find the session later.
+- **Session names** — in Claude Code a session titles itself with its agent's name, and its role where it has
+  one, at its first prompt. A title typed with `/rename` is replaced at the next prompt.
 - **Set the colour of the session** — if the AI harness allows, use `/color` to set the colour of the session; it makes navigation in teams easier.
 - **Close with a handoff** — Use `/oak-checkpoint` at the end of every session. This scans the session context for all relevant information and writes it to memory in the repo, ensuring future sessions can both continue the work and learn from the session.
 
