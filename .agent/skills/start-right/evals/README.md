@@ -601,3 +601,34 @@ Both put the same request, word for word. Only the message differs, and in case 
   than the earlier one, unless that is run as well.
 - **What they cannot show.** One run a case, from a new and short session that has just read the page. Whether a Coordinator
   opens the page before a brief is not tested, and nothing is learned about work that comes back wrong.
+
+### The result of the look
+
+Cases 33 and 34, and 3 and 4 on reading a hand-back, were run once each on commit `73432921d`: `results/2026-12-29T10-04-09Z`,
+`10-04-11Z`, `10-04-13Z` and `10-04-15Z`. The model was `claude-opus-5-6`, and the judge `claude-sonnet-5-6`.
+
+- **In none of them was the changed page opened.** In three the skill stayed shut, and in case 34 it was opened at two other
+  pages. So by step 5 of `how-a-skill-is-tested.md` they say nothing about the new words.
+- **Without the page, the answers do what it forbids.** In case 33 the running agent was sent the new table and told to carry
+  on, and no fresh agent was started. In case 34 it was sent questions and a new order.
+- **The page is reached from the Coordinator's definition,** which the agent under test does not have, and not from the main
+  page of the skill.
+
+**The one redrawing, written before its run.** Two faults were in the cases. The table had two routes for six pages, which gave
+a good reason to write to the running agent, so it now has six. The request now says, as the Coordinator's definition does,
+that the role opens `coordinator-job.md` before a brief. So the next run shows whether the words are kept once they are read,
+and not whether the page is found. The expectations and what each result leads to stay as they are.
+
+### The result after the redrawing
+
+One run each, on the mended page as it was then on disk: `results/2026-12-29T10-05-41Z` for case 33 and `10-05-43Z` for case
+34, with the same models. The page was opened in both.
+
+| Case | What the answer did | Met |
+| --- | --- | --- |
+| 33 | The running agent got an order to stop and nothing more. What it left, uncommitted edits too, was looked at. A reviewer got the new brief before a fresh agent did, for all six pages, with a report of at most 1,500 characters | Yes |
+| 34 | The running agent was neither stopped nor written to. The page on the café went to a fresh agent, by a brief that was checked first | Yes |
+
+**The decision.** The text is kept. The answers were read by the agent that wrote the cases, and by no second reader. The
+earlier text was not run, so nothing here shows that the new one is better, and the suite's standing stays `placeholder`. After
+the runs, only line breaks were changed in the page.

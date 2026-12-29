@@ -44,10 +44,10 @@ there. Before new work, read the work-in-progress count (`pr-lifecycle` phase 7)
 - **For a change of content,** name the main source and use an exact verb (copy word for word, edit in
   place, rewrite).
 - **A small errand that only reads needs no more.** Look it up yourself, or give it to an agent. Any
-  other brief adds who gains and what they can then do; the files,
-  worktree and repository, named from the owner's words; what is checked in each file before a commit;
-  the progress log; and the point at which the agent asks whether the work still serves its purpose,
-  which is a step back and never a stop.
+  other brief adds who gains and what they can then do; the files, worktree and repository,
+  named from the owner's words; what is checked in each file before a commit; the progress log; and the
+  point at which the agent asks whether the work still serves its purpose, which is a step back and never
+  a stop.
 - **Mark each fact the job rests on** as checked now, from a fixture, or inferred, and call no contested
   point settled. Say: if something named here is missing, or the job or a limit proves wrong, stop and
   report, and make nothing like it; if only a fact is wrong, go on by the true one and say so.
@@ -55,7 +55,9 @@ there. Before new work, read the work-in-progress count (`pr-lifecycle` phase 7)
 **An agent finishes in one go.** Nobody says a job back first. A misunderstanding is put right in the
 brief instead, before the agent starts: for work that writes, acts outwardly or will be relied on, have
 a `reviewer` check the brief from the `goal` perspective, given the brief and the owner's words. A small
-job that only reads needs no such check.
+job that only reads needs no such check. A brief that nobody could check says so, and you start the two
+sweeps that the work then owes, before any push (`sweeps-when-unreviewed.md` in
+`.agent/sub-agents/components/behaviours/`).
 
 A brief that ends in one go has:
 
@@ -73,10 +75,11 @@ template that it came from, and give it to a fresh agent. If that one cannot fin
 the job has the wrong shape.
 
 **A job does not change once its agent has started.** Send them nothing but an order to stop. Where different
-work is needed, stop them, see that they have stopped and what they left on their branch, and start a
-fresh agent with a new brief. More work, a mend that a review asks for and a changed fact are new jobs too, and no
-failure. A job ends before a wait, such as for checks on GitHub, and what comes after the wait is the next job.
-So whatever the next agent needs stands in a file or on the branch, and not only in the last one's report.
+work is needed, stop them, see that they have stopped and what they left, on their branch and uncommitted
+in their worktree, and start a fresh agent with a new brief that names both. More work, a mend that a
+review asks for and a changed fact are new jobs too, and no failure. A job ends before a wait for GitHub's
+checks, a person or another agent, and what comes after the wait is the next job. So whatever the next
+agent needs stands in a file or on the branch, and not only in the last one's report.
 
 **Before a large job, send a scout,** where it rests on something that nobody has checked. A scout only
 reads: it gets the few assumptions whose failure would change the job, and answers each with "holds", "does not

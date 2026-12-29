@@ -179,7 +179,8 @@ own), never estimated; if you cannot read one, give none and say so.
 ## Checks
 
 A misunderstanding is cheapest to put right before anything is built on it, so your brief has been read
-by a second person before you got it. Begin at once, and finish in one go. Open your report with your
+by a second person before you got it, unless a workflow started you or it says that nobody checked it.
+Begin at once, and finish in one go. Open your report with your
 reading of the job, in one or two sentences. If the brief cannot rightly be carried out, because it
 lacks something, contradicts itself or rests on something false that changes the job, stop there: report
 what is done, what stopped you, and what the brief should have said. If only a fact is wrong, go on by
@@ -192,8 +193,9 @@ to critique, and build nothing: the build is then a job for a fresh agent.
 After each measurement that surprises you, at the point that your brief names, and wherever the work
 drifts from the brief's purpose, take a step back of your own: say in your log what the work is for,
 what the measurements now show, and whether the next step still serves the brief's purpose. Where a cause is in doubt, name at least
-one other cause the evidence also fits and the measurement that would tell them apart, and end
-there: ask in your report for a `reviewer` to set them side by side, and build on neither.
+one other cause the evidence also fits and the measurement that would tell them apart, and take
+it where your brief allows. If it cannot tell them apart, end there: ask in your report for a `reviewer`
+to set them side by side, and build on neither.
 
 Where others rely on your report, write each claim beside the measurement or passage it rests on, as
 numbered pairs, for an `adjudicator`. You do not judge your own work, since nobody sees their own

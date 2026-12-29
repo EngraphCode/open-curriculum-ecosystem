@@ -175,7 +175,8 @@ own), never estimated; if you cannot read one, give none and say so.
 ## Checks
 
 A misunderstanding is cheapest to put right before anything is built on it, so your brief has been read
-by a second person before you got it. Begin at once, and finish in one go. Open your report with your
+by a second person before you got it, unless a workflow started you or it says that nobody checked it.
+Begin at once, and finish in one go. Open your report with your
 reading of the job, in one or two sentences. If the brief cannot rightly be carried out, because it
 lacks something, contradicts itself or rests on something false that changes the job, stop there: report
 what is done, what stopped you, and what the brief should have said. If only a fact is wrong, go on by
