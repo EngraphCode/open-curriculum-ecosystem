@@ -274,16 +274,29 @@ by `plan:firstThing` and `plan:thenThing`: in the one `thenThing` waits for `fir
 is true on an entry that speaks of an order which nobody has decided yet, and is left out of every other.
 
 Each of the two things is the address of a thing, which may be the plan itself, or a `plan:WaitEnd` where it is no id.
-None is left out: where the plan does not say, a thing is `plan:unnamed` or `plan:cannotTell`, and what is held back
-`plan:cannotTell`.
+None is left out, and what is held back is `plan:cannotTell` where that is not clear. The ends of a wait are:
+
+| End                 | The thing is                                                              |
+| ------------------- | ------------------------------------------------------------------------- |
+| `plan:withinPlan`   | A step, a part, a goal or a moment of a plan or a job card that has an id |
+| `plan:outsideEvent` | An event outside all plans, which somebody could see has happened         |
+| `plan:ownersYes`    | The human engineer's yes, signature, answer or order                      |
+| `plan:unnamed`      | Something that nobody can name                                            |
+| `plan:cannotTell`   | Not clear                                                                 |
+
+Beside `plan:withinPlan` the wait itself has the id of that plan or job card, once: by `plan:firstWithin` for
+`plan:firstThing`, and by `plan:thenWithin` for `plan:thenThing`. So a query can follow a wait from plan to plan. The rule
+`told-within-plan` refuses the value with no id, an id beside any other value, and an address that is no plan or job card
+that the check reads, such as that of a criterion. An address in `plan:firstThing` or `plan:thenThing` is not looked up, so
+one that nothing has is let pass there.
 
 `plan:orderMeans` and `plan:inOrder` say what the order of a list means, and whether its items stand in it. Of a list in
 the prose the entry says it that leads in to the list, or the first item where nothing does. Of a list of parts a
 `plan:ListOrder` says it.
 
 `shapes/entry.ttl` asks of an entry its text, its field, whose field it is and its place, of a wait its two things and
-what it holds back, of a `plan:ToldNoWait` its two things, and of all four classes that their values are of the right
-kind. Whatever else is missing is let pass. One passing case reads an entry as all 19 kinds, each a `plan:EntryKind`, so
+what it holds back, of a `plan:ToldNoWait` its two things, of both the plan or job card that a thing is within, and of all
+four classes that their values are of the right kind. Whatever else is missing is let pass. One passing case reads an entry as all 19 kinds, each a `plan:EntryKind`, so
 it fails if one of them is no longer declared. And 19 cases each show that one kind is refused where the meaning of an
 order belongs.
 
