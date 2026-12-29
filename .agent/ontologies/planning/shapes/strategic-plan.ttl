@@ -45,9 +45,9 @@ rule:strategic-plan-appetite a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa57-7710-a3cb-f879a0c72a1b" ;
   rdfs:comment "Compares the number in `appetite` with its limits." ;
   sh:targetClass plan:StrategicPlan ;
-  sh:path plan:appetite ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 4 ;
+  sh:path plan:appetite ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 5 ;
   sh:severity sh:Violation ;
-  sh:message "`appetite` is one whole number from 1 to 4, without quotes." .
+  sh:message "`appetite` is one whole number from 1 to 5, without quotes." .
 
 rule:strategic-plan-criteria a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa57-7274-9121-8ae4060ffac6" ;

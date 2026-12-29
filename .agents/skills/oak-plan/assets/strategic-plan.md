@@ -45,7 +45,7 @@ unmet:
 # `place` is one whole number from 1, without quotes.
 place:
 # How much the bet is worth, as the number of delivery plans that may be started for it, those later stopped included.
-# `appetite` is one whole number from 1 to 4, without quotes.
+# `appetite` is one whole number from 1 to 5, without quotes.
 appetite:
 # The plan one level up, for the sake of which this plan exists.
 # `serves` has one entry, whose `plan` is the `id` of one initiative.

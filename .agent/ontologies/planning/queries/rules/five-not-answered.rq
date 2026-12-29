@@ -25,7 +25,7 @@ WHERE {
       VALUES ?listed {
         "TBD" "TBC" "TBA" "TODO" "to be decided" "to be confirmed" "to be written" "to be determined" "to be announced"
         "none" "n/a" "not applicable" "unknown" "not known" "pending" "placeholder" "FIXME" "WIP" "xxx"
-        "yet" "not yet" "not yet known" "see the plan above"
+        "yet" "not yet" "not yet known" "see above" "see the plan above"
       }
       # Between two letters of one word a sign may stand, as in `T.B.A.`.
       BIND(REPLACE(LCASE(REPLACE(?listed, "[^\\p{L}]+", "")), "(.)", "-?$1") AS ?letters)
@@ -74,5 +74,5 @@ WHERE {
     LCASE(REPLACE(?answer, "[^\\p{L}\\p{N}]+", "")) = LCASE(REPLACE(STR(?words), "[^\\p{L}\\p{N}]+", ""))) AS ?same)
   FILTER(?same)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("`", ?name, "` says \"", ?text, "\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing.", IF(?part IN (plan:why, plan:impact), " Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`.", "")) AS ?message)
+  BIND(CONCAT("`", ?name, "` says \"", ?text, "\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing.", IF(?part IN (plan:why, plan:impact), " Where nobody wrote it down, work it out from the plan and, where it has them, its commits, and begin with `Our own reading:`.", "")) AS ?message)
 }

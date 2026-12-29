@@ -324,7 +324,7 @@
         "to": ""
       }
     ],
-    "the first strategic plan has four delivery plans": [
+    "the first strategic plan has five delivery plans": [
       {
         "copy": "example/delivery-plans/book.md",
         "to": "example/delivery-plans/more-1.md",
@@ -344,6 +344,16 @@
         "in": "example/delivery-plans/more-2.md",
         "from": "place: 2",
         "to": "place: 4"
+      },
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-3.md",
+        "title": "More of it 3"
+      },
+      {
+        "in": "example/delivery-plans/more-3.md",
+        "from": "place: 2",
+        "to": "place: 5"
       }
     ],
     "the second repair and the shelf conflict": [
@@ -371,17 +381,17 @@
           ],
           "changes": [
             {
-              "do": "the first strategic plan has four delivery plans"
+              "do": "the first strategic plan has five delivery plans"
             },
             {
               "copy": "example/delivery-plans/book.md",
-              "to": "example/delivery-plans/more-3.md",
-              "title": "More of it 3"
+              "to": "example/delivery-plans/more-4.md",
+              "title": "More of it 4"
             },
             {
-              "in": "example/delivery-plans/more-3.md",
+              "in": "example/delivery-plans/more-4.md",
               "from": "place: 2",
-              "to": "place: 5"
+              "to": "place: 6"
             }
           ]
         }
@@ -389,7 +399,7 @@
       "twins": [
         [
           {
-            "do": "the first strategic plan has four delivery plans"
+            "do": "the first strategic plan has five delivery plans"
           }
         ]
       ]
