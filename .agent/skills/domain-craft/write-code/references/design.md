@@ -2,7 +2,8 @@
 
 Part of [the `write-code` skill](../SKILL-CANONICAL.md). Read this when you settle the shape of something new, when you
 make a type, a field or a flag optional or general, when a second place needs what one place has, when you move code into a
-library, when you replace something, or when you define a vocabulary, entities or the shape of a record.
+library, when you decide where code belongs, when you name, replace or delete something, when a limit on size is reached, or
+when you define a vocabulary, entities or the shape of a record.
 
 ## Design from the need
 
@@ -56,6 +57,25 @@ empty case for ever, and the imagined case seldom comes. When a real second one 
    authentication, or a guard of a path or of IO there is no "or": it is joined in this change.
 3. **Do the same inside one change.** What you would mend in two places is written once and called twice.
 
+You need not wait for a second user: take code out whenever the design is better for it. What comes out must carry something
+of its own. If it only passes calls through, it is one more thing to follow and to keep, so put it back inline.
+
+## Where code belongs
+
+Ask: could another app need this? If so, it belongs in a package, and not in the app that needed it first.
+
+- **An app is thin.** It owns its commands, the putting together of its requests, its operations such as ingestion, and what
+  people see.
+- **A package owns the domain:** the shapes of queries, how queries and scores are worked out, the lists of fields, the data
+  contracts and the types.
+- **An app never rebuilds logic that a package has:** it imports it, through the package's public door. The package is tuned
+  and a copy is not, so the same input soon gives two answers.
+- **Build upwards:** functions, then modules, then packages, whose own scales are `foundations`, `core`, `libs` and `apps`.
+  An `index.ts` marks the boundary at each scale, and is the one public door.
+- **Shared tool configuration is a declared dependency,** never a relative path out of the workspace. Only the `extends` of a
+  `tsconfig.json` is a path.
+- **How the repository is laid out,** and which package may depend on which, is in `docs/architecture/README.md`.
+
 ## Code moves into a library
 
 It takes on a library's duties, though no line of it changed. Plan these cures with the move:
@@ -71,11 +91,36 @@ It takes on a library's duties, though no line of it changed. Plan these cures w
    both forms, `-old` or `-v2` file, or note to remove it later. One thing has one name everywhere. A bridge has become the
    architecture before, with new code resting on it.
 3. **Before you would keep both, answer:** who alone owns this behaviour, which callers still use the old form, and why are
-   they not moved now? Time, doubt, "too many calls" and "safer for now" are reasons to do less, not to bridge. If the design
-   truly needs both, have it reviewed before you write code.
+   they not moved now? Time, doubt, "too many calls" and "safer for now" are reasons to do less, not to bridge. If both
+   are truly needed, they are two live things and not an old and a new: have that reviewed before you write code. No
+   review allows a bridge.
 
 A part whose real work is to join two live systems is no such bridge. After you bring something in from elsewhere, keep one
 convention: this repository's, as its live manifests have it. Say which you chose.
+
+## A name
+
+Name a thing by why it exists, and not by how it works. `preserveSchemaExamplesInToolsList` says more than
+`overrideToolsListHandler`. The name should show when the thing may go.
+
+## A limit on size is reached
+
+The limits on files and functions exist to "enforce thoughtful code design and clear public APIs and proper encapsulation,
+not to ask if the bucket has enough room left" (owner, 2026-09-24). So ask where the responsibility belongs. Divide there,
+and give each part a clear way in. Out of a long function take the choice between phases, the logic with many branches, and
+the loops that build up a result, each as a small, pure function with one responsibility and a name. `??` and `?.` count as
+branches too.
+
+The usual limits are 250 lines in a file, 50 in a function and a complexity of 8. In `packages/foundations/` they are 100, 25
+and 4, for tests too, and comments and blank lines count. The workspace's `eslint.config.ts` says what holds there; a wider
+limit in it is no model for new code. Never cut comments or documentation to get under a limit.
+
+## Nothing dead stays
+
+Do not hide a problem: fix it or delete it. Delete what nothing uses, and product code that only tests use: git keeps what
+is committed. Of files that are in no commit, delete only the drafts that you made in this session: `commit-and-push`,
+Invariant 1, has the whole limit. Mend or delete code that is commented out. An unused name is used, designed away or
+deleted, never hidden by `void` or an underscore.
 
 ## A definition is data
 

@@ -1,4 +1,33 @@
 {
+  "steps": {
+    "main has the book with none of the five": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+        "to": ""
+      },
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+        "to": "- A household can see what may be borrowed.\n"
+      },
+      {
+        "mainHeldThis": true
+      }
+    ],
+    "a repair is one work plan": [
+      {
+        "write": "example/work-plans/hours.md",
+        "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+      }
+    ],
+    "a repair is one job card": [
+      {
+        "write": "example/job-cards/ladder-line.md",
+        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
+      }
+    ]
+  },
   "cases": [
     {
       "rule": "plan-title",
@@ -41,7 +70,7 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
+              "from": "version: 01a2b929-0c4e-76d4-846b-598d11b180e8\n",
               "to": ""
             },
             {
@@ -55,7 +84,7 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
+            "from": "version: 01a2b929-0c4e-76d4-846b-598d11b180e8\n",
             "to": ""
           }
         ]
@@ -92,6 +121,852 @@
       "refused": [
         {
           "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "<!-- to be written -->"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "..."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-impact at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{book}> plan:why \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "1"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Why\n\nNobody can say which tools the library has.\n\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "## Why\n\nTwo entries in the list may be one tool, and no program can tell.\n\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/more.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more.md",
+              "title": "One more book"
+            },
+            {
+              "in": "example/delivery-plans/more.md",
+              "from": "place: 2\n",
+              "to": "place: 3\n"
+            },
+            {
+              "in": "example/delivery-plans/more.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/more.md",
+              "from": "- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": "- A household can see what may be borrowed.\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/delivery-plans/more.md",
+            "delivery-plan-section-who-gains at example/delivery-plans/more.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": "- A household can see what may be borrowed.\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/delivery-plans/book.md",
+            "delivery-plan-section-who-gains at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "main has the book with none of the five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: written\n"
+            }
+          ],
+          "also": [
+            "delivery-plan-checkpoints at example/delivery-plans/book.md",
+            "delivery-plan-stages at example/delivery-plans/book.md",
+            "plan-impact at example/delivery-plans/book.md",
+            "delivery-plan-section-who-gains at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "main has the book with none of the five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: live\n"
+            }
+          ],
+          "also": [
+            "delivery-plan-checkpoints at example/delivery-plans/book.md",
+            "delivery-plan-stages at example/delivery-plans/book.md",
+            "cap-live-in-strategic-plan at example/strategic-plans/first-loans.md",
+            "plan-impact at example/delivery-plans/book.md",
+            "delivery-plan-section-who-gains at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": "- A household can see what may be borrowed.\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/delivery-plans/book.md",
+            "delivery-plan-section-who-gains at example/delivery-plans/book.md"
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "Under `## Why`, write why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done."
+          }
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Why\n\nNobody can say which tools the library has.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n\n## Impact\n\nFewer walks end with empty hands.\n",
+              "to": "- A household can read what is on the shelf.\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/work-plans/list.md",
+            "work-plan-section-who-gains at example/work-plans/list.md"
+          ],
+          "says": {
+            "example/work-plans/list.md": "Under `## Why`, write why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done."
+          }
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "## Why\n\nTwo entries in the list may be one tool, and no program can tell.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n\n## Impact\n\nHouseholds trust the list, since what it says is on the shelf.\n",
+              "to": "- The one who writes the list holds each tool once.\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/job-cards/which-names.md",
+            "job-card-section-who-gains at example/job-cards/which-names.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Why\n\nNobody can say which tools the library has.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n\n## Impact\n\nFewer walks end with empty hands.\n",
+              "to": "- A household can read what is on the shelf.\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/work-plans/list.md",
+            "work-plan-section-who-gains at example/work-plans/list.md"
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "## Why\n\nTwo entries in the list may be one tool, and no program can tell.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n\n## Impact\n\nHouseholds trust the list, since what it says is on the shelf.\n",
+              "to": "- The one who writes the list holds each tool once.\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/job-cards/which-names.md",
+            "job-card-section-who-gains at example/job-cards/which-names.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/hours.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "a repair is one work plan"
+            },
+            {
+              "in": "example/work-plans/hours.md",
+              "from": "## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/hours.md",
+              "from": "- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n",
+              "to": "- A household knows before it leaves home whether the library is open.\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/work-plans/hours.md",
+            "work-plan-section-who-gains at example/work-plans/hours.md"
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "a repair is one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "## Why\n\nThe guide names every tool in the yard but the ladder.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n",
+              "to": "- A household that is new on the street finds the ladder.\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/job-cards/ladder-line.md",
+            "job-card-section-who-gains at example/job-cards/ladder-line.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "main has the book with none of the five"
+            }
+          ],
+          "also": [
+            "plan-impact at example/delivery-plans/book.md",
+            "delivery-plan-section-who-gains at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "## Why\n\nThe tools lie in four sheds, and two of them were lost last year.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "- **A neighbour with one evening free**\n  - **When:** They want to mend a chair, and do not know who has a saw.\n  - **Value:** Find the saw in one place, and take it home.\n  - **Happened:** In May, one neighbour asked at five doors for a saw.\n\n## Impact\n\nNeighbours borrow what they need once, and fewer tools are bought twice.\n",
+              "to": "- A household can borrow a tool.\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that",
+              "to": "Something that"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/delivery-plans/shelf.md",
+            "delivery-plan-section-who-gains at example/delivery-plans/shelf.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/ladder.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/ladder.md",
+              "from": "## Why\n\nThe only ladder stands in a shed, and one house has the key.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/ladder.md",
+              "from": "- **A household with a full gutter**\n  - **When:** It rains, and the house with the key is empty.\n  - **Value:** Take the ladder with no key.\n  - **Happened:** Two gutters ran over in March while the ladder was locked in.\n\n## Impact\n\nSmall repairs are done on the day, before they become large ones.\n",
+              "to": "- A household can take the ladder.\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/ladder.md",
+              "from": "A ladder that any",
+              "to": "One ladder that any"
+            }
+          ],
+          "also": [
+            "plan-impact at example/delivery-plans/ladder.md",
+            "delivery-plan-section-who-gains at example/delivery-plans/ladder.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "main has the book with none of the five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/delivery-plans/book.md",
+            "delivery-plan-section-who-gains at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Why\n\nNobody can say which tools the library has.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n\n## Impact\n\nFewer walks end with empty hands.\n",
+              "to": "- A household can read what is on the shelf.\n"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ],
+          "also": [
+            "plan-impact at example/work-plans/list.md",
+            "work-plan-section-who-gains at example/work-plans/list.md"
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "## Why\n\nTwo entries in the list may be one tool, and no program can tell.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n\n## Impact\n\nHouseholds trust the list, since what it says is on the shelf.\n",
+              "to": "- The one who writes the list holds each tool once.\n"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ],
+          "also": [
+            "plan-impact at example/job-cards/which-names.md",
+            "job-card-section-who-gains at example/job-cards/which-names.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/hours.md"
+          ],
+          "changes": [
+            {
+              "do": "a repair is one work plan"
+            },
+            {
+              "in": "example/work-plans/hours.md",
+              "from": "## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/hours.md",
+              "from": "- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n",
+              "to": "- A household knows before it leaves home whether the library is open.\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/hours.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/work-plans/hours.md",
+            "work-plan-section-who-gains at example/work-plans/hours.md"
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a repair is one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "## Why\n\nThe guide names every tool in the yard but the ladder.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n",
+              "to": "- A household that is new on the street finds the ladder.\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/job-cards/ladder-line.md",
+            "job-card-section-who-gains at example/job-cards/ladder-line.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Nobody can see from home what is in, and more members give up each month.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Nobody can say which tools the library has.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "Two entries in the list may be one tool, and no program can tell.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "copy": "example/delivery-plans/book.md",
+            "to": "example/delivery-plans/more.md",
+            "title": "One more book"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "place: 2\n",
+            "to": "place: 3\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "plan-impact",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "<!-- to be written -->"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "..."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-why at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{book}> plan:impact \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "2"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "\n## Impact\n\nFewer walks end with empty hands.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "\n## Impact\n\nHouseholds trust the list, since what it says is on the shelf.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Impact\n\nNeighbours look in the library before they look in a shop.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Fewer trips are wasted, so members try again next time.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Fewer walks end with empty hands.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "Households trust the list, since what it says is on the shelf.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/planning-vision.md",
+            "from": "The street buys less and throws away less, and its people know each other.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "Neighbours look in the library before they look in a shop.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "Neighbours see that tools come back, and lend more of their own.",
+            "to": "Something else, in other words."
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "plan-why-dropped",
+      "refused": [
+        {
+          "at": [
             "example/work-plans/sign.md"
           ],
           "changes": [
@@ -110,7 +985,7 @@
             {
               "in": "example/work-plans/sign.md",
               "from": "state: open\n",
-              "to": "state: open\nwhy: Nobody asked for a sign.\n"
+              "to": "state: open\nwhy_dropped: Nobody asked for a sign.\n"
             }
           ]
         }
@@ -120,7 +995,7 @@
           {
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: Nobody asked for a sign.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            "to": "state: stopped\nwhy_dropped: Nobody asked for a sign.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
           }
         ]
       ]
@@ -136,7 +1011,7 @@
             {
               "in": "example/work-plans/sign.md",
               "from": "state: open\n",
-              "to": "state: stopped\nwhy: Nobody asked for a sign.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+              "to": "state: stopped\nwhy_dropped: Nobody asked for a sign.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
             }
           ]
         },

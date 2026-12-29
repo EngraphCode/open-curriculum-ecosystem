@@ -172,7 +172,7 @@ Oak-specific configuration.
 
 That generality is part of the repository goal. The OpenAPI-to-MCP server
 pipeline is both an Oak implementation path and a reusable primitive for the
-wider education and technology sectors: a way to turn openly licenced,
+wider education and technology sectors: a way to turn openly licensed,
 well-specified education APIs into typed SDKs, MCP tools, and MCP Apps without
 hand-maintained schemas or host-specific wrappers.
 

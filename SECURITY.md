@@ -16,9 +16,10 @@ If you find a security issue:
 
 ## Secret Scanning in Repo Hygiene
 
-- `pnpm check` runs `pnpm secrets:scan` before quality checks. It reads every commit reachable from `HEAD`, a branch or a tag, and what each two-parent merge commit itself changed. Each scan of commits refuses a merge of three or more parents.
-- CI runs the same scan on each push to `main` and each pull request, and fails when it meets an error or reads no commit.
 - Pre-commit hook scans what is staged and refuses the commit when a leak is detected or the scan meets an error.
 - Pre-push hook scans the pushed commits and blocks the push when a leak is detected or the scan meets an error.
+- CI scans the commits that each pull request and each push to `main` brings, and fails when a leak is detected, when the scan meets an error, and when it cannot tell which commits are new.
+- The scans of the push hook and of CI read what each two-parent merge commit itself changed, and refuse a merge of three or more parents.
+- No hook, CI run or `pnpm check` reads the whole history as routine. By hand, `pnpm secrets:scan` reads every commit reachable from `HEAD`, a branch or a tag, for example after an upgrade of gitleaks.
 - `pnpm secrets:scan:all` reads the same commits as `pnpm secrets:scan`, with `--full-history`, for bootstrap and audit work.
 - Full-history scan across all refs is available via `pnpm secrets:scan:all-refs` when auditing history.

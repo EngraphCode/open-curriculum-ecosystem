@@ -6,7 +6,7 @@ platforms:
   - claude
   - codex
 claude:
-  tools: inherit
+  tools: Read, Grep, Glob, Bash, WebFetch
   disallowedTools: Write, Edit, NotebookEdit
   color: purple
   note: |-
@@ -85,6 +85,9 @@ all.
 
 Apply "no shims, no hacks, no workarounds" at the architectural level, not
 just the structural level. Do it properly or do something else.
+
+Where you review code, a script, a hook or a test, read
+`.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md` before you judge it.
 
 When reviewing, always ask:
 

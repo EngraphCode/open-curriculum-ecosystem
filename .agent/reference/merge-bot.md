@@ -195,8 +195,8 @@ estate's identity contract names the bot as the transport are
 `merge-bot push`. Editing a title, a body or labels, requesting a person's
 review, and a write in another repository the bot is installed on are
 `merge-bot gh` (§Running a gh command as the bot below). For the bot writes no
-command carries yet (update-branch, a standalone inline review comment), mint a
-token and use it:
+command carries yet (update-branch, a standalone inline review comment,
+[work on an issue](#on-an-issue)), mint a token and use it:
 
 ```bash
 token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1
@@ -226,6 +226,7 @@ are defined in `agent-tools/src/merge-bot/token-scopes.ts`:
 | `pull-request-merge`   | `pull_requests: write`, `contents: write`                     | the merge act (what `merge-bot merge` mints itself); in another repository, `merge-bot gh -- pr merge`, `merge-bot gh -- pr create` and `merge-bot gh -- pr ready`                     |
 | `code-scanning-alerts` | `security_events: read`                                       | reading code-scanning alerts                                                  |
 | `workflow-dispatch`    | `actions: write`                                              | dispatching a workflow; re-running a failed job                               |
+| `issue-work`           | `issues: write`                                               | opening, commenting on, labelling and closing an issue ([the commands](#on-an-issue)) |
 | `branch-retire`        | `contents: write`                                             | deleting a merged branch ref (what `merge-bot retire` mints itself)           |
 | `branch-read`          | `contents: read`                                              | reading a repository's default branch and a branch ref; no write of any kind  |
 
@@ -381,7 +382,7 @@ writes to a pull request use it whatever the credential, apart from what
 
    Requested by a scope, so a missing one fails that scope's mint with `422`:
    **Pull requests: Read & write**, **Contents: Read & write**, **Workflows:
-   Read & write**, **Code scanning alerts: Read-only**.
+   Read & write**, **Issues: Read & write**, **Code scanning alerts: Read-only**.
 
    Granted but requested by **no** scope, so no bot token can exercise them:
    **Checks: Read-only**, **Commit statuses: Read-only**. They are held
@@ -444,7 +445,12 @@ the bot, and never under a person's own sign-in unless the human engineer has ex
 "if we have a bot identity created to represent us on that system, then we MUST always use that identity". A comment, a label or a
 resolved thread counts as much as a merge, also where a guard runs.
 
-- **What he has allowed already:** a submitted review, and a request to Copilot where the bot's own does not register
+- **A review under a person's name is that person's to give,** whatever its state, and so is its dismissal
+  (the owner's decision of 27 December 2026). No agent gives, submits or
+  dismisses one for them, with their sign-in on the command line or in their signed-in browser. An agent's review goes out as the bot, with
+  [`merge-bot pull-request local-review`](#writing-on-a-pull-requests-conversation), or with `gh pr review --comment` and
+  [a minted token](#a-write-that-no-command-makes). Where a person's approval is needed, ask them for it and wait.
+- **What he has allowed already:** a request to Copilot where the bot's own does not register
   ([asking for a review](../skills/change-custody/pr-lifecycle/references/asking-for-a-review.md)); and [the ChatGPT Work
   cloud](../skills/references/cloud-environment-routing.md). [Who commits](../skills/set-up-worktree-lane/references/who-commits.md)
   is the repository's own setting; a push goes out as the bot.
@@ -475,6 +481,70 @@ The typed commands get the token themselves. Where none exists:
    A person's sign-in answers 200, and can answer 403 on a rate limit, so the text decides, and not the code alone.
 
 Afterwards the timeline shows who acted.
+
+### On an issue
+
+An agent opens, comments on, labels and closes an issue as the bot. The scope is `issue-work`, `issues: write` alone, for
+the one repository that you name, where the bot must be installed. These four lines come first, in the same call as the
+act. They keep the token in a variable, prove that it is the bot's, and never print it:
+
+```bash
+token=$(pnpm --silent agent-tools merge-bot mint-token --scope issue-work --repo <owner>/<name>) || exit 1
+[ ${#token} -ge 20 ] || exit 1
+out=$(GH_TOKEN="$token" gh api -i user 2>/dev/null || true)
+printf '%s' "$out" | grep -q 'Resource not accessible by integration' || exit 1
+```
+
+Then one of these. Give `labels[]` once for each label.
+
+- **Open an issue.** The file's text is sent word for word, and ends as [every post of the bot's](#on-a-pull-request)
+  does. Keep `'` out of the title, since it ends the quotation. It prints the new number:
+
+  ```bash
+  GH_TOKEN="$token" gh api -X POST repos/<owner>/<name>/issues -f title='<title>' -F body=@<path> -f 'labels[]=<label>' --jq .number
+  ```
+
+- **Comment on an issue.** The file's text is sent word for word, and ends as [every post of the bot's](#on-a-pull-request)
+  does. It prints the new comment's address:
+
+  ```bash
+  GH_TOKEN="$token" gh api -X POST repos/<owner>/<name>/issues/<n>/comments -F body=@<path> --jq .html_url
+  ```
+
+- **Add labels** to an issue that is there. Those that it has stay. It prints all that it now has:
+
+  ```bash
+  GH_TOKEN="$token" gh api -X POST repos/<owner>/<name>/issues/<n>/labels -f 'labels[]=<label>' --jq '.[].name'
+  ```
+
+- **Close an issue** that has been dealt with, or with `state_reason=not_planned` one that will not be done. Comment first, as
+  above, in one or two plain sentences: what became of it, and where to see it. The close prints `closed`:
+
+  ```bash
+  GH_TOKEN="$token" gh api -X PATCH repos/<owner>/<name>/issues/<n> -f state=closed -f state_reason=completed --jq .state
+  ```
+
+**Before the act,** read the issue that you name, with the first command under **After it** below: a pull request
+takes its number from the same sequence, and has its own commands, so go on only where `is_pull_request` is `false`.
+Read the repository's labels too. GitHub's pages on issues and labels, read on 2026-12-27, do not say what happens
+to a label that does not exist yet, so it is not known here: use only those that this lists.
+
+```bash
+gh api --paginate repos/<owner>/<name>/labels --jq '.[].name'
+```
+
+**After it,** read the issue back. The bot's login ends in `[bot]`. See that the labels are there: GitHub's page says that it
+drops them in silence from a new issue whose opener may not set them.
+
+```bash
+gh api repos/<owner>/<name>/issues/<n> --jq '{is_pull_request: (.pull_request != null), title, body, labels: [.labels[].name], opened_by: .user.login, state, state_reason, closed_by: .closed_by.login}'
+```
+
+After a comment, read the issue's comments too:
+
+```bash
+gh api --paginate repos/<owner>/<name>/issues/<n>/comments --jq '.[] | {by: .user.login, body, html_url}'
+```
 
 ### On a pull request
 
@@ -507,7 +577,7 @@ it, so without this a person is held to words that an agent wrote.
   "Agent-authored on behalf of `<account>` by <agent-name> (<platform>, <model>)".
 - A quotation block at the top will do where an ending would be missed, and never the
   middle. `[Agent: …]` may open a comment, since short lists show it. An act without
-  text, such as a bare approval, is marked in the comment beside it.
+  text, such as a label, is marked in the comment beside it.
 - **Mend an unmarked post as soon as you see it.** Commits have their trailer and
   internal messages their identity: mark neither twice.
 - **Learn who did a thing from the message stream and the claims,** and never from the

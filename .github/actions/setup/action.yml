@@ -4,7 +4,7 @@ description: >-
   pnpm-store caching, and install workspace dependencies. Run this AFTER actions/checkout. The first CI job to run
   (`install`) populates the pnpm store cache on a cold key; every later job that
   depends on it restores that cache and installs offline, so a changed lockfile
-  triggers exactly one network install per run instead of one per job.
+  triggers one network install per operating system instead of one per job.
 
 runs:
   using: composite

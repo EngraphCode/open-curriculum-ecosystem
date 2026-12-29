@@ -36,7 +36,7 @@ here.
 ## The bet
 
 Teachers are already using AI assistants to help them teach. Putting
-Oak into that context — the app's high-quality, fully sequenced and
+Oak into that context — the app's fully sequenced and
 fully resourced curricula, discoverable and accessible where the work
 already happens — will improve outcome quality and reduce work.
 Shipping enables the meeting; vendor collaboration benefits shipping.

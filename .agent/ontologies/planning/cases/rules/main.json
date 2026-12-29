@@ -1,13 +1,13 @@
 {
   "texts": {
     "a second criterion": "  - id: {new5}\n    text: Each tool has a label.\n    proofs:\n      - id: {new6}\n        kind: observation\n        shows: Somebody reads the labels.\n",
-    "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n"
+    "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n"
   },
   "steps": {
     "the shelf has no agreement of its own": [
       {
         "in": "example/delivery-plans/shelf.md",
-        "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+        "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
         "to": ""
       }
     ],
@@ -53,7 +53,7 @@
     "a line of the guide is put back by one job card": [
       {
         "write": "example/job-cards/ladder-line.md",
-        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
       }
     ],
     "the strategic plan of the ladder is taken out with its work": [
@@ -127,7 +127,7 @@
       },
       {
         "write": "another/planning-vision.md",
-        "text": "---\nid: {new1}\nversion: 01a2b279-c1e3-779b-8753-641b72cad47b\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b279-c1e3-7349-8753-641b72cad47b\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+        "text": "---\nid: {new1}\nversion: 01a2b941-3aee-7653-80f2-0bdd7d9760f2\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-7585-80f2-0bdd7d9760f2\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
       }
     ]
   },
@@ -391,7 +391,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
               "to": ""
             },
             {
@@ -441,7 +441,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
               "to": ""
             },
             {
@@ -489,7 +489,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
               "to": ""
             },
             {
@@ -544,7 +544,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
               "to": ""
             },
             {
@@ -959,7 +959,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
               "to": ""
             },
             {
@@ -1196,7 +1196,7 @@
             },
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n",
+              "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]
@@ -1301,7 +1301,7 @@
           },
           {
             "in": "example/strategic-plans/more.md",
-            "from": "agreed:\n  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n",
+            "from": "agreed:\n  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
             "to": ""
           },
           {
@@ -1316,7 +1316,7 @@
         [
           {
             "write": "example/work-plans/hours.md",
-            "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+            "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
           },
           {
             "in": "example/work-plans/hours.md",
@@ -1499,7 +1499,7 @@
           {
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
           },
           {
             "mainHeldThis": true

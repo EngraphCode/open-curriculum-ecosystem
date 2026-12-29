@@ -1,7 +1,16 @@
 # Plan: changing the planning framework itself
 
 Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this whole before you change a term, a field, a limit, a rule,
-a message or a template of the framework. To write or change a plan, you do not need it.
+a message or a template of the framework. When you find a fault in it, read the first part. To write or change a plan, you
+do not need it.
+
+## A fault that you find
+
+Looking for faults in the framework is good, and goes on. **A fault becomes work on the framework only when real work has
+met it, or the owner asks.** Until then, note it as [an issue](upkeep.md#something-found-with-no-outside-signal), and name
+the later review that will judge it, by this same test.
+
+## Making the change
 
 Green checks do not show that pages, messages and other repositories' plans still agree.
 
@@ -10,8 +19,12 @@ Green checks do not show that pages, messages and other repositories' plans stil
    private record. That a plan does not fit is no reason: a limit that moves for one plan holds none.
 2. **Edit the rule, and run it at once over the plans of every repository that uses the rules,** all in one run, since
    some limits count across them. Ask the Coordinator which they are.
-   - Decide now whether it binds plans under way, and say so in the pull request. If it does, mend first each open plan
-     that can meet both the old rule and the new one, and name the others there, with what each needs.
+   - A rule lands only in the change in which every current plan of this repository passes it. Those of other
+     repositories are brought into line as step 8 says. No new rule compares with the main branch in
+     order to let a plan pass. These still pass over what that branch already has: `conflicting-both-live`,
+     `ended-with-unmet`, `enters-with-nothing`, `new-work-while-yielded`, `place-not-found`, `proof-names-run`,
+     `repair-of-paused`, `repository-not-read`, `restores-accepted` and `starts-too-early` a plan that is live, started or
+     ended there, and `folder-left-out` a folder that it leaves to another check.
    - No rule lets a plan pass because it is old. A plan that no longer passes is brought into line, or taken out where it
      has ended and nothing in the folder links to it, since git holds it.
 3. **List every place that states the word or the number.** Change every one of them in this pull request, or say in it
@@ -34,6 +47,8 @@ Green checks do not show that pages, messages and other repositories' plans stil
    - It says what to do next in every situation that sets it off, and not only what is wrong.
    - It advises nothing that another rule or the page refuses, and offers no easy way round a limit.
    - It is true of the new rule: the number, the words, and which plans it speaks of.
+   - One question blocks the change until it is answered: "Whom does this let off, and where are the owner's own words for
+     it?"
 6. **Mend the core's table of tiers (step 2) and the command's own messages.** They say what the check now does and what is
    refused. Where `references/planning-ontology.md` explains what
    has changed, mend it too.

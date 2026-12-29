@@ -4,7 +4,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this after a pul
 
 ## Phase 8 — After merge
 
-1. **Tell the owner that it has merged,** now.
+1. **Tell the owner that it has merged,** now. A Coordinator does so only where its agent file says so. Where a Lead Coordinator runs, the Lead decides whether the owner needs it: a Coordinator tells the Lead only what its template names, anyone else tells the Lead, and not the owner.
 2. **Where another seat is live, announce each merge,** by direct message or on the comms stream, without exception. After several merges, name for each who reads its late findings.
 3. **Read everything once more** ([phase 3](phase-3-harvest.md)), when no review that was asked for is unfinished and no review run is live. A round that was running at the merge still posts. Name any surface you could not read. If the owner says that it is settled, it is settled.
    - **A late finding goes to a new branch with its own pull request,** never to the merged branch: a push there lands nowhere.

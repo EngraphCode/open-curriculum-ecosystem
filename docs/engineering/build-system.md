@@ -352,7 +352,8 @@ pnpm i && turbo run build type-check lint:fix && pnpm subagents:check && pnpm po
 
 ### `pnpm check` - Canonical full gate
 
-Secret scanning, build, and full verification:
+Build and full verification. The secret scan is the hooks' and CI's, over the new
+commits:
 
 ```bash
 # The authoritative expansion lives in package.json "scripts.check".
@@ -374,8 +375,9 @@ pnpm check:docs
 ```
 
 It composes root Prettier and Markdownlint checks with the documentation
-validators for reference direction, machine-local paths, Core ADR citations,
-internal Markdown links, the patterns index, and ratified lists. Fitness reports are not part of
+validators for reference direction, machine-local paths, lineage names, Core ADR
+citations, host names in Core headings, internal Markdown links, cited scripts and
+paths, and the patterns index. Fitness reports are not part of
 this gate: they remain signals and never justify deleting or compressing
 knowledge. Specialised Markdown surfaces retain their owning validators; for
 example, skill or sub-agent definition changes also require their dedicated
@@ -518,8 +520,26 @@ the list with the run: it follows the run's imports and records the files that t
 run opens through its file system, and fails with the name of each one that the
 inputs leave out. It cannot see what an external import opens, so it refuses a new
 one until somebody has added it to the list in `planning-run-reads.ts`. No turbo
-task runs that validator, so no cache replays its verdict. In CI the job
-`planning-ontology` uses no shared cache, so there the cases run every time.
+task runs that validator, so no cache replays its verdict.
+
+In CI the job `planning-ontology` judges the cases in shares, each on a runner of
+its own. It gives the task `--share <at>/<of>`, from the runner's place in the
+job's matrix and the number of runners in it, so the matrix alone says how many
+shares there are. Turbo hashes a task's arguments, so each share has a hash of its
+own, and the whole run, which has no such argument, has another. A share fails
+unless it judged each of its own cases once, and when it has none.
+
+That job does not use the remote cache. Each push to
+`main` runs the cases in full, and each share that passes stores turbo's local
+cache in GitHub's own cache, under a key that names the share. A pull request
+brings the newest store of each share back, so it replays
+that pass while the task's hash is the same, and runs the share when the hash
+differs or no store is found. Turbo does not hash `ci.yml` or the setup action,
+so a change to either asks for a new store and the cases run. A pull request
+stores nothing: one that changes what the cases read runs them at each push.
+Turbo does not hash the content of a pnpm patch either, for any stored task:
+whoever adds the first patch adds its folder to `globalDependencies` in
+`turbo.json`.
 
 ### A task's declared outputs must cover its full write-set
 
@@ -571,10 +591,8 @@ The rule behind both disciplines: **a task is
 cached only on inputs that cover every file it reads.** Where a task's reads
 can be listed, they are declared and a check fails when the list is wrong.
 The agent-tools end-to-end task declares the hook scripts,
-`.claude/settings.json` and the root manifest its smokes read; the root
-`AGENTS.md`, which its Codex session-alert smoke also reads, is not yet among
-its inputs, so an `AGENTS.md`-only change can replay a cached pass until that
-one-line input lands as its own config change. Today the
+`.claude/settings.json`, the root manifest and the root `AGENTS.md` that its
+smokes read. Today the
 workspace-config-isolation validator's `turbo-inputs` check refuses a
 `$TURBO_ROOT$` input that matches no tracked file; the other direction, a
 read the inputs do not declare, has no check yet and is the one to build.

@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-c658-7e2b-8df0-f5cebf6b57c2
-version: 01a2b3d3-f79f-7528-8a95-443c64611134
+version: 01a2b929-12d1-7ffb-8989-54877a51e4ff
 type: WorkPlan
 title: Work out what twenty minutes reach
 state: open
@@ -39,10 +39,21 @@ criteria:
 
 A person at the stop can walk, or take a bus and walk on from where they get off. The map has to know which places each way reaches, and in how many minutes. This job works that out from the bus times and from the open list of places, which gives the position of each.
 
+## Why
+
+A straight line on a map says that a place is near. It leaves out the wait for the bus, and that decides whether anybody gets there.
+
 ## Job
 
 Write `map/reach.ts`. From a time of day, it gives each place in `data/places.csv` that is at most twenty minutes away, the wait for the bus included, with its minutes and the way there. Where both ways reach a place, it gives the quicker one. The pairs that the job card marks `one place` stand in a list in this file, and each is given once. Then say in the guide how the minutes are counted.
 
 ## Who gains
 
-- A person at the stop gets the timetable's minutes, with the wait for the bus in them.
+- **A person at the stop with twenty minutes**
+  - **When:** They look at a place on the map, and wonder whether they would be there in time.
+  - **Value:** Trust the minutes, since the wait for the bus is in them.
+  - **Happened:** On another map a person read six minutes, and it took them thirty.
+
+## Impact
+
+Whoever goes out once by the map arrives when it said, and goes again.

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 
-import { enforceCommsConceptGates, resolveCommsBody } from './cli-comms-commands.js';
+import { resolveCommsBody } from './cli-comms-commands.js';
 import {
   createDirectedCommsMessage,
   replyToDirectedCommsMessage,
@@ -59,11 +59,6 @@ export async function directComms(
     ...(inResponseTo === undefined ? {} : { inResponseTo }),
     tags,
   });
-  await enforceCommsConceptGates(io, {
-    title: message.subject,
-    body: message.body,
-    tags: message.tags,
-  });
 
   return writeDirectedMessage({
     commsDir: required(options, 'comms-dir'),
@@ -87,11 +82,7 @@ export async function replyComms(
   // `comms reply` takes its recipient from the antecedent event, so it needs
   // only the guard side of the sender resolution — the registry is unused.
   const { agentId: replyFrom } = await currentAgent(options, env, 'comms reply', io, nowIso);
-  // `--tag` on reply exists so the concept-gate's capture-tag exemption is
-  // EXECUTABLE on this surface: replying to a legitimately-exempt capture
-  // event whose subject quotes a pathogen inherits that subject ("re: ..."),
-  // and without a tag option the refusal would prescribe a cure the surface
-  // cannot apply.
+  // `--tag` marks a reply as a capture (PDR-066), in the namespace of ADR-183.
   const message = replyToDirectedCommsMessage({
     sourceMessages: await sourceMessagesForReply(options, io),
     sourceEventId: nonEmptyRequired(options, 'to-event-id'),
@@ -102,11 +93,6 @@ export async function replyComms(
     subject: optional(options, 'subject'),
     body: await resolveNonEmptyBody(options, io),
     tags: validateCommsEventTags(options.tags),
-  });
-  await enforceCommsConceptGates(io, {
-    title: message.subject,
-    body: message.body,
-    tags: message.tags,
   });
 
   return writeDirectedMessage({

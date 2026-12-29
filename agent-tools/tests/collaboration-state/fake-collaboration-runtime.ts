@@ -14,7 +14,6 @@ import {
   type CommsEvent,
   type DirectedCommsMessage,
 } from '../../src/collaboration-state/types';
-import { FAKE_COMMS_CONCEPT_GATE_BLOCKS } from './fake-collaboration-runtime-fixtures';
 import { posixPath } from './posix-path';
 
 const emptyActiveClaims: CollaborationRegistry = {
@@ -148,11 +147,6 @@ function createFakeIo(state: FakeRuntimeState): CollaborationStateCliIo {
     ensureDirectory: async (directoryPath) => {
       state.ensuredDirectories.add(directoryPath);
     },
-    // Fixture blocks, NOT the live policy file: one representative pattern
-    // per ratified comms-gated concept, so gate behaviour is observable in
-    // integration tests while their pass/fail stays decoupled from
-    // `.agent/hooks/policy.json` content (the DI seam's whole point).
-    loadCommsConceptGateBlocks: async () => ok(FAKE_COMMS_CONCEPT_GATE_BLOCKS),
   };
 }
 

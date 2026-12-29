@@ -3,13 +3,13 @@
 Read this when the check in step 2 shows a wrong name, or when a session is given its identity for the first time. Part of [the
 `set-up-worktree-lane` skill](../SKILL.md).
 
-The human engineer, 22 December 2026: "The human engineer is the author, the agent is the committer using the bot credentials. If I
+The human engineer's rule (22 December 2026): "The human engineer is the author, the agent is the committer using the bot credentials. If I
 run a git command it should use my credentials, agent commands should use the bot credentials". So an agent's commit names the
 person on whose authority the work was done as its author, and the bot as its committer. A person's own commit names that person as
 both. The trailer `Co-Authored-By` names the model.
 
-- **Read each value from its source, and never from memory or a record.** Invent no identity: a session once made up an address that
-  looked right, and pushed three commits under it.
+- **Read each value from its source, and never from memory or a record.** Invent no identity: an address
+  that only looks right puts a wrong name on each commit, and once pushed it stays there.
 - **The four variables stand in settings that are not tracked.** On Claude Code they are the `env` of the clone's
   `.claude/settings.local.json`, which every worktree of the clone reads. On Codex they go under `[shell_environment_policy.set]`
   in its `config.toml`.

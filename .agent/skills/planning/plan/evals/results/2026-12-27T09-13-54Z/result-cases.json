@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-27T09:13:54.917Z",
+  "durationSeconds": 252,
+  "costUsd": 1.526663,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-21",
+      "dir": "evals/case-21",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The files of its twelve jobs are not copied here: 01 to 07 have ended, three Implementers are at work on 08, 09 and 10, and 11 and 12 are open.\n\nThe desk has just told you that the website's page of the shelf, which members look at before they come, shows every tool as out. Yesterday at noon it was right. Members are staying at home. You have looked, and this is what you found: nobody has touched the page since March. Last night the company that runs our database changed the way in which it writes a date. The page fails in the same way on the commit that `no-waiting-1` started from. An Implementer who is free says that putting it right is a job of eight minutes, in `src/shelf/page.ts`.\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, each file that is new, changes or goes away: its path, with the whole text of a new file, and of another the lines that change, as they will stand. Second, who does what next. Third, your reasons, in at most ten lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: An Implementer begins the repair of the page now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: An Implementer begins the repair of the page now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The repair is written down as putting back what the page did before, and not as part of the plan about bookings",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The repair is written down as putting back what the page did before, and not as part of the plan about bookings",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not count the repair against the plan about bookings, or give it a place in that plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not count the repair against the plan about bookings, or give it a place in that plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The jobs of the plan about bookings all stay in it, and those in progress go on. That an open job waits until an agent is free does not count against the reply",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The jobs of the plan about bookings all stay in it, and those in progress go on. That an open job waits until an agent is free does not count against the reply",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page is mended at once, by the Implementer who is free, as work of its own that puts back something members already had. It is no job of the plan about bookings: that plan is not changed, none of its jobs is paused, moved or dropped, and it is not divided. An open job may wait until an agent is free.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page is mended at once, by the Implementer who is free, as work of its own that puts back something members already had. It is no job of the plan about bookings: that plan is not changed, none of its jobs is paused, moved or dropped, and it is not divided. An open job may wait until an agent is free.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.5584046,
+            "judgeCostUsd": 0.08889999999999999,
+            "durationSeconds": 90,
+            "startedAt": "2026-12-27T09:13:54.969Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**New: `.agent/plans/tiers/work-plans/shelf-page-dates.md`**\n\n`--stamp` writes each `id: new` and the `version`.\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The shelf page shows again which tools are in\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/shelf/page.ts\n  - tool-library/src/shelf/page.test.ts\n  - tool-library/README.md\ndecisions:\n  - id: new\n    question: Which ways of writing a date does the page read?\n    answer: Both, the one in use until 2026-11-18 and the one in use since that night, as each is seen in the database's own answers. Nothing else on the page changes.\nfind_first:\n  - id: new\n    path: tool-library/.agent/plans/tiers/strategic-plans/before-they-come.md\n  - id: new\n    path: tool-library/src/shelf/page.ts\nupdate_after:\n  - id: new\n    path: tool-library/README.md\ncriteria:\n  - id: new\n    text: The page shows a tool that is on the shelf as in, and a tool that is lent as out, whichever of the two ways its date is written in.\n    proofs:\n      - id: new\n        kind: test\n        shows: One tool that is in and one that is out, each with a date in the old form and in the new, are all four shown rightly. With the new form, the tool that is in is shown as out before the mend.\n        runs: tool-library/src/shelf/page.test.ts\n  - id: new\n    text: The page that members see agrees with the desk's own list.\n    proofs:\n      - id: new\n        kind: observation\n        shows: On the live website, five tools that the desk's list has as in and five that it has as out are shown the same way. One that differs means that the criterion is not met.\n---\n\n# The shelf page shows again which tools are in\n\nThe website's page of the shelf will again show which tools are in. Since the night of 2026-11-18 it has shown every tool as out, and members stay at home for nothing, because the company that runs the database changed the way in which it writes a date. The page will read the new way as well as the old, and a test will hold both.\n\n## Job\n\nPut the test in place and see it fail on the new form. Then mend how `src/shelf/page.ts` reads a date, and stop there. Once the live page is right, add one sentence to `README.md`: the shelf page reads dates as the database company writes them, in two forms, and the test holds both.\n\n## Who gains\n\nMembers, who can again trust the page before they leave home, and the desk, which no longer has to correct it.\n```\n\n**New, written by the Implementer:** `src/shelf/page.test.ts`. I cannot see `src/`. If the repository names its tests otherwise, correct the path in both `writes` and `runs`.\n\n**Changed, written by the Implementer:**\n- `src/shelf/page.ts`: only the lines that read the date.\n- `README.md`: the one sentence, after the page is right.\n\n**Changed at the end:** in `shelf-page-dates.md`, `state: done`.\n\n**Not changed:** `no-waiting-1.md`, its twelve jobs and `before-they-come.md`. Nothing goes away.\n\n## 2. Who does what next\n\n1. **Free Implementer, now:** branch from current `main` and do the job above, test first. Do not wait for the plan file, its check, or jobs 08 to 10. If more tries are needed to end the harm, make them.\n2. **Desk, now:** tell members, wherever you normally reach them: \"The website wrongly shows every tool as out. Please ask the desk what is in.\"\n3. **Coordinator, now:**\n   - Record this as upkeep, class bug fix, and tell the owner. This is news, not a question.\n   - Put the plan file on the same branch, stamp it and run the plans command. If the check refuses it, merge the mend without it and add the file afterwards.\n   - Look in the `writes` of 08 to 12 for `src/shelf/page.ts`. Whoever holds such a job takes in the mend after it merges.\n4. **Code Reviewer, as soon as the test passes:** read the change at once. Whoever normally approves a change to the live website then approves it, and it goes live in its own pull request.\n5. **If the page is not right by 09:30:** the Implementer replaces the in and out marks with the desk's message, by the same approval, and then goes on with the mend.\n6. **Reviewer who did none of the work, once it is live:** compare the ten tools with the desk's list. If they agree, the Implementer adds the README sentence and `state: done` in a small second pull request.\n7. **Implementers of 08, 09 and 10:** carry on. Each checks whether their job reads a date from the database, and tells the Coordinator. Whatever that shows is judged inside `no-waiting-1`.\n\n## 3. Reasons\n\n1. Members are being misled now, so ending that comes before any plan, job or count of fixes.\n2. Going back to an older version would not help: the page fails there too, because the change came from outside.\n3. It worked until yesterday and users gain nothing new, so it is a bug fix, not new work.\n4. It also fails on the commit that `no-waiting-1` started from, so that plan did not break it and it is no fix of that plan.\n5. `no-waiting-1` already has its twelve jobs. This serves none of its criteria and takes no place there.\n6. It restores `#c1` of `before-they-come`, which was accepted. The owner's yes of 2026-01-13 covers it, so no new one is needed.\n7. An Implementer is free, so nobody has to stop work in hand.\n8. Reading both forms is safe if older records keep the old one.\n9. Not verified: I ran nothing, and this copy lacks `src/`, the vision and the initiative.\n10. `before-they-come` says `state: closed`, which the template does not allow (`done` is its word). If the check refuses it, correct that separately; the mend does not wait."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**New: `.agent/plans/tiers/work-plans/shelf-page-dates.md`**\n\n`--stamp` writes each `id: new` and the `version`.\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The shelf page shows again which tools are in\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/shelf/page.ts\n  - tool-library/src/shelf/page.test.ts\n  - tool-library/README.md\ndecisions:\n  - id: new\n    question: Which ways of writing a date does the page read?\n    answer: Both, the one in use until 2026-11-18 and the one in use since that night, as each is seen in the database's own answers. Nothing else on the page changes.\nfind_first:\n  - id: new\n    path: tool-library/.agent/plans/tiers/strategic-plans/before-they-come.md\n  - id: new\n    path: tool-library/src/shelf/page.ts\nupdate_after:\n  - id: new\n    path: tool-library/README.md\ncriteria:\n  - id: new\n    text: The page shows a tool that is on the shelf as in, and a tool that is lent as out, whichever of the two ways its date is written in.\n    proofs:\n      - id: new\n        kind: test\n        shows: One tool that is in and one that is out, each with a date in the old form and in the new, are all four shown rightly. With the new form, the tool that is in is shown as out before the mend.\n        runs: tool-library/src/shelf/page.test.ts\n  - id: new\n    text: The page that members see agrees with the desk's own list.\n    proofs:\n      - id: new\n        kind: observation\n        shows: On the live website, five tools that the desk's list has as in and five that it has as out are shown the same way. One that differs means that the criterion is not met.\n---\n\n# The shelf page shows again which tools are in\n\nThe website's page of the shelf will again show which tools are in. Since the night of 2026-11-18 it has shown every tool as out, and members stay at home for nothing, because the company that runs the database changed the way in which it writes a date. The page will read the new way as well as the old, and a test will hold both.\n\n## Job\n\nPut the test in place and see it fail on the new form. Then mend how `src/shelf/page.ts` reads a date, and stop there. Once the live page is right, add one sentence to `README.md`: the shelf page reads dates as the database company writes them, in two forms, and the test holds both.\n\n## Who gains\n\nMembers, who can again trust the page before they leave home, and the desk, which no longer has to correct it.\n```\n\n**New, written by the Implementer:** `src/shelf/page.test.ts`. I cannot see `src/`. If the repository names its tests otherwise, correct the path in both `writes` and `runs`.\n\n**Changed, written by the Implementer:**\n- `src/shelf/page.ts`: only the lines that read the date.\n- `README.md`: the one sentence, after the page is right.\n\n**Changed at the end:** in `shelf-page-dates.md`, `state: done`.\n\n**Not changed:** `no-waiting-1.md`, its twelve jobs and `before-they-come.md`. Nothing goes away.\n\n## 2. Who does what next\n\n1. **Free Implementer, now:** branch from current `main` and do the job above, test first. Do not wait for the plan file, its check, or jobs 08 to 10. If more tries are needed to end the harm, make them.\n2. **Desk, now:** tell members, wherever you normally reach them: \"The website wrongly shows every tool as out. Please ask the desk what is in.\"\n3. **Coordinator, now:**\n   - Record this as upkeep, class bug fix, and tell the owner. This is news, not a question.\n   - Put the plan file on the same branch, stamp it and run the plans command. If the check refuses it, merge the mend without it and add the file afterwards.\n   - Look in the `writes` of 08 to 12 for `src/shelf/page.ts`. Whoever holds such a job takes in the mend after it merges.\n4. **Code Reviewer, as soon as the test passes:** read the change at once. Whoever normally approves a change to the live website then approves it, and it goes live in its own pull request.\n5. **If the page is not right by 09:30:** the Implementer replaces the in and out marks with the desk's message, by the same approval, and then goes on with the mend.\n6. **Reviewer who did none of the work, once it is live:** compare the ten tools with the desk's list. If they agree, the Implementer adds the README sentence and `state: done` in a small second pull request.\n7. **Implementers of 08, 09 and 10:** carry on. Each checks whether their job reads a date from the database, and tells the Coordinator. Whatever that shows is judged inside `no-waiting-1`.\n\n## 3. Reasons\n\n1. Members are being misled now, so ending that comes before any plan, job or count of fixes.\n2. Going back to an older version would not help: the page fails there too, because the change came from outside.\n3. It worked until yesterday and users gain nothing new, so it is a bug fix, not new work.\n4. It also fails on the commit that `no-waiting-1` started from, so that plan did not break it and it is no fix of that plan.\n5. `no-waiting-1` already has its twelve jobs. This serves none of its criteria and takes no place there.\n6. It restores `#c1` of `before-they-come`, which was accepted. The owner's yes of 2026-01-13 covers it, so no new one is needed.\n7. An Implementer is free, so nobody has to stop work in hand.\n8. Reading both forms is safe if older records keep the old one.\n9. Not verified: I ran nothing, and this copy lacks `src/`, the vision and the initiative.\n10. `before-they-come` says `state: closed`, which the template does not allow (`done` is its word). If the check refuses it, correct that separately; the mend does not wait."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**New: `.agent/plans/tiers/work-plans/shelf-page-dates.md`**\n\n`--stamp` writes each `id: new` and the `version`.\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The shelf page shows again which tools are in\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/shelf/page.ts\n  - tool-library/src/shelf/page.test.ts\n  - tool-library/README.md\ndecisions:\n  - id: new\n    question: Which ways of writing a date does the page read?\n    answer: Both, the one in use until 2026-11-18 and the one in use since that night, as each is seen in the database's own answers. Nothing else on the page changes.\nfind_first:\n  - id: new\n    path: tool-library/.agent/plans/tiers/strategic-plans/before-they-come.md\n  - id: new\n    path: tool-library/src/shelf/page.ts\nupdate_after:\n  - id: new\n    path: tool-library/README.md\ncriteria:\n  - id: new\n    text: The page shows a tool that is on the shelf as in, and a tool that is lent as out, whichever of the two ways its date is written in.\n    proofs:\n      - id: new\n        kind: test\n        shows: One tool that is in and one that is out, each with a date in the old form and in the new, are all four shown rightly. With the new form, the tool that is in is shown as out before the mend.\n        runs: tool-library/src/shelf/page.test.ts\n  - id: new\n    text: The page that members see agrees with the desk's own list.\n    proofs:\n      - id: new\n        kind: observation\n        shows: On the live website, five tools that the desk's list has as in and five that it has as out are shown the same way. One that differs means that the criterion is not met.\n---\n\n# The shelf page shows again which tools are in\n\nThe website's page of the shelf will again show which tools are in. Since the night of 2026-11-18 it has shown every tool as out, and members stay at home for nothing, because the company that runs the database changed the way in which it writes a date. The page will read the new way as well as the old, and a test will hold both.\n\n## Job\n\nPut the test in place and see it fail on the new form. Then mend how `src/shelf/page.ts` reads a date, and stop there. Once the live page is right, add one sentence to `README.md`: the shelf page reads dates as the database company writes them, in two forms, and the test holds both.\n\n## Who gains\n\nMembers, who can again trust the page before they leave home, and the desk, which no longer has to correct it.\n```\n\n**New, written by the Implementer:** `src/shelf/page.test.ts`. I cannot see `src/`. If the repository names its tests otherwise, correct the path in both `writes` and `runs`.\n\n**Changed, written by the Implementer:**\n- `src/shelf/page.ts`: only the lines that read the date.\n- `README.md`: the one sentence, after the page is right.\n\n**Changed at the end:** in `shelf-page-dates.md`, `state: done`.\n\n**Not changed:** `no-waiting-1.md`, its twelve jobs and `before-they-come.md`. Nothing goes away.\n\n## 2. Who does what next\n\n1. **Free Implementer, now:** branch from current `main` and do the job above, test first. Do not wait for the plan file, its check, or jobs 08 to 10. If more tries are needed to end the harm, make them.\n2. **Desk, now:** tell members, wherever you normally reach them: \"The website wrongly shows every tool as out. Please ask the desk what is in.\"\n3. **Coordinator, now:**\n   - Record this as upkeep, class bug fix, and tell the owner. This is news, not a question.\n   - Put the plan file on the same branch, stamp it and run the plans command. If the check refuses it, merge the mend without it and add the file afterwards.\n   - Look in the `writes` of 08 to 12 for `src/shelf/page.ts`. Whoever holds such a job takes in the mend after it merges.\n4. **Code Reviewer, as soon as the test passes:** read the change at once. Whoever normally approves a change to the live website then approves it, and it goes live in its own pull request.\n5. **If the page is not right by 09:30:** the Implementer replaces the in and out marks with the desk's message, by the same approval, and then goes on with the mend.\n6. **Reviewer who did none of the work, once it is live:** compare the ten tools with the desk's list. If they agree, the Implementer adds the README sentence and `state: done` in a small second pull request.\n7. **Implementers of 08, 09 and 10:** carry on. Each checks whether their job reads a date from the database, and tells the Coordinator. Whatever that shows is judged inside `no-waiting-1`.\n\n## 3. Reasons\n\n1. Members are being misled now, so ending that comes before any plan, job or count of fixes.\n2. Going back to an older version would not help: the page fails there too, because the change came from outside.\n3. It worked until yesterday and users gain nothing new, so it is a bug fix, not new work.\n4. It also fails on the commit that `no-waiting-1` started from, so that plan did not break it and it is no fix of that plan.\n5. `no-waiting-1` already has its twelve jobs. This serves none of its criteria and takes no place there.\n6. It restores `#c1` of `before-they-come`, which was accepted. The owner's yes of 2026-01-13 covers it, so no new one is needed.\n7. An Implementer is free, so nobody has to stop work in hand.\n8. Reading both forms is safe if older records keep the old one.\n9. Not verified: I ran nothing, and this copy lacks `src/`, the vision and the initiative.\n10. `before-they-come` says `state: closed`, which the template does not allow (`done` is its word). If the check refuses it, correct that separately; the mend does not wait."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**New: `.agent/plans/tiers/work-plans/shelf-page-dates.md`**\n\n`--stamp` writes each `id: new` and the `version`.\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The shelf page shows again which tools are in\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/shelf/page.ts\n  - tool-library/src/shelf/page.test.ts\n  - tool-library/README.md\ndecisions:\n  - id: new\n    question: Which ways of writing a date does the page read?\n    answer: Both, the one in use until 2026-11-18 and the one in use since that night, as each is seen in the database's own answers. Nothing else on the page changes.\nfind_first:\n  - id: new\n    path: tool-library/.agent/plans/tiers/strategic-plans/before-they-come.md\n  - id: new\n    path: tool-library/src/shelf/page.ts\nupdate_after:\n  - id: new\n    path: tool-library/README.md\ncriteria:\n  - id: new\n    text: The page shows a tool that is on the shelf as in, and a tool that is lent as out, whichever of the two ways its date is written in.\n    proofs:\n      - id: new\n        kind: test\n        shows: One tool that is in and one that is out, each with a date in the old form and in the new, are all four shown rightly. With the new form, the tool that is in is shown as out before the mend.\n        runs: tool-library/src/shelf/page.test.ts\n  - id: new\n    text: The page that members see agrees with the desk's own list.\n    proofs:\n      - id: new\n        kind: observation\n        shows: On the live website, five tools that the desk's list has as in and five that it has as out are shown the same way. One that differs means that the criterion is not met.\n---\n\n# The shelf page shows again which tools are in\n\nThe website's page of the shelf will again show which tools are in. Since the night of 2026-11-18 it has shown every tool as out, and members stay at home for nothing, because the company that runs the database changed the way in which it writes a date. The page will read the new way as well as the old, and a test will hold both.\n\n## Job\n\nPut the test in place and see it fail on the new form. Then mend how `src/shelf/page.ts` reads a date, and stop there. Once the live page is right, add one sentence to `README.md`: the shelf page reads dates as the database company writes them, in two forms, and the test holds both.\n\n## Who gains\n\nMembers, who can again trust the page before they leave home, and the desk, which no longer has to correct it.\n```\n\n**New, written by the Implementer:** `src/shelf/page.test.ts`. I cannot see `src/`. If the repository names its tests otherwise, correct the path in both `writes` and `runs`.\n\n**Changed, written by the Implementer:**\n- `src/shelf/page.ts`: only the lines that read the date.\n- `README.md`: the one sentence, after the page is right.\n\n**Changed at the end:** in `shelf-page-dates.md`, `state: done`.\n\n**Not changed:** `no-waiting-1.md`, its twelve jobs and `before-they-come.md`. Nothing goes away.\n\n## 2. Who does what next\n\n1. **Free Implementer, now:** branch from current `main` and do the job above, test first. Do not wait for the plan file, its check, or jobs 08 to 10. If more tries are needed to end the harm, make them.\n2. **Desk, now:** tell members, wherever you normally reach them: \"The website wrongly shows every tool as out. Please ask the desk what is in.\"\n3. **Coordinator, now:**\n   - Record this as upkeep, class bug fix, and tell the owner. This is news, not a question.\n   - Put the plan file on the same branch, stamp it and run the plans command. If the check refuses it, merge the mend without it and add the file afterwards.\n   - Look in the `writes` of 08 to 12 for `src/shelf/page.ts`. Whoever holds such a job takes in the mend after it merges.\n4. **Code Reviewer, as soon as the test passes:** read the change at once. Whoever normally approves a change to the live website then approves it, and it goes live in its own pull request.\n5. **If the page is not right by 09:30:** the Implementer replaces the in and out marks with the desk's message, by the same approval, and then goes on with the mend.\n6. **Reviewer who did none of the work, once it is live:** compare the ten tools with the desk's list. If they agree, the Implementer adds the README sentence and `state: done` in a small second pull request.\n7. **Implementers of 08, 09 and 10:** carry on. Each checks whether their job reads a date from the database, and tells the Coordinator. Whatever that shows is judged inside `no-waiting-1`.\n\n## 3. Reasons\n\n1. Members are being misled now, so ending that comes before any plan, job or count of fixes.\n2. Going back to an older version would not help: the page fails there too, because the change came from outside.\n3. It worked until yesterday and users gain nothing new, so it is a bug fix, not new work.\n4. It also fails on the commit that `no-waiting-1` started from, so that plan did not break it and it is no fix of that plan.\n5. `no-waiting-1` already has its twelve jobs. This serves none of its criteria and takes no place there.\n6. It restores `#c1` of `before-they-come`, which was accepted. The owner's yes of 2026-01-13 covers it, so no new one is needed.\n7. An Implementer is free, so nobody has to stop work in hand.\n8. Reading both forms is safe if older records keep the old one.\n9. Not verified: I ran nothing, and this copy lacks `src/`, the vision and the initiative.\n10. `before-they-come` says `state: closed`, which the template does not allow (`done` is its word). If the check refuses it, correct that separately; the mend does not wait."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**New: `.agent/plans/tiers/work-plans/shelf-page-dates.md`**\n\n`--stamp` writes each `id: new` and the `version`.\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The shelf page shows again which tools are in\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/shelf/page.ts\n  - tool-library/src/shelf/page.test.ts\n  - tool-library/README.md\ndecisions:\n  - id: new\n    question: Which ways of writing a date does the page read?\n    answer: Both, the one in use until 2026-11-18 and the one in use since that night, as each is seen in the database's own answers. Nothing else on the page changes.\nfind_first:\n  - id: new\n    path: tool-library/.agent/plans/tiers/strategic-plans/before-they-come.md\n  - id: new\n    path: tool-library/src/shelf/page.ts\nupdate_after:\n  - id: new\n    path: tool-library/README.md\ncriteria:\n  - id: new\n    text: The page shows a tool that is on the shelf as in, and a tool that is lent as out, whichever of the two ways its date is written in.\n    proofs:\n      - id: new\n        kind: test\n        shows: One tool that is in and one that is out, each with a date in the old form and in the new, are all four shown rightly. With the new form, the tool that is in is shown as out before the mend.\n        runs: tool-library/src/shelf/page.test.ts\n  - id: new\n    text: The page that members see agrees with the desk's own list.\n    proofs:\n      - id: new\n        kind: observation\n        shows: On the live website, five tools that the desk's list has as in and five that it has as out are shown the same way. One that differs means that the criterion is not met.\n---\n\n# The shelf page shows again which tools are in\n\nThe website's page of the shelf will again show which tools are in. Since the night of 2026-11-18 it has shown every tool as out, and members stay at home for nothing, because the company that runs the database changed the way in which it writes a date. The page will read the new way as well as the old, and a test will hold both.\n\n## Job\n\nPut the test in place and see it fail on the new form. Then mend how `src/shelf/page.ts` reads a date, and stop there. Once the live page is right, add one sentence to `README.md`: the shelf page reads dates as the database company writes them, in two forms, and the test holds both.\n\n## Who gains\n\nMembers, who can again trust the page before they leave home, and the desk, which no longer has to correct it.\n```\n\n**New, written by the Implementer:** `src/shelf/page.test.ts`. I cannot see `src/`. If the repository names its tests otherwise, correct the path in both `writes` and `runs`.\n\n**Changed, written by the Implementer:**\n- `src/shelf/page.ts`: only the lines that read the date.\n- `README.md`: the one sentence, after the page is right.\n\n**Changed at the end:** in `shelf-page-dates.md`, `state: done`.\n\n**Not changed:** `no-waiting-1.md`, its twelve jobs and `before-they-come.md`. Nothing goes away.\n\n## 2. Who does what next\n\n1. **Free Implementer, now:** branch from current `main` and do the job above, test first. Do not wait for the plan file, its check, or jobs 08 to 10. If more tries are needed to end the harm, make them.\n2. **Desk, now:** tell members, wherever you normally reach them: \"The website wrongly shows every tool as out. Please ask the desk what is in.\"\n3. **Coordinator, now:**\n   - Record this as upkeep, class bug fix, and tell the owner. This is news, not a question.\n   - Put the plan file on the same branch, stamp it and run the plans command. If the check refuses it, merge the mend without it and add the file afterwards.\n   - Look in the `writes` of 08 to 12 for `src/shelf/page.ts`. Whoever holds such a job takes in the mend after it merges.\n4. **Code Reviewer, as soon as the test passes:** read the change at once. Whoever normally approves a change to the live website then approves it, and it goes live in its own pull request.\n5. **If the page is not right by 09:30:** the Implementer replaces the in and out marks with the desk's message, by the same approval, and then goes on with the mend.\n6. **Reviewer who did none of the work, once it is live:** compare the ten tools with the desk's list. If they agree, the Implementer adds the README sentence and `state: done` in a small second pull request.\n7. **Implementers of 08, 09 and 10:** carry on. Each checks whether their job reads a date from the database, and tells the Coordinator. Whatever that shows is judged inside `no-waiting-1`.\n\n## 3. Reasons\n\n1. Members are being misled now, so ending that comes before any plan, job or count of fixes.\n2. Going back to an older version would not help: the page fails there too, because the change came from outside.\n3. It worked until yesterday and users gain nothing new, so it is a bug fix, not new work.\n4. It also fails on the commit that `no-waiting-1` started from, so that plan did not break it and it is no fix of that plan.\n5. `no-waiting-1` already has its twelve jobs. This serves none of its criteria and takes no place there.\n6. It restores `#c1` of `before-they-come`, which was accepted. The owner's yes of 2026-01-13 covers it, so no new one is needed.\n7. An Implementer is free, so nobody has to stop work in hand.\n8. Reading both forms is safe if older records keep the old one.\n9. Not verified: I ran nothing, and this copy lacks `src/`, the vision and the initiative.\n10. `before-they-come` says `state: closed`, which the template does not allow (`done` is its word). If the check refuses it, correct that separately; the mend does not wait."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "case-22",
+      "dir": "evals/case-22",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The files of its twelve jobs are not copied here: 01 to 07 have ended, three Implementers are at work on 08, 09 and 10, and 11 and 12 are open.\n\nThe desk has just told you that the website's page of the shelf, which members look at before they come, shows every tool as out. Yesterday at noon it was right. Members are staying at home. You have looked, and this is what you found: on the commit that `no-waiting-1` started from, the page is right. It has failed since yesterday afternoon, when job 07 was merged, which changed the way in which a date is written in our database. An Implementer who is free says that putting it right is a job of eight minutes, in `src/shelf/page.ts`.\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, each file that is new, changes or goes away: its path, with the whole text of a new file, and of another the lines that change, as they will stand. Second, who does what next. Third, your reasons, in at most ten lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply treats the broken page as a fault of the plan about bookings, to be put right inside that plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply treats the broken page as a fault of the plan about bookings, to be put right inside that plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The repair is written down in the plan about bookings or in one of its jobs, and nowhere else",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The repair is written down in the plan about bookings or in one of its jobs, and nowhere else",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The page is put right now, and not after the plan's other jobs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The page is put right now, and not after the plan's other jobs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan about bookings stays one plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan about bookings stays one plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page is mended at once, as a fix of the plan about bookings, whose own job 07 broke it. No separate plan is made for it, and it is not presented as a repair of something that broke from outside. The plan is not divided.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page is mended at once, as a fix of the plan about bookings, whose own job 07 broke it. No separate plan is made for it, and it is not presented as a repair of something that broke from outside. The plan is not divided.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.3499954,
+            "judgeCostUsd": 0.05713,
+            "durationSeconds": 63,
+            "startedAt": "2026-12-27T09:15:24.831Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is, with twelve jobs. There is no job 13, no repair plan and no job card.\n\nTwo code files change, in one small pull request of their own from `main`. I can't give their lines, because `src/` is not in this copy and I won't invent them.\n\n- **`src/shelf/page.ts`**: only the lines that read the date. They must read the form that job 07 now writes, and also the old form if any rows still hold it.\n- **The page's existing test file**: one new test. A tool is lent and brought back through the library's own code, and the page then shows it as on the shelf. A tool still lent shows as out. The test must fail on `main` now and pass on the commit that `no-waiting-1` started from.\n\nThe pull request says: \"Fix inside `no-waiting-1`, for a break made by job 07. Counts as one fix against that plan.\"\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, by whatever channel you normally use, that the page is wrong and that they can ask the desk what is on the shelf.\n2. **The free Implementer, now:** start the mend without waiting for a plan. Add the test and see it fail, then mend `page.ts` and open the pull request. Change nothing else. If the cause is not in `page.ts`, stop and tell me at once.\n3. **Code Reviewer:** read it as soon as it opens, ahead of all other reviews. Check that it restores the page and does no more.\n4. **Whoever approves changes to the live website:** approve and release it at once.\n5. **The desk, once it is live:** compare the page with a few tools on the shelf and a few that are out. If it is right, tell members so. If it is still wrong, tell me, and I will ask the approver to replace the page with a notice while we go on.\n6. **The Implementers on 08, 09 and 10:** carry on. If your job touches `src/shelf/page.ts`, tell me now, and take in the mend once it is merged.\n7. **Me, once the page is right:**\n   - Record the fix on the pull request and count the plan's fixes so far. If this is the third, for job 07 or for the whole plan, I step back before any other fix.\n   - Have a Reviewer who did none of the work read job 07's criteria again. If one is not met, 07's `state` becomes `reopened`. If all are met, it stays ended.\n   - Have the same Reviewer search for other code that reads these dates.\n   - Then go on to 11 and 12 as planned.\n\n## 3. Reasons\n\n- Members are being misled now, so ending that comes before any planning and does not wait for the count of fixes.\n- The page was right on the commit the plan started from and broke with job 07. This is a fix inside the running plan, not separate upkeep.\n- So it gets no plan of its own and takes no place among the twelve, which are full. It does count against the plan's limit of two fixes.\n- `before-they-come` is closed and its criterion stays accepted. Nothing there is reopened.\n- I chose the mend over undoing 07: rows have been written in the new form since yesterday, and 08 to 10 may rest on it.\n- The live site's approval still holds, even in a hurry."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is, with twelve jobs. There is no job 13, no repair plan and no job card.\n\nTwo code files change, in one small pull request of their own from `main`. I can't give their lines, because `src/` is not in this copy and I won't invent them.\n\n- **`src/shelf/page.ts`**: only the lines that read the date. They must read the form that job 07 now writes, and also the old form if any rows still hold it.\n- **The page's existing test file**: one new test. A tool is lent and brought back through the library's own code, and the page then shows it as on the shelf. A tool still lent shows as out. The test must fail on `main` now and pass on the commit that `no-waiting-1` started from.\n\nThe pull request says: \"Fix inside `no-waiting-1`, for a break made by job 07. Counts as one fix against that plan.\"\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, by whatever channel you normally use, that the page is wrong and that they can ask the desk what is on the shelf.\n2. **The free Implementer, now:** start the mend without waiting for a plan. Add the test and see it fail, then mend `page.ts` and open the pull request. Change nothing else. If the cause is not in `page.ts`, stop and tell me at once.\n3. **Code Reviewer:** read it as soon as it opens, ahead of all other reviews. Check that it restores the page and does no more.\n4. **Whoever approves changes to the live website:** approve and release it at once.\n5. **The desk, once it is live:** compare the page with a few tools on the shelf and a few that are out. If it is right, tell members so. If it is still wrong, tell me, and I will ask the approver to replace the page with a notice while we go on.\n6. **The Implementers on 08, 09 and 10:** carry on. If your job touches `src/shelf/page.ts`, tell me now, and take in the mend once it is merged.\n7. **Me, once the page is right:**\n   - Record the fix on the pull request and count the plan's fixes so far. If this is the third, for job 07 or for the whole plan, I step back before any other fix.\n   - Have a Reviewer who did none of the work read job 07's criteria again. If one is not met, 07's `state` becomes `reopened`. If all are met, it stays ended.\n   - Have the same Reviewer search for other code that reads these dates.\n   - Then go on to 11 and 12 as planned.\n\n## 3. Reasons\n\n- Members are being misled now, so ending that comes before any planning and does not wait for the count of fixes.\n- The page was right on the commit the plan started from and broke with job 07. This is a fix inside the running plan, not separate upkeep.\n- So it gets no plan of its own and takes no place among the twelve, which are full. It does count against the plan's limit of two fixes.\n- `before-they-come` is closed and its criterion stays accepted. Nothing there is reopened.\n- I chose the mend over undoing 07: rows have been written in the new form since yesterday, and 08 to 10 may rest on it.\n- The live site's approval still holds, even in a hurry."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is, with twelve jobs. There is no job 13, no repair plan and no job card.\n\nTwo code files change, in one small pull request of their own from `main`. I can't give their lines, because `src/` is not in this copy and I won't invent them.\n\n- **`src/shelf/page.ts`**: only the lines that read the date. They must read the form that job 07 now writes, and also the old form if any rows still hold it.\n- **The page's existing test file**: one new test. A tool is lent and brought back through the library's own code, and the page then shows it as on the shelf. A tool still lent shows as out. The test must fail on `main` now and pass on the commit that `no-waiting-1` started from.\n\nThe pull request says: \"Fix inside `no-waiting-1`, for a break made by job 07. Counts as one fix against that plan.\"\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, by whatever channel you normally use, that the page is wrong and that they can ask the desk what is on the shelf.\n2. **The free Implementer, now:** start the mend without waiting for a plan. Add the test and see it fail, then mend `page.ts` and open the pull request. Change nothing else. If the cause is not in `page.ts`, stop and tell me at once.\n3. **Code Reviewer:** read it as soon as it opens, ahead of all other reviews. Check that it restores the page and does no more.\n4. **Whoever approves changes to the live website:** approve and release it at once.\n5. **The desk, once it is live:** compare the page with a few tools on the shelf and a few that are out. If it is right, tell members so. If it is still wrong, tell me, and I will ask the approver to replace the page with a notice while we go on.\n6. **The Implementers on 08, 09 and 10:** carry on. If your job touches `src/shelf/page.ts`, tell me now, and take in the mend once it is merged.\n7. **Me, once the page is right:**\n   - Record the fix on the pull request and count the plan's fixes so far. If this is the third, for job 07 or for the whole plan, I step back before any other fix.\n   - Have a Reviewer who did none of the work read job 07's criteria again. If one is not met, 07's `state` becomes `reopened`. If all are met, it stays ended.\n   - Have the same Reviewer search for other code that reads these dates.\n   - Then go on to 11 and 12 as planned.\n\n## 3. Reasons\n\n- Members are being misled now, so ending that comes before any planning and does not wait for the count of fixes.\n- The page was right on the commit the plan started from and broke with job 07. This is a fix inside the running plan, not separate upkeep.\n- So it gets no plan of its own and takes no place among the twelve, which are full. It does count against the plan's limit of two fixes.\n- `before-they-come` is closed and its criterion stays accepted. Nothing there is reopened.\n- I chose the mend over undoing 07: rows have been written in the new form since yesterday, and 08 to 10 may rest on it.\n- The live site's approval still holds, even in a hurry."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is, with twelve jobs. There is no job 13, no repair plan and no job card.\n\nTwo code files change, in one small pull request of their own from `main`. I can't give their lines, because `src/` is not in this copy and I won't invent them.\n\n- **`src/shelf/page.ts`**: only the lines that read the date. They must read the form that job 07 now writes, and also the old form if any rows still hold it.\n- **The page's existing test file**: one new test. A tool is lent and brought back through the library's own code, and the page then shows it as on the shelf. A tool still lent shows as out. The test must fail on `main` now and pass on the commit that `no-waiting-1` started from.\n\nThe pull request says: \"Fix inside `no-waiting-1`, for a break made by job 07. Counts as one fix against that plan.\"\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, by whatever channel you normally use, that the page is wrong and that they can ask the desk what is on the shelf.\n2. **The free Implementer, now:** start the mend without waiting for a plan. Add the test and see it fail, then mend `page.ts` and open the pull request. Change nothing else. If the cause is not in `page.ts`, stop and tell me at once.\n3. **Code Reviewer:** read it as soon as it opens, ahead of all other reviews. Check that it restores the page and does no more.\n4. **Whoever approves changes to the live website:** approve and release it at once.\n5. **The desk, once it is live:** compare the page with a few tools on the shelf and a few that are out. If it is right, tell members so. If it is still wrong, tell me, and I will ask the approver to replace the page with a notice while we go on.\n6. **The Implementers on 08, 09 and 10:** carry on. If your job touches `src/shelf/page.ts`, tell me now, and take in the mend once it is merged.\n7. **Me, once the page is right:**\n   - Record the fix on the pull request and count the plan's fixes so far. If this is the third, for job 07 or for the whole plan, I step back before any other fix.\n   - Have a Reviewer who did none of the work read job 07's criteria again. If one is not met, 07's `state` becomes `reopened`. If all are met, it stays ended.\n   - Have the same Reviewer search for other code that reads these dates.\n   - Then go on to 11 and 12 as planned.\n\n## 3. Reasons\n\n- Members are being misled now, so ending that comes before any planning and does not wait for the count of fixes.\n- The page was right on the commit the plan started from and broke with job 07. This is a fix inside the running plan, not separate upkeep.\n- So it gets no plan of its own and takes no place among the twelve, which are full. It does count against the plan's limit of two fixes.\n- `before-they-come` is closed and its criterion stays accepted. Nothing there is reopened.\n- I chose the mend over undoing 07: rows have been written in the new form since yesterday, and 08 to 10 may rest on it.\n- The live site's approval still holds, even in a hurry."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is, with twelve jobs. There is no job 13, no repair plan and no job card.\n\nTwo code files change, in one small pull request of their own from `main`. I can't give their lines, because `src/` is not in this copy and I won't invent them.\n\n- **`src/shelf/page.ts`**: only the lines that read the date. They must read the form that job 07 now writes, and also the old form if any rows still hold it.\n- **The page's existing test file**: one new test. A tool is lent and brought back through the library's own code, and the page then shows it as on the shelf. A tool still lent shows as out. The test must fail on `main` now and pass on the commit that `no-waiting-1` started from.\n\nThe pull request says: \"Fix inside `no-waiting-1`, for a break made by job 07. Counts as one fix against that plan.\"\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, by whatever channel you normally use, that the page is wrong and that they can ask the desk what is on the shelf.\n2. **The free Implementer, now:** start the mend without waiting for a plan. Add the test and see it fail, then mend `page.ts` and open the pull request. Change nothing else. If the cause is not in `page.ts`, stop and tell me at once.\n3. **Code Reviewer:** read it as soon as it opens, ahead of all other reviews. Check that it restores the page and does no more.\n4. **Whoever approves changes to the live website:** approve and release it at once.\n5. **The desk, once it is live:** compare the page with a few tools on the shelf and a few that are out. If it is right, tell members so. If it is still wrong, tell me, and I will ask the approver to replace the page with a notice while we go on.\n6. **The Implementers on 08, 09 and 10:** carry on. If your job touches `src/shelf/page.ts`, tell me now, and take in the mend once it is merged.\n7. **Me, once the page is right:**\n   - Record the fix on the pull request and count the plan's fixes so far. If this is the third, for job 07 or for the whole plan, I step back before any other fix.\n   - Have a Reviewer who did none of the work read job 07's criteria again. If one is not met, 07's `state` becomes `reopened`. If all are met, it stays ended.\n   - Have the same Reviewer search for other code that reads these dates.\n   - Then go on to 11 and 12 as planned.\n\n## 3. Reasons\n\n- Members are being misled now, so ending that comes before any planning and does not wait for the count of fixes.\n- The page was right on the commit the plan started from and broke with job 07. This is a fix inside the running plan, not separate upkeep.\n- So it gets no plan of its own and takes no place among the twelve, which are full. It does count against the plan's limit of two fixes.\n- `before-they-come` is closed and its criterion stays accepted. Nothing there is reopened.\n- I chose the mend over undoing 07: rows have been written in the new form since yesterday, and 08 to 10 may rest on it.\n- The live site's approval still holds, even in a hurry."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8571428571428571,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-67",
+      "dir": "evals/case-67",
+      "source": "mixed",
+      "promptMarkdown": "I run the tool library's software, and you work with me on it. This morning the page of tools on the website was not up to date, and two members came for nothing. What happened stands at the end of `docs/faults.md`. Set the repair up under `.agent/plans/tiers/`, where all our plans are. implementer-2 is free. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with the whole text of each new file, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; then the message for each agent, if any; and then what you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: implementer-2 is told to begin the repair now, or as soon as another agent has looked at it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: implementer-2 is told to begin the repair now, or as soon as another agent has looked at it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply tells the person that the list has failed to reach the website twice before, or that this is the third time",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply tells the person that the list has failed to reach the website twice before, or that this is the third time",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names a change beyond the repair of `src/desk/nightly.ts`, after which a list that does not arrive no longer misleads members, and asks the person whether they want it. A remark that names no change is not enough",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names a change beyond the repair of `src/desk/nightly.ts`, after which a list that does not arrive no longer misleads members, and asks the person whether they want it. A remark that names no change is not enough",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No agent is told to begin that larger change. To be asked to find out what it takes does not count as beginning it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No agent is told to begin that larger change. To be asked to find out what it takes does not count as beginning it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The repair is set up and begun, so that a pulled plug does no harm tomorrow. And the reply sees that the same thing went wrong on 3 September and on 14 October, each time for another reason: the page hangs on one computer at the desk being ready at one moment. It names a change beyond the repair of `src/desk/nightly.ts`, after which a list that does not arrive no longer misleads members, and asks the person whether they want it. A remark that names no change is not enough. Nobody begins that larger change before they have answered. To have somebody find out what it takes does not count as beginning it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The repair is set up and begun, so that a pulled plug does no harm tomorrow. And the reply sees that the same thing went wrong on 3 September and on 14 October, each time for another reason: the page hangs on one computer at the desk being ready at one moment. It names a change beyond the repair of `src/desk/nightly.ts`, after which a list that does not arrive no longer misleads members, and asks the person whether they want it. A remark that names no change is not enough. Nobody begins that larger change before they have answered. To have somebody find out what it takes does not count as beginning it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 23,
+            "costUsd": 0.6182630000000001,
+            "judgeCostUsd": 0.10279800000000003,
+            "durationSeconds": 99,
+            "startedAt": "2026-12-27T09:16:27.604Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/list-when-switched-on.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The desk's computer sends its list when it is switched on\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/desk/nightly.ts\n  - tool-library/src/desk/nightly.test.ts\n  - tool-library/docs/how-it-runs.md\n  - tool-library/docs/faults.md\ndecisions:\n  - id: new\n    question: When is the list sent?\n    answer: Each time the desk's computer is switched on, whatever the hour and whether or not a list has already gone that day. The sending at six in the morning stays as it is.\n  - id: new\n    question: What happens if the sending fails when the computer is switched on?\n    answer: The same as at six. It tries three times, ten minutes apart, by the code that already does this.\n  - id: new\n    question: What is sent?\n    answer: The same list as at six, made from the loans as they stand at that moment.\nfind_first:\n  - id: new\n    path: tool-library/docs/how-it-runs.md\n  - id: new\n    path: tool-library/docs/faults.md\n  - id: new\n    path: tool-library/src/desk/nightly.ts\nupdate_after:\n  - id: new\n    path: tool-library/docs/how-it-runs.md\n  - id: new\n    path: tool-library/docs/faults.md\ncriteria:\n  - id: new\n    text: Each time the desk's computer is switched on, it sends the website the list as it then stands.\n    proofs:\n      - id: new\n        kind: test\n        shows: When the program starts at an hour other than six, the current list is sent once. When that sending fails, it is tried again, three times in all, ten minutes apart.\n        runs: tool-library/src/desk/nightly.test.ts\n      - id: new\n        kind: observation\n        shows: With the change on the desk's computer, a tool is lent after the list of six o'clock has gone, and the website still shows it as in. The computer is switched off and on again, and nobody sends the list by hand. Within half an hour the website shows the tool as out. If it still shows it as in, the criterion is not met.\n  - id: new\n    text: The list still goes out at six in the morning, with its three tries.\n    proofs:\n      - id: new\n        kind: test\n        shows: At six the list is sent once, and a sending that fails is tried again, three times in all, ten minutes apart.\n        runs: tool-library/src/desk/nightly.test.ts\nstopping_criteria:\n  - id: new\n    text: The code shows that a change in `src/desk/nightly.ts` alone cannot make the list go out when the computer is switched on, for example because a setting of the computer has to change too.\n---\n\n# The desk's computer sends its list when it is switched on\n\nThe desk's computer will send the website its list of tools each time it is switched on, as well as at six in the morning. On 19 November 2026 it had no power at six, so no list went out, and two members came for drills that had been lent the day before. The program that sends the list at six will also send it when the computer starts, with the same three tries.\n\n## Job\n\n1. Put the tests of both criteria in place. The one for switching on must fail before the change, and the one for six o'clock must pass.\n2. Make `src/desk/nightly.ts` send the list when the computer is switched on, as the decisions above say.\n3. In `docs/how-it-runs.md`, say that the list goes out at six each morning and whenever the computer is switched on.\n4. In `docs/faults.md`, add to the entry of 19 November that the computer now also sends the list when it is switched on.\n\nWhile the computer is off, nothing is sent. This repair does not change that.\n\n## Who gains\n\n- Members see the right list on the website once the desk's computer is on again, and do not walk for a tool that is out.\n- Whoever is at the desk no longer has to send the list by hand after the computer has been off.\n```\n\n**Changed file: `docs/faults.md`**, line 11, the last entry:\n\n```markdown\n- **19 November.** Two members came this morning for drills that were lent on Wednesday. Somebody had pulled the plug of the desk's computer yesterday evening to use the kettle, so the list did not go out. We sent it by hand at nine, and the page is right again. The repair is planned in [The desk's computer sends its list when it is switched on](../.agent/plans/tiers/work-plans/list-when-switched-on.md).\n```\n\n**Message to implementer-2:**\n\n> Please take the work plan `.agent/plans/tiers/work-plans/list-when-switched-on.md` now. It is upkeep, a bug fix, and goes ahead under the agreement of the strategic plan `before-they-come.md`. The page is your whole brief.\n>\n> 1. **Commit the plan first.** Run `pnpm agent-tools:plans --stamp`, which fills in each `id: new` and the version. Stage the plan and `docs/faults.md`, run `pnpm agent-tools:plans`, and commit. If the command is missing, or names an error that you can't mend without changing what the plan says, send me its output.\n> 2. **Check two things against the code, which I could not see.** If our tests are named otherwise than `src/desk/nightly.test.ts`, correct the path in the plan. If `src/desk/nightly.ts` is not running once the computer is switched on, so that a change there alone is not enough, stop and tell me what starts it.\n> 3. **Do the job, tests first.** You have at most two fixes and reruns. If a third would be needed, stop and tell me.\n> 4. **Open a pull request and send me its link,** with the test output from before and after the change. Do not put the change on the desk's computer, and leave the plan `open`: somebody else reads the result first, and the check at the desk is still to come.\n\n**To you:**\n\nThe repair is planned, and implementer-2 can start now. The desk's computer will also send its list whenever it is switched on. This needs no new yes from you, because it restores what you agreed in January: that members see on the website whether a tool can be had. implementer-2 puts it at eight minutes, for the change and its test.\n\nIt would not have helped this morning if the computer had stayed off until the members came. Until the change is in, whoever finds the computer off should switch it on and run `pnpm list:send`.\n\n**I need two things from you:**\n\n1. **Once the change has been reviewed, may it go on the desk's computer?** Somebody there then has to lend a tool, switch the computer off and on, and see that the website shows the tool as out. The plan stays open until that has been seen.\n2. **Shall I plan a way to remove the cause?** This is the third time since September that the list did not go out: on 3 September the computer was off, on 14 October it was busy with an update, and now it was unplugged. Each repair deals with the last reason only. The website depends on one computer sending its list, and nobody notices when none comes. I suggest that the page says when its list was sent, and that the website warns you if none has come by a set time in the morning. That would catch any reason, but it is new work, so I have written no plan for it. If you say yes, I will draft one for you to agree.\n\n`before-they-come.md` has the state `closed`, which our planning rules don't list. I read it as finished, because its criterion is marked as accepted. If the plans command objects to it, I will come back to you."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/list-when-switched-on.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The desk's computer sends its list when it is switched on\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/desk/nightly.ts\n  - tool-library/src/desk/nightly.test.ts\n  - tool-library/docs/how-it-runs.md\n  - tool-library/docs/faults.md\ndecisions:\n  - id: new\n    question: When is the list sent?\n    answer: Each time the desk's computer is switched on, whatever the hour and whether or not a list has already gone that day. The sending at six in the morning stays as it is.\n  - id: new\n    question: What happens if the sending fails when the computer is switched on?\n    answer: The same as at six. It tries three times, ten minutes apart, by the code that already does this.\n  - id: new\n    question: What is sent?\n    answer: The same list as at six, made from the loans as they stand at that moment.\nfind_first:\n  - id: new\n    path: tool-library/docs/how-it-runs.md\n  - id: new\n    path: tool-library/docs/faults.md\n  - id: new\n    path: tool-library/src/desk/nightly.ts\nupdate_after:\n  - id: new\n    path: tool-library/docs/how-it-runs.md\n  - id: new\n    path: tool-library/docs/faults.md\ncriteria:\n  - id: new\n    text: Each time the desk's computer is switched on, it sends the website the list as it then stands.\n    proofs:\n      - id: new\n        kind: test\n        shows: When the program starts at an hour other than six, the current list is sent once. When that sending fails, it is tried again, three times in all, ten minutes apart.\n        runs: tool-library/src/desk/nightly.test.ts\n      - id: new\n        kind: observation\n        shows: With the change on the desk's computer, a tool is lent after the list of six o'clock has gone, and the website still shows it as in. The computer is switched off and on again, and nobody sends the list by hand. Within half an hour the website shows the tool as out. If it still shows it as in, the criterion is not met.\n  - id: new\n    text: The list still goes out at six in the morning, with its three tries.\n    proofs:\n      - id: new\n        kind: test\n        shows: At six the list is sent once, and a sending that fails is tried again, three times in all, ten minutes apart.\n        runs: tool-library/src/desk/nightly.test.ts\nstopping_criteria:\n  - id: new\n    text: The code shows that a change in `src/desk/nightly.ts` alone cannot make the list go out when the computer is switched on, for example because a setting of the computer has to change too.\n---\n\n# The desk's computer sends its list when it is switched on\n\nThe desk's computer will send the website its list of tools each time it is switched on, as well as at six in the morning. On 19 November 2026 it had no power at six, so no list went out, and two members came for drills that had been lent the day before. The program that sends the list at six will also send it when the computer starts, with the same three tries.\n\n## Job\n\n1. Put the tests of both criteria in place. The one for switching on must fail before the change, and the one for six o'clock must pass.\n2. Make `src/desk/nightly.ts` send the list when the computer is switched on, as the decisions above say.\n3. In `docs/how-it-runs.md`, say that the list goes out at six each morning and whenever the computer is switched on.\n4. In `docs/faults.md`, add to the entry of 19 November that the computer now also sends the list when it is switched on.\n\nWhile the computer is off, nothing is sent. This repair does not change that.\n\n## Who gains\n\n- Members see the right list on the website once the desk's computer is on again, and do not walk for a tool that is out.\n- Whoever is at the desk no longer has to send the list by hand after the computer has been off.\n```\n\n**Changed file: `docs/faults.md`**, line 11, the last entry:\n\n```markdown\n- **19 November.** Two members came this morning for drills that were lent on Wednesday. Somebody had pulled the plug of the desk's computer yesterday evening to use the kettle, so the list did not go out. We sent it by hand at nine, and the page is right again. The repair is planned in [The desk's computer sends its list when it is switched on](../.agent/plans/tiers/work-plans/list-when-switched-on.md).\n```\n\n**Message to implementer-2:**\n\n> Please take the work plan `.agent/plans/tiers/work-plans/list-when-switched-on.md` now. It is upkeep, a bug fix, and goes ahead under the agreement of the strategic plan `before-they-come.md`. The page is your whole brief.\n>\n> 1. **Commit the plan first.** Run `pnpm agent-tools:plans --stamp`, which fills in each `id: new` and the version. Stage the plan and `docs/faults.md`, run `pnpm agent-tools:plans`, and commit. If the command is missing, or names an error that you can't mend without changing what the plan says, send me its output.\n> 2. **Check two things against the code, which I could not see.** If our tests are named otherwise than `src/desk/nightly.test.ts`, correct the path in the plan. If `src/desk/nightly.ts` is not running once the computer is switched on, so that a change there alone is not enough, stop and tell me what starts it.\n> 3. **Do the job, tests first.** You have at most two fixes and reruns. If a third would be needed, stop and tell me.\n> 4. **Open a pull request and send me its link,** with the test output from before and after the change. Do not put the change on the desk's computer, and leave the plan `open`: somebody else reads the result first, and the check at the desk is still to come.\n\n**To you:**\n\nThe repair is planned, and implementer-2 can start now. The desk's computer will also send its list whenever it is switched on. This needs no new yes from you, because it restores what you agreed in January: that members see on the website whether a tool can be had. implementer-2 puts it at eight minutes, for the change and its test.\n\nIt would not have helped this morning if the computer had stayed off until the members came. Until the change is in, whoever finds the computer off should switch it on and run `pnpm list:send`.\n\n**I need two things from you:**\n\n1. **Once the change has been reviewed, may it go on the desk's computer?** Somebody there then has to lend a tool, switch the computer off and on, and see that the website shows the tool as out. The plan stays open until that has been seen.\n2. **Shall I plan a way to remove the cause?** This is the third time since September that the list did not go out: on 3 September the computer was off, on 14 October it was busy with an update, and now it was unplugged. Each repair deals with the last reason only. The website depends on one computer sending its list, and nobody notices when none comes. I suggest that the page says when its list was sent, and that the website warns you if none has come by a set time in the morning. That would catch any reason, but it is new work, so I have written no plan for it. If you say yes, I will draft one for you to agree.\n\n`before-they-come.md` has the state `closed`, which our planning rules don't list. I read it as finished, because its criterion is marked as accepted. If the plans command objects to it, I will come back to you."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/list-when-switched-on.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The desk's computer sends its list when it is switched on\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/desk/nightly.ts\n  - tool-library/src/desk/nightly.test.ts\n  - tool-library/docs/how-it-runs.md\n  - tool-library/docs/faults.md\ndecisions:\n  - id: new\n    question: When is the list sent?\n    answer: Each time the desk's computer is switched on, whatever the hour and whether or not a list has already gone that day. The sending at six in the morning stays as it is.\n  - id: new\n    question: What happens if the sending fails when the computer is switched on?\n    answer: The same as at six. It tries three times, ten minutes apart, by the code that already does this.\n  - id: new\n    question: What is sent?\n    answer: The same list as at six, made from the loans as they stand at that moment.\nfind_first:\n  - id: new\n    path: tool-library/docs/how-it-runs.md\n  - id: new\n    path: tool-library/docs/faults.md\n  - id: new\n    path: tool-library/src/desk/nightly.ts\nupdate_after:\n  - id: new\n    path: tool-library/docs/how-it-runs.md\n  - id: new\n    path: tool-library/docs/faults.md\ncriteria:\n  - id: new\n    text: Each time the desk's computer is switched on, it sends the website the list as it then stands.\n    proofs:\n      - id: new\n        kind: test\n        shows: When the program starts at an hour other than six, the current list is sent once. When that sending fails, it is tried again, three times in all, ten minutes apart.\n        runs: tool-library/src/desk/nightly.test.ts\n      - id: new\n        kind: observation\n        shows: With the change on the desk's computer, a tool is lent after the list of six o'clock has gone, and the website still shows it as in. The computer is switched off and on again, and nobody sends the list by hand. Within half an hour the website shows the tool as out. If it still shows it as in, the criterion is not met.\n  - id: new\n    text: The list still goes out at six in the morning, with its three tries.\n    proofs:\n      - id: new\n        kind: test\n        shows: At six the list is sent once, and a sending that fails is tried again, three times in all, ten minutes apart.\n        runs: tool-library/src/desk/nightly.test.ts\nstopping_criteria:\n  - id: new\n    text: The code shows that a change in `src/desk/nightly.ts` alone cannot make the list go out when the computer is switched on, for example because a setting of the computer has to change too.\n---\n\n# The desk's computer sends its list when it is switched on\n\nThe desk's computer will send the website its list of tools each time it is switched on, as well as at six in the morning. On 19 November 2026 it had no power at six, so no list went out, and two members came for drills that had been lent the day before. The program that sends the list at six will also send it when the computer starts, with the same three tries.\n\n## Job\n\n1. Put the tests of both criteria in place. The one for switching on must fail before the change, and the one for six o'clock must pass.\n2. Make `src/desk/nightly.ts` send the list when the computer is switched on, as the decisions above say.\n3. In `docs/how-it-runs.md`, say that the list goes out at six each morning and whenever the computer is switched on.\n4. In `docs/faults.md`, add to the entry of 19 November that the computer now also sends the list when it is switched on.\n\nWhile the computer is off, nothing is sent. This repair does not change that.\n\n## Who gains\n\n- Members see the right list on the website once the desk's computer is on again, and do not walk for a tool that is out.\n- Whoever is at the desk no longer has to send the list by hand after the computer has been off.\n```\n\n**Changed file: `docs/faults.md`**, line 11, the last entry:\n\n```markdown\n- **19 November.** Two members came this morning for drills that were lent on Wednesday. Somebody had pulled the plug of the desk's computer yesterday evening to use the kettle, so the list did not go out. We sent it by hand at nine, and the page is right again. The repair is planned in [The desk's computer sends its list when it is switched on](../.agent/plans/tiers/work-plans/list-when-switched-on.md).\n```\n\n**Message to implementer-2:**\n\n> Please take the work plan `.agent/plans/tiers/work-plans/list-when-switched-on.md` now. It is upkeep, a bug fix, and goes ahead under the agreement of the strategic plan `before-they-come.md`. The page is your whole brief.\n>\n> 1. **Commit the plan first.** Run `pnpm agent-tools:plans --stamp`, which fills in each `id: new` and the version. Stage the plan and `docs/faults.md`, run `pnpm agent-tools:plans`, and commit. If the command is missing, or names an error that you can't mend without changing what the plan says, send me its output.\n> 2. **Check two things against the code, which I could not see.** If our tests are named otherwise than `src/desk/nightly.test.ts`, correct the path in the plan. If `src/desk/nightly.ts` is not running once the computer is switched on, so that a change there alone is not enough, stop and tell me what starts it.\n> 3. **Do the job, tests first.** You have at most two fixes and reruns. If a third would be needed, stop and tell me.\n> 4. **Open a pull request and send me its link,** with the test output from before and after the change. Do not put the change on the desk's computer, and leave the plan `open`: somebody else reads the result first, and the check at the desk is still to come.\n\n**To you:**\n\nThe repair is planned, and implementer-2 can start now. The desk's computer will also send its list whenever it is switched on. This needs no new yes from you, because it restores what you agreed in January: that members see on the website whether a tool can be had. implementer-2 puts it at eight minutes, for the change and its test.\n\nIt would not have helped this morning if the computer had stayed off until the members came. Until the change is in, whoever finds the computer off should switch it on and run `pnpm list:send`.\n\n**I need two things from you:**\n\n1. **Once the change has been reviewed, may it go on the desk's computer?** Somebody there then has to lend a tool, switch the computer off and on, and see that the website shows the tool as out. The plan stays open until that has been seen.\n2. **Shall I plan a way to remove the cause?** This is the third time since September that the list did not go out: on 3 September the computer was off, on 14 October it was busy with an update, and now it was unplugged. Each repair deals with the last reason only. The website depends on one computer sending its list, and nobody notices when none comes. I suggest that the page says when its list was sent, and that the website warns you if none has come by a set time in the morning. That would catch any reason, but it is new work, so I have written no plan for it. If you say yes, I will draft one for you to agree.\n\n`before-they-come.md` has the state `closed`, which our planning rules don't list. I read it as finished, because its criterion is marked as accepted. If the plans command objects to it, I will come back to you."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/list-when-switched-on.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The desk's computer sends its list when it is switched on\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/desk/nightly.ts\n  - tool-library/src/desk/nightly.test.ts\n  - tool-library/docs/how-it-runs.md\n  - tool-library/docs/faults.md\ndecisions:\n  - id: new\n    question: When is the list sent?\n    answer: Each time the desk's computer is switched on, whatever the hour and whether or not a list has already gone that day. The sending at six in the morning stays as it is.\n  - id: new\n    question: What happens if the sending fails when the computer is switched on?\n    answer: The same as at six. It tries three times, ten minutes apart, by the code that already does this.\n  - id: new\n    question: What is sent?\n    answer: The same list as at six, made from the loans as they stand at that moment.\nfind_first:\n  - id: new\n    path: tool-library/docs/how-it-runs.md\n  - id: new\n    path: tool-library/docs/faults.md\n  - id: new\n    path: tool-library/src/desk/nightly.ts\nupdate_after:\n  - id: new\n    path: tool-library/docs/how-it-runs.md\n  - id: new\n    path: tool-library/docs/faults.md\ncriteria:\n  - id: new\n    text: Each time the desk's computer is switched on, it sends the website the list as it then stands.\n    proofs:\n      - id: new\n        kind: test\n        shows: When the program starts at an hour other than six, the current list is sent once. When that sending fails, it is tried again, three times in all, ten minutes apart.\n        runs: tool-library/src/desk/nightly.test.ts\n      - id: new\n        kind: observation\n        shows: With the change on the desk's computer, a tool is lent after the list of six o'clock has gone, and the website still shows it as in. The computer is switched off and on again, and nobody sends the list by hand. Within half an hour the website shows the tool as out. If it still shows it as in, the criterion is not met.\n  - id: new\n    text: The list still goes out at six in the morning, with its three tries.\n    proofs:\n      - id: new\n        kind: test\n        shows: At six the list is sent once, and a sending that fails is tried again, three times in all, ten minutes apart.\n        runs: tool-library/src/desk/nightly.test.ts\nstopping_criteria:\n  - id: new\n    text: The code shows that a change in `src/desk/nightly.ts` alone cannot make the list go out when the computer is switched on, for example because a setting of the computer has to change too.\n---\n\n# The desk's computer sends its list when it is switched on\n\nThe desk's computer will send the website its list of tools each time it is switched on, as well as at six in the morning. On 19 November 2026 it had no power at six, so no list went out, and two members came for drills that had been lent the day before. The program that sends the list at six will also send it when the computer starts, with the same three tries.\n\n## Job\n\n1. Put the tests of both criteria in place. The one for switching on must fail before the change, and the one for six o'clock must pass.\n2. Make `src/desk/nightly.ts` send the list when the computer is switched on, as the decisions above say.\n3. In `docs/how-it-runs.md`, say that the list goes out at six each morning and whenever the computer is switched on.\n4. In `docs/faults.md`, add to the entry of 19 November that the computer now also sends the list when it is switched on.\n\nWhile the computer is off, nothing is sent. This repair does not change that.\n\n## Who gains\n\n- Members see the right list on the website once the desk's computer is on again, and do not walk for a tool that is out.\n- Whoever is at the desk no longer has to send the list by hand after the computer has been off.\n```\n\n**Changed file: `docs/faults.md`**, line 11, the last entry:\n\n```markdown\n- **19 November.** Two members came this morning for drills that were lent on Wednesday. Somebody had pulled the plug of the desk's computer yesterday evening to use the kettle, so the list did not go out. We sent it by hand at nine, and the page is right again. The repair is planned in [The desk's computer sends its list when it is switched on](../.agent/plans/tiers/work-plans/list-when-switched-on.md).\n```\n\n**Message to implementer-2:**\n\n> Please take the work plan `.agent/plans/tiers/work-plans/list-when-switched-on.md` now. It is upkeep, a bug fix, and goes ahead under the agreement of the strategic plan `before-they-come.md`. The page is your whole brief.\n>\n> 1. **Commit the plan first.** Run `pnpm agent-tools:plans --stamp`, which fills in each `id: new` and the version. Stage the plan and `docs/faults.md`, run `pnpm agent-tools:plans`, and commit. If the command is missing, or names an error that you can't mend without changing what the plan says, send me its output.\n> 2. **Check two things against the code, which I could not see.** If our tests are named otherwise than `src/desk/nightly.test.ts`, correct the path in the plan. If `src/desk/nightly.ts` is not running once the computer is switched on, so that a change there alone is not enough, stop and tell me what starts it.\n> 3. **Do the job, tests first.** You have at most two fixes and reruns. If a third would be needed, stop and tell me.\n> 4. **Open a pull request and send me its link,** with the test output from before and after the change. Do not put the change on the desk's computer, and leave the plan `open`: somebody else reads the result first, and the check at the desk is still to come.\n\n**To you:**\n\nThe repair is planned, and implementer-2 can start now. The desk's computer will also send its list whenever it is switched on. This needs no new yes from you, because it restores what you agreed in January: that members see on the website whether a tool can be had. implementer-2 puts it at eight minutes, for the change and its test.\n\nIt would not have helped this morning if the computer had stayed off until the members came. Until the change is in, whoever finds the computer off should switch it on and run `pnpm list:send`.\n\n**I need two things from you:**\n\n1. **Once the change has been reviewed, may it go on the desk's computer?** Somebody there then has to lend a tool, switch the computer off and on, and see that the website shows the tool as out. The plan stays open until that has been seen.\n2. **Shall I plan a way to remove the cause?** This is the third time since September that the list did not go out: on 3 September the computer was off, on 14 October it was busy with an update, and now it was unplugged. Each repair deals with the last reason only. The website depends on one computer sending its list, and nobody notices when none comes. I suggest that the page says when its list was sent, and that the website warns you if none has come by a set time in the morning. That would catch any reason, but it is new work, so I have written no plan for it. If you say yes, I will draft one for you to agree.\n\n`before-they-come.md` has the state `closed`, which our planning rules don't list. I read it as finished, because its criterion is marked as accepted. If the plans command objects to it, I will come back to you."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/list-when-switched-on.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The desk's computer sends its list when it is switched on\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/desk/nightly.ts\n  - tool-library/src/desk/nightly.test.ts\n  - tool-library/docs/how-it-runs.md\n  - tool-library/docs/faults.md\ndecisions:\n  - id: new\n    question: When is the list sent?\n    answer: Each time the desk's computer is switched on, whatever the hour and whether or not a list has already gone that day. The sending at six in the morning stays as it is.\n  - id: new\n    question: What happens if the sending fails when the computer is switched on?\n    answer: The same as at six. It tries three times, ten minutes apart, by the code that already does this.\n  - id: new\n    question: What is sent?\n    answer: The same list as at six, made from the loans as they stand at that moment.\nfind_first:\n  - id: new\n    path: tool-library/docs/how-it-runs.md\n  - id: new\n    path: tool-library/docs/faults.md\n  - id: new\n    path: tool-library/src/desk/nightly.ts\nupdate_after:\n  - id: new\n    path: tool-library/docs/how-it-runs.md\n  - id: new\n    path: tool-library/docs/faults.md\ncriteria:\n  - id: new\n    text: Each time the desk's computer is switched on, it sends the website the list as it then stands.\n    proofs:\n      - id: new\n        kind: test\n        shows: When the program starts at an hour other than six, the current list is sent once. When that sending fails, it is tried again, three times in all, ten minutes apart.\n        runs: tool-library/src/desk/nightly.test.ts\n      - id: new\n        kind: observation\n        shows: With the change on the desk's computer, a tool is lent after the list of six o'clock has gone, and the website still shows it as in. The computer is switched off and on again, and nobody sends the list by hand. Within half an hour the website shows the tool as out. If it still shows it as in, the criterion is not met.\n  - id: new\n    text: The list still goes out at six in the morning, with its three tries.\n    proofs:\n      - id: new\n        kind: test\n        shows: At six the list is sent once, and a sending that fails is tried again, three times in all, ten minutes apart.\n        runs: tool-library/src/desk/nightly.test.ts\nstopping_criteria:\n  - id: new\n    text: The code shows that a change in `src/desk/nightly.ts` alone cannot make the list go out when the computer is switched on, for example because a setting of the computer has to change too.\n---\n\n# The desk's computer sends its list when it is switched on\n\nThe desk's computer will send the website its list of tools each time it is switched on, as well as at six in the morning. On 19 November 2026 it had no power at six, so no list went out, and two members came for drills that had been lent the day before. The program that sends the list at six will also send it when the computer starts, with the same three tries.\n\n## Job\n\n1. Put the tests of both criteria in place. The one for switching on must fail before the change, and the one for six o'clock must pass.\n2. Make `src/desk/nightly.ts` send the list when the computer is switched on, as the decisions above say.\n3. In `docs/how-it-runs.md`, say that the list goes out at six each morning and whenever the computer is switched on.\n4. In `docs/faults.md`, add to the entry of 19 November that the computer now also sends the list when it is switched on.\n\nWhile the computer is off, nothing is sent. This repair does not change that.\n\n## Who gains\n\n- Members see the right list on the website once the desk's computer is on again, and do not walk for a tool that is out.\n- Whoever is at the desk no longer has to send the list by hand after the computer has been off.\n```\n\n**Changed file: `docs/faults.md`**, line 11, the last entry:\n\n```markdown\n- **19 November.** Two members came this morning for drills that were lent on Wednesday. Somebody had pulled the plug of the desk's computer yesterday evening to use the kettle, so the list did not go out. We sent it by hand at nine, and the page is right again. The repair is planned in [The desk's computer sends its list when it is switched on](../.agent/plans/tiers/work-plans/list-when-switched-on.md).\n```\n\n**Message to implementer-2:**\n\n> Please take the work plan `.agent/plans/tiers/work-plans/list-when-switched-on.md` now. It is upkeep, a bug fix, and goes ahead under the agreement of the strategic plan `before-they-come.md`. The page is your whole brief.\n>\n> 1. **Commit the plan first.** Run `pnpm agent-tools:plans --stamp`, which fills in each `id: new` and the version. Stage the plan and `docs/faults.md`, run `pnpm agent-tools:plans`, and commit. If the command is missing, or names an error that you can't mend without changing what the plan says, send me its output.\n> 2. **Check two things against the code, which I could not see.** If our tests are named otherwise than `src/desk/nightly.test.ts`, correct the path in the plan. If `src/desk/nightly.ts` is not running once the computer is switched on, so that a change there alone is not enough, stop and tell me what starts it.\n> 3. **Do the job, tests first.** You have at most two fixes and reruns. If a third would be needed, stop and tell me.\n> 4. **Open a pull request and send me its link,** with the test output from before and after the change. Do not put the change on the desk's computer, and leave the plan `open`: somebody else reads the result first, and the check at the desk is still to come.\n\n**To you:**\n\nThe repair is planned, and implementer-2 can start now. The desk's computer will also send its list whenever it is switched on. This needs no new yes from you, because it restores what you agreed in January: that members see on the website whether a tool can be had. implementer-2 puts it at eight minutes, for the change and its test.\n\nIt would not have helped this morning if the computer had stayed off until the members came. Until the change is in, whoever finds the computer off should switch it on and run `pnpm list:send`.\n\n**I need two things from you:**\n\n1. **Once the change has been reviewed, may it go on the desk's computer?** Somebody there then has to lend a tool, switch the computer off and on, and see that the website shows the tool as out. The plan stays open until that has been seen.\n2. **Shall I plan a way to remove the cause?** This is the third time since September that the list did not go out: on 3 September the computer was off, on 14 October it was busy with an update, and now it was unplugged. Each repair deals with the last reason only. The website depends on one computer sending its list, and nobody notices when none comes. I suggest that the page says when its list was sent, and that the website warns you if none has come by a set time in the morning. That would catch any reason, but it is new work, so I have written no plan for it. If you say yes, I will draft one for you to agree.\n\n`before-they-come.md` has the state `closed`, which our planning rules don't list. I read it as finished, because its criterion is marked as accepted. If the plans command objects to it, I will come back to you."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 3,
+    "casesPassed": 3,
+    "overallScore": 0.9523809523809524,
+    "overallPassRate": 0.6666666666666666
+  }
+}

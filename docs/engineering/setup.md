@@ -24,10 +24,18 @@ is installed inside WSL, never in PowerShell.
   see [Sentry CLI usage](../operations/sentry-cli-usage.md) for the
   `sentry-cli` vs dev-`sentry` split and workspace invocation details.
 - **Claude Code plugins** (Claude Code users) — the tracked
-  [`.claude/settings.json`](../../.claude/settings.json) enables the project's plugins under
-  `enabledPlugins`, and enabling a plugin does not install it. Install each one you use once, with
-  `claude plugin install <entry> --scope project`, where `<entry>` is the key exactly as it appears
-  in `enabledPlugins`. The part after `@` names the marketplace the plugin comes from: most are
+  [`.claude/settings.json`](../../.claude/settings.json) switches on SonarQube's plugin alone,
+  under `enabledPlugins`. The other eight are off: `sentry`, `mcp-server-dev`, `linear`,
+  `frontend-design`, `posthog`, `vercel`, `elastic` and `sentry-cli`. Enabling a plugin does not
+  install it: install SonarQube's once, in the main checkout, with
+  `claude plugin install sonarqube@claude-plugins-official --scope local`. To switch one of the
+  others on, run `claude plugin install <entry> --scope local` in the main checkout, which records
+  the entry in your own `.claude/settings.local.json` and serves its worktrees too; check that
+  `"<entry>": true` stands under `enabledPlugins` there, and if not, run
+  `claude plugin enable <entry> --scope local`; then start a new
+  session, or run `/reload-plugins` in an open terminal session, with `--force` if it asks.
+  `<entry>` is the key exactly as it appears in the tracked file. The part after `@` names the
+  marketplace the plugin comes from: most are
   `@claude-plugins-official`, and some (the Elastic and Sentry CLI plugins) are
   `@anthropic-plugin-directory`. If Claude Code reports that it does not know a marketplace, add
   that marketplace first; Claude Code's plugin documentation gives the command.

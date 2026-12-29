@@ -3,7 +3,7 @@ import type { Brief } from './brief.js';
 export const procedure: Brief = {
   kind: 'procedure',
   many: 'procedures',
-  letter: 'P',
+  onRequest: false,
   is: 'A procedure is two or more steps that the text says to take in an order, to reach one result.',
   rules: [
     'Give each procedure once and whole: every step, in the order of the text, with its commands, numbers and checks.',

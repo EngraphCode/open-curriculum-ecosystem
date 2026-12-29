@@ -145,6 +145,12 @@ would end the comment they stand in.
 
 `pnpm agent-tools:session-cost <session id> --project <folder>` prints what a Claude Code session has cost so far, at list price: the main session, each agent below it, and the sum. It writes no file and prints no text of a transcript. It needs `pnpm agent-tools:build` first. `--help` has the rest.
 
+With `--starts` it also prints how the main session and each agent began: the tokens at the first request and at the first act (`Edit`, `Write`, `NotebookEdit` or `Agent`), how often the context was cut before that act, and the ten largest files that `Read` had given by then. The middle figures of each kind of agent follow. `--page <path>` adds, for each agent, whether that page was read before its first edit of code, and whether its brief names it. Only `--starts` prints the paths of files.
+
+It leaves out of the lists what came by another way than `Read`: by a shell command, a skill, or the platform itself, as `CLAUDE.md` does. So the files on a list do not add up to the tokens. An image counts no characters. A page that a shell command names is taken as named, and not as read. A file that a shell command wrote is no act and no edit of code, so an agent that works that way acts later here, or never. An act that failed counts as one.
+
+An agent that was carried on from another session has no start here, nor has a main session that says itself that it goes on from another. Where only the other session says so, the start is printed, and its line ends with "may be the start of another session". A fork agent is sent all that whoever started it held, but its list has only what it read itself.
+
 ### Is the human engineer here?
 
 `pnpm --silent agent-tools:presence` prints, on standard output, `here`, `away` or `unknown` on the
@@ -386,7 +392,7 @@ cd agent-tools && node --import tsx smoke-tests/collaboration-tui-start.smoke.ts
 There is no `git config user.email` fallback. Platform wrappers or harness
 environments must pass an explicit session seed. Current wrapper status,
 including the difference between derived identity, Claude's statusline, and
-manual `/rename` title changes, plus the current-state Codex statusline item
+Claude's session-title hook, plus the current-state Codex statusline item
 allowlist note, is documented in
 [docs/agent-identity.md](docs/agent-identity.md).
 
@@ -582,6 +588,9 @@ The Claude Code statusline is rendered by the built adapter
 Code passes on stdin and renders identity, marks, model, context/usage percentages,
 and git location. What each mark means is in
 [Developer Experience](../docs/engineering/developer-experience.md#what-the-rows-show).
+The row `doing:` shows the words that a session gives with
+`claims heartbeat --doing "<words>"`, which stand in
+`practice-statusline-doing/` in the user's state home.
 Environment controls:
 
 - `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`,

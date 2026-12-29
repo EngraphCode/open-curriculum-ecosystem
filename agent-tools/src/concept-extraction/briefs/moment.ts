@@ -3,7 +3,7 @@ import type { Brief } from './brief.js';
 export const moment: Brief = {
   kind: 'moment',
   many: 'moments',
-  letter: 'M',
+  onRequest: false,
   is: 'A moment is one situation in which somebody needs what the text says: what they are about to do, have just seen, or are telling themselves.',
   rules: [
     'Begin the finding with "When you", and say after a colon what the text then asks for.',

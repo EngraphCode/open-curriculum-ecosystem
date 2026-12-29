@@ -365,6 +365,12 @@ function repoWith(alpha: string, refusals?: ReadonlySet<string>): FakeProjection
   return fakeProjectionRepo(files, new Map(), new Map(), refusals);
 }
 
+/** Alpha with the given lines in its Claude block. */
+function declaring(...claude: readonly string[]): string {
+  const block = claude.length === 0 ? [] : ['claude:', ...claude.map((field) => `  ${field}`)];
+  return ALPHA.replace('---\n\n', () => [...block, '---', '', ''].join('\n'));
+}
+
 /**
  * The copies of shared rules the definitions carry, through the same leg: the check names a
  * copy that differs from its component, the repair writes it and then the adapters, and any
@@ -476,10 +482,6 @@ describe('validateSubagentProjections, over copied components', () => {
   const EDITORS: ComponentRules = {
     'rules/care': { carriedBy: 'only', definitions: [], everyEditorBut: ['cricket-judgement'] },
   };
-  function declaring(...claude: readonly string[]): string {
-    const block = claude.length === 0 ? [] : ['claude:', ...claude.map((field) => `  ${field}`)];
-    return ALPHA.replace('---\n\n', () => [...block, '---', '', ''].join('\n'));
-  }
 
   it.each([
     {
@@ -575,5 +577,56 @@ describe('validateSubagentProjections, over copied components', () => {
     const partial = await validateSubagentProjections(true, adapter, RULES);
     expect(partial.issues).toHaveLength(1);
     expect(partial.written).toEqual([ALPHA_FILE]);
+  });
+});
+
+describe('validateSubagentProjections, over a rule on the signed-in browser', () => {
+  /** Nothing is bound, so what decides is whether the declared tools give the browser. */
+  const RULES: ComponentRules = {
+    'rules/care': { carriedBy: 'only', definitions: [], everyBrowserHolder: true },
+  };
+  const issuesOfAlpha = async (alpha: string, rules: ComponentRules = RULES) =>
+    (await validateSubagentProjections(true, repoWith(alpha), rules)).issues.filter((issue) =>
+      issue.startsWith(ALPHA_FILE),
+    );
+
+  it.each([
+    { given: 'a tool of the browser', tools: 'Read, mcp__claude-in-chrome__find' },
+    { given: 'the pattern for all of them', tools: 'mcp__claude-in-chrome__*' },
+    { given: 'the server of the browser by its name', tools: 'Read, mcp__claude-in-chrome' },
+    { given: 'the pattern for every server', tools: 'Read, mcp__*' },
+    { given: 'the pattern for every tool', tools: 'Read, *' },
+    { given: 'every tool', tools: 'inherit' },
+  ])('refuses a definition given $given that the rule does not bind', async ({ tools }) => {
+    expect(await issuesOfAlpha(declaring(`tools: ${tools}`))).toEqual([
+      expect.stringContaining('is given the signed-in browser, by the tools it declares'),
+    ]);
+  });
+
+  it('accepts a definition whose tools leave the browser out', async () => {
+    expect(await issuesOfAlpha(declaring('tools: Read, mcp__sonarqube__show_rule'))).toEqual([]);
+  });
+
+  it('accepts a variant on Codex alone, which has none of the tools of Claude', async () => {
+    const alpha = [
+      '---',
+      'variants:',
+      '  - name: alpha',
+      '    platforms: [codex]',
+      '    description: Alpha on Codex.',
+      '---',
+      '',
+      'Alpha body.',
+      '',
+    ].join('\n');
+    expect(await issuesOfAlpha(alpha)).toEqual([]);
+  });
+
+  it('accepts a definition with the browser that the rule binds and that carries the text', async () => {
+    const alpha = `${declaring('tools: inherit')}\n<!-- component: rules/care -->\n<!-- /component -->\n`;
+    const bound: ComponentRules = {
+      'rules/care': { carriedBy: 'only', definitions: ['alpha'], everyBrowserHolder: true },
+    };
+    expect(await issuesOfAlpha(alpha, bound)).toEqual([]);
   });
 });

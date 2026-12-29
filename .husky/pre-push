@@ -49,14 +49,13 @@ if [ "$push_shape" = "deletions-only" ]; then
   exit 0
 fi
 
-echo "🛡️ Running secret scan (pushed commits only; CI scans full history)..."
+echo "🛡️ Running secret scan (pushed commits only)..."
 # The tested range logic lives in agent-tools/src/secret-scan/; here we only
 # hand the captured ref lines to the command, which scans ONLY the pushed
 # commits, each two-parent merge's own changes included, and refuses the push
 # when gitleaks reports an error, or is not at a trusted place: it then says
-# what to install. The CI secret-scan job runs `pnpm secrets:scan`,
-# which reads every commit reachable from the checked-out commit, a branch or a
-# tag, as the comprehensive backstop.
+# what to install. Where CI scans too, it scans the commits that are new to it.
+# `pnpm secrets:scan`, by hand, reads the whole history.
 secret_scan_status=0
 pnpm agent-tools:secret-scan --remote "$1" --refs-file "$pushed_refs" || secret_scan_status=$?
 if [ "$secret_scan_status" -ne 0 ]; then

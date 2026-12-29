@@ -199,16 +199,18 @@ The cross-platform entry point. Every agent platform looks for this file.
 Read [AGENT.md](.agent/directives/AGENT.md)
 ```
 
+It may also carry a short welcome and the few texts that every agent needs at
+every start (PDR-009, PDR-124).
+
 ### AGENT.md (.agent/directives/)
 
-The operational entry point. Sections (in order): **Grounding** (spelling,
-date format, link to metacognition), **The Practice** (link to
-`.agent/practice-core/index.md` and start-right), **First Question**,
-**First Principle** (strict, everywhere, all the time), **Project Context**
-(what, package manager, framework, scope, key artefacts), **Principles**
-(link to principles.md), **Sub-agents** (installed roster, or an explicit
-not-yet-installed status), **Development Commands** (project-specific),
-**Structure** (directory tree).
+The operational entry point, short. Sections (in order): **Begin** (the
+start-right skill, principles.md with its first question, metacognition,
+spelling and dates, who accepts a risk), **Commands** (package manager, who runs
+the gates, where the commands are listed), **Open the page at its moment** (one
+line for each kind of act, with the page to open just before it: the skills, the
+reviewers, or an explicit not-yet-installed status, and
+`.agent/practice-core/index.md`).
 
 Keep it stable -- no mutable session state. Mutable state belongs in plans.
 

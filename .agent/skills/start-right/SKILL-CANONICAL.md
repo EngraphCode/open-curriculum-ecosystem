@@ -11,7 +11,7 @@ description: "Ground a session before it works. Use at every session start, solo
 
 ## Applicability
 
-- **Right looks like**: the reading order followed in full, and the claim recorded after it.
+- **Right looks like**: the whole reading order followed, then the claim recorded.
 - **Wrong looks like**: a step skipped because the task looked small.
 
 ## Working with the human engineer
@@ -35,8 +35,8 @@ description: "Ground a session before it works. Use at every session start, solo
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
    have held it. Clean means that every review comment is fixed or answered.
 5. **Ask with the question tool**, one decision at a time. Before you write it, read [putting-a-question](references/putting-a-question.md).
-6. **If they are away, raise no question card and run nothing that would prompt for permission**.
-   Record the question and send a push notification.
+6. **If they are away, run nothing that would prompt for permission**. Card only what you really need them for
+   now, as that page says. A run that nobody attends raises none.
 7. **While you wait for an answer, hold only the work that depends on it** and get on with the rest.
    Silence is not a yes, and neither is a deadline that passes. If a card ends without their answer,
    or something waits for them that no card holds, tell whoever keeps the project's list of what waits
@@ -92,7 +92,7 @@ run no package, build, test, hook, identity or collaboration command, and read
 
 ## Where the rest is
 
-Read the page for the point you are at, in full, before you act.
+Read the page for your point in full before you act.
 
 | Read | When |
 | --- | --- |
@@ -127,7 +127,7 @@ Open each page below whole at its moment, before you act, and again after a comp
 
 - `tdd-as-design.md` and `testing-strategy.md`, in `.agent/directives/`: before you change what code
   does, or write, change, move, delete or judge a test.
-- `orientation.md`, beside those two: when you decide where a text belongs, or two pages disagree.
+- `orientation.md`, beside them: when you decide where a text belongs, or two pages disagree.
 - `.agent/skills/knowledge/graduate/references/step-8.md`: before you edit a file in
   `.agent/directives/`, the Practice Core or a decision record of it. A directive is edited only while less than 70 per cent of the session's context is used, as measured.
 
@@ -140,9 +140,9 @@ Open every ADR that matches your work.
 - **Write field notes as you work,** by the skill `field-notes`. Do not read them at the start:
   search them when something surprises you or went wrong before.
 - `.agent/memory/active/patterns/README.md`, the pattern index, when you design a tripwire
-- Your own platform's per-user memory, where it keeps any.
+- Your platform's per-user memory, if any.
 
-If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`, pull, check and read the profile as
+If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`, pull, check and read it as
 [operator-profile](references/operator-profile.md) says.
 
 ### 4. Live state (operational memory) — authority order
@@ -158,7 +158,7 @@ Then always, in `.agent/state/collaboration/`: `active-claims.json`, `shared-com
 is open for your thread or area in `conversations/*.json` and `escalations/*.json`.
 
 **Before you write to a repository or system that is somebody else's, ask the human engineer.** The
-limits in force now are in the entry page, `CLAUDE.md` or `AGENTS.md`. Before you touch anything of
+limits in force are in the instructions this computer gives at the start. Before you touch anything of
 the repository that this one was forked from, or of its organisation, read
 `.agent/skills/inter-practice-collaboration/references/upstream-repository.md`.
 

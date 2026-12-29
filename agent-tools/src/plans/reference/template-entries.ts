@@ -18,9 +18,9 @@ import {
   type FactsError,
   type OntologyFacts,
   type RuleFacts,
-  type TierFacts,
 } from './ontology-facts.js';
 import { gapsOf, gapWhere, together, type Read, type TemplateGap } from './template-gaps.js';
+import type { SizeLimits, TierFacts } from './tier-facts.js';
 
 /** What the template says of one field or one heading. */
 export interface TemplateEntry {
@@ -56,6 +56,12 @@ export interface TierEntries {
   readonly name: string;
   /** What the head of the template says beside, from the `skos:scopeNote` of the tier. */
   readonly note: string | undefined;
+  /** The most that its file may hold. */
+  readonly limits: SizeLimits | undefined;
+  /** Where its file lies in the folder of plans, such as `work-plans/<name>.md`. */
+  readonly file: string | undefined;
+  /** What the five answers say at this tier, and the plan above does not. */
+  readonly answers: string | undefined;
   readonly fields: readonly FieldEntry[];
   readonly headings: readonly TemplateEntry[];
 }
@@ -78,6 +84,8 @@ const ADDED_BY_PROGRAM: ReadonlySet<string> = new Set([
   `${PLAN}frontMatterCommentCount`,
   `${PLAN}tickedBoxCount`,
   `${PLAN}leftEmpty`,
+  `${PLAN}hasGain`,
+  `${PLAN}gainNotRead`,
   `${PLAN}idBefore`,
   `${PLAN}readFrom`,
   `${PLAN}filePath`,
@@ -85,6 +93,8 @@ const ADDED_BY_PROGRAM: ReadonlySet<string> = new Set([
 
 /** Where a term stands. */
 interface Place {
+  /** The tier whose template is made, by the name that its rules open with. */
+  readonly tier: string;
   /** The tier or the part, by the name that its rules open with. */
   readonly within: string;
   /** The words of the context that hold there. */
@@ -95,17 +105,27 @@ interface Place {
 /** The name of what a closed shape closes: a tier, or a part. */
 const closedBy = (shape: string): string => ruleName(shape).replace(/-no-other$/u, '');
 
+/** A word that an author types, as the names of its rules spell it. */
+const dashedOf = (word: string): string => word.toLowerCase().replaceAll(/[ _]/gu, '-');
+
 /**
  * The rule of a field or a heading, by the word that an author types: one of its own, one that every
  * level shares, or the one that asks for one of several fields.
  */
 function ruleOf(term: string, word: string, { within, facts }: Place): RuleFacts | undefined {
-  const dashed = word.toLowerCase().replaceAll(/[ _]/gu, '-');
+  const dashed = dashedOf(word);
   const section = facts.terms.get(term)?.isSection === true ? 'section-' : '';
   return [`${within}-${section}${dashed}`, `plan-${dashed}`, `${within}-one`]
     .map((name) => facts.rules.get(name))
     .find((rule) => rule !== undefined);
 }
+
+/**
+ * The rule that a tier has of its own for a field of a part, such as `job-card-proof-command`. Its
+ * template says what that rule says, and the template of every other tier what the part's rule says.
+ */
+const ruleOfTier = (word: string, { tier, within, facts }: Place): RuleFacts | undefined =>
+  facts.rules.get(`${tier}-${within}-${dashedOf(word)}`);
 
 /** Read the message of a term's rule. A term with no rule has an example in its place. */
 function readMessage(term: string, word: string, place: Place): Read<string | undefined> {
@@ -115,7 +135,7 @@ function readMessage(term: string, word: string, place: Place): Read<string | un
     rule === undefined
       ? gapWhere(example === undefined, term, place.within, 'a rule or an example')
       : gapWhere(rule.message === undefined, term, place.within, 'a message in its rule');
-  return gaps.length === 0 ? ok(rule?.message) : err(gaps);
+  return gaps.length === 0 ? ok(ruleOfTier(word, place)?.message ?? rule?.message) : err(gaps);
 }
 
 /** Read what is said of a field and of a heading alike. */
@@ -141,7 +161,10 @@ function takesMany(term: string, { word, example }: TemplateEntry, place: Place)
 /** Read the values that a field allows. None is said of a field whose list is not closed. */
 function readValues(term: string, word: string, place: Place): Read<readonly ValueEntry[]> {
   const { within, words } = place;
-  const listed = (ruleOf(term, word, place)?.values ?? []).filter((one) => one.term === term);
+  const [ofTier = [], ofPart = []] = [ruleOfTier(word, place), ruleOf(term, word, place)].map(
+    (rule) => rule?.values.filter((one) => one.term === term),
+  );
+  const listed = ofTier.length === 0 ? ofPart : ofTier;
   const inside = wordsInside(term, words);
   const gaps = listed.flatMap(({ value, definition }) => [
     ...gapWhere(definition === undefined, value, within, 'a definition'),
@@ -168,14 +191,14 @@ function readField(term: string, place: Place): Read<FieldEntry> {
  * A part that contained itself would be read without end, and the stack would overflow: the
  * ontology has none.
  */
-function readPart(term: string, shape: string, { facts, words }: Place): Read<PartEntry> {
-  const place = { within: closedBy(shape), words: wordsInside(term, words), facts };
+function readPart(term: string, shape: string, { tier, facts, words }: Place): Read<PartEntry> {
+  const place = { tier, within: closedBy(shape), words: wordsInside(term, words), facts };
   const terms = (facts.members.get(shape) ?? []).filter((inner) => !ADDED_BY_PROGRAM.has(inner));
   const fields = together(terms.map((inner) => readField(inner, place)));
   return fields.ok ? ok({ fields: fields.value }) : fields;
 }
 
-function readTier({ tier, note, shape }: TierFacts, facts: OntologyFacts): Read<TierEntries> {
+function readTier({ tier, shape, ...said }: TierFacts, facts: OntologyFacts): Read<TierEntries> {
   const { words } = facts;
   const type = wordOf(tier, words)?.[0];
   if (type === undefined || shape === undefined) {
@@ -184,14 +207,15 @@ function readTier({ tier, note, shape }: TierFacts, facts: OntologyFacts): Read<
       ...gapWhere(shape === undefined, tier, 'the tiers', 'a closed shape'),
     ]);
   }
-  const place = { within: closedBy(shape), words, facts };
+  const name = closedBy(shape);
+  const place = { tier: name, within: name, words, facts };
   const terms = (facts.members.get(shape) ?? []).filter((term) => !ADDED_BY_PROGRAM.has(term));
   const isHeading = (term: string): boolean => facts.terms.get(term)?.isSection === true;
   const inFront = terms.filter((term) => !isHeading(term));
   const fields = together(inFront.map((term) => readField(term, place)));
   const headings = together(terms.filter(isHeading).map((term) => readEntry(term, place)));
   return fields.ok && headings.ok
-    ? ok({ type, name: place.within, note, fields: fields.value, headings: headings.value })
+    ? ok({ type, name, ...said, fields: fields.value, headings: headings.value })
     : err([...gapsOf(fields), ...gapsOf(headings)]);
 }
 

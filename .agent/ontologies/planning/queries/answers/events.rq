@@ -1,11 +1,12 @@
-# What has happened that is a reason to step back, and is no fault: a strategic plan under way has started as many delivery
-# plans as its appetite allows, and one thing was repaired three times or more. The thing is one in use, or a
-# criterion of a strategic plan. Maintenance keeps a thing in which nothing is broken, so it is no repair.
+# What has happened, and is no fault: a strategic plan under way has started as many delivery plans as its appetite allows,
+# an initiative has ended, and one thing is repaired for the third time or more. The thing is one in use, or a criterion of a
+# strategic plan. A repair counts from the time when it is to be carried out, so that a third is told while it is still in
+# hand. Maintenance keeps a thing in which nothing is broken, so it is no repair.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT ?plan ?title ?event ?count ?appetite ?criterion
+SELECT ?plan ?title ?event ?count ?appetite ?done ?criterion ?as ?isDropped
 WHERE {
   {
     {
@@ -25,13 +26,25 @@ WHERE {
     FILTER(?count >= ?appetite)
     BIND("appetite" AS ?event)
   } UNION {
+    ?plan a plan:Initiative ;
+      plan:state ?end .
+    ?end rdf:type/rdfs:subClassOf* plan:EndedState ;
+      rdfs:label ?as .
+    BIND(EXISTS { ?end rdf:type/rdfs:subClassOf* plan:DroppedState } AS ?isDropped)
+    BIND("ended" AS ?event)
+  } UNION {
     {
-      SELECT ?thing (COUNT(DISTINCT ?repair) AS ?count)
+      SELECT ?thing (COUNT(DISTINCT ?repair) AS ?count) (COUNT(DISTINCT ?made) AS ?done)
       WHERE {
+        VALUES ?now { plan:open plan:reopened plan:live plan:yielded plan:done }
         ?repair plan:restores/(plan:toThing|plan:toCriterion) ?thing ;
           plan:workKind ?kind ;
-          plan:state plan:done .
+          plan:state ?now .
         FILTER(?kind != plan:maintenance)
+        OPTIONAL {
+          ?repair plan:state plan:done .
+          BIND(?repair AS ?made)
+        }
       }
       GROUP BY ?thing
     }

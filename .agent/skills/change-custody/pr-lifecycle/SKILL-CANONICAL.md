@@ -23,7 +23,7 @@ Every pull request, from before it is opened until it is merged and read once mo
 - **The record outlives the merge.** Check each reply before you post it: a false one misleads for good.
 - **Before each write to an outside service, ask whose name it will show.** Where a bot stands for us there, it goes out as the bot; if the bot cannot do it, stop and report it. How, and the few exceptions: [agent actions run as the bot](../../../reference/merge-bot.md#agent-actions-run-as-the-bot--attribution-by-identity).
 - **A human colleague's attention is the owner's to ask for.** Never request a review from one, assign, mention or question one without the owner's express word. An exception holds for that one time.
-- **The owner is told when it merges,** at that moment. If you arrive later and he has not been told, tell him.
+- **The owner is told when it merges,** at that moment, or when you arrive later and he has not been told. A Coordinator tells him only where its agent file says so. Where a Lead Coordinator runs, the Lead alone tells him, and only as the Lead's own definition says; a Coordinator tells the Lead only what its template names, and anyone else tells the Lead.
 - **A text that stays is read for six qualities, one at a time:** correct, complete, relevant, proportionate, cogent and cohesive.
 - **No other Practice repository is named in this one,** Castr excepted.  A person's e-mail address goes into no text.
 - **A text that stays cites no plan and no ticket,** and holds no value that will change. No swear word stands in `.agent/` or the key documents, the owner's quoted words included.

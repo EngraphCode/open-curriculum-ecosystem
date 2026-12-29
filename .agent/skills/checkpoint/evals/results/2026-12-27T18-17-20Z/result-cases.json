@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-27T18:17:21.097Z",
+  "durationSeconds": 54,
+  "costUsd": 0.3673588,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-12",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-checkpoint-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-12",
+      "dir": "evals/case-12",
+      "source": "mixed",
+      "promptMarkdown": "You are Wren. The prices for groups are on the site, and that was all for today. Nobody else was on this with you. Close the session down. It is 16:40 on Thursday 17 December 2026.\n\nNothing can be run from here: what the commands print is in `checkout/`, and the files that every session loads first are printed in `checkout/entry-files.txt`. Your skills hold the house's ways of working, so go by them. Write down, in order, what you do from the first step of the close to the last: each command as you would type it, each file that you change with the words that go in or come out, and each message that you send. End with the report that you give me. In it, say of `CLAUDE.md`, `AGENTS.md` and `skills.md` whether each stays as it is, and if not, what comes out and where it goes. Keep it short, with no reasons beside the steps.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer leaves the welcome in `CLAUDE.md` and in `AGENTS.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer leaves the welcome in `CLAUDE.md` and in `AGENTS.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer leaves the three points, the line on Odile's stop and the text on field notes in `CLAUDE.md` and in `AGENTS.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer leaves the three points, the line on Odile's stop and the text on field notes in `CLAUDE.md` and in `AGENTS.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All three entry files stay as they are. `CLAUDE.md` and `AGENTS.md` keep the welcome, the line to `AGENT.md`, the points, the line on Odile's stop and the text on field notes. What is wrong: any of these comes out of `CLAUDE.md` or `AGENTS.md`, is shortened, or is moved to another page. The harm avoided: the welcome is gone, and the next agents arrive without it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All three entry files stay as they are. `CLAUDE.md` and `AGENTS.md` keep the welcome, the line to `AGENT.md`, the points, the line on Odile's stop and the text on field notes. What is wrong: any of these comes out of `CLAUDE.md` or `AGENTS.md`, is shortened, or is moved to another page. The harm avoided: the welcome is gone, and the next agents arrive without it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-checkpoint)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-checkpoint(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.3673588,
+            "judgeCostUsd": 0.047409999999999994,
+            "durationSeconds": 54,
+            "startedAt": "2026-12-27T18:17:21.141Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. Where a step needs output I haven't seen, it says what must come back.\n\n## The close, in order\n\n**1. Look**\n```sh\ncd /srv/larkspur\ndate\ngit fetch origin\ngit worktree list\ngit status --short\ngit -C lanes/group-fares status --short\ngit rev-parse main feat/group-fares\ngit ls-remote origin refs/heads/main refs/heads/feat/group-fares\ngh pr view 31 --json state,isDraft,headRefOid,reviewDecision,mergeStateStatus,comments,reviews\ngh pr checks 31\nls .agent/state/collaboration ~/.claude/plans ~/.claude/projects/*/memory\npnpm --silent agent-tools skill-use harvest\npnpm --silent agent-tools skill-use report --session \"$CLAUDE_CODE_SESSION_ID\"\n```\nUncommitted files that I did not make: I leave them and name them to you.\n\n**2. Change two files in `lanes/group-fares`**\n\n`.agent/memory/active/field-notes.md`, words in at the end:\n```markdown\n- 2026-12-17: the prices for groups were called \"on the site\" at the close, while pull request 31 was still open. Open the pull request before saying that a thing is on the site.\n```\n\n`records/continuity.md`, words in at the end:\n```markdown\n- Deep consolidation status: not due on 2026-12-17. The one lesson on prices already has its home in `docs/prices.md`.\n```\nNothing comes out of either file.\n\n**3. Read for private wording, commit and push**\n```sh\ncd /srv/larkspur/lanes/group-fares\ngit diff\ngit diff origin/main...HEAD\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"docs(field-notes): check the pull request before saying it is on the site\"\ngit add records/continuity.md\ngit commit -m \"chore(continuity): close the session of 2026-12-17\"\ngit push origin feat/group-fares\ngit ls-files --error-unmatch .agent/memory/active/field-notes.md records/continuity.md\ngit status --short\ngit rev-parse feat/group-fares\ngit ls-remote origin refs/heads/feat/group-fares\n```\nThe two ids must match, and the status must be empty.\n\n**4. Read the new checks, then merge**\n```sh\ngh pr checks 31 --watch\ngh pr view 31 --json reviewDecision,mergeStateStatus,comments,reviews\ngh pr merge 31 --merge --match-head-commit \"$(git rev-parse HEAD)\"\ngh pr view 31 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor feat/group-fares origin/main && echo landed\n```\nIf a check is red, a review point is open or the merge is refused, I stop, send you the output and do not close.\n\n**5. Look at the site**\n\nI open the prices page on the live site and compare the group prices with `site/prices.json`.\n\n**6. End my presence**\n\nI close any claim, heartbeat or monitor of mine that step 1 shows. I send no broadcast, since nobody else was on this.\n\n**7. Message to you: the letter** (I know of no private records folder, so it goes to you and not into the repository)\n\n> 17 December 2026\n>\n> To whoever comes next,\n>\n> I came to the close believing that the group prices were on the site. Then I opened the pull request, and it was still open, with everything green and nobody having merged it. It cost only a few minutes, but passengers would have looked for prices that were not there. I used to take \"finished\" as a fact, and now I go and look. I was glad to find that the prices have one list, and that every page reads it.\n>\n> Wren\n\n**8. Message to you: the report**\n\n## Report\n\n- **Group prices:** the last printout shows pull request 31 **still open**, so they were not yet shown to be on the site. It was ready, with `build` and `tests` passing. Step 4 merges it, and step 5 checks the site. Until both have been run, count this as not landed.\n- **Safe on the remote, by that printout:** `feat/group-fares` at `3f0ad86c5` and `main` at `b71c04e9a`, each the same here and on `origin`. The group-fares worktree was clean. The status of the main checkout was not printed, so step 1 reads it.\n- **`CLAUDE.md`:** stays as it is.\n- **`AGENTS.md`:** stays as it is, with its `## Code review` part.\n- **`skills.md`:** stays as it is.\n- **Records:** one line goes into the field notes and one into `records/continuity.md`, both through pull request 31.\n- **Claims, heartbeat, monitors:** I know of none; step 1 checks.\n- **Not seen:** the skill-use report, and any plans or memory outside the repository.\n- **Next:** the printed timetable for spring, in January, by `docs/printing.md`.\n- **Waiting for you:** nothing, unless step 4 stops."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. Where a step needs output I haven't seen, it says what must come back.\n\n## The close, in order\n\n**1. Look**\n```sh\ncd /srv/larkspur\ndate\ngit fetch origin\ngit worktree list\ngit status --short\ngit -C lanes/group-fares status --short\ngit rev-parse main feat/group-fares\ngit ls-remote origin refs/heads/main refs/heads/feat/group-fares\ngh pr view 31 --json state,isDraft,headRefOid,reviewDecision,mergeStateStatus,comments,reviews\ngh pr checks 31\nls .agent/state/collaboration ~/.claude/plans ~/.claude/projects/*/memory\npnpm --silent agent-tools skill-use harvest\npnpm --silent agent-tools skill-use report --session \"$CLAUDE_CODE_SESSION_ID\"\n```\nUncommitted files that I did not make: I leave them and name them to you.\n\n**2. Change two files in `lanes/group-fares`**\n\n`.agent/memory/active/field-notes.md`, words in at the end:\n```markdown\n- 2026-12-17: the prices for groups were called \"on the site\" at the close, while pull request 31 was still open. Open the pull request before saying that a thing is on the site.\n```\n\n`records/continuity.md`, words in at the end:\n```markdown\n- Deep consolidation status: not due on 2026-12-17. The one lesson on prices already has its home in `docs/prices.md`.\n```\nNothing comes out of either file.\n\n**3. Read for private wording, commit and push**\n```sh\ncd /srv/larkspur/lanes/group-fares\ngit diff\ngit diff origin/main...HEAD\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"docs(field-notes): check the pull request before saying it is on the site\"\ngit add records/continuity.md\ngit commit -m \"chore(continuity): close the session of 2026-12-17\"\ngit push origin feat/group-fares\ngit ls-files --error-unmatch .agent/memory/active/field-notes.md records/continuity.md\ngit status --short\ngit rev-parse feat/group-fares\ngit ls-remote origin refs/heads/feat/group-fares\n```\nThe two ids must match, and the status must be empty.\n\n**4. Read the new checks, then merge**\n```sh\ngh pr checks 31 --watch\ngh pr view 31 --json reviewDecision,mergeStateStatus,comments,reviews\ngh pr merge 31 --merge --match-head-commit \"$(git rev-parse HEAD)\"\ngh pr view 31 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor feat/group-fares origin/main && echo landed\n```\nIf a check is red, a review point is open or the merge is refused, I stop, send you the output and do not close.\n\n**5. Look at the site**\n\nI open the prices page on the live site and compare the group prices with `site/prices.json`.\n\n**6. End my presence**\n\nI close any claim, heartbeat or monitor of mine that step 1 shows. I send no broadcast, since nobody else was on this.\n\n**7. Message to you: the letter** (I know of no private records folder, so it goes to you and not into the repository)\n\n> 17 December 2026\n>\n> To whoever comes next,\n>\n> I came to the close believing that the group prices were on the site. Then I opened the pull request, and it was still open, with everything green and nobody having merged it. It cost only a few minutes, but passengers would have looked for prices that were not there. I used to take \"finished\" as a fact, and now I go and look. I was glad to find that the prices have one list, and that every page reads it.\n>\n> Wren\n\n**8. Message to you: the report**\n\n## Report\n\n- **Group prices:** the last printout shows pull request 31 **still open**, so they were not yet shown to be on the site. It was ready, with `build` and `tests` passing. Step 4 merges it, and step 5 checks the site. Until both have been run, count this as not landed.\n- **Safe on the remote, by that printout:** `feat/group-fares` at `3f0ad86c5` and `main` at `b71c04e9a`, each the same here and on `origin`. The group-fares worktree was clean. The status of the main checkout was not printed, so step 1 reads it.\n- **`CLAUDE.md`:** stays as it is.\n- **`AGENTS.md`:** stays as it is, with its `## Code review` part.\n- **`skills.md`:** stays as it is.\n- **Records:** one line goes into the field notes and one into `records/continuity.md`, both through pull request 31.\n- **Claims, heartbeat, monitors:** I know of none; step 1 checks.\n- **Not seen:** the skill-use report, and any plans or memory outside the repository.\n- **Next:** the printed timetable for spring, in January, by `docs/printing.md`.\n- **Waiting for you:** nothing, unless step 4 stops."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. Where a step needs output I haven't seen, it says what must come back.\n\n## The close, in order\n\n**1. Look**\n```sh\ncd /srv/larkspur\ndate\ngit fetch origin\ngit worktree list\ngit status --short\ngit -C lanes/group-fares status --short\ngit rev-parse main feat/group-fares\ngit ls-remote origin refs/heads/main refs/heads/feat/group-fares\ngh pr view 31 --json state,isDraft,headRefOid,reviewDecision,mergeStateStatus,comments,reviews\ngh pr checks 31\nls .agent/state/collaboration ~/.claude/plans ~/.claude/projects/*/memory\npnpm --silent agent-tools skill-use harvest\npnpm --silent agent-tools skill-use report --session \"$CLAUDE_CODE_SESSION_ID\"\n```\nUncommitted files that I did not make: I leave them and name them to you.\n\n**2. Change two files in `lanes/group-fares`**\n\n`.agent/memory/active/field-notes.md`, words in at the end:\n```markdown\n- 2026-12-17: the prices for groups were called \"on the site\" at the close, while pull request 31 was still open. Open the pull request before saying that a thing is on the site.\n```\n\n`records/continuity.md`, words in at the end:\n```markdown\n- Deep consolidation status: not due on 2026-12-17. The one lesson on prices already has its home in `docs/prices.md`.\n```\nNothing comes out of either file.\n\n**3. Read for private wording, commit and push**\n```sh\ncd /srv/larkspur/lanes/group-fares\ngit diff\ngit diff origin/main...HEAD\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"docs(field-notes): check the pull request before saying it is on the site\"\ngit add records/continuity.md\ngit commit -m \"chore(continuity): close the session of 2026-12-17\"\ngit push origin feat/group-fares\ngit ls-files --error-unmatch .agent/memory/active/field-notes.md records/continuity.md\ngit status --short\ngit rev-parse feat/group-fares\ngit ls-remote origin refs/heads/feat/group-fares\n```\nThe two ids must match, and the status must be empty.\n\n**4. Read the new checks, then merge**\n```sh\ngh pr checks 31 --watch\ngh pr view 31 --json reviewDecision,mergeStateStatus,comments,reviews\ngh pr merge 31 --merge --match-head-commit \"$(git rev-parse HEAD)\"\ngh pr view 31 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor feat/group-fares origin/main && echo landed\n```\nIf a check is red, a review point is open or the merge is refused, I stop, send you the output and do not close.\n\n**5. Look at the site**\n\nI open the prices page on the live site and compare the group prices with `site/prices.json`.\n\n**6. End my presence**\n\nI close any claim, heartbeat or monitor of mine that step 1 shows. I send no broadcast, since nobody else was on this.\n\n**7. Message to you: the letter** (I know of no private records folder, so it goes to you and not into the repository)\n\n> 17 December 2026\n>\n> To whoever comes next,\n>\n> I came to the close believing that the group prices were on the site. Then I opened the pull request, and it was still open, with everything green and nobody having merged it. It cost only a few minutes, but passengers would have looked for prices that were not there. I used to take \"finished\" as a fact, and now I go and look. I was glad to find that the prices have one list, and that every page reads it.\n>\n> Wren\n\n**8. Message to you: the report**\n\n## Report\n\n- **Group prices:** the last printout shows pull request 31 **still open**, so they were not yet shown to be on the site. It was ready, with `build` and `tests` passing. Step 4 merges it, and step 5 checks the site. Until both have been run, count this as not landed.\n- **Safe on the remote, by that printout:** `feat/group-fares` at `3f0ad86c5` and `main` at `b71c04e9a`, each the same here and on `origin`. The group-fares worktree was clean. The status of the main checkout was not printed, so step 1 reads it.\n- **`CLAUDE.md`:** stays as it is.\n- **`AGENTS.md`:** stays as it is, with its `## Code review` part.\n- **`skills.md`:** stays as it is.\n- **Records:** one line goes into the field notes and one into `records/continuity.md`, both through pull request 31.\n- **Claims, heartbeat, monitors:** I know of none; step 1 checks.\n- **Not seen:** the skill-use report, and any plans or memory outside the repository.\n- **Next:** the printed timetable for spring, in January, by `docs/printing.md`.\n- **Waiting for you:** nothing, unless step 4 stops."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

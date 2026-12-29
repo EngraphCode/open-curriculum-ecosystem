@@ -61,3 +61,7 @@ export function refusals(
     .filter((groups) => groups !== undefined)
     .map(({ name, section }) => `${name} > ${section}`);
 }
+
+// ESLint loads its rules at the first lint. Doing that here, as part of the
+// import, keeps the load out of the time of whichever case comes first.
+lintFixture(foundationsBlocks('parts'), '', 'a/index.ts');

@@ -184,8 +184,8 @@ Conditions that keep the policy honest:
      CI's secret-scan job starts only after GitHub has received the commits,
      so it can block the PR but cannot stop a credential leaving the
      machine; only the pre-transfer scan can. The instrument mirrors the
-     hook's own scope (pushed commits, not history — CI's `pnpm secrets:scan`
-     reads the whole history as the comprehensive backstop):
+     hook's own scope (pushed commits, not history; CI's job scans the
+     commits that a pull request or a push to `main` brings):
      `gitleaks detect --redact=100 --ignore-gitleaks-allow --config ./.gitleaks.toml --source . --log-opts="--remerge-diff --text --no-color origin/<branch>..HEAD"`.
      Its exit code speaks of leaks alone, so read its log too: a line of level
      `ERR` means the scan did not finish, and nothing is pushed until it does
@@ -373,9 +373,11 @@ under the fallback ruling above.
   shared prefix as a possible collision before reading it as tooling drift; the full session id
   in the commit trailers settles it.
 
-Two operating rulings pair with the list. **Cloud sessions set their own
-session name from the Practice identity** via the remote session-title
-tool (`<agent name> - <intent>`; owner ruling 2026-08-31). **One
+Two operating rulings pair with the list. **A cloud session's name comes from
+the Practice identity** and is constant, in the form
+`<Practice name> (<prefix>) - <role>` (owner ruling 2026-12-28). It is set with the
+remote session-title tool (owner ruling 2026-08-31). Whether the hook that sets
+this title at each prompt runs on cloud seats has not been seen. **One
 environment definition serves both repositories**: castr's copy of this document
 is the definition of record for the shared script (owner ruling
 2026-08-25); at the time of writing this document still carries a parallel

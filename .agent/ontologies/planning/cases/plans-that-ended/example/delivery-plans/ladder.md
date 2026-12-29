@@ -1,6 +1,6 @@
 ---
 id: 01a2b0f0-7317-7728-8492-8b6372b4f76a
-version: 01a2b279-c1e3-731e-8442-424847aec7c8
+version: 01a2b929-0fc1-7018-884b-271ec4a209b3
 type: DeliveryPlan
 title: The ladder on its rail
 state: done
@@ -53,10 +53,21 @@ stages:
 
 The ladder needs a place that all can reach. In a shed it helps one house. A rail in the yard holds it for everybody.
 
+## Why
+
+The only ladder stands in a shed, and one house has the key.
+
 ## Intent
 
 A ladder that any household can take by itself.
 
 ## Who gains
 
-- A household can take the ladder with no key.
+- **A household with a full gutter**
+  - **When:** It rains, and the house with the key is empty.
+  - **Value:** Take the ladder with no key.
+  - **Happened:** Two gutters ran over in March while the ladder was locked in.
+
+## Impact
+
+Small repairs are done on the day, before they become large ones.

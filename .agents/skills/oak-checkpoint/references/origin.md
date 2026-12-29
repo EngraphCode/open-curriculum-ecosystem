@@ -51,4 +51,4 @@ Part of [the `checkpoint` skill](../SKILL.md). Read this before you change the s
 | 2026-10-09 | A fold begun before a compaction was cut off in mid-ceremony | Compaction |
 | 2026-12-22 | A handover page would have sent work to closed repositories; its author's scan had missed it | Handoff 11b |
 
-**Why entry points have named additions.** The `## Code review` section is what the Codex connector reads.
+**Why entry points hold more than a pointer.** `CLAUDE.md` and `AGENTS.md` carry what every agent needs at every start, a short welcome first. The `## Code review` section is what the Codex connector reads.

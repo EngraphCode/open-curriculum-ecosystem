@@ -175,10 +175,8 @@ export const commsReplyHelp =
   '(the reply threads to --to-event-id by construction — in_response_to is set ' +
   'from the resolved source and there is no --in-response-to on this verb; ' +
   '--body and --body-file are mutually exclusive; --body-file reads the file ' +
-  'literally and bypasses shell interpretation; --tag is repeatable, accepts the ' +
-  'ADR-183 namespace — a reply quoting a pathogen to correct it needs a capture ' +
-  'tag to pass the comms concept gate, incl. when the inherited "re:" subject ' +
-  'quotes one)';
+  'literally and bypasses shell interpretation; --tag is repeatable and accepts ' +
+  'the ADR-183 namespace)';
 
 export const claimsOpenHelp =
   'claims open --active <path> --thread <thread> ' +
@@ -193,7 +191,11 @@ export const claimsOpenHelp =
   'location; solo sessions are exempt; no path override, by design; ' +
   '--direct-messaging, declaring you can message every live session directly, lifts the refusal)';
 
-export const claimsHeartbeatHelp = 'claims heartbeat --active <path> --claim-id <id> [--now <iso>]';
+export const claimsHeartbeatHelp =
+  'claims heartbeat --active <path> --claim-id <id> [--doing <a few words>] [--now <iso>] ' +
+  '(--doing says what you are doing now, in at most 60 characters, for your statusline; ' +
+  "the words are kept on this computer's disk and shown on the screen, so nothing private goes " +
+  'into them; only your own claim takes them; a subagent shares its parent session, and so its row)';
 
 export const claimsAdoptHelp =
   'claims adopt --active <path> --claim-id <id> --platform <platform> --model <model> ' +

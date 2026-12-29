@@ -1,9 +1,9 @@
 /**
  * The `gh` subcommands that write nothing to GitHub in the caller's name, by
- * the help of gh 2.108.0, and the review submission, which the bot-identity
- * rule's action map gives to the operator's own credential. `gh api` is read by
- * its request (`gh-api-request.ts`). These are the reads in use: any other is
- * refused until it is added here. `checkout`, `clone` and `set-default` are
+ * the help of gh 2.108.0. `gh api` is read by its request
+ * (`gh-api-request.ts`). These are the reads in use: any other is refused until
+ * it is added here. `pr review` is no read: a review under a person's name is
+ * theirs to give. `checkout`, `clone` and `set-default` are
  * listed because they change only the local clone.
  * `event listen` is left out: it creates a subscription that lasts 24 hours on
  * the caller's account, which may hold only a limited number of them.
@@ -13,7 +13,7 @@
 
 const READS: ReadonlyMap<string, ReadonlySet<string>> = new Map(
   [
-    ['pr', 'checkout co checks diff list review status view'],
+    ['pr', 'checkout co checks diff list status view'],
     ['issue', 'list status view'],
     ['run', 'download list view watch'],
     ['workflow', 'list view'],
@@ -78,7 +78,7 @@ function authReads(sub: string, rest: readonly string[], captured: boolean): boo
   return sub === 'token' ? captured : !rest.some((text) => SHOWS_TOKEN.test(text));
 }
 
-/** Whether a `gh` invocation other than `gh api` or a call for help is a listed read or a review submission. */
+/** Whether a `gh` invocation other than `gh api` or a call for help is a listed read. */
 export function isListedRead(args: readonly string[], captured: boolean): boolean {
   const [command, sub, rest] = readSubcommand(args);
   if (LONE_READS.has(command)) {

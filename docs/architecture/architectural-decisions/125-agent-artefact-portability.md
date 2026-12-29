@@ -7,6 +7,11 @@ below as an example, in the many-to-one pattern and in the table of triggers,
 is retired: `principles.md`, which every session reaches through `AGENT.md`,
 holds what it pointed to.
 
+**Amended**: 2026-12-27 — `CLAUDE.md` and `AGENTS.md` also carry a short welcome: whom the work
+serves, who we are and how we treat each other. Beside it stand the pointer, the ten points, the
+human engineer's stop, and the text on the field notes and private things. The text on agents'
+pronouns, named in the next note, was taken out at the human engineer's word.
+
 **Amended**: 2026-12-26 — `CLAUDE.md` and `AGENTS.md` carry, beside the pointer to `AGENT.md`,
 the few short texts that every agent needs at every start: the ten start sentences, and the texts
 on the field notes and on agents' pronouns. The rule `field-notes-always-active`, named below as an
@@ -239,7 +244,9 @@ Entry-point files direct each platform to the canonical practice:
 | `.github/copilot-instructions.md` | GitHub Copilot CLI     |
 | `skills.md`                       | Linear coding sessions |
 
-All entry points redirect to `.agent/directives/AGENT.md`. For Copilot, that
+All entry points redirect to `.agent/directives/AGENT.md`. `CLAUDE.md` and
+`AGENTS.md` also carry the few short texts that every agent needs at every
+start, a welcome among them. For Copilot, that
 full-rule parity is intentional for both local CLI and cloud agent; modular
 path-scoped instructions supplement context but never decide which canonical
 rules apply. This is one instance of the wider portability objective: preserve
@@ -346,12 +353,12 @@ portable thin-wrapper rule surface for platforms that scan `.agents/` directly.
 
 **Triggers that activate skills or directives:**
 
-| Trigger                          | What it activates                                                                                                                                                   |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apply-architectural-principles` | All architectural principles via `.agent/rules/apply-architectural-principles.md`                                                                                   |
-| `field-notes-always-active`      | `.agent/rules/field-notes-always-active.md`, a canonical rule that points onward to `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`                        |
-| start-right at session open      | `AGENT.md`'s sentence ("All work MUST start with" a start-right skill), which each platform's entry file sends every session to; the former rule retired 2026-10-04 |
-| `lint-after-edit`                | Lint checking; retired, see `.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md`                                                       |
+| Trigger                          | What it activates                                                                                                                                                 |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apply-architectural-principles` | All architectural principles via `.agent/rules/apply-architectural-principles.md`                                                                                 |
+| `field-notes-always-active`      | `.agent/rules/field-notes-always-active.md`, a canonical rule that points onward to `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`                      |
+| start-right at session open      | `AGENT.md`'s sentence ("All work starts with the skill" start-right), which each platform's entry file sends every session to; the former rule retired 2026-10-04 |
+| `lint-after-edit`                | Lint checking; retired, see `.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md`                                                     |
 
 #### Trigger Content Contract
 

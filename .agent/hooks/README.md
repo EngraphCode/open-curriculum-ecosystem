@@ -79,8 +79,12 @@ The hook layer follows a small Policy Spine. The layers are not peers.
    does not redefine the policy. Hooks that activate no policy are
    registered here without a policy key: the `SessionStart` identity
    adapters (Claude Code and Codex), which add session context; the Read and `UserPromptSubmit`
-   secrets scans, which block a read or a prompt that holds a secret; and
-   the `PreCompact` observer, which observes and never decides.
+   secrets scans, which block a read or a prompt that holds a secret; Claude
+   Code's `UserPromptSubmit` session-title hook
+   (`agent-tools/dist/src/bin/claude-session-title-hook.js`, through the
+   `log-hook-errors.sh` wrapper), which sets the session's title and
+   decides nothing; and the `PreCompact` observer, which observes and never
+   decides.
 3. **Workspace-owned runtime** — the single prebuilt
    `agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js` dispatcher
    artefact, shared by the Bash, Edit, and Write matchers and invoked through
@@ -224,7 +228,8 @@ Failure semantics:
   its own, so that the write would appear under the name of the person signed in
   to `gh`. The default is closed: a `gh` command is refused unless a non-empty
   `GH_TOKEN` stands on it or is exported before it in the same line, or it is a
-  read or a review submission. The reads are listed in
+  read. A review is a write like any other: under a person's name it is theirs to
+  give. The reads are listed in
   `agent-tools/src/hook-policy/gh-reads.ts`; a `gh api` request is read by its
   method, fields and GraphQL document (`gh-api-request.ts`). A token that a
   command substitution gives in place (`GH_TOKEN="$(…)" gh …`) does not count,
@@ -236,7 +241,11 @@ Failure semantics:
   `gh auth`, only `status` and a `token` captured so pass: any other is for the
   signed-in person to run. `gh config get oauth_token` is not a listed read.
   `gh` counts only as the command word, after assignments, shell keywords and
-  wrappers such as `env` and `xargs`. Nothing is refused in a clone with no
+  wrappers such as `env` and `xargs`. A `gh api` request that `xargs` adds words
+  to is a write; with `-I`, it is a read where the mark stands inside a word, as in
+  `xargs -I{} gh api repos/<owner>/<repo>/pulls/{}`. A `gh auth` or `gh config`
+  command that `xargs` starts is refused, and so is `gh` with no command of its
+  own. Nothing is refused in a clone with no
   `.github/merge-bot.json` at its primary checkout, which has no bot to write
   as. The pattern is a label, which an older build finds in no command.
 - `gh-closed-write` — a `gh` command that writes to a repository that this clone
@@ -248,7 +257,7 @@ Failure semantics:
   write. The repository is read from `--repo`, a `GH_REPO` before the command, a
   GitHub address straight after a `pr`, `issue` or `repo` command, or the path of
   a `gh api` request, in any letter case. A write that names none is refused where
-  this clone has a remote for a closed repository. A review is a write here. The
+  this clone has a remote for a closed repository. The
   bot's `merge-bot gh` and `merge-bot mint-token`, started as its usage shows, are
   read by their `--repo`. A listed read passes, and so does a write to any other
   repository. The pattern is a label, which an older build finds in no command.
@@ -417,7 +426,11 @@ The native activation invokes a **prebuilt** artefact
 serving the Bash, Edit, and Write matchers), not the
 TypeScript source. The PreCompact observer
 (`agent-tools/dist/src/bin/claude-pre-compact-observe-hook.js`) is a second
-prebuilt artefact under the same two freshness points. `dist/` is gitignored,
+prebuilt artefact under the same two freshness points, and the session-title hook
+(`agent-tools/dist/src/bin/claude-session-title-hook.js`) a third. Where the
+session-title hook is not built, `node` exits 1 at each prompt: the wrapper logs it in
+`.claude/logs/hook-errors.log`, and the prompt goes on, since only exit 2 blocks
+one. `dist/` is gitignored,
 so each artefact is materialised by the build, and its freshness is
 guaranteed at two points:
 

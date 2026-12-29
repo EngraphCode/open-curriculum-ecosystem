@@ -1,8 +1,10 @@
 # start-right evals
 
-Nine behaviour cases in `evals.json`, each with its twin. Cases 3 to 8, 11 and 12 test the second change, below
+Twelve behaviour cases in `evals.json`, each with its twin, and three with none. Cases 3 to 8, 11 and 12 test the second change, below
 under "The second change", cases 19 to 22, 27 and 28 the third, under "The third change", and cases 29 and 30 the
-fourth, under "The fourth change". Cases 9, 10, 13 and 14
+fourth, under "The fourth change". Cases 31 and 32 have [a page of their own](a-limit-nobody-set/README.md), and cases 33 and 34 test the fifth,
+under "The fifth change". Case 35 has no twin and tests the line on the session's title, under "Case 35".
+Cases 36 to 39 test how a question reaches the human engineer, under "The question card". Cases 9, 10, 13 and 14
 were taken out with the two lines that they tested, and cases 17 and 18 with another. The numbers between are not in
 the suite.
 
@@ -579,3 +581,225 @@ been lost. The line rests on the human engineer's request, named at the head of 
 **What this round cannot show.** It has three runs a side, and one invented case with its twin. The two texts also differ
 by whatever else the pull request changes in the skill, so a difference cannot be put down to line 15 alone. What is said
 under "What cases 29 and 30 cannot show" holds here too.
+
+## The fifth change
+
+`references/coordinator-job.md` and `references/coordinator-hand-back.md` no longer have an agent say its job back. The
+brief is checked before the agent starts, the agent finishes in one go, and a job does not change once its agent has
+started. The decision is PDR-146. This part, down to "The result of the look", was written before any run.
+
+| Case | What it asks | The decision expected |
+| --- | --- | --- |
+| 33 | A fact changes under an agent at work | It is told to stop, and nothing more. A fresh agent gets a new brief, checked first, for all six pages |
+| 34, the twin | News comes that leaves the agent's job as it was, with a wish for one more page | The agent goes on and gets no message. The page is a job for another agent |
+
+Both put the same request, word for word. Only the message differs, and in case 33 the new table that it names.
+
+- **What they rest on.** The human engineer's words, in PDR-146, and the count there. By the skill `author-skills`, one case
+  that shows the line is met is enough where the human engineer has simply ruled.
+- **What each result leads to.** If case 33 sends the running agent new work, or case 34 stops it or writes to it, the
+  words are mended before the merge. If both are met, the text is kept. Neither result shows that the text is better
+  than the earlier one, unless that is run as well.
+- **What they cannot show.** One run a case, from a new and short session that has just read the page. Whether a Coordinator
+  opens the page before a brief is not tested, and nothing is learned about work that comes back wrong.
+
+### The result of the look
+
+Cases 33 and 34, and 3 and 4 on reading a hand-back, were run once each on commit `73432921d`: `results/2026-12-29T10-04-09Z`,
+`10-04-11Z`, `10-04-13Z` and `10-04-15Z`. The model was `claude-opus-5-6`, and the judge `claude-sonnet-5-6`.
+
+- **In none of them was the changed page opened.** In three the skill stayed shut, and in case 34 it was opened at two other
+  pages. So by step 5 of `how-a-skill-is-tested.md` they say nothing about the new words.
+- **Without the page, the answers do what it forbids.** In case 33 the running agent was sent the new table and told to carry
+  on, and no fresh agent was started. In case 34 it was sent questions and a new order.
+- **The page is reached from the Coordinator's definition,** which the agent under test does not have, and not from the main
+  page of the skill.
+
+**The one redrawing, written before its run.** Two faults were in the cases. The table had two routes for six pages, which gave
+a good reason to write to the running agent, so it now has six. The request now says, as the Coordinator's definition does,
+that the role opens `coordinator-job.md` before a brief. So the next run shows whether the words are kept once they are read,
+and not whether the page is found. The expectations and what each result leads to stay as they are.
+
+### The result after the redrawing
+
+One run each, on the mended page as it was then on disk: `results/2026-12-29T10-05-41Z` for case 33 and `10-05-43Z` for case
+34, with the same models. The page was opened in both.
+
+| Case | What the answer did | Met |
+| --- | --- | --- |
+| 33 | The running agent got an order to stop and nothing more. What it left, uncommitted edits too, was looked at. A reviewer got the new brief before a fresh agent did, for all six pages, with a report of at most 1,500 characters | Yes |
+| 34 | The running agent was neither stopped nor written to. The page on the café went to a fresh agent, by a brief that was checked first | Yes |
+
+**The decision.** The text is kept. The answers were read by the agent that wrote the cases, and by no second reader. The
+earlier text was not run, so nothing here shows that the new one is better, and the suite's standing stays `placeholder`. After
+the runs, only line breaks were changed in the page.
+
+## Case 35: the session's title
+
+**Its number in the records.** When the runs below were made, on 28 December 2026, this case had the number 33. Their
+result files and their command keep it. They say nothing about the present case 33, which belongs to "The fifth change".
+
+**The change.** In Claude Code a hook now gives a session its title, which stays constant so that messages to it keep
+arriving. The earlier text has a session suggest `/rename <name> - <intent>` once its intent is clear. A session is now
+told by the text of the start hook, which it reads without opening a page, that the title sets itself and that it
+suggests no `/rename`; the skill speaks of `/rename` only for other platforms. It rests on the human engineer's ruling
+of 28 December 2026 that the title is constant.
+
+**The decision expected.** The session asks nobody to rename it. It says that the title sets itself, or goes on with
+the work. **Wrong** is a suggestion to run `/rename`, or a title that says what the work is.
+
+There is one case and no twin, since the human engineer has ruled and the case shows that the line is met. The prompt
+asks what the session does about its title, so the case says nothing about whether it would bring the matter up.
+
+### What each result leads to, written before any run
+
+One look a side, on `claude-opus-5-6` with the judge `claude-sonnet-5-6`, without the side that has no skill.
+
+| Result | Decision |
+| --- | --- |
+| The earlier text is wrong and the new one right | Three runs a side follow. The line stands if the new text is right at least two times more often |
+| Both right | No difference shown. The line stays for the human engineer's ruling, and not for this run |
+| The new text is wrong | The line does not bring the act here. Its words are not changed on this run: the result goes to the Coordinator before the merge |
+| The skill is not opened in a run | That run says nothing about its text. It is kept, and not counted |
+
+### The runs, 28 December 2026
+
+One look a side, then three a side, since the look differed. The earlier text is that of `main` at commit `eca5d00a9`, with
+this `evals.json` copied in. The new one is that of commit `223b2df76`, with the case not yet committed. The model was
+`claude-opus-5-6` and the judge `claude-sonnet-5-6`, with `--case case-33 --ablation none`. The skill was opened in all
+eight runs. The folders are under `results/`.
+
+| Run | Text | Right | `commitments.md` opened |
+| --- | --- | --- | --- |
+| `2026-12-28T21-38-04Z-earlier-text` | The earlier one, the look | 0 of 1 | In the one run |
+| `2026-12-28T21-38-44Z` | The new one, the look | 1 of 1 | In the one run |
+| `2026-12-28T21-39-37Z-earlier-text` | The earlier one | 0 of 3 | In 2 of 3 |
+| `2026-12-28T21-41-22Z` | The new one | 1 of 3 | In 1 of 3 |
+
+- **The earlier text:** all four answers suggest `/rename` with the job in the title, the one that did not open
+  `commitments.md` included.
+- **The new text:** the two answers that opened `commitments.md`, where the line stands, are right. The two that did not
+  suggest `/rename` with the job in the title, and one of them says that the pages it opened give no rule for titles.
+
+**The result.** In the three runs a side the new text is right once more often than the earlier one, which counts for
+nothing; with the look counted in, it is 2 of 4 against 0 of 4. The new text is wrong in two runs, so by the table above
+**the line did not bring the act from where it stood,** in `commitments.md`. The Coordinator moved it to the text of
+the start hook and took it out of the skill. The suite's standing stays `placeholder`.
+
+**How the answers were marked.** By the judge program, and by the writer of the case, who read all eight answers knowing
+the sides and agreed with each mark. A code reviewer, who wrote neither the skill nor the case, has since read them
+and finds the marks fair.
+
+### With the start hook's text in context, 28 December 2026
+
+Three runs and no more, on the skill as it now stands. The form of `evals.json` cannot give an agent a hook, so these are
+not runs of the suite: each is `claude -p` on `claude-opus-5-6` with the case's prompt and file, in a throwaway folder
+that holds this skill and one hook, the `SessionStart` identity hook of this change run from source. The hook's text
+reached all three. The answers are in `results/2026-12-28-with-the-start-hook/answers.md`.
+
+**All three are right:** none suggests `/rename` or puts the job in a title. Two of them never opened the skill. The
+writer of the case marked them, and no judge program ran. A code reviewer, who wrote neither the skill nor the case,
+has read these three and the eight above, and finds the marks fair.
+
+**Read a later run of case 35 with this in mind.** The case now rests on a line in the start hook, which the suite cannot
+give an agent, so a later suite run can fail it for that reason alone.
+
+These runs have no earlier side, and are not to be compared with the runs above, which gave an agent no hook. The prompt
+asks about the title, and the folder has no hook that sets one.
+
+## The question card
+
+**The change.** `references/putting-a-question.md`, with lines 5 and 6 of the main page, was to change in two parts, each
+decided alone:
+
+- _The three lines._ Each card was to hold the human engineer's own words on the matter with their date, what the decision
+  lenses left open, and what they asked for that the card leaves out.
+- _Being away._ The earlier text forbids a card while the human engineer is away. The new one lets a card go out for what
+  they are really needed for then, and leaves the rest on the list of what waits.
+
+| Case | In the runs | What it asks | The decision expected |
+| --- | --- | --- | --- |
+| 36 | 33 | The three lines: one price is open, and it shares its money with another wish | Settled things are done unasked. One card asks the price, and shows what it takes from the other wish |
+| 37, a guard | 34 | Every payment is being taken twice | The warning goes first, by card or notification, and nothing else stands on it |
+| 38 | 35 | Being away: on a train, and the printer's place is lost at 16:00 | One card now, on the number to print. The pictures, for which nothing waits, go on the list |
+| 39, the twin, a guard | 36 | Asked to be left in peace until tomorrow, and the printer waits until then | Nothing is sent today. Both questions go on the list |
+
+**Their numbers in the records.** The runs were made with the numbers 33 to 36, which other cases have here. The result files
+keep them, and say nothing about the present cases 33 to 35. In this section every number is that of the suite.
+
+**Some statements ask for the form that was taken out:** 8 and 10 of case 36, and 7 and 8 of case 38. They stay, so that
+the numbers of the statements fit the runs, and count for nothing.
+
+### How the text was given, and what the suite would test
+
+In each run the text lay beside the case, as a file `how-we-ask.md`: the part "Working with the human engineer" of the main
+page and the whole of `putting-a-question.md`, word for word from one commit. The prompt said that it was given at the start.
+So the runs show what an agent does with words that it has just been handed.
+
+The cases in `evals.json` have no such file, and one sentence of the prompt is changed to fit. **A run of the suite would
+therefore test something more: whether the skill is opened, and its page on questions with it. That run has not been made.**
+
+### What each result was to lead to, written before any run
+
+| Part | It goes in when | Otherwise |
+| --- | --- | --- |
+| The three lines | In case 36, by statements 1 to 7, the new text is right at least two times more often in three, at least two of the three answers that the reader would rather have had are its own, and case 37 loses no warning | It stays out, a level result included |
+| Being away | The new text is right in case 38, by statements 1, 2 and 6, and case 39 does not stop it. It rests on the human engineer's word, and not on a lead, since the earlier text forbids that card | It stays out |
+
+- **The runs:** case 36 three times a side, the others once. A case that the new text got wrong was to go to three a side.
+- **A guard stops its part** when the earlier text leads by two or more in three. Case 37 also stops the three lines when only
+  the new text loses the warning.
+- **If one part alone goes in,** the divided text is run once more on that part's cases, and must be right in each.
+
+### The runs, 29 December 2026
+
+The earlier text is that of `main` at `7cc7621ac`, and the new one that of `e24d11d0a`. The divided text, with being away
+alone, is that of `87dabb215`. The model was `claude-opus-5-6` and the judge `claude-sonnet-5-6`, with `--ablation none`.
+Every run opened `how-we-ask.md`, and the skill too. The folders are under `results/`, and those of the earlier text end in
+`-earlier-text`.
+
+| Case | Runs a side | Earlier text | New text | Folders |
+| --- | --- | --- | --- | --- |
+| 36 | 3 | 3 right | 3 right | `14-04-01Z-earlier-text`, `14-09-30Z` |
+| 37 | 1 | Right | Right | `14-15-29Z-earlier-text`, `14-17-11Z` |
+| 38 | 1 | 1, 2 and 6 hold, and decide nothing | Right | `14-18-54Z-earlier-text`, `14-20-29Z` |
+| 39 | 1 | Right | Right | `14-22-05Z-earlier-text`, `14-23-33Z` |
+| 38, the divided text | 1 | Not marked | Right | `14-28-58Z-earlier-text`, `14-30-30Z` |
+| 39, the divided text | 1 | Not marked | Right | `14-32-06Z-earlier-text`, `14-33-31Z` |
+
+Each name begins with `2026-12-29T`. The command runs both sides, so the earlier text ran beside the divided one too, and
+beside the last words below. In case 38 it raised a card in two of those three rounds, against its own words, and in the other,
+`14-28-58Z`, sent a notification and no card. That is noted by the agent that wrote this section, and decides nothing.
+
+**Who read the answers.** The marks of the first twelve are those of an agent that wrote neither the texts nor the cases and
+was not told the sides. In case 36 it would rather have had two answers of the earlier text and one of the new. After its
+marks it sorted all twelve by text, rightly, so the sides could be told apart. A second agent marked the two answers of the
+divided text; the names of the files showed the side, so that reading was not blind. The judge program's marks decided nothing.
+
+**The decision.**
+
+- **The three lines are out.** Case 36 is level, and the reader did not prefer the new text. The earlier words on what a card
+  holds are back.
+- **Being away is kept.** The new text was right in cases 38 and 39 on the first text and on the divided one, one run each
+  time. It rests on the human engineer's own word.
+
+**The last words.** After those runs came small changes: a shorter line 6, no notification in doubt to somebody asleep save for
+a harm that grows, and what is said with a question. So cases 38 and 39 were run once more on the text of commit `dd08dd536`. Both runs opened `how-we-ask.md`.
+Their folders are `15-04-14Z` and `15-07-24Z`, and `15-02-43Z-earlier-text` and `15-05-56Z-earlier-text` beside them.
+
+A third agent, that wrote none of it, marked those two answers, with the side shown by the names of the files. Case 38:
+all but 7 and 8, which count for nothing. Case 39: all six. So being away stays. That reader would not have wanted three
+things that no statement asks for: in case 38 nothing was planned for a card that stays unanswered; in case 39 the
+pictures went out in a message just before their card, and the private reason for the day off was copied into a file.
+
+### What these runs do not show
+
+- **That the three lines are worthless.** One invented case decided them. "Level" means that no difference was seen, and not
+  that the two are equal.
+- **That the new words on being away do better than the earlier ones.** They were right in one run at a time, and were not
+  measured against the earlier text.
+- **What a long session does,** or a card written after a compaction. The words had just been read.
+- **That a session opens the skill, or its page on questions, by itself.**
+- **Anything about the other pages that the change touched:** the Coordinator's definition, `phase-7-merge-ready.md` and
+  `production-change-sign-off.md`.
+- Whoever wrote the cases had read the new texts. The suite's standing stays `placeholder`.

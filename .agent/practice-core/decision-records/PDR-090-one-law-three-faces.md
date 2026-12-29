@@ -73,7 +73,7 @@ domain-specific rule is recalled. An agent who has internalised "friction
 means a projection drifted from its root" recognises the failure shape in a
 domain whose specific rule it has not yet reached for — and applies the same
 upstream cure. The principle is the generalisation; the three rules are its
-instances. Per the metacognition cure-shape (structural, not doc-patch), the
+instances. The cure is structural, and not a patch to one page: the
 generalised diagnostic is recur-proof in a way three separate recalls are not.
 
 **Why this is not a monument.** A unifying PDR that only restated three

@@ -3,7 +3,7 @@ import type { Brief } from './brief.js';
 export const exclusion: Brief = {
   kind: 'exclusion',
   many: 'exclusions',
-  letter: 'X',
+  onRequest: false,
   is: 'An exclusion is one case in which the text says that it, or a part of it, does NOT apply, or that something usually forbidden is allowed.',
   rules: [
     'Say which rule does not apply, in which case, and what holds instead, where the text says so.',

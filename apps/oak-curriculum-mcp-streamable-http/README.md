@@ -15,7 +15,7 @@ It is also the repo's primary MCP Apps exploration surface: one server for
 end-user AI experiences in the assistants teachers already use — the
 [canonical target platforms](../../docs/strategy/stream-mcp-app.md): ChatGPT, Claude,
 Copilot, and Gemini, and others — and one developer tool surface for teams building on
-Oak's openly licenced, fully sequenced and resourced curriculum.
+Oak's openly licensed, fully sequenced and resourced curriculum.
 
 > **Canonical MCP server workspace**. This is the sole MCP server workspace.
 > The legacy stdio workspace was removed per
@@ -58,7 +58,7 @@ Together, tools give the AI autonomous access to curriculum data and
 resources give capable clients pre-loaded context and workflow guidance. The goal is to make Oak's curriculum
 discoverable and usable through AI assistants, developer workflows, and MCP App
 hosts, helping teachers and builders find, understand, adapt, and reuse
-high-quality curriculum resources.
+its resources.
 
 For the architectural rationale behind this primitive mapping, see [ADR-123](../../docs/architecture/architectural-decisions/123-mcp-server-primitives-strategy.md) and [ADR-058](../../docs/architecture/architectural-decisions/058-context-grounding-for-ai-agents.md).
 

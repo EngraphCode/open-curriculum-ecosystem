@@ -24,18 +24,19 @@ Three classes of surface accumulate content that does not belong there:
    `.agent/practice-core/` if it is portable Practice substance.
 3. **Platform-specific entry points** (`CLAUDE.md`, `AGENTS.md`,
    `skills.md`, plus any analogous `.codex/AGENTS.md` or future-platform
-   equivalent) — these MUST contain ONLY a pointer
+   equivalent) — all carry a pointer
    to the canonical agent directive at `.agent/directives/AGENT.md` (or the
-   host's canonical equivalent), plus any named extension licensed by the
-   session-handoff entry-point contract (step 6d). Any other content is
-   **drift**:
+   host's canonical equivalent). `CLAUDE.md` and `AGENTS.md` also carry
+   what every agent needs at every start.
+   Step 6d of session-handoff is the single home of the list of what each
+   one holds. Any other content is **drift**:
    instructions, facts, or preferences that an agent or user added directly
    to the entry point instead of routing them through the canonical
    surfaces. Drift in
    entry points is particularly insidious because platforms consume
    different entry points; a fact that lives only in `AGENTS.md` is
-   invisible to Claude, and vice versa. The rule: **entry points point;
-   they do not carry**.
+   invisible to Claude, and vice versa. The rule: **an entry point carries
+   what step 6d lists, and points to everything else**.
 
 ## Destinations table
 
@@ -123,17 +124,17 @@ For each piece of drift content identified by the calling workflow:
 When sweeping `CLAUDE.md`, `AGENTS.md`, `skills.md`, or any
 analogous platform entry point:
 
-- **Expected shape**: heading + one line referencing
-  `.agent/directives/AGENT.md`, plus any named extension licensed by
-  the session-handoff skill's entry-point contract (step 6d) — the
-  single home for the named-extensions list.
+- **Expected shape**: what step 6d of the session-handoff page lists for
+  that file, the single home of the list. `CLAUDE.md` and `AGENTS.md`
+  carry what every agent needs at every start, a short welcome included,
+  beside the line to `.agent/directives/AGENT.md`.
 - **Any other content is drift**. Apply the methodology above.
 - **Do NOT delete drift content without homing it first** unless it is a
   pure duplicate of canonical content already present in `AGENT.md` or
   another permanent home. The user's standing direction is *find proper
   homes first*.
-- **After homing**, reduce the entry point to its canonical pointer
-  shape. The reduction is the visible signal that the sweep happened.
+- **After homing**, take out the drift, and leave in place all that step 6d
+  lists. The removal is the visible signal that the sweep happened.
 
 ## Deferral-honesty discipline
 

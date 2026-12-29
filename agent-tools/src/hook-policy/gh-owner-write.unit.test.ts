@@ -40,6 +40,35 @@ describe('gh-owner-write — a pr or issue write with no token is refused', () =
   });
 });
 
+describe("gh-owner-write — a review with no token is refused, since a person's review is theirs to give", () => {
+  it.each([
+    'gh pr review 5 --approve',
+    'gh pr review 5 -a',
+    'gh pr review 5 --request-changes --body "see the thread"',
+    'gh pr review 5 --comment --body "looks right"',
+    'gh pr review 5',
+    'gh pr review',
+    'gh pr -R o/r review 5 --approve',
+    "bash -c 'gh pr review 5 --approve'",
+    "bash <<'EOT'\ngh pr review 5 --approve\nEOT",
+    'echo 5 | xargs gh pr review --approve',
+    'echo 5 | xargs -I{} gh pr review {} --approve',
+    'env -u GH_TOKEN gh pr review 5 --approve',
+    'GH_TOKEN="$token" env -u GH_TOKEN gh pr review 5 --approve',
+  ])('%s', (command) => {
+    expect(isRefused(command)).toBe(true);
+  });
+
+  it.each([
+    `${MINT}GH_TOKEN="$token" gh pr review 5 --comment --body x`,
+    'export GH_TOKEN="$token"; gh pr review 5 --comment --body x',
+    'gh pr review --help',
+    'gh pr view 5 --json reviews,reviewDecision',
+  ])('%s, which carries a token or only reads, passes', (command) => {
+    expect(isRefused(command)).toBe(false);
+  });
+});
+
 describe('gh-owner-write — a subcommand the table does not list is refused', () => {
   it.each([
     'gh workflow run ci.yml',
@@ -170,10 +199,8 @@ describe('gh-owner-write — a token survives the reading of the line as text a 
   });
 });
 
-describe('gh-owner-write — a read or a review submission passes', () => {
+describe('gh-owner-write — a read passes', () => {
   it.each([
-    'gh pr review 5 --approve',
-    'gh pr review 5 --comment --body "looks right"',
     'gh pr view 194 --json state,mergeStateStatus',
     'gh pr list --state open',
     'gh pr ls',

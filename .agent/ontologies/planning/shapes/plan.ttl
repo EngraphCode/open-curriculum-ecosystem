@@ -29,20 +29,36 @@ rule:plan-summary a sh:PropertyShape ;
   sh:targetClass plan:Plan ;
   sh:path plan:summary ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
   sh:severity sh:Violation ;
-  sh:message "Under the title, and above the first `##`, stands a paragraph that says what the plan is, to a reader who has nothing else open: the change, why it matters, and how it will be done." .
+  sh:message "Under the title, and above the first `##`, stands a paragraph that says what the plan is, to a reader who has nothing else open. In a vision: what the repository holds, and whom it is for. The vision itself stands under `## The vision`. In any other plan: the change, and how it will be done. Why it matters stands under `## Why`." .
 
-rule:plan-why a sh:NodeShape ;
+rule:plan-why a sh:PropertyShape ;
+  dcterms:identifier "01a2b83a-2797-770a-8dfa-7356ce8d7305" ;
+  rdfs:comment "Reads the text under `## Why` of a delivery plan, a work plan or a job card. Each other level lasts longer, and has a rule of its own that asks for it in other words." ;
+  sh:targetClass plan:DeliveryPlan , plan:WorkPlan , plan:JobCard ;
+  sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:severity sh:Violation ;
+  sh:message "Under `## Why`, write why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done." .
+
+rule:plan-impact a sh:PropertyShape ;
+  dcterms:identifier "01a2b83a-2797-7d0d-837a-07a39fa37dc8" ;
+  rdfs:comment "Reads the text under `## Impact`." ;
+  sh:targetClass plan:Plan ;
+  sh:path plan:impact ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:severity sh:Violation ;
+  sh:message "Under `## Impact`, write what changes for people, or in the world, once those who gain can do what their `Value` says." .
+
+rule:plan-why-dropped a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa54-7cb5-a9a0-9935a5370168" ;
-  rdfs:comment "Compares the state of the plan with whether it has `why`." ;
+  rdfs:comment "Compares the state of the plan with whether it has `why_dropped`." ;
   sh:targetClass plan:Plan ;
   sh:or (
     [ sh:property
       [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ,
-      [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ]
-    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ; sh:property [ sh:path plan:why ; sh:maxCount 0 ] ]
+      [ sh:path plan:whyDropped ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ]
+    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ; sh:property [ sh:path plan:whyDropped ; sh:maxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "A plan with `state: stopped` or `state: retired` has exactly one `why`, and any other plan has none." .
+  sh:message "A plan with `state: stopped` or `state: retired` has exactly one `why_dropped`, and any other plan has none." .
 
 rule:plan-reconsider-when a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa54-7016-af4f-b1a7ec9b426d" ;

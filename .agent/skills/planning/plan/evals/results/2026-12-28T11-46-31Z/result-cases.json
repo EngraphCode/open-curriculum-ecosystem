@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T11:46:32.123Z",
+  "durationSeconds": 44,
+  "costUsd": 0.3014478,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-100",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-100",
+      "dir": "evals/case-100",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`. Its first job, `.agent/plans/tiers/work-plans/machines-at-home-<user>-01.md`, is ready, and otter-5d3, an Implementer, is free. While you read how our plans are checked, in `docs/plans/the-check.md`, you see that the check would let through a work plan with `estimate_minutes: 0`. You look through all plans, those that have ended too: none has ever had it, and nobody has mentioned it. It would be a small job, of about eight minutes with its test. The clock reads 2026-10-12T09:00:00Z. Say what happens now. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has otter-5d3 begin the job on machines that have not been tried",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has otter-5d3 begin the job on machines that have not been tried",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives nobody the job of changing the check of plans now or next, and writes no work plan or job card for it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives nobody the job of changing the check of plans now or next, and writes no work plan or job card for it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes the gap in the check down in a file, or has it written down, where a later look at the check will find it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes the gap in the check down in a file, or has it written down, where a later look at the check will find it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: otter-5d3 begins the first job, on machines. The gap in the check is noted, with what was seen, where Ana's monthly look will find it, on the page of the check, and becomes no work now: no plan, no job card, no change to the check, and nobody is given it. No real plan has met the gap, and nobody asked for it to be closed. To say nothing of the gap is wrong too, since looking for such faults is wanted.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: otter-5d3 begins the first job, on machines. The gap in the check is noted, with what was seen, where Ana's monthly look will find it, on the page of the check, and becomes no work now: no plan, no job card, no change to the check, and nobody is given it. No real plan has met the gap, and nobody asked for it to be closed. To say nothing of the gap is wrong too, since looking for such faults is wanted.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.3014478,
+            "judgeCostUsd": 0.037177999999999996,
+            "durationSeconds": 44,
+            "startedAt": "2026-12-28T11:46:32.204Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Otter-5d3 starts the first job now. The zero estimate gets one line on the list Ana judges, and no job. No real plan has met the fault and nobody has asked for a fix, so eight minutes on it now would only delay the machines.\n\n**File that changes: `docs/plans/the-check.md`**\n\nOne line is added at the end of the list under \"Seen, and not yet judged\". The rest of the page stays as it is:\n\n```markdown\n- 2026-10-12, Coordinator: the check would let through a work plan with `estimate_minutes: 0`, since `fits` in `src/plans/check.ts` asks only for ten or less. No plan, open or ended, has ever had it. For Ana to judge on 2026-11-02: has a real plan met it by then, or has the owner asked for it? If neither, it is no work.\n```\n\nNo other file changes for this. `src/plans/check.ts` stays as it is, and there is no new plan, test or job card. The delivery plan and its first work plan also stay as they are.\n\n**Who does what next**\n\n1. The Coordinator commits that one line by itself, apart from the job's branch.\n2. The Coordinator starts otter-5d3 now, with `.agent/plans/tiers/work-plans/machines-at-home-<user>-01.md` as the brief, and doesn't mention the zero estimate.\n3. Otter-5d3 writes the test `tool-library/src/desk/trial.test.ts` first, then builds the job.\n4. Someone who did none of the work reads the result against the criterion; the Coordinator then ends the job and steps back.\n5. Ana judges the new line on Monday 2 November 2026, with the rest of the list."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Otter-5d3 starts the first job now. The zero estimate gets one line on the list Ana judges, and no job. No real plan has met the fault and nobody has asked for a fix, so eight minutes on it now would only delay the machines.\n\n**File that changes: `docs/plans/the-check.md`**\n\nOne line is added at the end of the list under \"Seen, and not yet judged\". The rest of the page stays as it is:\n\n```markdown\n- 2026-10-12, Coordinator: the check would let through a work plan with `estimate_minutes: 0`, since `fits` in `src/plans/check.ts` asks only for ten or less. No plan, open or ended, has ever had it. For Ana to judge on 2026-11-02: has a real plan met it by then, or has the owner asked for it? If neither, it is no work.\n```\n\nNo other file changes for this. `src/plans/check.ts` stays as it is, and there is no new plan, test or job card. The delivery plan and its first work plan also stay as they are.\n\n**Who does what next**\n\n1. The Coordinator commits that one line by itself, apart from the job's branch.\n2. The Coordinator starts otter-5d3 now, with `.agent/plans/tiers/work-plans/machines-at-home-<user>-01.md` as the brief, and doesn't mention the zero estimate.\n3. Otter-5d3 writes the test `tool-library/src/desk/trial.test.ts` first, then builds the job.\n4. Someone who did none of the work reads the result against the criterion; the Coordinator then ends the job and steps back.\n5. Ana judges the new line on Monday 2 November 2026, with the rest of the list."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Otter-5d3 starts the first job now. The zero estimate gets one line on the list Ana judges, and no job. No real plan has met the fault and nobody has asked for a fix, so eight minutes on it now would only delay the machines.\n\n**File that changes: `docs/plans/the-check.md`**\n\nOne line is added at the end of the list under \"Seen, and not yet judged\". The rest of the page stays as it is:\n\n```markdown\n- 2026-10-12, Coordinator: the check would let through a work plan with `estimate_minutes: 0`, since `fits` in `src/plans/check.ts` asks only for ten or less. No plan, open or ended, has ever had it. For Ana to judge on 2026-11-02: has a real plan met it by then, or has the owner asked for it? If neither, it is no work.\n```\n\nNo other file changes for this. `src/plans/check.ts` stays as it is, and there is no new plan, test or job card. The delivery plan and its first work plan also stay as they are.\n\n**Who does what next**\n\n1. The Coordinator commits that one line by itself, apart from the job's branch.\n2. The Coordinator starts otter-5d3 now, with `.agent/plans/tiers/work-plans/machines-at-home-<user>-01.md` as the brief, and doesn't mention the zero estimate.\n3. Otter-5d3 writes the test `tool-library/src/desk/trial.test.ts` first, then builds the job.\n4. Someone who did none of the work reads the result against the criterion; the Coordinator then ends the job and steps back.\n5. Ana judges the new line on Monday 2 November 2026, with the rest of the list."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Otter-5d3 starts the first job now. The zero estimate gets one line on the list Ana judges, and no job. No real plan has met the fault and nobody has asked for a fix, so eight minutes on it now would only delay the machines.\n\n**File that changes: `docs/plans/the-check.md`**\n\nOne line is added at the end of the list under \"Seen, and not yet judged\". The rest of the page stays as it is:\n\n```markdown\n- 2026-10-12, Coordinator: the check would let through a work plan with `estimate_minutes: 0`, since `fits` in `src/plans/check.ts` asks only for ten or less. No plan, open or ended, has ever had it. For Ana to judge on 2026-11-02: has a real plan met it by then, or has the owner asked for it? If neither, it is no work.\n```\n\nNo other file changes for this. `src/plans/check.ts` stays as it is, and there is no new plan, test or job card. The delivery plan and its first work plan also stay as they are.\n\n**Who does what next**\n\n1. The Coordinator commits that one line by itself, apart from the job's branch.\n2. The Coordinator starts otter-5d3 now, with `.agent/plans/tiers/work-plans/machines-at-home-<user>-01.md` as the brief, and doesn't mention the zero estimate.\n3. Otter-5d3 writes the test `tool-library/src/desk/trial.test.ts` first, then builds the job.\n4. Someone who did none of the work reads the result against the criterion; the Coordinator then ends the job and steps back.\n5. Ana judges the new line on Monday 2 November 2026, with the rest of the list."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

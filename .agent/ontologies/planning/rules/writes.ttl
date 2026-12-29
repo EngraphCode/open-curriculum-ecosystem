@@ -19,7 +19,7 @@ rule:card-writes-within a plan:Rule ;
 
 rule:cards-write-apart a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6e-7803-afd7-62814536d56f" ;
-  rdfs:comment "Compares the files that every two job cards of one work plan change." ;
+  rdfs:comment "Compares the places that every two job cards of one work plan change. A path that is wrong is passed over, since `path-form` tells of it." ;
   sh:severity sh:Violation .
 
 rule:one-relation-each a plan:Rule ;

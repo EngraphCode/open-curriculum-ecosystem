@@ -59,7 +59,7 @@ mechanical, where a script is the honest instrument.
 
 The smoother a large mechanical rewrite arrives, the harder the look: the
 fifty-site regex "clean refactor" was the warning, not the confirmation
-(metacognition §Fluency). A transform that cannot be made all-or-nothing is
+([`fluency-is-a-failure-vector`](fluency-is-a-failure-vector.md)). A transform that cannot be made all-or-nothing is
 too big for one script; split it at a seam where each part can be.
 
 ## Related

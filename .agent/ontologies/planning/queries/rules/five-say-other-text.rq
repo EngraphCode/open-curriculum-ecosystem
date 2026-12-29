@@ -1,0 +1,32 @@
+# Compares what a plan says beside the five with its why, its impact, and each part of an entry under `## Who gains`: the title, the paragraph under it, the text and the proofs of each criterion, and the text under `## The vision`, `## Outcome`, `## Intent` or `## Job`.
+# Only letters and digits count, and a capital is the same as a small letter. It is a comparison of whole texts, so two that share a fact pass.
+# The words "Our own reading:" that open a text are left out.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a ?level .
+  ?level rdfs:subClassOf plan:Plan .
+  VALUES (?beside ?place ?tells) {
+    (plan:theVision "`The vision`" "what the repository is for")
+    (plan:outcome "`Outcome`" "the one thing that the plan bets on")
+    (plan:intent "`Intent`" "what will be there when the delivery is done")
+    (plan:job "`Job`" "what is to be done")
+    (plan:title "the title" "what the plan is called")
+    (plan:summary "the paragraph under the title" "what the plan is, for a reader who has nothing else open")
+    (plan:text "the `text` of a criterion" "what is true once the plan is complete")
+    (plan:shows "the `shows` of a proof" "what will be seen if the criterion is met")
+  }
+  { ?subject ?beside ?other }
+  UNION { ?subject plan:hasCriterion ?criterion . ?criterion ?beside ?other }
+  UNION { ?subject plan:hasCriterion/plan:hasProof ?proof . ?proof ?beside ?other }
+  { ?subject plan:why ?text . BIND(plan:why AS ?part) }
+  UNION { ?subject plan:impact ?text . BIND(plan:impact AS ?part) }
+  UNION { ?subject plan:hasGain ?gain . ?gain ?part ?text . ?part rdfs:domain plan:Gain }
+  ?part rdfs:label ?name .
+  FILTER(LCASE(REPLACE(REPLACE(STR(?text), "^[^\\p{L}\\p{N}]*our own reading[^\\p{L}\\p{N}]*", "", "i"), "[^\\p{L}\\p{N}]+", "")) = LCASE(REPLACE(STR(?other), "[^\\p{L}\\p{N}]+", "")))
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`", ?name, "` says the same as ", ?place, ". There stands ", ?tells, ", and that is not what `", ?name, "` is for. Say in `", ?name, "` what it alone answers.") AS ?message)
+}

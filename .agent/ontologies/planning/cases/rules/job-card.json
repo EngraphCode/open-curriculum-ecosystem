@@ -3,7 +3,7 @@
     "a line of the guide is put back by one job card": [
       {
         "write": "example/job-cards/ladder-line.md",
-        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
       }
     ]
   },
@@ -692,7 +692,7 @@
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
-              "from": "## Who gains\n\n- The one who writes the list holds each tool once.\n",
+              "from": "## Who gains\n\n- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n",
               "to": ""
             }
           ]
@@ -704,7 +704,7 @@
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
-              "from": "## Who gains\n\n- The one who writes the list holds each tool once.\n",
+              "from": "## Who gains\n\n- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n",
               "to": "## Who gains\n\n"
             }
           ]
@@ -716,8 +716,35 @@
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
-              "from": "## Who gains\n\n- The one who writes the list holds each tool once.\n",
+              "from": "## Who gains\n\n- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n",
               "to": "## Who gains\n\n<!-- to be written -->\n\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n",
+              "to": "- The one who writes the list holds each tool once.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> plan:whoGains \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
             }
           ]
         }
@@ -726,8 +753,15 @@
         [
           {
             "in": "example/job-cards/which-names.md",
-            "from": "- The one who writes",
-            "to": "- Whoever writes"
+            "from": "- **The one who writes the list**\n",
+            "to": "- **Whoever comes**\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n",
+            "to": "- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n"
           }
         ]
       ]

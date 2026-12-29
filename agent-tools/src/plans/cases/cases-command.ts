@@ -10,7 +10,6 @@ import path from 'node:path';
 import { err, mapErr, ok, type Result } from '@oaknational/result';
 import type { z } from 'zod';
 
-import { parseFlags } from '../../core/parse-flags.js';
 import { readAnswerQueries } from '../answer-queries.js';
 import {
   couldNotRun,
@@ -35,8 +34,16 @@ import {
 import { casesUsage } from './cases-usage.js';
 import type { Choice, PlacedCases } from './choose-cases.js';
 import type { Ground } from './lay-case.js';
+import { readAsked } from './read-asked.js';
 import { runCases, type AllCases } from './run-cases.js';
-import { joinShares, runHere, type CasesRun, type RunShares, type Share } from './share-cases.js';
+import {
+  inOrderSaid,
+  joinShares,
+  runHere,
+  type CasesRun,
+  type RunShares,
+  type Share,
+} from './share-cases.js';
 import { withBlocks } from './shared-blocks.js';
 
 /** Where the cases are, from the repository's root. */
@@ -191,21 +198,21 @@ export async function runShare(
 async function checkCases(
   { cwd, fileSystem }: CommandInput,
   choice: Choice,
+  share: Share,
   runShares: RunShares,
 ): Promise<CommandResult> {
   const run = joinShares(
-    await runShares(choice, async (asked, share) => runShare({ cwd, fileSystem }, asked, share)),
+    await runShares(choice, share, async (asked, part) =>
+      runShare({ cwd, fileSystem }, asked, part),
+    ),
+    share,
   );
   if (!run.ok) {
     return couldNotRun(run.error);
   }
-  const { sets, rules, wrong } = run.value;
+  const { wrong } = run.value;
   return wrong.length === 0
-    ? {
-        exitCode: 0,
-        output: [`cases: OK (${String(rules)} rules, ${String(sets)} sets of plans).`],
-        errors: [],
-      }
+    ? { exitCode: 0, output: [inOrderSaid(run.value, share)], errors: [] }
     : { exitCode: 1, output: [], errors: wrong.map(onOneLine) };
 }
 
@@ -218,22 +225,15 @@ export async function runCasesCommand(
   input: CommandInput,
   runShares: RunShares = runHere,
 ): Promise<CommandResult> {
-  const flags = parseFlags({
-    args: [...input.argv],
-    options: {
-      rule: { type: 'string', multiple: true },
-      family: { type: 'string', multiple: true },
-      help: { type: 'boolean' },
-    },
-  });
-  if (!flags.ok) {
-    return wronglyCalled(flags.error.message, USAGE);
+  const asked = readAsked(input.argv);
+  if (!asked.ok) {
+    return wronglyCalled(asked.error, USAGE);
   }
-  if (flags.value.help === true) {
+  if (asked.value.help) {
     return { exitCode: 0, output: [USAGE], errors: [] };
   }
-  const { rule: rules = [], family: families = [] } = flags.value;
-  const cases = await checkCases(input, { rules, families }, runShares);
+  const { choice, share } = asked.value;
+  const cases = await checkCases(input, choice, share, runShares);
   if (cases.exitCode === 2) {
     return cases;
   }

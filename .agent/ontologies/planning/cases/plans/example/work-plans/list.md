@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-000000000025
-version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2
+version: 01a2b929-0c4e-76d4-846b-598d11b180e8
 type: WorkPlan
 title: List the tools
 state: open
@@ -39,10 +39,21 @@ criteria:
 
 The shelf is no use unread. A clear page saves a question. It is made from the list of tools.
 
+## Why
+
+Nobody can say which tools the library has.
+
 ## Job
 
 Write the page from the list of tools, by name.
 
 ## Who gains
 
-- A household can read what is on the shelf.
+- **A household that plans a repair**
+  - **When:** They choose at home what to borrow.
+  - **Value:** Read which tools are there.
+  - **Happened:** Three asked last week for a tool that is not there.
+
+## Impact
+
+Fewer walks end with empty hands.

@@ -19,8 +19,8 @@ plus claim adoption; an at-rest lane hands over tracked-surfaces-only
 with no claim to adopt.
 
 **Context readings never stop a seat** (PDR-063 §Context readings
-never stop a seat, which governs; the owner's word to every seat,
-2026-09-25). A seat works through every threshold with its records
+never stop a seat, which governs; the owner's word to every seat, 2026-09-25).
+A seat works through every threshold with its records
 current. An owner-called compaction gets the drill and resumes on the
 owner's word; a platform compaction gets no drill, and the seat
 re-arms and carries on. PDR-052's floor defers only directive-file
@@ -47,9 +47,9 @@ SKILL names the protocol shape and points at it):
    made_, _decisions deferred_. The record is a first-class artefact,
    content-addressed by `claim_id`, retained until the claim closes. The
    directory is gitignored, so the file stays on the machine
-   that wrote it: a Coordinator absorbing a closeout has the record's text put on
-   the thread record beside its boundary entry (done for three seats'
-   handoffs, 2026-09-29; one instance).
+   that wrote it, and a successor elsewhere cannot read it: a Coordinator
+   absorbing a closeout has the record's text put on the thread record beside
+   its boundary entry (one instance).
 3. **Extend the active claim** by setting the optional
    `handoff_record_path` field on the active-claims entry pointing at
    the new handoff record. No other schema field changes; existing
@@ -75,6 +75,8 @@ those use the two-moments shape below.
 
 ## Coordinator Handoff (Two Moments)
 
+First open [the page on the seat](coordinator-seat.md): the readiness check comes before Moment 2.
+
 Coordinator role transitions have two distinct moments per
 [PDR-064](../../../practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md);
 conflating them creates a coordinator-less window the team cannot
@@ -95,7 +97,7 @@ always broadcast, so that there is something to find (PDR-064, the 2026-12-22 am
 started with (tested on 2.1.356). So finish the reviews of the handover, merge what they change,
 bring the primary checkout up to date and build it, and only then have the successor started. A
 standby seat already open when its role's definition changes is replaced by a new session (one
-instance, 2026-12-22).
+instance).
 
 **Moment 1 — Pre-positioning (information transfer only).** The
 outgoing coordinator broadcasts a `narrative` event with the
@@ -126,8 +128,8 @@ owner- or team-designated at pickup — never silently assumed.
 wakeup, or persistent monitor owned by the outgoing coordinator
 **continues to run through Moment 1**, **ends at Moment 2**, and
 **never goes dark between them** within the same role-authority
-window. Cancelling the cadence at Moment 1 is the proximate cause of
-the coordinator-less window this rule structurally cures. One
+window. Do not cancel the cadence at Moment 1: that opens a window in
+which nobody coordinates and nobody can tell. One
 carve-out (PDR-064's forced exception — its authority-invariant
 bullet): session-scoped cadence
 surfaces cannot outlive an authorised forced retirement — the Step 5
@@ -165,7 +167,6 @@ owner's call) → Moment 1 → Step 5; the incoming coordinator supplies
 Moment 2 at pickup — the claimless path never bypasses the owner's
 call.
 
-The Coordinator's snapshot is a record, never a roster: Forge herds Vapor found that it named past
-seats whose closeout the live comms showed, so the live
-roster is read from the comms stream and the claims registry (the seat's reading of 2026-09-24,
-event 9abff88d).
+The Coordinator's snapshot is a record, never a roster: it can still name seats that have since
+closed. So the live roster is read from the comms stream and the claims registry (one seat's
+reading, from one instance).

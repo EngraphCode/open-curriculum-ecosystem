@@ -2,10 +2,14 @@ import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { runSpawnCli, type SpawnCliInput } from './cli.js';
-import type { CreateSpawnWorktreeOptions, SpawnedWorktree } from './create.js';
+import {
+  createSpawnWorktree,
+  type CreateSpawnWorktreeOptions,
+  type SpawnedWorktree,
+  type SpawnGitRunner,
+} from './create.js';
 
 const HOME = '/workspace/oak-open-curriculum-ecosystem';
-const PR_URL = 'https://github.com/oaknational/oak-open-curriculum-ecosystem/pull/999';
 
 function capture(): {
   readonly out: { write: (s: string) => boolean };
@@ -47,7 +51,6 @@ function baseInput(overrides: Partial<SpawnCliInput> = {}): SpawnCliInput {
     resolveHome: () => ok(HOME),
     createWorktree: () => ok(STUB_WORKTREE),
     build: () => ok(undefined),
-    openPr: () => ok(PR_URL),
     ...overrides,
   };
 }
@@ -91,7 +94,7 @@ describe('runSpawnCli', () => {
     expect(received).toMatchObject({ slug: 'fix-thing', type: 'fix', base: 'origin/release' });
   });
 
-  it('reports the created worktree path, branch, base, minted session, and the draft PR URL on stdout', () => {
+  it('reports the created worktree path, branch and base on stdout', () => {
     const cap = capture();
     const exitCode = runSpawnCli({ ...baseInput(), stdout: cap.out, stderr: cap.err });
 
@@ -100,49 +103,43 @@ describe('runSpawnCli', () => {
     expect(text).toContain('/workspace/oak-spawn-flow');
     expect(text).toContain('feat/spawn-flow');
     expect(text).toContain('origin/main');
-    expect(text).toContain('draft PR');
-    expect(text).toContain(PR_URL);
   });
 
-  it('opens a draft PR at spawn-end on a fresh (no-commit) branch, passing the worktree, branch, base, and slug', () => {
-    // The outcome 1C delivers: after create + build, a draft PR exists for the
-    // freshly-spawned lane. The empty-commit mechanism
-    // lives in openDraftPr; here we pin that the CLI invokes it on a fresh spawn
-    // with the lane's coordinates and surfaces the resulting PR.
-    let received: { worktreePath: string; branch: string; base: string; slug: string } | undefined;
+  it('leaves a fresh lane with a built worktree and nothing committed or pushed', () => {
+    const gitCalls: string[] = [];
+    const runGit: SpawnGitRunner = (args) => {
+      gitCalls.push(args.join(' '));
+      return ok('');
+    };
+    let builtPath: string | undefined;
     const cap = capture();
     const exitCode = runSpawnCli({
-      ...baseInput({ args: ['--slug', 'spawn-flow', '--base', 'origin/main'] }),
-      openPr: (opts) => {
-        received = opts;
-        return ok(PR_URL);
+      ...baseInput(),
+      createWorktree: (opts) => createSpawnWorktree({ ...opts, runGit }),
+      build: (opts) => {
+        builtPath = opts.worktreePath;
+        return ok(undefined);
       },
       stdout: cap.out,
       stderr: cap.err,
     });
 
     expect(exitCode).toBe(0);
-    expect(received).toEqual({
-      worktreePath: '/workspace/oak-spawn-flow',
-      branch: 'feat/spawn-flow',
-      base: 'origin/main',
-      slug: 'spawn-flow',
-    });
-    expect(cap.text()).toContain(PR_URL);
+    expect(builtPath).toContain('oak-spawn-flow');
+    expect(gitCalls).toContainEqual(expect.stringMatching(/^worktree add /u));
+    expect(gitCalls).not.toContainEqual(expect.stringMatching(/^commit\b/u));
+    expect(gitCalls).not.toContainEqual(expect.stringMatching(/^push\b/u));
+    expect(cap.text()).not.toMatch(/draft/iu);
   });
 
-  it('normalises --base and --slug at the parse boundary so openDraftPr never receives untrimmed whitespace', () => {
-    // Bugbot finding: createSpawnWorktree trims --base for `git worktree add`, but the
-    // raw parsed base reached openDraftPr, so baseBranchOf / `gh pr create --base` could
-    // see a trailing space and fail or target the wrong base. Trimming once at the parse
-    // boundary keeps the value consistent across both consumers (create + open-pr).
-    let received: { worktreePath: string; branch: string; base: string; slug: string } | undefined;
+  it('normalises --base and --slug at the parse boundary so the creator never receives untrimmed whitespace', () => {
+    let received: CreateSpawnWorktreeOptions | undefined;
     const cap = capture();
     const exitCode = runSpawnCli({
       ...baseInput({ args: ['--slug', 'spawn-flow ', '--base', 'origin/main '] }),
-      openPr: (opts) => {
+      createWorktree: (opts) => {
         received = opts;
-        return ok(PR_URL);
+        return ok(STUB_WORKTREE);
       },
       stdout: cap.out,
       stderr: cap.err,
@@ -153,31 +150,12 @@ describe('runSpawnCli', () => {
     expect(received?.slug).toBe('spawn-flow');
   });
 
-  it('exits non-zero with the error on stderr when opening the draft PR fails', () => {
-    const cap = capture();
-    const exitCode = runSpawnCli({
-      ...baseInput(),
-      openPr: () =>
-        err(new Error("spawn: failed to open the draft PR for 'feat/spawn-flow'. boom")),
-      stdout: cap.out,
-      stderr: cap.err,
-    });
-
-    expect(exitCode).toBe(2);
-    expect(cap.errText()).toMatch(/draft PR/u);
-  });
-
-  it('reports a resumed worktree honestly and does NOT re-open a PR (no double marker commit / PR collision)', () => {
-    let openPrCalled = false;
+  it('reports a resumed worktree honestly, not as a fresh creation', () => {
     const cap = capture();
     const exitCode = runSpawnCli({
       ...baseInput(),
       // A retry after a prior build failure: the creator resumed the existing worktree.
       createWorktree: () => ok({ ...STUB_WORKTREE, resumed: true }),
-      openPr: () => {
-        openPrCalled = true;
-        return ok(PR_URL);
-      },
       stdout: cap.out,
       stderr: cap.err,
     });
@@ -189,9 +167,6 @@ describe('runSpawnCli', () => {
     // The dishonest fresh-creation claim must NOT appear on a resume.
     expect(text).not.toContain('Created worktree');
     expect(text).not.toContain('(from ');
-    // A resume is a build-retry: it must NOT re-open the PR, and prints no PR line.
-    expect(openPrCalled).toBe(false);
-    expect(text).not.toContain('draft PR');
     // A resumed seat is still launchable — the launch command is emitted on resume too (1E).
     expect(text).toContain("cd '/workspace/oak-spawn-flow' && claude");
   });

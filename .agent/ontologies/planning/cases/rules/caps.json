@@ -6,7 +6,7 @@
       },
       {
         "write": "another/planning-vision.md",
-        "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+        "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
       },
       {
         "listOf": "example",
@@ -26,82 +26,99 @@
     "the strategic plan is agreed again": [
       {
         "in": "example/strategic-plans/first-loans.md",
-        "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n",
+        "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
         "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
       }
     ],
     "the first repair is live": [
       {
         "write": "example/delivery-plans/mend-1.md",
-        "text": "---\nid: d0000001-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the first tool\nstate: live\nkind: bug fix\nrestores:\n  - id: d0000001-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000001-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000001-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000001-0000-7000-8000-000000000017\n      plan: d0000001-0000-7000-8000-000000000018\n  - id: d0000001-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000001-0000-7000-8000-00000000001a\n      stopping_criterion: d0000001-0000-7000-8000-000000000015\n  - id: d0000001-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000001-0000-7000-8000-00000000001d\n      pull_request: d0000001-0000-7000-8000-00000000001e\nstages:\n  - id: d0000001-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000001-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000001-0000-7000-8000-000000000023\n            plan: d0000001-0000-7000-8000-000000000018\n---\n\n# Mend the first tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- A household can see what may be borrowed.\n"
+        "text": "---\nid: d0000001-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the first tool\nstate: live\nkind: bug fix\nrestores:\n  - id: d0000001-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000001-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000001-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000001-0000-7000-8000-000000000017\n      plan: d0000001-0000-7000-8000-000000000018\n  - id: d0000001-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000001-0000-7000-8000-00000000001a\n      stopping_criterion: d0000001-0000-7000-8000-000000000015\n  - id: d0000001-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000001-0000-7000-8000-00000000001d\n      pull_request: d0000001-0000-7000-8000-00000000001e\nstages:\n  - id: d0000001-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000001-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000001-0000-7000-8000-000000000023\n            plan: d0000001-0000-7000-8000-000000000018\n---\n\n# Mend the first tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
       },
       {
         "write": "example/work-plans/mend-1.md",
-        "text": "---\nid: d0000001-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the first tool, the job\nstate: open\nkind: bug fix\nserves:\n  - id: d0000001-0000-7000-8000-000000000030\n    plan: d0000001-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-1.md\ndecisions:\n  - id: d0000001-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000001-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000001-0000-7000-8000-000000000035\n    path: example/shelf/mend-1.md\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the first tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- A household can read what is on the shelf.\n"
+        "text": "---\nid: d0000001-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the first tool, the job\nstate: open\nkind: bug fix\nserves:\n  - id: d0000001-0000-7000-8000-000000000030\n    plan: d0000001-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-1.md\ndecisions:\n  - id: d0000001-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000001-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000001-0000-7000-8000-000000000035\n    path: example/shelf/mend-1.md\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the first tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
       }
     ],
     "the second repair is live": [
       {
         "write": "example/delivery-plans/mend-2.md",
-        "text": "---\nid: d0000002-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the second tool\nstate: live\nkind: bug fix\nrestores:\n  - id: d0000002-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000002-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000002-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000002-0000-7000-8000-000000000017\n      plan: d0000002-0000-7000-8000-000000000018\n  - id: d0000002-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000002-0000-7000-8000-00000000001a\n      stopping_criterion: d0000002-0000-7000-8000-000000000015\n  - id: d0000002-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000002-0000-7000-8000-00000000001d\n      pull_request: d0000002-0000-7000-8000-00000000001e\nstages:\n  - id: d0000002-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000002-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000002-0000-7000-8000-000000000023\n            plan: d0000002-0000-7000-8000-000000000018\n---\n\n# Mend the second tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- A household can see what may be borrowed.\n"
+        "text": "---\nid: d0000002-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the second tool\nstate: live\nkind: bug fix\nrestores:\n  - id: d0000002-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000002-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000002-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000002-0000-7000-8000-000000000017\n      plan: d0000002-0000-7000-8000-000000000018\n  - id: d0000002-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000002-0000-7000-8000-00000000001a\n      stopping_criterion: d0000002-0000-7000-8000-000000000015\n  - id: d0000002-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000002-0000-7000-8000-00000000001d\n      pull_request: d0000002-0000-7000-8000-00000000001e\nstages:\n  - id: d0000002-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000002-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000002-0000-7000-8000-000000000023\n            plan: d0000002-0000-7000-8000-000000000018\n---\n\n# Mend the second tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
       },
       {
         "write": "example/work-plans/mend-2.md",
-        "text": "---\nid: d0000002-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the second tool, the job\nstate: open\nkind: bug fix\nserves:\n  - id: d0000002-0000-7000-8000-000000000030\n    plan: d0000002-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-2.md\ndecisions:\n  - id: d0000002-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000002-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000002-0000-7000-8000-000000000035\n    path: example/shelf/mend-2.md\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the second tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- A household can read what is on the shelf.\n"
+        "text": "---\nid: d0000002-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the second tool, the job\nstate: open\nkind: bug fix\nserves:\n  - id: d0000002-0000-7000-8000-000000000030\n    plan: d0000002-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-2.md\ndecisions:\n  - id: d0000002-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000002-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000002-0000-7000-8000-000000000035\n    path: example/shelf/mend-2.md\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the second tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
       }
     ],
     "the third repair is live": [
       {
         "write": "example/delivery-plans/mend-3.md",
-        "text": "---\nid: d0000003-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the third tool\nstate: live\nkind: bug fix\nrestores:\n  - id: d0000003-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000003-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000003-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000003-0000-7000-8000-000000000017\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000003-0000-7000-8000-00000000001a\n      stopping_criterion: d0000003-0000-7000-8000-000000000015\n  - id: d0000003-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000003-0000-7000-8000-00000000001d\n      pull_request: d0000003-0000-7000-8000-00000000001e\nstages:\n  - id: d0000003-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000003-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000003-0000-7000-8000-000000000023\n            plan: d0000003-0000-7000-8000-000000000018\n---\n\n# Mend the third tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- A household can see what may be borrowed.\n"
+        "text": "---\nid: d0000003-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the third tool\nstate: live\nkind: bug fix\nrestores:\n  - id: d0000003-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000003-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000003-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000003-0000-7000-8000-000000000017\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000003-0000-7000-8000-00000000001a\n      stopping_criterion: d0000003-0000-7000-8000-000000000015\n  - id: d0000003-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000003-0000-7000-8000-00000000001d\n      pull_request: d0000003-0000-7000-8000-00000000001e\nstages:\n  - id: d0000003-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000003-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000003-0000-7000-8000-000000000023\n            plan: d0000003-0000-7000-8000-000000000018\n---\n\n# Mend the third tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
       },
       {
         "write": "example/work-plans/mend-3.md",
-        "text": "---\nid: d0000003-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the third tool, the job\nstate: open\nkind: bug fix\nserves:\n  - id: d0000003-0000-7000-8000-000000000030\n    plan: d0000003-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-3.md\ndecisions:\n  - id: d0000003-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000003-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000003-0000-7000-8000-000000000035\n    path: example/shelf/mend-3.md\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the third tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- A household can read what is on the shelf.\n"
+        "text": "---\nid: d0000003-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the third tool, the job\nstate: open\nkind: bug fix\nserves:\n  - id: d0000003-0000-7000-8000-000000000030\n    plan: d0000003-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-3.md\ndecisions:\n  - id: d0000003-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000003-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000003-0000-7000-8000-000000000035\n    path: example/shelf/mend-3.md\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the third tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
       }
     ],
     "the garden tools have a strategic plan, with new work that is live": [
       {
         "write": "example/strategic-plans/garden.md",
-        "text": "---\nid: d0000004-0000-7000-8000-000000000009\nversion: 01a2b014-6a93-741c-8d69-0302b00dadf5\ntype: StrategicPlan\ntitle: Garden tools\nstate: active\nplace: 2\nappetite: 3\nserves:\n  - id: d0000004-0000-7000-8000-00000000000a\n    plan: {init}\ncriteria:\n  - id: d0000004-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d0000004-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d0000004-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d0000004-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d0000004-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n---\n\n# Garden tools\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- A household with no drill can hang a shelf.\n"
+        "text": "---\nid: d0000004-0000-7000-8000-000000000009\nversion: 01a2b014-6a93-741c-8d69-0302b00dadf5\ntype: StrategicPlan\ntitle: Garden tools\nstate: active\nplace: 2\nappetite: 3\nserves:\n  - id: d0000004-0000-7000-8000-00000000000a\n    plan: {init}\ncriteria:\n  - id: d0000004-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d0000004-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d0000004-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d0000004-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d0000004-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n---\n\n# Garden tools\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
       },
       {
         "agree": "example/strategic-plans/garden.md"
       },
       {
         "write": "example/delivery-plans/garden.md",
-        "text": "---\nid: d0000004-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Garden tools, their list\nstate: live\nkind: new work\nplace: 1\nserves:\n  - id: d0000004-0000-7000-8000-000000000011\n    plan: d0000004-0000-7000-8000-000000000009\nadvances:\n  - id: d0000004-0000-7000-8000-000000000012\n    criterion: d0000004-0000-7000-8000-00000000000b\ncriteria:\n  - id: d0000004-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000004-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000004-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000004-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000004-0000-7000-8000-000000000017\n      plan: d0000004-0000-7000-8000-000000000018\n  - id: d0000004-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000004-0000-7000-8000-00000000001a\n      stopping_criterion: d0000004-0000-7000-8000-000000000015\n  - id: d0000004-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000004-0000-7000-8000-00000000001d\n      pull_request: d0000004-0000-7000-8000-00000000001e\nstages:\n  - id: d0000004-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000004-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000004-0000-7000-8000-000000000023\n            plan: d0000004-0000-7000-8000-000000000018\n---\n\n# Garden tools, their list\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- A household can see what may be borrowed.\n"
+        "text": "---\nid: d0000004-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Garden tools, their list\nstate: live\nkind: new work\nplace: 1\nserves:\n  - id: d0000004-0000-7000-8000-000000000011\n    plan: d0000004-0000-7000-8000-000000000009\nadvances:\n  - id: d0000004-0000-7000-8000-000000000012\n    criterion: d0000004-0000-7000-8000-00000000000b\ncriteria:\n  - id: d0000004-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000004-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000004-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000004-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000004-0000-7000-8000-000000000017\n      plan: d0000004-0000-7000-8000-000000000018\n  - id: d0000004-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000004-0000-7000-8000-00000000001a\n      stopping_criterion: d0000004-0000-7000-8000-000000000015\n  - id: d0000004-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000004-0000-7000-8000-00000000001d\n      pull_request: d0000004-0000-7000-8000-00000000001e\nstages:\n  - id: d0000004-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000004-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000004-0000-7000-8000-000000000023\n            plan: d0000004-0000-7000-8000-000000000018\n---\n\n# Garden tools, their list\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
       },
       {
         "write": "example/work-plans/garden.md",
-        "text": "---\nid: d0000004-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Garden tools, the job\nstate: open\nkind: new work\nserves:\n  - id: d0000004-0000-7000-8000-000000000030\n    plan: d0000004-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/garden.md\ndecisions:\n  - id: d0000004-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000004-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000004-0000-7000-8000-000000000035\n    path: example/shelf/garden.md\ncriteria:\n  - id: d0000004-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000004-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Garden tools, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- A household can read what is on the shelf.\n"
+        "text": "---\nid: d0000004-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Garden tools, the job\nstate: open\nkind: new work\nserves:\n  - id: d0000004-0000-7000-8000-000000000030\n    plan: d0000004-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/garden.md\ndecisions:\n  - id: d0000004-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000004-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000004-0000-7000-8000-000000000035\n    path: example/shelf/garden.md\ncriteria:\n  - id: d0000004-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000004-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Garden tools, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
       }
     ],
     "the kitchen tools have a strategic plan, with new work that is live": [
       {
         "write": "example/strategic-plans/kitchen.md",
-        "text": "---\nid: d0000005-0000-7000-8000-000000000009\nversion: 01a2b014-6a93-741c-8d69-0302b00dadf5\ntype: StrategicPlan\ntitle: Kitchen tools\nstate: active\nplace: 3\nappetite: 3\nserves:\n  - id: d0000005-0000-7000-8000-00000000000a\n    plan: {init}\ncriteria:\n  - id: d0000005-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d0000005-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d0000005-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d0000005-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d0000005-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n---\n\n# Kitchen tools\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- A household with no drill can hang a shelf.\n"
+        "text": "---\nid: d0000005-0000-7000-8000-000000000009\nversion: 01a2b014-6a93-741c-8d69-0302b00dadf5\ntype: StrategicPlan\ntitle: Kitchen tools\nstate: active\nplace: 3\nappetite: 3\nserves:\n  - id: d0000005-0000-7000-8000-00000000000a\n    plan: {init}\ncriteria:\n  - id: d0000005-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d0000005-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d0000005-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d0000005-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d0000005-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n---\n\n# Kitchen tools\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
       },
       {
         "agree": "example/strategic-plans/kitchen.md"
       },
       {
         "write": "example/delivery-plans/kitchen.md",
-        "text": "---\nid: d0000005-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Kitchen tools, their list\nstate: live\nkind: new work\nplace: 1\nserves:\n  - id: d0000005-0000-7000-8000-000000000011\n    plan: d0000005-0000-7000-8000-000000000009\nadvances:\n  - id: d0000005-0000-7000-8000-000000000012\n    criterion: d0000005-0000-7000-8000-00000000000b\ncriteria:\n  - id: d0000005-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000005-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000005-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000005-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000005-0000-7000-8000-000000000017\n      plan: d0000005-0000-7000-8000-000000000018\n  - id: d0000005-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000005-0000-7000-8000-00000000001a\n      stopping_criterion: d0000005-0000-7000-8000-000000000015\n  - id: d0000005-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000005-0000-7000-8000-00000000001d\n      pull_request: d0000005-0000-7000-8000-00000000001e\nstages:\n  - id: d0000005-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000005-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000005-0000-7000-8000-000000000023\n            plan: d0000005-0000-7000-8000-000000000018\n---\n\n# Kitchen tools, their list\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- A household can see what may be borrowed.\n"
+        "text": "---\nid: d0000005-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Kitchen tools, their list\nstate: live\nkind: new work\nplace: 1\nserves:\n  - id: d0000005-0000-7000-8000-000000000011\n    plan: d0000005-0000-7000-8000-000000000009\nadvances:\n  - id: d0000005-0000-7000-8000-000000000012\n    criterion: d0000005-0000-7000-8000-00000000000b\ncriteria:\n  - id: d0000005-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000005-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000005-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000005-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000005-0000-7000-8000-000000000017\n      plan: d0000005-0000-7000-8000-000000000018\n  - id: d0000005-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000005-0000-7000-8000-00000000001a\n      stopping_criterion: d0000005-0000-7000-8000-000000000015\n  - id: d0000005-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000005-0000-7000-8000-00000000001d\n      pull_request: d0000005-0000-7000-8000-00000000001e\nstages:\n  - id: d0000005-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000005-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000005-0000-7000-8000-000000000023\n            plan: d0000005-0000-7000-8000-000000000018\n---\n\n# Kitchen tools, their list\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
       },
       {
         "write": "example/work-plans/kitchen.md",
-        "text": "---\nid: d0000005-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Kitchen tools, the job\nstate: open\nkind: new work\nserves:\n  - id: d0000005-0000-7000-8000-000000000030\n    plan: d0000005-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/kitchen.md\ndecisions:\n  - id: d0000005-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000005-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000005-0000-7000-8000-000000000035\n    path: example/shelf/kitchen.md\ncriteria:\n  - id: d0000005-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000005-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Kitchen tools, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- A household can read what is on the shelf.\n"
+        "text": "---\nid: d0000005-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Kitchen tools, the job\nstate: open\nkind: new work\nserves:\n  - id: d0000005-0000-7000-8000-000000000030\n    plan: d0000005-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/kitchen.md\ndecisions:\n  - id: d0000005-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000005-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000005-0000-7000-8000-000000000035\n    path: example/shelf/kitchen.md\ncriteria:\n  - id: d0000005-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000005-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Kitchen tools, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
+      }
+    ],
+    "the painting tools have a strategic plan, with new work that is live": [
+      {
+        "write": "example/strategic-plans/painting.md",
+        "text": "---\nid: d0000040-0000-7000-8000-000000000009\nversion: 01a2b014-6a93-741c-8d69-0302b00dadf5\ntype: StrategicPlan\ntitle: Painting tools\nstate: active\nplace: 4\nappetite: 3\nserves:\n  - id: d0000040-0000-7000-8000-00000000000a\n    plan: {init}\ncriteria:\n  - id: d0000040-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d0000040-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d0000040-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d0000040-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d0000040-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n---\n\n# Painting tools\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
+      },
+      {
+        "agree": "example/strategic-plans/painting.md"
+      },
+      {
+        "write": "example/delivery-plans/painting.md",
+        "text": "---\nid: d0000040-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Painting tools, their list\nstate: live\nkind: new work\nplace: 1\nserves:\n  - id: d0000040-0000-7000-8000-000000000011\n    plan: d0000040-0000-7000-8000-000000000009\nadvances:\n  - id: d0000040-0000-7000-8000-000000000012\n    criterion: d0000040-0000-7000-8000-00000000000b\ncriteria:\n  - id: d0000040-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000040-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000040-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000040-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000040-0000-7000-8000-000000000017\n      plan: d0000040-0000-7000-8000-000000000018\n  - id: d0000040-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000040-0000-7000-8000-00000000001a\n      stopping_criterion: d0000040-0000-7000-8000-000000000015\n  - id: d0000040-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000040-0000-7000-8000-00000000001d\n      pull_request: d0000040-0000-7000-8000-00000000001e\nstages:\n  - id: d0000040-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000040-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000040-0000-7000-8000-000000000023\n            plan: d0000040-0000-7000-8000-000000000018\n---\n\n# Painting tools, their list\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+      },
+      {
+        "write": "example/work-plans/painting.md",
+        "text": "---\nid: d0000040-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Painting tools, the job\nstate: open\nkind: new work\nserves:\n  - id: d0000040-0000-7000-8000-000000000030\n    plan: d0000040-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/painting.md\ndecisions:\n  - id: d0000040-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000040-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000040-0000-7000-8000-000000000035\n    path: example/shelf/painting.md\ncriteria:\n  - id: d0000040-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000040-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Painting tools, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
       }
     ],
     "the same strategic plan has more new work that is live": [
       {
         "write": "example/delivery-plans/beside.md",
-        "text": "---\nid: d0000006-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: A second list\nstate: live\nkind: new work\nplace: 3\nserves:\n  - id: d0000006-0000-7000-8000-000000000011\n    plan: {strat}\nadvances:\n  - id: d0000006-0000-7000-8000-000000000012\n    criterion: {strat-c}\ncriteria:\n  - id: d0000006-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000006-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000006-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000006-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000006-0000-7000-8000-000000000017\n      plan: d0000006-0000-7000-8000-000000000018\n  - id: d0000006-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000006-0000-7000-8000-00000000001a\n      stopping_criterion: d0000006-0000-7000-8000-000000000015\n  - id: d0000006-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000006-0000-7000-8000-00000000001d\n      pull_request: d0000006-0000-7000-8000-00000000001e\nstages:\n  - id: d0000006-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000006-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000006-0000-7000-8000-000000000023\n            plan: d0000006-0000-7000-8000-000000000018\n---\n\n# A second list\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- A household can see what may be borrowed.\n"
+        "text": "---\nid: d0000006-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: A second list\nstate: live\nkind: new work\nplace: 3\nserves:\n  - id: d0000006-0000-7000-8000-000000000011\n    plan: {strat}\nadvances:\n  - id: d0000006-0000-7000-8000-000000000012\n    criterion: {strat-c}\ncriteria:\n  - id: d0000006-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000006-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000006-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000006-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000006-0000-7000-8000-000000000017\n      plan: d0000006-0000-7000-8000-000000000018\n  - id: d0000006-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000006-0000-7000-8000-00000000001a\n      stopping_criterion: d0000006-0000-7000-8000-000000000015\n  - id: d0000006-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000006-0000-7000-8000-00000000001d\n      pull_request: d0000006-0000-7000-8000-00000000001e\nstages:\n  - id: d0000006-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000006-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000006-0000-7000-8000-000000000023\n            plan: d0000006-0000-7000-8000-000000000018\n---\n\n# A second list\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
       },
       {
         "write": "example/work-plans/beside.md",
-        "text": "---\nid: d0000006-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: A second list, the job\nstate: open\nkind: new work\nserves:\n  - id: d0000006-0000-7000-8000-000000000030\n    plan: d0000006-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/beside.md\ndecisions:\n  - id: d0000006-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000006-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000006-0000-7000-8000-000000000035\n    path: example/shelf/beside.md\ncriteria:\n  - id: d0000006-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000006-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# A second list, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- A household can read what is on the shelf.\n"
+        "text": "---\nid: d0000006-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: A second list, the job\nstate: open\nkind: new work\nserves:\n  - id: d0000006-0000-7000-8000-000000000030\n    plan: d0000006-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/beside.md\ndecisions:\n  - id: d0000006-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000006-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000006-0000-7000-8000-000000000035\n    path: example/shelf/beside.md\ncriteria:\n  - id: d0000006-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000006-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# A second list, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
       },
       {
         "in": "example/delivery-plans/book.md",
@@ -112,11 +129,11 @@
     "the same strategic plan has maintenance that is live": [
       {
         "write": "example/delivery-plans/upkeep.md",
-        "text": "---\nid: d0000007-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Sharpen the tools\nstate: live\nkind: maintenance\nplace: 3\nserves:\n  - id: d0000007-0000-7000-8000-000000000011\n    plan: {strat}\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000007-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000007-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000007-0000-7000-8000-000000000017\n      plan: d0000007-0000-7000-8000-000000000018\n  - id: d0000007-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000007-0000-7000-8000-00000000001a\n      stopping_criterion: d0000007-0000-7000-8000-000000000015\n  - id: d0000007-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000007-0000-7000-8000-00000000001d\n      pull_request: d0000007-0000-7000-8000-00000000001e\nstages:\n  - id: d0000007-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000007-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000007-0000-7000-8000-000000000023\n            plan: d0000007-0000-7000-8000-000000000018\n---\n\n# Sharpen the tools\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- A household can see what may be borrowed.\n"
+        "text": "---\nid: d0000007-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Sharpen the tools\nstate: live\nkind: maintenance\nplace: 3\nserves:\n  - id: d0000007-0000-7000-8000-000000000011\n    plan: {strat}\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000007-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000007-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000007-0000-7000-8000-000000000017\n      plan: d0000007-0000-7000-8000-000000000018\n  - id: d0000007-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000007-0000-7000-8000-00000000001a\n      stopping_criterion: d0000007-0000-7000-8000-000000000015\n  - id: d0000007-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000007-0000-7000-8000-00000000001d\n      pull_request: d0000007-0000-7000-8000-00000000001e\nstages:\n  - id: d0000007-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000007-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000007-0000-7000-8000-000000000023\n            plan: d0000007-0000-7000-8000-000000000018\n---\n\n# Sharpen the tools\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
       },
       {
         "write": "example/work-plans/upkeep.md",
-        "text": "---\nid: d0000007-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Sharpen the tools, the job\nstate: open\nkind: maintenance\nserves:\n  - id: d0000007-0000-7000-8000-000000000030\n    plan: d0000007-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/upkeep.md\ndecisions:\n  - id: d0000007-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000007-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000007-0000-7000-8000-000000000035\n    path: example/shelf/upkeep.md\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Sharpen the tools, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- A household can read what is on the shelf.\n"
+        "text": "---\nid: d0000007-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Sharpen the tools, the job\nstate: open\nkind: maintenance\nserves:\n  - id: d0000007-0000-7000-8000-000000000030\n    plan: d0000007-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/upkeep.md\ndecisions:\n  - id: d0000007-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000007-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000007-0000-7000-8000-000000000035\n    path: example/shelf/upkeep.md\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Sharpen the tools, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
       },
       {
         "in": "example/delivery-plans/book.md",
@@ -320,11 +337,11 @@
     "the shelf carries no agreement of its own": [
       {
         "in": "example/delivery-plans/shelf.md",
-        "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+        "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
         "to": ""
       }
     ],
-    "the first strategic plan has four delivery plans": [
+    "the first strategic plan has ten delivery plans": [
       {
         "copy": "example/delivery-plans/book.md",
         "to": "example/delivery-plans/more-1.md",
@@ -344,6 +361,66 @@
         "in": "example/delivery-plans/more-2.md",
         "from": "place: 2",
         "to": "place: 4"
+      },
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-3.md",
+        "title": "More of it 3"
+      },
+      {
+        "in": "example/delivery-plans/more-3.md",
+        "from": "place: 2",
+        "to": "place: 5"
+      },
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-4.md",
+        "title": "More of it 4"
+      },
+      {
+        "in": "example/delivery-plans/more-4.md",
+        "from": "place: 2",
+        "to": "place: 6"
+      },
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-5.md",
+        "title": "More of it 5"
+      },
+      {
+        "in": "example/delivery-plans/more-5.md",
+        "from": "place: 2",
+        "to": "place: 7"
+      },
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-6.md",
+        "title": "More of it 6"
+      },
+      {
+        "in": "example/delivery-plans/more-6.md",
+        "from": "place: 2",
+        "to": "place: 8"
+      },
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-7.md",
+        "title": "More of it 7"
+      },
+      {
+        "in": "example/delivery-plans/more-7.md",
+        "from": "place: 2",
+        "to": "place: 9"
+      },
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-8.md",
+        "title": "More of it 8"
+      },
+      {
+        "in": "example/delivery-plans/more-8.md",
+        "from": "place: 2",
+        "to": "place: 10"
       }
     ],
     "the second repair and the shelf conflict": [
@@ -371,17 +448,17 @@
           ],
           "changes": [
             {
-              "do": "the first strategic plan has four delivery plans"
+              "do": "the first strategic plan has ten delivery plans"
             },
             {
               "copy": "example/delivery-plans/book.md",
-              "to": "example/delivery-plans/more-3.md",
-              "title": "More of it 3"
+              "to": "example/delivery-plans/more-9.md",
+              "title": "More of it 9"
             },
             {
-              "in": "example/delivery-plans/more-3.md",
+              "in": "example/delivery-plans/more-9.md",
               "from": "place: 2",
-              "to": "place: 5"
+              "to": "place: 11"
             }
           ]
         }
@@ -389,7 +466,7 @@
       "twins": [
         [
           {
-            "do": "the first strategic plan has four delivery plans"
+            "do": "the first strategic plan has ten delivery plans"
           }
         ]
       ]
@@ -795,6 +872,9 @@
             "do": "the kitchen tools have a strategic plan, with new work that is live"
           },
           {
+            "do": "the painting tools have a strategic plan, with new work that is live"
+          },
+          {
             "do": "the shelf has yielded"
           }
         ]
@@ -881,7 +961,7 @@
             {
               "in": "example/delivery-plans/more-1.md",
               "from": "state: named\nkind: new work\nplace: 2",
-              "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {book-n}\n    criterion: b0000009-0000-7000-8000-00000000002d\nkind: new work\nplace: 3"
+              "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {book-n}\n    criterion: b0000009-0000-7000-8000-00000000002d\nkind: new work\nplace: 3"
             },
             {
               "in": "example/delivery-plans/more-1.md",
@@ -1485,15 +1565,77 @@
               "to": "criterion: b0000010-0000-7000-8000-00000000000d"
             },
             {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-4.md",
+              "title": "More loans 4"
+            },
+            {
+              "in": "example/strategic-plans/more-4.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: active\nplace: 4"
+            },
+            {
+              "in": "example/strategic-plans/more-4.md",
+              "from": "plan: {init}",
+              "to": "plan: b0000009-0000-7000-8000-000000000004"
+            },
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more-4.md",
+              "title": "More of it 4"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more-4.md",
+              "title": "The job of more-4"
+            },
+            {
+              "in": "example/delivery-plans/more-4.md",
+              "from": "state: named\nkind: new work\nplace: 2",
+              "to": "state: live\nkind: new work\nplace: 1"
+            },
+            {
+              "in": "example/delivery-plans/more-4.md",
+              "from": "after two open mornings.\n",
+              "to": "after two open mornings.\ncheckpoints:\n  - id: c0000004-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000004-0000-7000-8000-000000000002\n      plan: b0000015-0000-7000-8000-000000000018\n  - id: c0000004-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000004-0000-7000-8000-000000000004\n      stopping_criterion: b0000014-0000-7000-8000-00000000002f\n  - id: c0000004-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000004-0000-7000-8000-000000000006\n      pull_request: c0000004-0000-7000-8000-000000000007\nstages:\n  - id: c0000004-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000004-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000004-0000-7000-8000-000000000009\n            plan: b0000015-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/more-4.md",
+              "from": "plan: {shelf}",
+              "to": "plan: b0000014-0000-7000-8000-00000000002a"
+            },
+            {
+              "in": "example/work-plans/more-4.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more-4.md"
+            },
+            {
+              "in": "example/work-plans/more-4.md",
+              "from": "b0000015-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b0000015-0000-7000-8000-000000000035\n    path: example/shelf/more-4.md"
+            },
+            {
+              "in": "example/work-plans/more-4.md",
+              "from": "state: done",
+              "to": "state: open"
+            },
+            {
+              "in": "example/delivery-plans/more-4.md",
+              "from": "plan: {strat}",
+              "to": "plan: b0000013-0000-7000-8000-000000000009"
+            },
+            {
+              "in": "example/delivery-plans/more-4.md",
+              "from": "criterion: {strat-c2}",
+              "to": "criterion: b0000013-0000-7000-8000-00000000000d"
+            },
+            {
               "do": "another repository is read with this one, and each names the other"
             },
             {
-              "move": "example/delivery-plans/more-3.md",
-              "to": "another/delivery-plans/more-3.md"
+              "move": "example/delivery-plans/more-4.md",
+              "to": "another/delivery-plans/more-4.md"
             }
-          ],
-          "also": [
-            "cap-active-strategic-plans at all plans"
           ]
         }
       ],
@@ -1638,6 +1780,71 @@
             "in": "example/delivery-plans/more-2.md",
             "from": "criterion: {strat-c2}",
             "to": "criterion: b000000d-0000-7000-8000-00000000000d"
+          },
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more-3.md",
+            "title": "More loans 3"
+          },
+          {
+            "in": "example/strategic-plans/more-3.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: active\nplace: 3"
+          },
+          {
+            "in": "example/strategic-plans/more-3.md",
+            "from": "plan: {init}",
+            "to": "plan: b0000009-0000-7000-8000-000000000004"
+          },
+          {
+            "copy": "example/delivery-plans/book.md",
+            "to": "example/delivery-plans/more-3.md",
+            "title": "More of it 3"
+          },
+          {
+            "copy": "example/work-plans/label.md",
+            "to": "example/work-plans/more-3.md",
+            "title": "The job of more-3"
+          },
+          {
+            "in": "example/delivery-plans/more-3.md",
+            "from": "state: named\nkind: new work\nplace: 2",
+            "to": "state: live\nkind: new work\nplace: 1"
+          },
+          {
+            "in": "example/delivery-plans/more-3.md",
+            "from": "after two open mornings.\n",
+            "to": "after two open mornings.\ncheckpoints:\n  - id: c0000003-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000003-0000-7000-8000-000000000002\n      plan: b0000012-0000-7000-8000-000000000018\n  - id: c0000003-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000003-0000-7000-8000-000000000004\n      stopping_criterion: b0000011-0000-7000-8000-00000000002f\n  - id: c0000003-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000003-0000-7000-8000-000000000006\n      pull_request: c0000003-0000-7000-8000-000000000007\nstages:\n  - id: c0000003-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000003-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000003-0000-7000-8000-000000000009\n            plan: b0000012-0000-7000-8000-000000000018\n"
+          },
+          {
+            "in": "example/work-plans/more-3.md",
+            "from": "plan: {shelf}",
+            "to": "plan: b0000011-0000-7000-8000-00000000002a"
+          },
+          {
+            "in": "example/work-plans/more-3.md",
+            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/more-3.md"
+          },
+          {
+            "in": "example/work-plans/more-3.md",
+            "from": "b0000012-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+            "to": "b0000012-0000-7000-8000-000000000035\n    path: example/shelf/more-3.md"
+          },
+          {
+            "in": "example/work-plans/more-3.md",
+            "from": "state: done",
+            "to": "state: open"
+          },
+          {
+            "in": "example/delivery-plans/more-3.md",
+            "from": "plan: {strat}",
+            "to": "plan: b0000010-0000-7000-8000-000000000009"
+          },
+          {
+            "in": "example/delivery-plans/more-3.md",
+            "from": "criterion: {strat-c2}",
+            "to": "criterion: b0000010-0000-7000-8000-00000000000d"
           }
         ]
       ]
@@ -1789,6 +1996,26 @@
               "in": "example/delivery-plans/more-2.md",
               "from": "criterion: {strat-c2}",
               "to": "criterion: b000000d-0000-7000-8000-00000000000d"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-3.md",
+              "title": "More loans 3"
+            },
+            {
+              "in": "example/strategic-plans/more-3.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: active\nplace: 3"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-4.md",
+              "title": "More loans 4"
+            },
+            {
+              "in": "example/strategic-plans/more-4.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: active\nplace: 4"
             },
             {
               "copy": "example/strategic-plans/first-loans.md",
@@ -1954,6 +2181,26 @@
           },
           {
             "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more-3.md",
+            "title": "More loans 3"
+          },
+          {
+            "in": "example/strategic-plans/more-3.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: active\nplace: 3"
+          },
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more-4.md",
+            "title": "More loans 4"
+          },
+          {
+            "in": "example/strategic-plans/more-4.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: active\nplace: 4"
+          },
+          {
+            "copy": "example/strategic-plans/first-loans.md",
             "to": "example/strategic-plans/more-9.md",
             "title": "More loans 9"
           },
@@ -1961,6 +2208,13 @@
             "in": "example/strategic-plans/more-9.md",
             "from": "state: active\nplace: 1",
             "to": "state: sketch\nplace: 9"
+          },
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "move": "example/strategic-plans/more-9.md",
+            "to": "another/strategic-plans/more-9.md"
           }
         ]
       ]
@@ -2357,6 +2611,9 @@
               "do": "the kitchen tools have a strategic plan, with new work that is live"
             },
             {
+              "do": "the painting tools have a strategic plan, with new work that is live"
+            },
+            {
               "do": "the first repair is live"
             },
             {
@@ -2414,6 +2671,9 @@
           },
           {
             "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the painting tools have a strategic plan, with new work that is live"
           },
           {
             "do": "the first repair is live"
@@ -2635,6 +2895,9 @@
             "do": "the kitchen tools have a strategic plan, with new work that is live"
           },
           {
+            "do": "the painting tools have a strategic plan, with new work that is live"
+          },
+          {
             "mainHeldThis": true
           },
           {
@@ -2653,6 +2916,9 @@
           },
           {
             "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the painting tools have a strategic plan, with new work that is live"
           },
           {
             "do": "the first repair is live"
@@ -2684,6 +2950,9 @@
           },
           {
             "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the painting tools have a strategic plan, with new work that is live"
           },
           {
             "do": "the first repair is live"
@@ -2779,7 +3048,7 @@
             {
               "in": "example/work-plans/list.md",
               "from": "Write the page from the list of tools, by name.",
-              "to": "Write it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n"
+              "to": "Write it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\nWrite it.\n"
             }
           ]
         },
@@ -2813,14 +3082,14 @@
           {
             "in": "example/work-plans/list.md",
             "from": "Write the page from the list of tools, by name.",
-            "to": "Write the saw, and the name of who lends it.\n\nWrite the hammer, and the name of who lends it.\n\nWrite the drill, and the name of who lends it.\n\nWrite the ladder, and the name of who lends it.\n\nWrite the spade, and the name of who lends it.\n\nWrite the rake, and the name of who lends it.\n\nWrite the plane, and the name of who lends it.\n\nWrite the chisel, and the name of who lends it.\n\nWrite the file, and the name of who lends it.\n\nWrite the vice, and the name of who lends it.\n\nWrite the clamp, and the name of who lends it.\n\nWrite the trowel, and the name of who lends it.\n\nWrite the axe, and the name of who lends it.\n\nWrite the wrench, and the name of who lends it.\n\nWrite the mallet, and the name of who lends it."
+            "to": "Write the saw, and the name of who lends it.\n\nWrite the hammer, and the name of who lends it.\n\nWrite the drill, and the name of who lends it.\n\nWrite the ladder, and the name of who lends it.\n\nWrite the spade, and the name of who lends it.\n\nWrite the rake, and the name of who lends it.\n\nWrite the plane, and the name of who lends it.\n\nWrite the chisel, and the name of who lends it.\n\nWrite the file, and the name of who lends it.\nWrite the vice, and the name of who lends it."
           }
         ],
         [
           {
             "in": "example/work-plans/list.md",
             "from": "Write the page from the list of tools, by name.",
-            "to": "Put the saw on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the saw before, give one line on how it is held safely and how it is cleaned.\n\nPut the hammer on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the hammer before, give one line on how it is held safely and how it is cleaned.\n\nPut the drill on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the drill before, give one line on how it is held safely and how it is cleaned.\n\nPut the ladder on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the ladder before, give one line on how it is held safely and how it is cleaned.\n\nPut the spade on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the spade before, give one line on how it is held safely and how it is cleaned.\n\nPut the rake on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the rake before, give one line on how it is held safely and how it is cleaned.\n\nPut the plane on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the plane before, give one line on how it is held safely and how it is cleaned.\n\nPut the chisel on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the chisel before, give one line on how it is held safely and how it is cleaned.\n\nPut the file on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the file before, give one line on how it is held safely and how it is cleaned.\n\nPut the vice on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the vice before, give one line on how it is held safely and how it is cleaned.\n\nThen read the page to somebody who has never borrowed a tool, and mend each line at which that neighbour stops. Then read the page to somebody who has never borrowed a tool, and mend each line at which that neighbour stops. "
+            "to": "Put the saw on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the saw before, give one line on how it is held safely and how it is cleaned. Put the hammer on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the hammer before, give one line on how it is held safely and how it is cleaned. Put the drill on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the drill before, give one line on how it is held safely and how it is cleaned.\n\nPut the ladder on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the ladder before, give one line on how it is held safely and how it is cleaned.\n\nPut the spade on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the spade before, give one line on how it is held safely and how it is cleaned.\n\nPut the rake on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the rake before, give one line on how it is held safely and how it is cleaned.\n\nPut the plane on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the plane before, give one line on how it is held safely and how it is cleaned.\n\nPut the chisel on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the chisel before, give one line on how it is held safely and how it is cleaned.\n\nPut the file on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the file before, give one line on how it is held safely and how it is cleaned.\n\nPut the vice on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the vice before, give one line on how it is held safely and how it is cleaned.\n\nThen read the page to somebody who has never borrowed a tool, and mend each line at which that neighbour stops. Then read the page to somebody who has never borrowed a tool, and mend each line at which that neighbour stops. "
           }
         ],
         [
@@ -2851,6 +3120,9 @@
             },
             {
               "do": "the second repair is live"
+            },
+            {
+              "do": "the third repair is live"
             }
           ]
         },
@@ -2867,6 +3139,9 @@
             },
             {
               "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
             },
             {
               "do": "the shelf has yielded"
@@ -2887,6 +3162,9 @@
           },
           {
             "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the painting tools have a strategic plan, with new work that is live"
           },
           {
             "do": "the shelf has yielded"

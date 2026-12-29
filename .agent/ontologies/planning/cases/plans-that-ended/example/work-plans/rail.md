@@ -1,6 +1,6 @@
 ---
 id: 01a2b0f0-7317-7dd3-814e-ab2465004f4b
-version: 01a2b279-c1e3-7d0a-8258-64b53a905f5d
+version: 01a2b929-0fc1-7d63-8d20-c647639b426a
 type: WorkPlan
 title: Write how to take the ladder
 state: done
@@ -35,10 +35,21 @@ criteria:
 
 The ladder is in the yard. A household has to know how to take it. The guide gets one paragraph on it.
 
+## Why
+
+Nobody who was not at the meeting knows where the ladder is now.
+
 ## Job
 
 Write one paragraph in the guide: where the ladder hangs, and that it is back by the evening.
 
 ## Who gains
 
-- A household can read how to take the ladder.
+- **A household that needs the ladder**
+  - **When:** They stand in the yard for the first time.
+  - **Value:** Read how to take the ladder and hang it back.
+  - **Not yet:** The rail is new, and most have not seen it.
+
+## Impact
+
+The ladder is back each evening, so the next household finds it.

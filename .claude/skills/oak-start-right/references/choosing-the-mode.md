@@ -7,7 +7,8 @@ Part of [the `start-right` skill](../SKILL.md). Read this when step 4 of the rea
 - [team-bootstrap](team-bootstrap.md): when a team is expected or another live seat shows, before any source claim.
 - [two-seat-mode](two-seat-mode.md): when the team has exactly two active participants.
 - [team-responsibilities](team-responsibilities.md): when a team chooses or changes who does what.
-- [director-craft](director-craft.md): when you are the Coordinator, before you route.
+- [director-craft](director-craft.md): when you are the Coordinator, to the end of "As you route" before you route, and each other part at its moment, as the table in your template says.
+- [coordinator-seat](coordinator-seat.md): before you take a Coordinator's seat over or hand one over.
 - [team-cadence](team-cadence.md): once a team session is active, and whenever the work or the team's size changes.
 
 ## Mode Selection
@@ -36,7 +37,7 @@ names; the rest remains background.
   or narrows that one at move 7; it never opens a second claim for the
   same work. A solo seat:
   - follows the core's reading order in full;
-  - makes the rename suggestion, then records its claim;
+  - makes any rename suggestion that is due, then records its claim;
   - arms no comms watcher and no heartbeat, posts no team-start report,
     waits for no peer, elects no gate-runner and makes no closing
     broadcast about a watcher or heartbeat it never armed

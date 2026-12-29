@@ -10,6 +10,7 @@ import { isMainThread, parentPort, Worker, workerData } from 'node:worker_thread
 
 import { runCasesCommand, runShare } from '../../plans/cases/cases-command.js';
 import {
+  partOf,
   runHere,
   shareAnswered,
   shareAsked,
@@ -45,13 +46,15 @@ const onThread = async (
     });
   });
 
-/** Judge all the cases side by side. A choice of a few is quicker on one thread, which reads the ontology once. */
-const sideBySide: RunShares = async (choice, runOne) => {
+/** Judge a share of the cases side by side. A choice of a few is quicker on one thread, which reads the ontology once. */
+const sideBySide: RunShares = async (choice, share, runOne) => {
   if (choice.rules.length > 0 || choice.families.length > 0) {
-    return runHere(choice, runOne);
+    return runHere(choice, share, runOne);
   }
   const of = Math.min(MOST_THREADS, availableParallelism());
-  return Promise.all(Array.from({ length: of }, async (_, at) => onThread(choice, { at, of })));
+  return Promise.all(
+    Array.from({ length: of }, async (_, at) => onThread(choice, partOf(share, { at, of }))),
+  );
 };
 
 if (isMainThread) {

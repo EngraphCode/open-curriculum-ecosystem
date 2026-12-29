@@ -6,6 +6,6 @@ Before any push that changes a vocabulary, an order or a bound — a renamed ter
 re-sequenced step, a re-scoped rule — read every surface that carries it (the touched
 files' siblings, the rules and skills they cite, the adapters and index rows) and cure
 them in the same push; derive the terms from the change's own before→after words,
-never from a reviewer's. This is the review-round tally instrument's practice half:
-its absence cost one records PR eight rounds (2026-09-08), each round the next
-surface the reviewer sampled.
+never from a reviewer's. This is the review-round tally instrument's practice half.
+Without it the review can go round after round, each one finding the next surface that the
+reviewer happens to sample (seen once).

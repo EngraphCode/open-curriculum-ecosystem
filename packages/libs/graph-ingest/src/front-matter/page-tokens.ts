@@ -115,6 +115,10 @@ function shownIn({ type, content }: Token): string {
   return WORDS.has(type) ? content : '';
 }
 
+/** Whether a reader sees a letter or a digit in the words of one line or cell. */
+export const showsWords = (text: string): boolean =>
+  saysSomething((MARKDOWN.parseInline(text, {})[0]?.children ?? []).map(shownIn).join(''));
+
 function readInline({ children, content }: Token, place: Place, found: Found): void {
   const { line, holder } = place;
   const pieces = children ?? [];

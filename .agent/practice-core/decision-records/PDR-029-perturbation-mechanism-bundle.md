@@ -38,6 +38,14 @@ accumulation signal).
 
 ## Amendment Log
 
+- **2026-12-28 — the metacognition prompt has a new text.** The owner
+  approved it that day. The section "Friction Is Rarely the Thing It
+  First Looks Like", which the entry of 2026-06-07 records, is gone as
+  a section. Its questions stand under "What Is in Front of You": what
+  is the cause, is it one small step not yet taken, have you left a
+  path that works for everybody else, or does the choice belong to
+  somebody else. The Reflection is unchanged.
+
 - **2026-12-26 — the first layer of Class A.2 may be a line in a
   skill.** The identity-registration rule may stand as a line in the
   skill that commits, at a session's first records commit, which opens

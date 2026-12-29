@@ -825,7 +825,7 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "## Who gains\n\n- A household can read what is on the shelf.\n",
+              "from": "## Who gains\n\n- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n",
               "to": ""
             }
           ]
@@ -837,7 +837,7 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "## Who gains\n\n- A household can read what is on the shelf.\n",
+              "from": "## Who gains\n\n- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n",
               "to": "## Who gains\n\n"
             }
           ]
@@ -849,8 +849,35 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "## Who gains\n\n- A household can read what is on the shelf.\n",
+              "from": "## Who gains\n\n- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n",
               "to": "## Who gains\n\n<!-- to be written -->\n\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n",
+              "to": "- A household can read what is on the shelf.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> plan:whoGains \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
             }
           ]
         }
@@ -859,8 +886,15 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "- A household can read",
-            "to": "- Each household can read"
+            "from": "- **A household that plans a repair**\n",
+            "to": "- **Whoever comes**\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n",
+            "to": "- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n"
           }
         ]
       ]

@@ -6,7 +6,7 @@ import { isGithubAddress } from './repository-name.js';
 
 /**
  * The repositories that a `gh` command, or one of the bot's commands that take
- * a repository, writes to. A review counts as a write here.
+ * a repository, writes to.
  *
  * @packageDocumentation
  */
@@ -53,7 +53,7 @@ function writtenByCommand(
 ): readonly string[] {
   const [command, sub, , operands] = readSubcommand(texts);
   const name = `${command} ${sub}`;
-  if (isListedRead(texts, true) && name !== 'pr review') {
+  if (isListedRead(texts, true)) {
     return [];
   }
   const addresses = addressesIn(operands, command);

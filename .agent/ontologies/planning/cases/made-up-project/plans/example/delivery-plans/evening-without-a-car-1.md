@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-c527-7b51-82fe-af32774c835c
-version: 01a2b3d3-f79f-716f-80ad-2b78feb972b7
+version: 01a2b929-12d1-7256-8c3d-fac9b6e5254d
 type: DeliveryPlan
 title: What is near one stop
 state: live
@@ -67,12 +67,16 @@ stages:
 agreed:
   - id: 01a2b1d5-c776-7155-8640-b3b89b57fb7b
     at: 2026-01-07T09:00:00Z
-    version: 01a2b3d4-35fd-71d9-872b-a67ed92f4462
+    version: 01a2b929-12d1-7ee9-8042-bbc257863f2b
 ---
 
 # What is near one stop
 
 People at one bus stop in Umbleworth, Quilver Steps, get a map of every place that they can reach in twenty minutes on foot or by bus. One stop is enough to find out whether the minutes make people go, before the whole town is added. The bus times are read, the reach is worked out and the map is drawn, and then the human engineer puts its address up at the stop.
+
+## Why
+
+A timetable lists buses, and nobody can read from it where they could go. So people at a stop see one way to spend the evening, which is home.
 
 ## Intent
 
@@ -80,4 +84,11 @@ A map of one stop that a person can open on a phone and follow without help.
 
 ## Who gains
 
-- A person who waits at Quilver Steps can see where else the next bus could take them this evening.
+- **A person who waits at Quilver Steps**
+  - **When:** It is six in the evening, their bus is late, and nothing holds them at home.
+  - **Value:** See each place that they can reach in twenty minutes, and go to one of them.
+  - **Happened:** On one evening in November, eleven people at the stop were asked what lies at the end of the other line, and two knew.
+
+## Impact
+
+People without a car go out on evenings that they would have spent at home, and places near a stop get guests whom they never had.

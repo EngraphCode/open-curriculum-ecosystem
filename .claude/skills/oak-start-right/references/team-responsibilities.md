@@ -39,7 +39,7 @@ examples rather than a required ontology.
 
 The **`standby` / successor-in-waiting** seat has a defined liveness
 contract: **watcher + team-start registration, no heartbeat cron, no
-claim** — it is a worked instance of the PDR-078 §4 consumer-absent
+claim** — it is a case of the PDR-078 §4 consumer-absent
 exemption (a standby holds no claim, so its retirement rebalances nothing,
 so its heartbeat has no consumer). Where every live seat can be messaged
 directly, it arms no watcher either.
@@ -91,8 +91,8 @@ watcher, where the team arms one, and the state of that working tree and its `HE
 lock file. It acts on what it sees, or does nothing.
 Every other commit is made by a lane in its own worktree.
 
-That seat also owns **coordination-substrate hygiene** (owner direction
-2026-05-23): tracked memory-state files not under another agent's open claim
+That seat also owns **coordination-substrate hygiene** (owner direction, 2026-05-23):
+tracked memory-state files not under another agent's open claim
 are committed opportunistically when tree-green permits and no
 higher-priority cycle waits. They have no other owner; without that
 care they pile up across the session. Comms, comms-seen, claims and

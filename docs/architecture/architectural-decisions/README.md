@@ -13,7 +13,7 @@ last_reviewed: 2026-09-08
 This file is an index of architectural decisions made during the development of this repository. The wider system that governs how these decisions are authored, propagated, and reviewed is **the Practice** — see [Practice Core](../../../.agent/practice-core/index.md) for the portable definition and [Practice Index](../../../.agent/practice-index.md) for this repository's local bridge.
 
 Current framing: the ADR corpus supports the repository goal of making Oak's
-openly licenced, fully sequenced and resourced curriculum reusable through
+openly licensed, fully sequenced and resourced curriculum reusable through
 generated SDKs, MCP and MCP Apps, the OpenAPI-to-MCP pipeline, hybrid semantic
 search, knowledge graphs, and the reusable agentic-first Practice.
 
@@ -402,12 +402,7 @@ New to the repo? Read these five ADRs first for the architectural foundations:
   `*.programme.md` index plus a `programmes:` frontmatter edge; disambiguates the
   planning "programme" from the curriculum "programme"; mirrors PDR-121; relates to
   ADR-117 and ADR-200; owner-directed, Accepted 2026-06-28)
-- [ADR-210: Comms write-path concept gate](210-comms-write-path-concept-gate.md)
-  (the collaboration comms CLI runs every event body through the PDR-044 trip-lists before
-  writing: SSOT-loaded from the hook policy, capture-tag recursive exclusion, Result-typed with
-  one CLI throw boundary, teaching-payload refusals, fail-closed on a partial policy; widening
-  the gated concept set is a governance act routed through the ADR; composes ADR-183;
-  owner-ratified route, Accepted 2026-07-02, recorded 2026-07-06)
+- [ADR-210: Comms write-path concept gate](210-comms-write-path-concept-gate.md) ← **Deprecated** (gate removed)
 - [ADR-211: Inter-Practice collaboration — host phenotype](211-inter-practice-collaboration-host-phenotype.md)
   (this repo's concrete realisation of PDR-125: coordination-home declaration, join-key display,
   collaboration-state write path, conformance self-report, shared wire schema, and the runnable

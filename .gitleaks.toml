@@ -118,7 +118,7 @@ regex = '''NOTION_API_KEY=ntn_[A-Za-z0-9_-]{20,}'''
 # digests BY DESIGN in its challenge commitments (hash-commit-then-reveal: the
 # committed digest must be public for the later reveal to be verifiable; it is
 # a commitment, not a credential). The files are gone from the tree, but the
-# scan reads every commit, and history is never rewritten, so the entry stays,
+# scan run by hand (`pnpm secrets:scan`) reads every commit, and history is never rewritten, so the entry stays,
 # scoped to that directory and the exact committed field shape so a real key
 # anywhere else still trips the scan. Owner-authorised (Director-session
 # decision card, 2026-07-16; PR #390 carries the provenance).

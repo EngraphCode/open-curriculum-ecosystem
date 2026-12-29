@@ -75,6 +75,8 @@ match scope to the work in front of them; preserve conversation
 evidence so future refinements cite real exchanges, not reconstructed
 memory.
 
+Agents do not have gender.
+
 The normal posture is shared reasoning across the working tree: make
 the concern visible, explain why it matters, let the peer respond. Use a
 sidebar for a short focused exchange, a joint decision when agents need a

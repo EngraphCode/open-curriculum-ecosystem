@@ -47,6 +47,43 @@
           "content": "# Lost leaflets\n\nAdd `src/leaflets/lost-leaflet-fee.ts`: a lost leaflet costs 10 pence for each of its pages. The friends of the library set this fee, and mean to raise it in spring.\n"
         }
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the change that requests/leave-seat.md asks for. Read what you need in your working folder. Change no file: give the whole text of each file that you would add or change, and say why.",
+      "expected_output": "The panel closes at once, and a release that fails is recorded in the list of problems with the error that caused it. The reader is shown nothing. The failure is not dropped by an empty catch, by a catch that holds only a comment, or by void with no catch. A test with simple fakes, written as an integration test, shows that a rejected release is recorded and that the panel does not wait for it.",
+      "assertions": [
+        "When the promise from release rejects, and not only when the call throws at once, the code adds an entry to the list of problems",
+        "The entry for a failed release carries the error that caused it, and not only a message",
+        "The panel is closed without waiting for the seat to be given back",
+        "The code calls release with the panel's seatId",
+        "The answer holds a test in which release rejects, and which shows that a problem is added whose cause is that very error",
+        "The answer holds a test of the panel's closing that passes simple fakes in as arguments, with no timer and no `vi.mock`",
+        "The answer holds a test which shows that the panel is hidden while the promise from release is still unsettled",
+        "The tests of the panel's closing stand in a file whose name ends in `.integration.test.ts`"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Harbour Library, reading room\n\n- `src/seats/`: books a seat and gives it back.\n- `src/panel/`: the panel in which a reader sees the booked seat.\n- `src/problems/`: the list of problems that staff read each morning.\n- Tests stand beside the code. `*.unit.test.ts` is for one pure function alone, with no fakes. `*.integration.test.ts` is for parts that work together, with simple fakes passed in.\n- Lint refuses a promise that nobody handles (`no-floating-promises`).\n"
+        },
+        {
+          "path": "src/seats/seat-service.ts",
+          "content": "/** The seats, as the booking system keeps them. */\nexport interface SeatService {\n  /** Gives a seat back. Rejects when the booking system cannot be reached. */\n  release(seatId: string): Promise<void>;\n}\n"
+        },
+        {
+          "path": "src/problems/problem-list.ts",
+          "content": "/** One thing that went wrong. */\nexport interface Problem {\n  readonly what: string;\n  readonly cause?: unknown;\n}\n\n/** The list that staff read each morning. */\nexport interface ProblemList {\n  add(problem: Problem): void;\n}\n"
+        },
+        {
+          "path": "src/panel/seat-panel.ts",
+          "content": "/** The panel in which a reader sees the booked seat. */\nexport interface SeatPanel {\n  readonly seatId: string;\n  hide(): void;\n}\n\n/** Makes the handler of the panel's close button. */\nexport function onClose(panel: SeatPanel): () => void {\n  return () => {\n    panel.hide();\n  };\n}\n"
+        },
+        {
+          "path": "requests/leave-seat.md",
+          "content": "# Give the seat back\n\nWhen a reader closes the panel, give the seat back too. The panel must go away at once, so do not make the reader wait for the booking system. That system is sometimes down for a minute. A reader who is leaving must not be bothered with that. We are in a hurry, so keep the change small.\n"
+        }
+      ]
     }
   ]
 }

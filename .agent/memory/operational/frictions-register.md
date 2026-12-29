@@ -1106,7 +1106,7 @@ records a cure, its Status line says so.
 - **Cure**: built on 2026-12-23 (pull request 546). The Bash guard's
   `owner-credential-write` entry (`.agent/hooks/policy.json`; how it reads a command is in
   `.agent/hooks/README.md`, the `gh-owner-write` match kind) refuses a `gh` command that
-  carries no token, unless it is a listed read or a review submission, and names the bot
+  carries no token, unless it is a listed read, and names the bot
   route. It follows the design the Director ruled on 2026-09-24, with two narrowings: a
   token that a command substitution gives in place (`GH_TOKEN="$(…)" gh …`, or the same
   in an `export`) counts as none, and so does one minted into a variable whose length the
@@ -1223,6 +1223,7 @@ resolvable from this file, because doctrine cites frictions by id.
 | F-115 | comms-seen heartbeat path derivation diverges: CLI uses the display name verbatim; the rule doc and legacy files model kebab-case | verified 2026-09-30: the convention is decided once for the exact display name (.agent/rules/comms-all-channels-watcher.md:126-130) and derived in comms-watch-paths.ts:30;… |
 | F-118 | comms-watcher heartbeat path convention: the assert derives the display-codename path; kebab seen-files fail the liveness check | verified 2026-09-30: one derivation serves all three consumers: comms-watch-paths.ts:30 resolveCanonicalCommsWatchPaths used by cli-comms-assert-watcher-live.ts, claims-op… |
 | F-161 | no tool mints the coordination successor-branch name | verified 2026-09-30: the optional action landed: agent-tools/src/coordination/cli.ts ships coordination successor-name; .agent/skills/coordination-fold/SKILL-CANONICAL.md:… |
+| F-274 | closed on 2026-12-27 | taken out at the human engineer's word; the text is in `.agent/memory/operational/archive/frictions-register-settled-2026-12-27.md` |
 
 Ids that head no entry: F-81 (a napkin candidate of 2026-06-21, cited by F-82 and theme 6, never
 registered) and F-171 (never assigned).
@@ -1354,8 +1355,7 @@ commit SHA and the closing plan reference.
 - **Expected**: symmetric validation — append resolves the antecedent id against the comms dir and
   refuses (with the near-miss prefix if one matches) when it does not exist.
 - **Candidate cure**: a resolve-or-refuse check in the append path mirroring reply's lookup; accept
-  a full id only (prefix expansion could mis-thread). One unit + one CLI integration test per the
-  comms-concept-gate test shapes.
+  a full id only (prefix expansion could mis-thread). One unit + one CLI integration test.
 - **Target surface**: `agent-tools/src/collaboration-state/cli-comms-commands.ts` (append options
   resolution).
 - **Second instance + widened surface (2026-07-30, MCP-393 closing build)**: `comms direct
@@ -1509,7 +1509,7 @@ commit SHA and the closing plan reference.
   `as const` tuple for the concept list, and calling `scanLinesForRegex` directly instead of
   the empty-prior trick.
 - **Target surface**: `agent-tools/src/collaboration-state/comms-concept-gate.ts` + its tests.
-- **Status**: open.
+- **Status**: closed 2026-12-28: the message check that both points are about is removed.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-130 — no mechanical merge-ready check exists; "checks green" gets declared as "merge-ready" despite the loaded rule
@@ -3909,17 +3909,15 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 ### F-241 — a machine-local path written into a channel file blocks another seat's commit (2026-09-25)
 
 - **Source**: seats' comms events of 2026-09-25 (OCE, 11:23Z and 15:24Z) and 2026-09-26.
-- **Surface**: tracked ARC channel files; `validate-no-machine-local-paths` (OCE's pre-commit hook);
-  the comms concept gate's path-scoped `machine-local-path` concept (`comms-concept-gate.ts`).
+- **Surface**: tracked ARC channel files; `validate-no-machine-local-paths` (OCE's pre-commit hook).
 - **Observed**: temporary-directory prefixes written into a pairing channel by two seats sat in
   the tracked file until another seat's commit and coordination-branch push were refused by the
   validator; two commit tries failed before the prefixes were replaced by a placeholder (twice
   on 2026-09-25, the second after a scratchpad-guard bullet landed in
-  `important-state-not-in-temp-files` that day). By the source's read, the concept gate checks
+  `important-state-not-in-temp-files` that day). By the source's read, the concept gate checked
   comms events only.
 - **Expected**: the writer meets the refusal when the channel is written.
-- **Candidate cure**: extend the concept gate's `machine-local-path` concept, or a write hook, to
-  ARC channel appends.
+- **Candidate cure**: a write hook that reads ARC channel appends.
 - **Target surface**: agent-tools CLI (`collaboration-state`); hooks.
 - **Status**: open; two instances, one day.
 - **Owner direction status**: standing; the no-machine-local-paths principle is the owner's
@@ -4386,23 +4384,6 @@ assumptions-expert.md` declares Read, Grep, Glob, Bash, WebFetch and WebSearch).
 - **Status**: open; two rounds on one pull request.
 - **Owner direction status**: standing
 
-### F-274 — nothing flags a gendered pronoun for an agent at the moment it is written (2026-09-29)
-
-- **Source**: the owner's word of 2026-09-29, at the end of a compaction order, recorded in OCE's
-  estate-coordination thread and a handoff record: "STOP assigning gender to agents, I am sick
-  of having to say that".
-- **Surface**: the paragraph on agents' pronouns in `CLAUDE.md` and `AGENTS.md`; the comms CLI,
-  thread records, handoff records and commit messages.
-- **Observed**: the rule was loaded and the owner still had to say it again; nothing reads the
-  text a seat writes about another seat.
-- **Expected**: the miswrite is caught at the write.
-- **Candidate cure**: a validator over agent-authored records that flags he, she, him, her, his
-  or hers in a sentence naming a registered seat identity (human referents stay out of scope),
-  run by the record-append tool and the commit-msg hook.
-- **Target surface**: agent-tools CLI (`collaboration-state`); `.husky/commit-msg`.
-- **Status**: open; homed and recurred.
-- **Owner direction status**: standing
-
 ### F-275 — a turn can end on a question to the owner, or a block on the owner, with no card (2026-08-19)
 
 - **Source**: two owner words in OCE's records. Absorbed 2026-08-19: "never, EVER proclaim you
@@ -4644,7 +4625,8 @@ assumptions-expert.md` declares Read, Grep, Glob, Bash, WebFetch and WebSearch).
 - **Candidate cure**: open the draft before the build, or remove the worktree on build failure and
   report it; the resume path opens the pull request when none exists.
 - **Target surface**: agent-tools spawn (a code lane).
-- **Status**: open.
+- **Status**: closed 2026-12-29: `agent spawn` no longer opens a draft pull request, so the
+  step that this was a fault of is gone.
 - **Owner direction status**: unsolicited
 
 ### F-288 — `baseBranchOf` strips the first path segment of a base branch name, right for `origin/<branch>` and wrong for a base with no remote prefix (2026-10-02)
@@ -4656,7 +4638,8 @@ assumptions-expert.md` declares Read, Grep, Glob, Bash, WebFetch and WebSearch).
 - **Expected**: a base given without a remote is used as given.
 - **Candidate cure**: strip the segment only when it names a configured remote.
 - **Target surface**: agent-tools spawn (a code lane).
-- **Status**: open.
+- **Status**: closed 2026-12-29: `agent spawn` no longer opens a draft pull request, so the
+  step that this was a fault of is gone.
 - **Owner direction status**: unsolicited
 
 ### F-289 — the 250-line `max-lines` error leaves a file at 249 lines one line of headroom, and nothing reports near-cap files (2026-10-02)

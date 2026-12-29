@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-c658-7343-8726-16151e4723d6
-version: 01a2b3d3-f79f-7617-83f2-7c9d50028c46
+version: 01a2b929-12d1-7119-8178-b6d38b75f169
 type: WorkPlan
 title: Read the bus times
 state: done
@@ -36,10 +36,21 @@ criteria:
 
 The map has to know when each bus leaves Quilver Steps, and when it is at each later stop. The timetable of the town is open data, in one file with every stop, made new each day. This job reads from it the buses of one evening at one stop, and nothing more.
 
+## Why
+
+The timetable holds every stop of the town and every hour of the day, and the map needs one stop and one evening.
+
 ## Job
 
 Write `map/times.ts`. From the timetable file of the day, it gives each bus that leaves Quilver Steps from 17:00 to 23:00, with the stops after it, and for each the time and its position. Then say in the guide where the times come from.
 
 ## Who gains
 
-- The agent who works out the reach has the buses of this evening, and need not open the timetable file.
+- **The agent who works out the reach**
+  - **When:** They start their job, and need each bus of this evening with its later stops.
+  - **Value:** Take the buses as data, and leave the timetable file closed.
+  - **Happened:** The first try at the reach read the whole file for each place, and was given up.
+
+## Impact
+
+The map is right on the day on which somebody looks at it, since its times are of that day.

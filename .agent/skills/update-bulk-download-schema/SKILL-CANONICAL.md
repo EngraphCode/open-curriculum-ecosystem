@@ -49,9 +49,9 @@ Run each command at the repository root, in a built worktree.
    `ELASTICSEARCH_URL`, `ELASTICSEARCH_API_KEY` and `SEARCH_API_KEY`
    (`apps/oak-search-cli/src/env.ts`). Read `manifest.json`'s
    `downloadedAt` before comparing anything —
-   checkouts silently diverge in data vintage (worked instance
-   2026-08-03: June data on one checkout, August on another). Truing
-   against a stale bundle trues against history.
+   checkouts silently diverge in data vintage, and one can hold data
+   months older than another. Truing against a stale bundle trues
+   against history.
 2. **Compare schema-to-schema, then data-to-schema.**
    `git diff -- apps/oak-search-cli/bulk-downloads/schema.json` is the
    upstream change. Then `pnpm vocab-gen --dry-run` reads the fresh data

@@ -31,9 +31,8 @@ close.
 
 Bring the dependency estate to latest with the repository's core capability
 **provably unchanged** across every bump. Currency is the outcome; zero
-behaviour regression is the constraint. The method was proven on the
-2026-06-21 dependency-currency lane (graduated in castr, as its PDR-097) and its
-2026-08-26 reopening; this reference is the reusable form.
+behaviour regression is the constraint. The method was proven on one lane and
+its reopening (graduated in castr, as its PDR-097).
 
 ## Ground rules
 
@@ -53,9 +52,9 @@ behaviour regression is the constraint. The method was proven on the
   proof.
 - **Classify by actual call sites, never by reputation.** Before assigning a
   dependency to the low-risk tier, grep its imports and ask: does this touch
-  emission, generated output, a data pipeline, or a product runtime? (Worked
-  instance: prettier looked like dev tooling but formats emitted code at
-  runtime.)
+  emission, generated output, a data pipeline, or a product runtime? Prettier,
+  for example, looks like dev tooling, yet it can be what formats emitted code at
+  runtime.
 - **Respect the supply-chain cooldown.** `minimumReleaseAge` governs; a
   version held back by the cooldown is recorded and picked up next pass,
   never forced.
@@ -66,7 +65,7 @@ behaviour regression is the constraint. The method was proven on the
   dependency is stale (a deprecation notice, a peer-range warning, a version
   check in its own output), the first move is the upgrade cycle, not a local
   workaround: a workaround written over a known-stale version is debt the next
-  pass unwinds, and it hides the signal that priced the upgrade (2026-08-12).
+  pass unwinds, and it hides the signal that priced the upgrade.
   When a hold or the cooldown governs, the stale signal is recorded against the
   hold and a workaround, if any, names it; the upgrade cycle is otherwise the
   first move.

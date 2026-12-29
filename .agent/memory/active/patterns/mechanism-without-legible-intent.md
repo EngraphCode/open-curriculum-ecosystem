@@ -109,7 +109,7 @@ system-level intent statements they always were — each a proto idea-node
    Complete, the ban on hedging, and the 2026-04-29 doctrine sharpenings.
 7. **Destructive incidents are cured through structure — rule, hook, schema, gate —
    never through promised carefulness; capability is preserved by better boundaries,
-   not by removing capability.** Realised in PDR-029, metacognition §Cure Shape, and
+   not by removing capability.** Realised in PDR-029 and
    the git-safety rule family.
 8. **Consolidation surfaces are live observability infrastructure; lifecycle signals
    are acted on, and a stale status field is silent doctrine drift.** Realised in

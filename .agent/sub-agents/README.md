@@ -51,11 +51,16 @@ standard one; a `pointerTail` where the pointer paragraph continues past the tem
 standard template declares its `node`, its `role`, its `description`, its `platforms` and, per platform, only what
 deviates. `platforms` is the set of surfaces the adapters render on: an omitted `platforms`
 renders on both surfaces, a standard template names `claude` and `codex`, and a variant names its
-own set. A fan-out (the cricket templates, `runner`, and `architecture-expert`, whose four lenses are
-its variants) declares `variants`, each an adapter in
-its own name with every field, its `title`, its Codex `description` where it differs,
+own set. A fan-out (the cricket templates, `runner`, `coordinator`, and `architecture-expert`, whose
+four lenses are its variants) declares `variants`, each an adapter in
+its own name, which is the template's or holds it (`runner-sonnet-low`, `lead-coordinator`), with every field, its `title`, its Codex `description` where it differs,
 and every `note`, because the variants differ by design and are never flattened; a variant
-renders what it declares. `code-expert`'s declaration is the whole standard shape, a Claude
+renders what it declares. One variant may instead extend another of its template and say only what it
+adds, so that what they share is written once: `extends` names the other, whose `capability` and
+platform fields it takes, and `adds` holds `tools`, listed after the other's, and a `note`, a paragraph
+after the other's. It writes its own `name`, `platforms`, `description` and, if need be, `title`. The one it
+extends is written out in full: there is no chain. `lead-coordinator` extends `coordinator` so.
+`code-expert`'s declaration is the whole standard shape, a Claude
 `color` and a Codex `description` of its own (with its two-item `platforms` list):
 
 ```yaml
@@ -149,7 +154,8 @@ host's triggers and paths:
   (`agent-tools/src/concept-extraction/README.md`).
 - The coordination roles, the same in every instance: `coordinator` (the Coordinator of
   `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator`, its Edit and
-  Write tools for Practice Core files and its own checkpoint records only, and Bash only for lookups, the agent-tools CLI and the clock, limits held in prose), and the delegates it starts, each only with a brief, for one
+  Write tools for Practice Core files and its own checkpoint records only, and Bash only for lookups, the agent-tools CLI and the clock, limits held in prose), its variant `lead-coordinator` (the Lead, on Claude alone, started by a person with
+  `claude --agent lead-coordinator`: the same, with the browser's tools), and the delegates it starts, each only with a brief, for one
   job, and none able to start a workflow, or any agent but a job-card runner or a Cricket suite: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
@@ -183,7 +189,7 @@ Each template is an agent definition, and instantiates exactly one role of
 [`roles.md`](roles.md) (§Roles and Agent Definitions says what a template adds). This list is
 this host's register of which role each instantiates:
 
-- **Coordinator**, the Lead Coordinator included: `coordinator`.
+- **Coordinator**: `coordinator`, and `lead-coordinator` as its Lead Coordinator variant.
 - **Planner**: `planner`.
 - **Implementer**: `implementer`, and `builder` as its builder variant.
 - **Reviewer**, one judgement on its caller's work, in review or before action: `reviewer`,

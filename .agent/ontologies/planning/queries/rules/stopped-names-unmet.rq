@@ -19,7 +19,7 @@ WHERE {
   } UNION {
     ?subject plan:leavesUnmet ?link .
     FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
-    BIND("This plan has `unmet`, and it is not `stopped`. Take `unmet` out. If the work was dropped, make the plan `stopped`, with `why` and `reconsider_when`." AS ?message)
+    BIND("This plan has `unmet`, and it is not `stopped`. Take `unmet` out. If the work was dropped, make the plan `stopped`, with `why_dropped` and `reconsider_when`." AS ?message)
   }
   BIND(sh:Violation AS ?severity)
 }

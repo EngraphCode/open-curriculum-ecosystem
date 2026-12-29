@@ -966,7 +966,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   (2026-11-19: six rulings of one afternoon).
 - **The decision-card tool can be closed by a worker restart**: the call returns "not
   completed" with no answer and no refusal. That is not a decline. Record that no answer
-  exists, and card the question again when the owner is present (2026-11-12, three times).
+  exists, and card the question again as `putting-a-question.md` says (2026-11-12, three times).
 - **A path and a name are different values even when both run the same binary.** Swapping a
   resolved absolute path for the bare name at every call site handed the name to a shim that
   sits first on `PATH` and execs "the real one"; it found itself and ran until the smoke run

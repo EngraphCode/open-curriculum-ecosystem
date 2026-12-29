@@ -59,8 +59,7 @@ wait for, and what you hold. A wait that stands only in one session's thoughts e
   you wait for the session that runs git in the coordination worktree, naming the paths. Never poll in silence.
 - Announce a run of the whole gates in a tree that others share, with its start and likely end. The others there
   start none.
-- The first message introduces you to an active coordinator, and a lane's names its worktree beside the claim. An
-  agent that another started does the same.
+- The first message introduces you to an active coordinator, and a lane's names its worktree beside the claim.
 - Move the to-do list, and the heartbeat's label where one runs, at each real change of phase and at a long wait
   for the human engineer, not once for each piece of work.
 - Whatever you hand out, or somebody must start again, has a deadline and what happens without an answer.
@@ -72,9 +71,10 @@ A push slot is a turn, never a notice. A message naming a sequencing point
 ("tell me before you push", a shared port, a gate the host can run once) is a
 request for the turn: the seat asks, waits for the one-word confirmation,
 pushes, and the holder releases the slot by word; the forcing fact (the port,
-the host load, the gate) is named each time the slot changes hands (2026-09-13:
-two seats read "tell me before you push" as notify-and-go; the hazard was a
-shared end-to-end port, and it stays as host load after the port cure).
+the host load, the gate) is named each time the slot changes hands. "Tell me
+before you push" can be read as notify-and-go (two seats did), and then two
+pushes can meet on the thing the slot protects. Curing one such hazard, such as a shared
+end-to-end port, does not end the need for the slot while the host load stays.
 
 With exactly two sessions the state line goes to the partner, a Coordinator included. Otherwise send
 the Coordinator a question or a request, and never the state of your work. State goes into the
@@ -83,8 +83,8 @@ right. Send at once what somebody has to act on: a question, a block, a request.
 
 ### Answer what was sent to you
 
-**Answer a message that gives you work, or asks you something, soon and in your own words,** if only in one line
-that says when the full answer comes. For new work: reply, then claim, then start. Without that, the sender
+**Unless your role's page says otherwise, answer a message that gives you work, or asks you something, soon and
+in your own words,** if only in one line that says when the full answer comes. For new work: reply, then claim, then start. Without that, the sender
 cannot tell a message that was taken in from one that was lost.
 
 - Say what you took from it and what happens next, never a bare "ACK". Do not write "verified" of what you were
@@ -122,7 +122,7 @@ engineer, and go on with the rest.**
 - Ask about a limit in one line before you spend effort on measuring round it. A suppression that must be put back
   after every change is a fault in the code, and not in the tool.
 - **Send one message for each question,** with the question as its first line, then the facts and your verdict. A
-  question inside a status report was once read thirty-five minutes late. Send it directly where that reaches the
+  question inside a status report can be read too late (seen once). Send it directly where that reaches the
   Coordinator, else as an event to it. A block, and a question whose answer others will act on, go on the stream as
   well, and your message points there.
 - **No answer after one interval: one message more, and keep working.** Silence gives no leave. What cannot be put
@@ -167,9 +167,8 @@ n=2 owner-visible mode, explicit owner opt-in aside), and the right move is
 to propose dissolving it yourself rather than waiting for the owner to make
 the call. The trigger is the WORK SHAPE, not the calendar: when the
 remaining work serialises onto one seat, the other proposes its own
-dissolution before the owner has to (2026-09-03: the owner dissolved the
-second seat by word — "the overhead of coordinating two agents is greater
-than the benefit" — before either seat proposed it).
+dissolution before the owner has to. Of one such case the owner said (2026-09-03):
+"the overhead of coordinating two agents is greater than the benefit".
 
 If multiple viable routes remain, use a bounded proposal:
 

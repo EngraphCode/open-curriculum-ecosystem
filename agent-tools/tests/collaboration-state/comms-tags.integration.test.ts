@@ -216,6 +216,62 @@ describe('collaboration-state comms --tag flag (ADR-183)', () => {
       },
     ]);
   });
+
+  it('attaches ADR-183 tags to a directed reply via comms reply --tag', async () => {
+    const commsDir = 'state/comms';
+    const fake = createFakeCollaborationRuntime({
+      comms: {
+        [commsDir]: [
+          directedMessage({
+            event_id: 'reply-source',
+            created_at: '2026-05-24T10:17:00Z',
+            from: recipientWithId,
+            to: senderWithId,
+            subject: 'Source message',
+            body: 'Short source body.',
+          }),
+        ],
+      },
+    });
+
+    const result = await runCollaborationStateCli({
+      argv: [
+        '--',
+        'comms',
+        'reply',
+        '--active',
+        'state/active-claims.json',
+        '--comms-dir',
+        commsDir,
+        '--to-event-id',
+        'reply-source',
+        '--kind',
+        'coordination-ack',
+        '--body',
+        'Behaviour-note captured in a reply.',
+        '--tag',
+        'behaviour-note',
+        '--event-id',
+        'reply-tagged',
+        '--now',
+        '2026-05-24T10:18:00Z',
+        '--platform',
+        'claude-code',
+        '--model',
+        sender.model,
+      ],
+      env: {
+        PRACTICE_AGENT_IDENTITY_OVERRIDE: sender.agent_name,
+        PRACTICE_AGENT_SESSION_ID_CLAUDE: sender.session_id_prefix,
+      },
+      io: fake.runtime.io,
+    });
+
+    expect(result.exitCode).toBe(0);
+    expect(fake.readCommsEvents(commsDir)).toContainEqual(
+      expect.objectContaining({ event_id: 'reply-tagged', tags: ['behaviour-note'] }),
+    );
+  });
 });
 
 describe('collaboration-state comms --body length gate (B2 / plan §B2)', () => {

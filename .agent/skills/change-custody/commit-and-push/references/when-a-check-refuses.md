@@ -47,7 +47,8 @@ Invariants hold here too.
    - If the check itself is wrong, mend the check, and do not go round it.
 3. **Add each mended file again by name, then commit or push again.** That run is the proof that the checks pass, and you do
    not run the gates by hand for it. Running the one test or browser suite that failed, to see your mend work, is not a gate
-   run. The checks begin again from the start, and one that has passed can uncover the next.
+   run. Run a browser suite outside the restricted sandbox from the first try: inside it the browser cannot start, which
+   says nothing about your change. The checks begin again from the start, and one that has passed can uncover the next.
 
 **A failure larger than a mechanical repair** goes to the Coordinator before any other work, or to the human engineer
 where there is no Coordinator. Its cure is the next work, before anything unrelated, under a plan that he can see. While the break lasts, tell the others

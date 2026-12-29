@@ -2,12 +2,10 @@
 
 Durable reference for the comms-channels skill (this directory's
 sibling skill entry — the link-free naming survives byte-identical
-projection beside either entry filename). Provenance: the
-owner-directed comms-landscape analysis of 2026-08-11 (authored at the
-Director seat after cross-session messaging arrived in Claude Code
-v2.1.224 and its first live estate use), adjudicated into the skill's
-behaviours on the owner's 2026-08-12 word. This reference carries the
-durable comparison; the skill body carries the operational rules.
+projection beside either entry filename). This reference carries the
+durable comparison; the skill body carries the operational rules. The
+skill's behaviours were taken from this analysis on the owner's word
+(2026-08-12).
 
 ## The comparison
 
@@ -21,7 +19,7 @@ durable comparison; the skill body carries the operational rules.
 | Observability | invisible to watchers and to everyone but the receiver | tailable, human-readable in place | the watched surface; tags and threading |
 | Ceremony | near zero | low (append + tail) | highest (CLI flags, identity seeds) |
 
-Verdict at analysis time, holding since: **every lane earns its
+The verdict of the analysis (2026-08-11): **every lane earns its
 place** — the latency × durability × audience split is not covered by
 any single channel, so retiring one would either slow unblocking
 (without s2s), flatten working narratives into event soup (without
@@ -57,8 +55,7 @@ changes underfoot.
 
 - **s2s learns record discipline from the stream**: ping over s2s,
   durable record on the stream, the ping naming where the record
-  lands — the pattern the first live estate use modelled unprompted,
-  now the skill's mirroring obligation.
+  lands. This is the skill's mirroring obligation.
 - **From ARC, s2s learns to name a commit by its first nine characters**: ephemeral
   channels still make claims that get acted on; pin repo state
   exactly.

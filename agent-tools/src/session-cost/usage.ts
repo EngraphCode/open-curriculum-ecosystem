@@ -6,7 +6,7 @@
 
 import { z } from 'zod';
 
-import type { Use } from './tokens.js';
+import { tokensIn, type Use } from './tokens.js';
 
 /**
  * A name that the platform gives, such as a model's. It holds no space and no slash, so that no
@@ -72,9 +72,17 @@ export const usage = z.object({
 /** What a call used. */
 export interface Used {
   readonly uses: readonly Use[];
+  /** The tokens that the call was sent: its input, with what it wrote to the cache and read from it. */
+  readonly held: number;
   /** Whether it was fast or bound to the US, which costs more than the standard price. */
   readonly isDearer: boolean;
   readonly searches: number;
+}
+
+/** What a call was sent. Each part is sent the whole context, so the last of its own tells it. */
+function heldIn(model: string, given: z.output<typeof usage>): number {
+  const last = given.iterations?.findLast(({ type }) => type === 'message') ?? given;
+  return tokensIn(usesIn(model, last).filter(({ kind }) => kind !== 'output'));
 }
 
 /**
@@ -90,6 +98,7 @@ export function usedBy(
   }
   const parts = given.iterations ?? [];
   return {
+    held: heldIn(model, given),
     uses:
       parts.length === 0
         ? usesIn(model, given)

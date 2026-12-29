@@ -28,8 +28,9 @@ malformed question sizes the wrong thing.
 
 ## Loop Dynamics
 
-The principles beneath every iterative loop this estate runs — exploration movements, review
-rounds, cure cycles (owner-ratified 2026-07-27, from the four-seat review-loop instance):
+These principles lie beneath every iterative loop this estate runs: exploration movements,
+review rounds, cure cycles. The owner ratified them (2026-07-27), and they were drawn from one
+case.
 
 - **State and dynamics are separate disciplines.** An artefact's correctness is a state question;
   a process's convergence is a dynamics question. A loop can be composed entirely of individually
@@ -48,11 +49,11 @@ rounds, cure cycles (owner-ratified 2026-07-27, from the four-seat review-loop i
   gives in its place; a sibling exploration; a later movement) — never absorbed. Absorbing
   adjacent valid work is the mechanism by which loops diverge.
 - **Stacked symptoms are tested for a shared generator.** Before a fourth cure on one element
-  or a second workaround for one tool, test whether one fact beneath them explains all of them
-  — independence is a valid result, and the test is what this skill's movements are for, never a
-  predetermined answer. Three stacked cures on one element (2026-08-18) and two tools failing the
-  same way in one hour (one fact — where the PR's head lived, 2026-09-01) each tested positive.
-  The fluent first answer is "cure them all"; the second fluent answer is "they share a cause".
+  or a second workaround for one tool, test whether one fact beneath them explains all of them.
+  Two tools that fail the same way close together may be tripping on one fact, such as where a
+  pull request's head lives. Independence is a valid
+  result, and the test is what this skill's movements are for, never a predetermined answer. The
+  fluent first answer is "cure them all"; the second fluent answer is "they share a cause".
 - **Every loop names its exit criteria** before it runs, and the
   operational forms live where the loops live: review rounds in `pr-lifecycle`'s
   [Phase 4](../../change-custody/pr-lifecycle/references/phase-4-triage.md) (the
@@ -65,9 +66,8 @@ rounds, cure cycles (owner-ratified 2026-07-27, from the four-seat review-loop i
   mis-framed question, not a cue for a third repetition.
 - **An exit criterion that cannot be reached is not an exit criterion.** Verify the predicate
   against the mechanism's real output before claiming the loop is bounded — a stand-down counter
-  that advances only on a condition the system never produces reads as bounded and runs forever
-  (worked instance 2026-07-27: the F-75 peer-liveness recipe, whose own comment claimed "never an
-  unbounded loop").
+  that advances only on a condition the system never produces reads as bounded and runs forever. A
+  comment that says "never an unbounded loop" is a claim to test, not the proof.
 
 ## Four Movements
 

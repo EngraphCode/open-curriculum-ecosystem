@@ -1,7 +1,9 @@
 # ADR-210: Comms Write-Path Concept Gate
 
-- **Status:** Accepted (owner-ratified route, landed and dogfooding since 2026-07-02; recorded at
-  the 2026-07-06 consolidation).
+- **Status:** Deprecated (2026-12-28). The gate is removed: the comms commands no longer judge the
+  words of a message. The tags of ADR-183 and the capture channel of PDR-066 stay. What follows is
+  kept as it was decided, and binds nobody now. Accepted 2026-07-02 on an owner-ratified route;
+  recorded 2026-07-06; ended at the owner's word of 2026-12-28.
 - **Relates to:** [ADR-183](183-comms-event-tag-namespace-substrate.md) (the comms-event tag
   namespace this gate composes with), PDR-044 (the memetic immune system whose trip-lists this
   gate enforces), PDR-066 (comms-events as failure-mode channel — the capture traffic the gate

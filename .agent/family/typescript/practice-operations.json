@@ -33,7 +33,6 @@
   },
   "check": {
     "head": [
-      "pnpm secrets:scan",
       "pnpm format-check:root",
       "pnpm markdownlint-check:root",
       "pnpm lint:shell",

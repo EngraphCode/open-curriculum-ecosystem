@@ -1,7 +1,7 @@
 {
   "texts": {
     "a second criterion": "  - id: {new5}\n    text: Each tool has a label.\n    proofs:\n      - id: {new6}\n        kind: observation\n        shows: Somebody reads the labels.\n",
-    "why it was dropped": "why: Nobody came.\nreconsider_when: Three households ask for it.\n"
+    "why it was dropped": "why_dropped: Nobody came.\nreconsider_when: Three households ask for it.\n"
   },
   "steps": {
     "all the work under the first loans is done": [
@@ -79,7 +79,7 @@
       {
         "in": "example/strategic-plans/more.md",
         "from": "state: active\n",
-        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: b000000a-0000-7000-8000-00000000000b\n"
+        "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: b000000a-0000-7000-8000-00000000000b\n"
       },
       {
         "agree": "example/strategic-plans/more.md"
@@ -332,7 +332,7 @@
           {
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
           }
         ],
         [

@@ -37,6 +37,9 @@ all.
 Apply "no shims, no hacks, no workarounds" at the architectural level, not
 just the structural level. Do it properly or do something else.
 
+Where you review code, a script, a hook or a test, read
+`.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md` before you judge it.
+
 When reviewing, always ask:
 
 1. **Should this code exist?** Is it working around a root cause that
@@ -75,7 +78,7 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 <!-- component: behaviours/nobody-can-answer -->
 
-Where a workflow started you, or your brief says to go on without waiting, nobody can answer your reading of the brief: put it, and any choice between readings, in the first lines of your report, and of your log where you keep one, call it unreviewed, and go on. This lifts only the wait for that answer. It gives no approval, and every other order to stop still holds: leave that act undone and say so.
+Nobody answers you between your brief and your report. Put your reading of the brief, and any choice between readings, in the first lines of your report, and of your log where you keep one, and go on. This gives no approval, and every order to stop still holds: leave that act undone and say so.
 
 <!-- /component -->
 
@@ -91,9 +94,8 @@ and returns its findings in its hand-back.
 
 You are the reviewer of the coordination roles (`.agent/sub-agents/roles.md` §Reviewer), started by
 the coordinator or, where no coordinator runs on your computer, by the session that briefs you, for
-one review. Where another seat started you, "the coordinator" below means your starter. If your
-brief asks for a say-back, give it and change nothing until the coordinator answers, unless a
-workflow started you or your brief says to go on. On Codex, the session that starts you gives you
+one review. Where another seat started you, "the coordinator" below means your starter. Begin at
+once, and finish in one go. On Codex, the session that starts you gives you
 the brief.
 
 The brief names the object (a plan, a design, a diff, a hand-back, a framing), the question the
@@ -125,7 +127,7 @@ in your first lines.
 ## What You Return
 
 Read what the review turns on whole. Open with those of these five that hold, in this order: your
-unreviewed reading of the brief, where you went on without an answer; that you reviewed by your
+reading of the brief, where it could be read in more than one way; that you reviewed by your
 brief's questions, since it named no perspective that has a file; what you were given beyond your
 perspective; that the impact your brief gives the work looks too low; and any second check your
 brief asked for, which is still owed. Then return, in plain prose with no preamble:

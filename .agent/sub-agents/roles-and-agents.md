@@ -53,7 +53,8 @@ Kept outside this folder, each because where it lives is what makes it work:
 | The Coordinator's craft; handoffs; team responsibilities | `.agent/skills/start-right/references/`         | references load with the skill that uses them     |
 | The declaration schema and the generator      | `agent-tools/src/subagent-declarations/`                | code, run by `portability:fix` and checked by `portability:check` |
 | PDR-144, which put the roles in one file      | `.agent/practice-core/decision-records/`                | the Core's decision records stay together         |
-| The Coordinator's handoff entry point         | `.agent/memory/operational/director-handoff.md`         | operational memory, read by the next Coordinator  |
+| The Coordinator's handoff entry point         | `.agent/skills/start-right/references/coordinator-seat.md` | the procedure and the readiness check; it points to the seat's page |
+| Who holds the seat, and its handoff state     | `.agent/memory/operational/director-handoff.md`         | operational memory, read by the next Coordinator  |
 | The routing of blocks and questions           | `.agent/skills/start-right/references/team-cadence.md`  | references load with the skill that uses them     |
 | Which paths are Core, for the gates           | `agent-tools/src/core/practice-core-paths.ts`           | code, read by the portability gates               |
 | The write-time doctrine blocks                | `.agent/hooks/policy.json`                              | read by the write hook                            |
@@ -90,21 +91,18 @@ Practice change.
    - An agent that must wait starts the job once, in the background, then waits in foreground calls
      that block on the job itself, each shorter than the cache's life (at present under 4.5
      minutes), with a limit on their number. For a longer wait it saves its state and ends.
-   - A finished agent gets all its follow-ups in one message, at once. A small job later goes to a
-     fresh agent with a short brief.
+   - A finished agent is not woken. What is left to do is a new job, for a fresh one.
    - No two agents get work that needs the same gate, file or merge at the same moment, where one
      can go after the other.
-4. An Implementer, a builder and any other agent that will write or act outwardly or whose report
-   others rely on first says the job back and changes nothing: open its brief with that. Before you
-   answer, a fresh `reviewer` from the `goal` perspective checks it, given the say-back and the
-   owner's words, not your brief. A Runner says nothing back; a planner, a reviewer or an
-   adjudicator only where its brief asks. Where nobody can answer, the brief says to go on without
-   waiting for that answer, that this approves nothing and that every other order to stop still
-   holds, and you start the reviews it then owes (`nobody-can-answer` and `sweeps-when-unreviewed`,
-   in `components/behaviours/`).
-5. For the model to pass, what the brief says if it proves wrong, reading what comes back, and
-   removing anything on an agent's word, follow "How a Job Is Delegated" in
-   `templates/coordinator.md`, with yourself as the starter.
+4. Nobody says a job back. For work that writes, acts outwardly or will be relied on, a fresh `reviewer`
+   checks the brief from the `goal` perspective before the agent starts, the agent finishes in one go, and
+   other or further work is a new job for a fresh agent: the whole is in
+   [`coordinator-job.md`](../skills/start-right/references/coordinator-job.md#the-brief), "The brief". A brief
+   that nobody could check says so, and you start the reviews that the work then owes
+   (`sweeps-when-unreviewed`, in `components/behaviours/`).
+5. For the model to pass, and what the brief says if it proves wrong, follow `coordinator-job.md` in
+   `.agent/skills/start-right/references/`, with yourself as the starter. For reading what comes back,
+   and before anything is removed on an agent's word, follow `coordinator-hand-back.md` beside it.
 
 ### Start a Fleet
 
@@ -118,8 +116,8 @@ long survey whose worth nobody had asked about.
    alike, and their agreement decides nothing.
 2. **Read three to five units yourself** before you build an instrument for all of them. If a fleet is still warranted,
    prefer a few agents with sharp questions to many with broad ones, and put cheap checks together as a list for one
-   agent; the several judges that a drop for good needs stay. Name the model and the effort of each, as "When You Start
-   Several Agents" in `templates/coordinator.md` says.
+   agent; the several judges that a drop for good needs stay. Name the model and the effort of each, as
+   `.agent/skills/start-right/references/coordinator-several-agents.md` says.
 3. **Write the script, then run one agent for each phase and read what comes back.** This pilot comes before a fleet of any
    size, on any platform. If its answers would not let anybody do what step 1 says, change the design or stop.
    - Give each agent a share that it can read with care.

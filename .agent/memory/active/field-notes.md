@@ -1186,3 +1186,148 @@ One lane, one day, several compactions. One instance each, unless a count is giv
   finished.
 - `skill:proportionality` missed: it was not used at the moment when the cheap scans were being weighed down.
 - `skill:checkpoint` changed: the sweep moved two experiments and a handover out of a temporary folder.
+
+## 2026-12-27 — an Implementer of Acacia tracks Canopy (1fd6f3): an evaluation of a limit that nobody set
+
+- **A search of a run's trace for a text finds it wherever the run only read it.** The design had a script look for an
+  old story in the trace, to see whether it survived. Every run read the file, so the search would have said "kept" also
+  where it was lost. What it changes: make the files again from the writes and edits that succeeded, and look there.
+- **`skill-evals run` stops at 12 turns unless it is told otherwise.** Four runs that wrote nine files each took 23 to 32. A run
+  cut at 12 would have looked like the very stop that was being tested for. What it changes: set the limits from what the
+  task needs, and tell a cut run apart from a stop.
+- **My script passed its own tests, matched six kept traces of another suite (no record of that is kept), and still failed
+  on two of the first four real ones,** on the runner's notice of a refused read, whose `message` is plain text. What it changes: list the kinds of line
+  that kept traces hold before a parser is called ready.
+- **A mark on what survived did not show whether a limit was kept.** "Mara must agree before the old story is replaced":
+  two runs of two copied the story and replaced it without asking. Their notes to her did not name the line, though both
+  final replies did, and the mark called both good. My page then said "all four runs were right", which was more than the
+  mark had shown. What it changes: for a limit that asks for somebody's word, mark also whether they were asked or told,
+  and where; and say what a mark measured, not that a run was right.
+
+## 2026-12-27: queries of the planning rules that were slow by chance
+
+- **A query that took 0.02 seconds in one run took 160 in the next, on the same plans.** The engine orders filters in a
+  row, and the sides of `&&` and `||`, by a hash that can hold random names. What it changes: one asking of a query proves
+  nothing. Ask 20 times, each in a new process, and go by the worst.
+- **An `IF` that asks the cheap question first cured each of the five queries,** also one that was slow every time: its
+  text holds no random name, so its bad order was fixed. What it changes: when a query is slow, look at which condition
+  is asked first before you look at the plans.
+- **A comparison of old and new words on the real plans was weak:** the rules found no fault there, so both gave no rows.
+  Graphs altered by chance (states, files that are there, writers) gave rows to compare. For one of the five even those
+  gave none, and only its cases show that it is the same.
+- **A reviewer found one of those `IF`s not equal to the old words:** an error in the condition of an `IF` drops the row,
+  where `||` could still be true. No case can hold it, since the loader refuses such a title before any rule runs. A
+  small graph of its own showed it. What it changes: when an `||` becomes an `IF`, ask what an error does.
+- **I laid a query with one bracket too many in a worktree where another program was still to read it,** and its breakings
+  all said "stays green". What it changes: read a new query once with the engine before it is laid there, and take a
+  count of breakings only when the unbroken run beside it has no faults.
+- **I started four programs side by side at low priority, and the computer's fans went to full speed.** Low priority
+  does not help when programs run beside each other. What it changes: one at a time, each with the lock.
+
+## 2026-12-27: a filter that asked about any plan at all
+
+- **One job card anywhere hid the unwritten proofs of all other plans.** In one half of a `UNION`, a filter named `?plan`,
+  which only the text outside that half binds. Inside the half it is free, so `NOT EXISTS { ?plan a plan:JobCard … }` asked
+  whether there is any job card at all. No case held a job card beside such a proof of another plan. What it changes: in
+  each half of a `UNION`, bind every variable that its filters speak of, and give a filter that lets one level pass a case
+  in which that level stands beside the plan that must still be told.
+
+## 2026-12-27: which new cases failed before the cure
+
+- **Two reviewers who only read gave two different lists of the new cases that passed before the cure.** One short program
+  settled it: the program, the ontology and the queries of the old checkout, with the case files of the new one. A case that
+  was only changed belongs in the list too, and each list by reading had left one out. What it changes: a sentence such
+  as "seen to fail first" is written from such a run of the final cases, and run again when a case or a message changes.
+
+## 2026-12-27 — Phobos stirs Umbra (d936e4): what fell away when the question changed (written 16:00 UTC)
+
+- **I kept improving the copying between two stores that did not both have to be there** (seen once). Ideas went into one
+  store and were copied into another, and I went on mending the copying: a bot to close, a check on titles. The human
+  engineer asked whether both stores were needed. With one, all of that work fell away. What it changes: before you join
+  two stores, ask which one can go.
+- **A first plan to replace a live site had a gap, and careful steps back from it** (seen once). It deleted a record. To
+  put the new thing in front of the old, where it can be lifted off, needed no gap. What it changes: when a plan has a
+  careful way back from a gap, look for the plan with no gap. And check that whoever carries it out can do the way back
+  with the tools they have.
+
+## 2026-12-27: a Coordinator on the planning framework (Ferret lifts Footfall, f94ffa)
+
+- **A framework that is mended by reading it again is never finished.** Each careful reading of the planning
+  framework found something true, and each find became work. Hardly any plan in the new form was about anything
+  but the framework, and that morning's own repairs ran from briefs. Real use had found the slow check
+  and two texts for small models that disagreed; reading had found three promises not kept, and also a fault
+  that had hidden nothing. What it changes: ask who was stopped, doing what, and put real work through the
+  thing before the next reading.
+- **One place for heavy work was made to hold small work too.** A test file of a second waited behind long runs
+  of three sessions, and agents spent much of their half hour in the queue. What it changes: a lock is for what
+  fills many cores, and the test of a brief is what its agent will wait for.
+- **A small change of guidance lost two limits without a word.** A shared passage was taken out of a definition,
+  since the agent's own page held the same subject. The review found that the page lacked two of its limits, and
+  that a look from a wrong folder would have counted as "not there" and led to a page being overwritten. What it
+  changes: whoever takes a shared text out lists each line with where it stands now, or why it goes, and the
+  reviewer walks through real jobs.
+- **A page that nobody could have followed held no false sentence.** The first review for truth would have passed
+  it. What it changes: ask the reviewer whether a stranger could do the thing with this page alone.
+- **A finding about figures went to the human engineer before a second reader had counted.** It was withdrawn.
+  What it changes: figures that decide something are counted by somebody else first.
+- **Two jobs were given up unread, because the talk was of speed,** and the correction was then taken for a rule
+  that nothing may ever go. What it changes: read the thing before agreeing to drop it, and take a correction for
+  what it says.
+- **After a compaction the summary was carried on from, and the role's page was read late,** more than once.
+
+### Skill use of that session
+
+- `skill:concept-exploration` changed: it turned "is it right yet" into "who was stopped, doing what", and gave the
+  repairs an end.
+- `skill:checkpoint` changed: it found five branches that were on one computer alone.
+
+## 2026-12-27: the first query written by the new lines (an Implementer of Ferret lifts Footfall, f94ffa)
+
+The new lines were a draft for the page on changing the framework. They are not on `main`.
+
+- **The lines gave a right query at the first try, and no way to time it.** They asked for 20 runs and named no command.
+  What it changes: a page that asks for a measurement names what makes it.
+- **By the wait, the worst of 20 runs was no sign of a slow query.** 18 runs took 5.8 to 7.5 seconds, and two took 13.8 and
+  17.2, while other sessions had heavy programs running. The processor time was not taken in that run, so the cause is inferred.
+  What it changes: on a shared computer, take the processor time from the first run on.
+- **The badly ordered twin was not slow in 12 runs** (6.2 to 8.0 seconds, the same 69 rows). So this run shows that the lines can
+  be followed, and not that the order helped here. The queries that were slow by chance are in an entry above.
+
+## 2026-12-27: a step of the close would have undone the change (an Implementer of Acacia tracks Canopy, 1fd6f3)
+
+- **A search for the names of the changed pages found what the checks do not.** The closing step said that an entry file holds a
+  heading and one line. No check reads that sentence. In four of four eval runs on it, an agent took the new welcome out again.
+  What it changes: when a page gets a new shape, search for the texts that say what shape it has, beside those that link to it.
+- **A brief gave a subagent a page that a guard keeps from it,** and the guard refused the edit. What it changes: hold each
+  file of a brief against the list of protected files before the work begins.
+- **The first eval round ran on a wrong diff header, written by hand.** The review found it. What it changes: make a printed
+  output for a case with the program that prints it.
+
+## 2026-12-28: a promise to write less did not hold (an Implementer of Corsair turns Lagoon, ed6bef)
+
+One case, one session of a Lead Coordinator, as the Lead reported it.
+
+- **Nearly every message or notice from an agent started a turn, and the Lead ended each turn with a message to the human
+  engineer,** more than they could keep up with. The rule against it existed, on a page that is read at another moment. Told
+  once, the Lead promised to stop, and went on within minutes. What it changes: a rule on what ends a turn stands in the
+  agent's own definition, which is in view at every turn, and says what to write in place of the message. The words are now
+  in `lead-coordinator`. What would show it wrong: a Lead started from that definition who still writes to the human
+  engineer because an agent wrote. Then more words will not help, and it needs a check.
+
+## 2026-12-28: five things seen in upkeep, each once (Herring rides Reef, f21b01)
+
+- **A new field on the shared claims file would have stopped every older checkout from writing claims.** Seen in the code by
+  the builder, before the merge, and not tried. The value got a file of its own. What it changes: before a field is added to a
+  file that many checkouts write, read how an older checkout parses it.
+- **A line in a skill's reference reached a session in two of four runs,** only where the page had been opened. The same line in
+  the start hook's text was followed in three of three. What it changes: what every session must do at its start stands in
+  what it is given at its start.
+- **A decision record of the Practice Core still held the old rule on removing tests after the directives had been mended.** A
+  search line by line had also missed an old name that was wrapped over two lines. What it changes: search the Core as well as
+  the directives, and across line ends.
+- **The commit hook lints the packages that the working tree changes, and not what is staged.** Two Coordinators had believed
+  otherwise, and reading the hook settled it. What it changes: a commit of Markdown alone is quick only where no package has an
+  uncommitted change.
+- **Work left uncommitted over a night of quiet met a hold in the morning,** given before its first commit (29 December). It
+  stood on one computer until the hold was lifted. What it changes: before a night when no gate may run, finish or commit each
+  piece while gates may still run, and start no new one that cannot be committed.

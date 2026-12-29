@@ -25,7 +25,8 @@
  * come from `lead.txt`, in the primary checkout of the folder the session was
  * started in (see `statusline-session-marks-io.ts`). The bell comes from
  * `owner-jobs.md` beside it, where `PRACTICE_STATUSLINE_ENABLE_BELL` is `true`
- * (see `statusline-owner-jobs-io.ts`).
+ * (see `statusline-owner-jobs-io.ts`). The `doing:` row is the session's own
+ * words, from its own file (see `statusline-doing.ts`).
  *
  * Failure handling is split by segment. The **location facts** (working branch,
  * coordination branch) fail LOUD — an unexpected git error renders a visible
@@ -42,6 +43,7 @@
 import { readdirSync, statSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 
+import { diskRepositoryProbe } from '../hook-policy/repository-probe.js';
 import { agentIdentityCliEnvironmentFromProcessEnv } from '../bin/agent-identity-cli-environment.js';
 import { runAgentIdentityCli } from '../bin/agent-identity-cli.js';
 import { sessionIdPrefix } from '../collaboration-state/identity.js';
@@ -52,6 +54,7 @@ import { ALLOWANCE_STATE_DIR, saveAllowance } from './statusline-allowance.js';
 import { appendDebugLogEntry } from './statusline-debug-log.js';
 import { emitStatusline, type RenderInputs } from './statusline-emit.js';
 import { createFsFrameStore, LOGO_FRAME_STATE_DIR } from './statusline-frame-store.js';
+import { gatherDoing, resolveDoingStateDir } from './statusline-doing.js';
 import { gatherGitFacts } from './statusline-git-io.js';
 import { redrawCount } from './statusline-logo-cycle.js';
 import { needsYouLine } from './statusline-needs-you.js';
@@ -126,6 +129,7 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
         sessions: () => sessions().reading,
         columns: process.env.COLUMNS,
       }),
+      doing: gatherOwnDoing(process.env, identityPrefix),
       logo,
       logoFrame: redrawCount(
         logo?.frames.length ?? 0,
@@ -135,6 +139,12 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
       ),
     },
   );
+}
+
+/** The `doing:` row of this session, by the settings that this process was given. */
+function gatherOwnDoing(env: NodeJS.ProcessEnv, prefix: string | undefined): string | undefined {
+  const stateDir = resolveDoingStateDir(env.XDG_STATE_HOME, env.HOME);
+  return gatherDoing(prefix, new Date(), env.COLUMNS, stateDir, diskRepositoryProbe.readText);
 }
 
 /** What the bell shows now, by the settings and the project folder that this process was given. */

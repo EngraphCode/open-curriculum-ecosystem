@@ -6,6 +6,9 @@
   Amended (2026-07-29, MCP-353, owner-confirmed): the MCP projection's pointer shape is superseded on
   directory-policy grounds — the tool now serves a baked, parity-gated digest and the pointer resource
   is deleted; see §Amendment (2026-07-29).
+  Amended (2026-12-27): the AGENT.md §Orientation Requests routing block, named below, is now one line
+  under AGENT.md §Open the page at its moment. It sends whoever is asked what this repository is, or how
+  to begin, to the same skill. The decision is unchanged.
 - **Thread:** `orientation-skills-family`.
 - **Builds on:**
   [PDR-112](../../../.agent/practice-core/decision-records/PDR-112-teaching-surface-family-across-a-portability-seam.md)

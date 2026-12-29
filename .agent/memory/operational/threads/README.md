@@ -223,7 +223,7 @@ Work that a plan holds is not listed here again.
    pattern files, existing PDRs). Follow the explicit links.
 5. Foundation directives: `principles.md` and
    `schema-first-execution.md`; and the
-   `metacognition` skill, which holds the text that directive held.
+   `metacognition` skill.
    Open `testing-strategy.md` and `orientation.md` at the moments that
    `start-right` names in its step 1.
 

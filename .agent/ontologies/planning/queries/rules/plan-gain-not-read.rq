@@ -1,0 +1,12 @@
+# Looks for a line under `## Who gains` that belongs to no entry, and quotes it.
+# With no entry at all, the rule of the level on `## Who gains` refuses the plan and gives the form, so nothing is said here a second time.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:gainNotRead ?line .
+  FILTER EXISTS { ?subject plan:hasGain ?gain }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("Under `## Who gains` stands a line that belongs to no entry: \"", ?line, "\". Nothing stands there but entries, each of this form and in this order: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. A text may run on over the next lines, four spaces in. Give a part that is in another form, or out of order, its form and its place. Take out anything else, or put it under `## Why` or `## Impact`.") AS ?message)
+}

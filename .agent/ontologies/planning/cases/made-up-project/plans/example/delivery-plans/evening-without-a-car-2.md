@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-c776-717b-8780-18c4eeebe65e
-version: 01a2b3d3-f79f-732d-83d6-29f6b95b6d9e
+version: 01a2b929-12d1-7335-82ef-9c6f82008847
 type: DeliveryPlan
 title: Two streets side by side
 state: named
@@ -28,10 +28,21 @@ stopping_criteria:
 
 Anybody can set two streets of Umbleworth side by side, and see what each can reach in twenty minutes at the same hour. A street with a late bus has a wider evening than the next one, and no timetable shows that. The map of one stop is changed to work for any street, and two of them are drawn on one page, with the number of places under each and a mark on those that only the bus reaches.
 
+## Why
+
+Whoever has a car does not see what a late bus is worth, and whoever has none cannot show it. The two talk about the cost alone.
+
 ## Intent
 
 One page that shows what a late bus makes possible to a person who has never thought about it.
 
 ## Who gains
 
-- A person who asks for a late bus can show what their street would gain by it.
+- **A person who asks for a late bus**
+  - **When:** They stand before the town council, and have two minutes to speak.
+  - **Value:** Show what an evening on their street would gain by one bus more.
+  - **Happened:** In October, a woman from Tarn Lane asked for one, and was told that nobody would use it.
+
+## Impact
+
+The council weighs what people could do in an evening, and not only what a bus costs.

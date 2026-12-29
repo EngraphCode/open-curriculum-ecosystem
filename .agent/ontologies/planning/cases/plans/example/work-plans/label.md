@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-000000000018
-version: 01a2b279-c1e3-7f49-89a6-8935f65f1680
+version: 01a2b929-0c4e-741c-8092-67aa795b2d3f
 type: WorkPlan
 title: Label the shelf
 state: done
@@ -36,10 +36,21 @@ criteria:
 
 The shelf is no use unread. A clear page saves a question. It is made from the list of tools.
 
+## Why
+
+The tools stand on the shelf with nothing to tell them apart.
+
 ## Job
 
 Write the page from the list of tools, by name.
 
 ## Who gains
 
-- A household can read what is on the shelf.
+- **A household at the shelf**
+  - **When:** They look for a tool that they have never used.
+  - **Value:** Pick the right tool by its label.
+  - **Happened:** On the first morning, a rasp went home as a file.
+
+## Impact
+
+People come back with the job done, and not with the wrong tool.

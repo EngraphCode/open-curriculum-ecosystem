@@ -5,7 +5,7 @@
     "the title of the list": "title: List the tools\n",
     "the script of the step": "    script: example/scripts/pairs.ts\n",
     "what a test that is not there runs": "        runs: example/tests/loans.test.ts\n",
-    "stopped, with the reason": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+    "stopped, with the reason": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\n"
   },
   "cases": [
     {
@@ -20,7 +20,10 @@
               "move": "example/planning-vision.md",
               "to": "example/vision.md"
             }
-          ]
+          ],
+          "says": {
+            "example/vision.md": "The file is at `vision.md`. In the folder of plans, a plan of its level lies at `planning-vision.md`. Move the file, or mend its `type`."
+          }
         },
         {
           "at": [
@@ -31,7 +34,10 @@
               "move": "example/work-plans/list.md",
               "to": "example/strategic-plans/list.md"
             }
-          ]
+          ],
+          "says": {
+            "example/strategic-plans/list.md": "The file is at `strategic-plans/list.md`. In the folder of plans, a plan of its level lies at `work-plans/<name>.md`. Move the file, or mend its `type`."
+          }
         },
         {
           "at": [
@@ -42,7 +48,10 @@
               "move": "example/work-plans/list.md",
               "to": "example/work-plans/shelf/list.md"
             }
-          ]
+          ],
+          "says": {
+            "example/work-plans/shelf/list.md": "The file is at `work-plans/shelf/list.md`. In the folder of plans, a plan of its level lies at `work-plans/<name>.md`. Move the file, or mend its `type`."
+          }
         }
       ],
       "twins": [
@@ -190,7 +199,7 @@
           },
           {
             "write": "another/planning-vision.md",
-            "text": "---\nid: {new1}\nversion: 01a2b279-c1e3-779b-8753-641b72cad47b\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b279-c1e3-7349-8753-641b72cad47b\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+            "text": "---\nid: {new1}\nversion: 01a2b941-3aee-7653-80f2-0bdd7d9760f2\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-7585-80f2-0bdd7d9760f2\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
           }
         ],
         [
@@ -472,7 +481,7 @@
             {
               "in": "example/work-plans/list.md",
               "from": "state: open\n",
-              "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+              "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
             },
             {
               "in": "example/work-plans/sign.md",
@@ -746,6 +755,18 @@
         [
           {
             "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/new/\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "title: Put up the sign\n",
+            "to": "title: Put up the sign\ndocuments:\n  - id: {new1}\n    path: example/new/page.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
             "from": "{{the title of the list}}",
             "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/shelf/list.md\n"
           }
@@ -928,7 +949,7 @@
           {
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
           },
           {
             "in": "example/work-plans/sign.md",
@@ -1930,14 +1951,14 @@
       {
         "in": "example/work-plans/sign.md",
         "from": "state: open\n",
-        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+        "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
       }
     ],
     "the shelf and its open work are stopped": [
       {
         "in": "example/delivery-plans/shelf.md",
         "from": "state: live\n",
-        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {shelf-n}\n    criterion: {shelf-c}\n"
+        "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {shelf-n}\n    criterion: {shelf-c}\n"
       },
       {
         "in": "example/delivery-plans/shelf.md",
@@ -1950,12 +1971,12 @@
       {
         "in": "example/work-plans/list.md",
         "from": "state: open\n",
-        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+        "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
       },
       {
         "in": "example/work-plans/sign.md",
         "from": "state: open\n",
-        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+        "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
       }
     ],
     "a test that is not there proves a second initiative": [

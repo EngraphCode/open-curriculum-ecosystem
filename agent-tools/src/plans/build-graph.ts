@@ -10,7 +10,6 @@ import type { Quad } from '@oaknational/graph-core/term';
 import {
   loadFrontMatter,
   type FrontMatterError,
-  type FrontMatterOptions,
   type PlanOrigin,
 } from '@oaknational/graph-ingest/front-matter';
 import type { DerivedRelation, ReadyRelation, RuleQuery } from '@oaknational/graph-validate';
@@ -20,6 +19,8 @@ import type { CouldNotRunError } from './command-result.js';
 import { madeBy, withDerivedPlaces } from './derived-places.js';
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
+import { formsOf } from './forms.js';
+import { gainFacts, gainOrigins } from './gain-facts.js';
 import { headingsOf } from './headings.js';
 import { listFacts, type RepositoryLists } from './list-facts.js';
 import { mainFacts, type RelationError } from './main-facts.js';
@@ -35,7 +36,7 @@ import { readThemes, readTurtle } from './read-turtle.js';
 import { deriveFrom, readRelations, relationFiles } from './relations.js';
 import { markFact, ruleFacts, rulesInShapes } from './rule-facts.js';
 import { classesOfParts, partFacts, runFacts, withTerms, type NoTermError } from './run-facts.js';
-import { ANSWER_BASE, PLAN, PLAN_BASE, RELATION_BASE, RULE_BASE, SHACL } from './vocabulary.js';
+import { ANSWER_BASE, PLAN, RELATION_BASE, RULE_BASE, SHACL } from './vocabulary.js';
 import { oneWordEach, wordsOf } from './words.js';
 
 /** The ontology, read once for any number of runs. */
@@ -71,7 +72,7 @@ export interface PlanningGraph {
   readonly derived: readonly DerivedRelation[];
   /** What main held, in the graph that the vocabulary has for it. No other statement here is in it. */
   readonly onMain: readonly Quad[];
-  /** The file of every plan and of every part of one, by its value. */
+  /** The file of every plan, of every part of one and of every entry under `## Who gains`, by its value. */
   readonly origins: ReadonlyMap<string, PlanOrigin>;
   /** The address of each file's own plan or record, and of none of its parts. */
   readonly wholes: ReadonlySet<string>;
@@ -154,26 +155,6 @@ export function readOntology(files: OntologyFiles): Result<PlanningOntology, Cou
   });
 }
 
-/**
- * What a file of plans is read with, on main as today. A request stands in a register, which not
- * every run reads, so a link to one may lead to nothing that was given. Work that changes no file
- * says so with an empty list, and a rule says which plan may.
- */
-export const formsOf = ({
-  context,
-  headings,
-}: Pick<PlanningOntology, 'context' | 'headings'>): FrontMatterOptions => ({
-  context,
-  headings,
-  base: PLAN_BASE,
-  mayLeadOutside: wordsFor(`${PLAN}toRequest`, context),
-  mayBeEmpty: wordsFor(`${PLAN}writes`, context),
-});
-
-/** The word that a plan has for a property, where the context has one. */
-const wordsFor = (property: string, context: string): ReadonlySet<string> =>
-  new Set([...wordsOf(context)].flatMap(([address, word]) => (address === property ? [word] : [])));
-
 /** Whether there is any rule, without which a check would find nothing wrong. */
 export function hasRules({ shapes, ruleQueries }: PlanningOntology): boolean {
   return (
@@ -214,11 +195,13 @@ export async function buildGraph(
   }
   const { quads, origins, typed } = loaded.value;
   const words = wordsOf(context);
+  const gains = gainFacts(quads);
   const found = [
     ...runFacts({ repositories, registers }, places),
     ...listFacts(lists.today),
     ...(await placeFacts(quads, { places, typed, origins, words })),
     ...saidFacts(quads, origins),
+    ...gains,
     ...markFacts(marksOf(loaded.value, markTerms)),
   ];
   const facts = withTerms(found, terms);
@@ -238,7 +221,7 @@ export async function buildGraph(
     stated,
     derived: derived.value,
     quads: [...stated, ...derived.value.flatMap(({ quads: made }) => made)],
-    origins,
+    origins: new Map([...origins, ...gainOrigins(gains, origins)]),
     wholes: new Set(
       quads
         .filter(({ predicate }) => predicate.value === `${PLAN}readFrom`)

@@ -30,6 +30,7 @@
       "Skill(oak-experiment)",
       "Skill(oak-one-home)",
       "Skill(oak-free-play)",
+      "Skill(oak-ideas-into-plans)",
       "Skill(oak-inter-practice-collaboration)",
       "Skill(oak-metacognition)",
       "Skill(oak-field-notes)",
@@ -42,6 +43,7 @@
       "Skill(oak-semantic-merge)",
       "Skill(oak-set-up-worktree-lane)",
       "Skill(oak-specification)",
+      "Skill(oak-split-a-plan)",
       "Skill(oak-start-right)",
       "Skill(oak-ticket-management)",
       "Skill(oak-under-the-hood)",
@@ -63,6 +65,7 @@
       "Skill(oak-experiment:*)",
       "Skill(oak-one-home:*)",
       "Skill(oak-free-play:*)",
+      "Skill(oak-ideas-into-plans:*)",
       "Skill(oak-inter-practice-collaboration:*)",
       "Skill(oak-metacognition:*)",
       "Skill(oak-field-notes:*)",
@@ -75,6 +78,7 @@
       "Skill(oak-semantic-merge:*)",
       "Skill(oak-set-up-worktree-lane:*)",
       "Skill(oak-specification:*)",
+      "Skill(oak-split-a-plan:*)",
       "Skill(oak-start-right:*)",
       "Skill(oak-ticket-management:*)",
       "Skill(oak-under-the-hood:*)",
@@ -225,6 +229,16 @@
             "timeout": 60
           }
         ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh\" node \"${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-session-title-hook.js\"",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "PreCompact": [
@@ -246,14 +260,14 @@
     "refreshInterval": 10
   },
   "enabledPlugins": {
-    "sentry@claude-plugins-official": true,
-    "mcp-server-dev@claude-plugins-official": true,
+    "sentry@claude-plugins-official": false,
+    "mcp-server-dev@claude-plugins-official": false,
     "sonarqube@claude-plugins-official": true,
-    "linear@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true,
-    "posthog@claude-plugins-official": true,
-    "vercel@claude-plugins-official": true,
-    "elastic@anthropic-plugin-directory": true,
-    "sentry-cli@anthropic-plugin-directory": true
+    "linear@claude-plugins-official": false,
+    "frontend-design@claude-plugins-official": false,
+    "posthog@claude-plugins-official": false,
+    "vercel@claude-plugins-official": false,
+    "elastic@anthropic-plugin-directory": false,
+    "sentry-cli@anthropic-plugin-directory": false
   }
 }

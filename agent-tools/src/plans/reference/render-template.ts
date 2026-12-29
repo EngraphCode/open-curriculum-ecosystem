@@ -4,12 +4,14 @@
  * Every value is left empty, since the loader refuses an empty value and names its line, where a
  * sample would pass and stay. What an author is told of a field or a section is the ontology's: words
  * that do not make it clear are mended there, and never here. The words of the opening are here, since
- * they are the same for every tier.
+ * they are the same for every tier, but for the first paragraph of a vision, and for an open question
+ * on a level whose pages are agreed before there is a plan that could hold it.
  *
  * @packageDocumentation
  */
 
 import type { FieldEntry, PartEntry, TemplateEntry, TierEntries } from './template-entries.js';
+import type { SizeLimits } from './tier-facts.js';
 
 const HEAD = [
   'Fill in every value left empty, or take out the field, the entry or the heading where its words let you.',
@@ -18,16 +20,40 @@ const HEAD = [
   'Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.',
   'Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.',
 ];
+/** What the first paragraph of a vision holds, by what an author writes as its `type`. */
+const VISION = 'Vision';
+const SUMMARY_OF_VISION =
+  'what the repository holds, and whom it is for. The vision itself stands under `## The vision`.';
+const SUMMARY_OF_OTHERS =
+  'the change, then how it will be done. Why it matters stands under `## Why`.';
+
+/** The levels above those whose pages hold open questions, by what an author writes as `type`. */
+const ABOVE_THE_QUESTIONS: ReadonlySet<string> = new Set([VISION, 'Initiative']);
+const OPEN_QUESTION =
+  'Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it.';
+const NO_PLAN_YET =
+  ' Until there is such a plan, write the question in the description of the pull request that brings this page, and put it to the owner when they are asked to agree to the page.';
+
 /** The title and the summary. The heading is left empty, so a template that nobody filled in is refused. */
-const OPENING = [
+const opening = (type: string, answers: string | undefined): readonly string[] => [
   '',
   '#',
   '',
   '<!--',
   'The title, the same as `title` above, letter for letter.',
-  'Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.',
+  `Under it, one paragraph with no labels, about 80 words: ${type === VISION ? SUMMARY_OF_VISION : SUMMARY_OF_OTHERS} Write it for somebody who has nothing else open. No section below repeats it.`,
+  `${OPEN_QUESTION}${ABOVE_THE_QUESTIONS.has(type) ? NO_PLAN_YET : ''}`,
+  ...(answers === undefined ? [] : [answers]),
   '-->',
 ];
+
+const COUNT = new Intl.NumberFormat('en-GB');
+
+const limitsLine = ({ lines, characters, frontMatter }: SizeLimits): string =>
+  `The front matter has at most ${COUNT.format(frontMatter)} characters, and the page below it at most ${COUNT.format(lines)} lines and ${COUNT.format(characters)} characters.`;
+
+const fileLine = (file: string): string =>
+  `The file lies at \`${file}\` in the folder of its repository's plans. To check it, run \`pnpm agent-tools:plans\` with \`--root <repository>=<that folder>\` for its repository, and for each that its plans are read with.`;
 
 const INDENT = '  ';
 const ITEM = '- ';
@@ -87,8 +113,14 @@ function headingLines(heading: TemplateEntry): readonly string[] {
 }
 
 /** Write the template of a tier: its front matter, with the words of each field above it, its opening, and its headings. */
-export function renderTemplate({ type, note, fields, headings }: TierEntries): string {
-  const head = [...HEAD, ...(note === undefined ? [] : [note])];
+export function renderTemplate(tier: TierEntries): string {
+  const { type, note, limits, file, answers, fields, headings } = tier;
+  const head = [
+    ...HEAD,
+    ...(limits === undefined ? [] : [limitsLine(limits)]),
+    ...(file === undefined ? [] : [fileLine(file)]),
+    ...(note === undefined ? [] : [note]),
+  ];
   const lines = [
     '---',
     ...head.map(comment),
@@ -96,7 +128,7 @@ export function renderTemplate({ type, note, fields, headings }: TierEntries): s
     `type: ${type}`,
     ...fields.flatMap(fieldLines),
     '---',
-    ...OPENING,
+    ...opening(type, answers),
     ...headings.flatMap(headingLines),
   ];
   return `${lines.join('\n')}\n`;

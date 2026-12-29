@@ -145,13 +145,14 @@ cheap first-hand check, run the check before adjudicating — reviewer
 contradiction is a gift (a 2026-07-02 panel's opposite claims about an
 exported function were settled by one direct read of the source).
 
-## Reviewer Reports Arrive Only on Request
+## A Reviewer's Report Comes in Its Hand-Back
 
 Two reviewer shapes, two procedures — read the dispatched definition's
-tool list before choosing. A reviewer that CARRIES a message tool delivers
-its report ONLY on an explicit SendMessage request — a summary-less idle
+tool list before choosing. A reviewer that CARRIES a message tool is
+asked by its brief for the report in its hand-back. A summary-less idle
 notification means NO report was emitted (6/6 instances, late July 2026):
-request the report, never infer one from the idle. A reviewer that carries
+look in its transcript, and if it holds no report, start a fresh reviewer,
+and never infer a report from the idle. A reviewer that carries
 NO message tool (the expert reviewers declared with Read/Grep/Glob/Bash,
 `assumptions-expert` with WebFetch and WebSearch added, and the Cricket legs
 declared with Read) cannot send anything: its idle IS the finish and the
@@ -168,8 +169,8 @@ dark 10/10 while unnamed ones reported; prefer unnamed reviewer dispatches.
 
 Harvest on the FIRST idle: reviewers and Crickets that finished idle with
 no report delivered cost a resend round each (six in one session,
-2026-09-01). Idle-notification results truncate at roughly 4 KB — request
-the tail by SendMessage per truncation; the cap, not the subagent, bounds
+2026-09-01). Idle-notification results truncate at roughly 4 KB — read
+the rest in its transcript; the cap, not the subagent, bounds
 report size. And a subagent stopped mid-report at an owner's "stop all
 processes" may already have written its verdict to the mailbox: read the
 mailbox (or the transcript) once more at resume before declaring a review
@@ -214,16 +215,25 @@ independent instances), so the external lens is the working instrument.
 
 ## Reviewer Model Tier
 
-Every expert-reviewer dispatch passes `model: opus` explicitly — reviewer
-verdicts steer dispositions, so the judgement tier is not left to the
-default (owner standing direction; bulk mechanical sweeps may tier
-per-leg, but REVIEW legs stay on Opus). Under a live provider-overload
-wave the owner ruled a conditional fallback (2026-07-30, verbatim: *"if
-Opus is still overloaded, we can fall back to Fable-low, but critically
-assess all output"*): fall back UP in capability at lower effort — never
-downgrade to a smaller tier, never drop the review — and treat every
-fallback verdict as needing first-hand critical assessment before it
-steers a disposition.
+Use the reviewer types that are defined, each with its own perspective
+and question. The owner, 2026-12-28: "We have a number of types of
+reviewer defined in the OCE subagent definitions, please make sure that
+they are used. Multiple Sonnet reviewers from different perspectives may
+be more effective than a single Opus reviewer, or fairer to say they
+will miss different things". Our reading: the named experts run on
+Sonnet, several where the change warrants it, and the general `reviewer`
+stays on Opus, as he asked on 2026-12-20. An Opus reviewer stands beside
+the experts where the change touches a guard, sign-in, privacy or
+secrets, or can delete or publish, and as the challenger of the frame
+that the stance gradient below asks for. Every dispatch of a definition
+that pins no model names one, since it otherwise inherits the session's
+in silence. Under a live provider-overload wave the owner ruled a
+conditional fallback (2026-07-30, verbatim: *"if Opus is still
+overloaded, we can fall back to Fable-low, but critically assess all
+output"*): fall back UP in capability at lower effort — never downgrade
+to a smaller tier, never drop the review — and treat every fallback
+verdict as needing first-hand critical assessment before it steers a
+disposition.
 
 **Generalised (owner word, 2026-07-31): the fallback rule binds ALL
 model-unavailability cases, not only review legs** — where a model is
@@ -714,12 +724,10 @@ standing requirement, 2026-06-10):
   adjust" as though it were one (owner clarification 2026-06-26).
   Distinguish doctrine surfaces (enforce alignment) from owner scratchpads
   (their content is automatically the owner's deliberate choice).
-- **A spend-limit-killed sub-agent resumes cheaply via a message to the
-  SAME agent id** — the harness resumes from the agent's own transcript
-  with context intact, far cheaper than a fresh dispatch (two worked
-  instances, 2026-07-07). Pair every resume with a
-  recompute-from-disk-first instruction: git status is file truth, re-run
-  the last scoped observation, treat unverified memory as claims.
+- **A sub-agent killed by a spend limit is not resumed.** Give a fresh one
+  what it left, on disk and on its branch. Git status is file truth: it runs
+  the last observation again, and treats what the first one remembered as
+  claims.
 - **A result carrying a "safety classifier was unavailable" note is
   extra-unverified.** Rerun the same sub-agent with the same brief, or
   independently ground each load-bearing claim first-hand, before folding

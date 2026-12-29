@@ -84,7 +84,7 @@ per class:
   merged line count); no hand-splicing needed for this class. The arithmetic proof applies
   to the RAW `--union` output, before any same-lesson dedup pass — deduplication breaks the
   arithmetic by design. **A rotation on one side and appends on the other is this class's
-  most dangerous shape** (worked, 2026-08-06 branch reconciliation): neither side's change
+  most dangerous shape**: neither side's change
   is wrong, so a line-merge resolves confidently either way. The safe order is to prove the
   DRAIN lossless first — `cmp` the archive's head against the pre-rotation file — after
   which the rotation stands and only the un-homed appends need carrying across.
@@ -128,9 +128,9 @@ side is ever dropped to fit a structure or a limit.**
    oddly, a row inserted mid-table). Read the entire section both sides touched.
    Heading-level proofs structurally cannot see WITHIN-LINE edits: when you choose one
    side of an index-class file, diff the REJECTED side against base for line-level edits
-   outside the region that superseded it, and re-apply each (worked instance, PR #324
-   round 2: an ours-wins resolution silently reverted the other side's
-   `current/`→`active/` link corrections; caught by two reviewers).
+   outside the region that superseded it, and re-apply each. Otherwise an ours-wins
+   resolution can silently revert small corrections that the other side made, such as a link
+   put right from `current/` to `active/`.
 5. **Respect fitness limits.** These files carry line/char limits in frontmatter. If the
    union overflows, land it whole: the cure is a separate `graduate` pass, per the file's
    `overflow_disposition` or `drain_strategy` — NEVER drop a concept to fit.
@@ -164,21 +164,21 @@ side is ever dropped to fit a structure or a limit.**
    set-diff structurally cannot see.
 9. **Recompute LINKS over the unioned sections.** A union re-introduces the stale side's
    links, not just its content — a path correct when written and broken after a later
-   move rides back in (worked instance: a `current/` plan link re-introduced after the
-   `active/` move). From the merged file's folder, run `test -e` on the path of
+   move rides back in, such as a link to a plan in `current/` once the plan has moved to
+   `active/`. From the merged file's folder, run `test -e` on the path of
    each relative target the union (re-)introduced.
 10. **Second reader, from the object store.** A second seat reads the merge commit with
     `git show <sha>:<file>` (no tree access needed) and re-runs the proofs independently:
     markers count; heading set-diff of EACH clean side against the result; "result lines
     outside main ∪ ours" (nothing invented); "main lines absent from the result" read line
     by line; the era witness; `git diff --stat <side> <result> -- <files that should equal
-    that side>`. Both the tool and the merger can be confident and wrong (above): the
-    second read found one factual cure (a release number) and three dropped facts that git
-    and the merger had both read as clean, inside a minute (2026-09-02). For a ROTATED
+    that side>`. Both the tool and the merger can be confident and wrong (above). This read
+    can take little time, and can find wrong facts, such as a release number, and dropped ones
+    that git and the merger both read as clean (seen once). For a ROTATED
     append-only surface met at a fold, add the archive-coverage check: diff the incoming
-    side's entry HEADINGS against the rotation archive, content-grep before declaring a gap
-    (113 of 116 covered, one under its trued heading), and carry only the genuinely absent
-    entries under a dated union note (2026-08-17).
+    side's entry HEADINGS against the rotation archive, content-grep before declaring a gap,
+    since an entry may be there under a corrected heading, and carry only the genuinely absent
+    entries under a dated union note.
 
 ## Where the rest is
 

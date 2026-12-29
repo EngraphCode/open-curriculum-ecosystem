@@ -1,6 +1,6 @@
 {
   "texts": {
-    "a work plan with the id of the list": "---\nid: {list}\nversion: new\ntype: WorkPlan\ntitle: Name the tools\nstate: open\nkind: new work\nserves:\n  - id: {list-serves}\n    plan: {shelf}\nestimate_minutes: 5\nwrites:\n  - example/shelf/names.md\ndecisions:\n  - id: {new1}\n    question: Who gives a tool its name?\n    answer: Its owner.\nfind_first:\n  - id: {new2}\n    path: example/docs/\nupdate_after:\n  - id: {new5}\n    path: example/shelf/names.md\ncriteria:\n  - id: {new6}\n    text: Each tool has one name.\n    proofs:\n      - id: {new4}\n        kind: tool\n        shows: No two names are of one tool.\n        runs: example/scripts/pairs.ts\n---\n\n# Name the tools\n\nA tool with two names is lent twice. One name each is enough.\n\n## Job\n\nWrite the names, one for each tool.\n\n## Who gains\n\n- A household asks for a tool by one name.\n"
+    "a work plan with the id of the list": "---\nid: {list}\nversion: new\ntype: WorkPlan\ntitle: Name the tools\nstate: open\nkind: new work\nserves:\n  - id: {list-serves}\n    plan: {shelf}\nestimate_minutes: 5\nwrites:\n  - example/shelf/names.md\ndecisions:\n  - id: {new1}\n    question: Who gives a tool its name?\n    answer: Its owner.\nfind_first:\n  - id: {new2}\n    path: example/docs/\nupdate_after:\n  - id: {new5}\n    path: example/shelf/names.md\ncriteria:\n  - id: {new6}\n    text: Each tool has one name.\n    proofs:\n      - id: {new4}\n        kind: tool\n        shows: No two names are of one tool.\n        runs: example/scripts/pairs.ts\n---\n\n# Name the tools\n\nA tool with two names is lent twice. One name each is enough.\n\n## Why\n\nA tool with two names is lent twice.\n\n## Job\n\nWrite the names, one for each tool.\n\n## Who gains\n\n- **A household that asks for a tool**\n  - **When:** They know one of its two names.\n  - **Value:** Ask for the tool by the name that is on the list.\n  - **Happened:** Two were promised the same saw in May.\n\n## Impact\n\nNobody is promised a tool that is out.\n"
   },
   "steps": {
     "main has a second strategic plan, a sketch": [
@@ -16,7 +16,7 @@
       },
       {
         "in": "example/strategic-plans/more.md",
-        "from": "    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n",
+        "from": "    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
         "to": ""
       },
       {
@@ -41,7 +41,7 @@
       },
       {
         "write": "other/planning-vision.md",
-        "text": "---\nid: {new4}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new5}\nagreed:\n  - id: {new6}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+        "text": "---\nid: {new4}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new5}\nagreed:\n  - id: {new6}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
       },
       {
         "listOf": "other",
@@ -63,7 +63,7 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
+              "from": "version: 01a2b929-0c4e-76d4-846b-598d11b180e8\n",
               "to": "version: draft\n"
             },
             {
@@ -82,7 +82,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+              "from": "    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
               "to": "    version: 7\n"
             },
             {
@@ -103,7 +103,7 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
+            "from": "version: 01a2b929-0c4e-76d4-846b-598d11b180e8\n",
             "to": "version: draft\n"
           }
         ]
@@ -161,8 +161,8 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
-              "to": "version: 01a2b279-c1e3-7f49-89a6-8935f65f1680\n"
+              "from": "version: 01a2b929-0c4e-76d4-846b-598d11b180e8\n",
+              "to": "version: 01a2b929-0c4e-741c-8092-67aa795b2d3f\n"
             },
             {
               "keep": "version",
@@ -178,8 +178,8 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
-            "to": "version: 01a2b279-c1e3-7f49-89a6-8935f65f1680\n"
+            "from": "version: 01a2b929-0c4e-76d4-846b-598d11b180e8\n",
+            "to": "version: 01a2b929-0c4e-741c-8092-67aa795b2d3f\n"
           }
         ]
       ]
@@ -474,8 +474,26 @@
           },
           {
             "in": "example/delivery-plans/shelf.md",
-            "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+            "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/anew.md",
+            "title": "The loans book"
+          },
+          {
+            "in": "example/strategic-plans/anew.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: sketch\nplace: 2"
+          },
+          {
+            "remove": "example/delivery-plans/book.md"
           }
         ]
       ]
@@ -897,7 +915,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]
@@ -932,7 +950,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]

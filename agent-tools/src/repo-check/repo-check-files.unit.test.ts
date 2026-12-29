@@ -8,7 +8,6 @@ import { describe, expect, it } from 'vitest';
 
 import {
   argvChunks,
-  combinedExitCode,
   globSignificantPaths,
   markdownlintArgs,
   markdownOnly,
@@ -69,6 +68,29 @@ describe('parseSymlinkPaths', () => {
   });
 });
 
+describe('prettierArgs', () => {
+  const check = prettierArgs('check', ['a.md']);
+  const repair = prettierArgs('write', ['a.md']);
+
+  it('makes a check read-only, and has it skip the files prettier cannot parse', () => {
+    expect(check).toContain('--check');
+    expect(check).toContain('--ignore-unknown');
+    expect(check).not.toContain('--write');
+  });
+
+  it("keeps a check off the repair's cache: it names another place, and asks for no cache", () => {
+    const repairCache = 'node_modules/.cache/prettier/.prettier-cache';
+    expect(check).toContain('--cache-location');
+    expect(check).not.toContain(repairCache);
+    expect(check).not.toContain('--cache');
+  });
+
+  it('leaves the repair on the default cache, which prettier mends when it is damaged', () => {
+    expect(repair).toContain('--cache');
+    expect(repair).not.toContain('--cache-location');
+  });
+});
+
 describe('trackedCheckFiles', () => {
   it('drops tracked paths gone from the working tree and symbolic links, keeping order', () => {
     expect(
@@ -118,20 +140,6 @@ describe('argvChunks', () => {
       ['a-very-long-path'],
       ['b'],
     ]);
-  });
-});
-
-describe('combinedExitCode', () => {
-  it('passes when every run passed', () => {
-    expect(combinedExitCode([0, 0, 0])).toBe(0);
-  });
-
-  it('gives the first failing status when any run failed', () => {
-    expect(combinedExitCode([0, 2, 1])).toBe(2);
-  });
-
-  it('passes when nothing ran', () => {
-    expect(combinedExitCode([])).toBe(0);
   });
 });
 

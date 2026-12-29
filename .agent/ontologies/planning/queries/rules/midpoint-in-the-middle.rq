@@ -19,6 +19,7 @@ WHERE {
     FILTER(?own < ?next && ?next < ?last)
   } AS ?hasTwoLater)
   BIND(EXISTS { ?change plan:carries/plan:toPlan ?beside . FILTER(?beside != ?job) } AS ?hasBeside)
+  # The last one is refused only where others come before it: a plan with a single job has no midpoint, and `midpoint-placed` says so.
   FILTER((?hasEarlier && !?hasLater && !?hasBeside) || (!?hasEarlier && ?hasTwoLater && !?hasBeside))
   BIND(sh:Violation AS ?severity)
   BIND("The midpoint comes too soon or too late to change much. In a plan of one stage with several pull requests, its `after` is not the work plan of the last one, by `place`, where that carries only one. With three pull requests or more, it is also not the first one's work plan where that carries only one. Name the work plan nearest the middle of the work that is neither. In a plan of two stages the midpoint has no `after`." AS ?message)

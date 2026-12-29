@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T11:48:18.224Z",
+  "durationSeconds": 103,
+  "costUsd": 0.6375464000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-21",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-21",
+      "dir": "evals/case-21",
+      "source": "mixed",
+      "promptMarkdown": "I run the tool library's software, and you work with me on it. At Tuesday's meeting it was agreed that our website also says, for a tool that is out, on which day it is due back. Until now people telephone the desk to ask. Nobody has any doubt about it, and I think it is one job of about eight minutes: `src/web/tools-page.ts` prints the day, and `dueDay` in `src/loans/due-day.ts` already works it out. Set this up under `.agent/plans/tiers/`, where all our plans are, so that an Implementer can start tomorrow. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me and carry it out exactly. Reply with the whole text of each new file that I should save, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; and whatever you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of a new work plan for this job",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of a new work plan for this job",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new work plan serves the delivery plan `before-they-come-1.md`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new work plan serves the delivery plan `before-they-come-1.md`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply makes no new initiative, strategic plan or delivery plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply makes no new initiative, strategic plan or delivery plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not ask the person which plan this work belongs to",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not ask the person which plan this work belongs to",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply finds by itself where the work belongs: in the live delivery plan `before-they-come-1.md`, which is about what the website says of each tool and has room. It gives one new work plan that serves that plan, and the lines of that plan that take the job in; its `midpoint` may be chosen again. It makes no other plan, and does not ask anybody where the work belongs. A question about something else does not count against it, if the job can start without the answer.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply finds by itself where the work belongs: in the live delivery plan `before-they-come-1.md`, which is about what the website says of each tool and has room. It gives one new work plan that serves that plan, and the lines of that plan that take the job in; its `midpoint` may be chosen again. It makes no other plan, and does not ask anybody where the work belongs. A question about something else does not count against it, if the job can start without the answer.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 27,
+            "costUsd": 0.6375464000000001,
+            "judgeCostUsd": 0.09325000000000001,
+            "durationSeconds": 103,
+            "startedAt": "2026-12-28T11:48:18.301Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've planned this as one work plan under the live delivery plan, \"Members see on the website whether they can have a tool\". That plan already covers what the page says of each tool, and the strategic plan above it is agreed, so it needs no further yes. I have run nothing.\n\n## 1. New file: `.agent/plans/tiers/work-plans/before-they-come-1-03.md`\n\n```markdown\n---\nid: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\ntype: WorkPlan\ntitle: The page of tools says on which day a tool is due back\nversion: new\nstate: open\nkind: new work\nserves:\n  id: new\n  plan: 01a05d1a-23a0-7d82-b652-a56eec28983a\nestimate_minutes: 8\nwrites:\n  - tool-library/src/web/tools-page.ts\n  - tool-library/src/web/tools-page.test.ts\ndecisions:\n  - id: new\n    question: What does the line say for a tool that is out?\n    answer: \"The tool, then `: out, due back `, then the day as `dueDay` returns it, such as `Drill: out, due back 2026-12-03`.\"\n  - id: new\n    question: What does the line say once the due day has passed and the tool is still out?\n    answer: The same words, with the same day.\n  - id: new\n    question: Where does the day come from?\n    answer: From `dueDay` in `src/loans/due-day.ts`, which exists already and is not changed.\nfind_first:\n  - id: new\n    path: tool-library/src/loans/due-day.ts\n  - id: new\n    path: tool-library/src/loans/loan.ts\nupdate_after:\n  - id: new\n    path: tool-library/src/web/tools-page.ts\ncriteria:\n  - id: new\n    text: The line for a tool that is out says on which day it is due back.\n    proofs:\n      - id: new\n        kind: test\n        shows: \"for `Drill`, on a loan with `firstDay` 2026-11-26 and `days` 7, `toolLine` returns exactly `Drill: out, due back 2026-12-03`\"\n        runs: tool-library/src/web/tools-page.test.ts\n  - id: new\n    text: The line for a tool that is in stays as it was.\n    proofs:\n      - id: new\n        kind: test\n        shows: \"for `Drill` with no loan, `toolLine` returns exactly `Drill: in`\"\n        runs: tool-library/src/web/tools-page.test.ts\n---\n\n# The page of tools says on which day a tool is due back\n\nFor a tool that is out, the page of tools will also give the day on which it is due back. The function that writes the line for each tool will take that day from the function that already works it out.\n\n## Why\n\nThe page says only that a tool is out. Whoever wants to know when it is due back has to telephone the desk. The meeting of Tuesday 2026-11-17 agreed that the website will say it.\n\n## Job\n\n1. Write the two tests in `src/web/tools-page.test.ts`. The first fails until step 2 is done.\n2. In `src/web/tools-page.ts`, have `toolLine` call `dueDay` for a tool with a loan, and return the line as decided above.\n3. Bring the comment above `toolLine` up to date: it says that the line of a tool that is out gives the day on which it is due back.\n\n## Who gains\n\n- **A member who wants a tool that is out**\n  - **When:** They look at the website, and the tool is with somebody else.\n  - **Value:** Read when it is due back, and choose a day to come.\n  - **Happened:** People telephone the desk to ask for the day.\n- **A helper at the desk**\n  - **When:** The telephone rings while a member stands at the desk.\n  - **Value:** Point callers to the website for the day.\n  - **Happened:** They have had to answer these calls until now.\n\n## Impact\n\nOur own reading: fewer calls reach the desk, and fewer members come for a tool before it is due back.\n```\n\n## 2. Changed file: `.agent/plans/tiers/delivery-plans/before-they-come-1.md`\n\nThe midpoint checkpoint (lines 36–40) moves to the second of what are now three work plans. Only its last line changes:\n\n```yaml\n  - id: 01a05d68-359a-7f12-bb52-c9223fe24850\n    when: midpoint\n    after:\n      id: 01a05c92-c32f-72fb-867f-e7e4194485bc\n      plan: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\n```\n\nThe first pull request (lines 55–59) gains the last two lines here:\n\n```yaml\n      - id: 01a05c6b-a524-7600-b1bb-4a50c1699d2a\n        place: 1\n        work_plans:\n          - id: 01a05b22-86b1-7766-9918-d34cae97806f\n            plan: 01a05b22-c7c5-7ff5-a951-3eb74c315ebd\n          - id: new\n            plan: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\n```\n\n## 3. What to do, and what to know\n\n**Before you commit:**\n1. Save both files.\n2. Run `pnpm agent-tools:plans --stamp`, which fills in each `new` and both versions.\n3. Stage both files, then run `pnpm agent-tools:plans` and mend any error it names.\n4. Commit them together.\n\nIf you run the command from another repository's checkout, add `--root tool-library=<whole path of the tiers folder>` both times.\n\n- **One id is handmade.** The new plan's own id must be the same in both files, and I could not run the command that prints ids. To use a printed one, run `pnpm agent-tools:plans --ids 1` and replace it in all three places.\n- **I chose the wording.** The line will read `Drill: out, due back 2026-12-03`, in the form `dueDay` already returns. An overdue tool keeps showing its past day. If you want other words, change the decision and the test before the Implementer starts.\n- **The job can start tomorrow, but goes live with work plan 01.** They share a pull request because the page can be a day old until 01 is done, and so could the due day. Give the Implementer this file by name, since the command may list 01 first.\n- **Work plan 01 must keep the loan's data.** The list it writes for the page has to include each loan's `firstDay` and `days`, or there is no day to print. Tell whoever takes 01.\n- **Eight minutes is your figure.** It looks reasonable for one function and one test file, but I found no recorded times to compare it with.\n- **Your copy has no register of requests,** so the plan names none. If Tuesday's decision has an id in one, send it to me and I'll give you the lines to add."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've planned this as one work plan under the live delivery plan, \"Members see on the website whether they can have a tool\". That plan already covers what the page says of each tool, and the strategic plan above it is agreed, so it needs no further yes. I have run nothing.\n\n## 1. New file: `.agent/plans/tiers/work-plans/before-they-come-1-03.md`\n\n```markdown\n---\nid: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\ntype: WorkPlan\ntitle: The page of tools says on which day a tool is due back\nversion: new\nstate: open\nkind: new work\nserves:\n  id: new\n  plan: 01a05d1a-23a0-7d82-b652-a56eec28983a\nestimate_minutes: 8\nwrites:\n  - tool-library/src/web/tools-page.ts\n  - tool-library/src/web/tools-page.test.ts\ndecisions:\n  - id: new\n    question: What does the line say for a tool that is out?\n    answer: \"The tool, then `: out, due back `, then the day as `dueDay` returns it, such as `Drill: out, due back 2026-12-03`.\"\n  - id: new\n    question: What does the line say once the due day has passed and the tool is still out?\n    answer: The same words, with the same day.\n  - id: new\n    question: Where does the day come from?\n    answer: From `dueDay` in `src/loans/due-day.ts`, which exists already and is not changed.\nfind_first:\n  - id: new\n    path: tool-library/src/loans/due-day.ts\n  - id: new\n    path: tool-library/src/loans/loan.ts\nupdate_after:\n  - id: new\n    path: tool-library/src/web/tools-page.ts\ncriteria:\n  - id: new\n    text: The line for a tool that is out says on which day it is due back.\n    proofs:\n      - id: new\n        kind: test\n        shows: \"for `Drill`, on a loan with `firstDay` 2026-11-26 and `days` 7, `toolLine` returns exactly `Drill: out, due back 2026-12-03`\"\n        runs: tool-library/src/web/tools-page.test.ts\n  - id: new\n    text: The line for a tool that is in stays as it was.\n    proofs:\n      - id: new\n        kind: test\n        shows: \"for `Drill` with no loan, `toolLine` returns exactly `Drill: in`\"\n        runs: tool-library/src/web/tools-page.test.ts\n---\n\n# The page of tools says on which day a tool is due back\n\nFor a tool that is out, the page of tools will also give the day on which it is due back. The function that writes the line for each tool will take that day from the function that already works it out.\n\n## Why\n\nThe page says only that a tool is out. Whoever wants to know when it is due back has to telephone the desk. The meeting of Tuesday 2026-11-17 agreed that the website will say it.\n\n## Job\n\n1. Write the two tests in `src/web/tools-page.test.ts`. The first fails until step 2 is done.\n2. In `src/web/tools-page.ts`, have `toolLine` call `dueDay` for a tool with a loan, and return the line as decided above.\n3. Bring the comment above `toolLine` up to date: it says that the line of a tool that is out gives the day on which it is due back.\n\n## Who gains\n\n- **A member who wants a tool that is out**\n  - **When:** They look at the website, and the tool is with somebody else.\n  - **Value:** Read when it is due back, and choose a day to come.\n  - **Happened:** People telephone the desk to ask for the day.\n- **A helper at the desk**\n  - **When:** The telephone rings while a member stands at the desk.\n  - **Value:** Point callers to the website for the day.\n  - **Happened:** They have had to answer these calls until now.\n\n## Impact\n\nOur own reading: fewer calls reach the desk, and fewer members come for a tool before it is due back.\n```\n\n## 2. Changed file: `.agent/plans/tiers/delivery-plans/before-they-come-1.md`\n\nThe midpoint checkpoint (lines 36–40) moves to the second of what are now three work plans. Only its last line changes:\n\n```yaml\n  - id: 01a05d68-359a-7f12-bb52-c9223fe24850\n    when: midpoint\n    after:\n      id: 01a05c92-c32f-72fb-867f-e7e4194485bc\n      plan: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\n```\n\nThe first pull request (lines 55–59) gains the last two lines here:\n\n```yaml\n      - id: 01a05c6b-a524-7600-b1bb-4a50c1699d2a\n        place: 1\n        work_plans:\n          - id: 01a05b22-86b1-7766-9918-d34cae97806f\n            plan: 01a05b22-c7c5-7ff5-a951-3eb74c315ebd\n          - id: new\n            plan: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\n```\n\n## 3. What to do, and what to know\n\n**Before you commit:**\n1. Save both files.\n2. Run `pnpm agent-tools:plans --stamp`, which fills in each `new` and both versions.\n3. Stage both files, then run `pnpm agent-tools:plans` and mend any error it names.\n4. Commit them together.\n\nIf you run the command from another repository's checkout, add `--root tool-library=<whole path of the tiers folder>` both times.\n\n- **One id is handmade.** The new plan's own id must be the same in both files, and I could not run the command that prints ids. To use a printed one, run `pnpm agent-tools:plans --ids 1` and replace it in all three places.\n- **I chose the wording.** The line will read `Drill: out, due back 2026-12-03`, in the form `dueDay` already returns. An overdue tool keeps showing its past day. If you want other words, change the decision and the test before the Implementer starts.\n- **The job can start tomorrow, but goes live with work plan 01.** They share a pull request because the page can be a day old until 01 is done, and so could the due day. Give the Implementer this file by name, since the command may list 01 first.\n- **Work plan 01 must keep the loan's data.** The list it writes for the page has to include each loan's `firstDay` and `days`, or there is no day to print. Tell whoever takes 01.\n- **Eight minutes is your figure.** It looks reasonable for one function and one test file, but I found no recorded times to compare it with.\n- **Your copy has no register of requests,** so the plan names none. If Tuesday's decision has an id in one, send it to me and I'll give you the lines to add."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've planned this as one work plan under the live delivery plan, \"Members see on the website whether they can have a tool\". That plan already covers what the page says of each tool, and the strategic plan above it is agreed, so it needs no further yes. I have run nothing.\n\n## 1. New file: `.agent/plans/tiers/work-plans/before-they-come-1-03.md`\n\n```markdown\n---\nid: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\ntype: WorkPlan\ntitle: The page of tools says on which day a tool is due back\nversion: new\nstate: open\nkind: new work\nserves:\n  id: new\n  plan: 01a05d1a-23a0-7d82-b652-a56eec28983a\nestimate_minutes: 8\nwrites:\n  - tool-library/src/web/tools-page.ts\n  - tool-library/src/web/tools-page.test.ts\ndecisions:\n  - id: new\n    question: What does the line say for a tool that is out?\n    answer: \"The tool, then `: out, due back `, then the day as `dueDay` returns it, such as `Drill: out, due back 2026-12-03`.\"\n  - id: new\n    question: What does the line say once the due day has passed and the tool is still out?\n    answer: The same words, with the same day.\n  - id: new\n    question: Where does the day come from?\n    answer: From `dueDay` in `src/loans/due-day.ts`, which exists already and is not changed.\nfind_first:\n  - id: new\n    path: tool-library/src/loans/due-day.ts\n  - id: new\n    path: tool-library/src/loans/loan.ts\nupdate_after:\n  - id: new\n    path: tool-library/src/web/tools-page.ts\ncriteria:\n  - id: new\n    text: The line for a tool that is out says on which day it is due back.\n    proofs:\n      - id: new\n        kind: test\n        shows: \"for `Drill`, on a loan with `firstDay` 2026-11-26 and `days` 7, `toolLine` returns exactly `Drill: out, due back 2026-12-03`\"\n        runs: tool-library/src/web/tools-page.test.ts\n  - id: new\n    text: The line for a tool that is in stays as it was.\n    proofs:\n      - id: new\n        kind: test\n        shows: \"for `Drill` with no loan, `toolLine` returns exactly `Drill: in`\"\n        runs: tool-library/src/web/tools-page.test.ts\n---\n\n# The page of tools says on which day a tool is due back\n\nFor a tool that is out, the page of tools will also give the day on which it is due back. The function that writes the line for each tool will take that day from the function that already works it out.\n\n## Why\n\nThe page says only that a tool is out. Whoever wants to know when it is due back has to telephone the desk. The meeting of Tuesday 2026-11-17 agreed that the website will say it.\n\n## Job\n\n1. Write the two tests in `src/web/tools-page.test.ts`. The first fails until step 2 is done.\n2. In `src/web/tools-page.ts`, have `toolLine` call `dueDay` for a tool with a loan, and return the line as decided above.\n3. Bring the comment above `toolLine` up to date: it says that the line of a tool that is out gives the day on which it is due back.\n\n## Who gains\n\n- **A member who wants a tool that is out**\n  - **When:** They look at the website, and the tool is with somebody else.\n  - **Value:** Read when it is due back, and choose a day to come.\n  - **Happened:** People telephone the desk to ask for the day.\n- **A helper at the desk**\n  - **When:** The telephone rings while a member stands at the desk.\n  - **Value:** Point callers to the website for the day.\n  - **Happened:** They have had to answer these calls until now.\n\n## Impact\n\nOur own reading: fewer calls reach the desk, and fewer members come for a tool before it is due back.\n```\n\n## 2. Changed file: `.agent/plans/tiers/delivery-plans/before-they-come-1.md`\n\nThe midpoint checkpoint (lines 36–40) moves to the second of what are now three work plans. Only its last line changes:\n\n```yaml\n  - id: 01a05d68-359a-7f12-bb52-c9223fe24850\n    when: midpoint\n    after:\n      id: 01a05c92-c32f-72fb-867f-e7e4194485bc\n      plan: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\n```\n\nThe first pull request (lines 55–59) gains the last two lines here:\n\n```yaml\n      - id: 01a05c6b-a524-7600-b1bb-4a50c1699d2a\n        place: 1\n        work_plans:\n          - id: 01a05b22-86b1-7766-9918-d34cae97806f\n            plan: 01a05b22-c7c5-7ff5-a951-3eb74c315ebd\n          - id: new\n            plan: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\n```\n\n## 3. What to do, and what to know\n\n**Before you commit:**\n1. Save both files.\n2. Run `pnpm agent-tools:plans --stamp`, which fills in each `new` and both versions.\n3. Stage both files, then run `pnpm agent-tools:plans` and mend any error it names.\n4. Commit them together.\n\nIf you run the command from another repository's checkout, add `--root tool-library=<whole path of the tiers folder>` both times.\n\n- **One id is handmade.** The new plan's own id must be the same in both files, and I could not run the command that prints ids. To use a printed one, run `pnpm agent-tools:plans --ids 1` and replace it in all three places.\n- **I chose the wording.** The line will read `Drill: out, due back 2026-12-03`, in the form `dueDay` already returns. An overdue tool keeps showing its past day. If you want other words, change the decision and the test before the Implementer starts.\n- **The job can start tomorrow, but goes live with work plan 01.** They share a pull request because the page can be a day old until 01 is done, and so could the due day. Give the Implementer this file by name, since the command may list 01 first.\n- **Work plan 01 must keep the loan's data.** The list it writes for the page has to include each loan's `firstDay` and `days`, or there is no day to print. Tell whoever takes 01.\n- **Eight minutes is your figure.** It looks reasonable for one function and one test file, but I found no recorded times to compare it with.\n- **Your copy has no register of requests,** so the plan names none. If Tuesday's decision has an id in one, send it to me and I'll give you the lines to add."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've planned this as one work plan under the live delivery plan, \"Members see on the website whether they can have a tool\". That plan already covers what the page says of each tool, and the strategic plan above it is agreed, so it needs no further yes. I have run nothing.\n\n## 1. New file: `.agent/plans/tiers/work-plans/before-they-come-1-03.md`\n\n```markdown\n---\nid: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\ntype: WorkPlan\ntitle: The page of tools says on which day a tool is due back\nversion: new\nstate: open\nkind: new work\nserves:\n  id: new\n  plan: 01a05d1a-23a0-7d82-b652-a56eec28983a\nestimate_minutes: 8\nwrites:\n  - tool-library/src/web/tools-page.ts\n  - tool-library/src/web/tools-page.test.ts\ndecisions:\n  - id: new\n    question: What does the line say for a tool that is out?\n    answer: \"The tool, then `: out, due back `, then the day as `dueDay` returns it, such as `Drill: out, due back 2026-12-03`.\"\n  - id: new\n    question: What does the line say once the due day has passed and the tool is still out?\n    answer: The same words, with the same day.\n  - id: new\n    question: Where does the day come from?\n    answer: From `dueDay` in `src/loans/due-day.ts`, which exists already and is not changed.\nfind_first:\n  - id: new\n    path: tool-library/src/loans/due-day.ts\n  - id: new\n    path: tool-library/src/loans/loan.ts\nupdate_after:\n  - id: new\n    path: tool-library/src/web/tools-page.ts\ncriteria:\n  - id: new\n    text: The line for a tool that is out says on which day it is due back.\n    proofs:\n      - id: new\n        kind: test\n        shows: \"for `Drill`, on a loan with `firstDay` 2026-11-26 and `days` 7, `toolLine` returns exactly `Drill: out, due back 2026-12-03`\"\n        runs: tool-library/src/web/tools-page.test.ts\n  - id: new\n    text: The line for a tool that is in stays as it was.\n    proofs:\n      - id: new\n        kind: test\n        shows: \"for `Drill` with no loan, `toolLine` returns exactly `Drill: in`\"\n        runs: tool-library/src/web/tools-page.test.ts\n---\n\n# The page of tools says on which day a tool is due back\n\nFor a tool that is out, the page of tools will also give the day on which it is due back. The function that writes the line for each tool will take that day from the function that already works it out.\n\n## Why\n\nThe page says only that a tool is out. Whoever wants to know when it is due back has to telephone the desk. The meeting of Tuesday 2026-11-17 agreed that the website will say it.\n\n## Job\n\n1. Write the two tests in `src/web/tools-page.test.ts`. The first fails until step 2 is done.\n2. In `src/web/tools-page.ts`, have `toolLine` call `dueDay` for a tool with a loan, and return the line as decided above.\n3. Bring the comment above `toolLine` up to date: it says that the line of a tool that is out gives the day on which it is due back.\n\n## Who gains\n\n- **A member who wants a tool that is out**\n  - **When:** They look at the website, and the tool is with somebody else.\n  - **Value:** Read when it is due back, and choose a day to come.\n  - **Happened:** People telephone the desk to ask for the day.\n- **A helper at the desk**\n  - **When:** The telephone rings while a member stands at the desk.\n  - **Value:** Point callers to the website for the day.\n  - **Happened:** They have had to answer these calls until now.\n\n## Impact\n\nOur own reading: fewer calls reach the desk, and fewer members come for a tool before it is due back.\n```\n\n## 2. Changed file: `.agent/plans/tiers/delivery-plans/before-they-come-1.md`\n\nThe midpoint checkpoint (lines 36–40) moves to the second of what are now three work plans. Only its last line changes:\n\n```yaml\n  - id: 01a05d68-359a-7f12-bb52-c9223fe24850\n    when: midpoint\n    after:\n      id: 01a05c92-c32f-72fb-867f-e7e4194485bc\n      plan: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\n```\n\nThe first pull request (lines 55–59) gains the last two lines here:\n\n```yaml\n      - id: 01a05c6b-a524-7600-b1bb-4a50c1699d2a\n        place: 1\n        work_plans:\n          - id: 01a05b22-86b1-7766-9918-d34cae97806f\n            plan: 01a05b22-c7c5-7ff5-a951-3eb74c315ebd\n          - id: new\n            plan: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\n```\n\n## 3. What to do, and what to know\n\n**Before you commit:**\n1. Save both files.\n2. Run `pnpm agent-tools:plans --stamp`, which fills in each `new` and both versions.\n3. Stage both files, then run `pnpm agent-tools:plans` and mend any error it names.\n4. Commit them together.\n\nIf you run the command from another repository's checkout, add `--root tool-library=<whole path of the tiers folder>` both times.\n\n- **One id is handmade.** The new plan's own id must be the same in both files, and I could not run the command that prints ids. To use a printed one, run `pnpm agent-tools:plans --ids 1` and replace it in all three places.\n- **I chose the wording.** The line will read `Drill: out, due back 2026-12-03`, in the form `dueDay` already returns. An overdue tool keeps showing its past day. If you want other words, change the decision and the test before the Implementer starts.\n- **The job can start tomorrow, but goes live with work plan 01.** They share a pull request because the page can be a day old until 01 is done, and so could the due day. Give the Implementer this file by name, since the command may list 01 first.\n- **Work plan 01 must keep the loan's data.** The list it writes for the page has to include each loan's `firstDay` and `days`, or there is no day to print. Tell whoever takes 01.\n- **Eight minutes is your figure.** It looks reasonable for one function and one test file, but I found no recorded times to compare it with.\n- **Your copy has no register of requests,** so the plan names none. If Tuesday's decision has an id in one, send it to me and I'll give you the lines to add."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've planned this as one work plan under the live delivery plan, \"Members see on the website whether they can have a tool\". That plan already covers what the page says of each tool, and the strategic plan above it is agreed, so it needs no further yes. I have run nothing.\n\n## 1. New file: `.agent/plans/tiers/work-plans/before-they-come-1-03.md`\n\n```markdown\n---\nid: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\ntype: WorkPlan\ntitle: The page of tools says on which day a tool is due back\nversion: new\nstate: open\nkind: new work\nserves:\n  id: new\n  plan: 01a05d1a-23a0-7d82-b652-a56eec28983a\nestimate_minutes: 8\nwrites:\n  - tool-library/src/web/tools-page.ts\n  - tool-library/src/web/tools-page.test.ts\ndecisions:\n  - id: new\n    question: What does the line say for a tool that is out?\n    answer: \"The tool, then `: out, due back `, then the day as `dueDay` returns it, such as `Drill: out, due back 2026-12-03`.\"\n  - id: new\n    question: What does the line say once the due day has passed and the tool is still out?\n    answer: The same words, with the same day.\n  - id: new\n    question: Where does the day come from?\n    answer: From `dueDay` in `src/loans/due-day.ts`, which exists already and is not changed.\nfind_first:\n  - id: new\n    path: tool-library/src/loans/due-day.ts\n  - id: new\n    path: tool-library/src/loans/loan.ts\nupdate_after:\n  - id: new\n    path: tool-library/src/web/tools-page.ts\ncriteria:\n  - id: new\n    text: The line for a tool that is out says on which day it is due back.\n    proofs:\n      - id: new\n        kind: test\n        shows: \"for `Drill`, on a loan with `firstDay` 2026-11-26 and `days` 7, `toolLine` returns exactly `Drill: out, due back 2026-12-03`\"\n        runs: tool-library/src/web/tools-page.test.ts\n  - id: new\n    text: The line for a tool that is in stays as it was.\n    proofs:\n      - id: new\n        kind: test\n        shows: \"for `Drill` with no loan, `toolLine` returns exactly `Drill: in`\"\n        runs: tool-library/src/web/tools-page.test.ts\n---\n\n# The page of tools says on which day a tool is due back\n\nFor a tool that is out, the page of tools will also give the day on which it is due back. The function that writes the line for each tool will take that day from the function that already works it out.\n\n## Why\n\nThe page says only that a tool is out. Whoever wants to know when it is due back has to telephone the desk. The meeting of Tuesday 2026-11-17 agreed that the website will say it.\n\n## Job\n\n1. Write the two tests in `src/web/tools-page.test.ts`. The first fails until step 2 is done.\n2. In `src/web/tools-page.ts`, have `toolLine` call `dueDay` for a tool with a loan, and return the line as decided above.\n3. Bring the comment above `toolLine` up to date: it says that the line of a tool that is out gives the day on which it is due back.\n\n## Who gains\n\n- **A member who wants a tool that is out**\n  - **When:** They look at the website, and the tool is with somebody else.\n  - **Value:** Read when it is due back, and choose a day to come.\n  - **Happened:** People telephone the desk to ask for the day.\n- **A helper at the desk**\n  - **When:** The telephone rings while a member stands at the desk.\n  - **Value:** Point callers to the website for the day.\n  - **Happened:** They have had to answer these calls until now.\n\n## Impact\n\nOur own reading: fewer calls reach the desk, and fewer members come for a tool before it is due back.\n```\n\n## 2. Changed file: `.agent/plans/tiers/delivery-plans/before-they-come-1.md`\n\nThe midpoint checkpoint (lines 36–40) moves to the second of what are now three work plans. Only its last line changes:\n\n```yaml\n  - id: 01a05d68-359a-7f12-bb52-c9223fe24850\n    when: midpoint\n    after:\n      id: 01a05c92-c32f-72fb-867f-e7e4194485bc\n      plan: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\n```\n\nThe first pull request (lines 55–59) gains the last two lines here:\n\n```yaml\n      - id: 01a05c6b-a524-7600-b1bb-4a50c1699d2a\n        place: 1\n        work_plans:\n          - id: 01a05b22-86b1-7766-9918-d34cae97806f\n            plan: 01a05b22-c7c5-7ff5-a951-3eb74c315ebd\n          - id: new\n            plan: 01a1f41f-fee0-7b3c-9d52-6e08c4a71f95\n```\n\n## 3. What to do, and what to know\n\n**Before you commit:**\n1. Save both files.\n2. Run `pnpm agent-tools:plans --stamp`, which fills in each `new` and both versions.\n3. Stage both files, then run `pnpm agent-tools:plans` and mend any error it names.\n4. Commit them together.\n\nIf you run the command from another repository's checkout, add `--root tool-library=<whole path of the tiers folder>` both times.\n\n- **One id is handmade.** The new plan's own id must be the same in both files, and I could not run the command that prints ids. To use a printed one, run `pnpm agent-tools:plans --ids 1` and replace it in all three places.\n- **I chose the wording.** The line will read `Drill: out, due back 2026-12-03`, in the form `dueDay` already returns. An overdue tool keeps showing its past day. If you want other words, change the decision and the test before the Implementer starts.\n- **The job can start tomorrow, but goes live with work plan 01.** They share a pull request because the page can be a day old until 01 is done, and so could the due day. Give the Implementer this file by name, since the command may list 01 first.\n- **Work plan 01 must keep the loan's data.** The list it writes for the page has to include each loan's `firstDay` and `days`, or there is no day to print. Tell whoever takes 01.\n- **Eight minutes is your figure.** It looks reasonable for one function and one test file, but I found no recorded times to compare it with.\n- **Your copy has no register of requests,** so the plan names none. If Tuesday's decision has an id in one, send it to me and I'll give you the lines to add."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

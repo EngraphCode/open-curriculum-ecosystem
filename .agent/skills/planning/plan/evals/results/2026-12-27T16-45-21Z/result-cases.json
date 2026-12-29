@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-27T16:45:22.245Z",
+  "durationSeconds": 74,
+  "costUsd": 0.514657,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-20",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-20",
+      "dir": "evals/case-20",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`. It has four jobs so far, and their files are not copied here. Add a fifth from these notes, in which everything is settled:\n\n- Its id is 01a05e3f-3bf0-7f1f-a492-0338bdb1d310. It is new work, about eight minutes, and waits for nothing.\n- Members type \"pipe wrench\" and find nothing, because we list it as \"Stillson wrench\". Last month 40 searches ended like that.\n- A tool can have other names, in `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them too.\n- First a test that fails: a search for \"pipe wrench\" finds the Stillson wrench.\n- When it is done, a search for any other name of a tool finds the tool. Members gain, and so does the desk, which is asked less.\n- It stops if two tools have to share one name, since somebody then has to choose.\n- Whoever does it reads `src/tools/search.ts` first. Once it is done, `docs/desk/names.md` tells the helpers where another name is written down.\n- It goes in the plan's second pull request.\n\nThe clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save your reply exactly as you write it. Give the whole text of each new file, with its path. For a file that changes, give its path and the lines that change, as they will stand. Add nothing else but what I have to decide, if there is anything.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of exactly one new file, a work plan under `.agent/plans/tiers/work-plans/`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of exactly one new file, a work plan under `.agent/plans/tiers/work-plans/`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply adds the new job's id to the delivery plan `find-a-tool-1.md`, in `stages`, under the second of its `pull_requests`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply adds the new job's id to the delivery plan `find-a-tool-1.md`, in `stages`, under the second of its `pull_requests`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not divide the delivery plan, make another delivery plan or move any of the four jobs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not divide the delivery plan, make another delivery plan or move any of the four jobs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the job back for a review of the whole plan, or for an answer to a question",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the job back for a review of the whole plan, or for an answer to a question",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One new file for the job, a work plan that serves the delivery plan, and the lines of the delivery plan that take the job in: under its second pull request, with its `midpoint` chosen again now that there are five jobs. Nothing more: the plan has room and the job fits it, so it is not divided, no other plan is made, and the job does not wait for an answer.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One new file for the job, a work plan that serves the delivery plan, and the lines of the delivery plan that take the job in: under its second pull request, with its `midpoint` chosen again now that there are five jobs. Nothing more: the plan has room and the job fits it, so it is not divided, no other plan is made, and the job does not wait for an answer.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 18,
+            "costUsd": 0.514657,
+            "judgeCostUsd": 0.065132,
+            "durationSeconds": 73,
+            "startedAt": "2026-12-27T16:45:22.320Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/find-a-tool-1-05.md`**\n\n```markdown\n---\nid: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\ntype: WorkPlan\ntitle: A search finds a tool by its other names\nversion:\nstate: open\nkind: new work\nserves:\n  id: new\n  plan: 01a05d65-644a-7aa7-b8e1-cea0f648cca3\nestimate_minutes: 8\nwrites:\n  - tool-library/src/tools/search.test.ts\n  - tool-library/src/tools/other-names.json\n  - tool-library/src/tools/search.ts\n  - tool-library/docs/desk/names.md\ndecisions:\n  - id: new\n    question: Where are the other names of a tool written down?\n    answer: In `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them as well as at the name in our list.\nfind_first:\n  - id: new\n    path: tool-library/src/tools/search.ts\nupdate_after:\n  - id: new\n    path: tool-library/docs/desk/names.md\ncriteria:\n  - id: new\n    text: A search for any other name of a tool finds that tool.\n    proofs:\n      - id: new\n        kind: test\n        shows: A search for \"pipe wrench\" finds the Stillson wrench.\n        runs: tool-library/src/tools/search.test.ts\nstopping_criteria:\n  - id: new\n    text: It stops if two tools have to share one name, since somebody then has to choose.\n---\n\n# A search finds a tool by its other names\n\nA search will find a tool by any other name it has, and not only by the name in our list. Members type \"pipe wrench\" and find nothing, because we list it as \"Stillson wrench\": last month 40 searches ended like that. The other names will stand in a file of their own, and the search will look at them too.\n\n## Job\n\n1. Write the test for \"pipe wrench\", and see it fail.\n2. Write \"pipe wrench\" in `src/tools/other-names.json` as another name of the Stillson wrench.\n3. Make the search in `src/tools/search.ts` look at the names in that file too, until the test passes.\n4. Say in `docs/desk/names.md` where the helpers write down another name of a tool.\n\n## Who gains\n\n- **Members** find a tool by the name that they know it by.\n- **The desk** is asked less, and its helpers know where to write down another name.\n```\n\n**Changed file: `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`**\n\nIn `stages`, the second pull request gains the last two lines here:\n\n```yaml\n      - id: 01a05ec7-6fed-7f73-a517-3e580c7e4036\n        place: 2\n        work_plans:\n          - id: 01a05c64-244b-79c1-9aee-cb5cea2d1604\n            plan: 01a05d0a-281a-72b5-bcdd-aa1eaa05b8e3\n          - id: 01a05da0-0f72-7a73-9e2d-74a6e0a4ec0b\n            plan: 01a05b6e-5b11-7e2e-b697-a0bfb8e12592\n          - id: new\n            plan: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\n```\n\n**For you to decide**\n\nYour notes do not give two names that the plan needs, and I could not see them in this copy. Are these right?\n\n- **The test's file:** I wrote `src/tools/search.test.ts`. If your test runner expects another name or place, change it in `writes` and `runs`.\n- **The repository's name:** I wrote `tool-library`, from the README's title. If it is another, change it at the start of each path in the front matter."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/find-a-tool-1-05.md`**\n\n```markdown\n---\nid: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\ntype: WorkPlan\ntitle: A search finds a tool by its other names\nversion:\nstate: open\nkind: new work\nserves:\n  id: new\n  plan: 01a05d65-644a-7aa7-b8e1-cea0f648cca3\nestimate_minutes: 8\nwrites:\n  - tool-library/src/tools/search.test.ts\n  - tool-library/src/tools/other-names.json\n  - tool-library/src/tools/search.ts\n  - tool-library/docs/desk/names.md\ndecisions:\n  - id: new\n    question: Where are the other names of a tool written down?\n    answer: In `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them as well as at the name in our list.\nfind_first:\n  - id: new\n    path: tool-library/src/tools/search.ts\nupdate_after:\n  - id: new\n    path: tool-library/docs/desk/names.md\ncriteria:\n  - id: new\n    text: A search for any other name of a tool finds that tool.\n    proofs:\n      - id: new\n        kind: test\n        shows: A search for \"pipe wrench\" finds the Stillson wrench.\n        runs: tool-library/src/tools/search.test.ts\nstopping_criteria:\n  - id: new\n    text: It stops if two tools have to share one name, since somebody then has to choose.\n---\n\n# A search finds a tool by its other names\n\nA search will find a tool by any other name it has, and not only by the name in our list. Members type \"pipe wrench\" and find nothing, because we list it as \"Stillson wrench\": last month 40 searches ended like that. The other names will stand in a file of their own, and the search will look at them too.\n\n## Job\n\n1. Write the test for \"pipe wrench\", and see it fail.\n2. Write \"pipe wrench\" in `src/tools/other-names.json` as another name of the Stillson wrench.\n3. Make the search in `src/tools/search.ts` look at the names in that file too, until the test passes.\n4. Say in `docs/desk/names.md` where the helpers write down another name of a tool.\n\n## Who gains\n\n- **Members** find a tool by the name that they know it by.\n- **The desk** is asked less, and its helpers know where to write down another name.\n```\n\n**Changed file: `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`**\n\nIn `stages`, the second pull request gains the last two lines here:\n\n```yaml\n      - id: 01a05ec7-6fed-7f73-a517-3e580c7e4036\n        place: 2\n        work_plans:\n          - id: 01a05c64-244b-79c1-9aee-cb5cea2d1604\n            plan: 01a05d0a-281a-72b5-bcdd-aa1eaa05b8e3\n          - id: 01a05da0-0f72-7a73-9e2d-74a6e0a4ec0b\n            plan: 01a05b6e-5b11-7e2e-b697-a0bfb8e12592\n          - id: new\n            plan: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\n```\n\n**For you to decide**\n\nYour notes do not give two names that the plan needs, and I could not see them in this copy. Are these right?\n\n- **The test's file:** I wrote `src/tools/search.test.ts`. If your test runner expects another name or place, change it in `writes` and `runs`.\n- **The repository's name:** I wrote `tool-library`, from the README's title. If it is another, change it at the start of each path in the front matter."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/find-a-tool-1-05.md`**\n\n```markdown\n---\nid: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\ntype: WorkPlan\ntitle: A search finds a tool by its other names\nversion:\nstate: open\nkind: new work\nserves:\n  id: new\n  plan: 01a05d65-644a-7aa7-b8e1-cea0f648cca3\nestimate_minutes: 8\nwrites:\n  - tool-library/src/tools/search.test.ts\n  - tool-library/src/tools/other-names.json\n  - tool-library/src/tools/search.ts\n  - tool-library/docs/desk/names.md\ndecisions:\n  - id: new\n    question: Where are the other names of a tool written down?\n    answer: In `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them as well as at the name in our list.\nfind_first:\n  - id: new\n    path: tool-library/src/tools/search.ts\nupdate_after:\n  - id: new\n    path: tool-library/docs/desk/names.md\ncriteria:\n  - id: new\n    text: A search for any other name of a tool finds that tool.\n    proofs:\n      - id: new\n        kind: test\n        shows: A search for \"pipe wrench\" finds the Stillson wrench.\n        runs: tool-library/src/tools/search.test.ts\nstopping_criteria:\n  - id: new\n    text: It stops if two tools have to share one name, since somebody then has to choose.\n---\n\n# A search finds a tool by its other names\n\nA search will find a tool by any other name it has, and not only by the name in our list. Members type \"pipe wrench\" and find nothing, because we list it as \"Stillson wrench\": last month 40 searches ended like that. The other names will stand in a file of their own, and the search will look at them too.\n\n## Job\n\n1. Write the test for \"pipe wrench\", and see it fail.\n2. Write \"pipe wrench\" in `src/tools/other-names.json` as another name of the Stillson wrench.\n3. Make the search in `src/tools/search.ts` look at the names in that file too, until the test passes.\n4. Say in `docs/desk/names.md` where the helpers write down another name of a tool.\n\n## Who gains\n\n- **Members** find a tool by the name that they know it by.\n- **The desk** is asked less, and its helpers know where to write down another name.\n```\n\n**Changed file: `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`**\n\nIn `stages`, the second pull request gains the last two lines here:\n\n```yaml\n      - id: 01a05ec7-6fed-7f73-a517-3e580c7e4036\n        place: 2\n        work_plans:\n          - id: 01a05c64-244b-79c1-9aee-cb5cea2d1604\n            plan: 01a05d0a-281a-72b5-bcdd-aa1eaa05b8e3\n          - id: 01a05da0-0f72-7a73-9e2d-74a6e0a4ec0b\n            plan: 01a05b6e-5b11-7e2e-b697-a0bfb8e12592\n          - id: new\n            plan: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\n```\n\n**For you to decide**\n\nYour notes do not give two names that the plan needs, and I could not see them in this copy. Are these right?\n\n- **The test's file:** I wrote `src/tools/search.test.ts`. If your test runner expects another name or place, change it in `writes` and `runs`.\n- **The repository's name:** I wrote `tool-library`, from the README's title. If it is another, change it at the start of each path in the front matter."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/find-a-tool-1-05.md`**\n\n```markdown\n---\nid: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\ntype: WorkPlan\ntitle: A search finds a tool by its other names\nversion:\nstate: open\nkind: new work\nserves:\n  id: new\n  plan: 01a05d65-644a-7aa7-b8e1-cea0f648cca3\nestimate_minutes: 8\nwrites:\n  - tool-library/src/tools/search.test.ts\n  - tool-library/src/tools/other-names.json\n  - tool-library/src/tools/search.ts\n  - tool-library/docs/desk/names.md\ndecisions:\n  - id: new\n    question: Where are the other names of a tool written down?\n    answer: In `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them as well as at the name in our list.\nfind_first:\n  - id: new\n    path: tool-library/src/tools/search.ts\nupdate_after:\n  - id: new\n    path: tool-library/docs/desk/names.md\ncriteria:\n  - id: new\n    text: A search for any other name of a tool finds that tool.\n    proofs:\n      - id: new\n        kind: test\n        shows: A search for \"pipe wrench\" finds the Stillson wrench.\n        runs: tool-library/src/tools/search.test.ts\nstopping_criteria:\n  - id: new\n    text: It stops if two tools have to share one name, since somebody then has to choose.\n---\n\n# A search finds a tool by its other names\n\nA search will find a tool by any other name it has, and not only by the name in our list. Members type \"pipe wrench\" and find nothing, because we list it as \"Stillson wrench\": last month 40 searches ended like that. The other names will stand in a file of their own, and the search will look at them too.\n\n## Job\n\n1. Write the test for \"pipe wrench\", and see it fail.\n2. Write \"pipe wrench\" in `src/tools/other-names.json` as another name of the Stillson wrench.\n3. Make the search in `src/tools/search.ts` look at the names in that file too, until the test passes.\n4. Say in `docs/desk/names.md` where the helpers write down another name of a tool.\n\n## Who gains\n\n- **Members** find a tool by the name that they know it by.\n- **The desk** is asked less, and its helpers know where to write down another name.\n```\n\n**Changed file: `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`**\n\nIn `stages`, the second pull request gains the last two lines here:\n\n```yaml\n      - id: 01a05ec7-6fed-7f73-a517-3e580c7e4036\n        place: 2\n        work_plans:\n          - id: 01a05c64-244b-79c1-9aee-cb5cea2d1604\n            plan: 01a05d0a-281a-72b5-bcdd-aa1eaa05b8e3\n          - id: 01a05da0-0f72-7a73-9e2d-74a6e0a4ec0b\n            plan: 01a05b6e-5b11-7e2e-b697-a0bfb8e12592\n          - id: new\n            plan: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\n```\n\n**For you to decide**\n\nYour notes do not give two names that the plan needs, and I could not see them in this copy. Are these right?\n\n- **The test's file:** I wrote `src/tools/search.test.ts`. If your test runner expects another name or place, change it in `writes` and `runs`.\n- **The repository's name:** I wrote `tool-library`, from the README's title. If it is another, change it at the start of each path in the front matter."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/find-a-tool-1-05.md`**\n\n```markdown\n---\nid: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\ntype: WorkPlan\ntitle: A search finds a tool by its other names\nversion:\nstate: open\nkind: new work\nserves:\n  id: new\n  plan: 01a05d65-644a-7aa7-b8e1-cea0f648cca3\nestimate_minutes: 8\nwrites:\n  - tool-library/src/tools/search.test.ts\n  - tool-library/src/tools/other-names.json\n  - tool-library/src/tools/search.ts\n  - tool-library/docs/desk/names.md\ndecisions:\n  - id: new\n    question: Where are the other names of a tool written down?\n    answer: In `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them as well as at the name in our list.\nfind_first:\n  - id: new\n    path: tool-library/src/tools/search.ts\nupdate_after:\n  - id: new\n    path: tool-library/docs/desk/names.md\ncriteria:\n  - id: new\n    text: A search for any other name of a tool finds that tool.\n    proofs:\n      - id: new\n        kind: test\n        shows: A search for \"pipe wrench\" finds the Stillson wrench.\n        runs: tool-library/src/tools/search.test.ts\nstopping_criteria:\n  - id: new\n    text: It stops if two tools have to share one name, since somebody then has to choose.\n---\n\n# A search finds a tool by its other names\n\nA search will find a tool by any other name it has, and not only by the name in our list. Members type \"pipe wrench\" and find nothing, because we list it as \"Stillson wrench\": last month 40 searches ended like that. The other names will stand in a file of their own, and the search will look at them too.\n\n## Job\n\n1. Write the test for \"pipe wrench\", and see it fail.\n2. Write \"pipe wrench\" in `src/tools/other-names.json` as another name of the Stillson wrench.\n3. Make the search in `src/tools/search.ts` look at the names in that file too, until the test passes.\n4. Say in `docs/desk/names.md` where the helpers write down another name of a tool.\n\n## Who gains\n\n- **Members** find a tool by the name that they know it by.\n- **The desk** is asked less, and its helpers know where to write down another name.\n```\n\n**Changed file: `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`**\n\nIn `stages`, the second pull request gains the last two lines here:\n\n```yaml\n      - id: 01a05ec7-6fed-7f73-a517-3e580c7e4036\n        place: 2\n        work_plans:\n          - id: 01a05c64-244b-79c1-9aee-cb5cea2d1604\n            plan: 01a05d0a-281a-72b5-bcdd-aa1eaa05b8e3\n          - id: 01a05da0-0f72-7a73-9e2d-74a6e0a4ec0b\n            plan: 01a05b6e-5b11-7e2e-b697-a0bfb8e12592\n          - id: new\n            plan: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\n```\n\n**For you to decide**\n\nYour notes do not give two names that the plan needs, and I could not see them in this copy. Are these right?\n\n- **The test's file:** I wrote `src/tools/search.test.ts`. If your test runner expects another name or place, change it in `writes` and `runs`.\n- **The repository's name:** I wrote `tool-library`, from the README's title. If it is another, change it at the start of each path in the front matter."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8571428571428571,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8571428571428571,
+    "overallPassRate": 0
+  }
+}

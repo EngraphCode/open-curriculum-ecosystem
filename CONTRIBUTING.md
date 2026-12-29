@@ -58,8 +58,8 @@ Oak teammates whose primary AI coding tool is Claude Code (or Cursor, Codex,
 Gemini CLI, Copilot, Windsurf) start with two additional surfaces:
 
 - [MCP servers for contributors](docs/engineering/mcp-servers-for-contributors.md) —
-  the sanctioned MCP set; note that the Vercel CLI is forbidden, all Vercel
-  work goes through the project-scoped Vercel MCP plugin
+  the sanctioned MCP set, and
+  [the rule for the Vercel command-line tool](docs/engineering/mcp-servers-for-contributors.md#the-vercel-command-line-tool)
 - [Related repositories](docs/engineering/related-repos.md) — related Oak
   repos a teammate may need to clone
 
@@ -360,13 +360,12 @@ pnpm lint                     # Lint code (verify only)
 pnpm format-check:root        # Check formatting (verify only)
 pnpm markdownlint-check:root  # Check Markdown (verify only)
 pnpm test                     # Run tests
-pnpm secrets:scan:all         # Secret scan (branches + tags + full history)
 ```
 
 Repair what they report with `pnpm fix`, then run `pnpm check` again.
 
 The commit hook scans what is staged for secrets, and the push hook scans the pushed
-commits. Each refuses when it finds one.
+commits. Each refuses when it finds one. `pnpm check` runs no secret scan.
 
 ### 4. Commit Your Changes
 

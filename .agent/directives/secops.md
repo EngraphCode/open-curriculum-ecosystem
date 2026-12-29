@@ -56,12 +56,22 @@ before printing. The same discipline applies to sub-agent briefs: never ask a su
 
 ## Secret scanning
 
-The repo is scanned with `gitleaks`. The `secrets:scan` stage is part of `pnpm check` (the pre-push
-gate) and CI runs it on every push to `main` and every pull request; both read every commit reachable
-from `HEAD`, a branch or a tag, and what each two-parent merge commit itself changed. The commit
-hook scans what is staged, before it is in a commit. The scan catches
-accidental credentials but does not detect PII or psychological content — the rules in
-[privacy.md](privacy.md) cover those categories.
+The repo is scanned with `gitleaks`. New commits meet a scan at three points:
+
+- **At the commit,** a hook scans what is staged, before it is in a commit.
+- **At the push,** a hook scans the commits that are pushed. If it cannot tell which are new, it
+  says so, and scans those that no remote-tracking branch of any remote has: more than are sent, or
+  fewer.
+- **In CI,** every pull request to `main` and every push to `main` has the commits that it brings
+  scanned, whether or not a hook ran: a hook can be left out, and a commit made on GitHub meets
+  none. This scan fails when it cannot tell which commits are new, and in a clone without the full
+  history.
+
+The last two also read what each two-parent merge commit itself changed. The older history has been
+scanned, and no hook, CI run or `pnpm check` reads it all again as routine (the owner, 2026-12-27).
+
+The scan catches accidental credentials but does not detect PII or psychological content — the rules
+in [privacy.md](privacy.md) cover those categories.
 
 Broad allowlisting is not permitted. An example in tracked docs holds a placeholder that does not
 look like a token, and a test builds a token-like value when it runs. An exception that must remain
@@ -70,9 +80,9 @@ line it is for, or the exact fingerprint of one finding in history in `.gitleaks
 in a file leaves its line out of the scan. The scans of commits refuse a merge of three or more
 parents: merge the branches one at a time.
 
-Escalation path:
+Escalation path, run by hand, for instance when gitleaks or its rules are upgraded:
 
-- `pnpm secrets:scan` for routine local commit/branch checks
+- `pnpm secrets:scan` for every commit reachable from `HEAD`, a branch or a tag
 - `pnpm secrets:scan:all` for bootstrap and audit scans of the same commits with `--full-history`
 - `pnpm secrets:scan:all-refs` for repository forensics across all refs
 

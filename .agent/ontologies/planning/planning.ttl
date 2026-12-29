@@ -38,18 +38,21 @@ plan:Vision a owl:Class ;
   rdfs:subClassOf plan:Plan ;
   plan:filePattern "^planning-vision[.]md$" ;
   plan:maxLines 30 ;
-  plan:maxCharacters 1500 ;
-  plan:maxFrontMatter 1000 .
+  plan:maxCharacters 2000 ;
+  plan:maxFrontMatter 1000 ;
+  plan:ownAnswers "No plan stands above this one. Its five hold for the whole repository, for as long as it is there: why it exists at all, who gains from everything in it, and what then changes for them." ;
+  skos:scopeNote "The limit of 2,000 characters holds until plans become data, unless the human engineer's review of the limits changes it first."@en .
 
 plan:Initiative a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7af3-bfa6-9e0152021638" ;
   rdfs:label "Initiative"@en ;
-  skos:definition "One impact intent: the change wanted, for named people, and how it would be seen. It is long-lived."@en ;
+  skos:definition "One impact intent: the change wanted, for named people, with criteria that say how it would be seen. It is long-lived."@en ;
   rdfs:subClassOf plan:Plan ;
   plan:filePattern "^initiatives/[^/]+[.]md$" ;
   plan:maxLines 40 ;
   plan:maxCharacters 2000 ;
-  plan:maxFrontMatter 4000 .
+  plan:maxFrontMatter 4000 ;
+  plan:ownAnswers "What the five add here to the vision: why this one change is wanted before others, who gains from it, of all whom the vision speaks of, and what changes for them that would not without it. Repeat none of what stands above." .
 
 plan:StrategicPlan a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7c9b-9723-bf91d2e963b9" ;
@@ -60,6 +63,7 @@ plan:StrategicPlan a owl:Class ;
   plan:maxLines 130 ;
   plan:maxCharacters 10000 ;
   plan:maxFrontMatter 6000 ;
+  plan:ownAnswers "What the five add here to the initiative: why this bet is expected to bring its change nearer, who gains from this outcome alone, and what is different once it is there. Repeat none of what stands above." ;
   skos:scopeNote "It holds only what stays true across the step backs of its delivery plans."@en .
 
 plan:DeliveryPlan a owl:Class ;
@@ -71,6 +75,7 @@ plan:DeliveryPlan a owl:Class ;
   plan:maxLines 120 ;
   plan:maxCharacters 15000 ;
   plan:maxFrontMatter 10000 ;
+  plan:ownAnswers "What the five add here to the plan above: why this part is worth having by itself, who can use what it delivers, before anything later is there, and what that changes for them. Repeat none of what stands above." ;
   skos:scopeNote "With `state: named`, leave out `checkpoints` and `stages`: only the next delivery plan is written in full."@en .
 
 plan:WorkPlan a owl:Class ;
@@ -81,7 +86,8 @@ plan:WorkPlan a owl:Class ;
   plan:filePattern "^work-plans/[^/]+[.]md$" ;
   plan:maxLines 40 ;
   plan:maxCharacters 4500 ;
-  plan:maxFrontMatter 6000 .
+  plan:maxFrontMatter 6000 ;
+  plan:ownAnswers "What the five add here to the plan above: what is missing without this one job, who uses what it leaves, often whoever does the next job, and what they need no longer do or go without. Repeat none of what stands above." .
 
 plan:JobCard a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7186-880b-cba9e776808b" ;
@@ -92,7 +98,8 @@ plan:JobCard a owl:Class ;
   plan:maxLines 60 ;
   plan:maxCharacters 4000 ;
   plan:maxFrontMatter 5000 ;
-  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own."@en .
+  plan:ownAnswers "What the five add here to the plan above: what goes wrong without these steps, who uses their result, and what is different for them as soon as the card has been run. Repeat none of what stands above." ;
+  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own. A card with a step that writes code or a test names the skill `write-code` in `documents`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first."@en .
 
 # ---------------- what a plan holds
 
@@ -548,7 +555,7 @@ plan:hasWording a owl:ObjectProperty ;
 plan:hasAgreement a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7da2-ace1-f8e4cb98adb2" ;
   rdfs:label "agreed"@en ;
-  skos:definition "The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself."@en ;
+  skos:definition "The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Until they have agreed, leave the field out."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Agreement ;
   rdfs:subPropertyOf plan:holds .
@@ -565,7 +572,7 @@ plan:hasDecisionRecord a owl:ObjectProperty ;
 plan:answersRequest a owl:ObjectProperty ;
   dcterms:identifier "01a2b0de-6d9b-74fc-8fe6-cac6da064a78" ;
   rdfs:label "requests"@en ;
-  skos:definition "Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card."@en ;
+  skos:definition "Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard plan:DecisionRecord ) ] ;
   rdfs:range plan:RequestLink ;
   rdfs:subPropertyOf plan:holds ;
@@ -657,7 +664,7 @@ plan:hasPullRequest a owl:ObjectProperty ;
 plan:hasStep a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b98-7679-a1c8-f1e84dcdc12f" ;
   rdfs:label "steps"@en ;
-  skos:definition "What the card asks for, step by step."@en ;
+  skos:definition "What the card asks for, step by step. Each path between backticks in the words of a step is written and named in the card as a path in a `command` is."@en ;
   rdfs:domain plan:JobCard ;
   rdfs:range plan:Step ;
   rdfs:subPropertyOf plan:holds .
@@ -816,7 +823,7 @@ plan:standing a owl:ObjectProperty ;
 plan:hasTheme a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b9a-7146-a5d4-f27476e71197" ;
   rdfs:label "themes"@en ;
-  skos:definition "An area of concern that does not end, by its name on the list of themes of the plan's repository."@en ;
+  skos:definition "An area of concern that does not end, by its name on the list of themes of the plan's repository. The lists are in `.agent/ontologies/planning/themes.ttl`, in the repository that the check is run in. Where your repository has none there, take the field out."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range skos:Concept ;
   skos:example "- practice-and-estate" .
@@ -879,9 +886,9 @@ plan:appetite a owl:DatatypeProperty ;
   rdfs:domain plan:StrategicPlan ;
   rdfs:range xsd:integer .
 
-plan:why a owl:DatatypeProperty ;
+plan:whyDropped a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7dc1-9c9e-44f061e4def0" ;
-  rdfs:label "why"@en ;
+  rdfs:label "why dropped"@en ;
   skos:definition "Why the plan was dropped."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range xsd:string ;
@@ -928,7 +935,7 @@ plan:text a owl:DatatypeProperty ;
 plan:shows a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7e89-8a0c-548c35967f77" ;
   rdfs:label "shows"@en ;
-  skos:definition "What will be seen if the criterion is met, said before the work begins."@en ;
+  skos:definition "What will be seen if the criterion is met, said before the work begins. It is something about what was made or what people did, and never only that a program ran."@en ;
   rdfs:domain plan:Proof ;
   rdfs:range xsd:string .
 
@@ -957,7 +964,7 @@ plan:answer a owl:DatatypeProperty ;
 plan:path a owl:DatatypeProperty ;
   dcterms:identifier "01a2aea2-f82f-7c55-8339-4c4c2802e6ee" ;
   rdfs:label "path"@en ;
-  skos:definition "A file or a folder, as its repository and its path from there, with no pattern in it."@en ;
+  skos:definition "A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:FileLink plan:ThingInUse ) ] ;
   rdfs:range xsd:string .
 
@@ -1007,17 +1014,17 @@ plan:expected a owl:DatatypeProperty ;
 plan:evidence a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9d-733b-92d9-f39e70c447ed" ;
   rdfs:label "evidence"@en ;
-  skos:definition "What comes back from the step, for the calling agent to look at."@en ;
+  skos:definition "What comes back from the step, for the calling agent to look at. Give its exact form: what stands in it, in which order, and what is left out."@en ;
   rdfs:domain plan:Step ;
   rdfs:range xsd:string .
 
 plan:recognises a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9d-726a-91b9-e65abf98c2e2" ;
   rdfs:label "recognises"@en ;
-  skos:definition "What the agent has to recognise in the step, and that no program could."@en ;
+  skos:definition "What the agent has to recognise in the step, and that no program could. Give one made-up example of each mark that a thing can get, close to the border and not among the things, so that two runners mark the border alike."@en ;
   rdfs:domain plan:Step ;
   rdfs:range xsd:string ;
-  skos:example "A sentence that speaks of tests, in whatever words." .
+  skos:example "A message that reports a fault in a bicycle, in whatever words. 'The lamp goes out when I brake' is marked fault. 'I wish the lamp were brighter' is marked no fault, since the lamp works as it was made." .
 
 plan:atMost a owl:DatatypeProperty ;
   dcterms:identifier "01a2b2b3-e13f-7609-8b64-0c9c5382000d" ;
@@ -1060,30 +1067,6 @@ plan:theVision a owl:DatatypeProperty ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
 
-plan:theChangeWanted a owl:DatatypeProperty ;
-  dcterms:identifier "01a2ae99-3b9e-7de1-983b-e466ae4d6ceb" ;
-  rdfs:label "The change wanted"@en ;
-  skos:definition "The change wanted in the world."@en ;
-  rdfs:domain plan:Initiative ;
-  rdfs:range xsd:string ;
-  rdfs:subPropertyOf plan:section .
-
-plan:forWhom a owl:DatatypeProperty ;
-  dcterms:identifier "01a2ae99-3b9e-76d0-9b14-98d7906493bd" ;
-  rdfs:label "For whom"@en ;
-  skos:definition "The people for whom it is wanted."@en ;
-  rdfs:domain plan:Initiative ;
-  rdfs:range xsd:string ;
-  rdfs:subPropertyOf plan:section .
-
-plan:howSeen a owl:DatatypeProperty ;
-  dcterms:identifier "01a2ae99-3b9e-7c68-8074-a4d96a5397c9" ;
-  rdfs:label "How it would be seen"@en ;
-  skos:definition "What would be seen if it came about."@en ;
-  rdfs:domain plan:Initiative ;
-  rdfs:range xsd:string ;
-  rdfs:subPropertyOf plan:section .
-
 plan:outcome a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9e-77d8-ad82-892c151fe18c" ;
   rdfs:label "Outcome"@en ;
@@ -1095,15 +1078,15 @@ plan:outcome a owl:DatatypeProperty ;
 plan:whoGains a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9e-74a8-a78c-a6cda598072f" ;
   rdfs:label "Who gains"@en ;
-  skos:definition "Each user, and what they can then do. Users include the people and the agents who work here."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
+  skos:definition "Who gains from this very piece of work, and what they can then do. Users include the people and the agents who work here."@en ;
+  rdfs:domain plan:Plan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
 
 plan:intent a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9e-7f28-8b32-55bd659c9587" ;
   rdfs:label "Intent"@en ;
-  skos:definition "What the delivery is to bring about."@en ;
+  skos:definition "What will be there when the delivery is done. What then changes for people stands under `Impact`."@en ;
   rdfs:domain plan:DeliveryPlan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
@@ -1116,12 +1099,28 @@ plan:job a owl:DatatypeProperty ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
 
+plan:why a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-792d-8924-e22f2c884d85" ;
+  rdfs:label "Why"@en ;
+  skos:definition "Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, put `Our own reading:` before the first sentence that is yours. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so."@en ;
+  rdfs:domain plan:Plan ;
+  rdfs:range xsd:string ;
+  rdfs:subPropertyOf plan:section .
+
+plan:impact a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-7b31-8084-c8405233d785" ;
+  rdfs:label "Impact"@en ;
+  skos:definition "What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round. Where nobody told you of a gain and you worked it out yourself, put `Our own reading:` before the first sentence that is yours."@en ;
+  rdfs:domain plan:Plan ;
+  rdfs:range xsd:string ;
+  rdfs:subPropertyOf plan:section .
+
 # ---------------- what the program says of a file and of its text
 
 plan:summary a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9f-7f10-940d-fc6ff55f2df1" ;
   rdfs:label "summary"@en ;
-  skos:definition "The text of the page between its title and its first section: the change, why it matters, and how it will be done."@en ;
+  skos:definition "The text of the page between its title and its first section. In a vision: what the repository holds, and whom it is for. The vision itself stands under `The vision`. In any other plan: the change, and how it will be done. Why it matters stands under `Why`."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:string .
 
@@ -1264,7 +1263,7 @@ plan:hasTheme plan:onlyInPlans true .
 plan:state plan:onlyInPlans true .
 plan:place plan:onlyInPlans true .
 plan:appetite plan:onlyInPlans true .
-plan:why plan:onlyInPlans true .
+plan:whyDropped plan:onlyInPlans true .
 plan:reconsiderWhen plan:onlyInPlans true .
 plan:advisory plan:onlyInPlans true .
 plan:estimateMinutes plan:onlyInPlans true .
@@ -1295,6 +1294,13 @@ plan:filePattern a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3ba0-7765-8e67-f7cff51f9093" ;
   rdfs:label "file pattern"@en ;
   skos:definition "The form of the path of a file of this level, as a regular expression."@en ;
+  rdfs:domain owl:Class ;
+  rdfs:range xsd:string .
+
+plan:ownAnswers a owl:DatatypeProperty ;
+  dcterms:identifier "01a2bd06-f87d-7a3e-8cf8-bbdf7a41f6a1" ;
+  rdfs:label "own answers"@en ;
+  skos:definition "What the why, the who gains and the impact of a plan of this level say that the plan above it does not. The template of the level says it. Whether an answer does so is for a person to judge, and no rule compares the levels for it."@en ;
   rdfs:domain owl:Class ;
   rdfs:range xsd:string .
 
@@ -1449,6 +1455,60 @@ plan:mayMean a owl:DatatypeProperty ;
   rdfs:label "may mean"@en ;
   skos:definition "A place that the word may mean, in the form of a place key. A word that no card can name as a place has none."@en ;
   rdfs:domain plan:SaidWord ;
+  rdfs:range xsd:string .
+
+plan:Gain a owl:Class ;
+  dcterms:identifier "01a2b83a-2797-7573-83da-c6c745b9219c" ;
+  rdfs:label "Gain"@en ;
+  skos:definition "One entry under `Who gains`: somebody who gains, in what situation, and what they can then do. The program reads it from the page."@en .
+
+plan:hasGain a owl:ObjectProperty ;
+  dcterms:identifier "01a2b83a-2797-7f63-8723-c3c4ba097eeb" ;
+  rdfs:label "has gain"@en ;
+  skos:definition "An entry under `Who gains`. The program says it."@en ;
+  rdfs:domain plan:Plan ;
+  rdfs:range plan:Gain .
+
+plan:gainNotRead a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-7d95-854f-26d9c43b3cdf" ;
+  rdfs:label "gain not read"@en ;
+  skos:definition "A line under `Who gains` that belongs to no entry, as it was typed. The program says it."@en ;
+  rdfs:domain plan:Plan ;
+  rdfs:range xsd:string .
+
+plan:who a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-76dc-8c5b-8af8dda182a6" ;
+  rdfs:label "who"@en ;
+  skos:definition "Somebody to whom the work gives its value, a person or an agent. It is the bold line that opens an entry."@en ;
+  rdfs:domain plan:Gain ;
+  rdfs:range xsd:string .
+
+plan:when a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-7166-8dea-bdbcf1e8b2e4" ;
+  rdfs:label "When"@en ;
+  skos:definition "The situation in which the work gives its value to them."@en ;
+  rdfs:domain plan:Gain ;
+  rdfs:range xsd:string .
+
+plan:value a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-7387-8e9b-c1c71a87ed07" ;
+  rdfs:label "Value"@en ;
+  skos:definition "What they can then do, which they could not do before, or not so well."@en ;
+  rdfs:domain plan:Gain ;
+  rdfs:range xsd:string .
+
+plan:happened a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-771e-8d39-4e2c4faa7551" ;
+  rdfs:label "Happened"@en ;
+  skos:definition "A time when somebody was in that situation, as it was seen."@en ;
+  rdfs:domain plan:Gain ;
+  rdfs:range xsd:string .
+
+plan:notYet a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-7003-8a1e-f03494a0a82f" ;
+  rdfs:label "Not yet"@en ;
+  skos:definition "That nobody has been seen in that situation yet, and what makes the author expect that it will happen."@en ;
+  rdfs:domain plan:Gain ;
   rdfs:range xsd:string .
 
 plan:onMain a sd:Graph ;
@@ -1848,7 +1908,7 @@ plan:placeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7617-8be8-fb3
   plan:staysBecause "It is set again when a plan comes, goes or is moved in the order." .
 plan:appetiteStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-796b-8924-40019568d771" ; plan:ofProperty plan:appetite ; plan:staysFrom plan:never ;
   plan:staysBecause "It may be lowered at any time. `appetite-raised` refuses one that is raised." .
-plan:whyStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7b4a-be5b-3b67102806fd" ; plan:ofProperty plan:why ; plan:staysFrom plan:never ;
+plan:whyDroppedStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7b4a-be5b-3b67102806fd" ; plan:ofProperty plan:whyDropped ; plan:staysFrom plan:never ;
   plan:staysBecause "The reason may be made clearer, and goes when work is taken up again." .
 plan:reconsiderWhenStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7bb5-9080-ff9e971a0e53" ; plan:ofProperty plan:reconsiderWhen ; plan:staysFrom plan:never ;
   plan:staysBecause "What would change the decision may be seen better later." .
@@ -1860,18 +1920,20 @@ plan:writesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-77e2-8ffe-68
   plan:staysBecause "The files that a job changes are found as it is done." .
 plan:theVisionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7222-838e-12a49a75dd52" ; plan:ofProperty plan:theVision ; plan:staysFrom plan:never ;
   plan:staysBecause "It is changed when it is seen better, and is then agreed again." .
-plan:theChangeWantedStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7478-9903-f4e5a17e9c1d" ; plan:ofProperty plan:theChangeWanted ; plan:staysFrom plan:never ;
-  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
-plan:forWhomStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7f61-b316-a1853a17c91c" ; plan:ofProperty plan:forWhom ; plan:staysFrom plan:never ;
-  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
-plan:howSeenStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7cc3-a456-548f8b1b6ca7" ; plan:ofProperty plan:howSeen ; plan:staysFrom plan:never ;
-  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
 plan:outcomeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7431-8f95-007ce42ac463" ; plan:ofProperty plan:outcome ; plan:staysFrom plan:never ;
   plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
 plan:whoGainsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7647-a981-8c0c55b3f6fd" ; plan:ofProperty plan:whoGains ; plan:staysFrom plan:never ;
   plan:staysBecause "More people may be found who gain. Where the human engineer agreed to the plan, the agreement covers it." .
 plan:intentStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-79ea-8741-380339814a71" ; plan:ofProperty plan:intent ; plan:staysFrom plan:never ;
   plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
+plan:whyStays a plan:Staying ; dcterms:identifier "01a2b83a-2797-7212-806f-cab720b8cdc7" ; plan:ofProperty plan:why ; plan:staysFrom plan:never ;
+  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
+plan:impactStays a plan:Staying ; dcterms:identifier "01a2b83a-2797-76aa-8389-0b0a29346d5f" ; plan:ofProperty plan:impact ; plan:staysFrom plan:never ;
+  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
+plan:hasGainStays a plan:Staying ; dcterms:identifier "01a2b83a-2797-7d5d-8c0d-b41c61041e49" ; plan:ofProperty plan:hasGain ; plan:staysFrom plan:never ;
+  plan:staysBecause "The program reads it from `Who gains`. More people may be found who gain, and the words may be made clearer." .
+plan:gainNotReadStays a plan:Staying ; dcterms:identifier "01a2b83a-2797-7df9-83f6-2ce799276217" ; plan:ofProperty plan:gainNotRead ; plan:staysFrom plan:never ;
+  plan:staysBecause "The program reads it from `Who gains`, and `plan-gain-not-read` refuses it." .
 plan:jobStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-76cc-b379-bf4a52409ae3" ; plan:ofProperty plan:job ; plan:staysFrom plan:never ;
   plan:staysBecause "The words may be made clearer. What the job promised stands in its criteria." .
 plan:summaryStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-722b-a8da-dbb446c0345e" ; plan:ofProperty plan:summary ; plan:staysFrom plan:never ;

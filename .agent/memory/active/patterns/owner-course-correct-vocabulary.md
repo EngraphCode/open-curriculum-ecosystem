@@ -34,7 +34,7 @@ The pairing matters. Owner-side phrases without an internal trigger
 table mean every correction must come from outside the agent.
 Self-trigger phrases without a paired owner vocabulary mean every
 self-catch is unsupported when the owner intervenes. Holding both
-together is what makes the metacognition workflow load-bearing
+together is what makes `metacognition` load-bearing
 rather than ceremonial.
 
 ## Owner-side course-correct phrases
@@ -81,10 +81,9 @@ is forming. The named surface holds the canonical cure.
 
 The `metacognition` skill at
 `.agent/skills/cognition/metacognition/SKILL-CANONICAL.md`
-is the canonical re-grounding workflow. This pattern names the
-specific phrases that should invoke that workflow rather than passing
-through unnoticed. The workflow itself is unchanged; the contribution
-of this pattern is the trigger surface.
+holds the questions to go through at a correction. This pattern names the
+specific phrases that should send you to them rather than passing
+through unnoticed. The contribution of this pattern is the trigger surface.
 
 Workflow on owner-side phrase:
 
@@ -106,8 +105,8 @@ Workflow on agent-side self-trigger:
 
 ## Cross-references
 
-- `.agent/skills/cognition/metacognition/SKILL-CANONICAL.md` — the re-grounding workflow
-  this pattern feeds.
+- `.agent/skills/cognition/metacognition/SKILL-CANONICAL.md` — the questions
+  this pattern sends you to.
 - the skill `reason`, "A Word in Defence" — on
   hedging vocabulary, named in several self-trigger entries.
 - `feedback_no_speed_pressure` (auto-memory) — the urge to skip the

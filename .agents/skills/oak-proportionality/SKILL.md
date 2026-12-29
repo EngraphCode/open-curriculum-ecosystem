@@ -185,8 +185,7 @@ Two worked instances have their own file. When one applies, read its file in ful
 
 This gate has paid its way only if it **changed the size of the work, the weight of the
 instrument, or the level the decision routes to**. A pass that confirms the current shape
-is a real outcome — record it as a justified no-change verdict with its reason, exactly as
-[`metacognition`](../../../.agent/skills/cognition/metacognition/SKILL-CANONICAL.md) requires.
+is a real outcome — record it as a justified no-change verdict with its reason.
 
 It has failed if it produced a filled-in table, or if it was cited to reduce rigour. The
 falsifier is deliberately sharp: **one use of this gate to justify lower quality means the

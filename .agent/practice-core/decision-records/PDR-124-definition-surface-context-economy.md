@@ -118,6 +118,10 @@ carries a budget.**
 
 ## Amendment Log
 
+- **2026-12-27 — a short welcome may stand in the entry files.** It is no
+  duty, and has no step of a skill to stand at: it is what a colleague is
+  told on arrival. It is held to the same terms as the duties below:
+  measured before it is added, and only with the owner's yes.
 - **2026-12-26 — a few duties may stand in the entry files.** Clause 2
   has one exception. A duty that holds at every moment, and so has no
   step of a skill to stand at, may stand as a short text in the

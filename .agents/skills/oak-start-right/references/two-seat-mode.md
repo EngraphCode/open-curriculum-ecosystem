@@ -47,5 +47,5 @@ dialogue channel (n=2 mode, step 1), the division mirrored to the stream
 at occurrence, one driving the door, the cut and the rotation, the other
 disposing threads on its own files (two instances). Routing
 broadcasts that cross are settled by ratifying the version already in flight
-and closing the chain in one event, never by a third version (a lesson from a
+and closing the chain in one event, never by a third version (this rests on one
 handoff record).

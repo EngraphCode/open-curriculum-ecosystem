@@ -917,6 +917,34 @@
               "to": "  - example/shelf/LIST.md\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md",
+            "example/job-cards/other.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - example/shelf\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "{{how long the card takes}}",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/new\n"
+            },
+            {
+              "copy": "example/job-cards/which-names.md",
+              "to": "example/job-cards/other.md",
+              "title": "Find which tools are lost"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "  - example/shelf/new\n",
+              "to": "  - example/shelf/new/list.md\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -962,6 +990,28 @@
             "in": "example/job-cards/other.md",
             "from": "  - example/shelf/list.md\n",
             "to": "  - example/shelf/list.md.bak\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/shelf\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "{{how long the card takes}}",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/new/list.md\n"
+          },
+          {
+            "copy": "example/job-cards/which-names.md",
+            "to": "example/job-cards/other.md",
+            "title": "Find which tools are lost"
+          },
+          {
+            "in": "example/job-cards/other.md",
+            "from": "  - example/shelf/new/list.md\n",
+            "to": "  - example/shelf/new/names.md\n"
           }
         ]
       ]
@@ -1157,7 +1207,7 @@
             {
               "in": "example/work-plans/list.md",
               "from": "state: open\n",
-              "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+              "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
             },
             {
               "in": "example/work-plans/sign.md",
@@ -1226,6 +1276,18 @@
         ],
         [
           {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/new/\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "{sign-f}\n    path: example/docs/guide.md",
+            "to": "{sign-f}\n    path: example/new/page.md"
+          }
+        ],
+        [
+          {
             "do": "a second live delivery plan, with a job of its own"
           },
           {
@@ -1265,7 +1327,7 @@
           {
             "in": "example/work-plans/list.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+            "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
           },
           {
             "in": "example/work-plans/sign.md",
@@ -1342,7 +1404,7 @@
           },
           {
             "write": "another/planning-vision.md",
-            "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+            "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
           },
           {
             "listOf": "example",

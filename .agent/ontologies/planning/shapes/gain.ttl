@@ -1,0 +1,54 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What an entry under `## Who gains` holds. The program reads it from the page, so its address ends in its place there: `gain/2` is the second.
+
+rule:gain-who a sh:PropertyShape ;
+  dcterms:identifier "01a2b83a-2797-7f65-8ba0-e5fdf9284533" ;
+  rdfs:comment "Reads the bold line that opens each entry." ;
+  sh:targetClass plan:Gain ;
+  sh:path plan:who ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:severity sh:Violation ;
+  sh:message "An entry under `## Who gains` opens with one who, in words: `- **who**`, somebody to whom the work gives its value, a person or an agent." .
+
+rule:gain-when a sh:PropertyShape ;
+  dcterms:identifier "01a2b83a-2797-7cba-870e-56e0d10d6ba5" ;
+  rdfs:comment "Reads `When` of each entry, in which a date alone says nothing." ;
+  sh:targetClass plan:Gain ;
+  sh:path plan:when ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:severity sh:Violation ;
+  sh:message "An entry under `## Who gains` has one `- **When:** ...`, two spaces in: the situation in which the work gives them its value, in words. A date alone is no situation." .
+
+rule:gain-value a sh:PropertyShape ;
+  dcterms:identifier "01a2b83a-2797-72f9-85f6-56d86baac27e" ;
+  rdfs:comment "Reads `Value` of each entry." ;
+  sh:targetClass plan:Gain ;
+  sh:path plan:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:severity sh:Violation ;
+  sh:message "An entry under `## Who gains` has one `- **Value:** ...`, two spaces in: what they can then do, in words." .
+
+rule:gain-happened a sh:NodeShape ;
+  dcterms:identifier "01a2b83a-2797-7ac2-81b7-2a06f64b9569" ;
+  rdfs:comment "Counts `Happened` and `Not yet` of each entry, and reads the one that is there." ;
+  sh:targetClass plan:Gain ;
+  sh:or (
+    [ sh:property [ sh:path plan:happened ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ] , [ sh:path plan:notYet ; sh:maxCount 0 ] ]
+    [ sh:property [ sh:path plan:notYet ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ] , [ sh:path plan:happened ; sh:maxCount 0 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "An entry under `## Who gains` ends with either one `- **Happened:** ...`, a time when somebody was in that situation, or one `- **Not yet:** ...`, what makes you expect that it will happen, and not both." .
+
+rule:gain-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2b83a-2797-794a-8c09-c6389a79da97" ;
+  rdfs:comment "Compares each thing that is said of an entry with what may be said of one." ;
+  sh:targetClass plan:Gain ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:who plan:when plan:value plan:happened plan:notYet
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "An entry under `## Who gains` has its who, `When`, `Value`, one of `Happened` and `Not yet`, and no other. The ontology or the program is at fault, and no plan." .

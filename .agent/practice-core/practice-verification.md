@@ -42,8 +42,8 @@ After creating all files, validate:
 4. Every file path referenced in AGENT.md, rules, commands, and agents
    resolves.
 5. Every agent's reading requirements point to files that exist.
-6. `AGENTS.md` links to `AGENT.md`, which links to `principles.md` and
-   `testing-strategy.md`.
+6. `AGENTS.md` links to `AGENT.md`, which links to `principles.md`, which
+   links to `testing-strategy.md`.
 7. The `start-right` skill references all foundation
    documents and the collaboration-state consultation surfaces used before mutation.
 8. The entry files ask for field notes as the work goes, and the field-notes skill exists.

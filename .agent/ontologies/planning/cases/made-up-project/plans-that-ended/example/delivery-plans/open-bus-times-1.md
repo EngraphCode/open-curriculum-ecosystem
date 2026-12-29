@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-c9bb-7c82-83ba-2beb1752fe2f
-version: 01a2b3d3-f79f-7375-89cf-b9c1918ce483
+version: 01a2b929-1605-7a16-8235-2ab68ef12942
 type: DeliveryPlan
 title: The timetable in one file
 state: done
@@ -53,10 +53,21 @@ stages:
 
 People outside the bus company can find the file of the town's bus times, and read it. The company already makes this public file every night, but says nowhere what its columns hold. The guide now says where it is and how to read it.
 
+## Why
+
+The bus company makes a file of its times each night, and nobody outside the company knew that it was there.
+
 ## Intent
 
 A file of bus times that anybody can take without help.
 
 ## Who gains
 
-- A person who builds a map can take the times of every stop at once.
+- **A person who builds a map**
+  - **When:** They need the times of every stop, and have only the timetables on paper.
+  - **Value:** Take the times of the whole town at once.
+  - **Happened:** In September, somebody typed the times of forty stops by hand.
+
+## Impact
+
+More people build things for those who travel by bus, since the times cost them no work.

@@ -24,7 +24,8 @@ import {
   type YAMLMap,
 } from 'yaml';
 
-import { formsOf, type PlanningOntology } from './build-graph.js';
+import type { PlanningOntology } from './build-graph.js';
+import { formsOf } from './forms.js';
 import { marksOf, type Marks } from './marks.js';
 import { markIn, newId, versionOf, type Mint } from './uuid-v7.js';
 

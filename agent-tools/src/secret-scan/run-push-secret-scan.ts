@@ -4,9 +4,11 @@
  * The `.husky/pre-push` hook hands the command (`secret-scan-cli.ts`) git's ref
  * lines. Around the pure {@link computePushScanRanges}, this resolves the ranges
  * to scan, has gitleaks run over each, and answers non-zero if any range reports a
- * leak or an error. The full history scan stays in CI (`pnpm secrets:scan`). Both
+ * leak or an error. CI makes the same scan of the commits that a pull request or
+ * a push to `main` brings (`scan-new-commits.sh`); `pnpm secrets:scan`, by hand,
+ * reads the whole history. All three
  * read what a two-parent merge commit itself changed (`--remerge-diff`), as well
- * as ordinary commits, and refuse a merge of three or more parents. Both pass git's
+ * as ordinary commits, and refuse a merge of three or more parents. All pass git's
  * `--text`, name the repository's own configuration, `.gitleaks.toml`, and have
  * gitleaks take no notice of a comment that asks it to leave a line out.
  */

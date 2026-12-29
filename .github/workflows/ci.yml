@@ -15,18 +15,19 @@ name: CI
 # ADR-121 §Rationale for exclusions), so only a broken job turns its row red.
 #
 # Caching strategy (avoids a cold-cache network stampede): the `install` job
-# performs the one network install on a changed lockfile and populates the pnpm
+# installs from the network on a changed lockfile and populates the pnpm
 # store cache; every downstream job then restores that cache and installs
-# offline. On a pull request the `build` job warms the Turbo remote cache once;
-# build-dependent jobs hit it instead of rebuilding. On a push to `main` every
-# job runs its Turbo tasks in full (`TURBO_FORCE`, below) and reuses no stored
+# offline. `windows-basic` has a store of its own, so on a changed lockfile it
+# installs from the network too. On a pull request the `build` job warms the Turbo
+# remote cache once; build-dependent jobs hit it instead of rebuilding. On a push to
+# `main` every job runs its Turbo tasks in full (`TURBO_FORCE`, below) and reuses no stored
 # result. Playwright browsers and the gitleaks binary
 # are version-pinned. Job dependency tiers:
 #   secret-scan        — no pnpm install (gitleaks binary); runs from t=0 in parallel
 #   install            — warms the pnpm store cache
 #     static-checks    — needs install (no build): format, markdown, shell, validators,
 #                        and the agent-tools unit tests, which read the repository's Markdown
-#     planning-ontology — needs install (no build): the cases of the planning ontology
+#     planning-ontology — needs install (no build): the cases of the planning ontology, in shares
 #     change-scope     — needs install (no build): is this pull request Markdown-only?
 #       schema-drift   — needs change-scope: ADVISORY verdict
 #         schema-drift-status — needs schema-drift: ADVISORY, publishes the commit status
@@ -49,11 +50,12 @@ on:
   # should a merge queue ever be reconsidered; do not rely on it to gate.
   merge_group:
 
-# Cancel superseded runs for the same PR ref. Push runs on both long-lived
-# branches are never cancelled: each commit must stay verified. Only main feeds
-# the Release workflow because that workflow filters its workflow_run to main.
+# Cancel superseded runs for the same PR ref. A push to `main` has a group of its
+# own, by its commit, so that every push gets a run and none is cancelled or
+# replaced: GitHub keeps one waiting run for each group, and a newer one takes its
+# place.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'push' && github.sha || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # A push to `main` builds from scratch: `true` makes Turbo run every task in full
@@ -72,15 +74,16 @@ env:
 # long-lived TURBO_TOKEN secret is read here.
 
 jobs:
-  # Secret scan of every commit reachable from the checked-out commit (on a pull
-  # request, its merge with the base branch), any branch or any tag, each
-  # two-parent merge's own changes included; a merge of three or more parents is
-  # refused. Independent of Node/pnpm, so it runs from t=0 in
-  # parallel with `install` and everything downstream. Uses a version- and
-  # checksum-pinned gitleaks binary (replacing a per-run docker pull) to match
-  # the local pre-push hook and keep the scan fast. pnpm/Node are set up only to
-  # run the `pnpm secrets:scan` script (git and gitleaks calls); `pnpm install` is
-  # intentionally omitted because the scan needs no node_modules.
+  # Secret scan of the new commits, each two-parent merge's own changes included; a
+  # merge of three or more parents is refused. On a pull request the new commits
+  # are those of the checked-out merge that its base does not have; on a push,
+  # those since the commit that the branch was at, and the last 50 commits on the
+  # branch's own line too, so that a push whose run did not start or did not succeed is read by the
+  # pushes after it. The history before them is not
+  # read again: `pnpm secrets:scan` does that by hand (ADR-111). The scan is the
+  # push hook's, so a commit that no hook has read is read here. Its script needs
+  # git and gitleaks alone, so the job installs no package and runs from t=0, in
+  # parallel with `install`. The gitleaks binary is version- and checksum-pinned.
   secret-scan:
     name: secret-scan
     permissions:
@@ -90,7 +93,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # the scan reads the full history and refuses a shallow clone
+          fetch-depth: 0 # git needs the history to tell which commits are new
+          persist-credentials: false # nothing after the checkout needs the token
 
       - name: Install pinned gitleaks
         run: |
@@ -110,36 +114,26 @@ jobs:
           sudo tar -xz -C /usr/local/bin -f "$asset" gitleaks
           gitleaks version
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          run_install: false
-
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .github/ci-node-version
-
-      # gitleaks's exit code speaks of leaks alone, so the step also reads its
-      # log, and passes only on one with at least one commit and no sign of an
-      # error: a line of level ERR or, at debug level, `command aborted`. That
-      # level also logs text decoded from the files, so only the lines that report
-      # on the run are let through, to this public log and to the file.
-      # `shell: bash` sets pipefail, which keeps the scan's own exit code.
-      - name: Scan for secrets
+      # The event says where the new commits begin. The script ends the job red on
+      # a finding, on an error, and wherever a commit could go unread: a shallow
+      # clone, a base that is empty, all zeros or not in the clone, or no commit.
+      - name: Scan the new commits for secrets
         shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          QUEUE_BASE: ${{ github.event.merge_group.base_sha }}
         run: |
-          echo 'Scanning; if no report follows, the scan did not start or did not finish.'
-          pnpm secrets:scan --log-level debug 2>&1 |
-            grep -aE '^The secret scan |^[^ ]+ [^ ]*((INF|WRN|ERR|FTL)\b|DBG[^ ]* [^ ]*command aborted)' |
-            tee "$RUNNER_TEMP/secret-scan.log"
-          if grep -qE '^[^ ]+ [^ ]*(ERR\b|DBG[^ ]* [^ ]*command aborted)' "$RUNNER_TEMP/secret-scan.log" ||
-            ! grep -qE '[1-9][0-9]* commits scanned' "$RUNNER_TEMP/secret-scan.log"; then
-            echo '::error::The secret scan met an error or read no commit.'
-            exit 1
-          fi
+          reach=''
+          case "$EVENT" in
+            pull_request) base='HEAD^1' ;;
+            push) base="$BEFORE" reach=50 ;;
+            merge_group) base="$QUEUE_BASE" ;;
+            *) base='' ;;
+          esac
+          sh agent-tools/src/secret-scan/scan-new-commits.sh /usr/local/bin/gitleaks "$base" "$reach"
 
-  # Cold-cache install gate: performs the one network install on a changed
+  # Cold-cache install gate: performs the network install on a changed
   # lockfile and saves the pnpm store cache, so the jobs that depend on it
   # install offline.
   install:
@@ -242,18 +236,55 @@ jobs:
   # other check waits for it. It does not need `change-scope`: the cases and the
   # list of themes are Markdown, so it runs on a Markdown-only pull request too.
   # It runs turbo without the remote cache, and so takes no `id-token: write`.
+  # On one runner the cases took from seven minutes to more than the limit of
+  # fifteen, so they are shared over runners. Each judges the share that its place
+  # in the matrix gives it, out of as many as the matrix has: to change how many
+  # there are, change the matrix alone. A share fails unless it judged each of its
+  # own cases once, and one with no case fails too. `run-quality-gates` needs this
+  # job, whose result is `success` only when every share's is.
+  # The cases answer the same until a file that they
+  # read changes. So a push to `main` runs them in full and, when a share passes,
+  # stores its turbo cache in GitHub's own; every other event brings the share's
+  # newest store back. Turbo then replays the pass if the task's hash is the same,
+  # and runs the cases if it is not, or if there is no store. Turbo does not hash
+  # this workflow or the setup action, so the store's key does. Only a push to
+  # `main` stores, and `main` never restores: nothing that a pull request stores
+  # reaches `main` or another pull request. The share is in the store's key and,
+  # as an argument of the task, in turbo's hash, so no share's pass stands for
+  # another's, nor for one of another number of shares.
   planning-ontology:
-    name: planning-ontology
+    name: planning-ontology (${{ strategy.job-index }}/${{ strategy.job-total }})
     permissions:
       contents: read
     needs: install
+    strategy:
+      fail-fast: false # each share says what is wrong in it
+      matrix:
+        runner: [1, 2, 3, 4] # only how many there are counts
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
-      - name: Run the cases of the planning ontology
-        run: pnpm planning-ontology:check
+      - name: Bring back the last pass of main
+        if: github.event_name != 'push'
+        continue-on-error: true # without a store the cases run
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .turbo/cache
+          key: planning-ontology-${{ runner.os }}-${{ hashFiles('.github/workflows/ci.yml', '.github/actions/setup/action.yml') }}-${{ strategy.job-index }}-of-${{ strategy.job-total }}-${{ github.sha }}
+          restore-keys: |
+            planning-ontology-${{ runner.os }}-${{ hashFiles('.github/workflows/ci.yml', '.github/actions/setup/action.yml') }}-${{ strategy.job-index }}-of-${{ strategy.job-total }}-
+      - name: Run a share of the cases of the planning ontology
+        run: pnpm planning-ontology:check -- --share ${{ strategy.job-index }}/${{ strategy.job-total }}
+      # Reached only when the share has passed.
+      - name: Store the pass of main
+        if: github.event_name == 'push'
+        continue-on-error: true # the next pull requests then run the cases
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .turbo/cache
+          key: planning-ontology-${{ runner.os }}-${{ hashFiles('.github/workflows/ci.yml', '.github/actions/setup/action.yml') }}-${{ strategy.job-index }}-of-${{ strategy.job-total }}-${{ github.sha }}
 
   # Warms the Turbo remote cache (sdk-codegen + build) so that on a pull request
   # the build-dependent jobs below get a cache hit instead of rebuilding; on a

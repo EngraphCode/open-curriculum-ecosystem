@@ -207,8 +207,7 @@ oaksearch search threads "algebra progression" --subject maths
 Threads are conceptual progression strands that run across units and years,
 connecting units that build a common body of knowledge over time. They are
 programme-agnostic: a single thread can span multiple programmes, key stages,
-and years. Threads are the pedagogical backbone of Oak's curriculum -- they
-show how ideas BUILD, not just what to teach.
+and years. Threads show how ideas build over time.
 
 Key fields: `thread_title`, `thread_slug`, `subject_slugs`, `unit_count`.
 Predominantly Maths (~164 docs total, e.g., "Algebra" spans 118 units from

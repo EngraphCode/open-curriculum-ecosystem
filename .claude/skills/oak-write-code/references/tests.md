@@ -3,18 +3,33 @@
 Part of [the `write-code` skill](../SKILL.md). Read this before you write, change or review a test, a fixture or a
 test helper.
 
+## Which kind of test
+
+The testing strategy defines them. The process boundary decides, never the file's name.
+
+| Kind | What it proves | File |
+| --- | --- | --- |
+| Unit test | The behaviour of one pure function, alone: no IO, no side effects, no fakes | `*.unit.test.ts`, beside the function |
+| Integration test | How several units work together as code. It imports the code directly, does no IO, and uses only simple fakes, passed in as arguments | `*.integration.test.ts`, beside the point where the units are joined |
+| E2E check | How a running system behaves over its protocol. It drives a test instance in another process | `*.e2e.test.ts` in `e2e-tests/`; in Playwright, `*.spec.ts` under its `testDir` |
+
+- **All product code that has behaviour has a unit test,** and nothing above stands in for it. If it cannot have one, change
+  the code until it can.
+- **Where a user's result rests on how parts are joined,** add one proof above the unit test, an integration test or an E2E
+  check, at the lowest level that can show it.
+
 ## Nothing from outside the process
 
 - **Pass everything in.** No file, network, socket (loopback included), child process, clock, runtime timer or start of an
   SDK; no `process.env`, no `process.cwd()` and no `.env` file. A fixture comes in as a module or a literal, a path as a
   literal, the time as an injected clock.
-- **Import the unit under test alone,** never a factory or a loader that reads settings or does IO. Its parsing is proven as a
+- **Import only the code under test,** never a factory or a loader that reads settings or does IO. Its parsing is proven as a
   pure function.
 - **Never pass in a real object that does IO.** Pass a harmless real one only where the asserted result depends on it.
 - **Judge by the process and not by the file's name.** A test is out of process when it drives a separately running test
   instance of ours over its protocol. That one may use IO, and fakes too. Only its harness starts the system. Only its entry
   point reads the environment, which it checks, passes in and does not change.
-- **Prove what needs the network out of process,** in a check that CI, the deploy pipeline or an operator runs.
+- **Prove what needs the network out of process.** A check counts as a proof only if a task that CI runs can reach it.
 - **Where a proof needs a real child process,** such as how it exits or takes a signal, make it once by hand and record what
   you saw, or let a validator prove it on itself, outside the in-process run. Never in a test.
 - **Take no leave from older code.** That a test there reads a file is a fault to mend.
@@ -46,9 +61,14 @@ put no guard round the assertion.
   meets the five conditions in the testing strategy.
 - **To check an effect,** read as a value the record that a simple fake kept of what the product sent out. Assert return
   values, public behaviour or that record, and never which calls were made, how often or in what order.
-- **Use no complex helper that the test does not own,** and write none.
-- **Prove something about the product:** not the scaffolding, not types alone, not that a name equals itself, and not that a
-  fake returns what it was told to.
+- **Use no complex helper that the test does not own,** and write none. Put no complex logic in the test itself either: it
+  would need a test of its own. Make the code and the test simpler.
+- **When one change edits a copy of something and also the test that pins it, a pass proves nothing.** Read what changed in
+  the test.
+- **Name the behaviour as its user would,** so that a rewrite which keeps it stays green. Never assert a value of our own
+  configuration or a constant.
+- **Prove something about the product:** not the scaffolding, not that a name equals itself, and not that a fake returns what
+  it was told to. Delete a test that proves only a type.
 - **Class a test by the boundary that it crosses, then cure it,** and make its name match. A suffix never decides the kind.
 - **Clear every one of these faults from a suite before you call it sound.**
 
@@ -58,9 +78,20 @@ put no guard round the assertion.
   swallows one: the test then passes because nothing was checked.
 - **No test is skipped, pending or a todo:** mend it or delete it.
 - **Never use `vi.mock`, `vi.doMock`, `vi.stubGlobal`, `vi.useFakeTimers` or `vi.setSystemTime`:** pass the dependency or the
-  clock in.
+  clock in. Never read or change `process.env`, an ambient env file, `process.cwd()`, a global object or the module cache.
 - **To narrow a value, first lift the result out or parse it at the boundary.** Where a guard is still needed, it is an
   `expect` that carries a message, before the narrowed assertions. It fails where an `if` skips. It is not a throw.
 - **Assert no one computer's spelling or ability,** such as a POSIX path or a symbolic link. Assert what holds on each, or name
   the host that the test forces.
 - **Share no state between tests,** so that each passes alone and in any order.
+
+## What else to open, and when
+
+- **Before a smoke check, a validator script or a fake whose answer depends on its input:**
+  `.agent/directives/testing-strategy.md`.
+- **When you doubt whether a test describes behaviour or repeats the code,** or which level a proof belongs to:
+  `.agent/directives/tdd-as-design.md`.
+- **When you want the cycle worked through at each level,** or a file that you add to does IO already:
+  `docs/engineering/testing-tdd-recipes.md`.
+- **When code reaches for its own dependencies and must be given them instead:**
+  `docs/architecture/architectural-decisions/078-dependency-injection-for-testability.md`.

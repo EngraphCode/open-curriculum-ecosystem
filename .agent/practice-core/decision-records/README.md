@@ -197,7 +197,6 @@ Practice-Core concept ↔ ADR map):
 | [PDR-058](PDR-058-three-tier-optionality-decomposition.md) | Three-Tier Optionality Decomposition | Accepted (supersedes quarantined `stop-inventing-optionality`) |
 | [PDR-059](PDR-059-regenerator-output-classification.md) | Regenerator-Output Classification Discipline | Accepted |
 | [PDR-060](PDR-060-tooling-friction-is-first-class-user-feedback.md) | Tooling Friction Is First-Class User Feedback | Accepted |
-| [PDR-061](PDR-061-agent-pronoun-default-and-conduct-correction-graduation.md) | Agent Pronoun Default and Conduct-Correction Graduation | Accepted |
 | [PDR-062](PDR-062-absorption-adjacent-failure-modes.md) | Absorption-Adjacent Failure Modes | Accepted |
 | [PDR-063](PDR-063-mid-cycle-retirement-protocol.md) | Mid-Cycle Retirement Protocol for Token-Bounded Agents | Proposed |
 | [PDR-064](PDR-064-coordinator-handoff-two-moments.md) | Coordinator Handoff — Pre-Positioning vs Active-Acknowledgement | Accepted |
@@ -281,3 +280,4 @@ Practice-Core concept ↔ ADR map):
 | [PDR-143](PDR-143-the-practice-as-a-standalone-entity.md) | The Practice as a Standalone Entity — What Is Extracted, What Is Installed, and How It Keeps Learning | Accepted (ratified 2026-10-04; amended 2026-10-02, 2026-10-04) |
 | [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) | The Practice's Roles Are Defined in One Place | Accepted |
 | [PDR-145](PDR-145-schemas-and-ontologies-are-structured-data.md) | Schemas and Ontologies Are Structured Data | Accepted (amended 2026-12-21) |
+| [PDR-146](PDR-146-agents-finish-a-job-in-one-go.md) | Agents Finish a Job in One Go, From a Brief Checked First | Accepted |

@@ -4,7 +4,7 @@ Part of [the `plan` skill](../SKILL.md). Read this before you end a work plan, a
 
 ## Before the end
 
-A Reviewer who did none of the work reads each criterion, with its proof run as it is written. That stands on the pull request, and not in the plan. If one is not met, the plan is not `done`, and there are three ways on:
+A Reviewer who did none of the work reads each criterion, with its proof run as it is written. Where they did not make the plan either, they [hold it and its result against the owner's own words](running-a-plan.md#the-owners-own-words) in the same reading, so that one reading serves both. Where they did make it, somebody who did not holds it against those words. All of this stands on the pull request, and not in the plan. If a criterion is not met, the plan is not `done`, and there are three ways on:
 
 - **Meet it.** The work stays open until every criterion is met, unless it is stopped.
 - **Have the criterion or its proof taken out or loosened,** by new wording too. That needs a Reviewer who neither planned nor built the work, who has assessed it critically and found that it was not appropriate. The owner is then told. Where the owner approved the criterion, the owner decides. It is merged first, with the plan as it was, and the plan ends in a later change: the command refuses a plan that ends with other criteria or proofs than those on main.
@@ -15,8 +15,8 @@ A plan does not end while one that serves it is open: the command refuses it. An
 ## What the file says at its end
 
 - **Every criterion is met:** `state: done`, and for an initiative `met`. An initiative, a strategic plan or a delivery plan also has at least one plan under it that is `done`: a delivery plan whose jobs were all stopped is `stopped`. An initiative whose finished plans have all left main ends by the owner's agreement alone.
-- **The work is dropped:** `state: stopped`, and for an initiative `retired`, with `why` and `reconsider_when`. A plan that is `stopped` also names in `unmet` each of its criteria that is not met.
-- **`why`** says why the work was dropped and, for an initiative, which criteria are not met.
+- **The work is dropped:** `state: stopped`, and for an initiative `retired`, with `why_dropped` and `reconsider_when`. A plan that is `stopped` also names in `unmet` each of its criteria that is not met.
+- **`why_dropped`** says why the work was dropped and, for an initiative, which criteria are not met.
 - **`reconsider_when`** names something that a reader could see has happened, such as "The supplier offers it at no charge.", and not "if needed".
 
 The day and the hands stand in git, and not in the plan.
@@ -40,9 +40,15 @@ The Coordinator who runs it makes it, whether the plan is done or stopped, and w
 
 **Two delivery plans in a row with no recorded advance** are a tripwire, as is an appetite used up with the outcome not met. First say what the whole bet is for, what it has taken, and whether it is still worth it. It is then ended, split by its concepts into strategic plans that each fit, or dropped and the initiative's intent looked at again. It is never extended.
 
-**The command tells of an appetite used up, and refuses nothing for it.** Under "What has happened" it names each strategic plan under way that has started as many delivery plans as its `appetite` allows, and each thing that was repaired three times or more. Whoever runs that plan makes the step back above, and the work in hand goes on. What is refused is one more delivery plan than the appetite, and an appetite that is raised.
+**The command tells of an appetite used up, and refuses nothing for it.** Under "What has happened" it names each strategic plan under way that has started as many delivery plans as its `appetite` allows. Whoever runs that plan makes the step back above, and the work in hand goes on. What is refused is one more delivery plan than the appetite, and an appetite that is raised.
 
 A delivery plan that `restores` serves no bet. In place of 1 and 2 it answers the reviewer's questions that end the page on upkeep.
+
+## The limit of four live plans goes back to three
+
+The owner let four delivery plans be `live` for a time, until the first of the four has ended. [The page on the limits](planning-ontology.md#a-strategic-plan-its-limits-and-its-split) says which end counts. **If you end that plan, done or stopped, put three back in the same piece of work.** The owner has agreed to that already, and no program reminds you.
+
+Where the rules are in another repository than your plan, that is a pull request there, and it merges first. Then end your plan and move the commit that your CI names, in one pull request. In both repositories, go by [the page on changing the framework](changing-the-framework.md). The number stands in the rules `cap-live-in-all` and `yielded-with-a-place-free`, in their messages and cases, on the page on the limits, on [the page on upkeep](upkeep.md#what-it-takes) and in the skill's evals. This part of the page then goes.
 
 ## The end of a strategic plan
 

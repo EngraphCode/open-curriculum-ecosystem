@@ -5,7 +5,7 @@ you or who did it; and before you recommend a mechanism of this project. Part of
 
 **Open the thing that makes it true, yourself and in this session, and name it in the same sentence; else mark the statement
 `[unverified]`.** This holds whoever said it: your own earlier note, a peer's line, a subagent's correction of your finding and a tool's
-summary too. A guess once went through three texts and came out a requirement.
+summary too. A guess that is copied from text to text without its mark can come to read as a requirement (seen once).
 
 ## What to open
 
@@ -46,8 +46,8 @@ summary too. A guess once went through three texts and came out a requirement.
 
 ## Does the proof bear on it?
 
-Name what measured it, and ask whether that result bears on this very claim. A true result was once given for a claim that it did
-not touch: the human engineer was told that a bot could not do something, and the cause was three lines of our own code.
+Name what measured it, and ask whether that result bears on this very claim. A result can be true and not touch the claim: a bot's
+failed try does not show that the bot cannot do the thing, since the cause may be a few lines of our own code.
 
 - **Reasoning is no proof,** and to have run a command yourself is none either. Where the thing that would settle it cannot be read,
   say so, and get it readable first.
@@ -58,9 +58,11 @@ not touch: the human engineer was told that a bot could not do something, and th
 - **Trace a protection through every layer to the one that decides,** and make sure that no other layer answered first. Find which
   code runs and uses the value: a match in a search shows only that a word is there.
 - **Test bad news as you test good.**
+- A principle that you value makes you see the fault that it names. Measure before you explain, above all when the explanation came at once.
 - **Before you build a repair, find the fact that would show it to be wrong.** If you find none, you do not yet understand the fault.
 - **Take two things as signs that a cure sits in the wrong place:** it needs a note of the risk that is left over, or a suppression that
   must be put back after each change. The right cure usually leaves nothing over, and the second is a defect in the code.
+- **Where a page can drift from the thing that it describes, have the page made from the thing,** and do not only mend the copy.
 
 ## Before you write missing, clean, none or untouched
 
@@ -72,7 +74,8 @@ not touch: the human engineer was told that a bot could not do something, and th
 
 ## What really happened?
 
-Read a record of that time first: the refusal's text, the difference, the log. Other sessions have been blamed for one's own edits.
+Read a record of that time first: the refusal's text, the difference, the log. Without one, you can blame another
+session for your own edits.
 
 - Show that the tool existed and was wired then.
 - Trace your own steps before you name another writer: a file's time never says who wrote it.
@@ -94,12 +97,13 @@ Read a record of that time first: the refusal's text, the difference, the log. O
   elsewhere or inferred. Something that you were told never stands in a sentence that says you saw it.
 - **What others will act on and you only heard goes on as a question** to whoever owns it. What nobody has read is called a guess. A
   finding bears the name of the one who saw it.
+- **What you expect is written as what you expect.** "It should still pass" is a prediction and no finding: say what will show it, and let nothing that cannot be undone rest on it before then.
 
 ## Is it named already?
 
 Before you recommend, rule on or carry out a mechanism of this project, search the decision records, the skills and the folder's own
-page for it. Cite what you find, or say that nothing names it. The human engineer was once advised to take a merge queue that an
-accepted decision had refused, with reasons. This holds for an instruction that was handed to you, and for the project's own research
+page for it. Cite what you find, or say that nothing names it. An accepted decision may already have refused, with reasons, the very
+thing that you are about to advise. This holds for an instruction that was handed to you, and for the project's own research
 before you cite something of ours by name.
 
 **A pull request, a plan or a proposal that is some weeks old:** before you judge it on its merits, look whether a decision record, a

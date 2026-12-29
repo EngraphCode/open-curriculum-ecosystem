@@ -2,7 +2,7 @@
 
 **Status**: Accepted
 **Date**: 2026-02-25
-**Updated**: 2026-12-24
+**Updated**: 2026-12-27
 **Related**: [ADR-013 (Husky and lint-staged)](013-husky-and-lint-staged.md), [ADR-043 (Type Generation in Build and CI)](043-codegen-in-build-and-ci.md), [ADR-111 (Secret Scanning Quality Gate)](111-secret-scanning-quality-gate.md), [ADR-147 (Browser Accessibility)](147-browser-accessibility-as-blocking-quality-gate.md), [ADR-161 (Network-Free PR Checks)](161-network-free-pr-check-ci-boundary.md), [ADR-174 (Dependency Vulnerability Scanning)](174-dependency-vulnerability-scanning-quality-gate.md), [ADR-204 (Merge-Gate Strategy)](204-merge-gate-strategy-require-up-to-date-not-merge-queue.md)
 
 ## Context
@@ -49,42 +49,42 @@ skips it by the owner's ruling on Markdown-only pushes.
 
 ### Coverage matrix
 
-| Check                   | pre-commit         | pre-push | CI workflow  | pnpm check                    |
-| ----------------------- | ------------------ | -------- | ------------ | ----------------------------- |
-| secrets:scan            | Staged changes     | Yes      | Yes          | Yes                           |
-| sdk-codegen             | --                 | Yes      | Yes          | Yes                           |
-| build                   | --                 | Yes      | Yes          | Yes                           |
-| format-check            | Staged files       | Yes      | Yes          | Yes (format-check:root)       |
-| markdownlint            | Staged files       | Yes      | Yes          | Yes (markdownlint-check:root) |
-| subagents:check         | --                 | Yes      | Yes          | Yes                           |
-| portability:check       | --                 | Yes      | Yes          | Yes                           |
-| skills:check            | --                 | Yes      | Yes          | Yes                           |
-| encoding:check          | --                 | Yes      | Yes          | Yes                           |
-| knip (knip:gate)        | --                 | Yes      | Yes          | Yes                           |
-| depcruise               | --                 | Yes      | Yes          | Yes                           |
-| repo-validators         | --                 | Yes      | Yes          | Yes                           |
-| docs-validators         | --                 | Yes      | Yes          | Yes                           |
-| type-check              | --                 | Yes      | Yes          | Yes                           |
-| lint                    | Changed workspaces | Yes      | Yes          | Yes                           |
-| lint:shell              | --                 | Yes      | Yes          | Yes                           |
-| lint:runtime-only       | --                 | Yes      | Yes          | Yes                           |
-| test                    | --                 | Yes      | Yes          | Yes                           |
-| mutate:foundations      | --                 | Yes      | Yes          | Yes                           |
-| planning-ontology:check | --                 | Yes      | Yes          | Yes                           |
-| test:widget             | --                 | Yes      | Yes          | Yes                           |
-| test:widget:ui          | --                 | Yes      | Yes          | Yes                           |
-| test:widget:a11y        | --                 | Yes      | Yes          | Yes                           |
-| test:e2e                | --                 | Yes      | Yes          | Yes                           |
-| test:ui                 | --                 | Yes      | Yes          | Yes                           |
-| test:a11y               | --                 | Yes      | Yes          | Yes                           |
-| review cost gate        | --                 | Yes      | --           | --                            |
-| windows-basic           | --                 | --       | Yes          | --                            |
-| SonarCloud              | --                 | --       | PR analysis  | --                            |
-| CodeQL                  | --                 | --       | Own workflow | --                            |
-| dependency-review       | --                 | --       | PR advisory  | --                            |
-| Vercel deployment       | --                 | --       | PR status    | --                            |
-| preview-serves          | --                 | --       | Own workflow | --                            |
-| schema-drift            | --                 | --       | advisory     | --                            |
+| Check                   | pre-commit         | pre-push    | CI workflow  | pnpm check                    |
+| ----------------------- | ------------------ | ----------- | ------------ | ----------------------------- |
+| secret scan             | Staged changes     | New commits | New commits  | --                            |
+| sdk-codegen             | --                 | Yes         | Yes          | Yes                           |
+| build                   | --                 | Yes         | Yes          | Yes                           |
+| format-check            | Staged files       | Yes         | Yes          | Yes (format-check:root)       |
+| markdownlint            | Staged files       | Yes         | Yes          | Yes (markdownlint-check:root) |
+| subagents:check         | --                 | Yes         | Yes          | Yes                           |
+| portability:check       | --                 | Yes         | Yes          | Yes                           |
+| skills:check            | --                 | Yes         | Yes          | Yes                           |
+| encoding:check          | --                 | Yes         | Yes          | Yes                           |
+| knip (knip:gate)        | --                 | Yes         | Yes          | Yes                           |
+| depcruise               | --                 | Yes         | Yes          | Yes                           |
+| repo-validators         | --                 | Yes         | Yes          | Yes                           |
+| docs-validators         | --                 | Yes         | Yes          | Yes                           |
+| type-check              | --                 | Yes         | Yes          | Yes                           |
+| lint                    | Changed workspaces | Yes         | Yes          | Yes                           |
+| lint:shell              | --                 | Yes         | Yes          | Yes                           |
+| lint:runtime-only       | --                 | Yes         | Yes          | Yes                           |
+| test                    | --                 | Yes         | Yes          | Yes                           |
+| mutate:foundations      | --                 | Yes         | Yes          | Yes                           |
+| planning-ontology:check | --                 | Yes         | If changed   | Yes                           |
+| test:widget             | --                 | Yes         | Yes          | Yes                           |
+| test:widget:ui          | --                 | Yes         | Yes          | Yes                           |
+| test:widget:a11y        | --                 | Yes         | Yes          | Yes                           |
+| test:e2e                | --                 | Yes         | Yes          | Yes                           |
+| test:ui                 | --                 | Yes         | Yes          | Yes                           |
+| test:a11y               | --                 | Yes         | Yes          | Yes                           |
+| review cost gate        | --                 | Yes         | --           | --                            |
+| windows-basic           | --                 | --          | Yes          | --                            |
+| SonarCloud              | --                 | --          | PRs, `main`  | --                            |
+| CodeQL                  | --                 | --          | Own workflow | --                            |
+| dependency-review       | --                 | --          | PR advisory  | --                            |
+| Vercel deployment       | --                 | --          | PR status    | --                            |
+| preview-serves          | --                 | --          | Own workflow | --                            |
+| schema-drift            | --                 | --          | advisory     | --                            |
 
 ### Rationale for exclusions
 
@@ -137,22 +137,34 @@ make surfaces may mutate.**
 
 ### Secret scanning scope
 
-The commit hook scans what is staged and the push hook the commits it sends,
-both with `pnpm agent-tools:secret-scan`. Every other routine gate surface uses
-`secrets:scan`, which reads every commit reachable from `HEAD`, any branch or
-any tag, and what each two-parent merge commit itself changed. `secrets:scan`
-and the push hook's scan pass git's `--text`, and refuse a merge of three or more
-parents. The commit hook's scan has git show every staged file as text. The configuration is the
-repository's own, `.gitleaks.toml`. In CI the job fails when the scan meets an
-error or reads no commit.
+Each routine surface scans what is new to it: the commit hook what is staged and
+the push hook the commits it sends, both with `pnpm agent-tools:secret-scan`, and
+CI's `secret-scan` job the commits that a pull request or a push to `main` brings.
+On a push that job also reads the last 50 commits on `main`'s own line, so that a
+push whose run did not start, or whose scan did not succeed, is read by the pushes
+after it.
+The job installs no package before it scans, so its script,
+`agent-tools/src/secret-scan/scan-new-commits.sh`, calls gitleaks itself, and
+`validate-check-ci-parity` fails when that call has not the push hook's options
+and git settings. The scans of the push hook and of CI also read what each
+two-parent merge commit itself changed, pass git's `--text`, and refuse a merge of
+three or more parents. The commit hook's scan has git show every staged file as
+text. The configuration is the repository's own, `.gitleaks.toml`. In CI the job
+also fails when the scan meets an error, when the start of the new commits cannot
+be told, when there is no commit to read and in a shallow clone.
 
-`secrets:scan:all` reads the same commits with git's `--full-history`, and is
-retained as a bootstrap and audit action. It is not part of any routine gate
-surface.
+`pnpm check` scans nothing for secrets, and no hook, CI run or `pnpm check` reads
+the whole history as routine. A push that cannot tell which commits are new says
+so, and scans those that no remote-tracking branch of any remote has, which can be
+more than it sends, or fewer. Three scripts read the whole history by hand, for
+bootstrap, an audit, an upgrade of gitleaks or an exception that is removed or
+narrowed: `secrets:scan` reads every commit reachable from `HEAD`, any branch or
+any tag, `secrets:scan:all` the same commits with git's `--full-history`, and
+`secrets:scan:all-refs` every ref.
 
 ### Pinned system binaries
 
-Two gates run a system binary, not a package dependency: `secrets:scan` runs
+Two gates run a system binary, not a package dependency: the secret scan runs
 gitleaks and `lint:shell` runs shellcheck. CI installs each at a pinned version
 and checks the sha256 of its release asset before extracting it, so the gate
 runs the binary the repository chose:
@@ -291,13 +303,13 @@ and the existing splits stay.
 - CI runs as parallel jobs gated by a `run-quality-gates` fan-in (a
   required status check; it fails unless every job succeeded — failed, cancelled,
   and skipped results all block — so each job blocks merge without a ruleset
-  change): `secret-scan` (pinned, checksummed
-  gitleaks binary — no Docker fallback), `install` (warms the pnpm store cache so
+  change): `secret-scan` (the new commits, with a pinned, checksummed
+  gitleaks binary), `install` (warms the pnpm store cache so
   downstream jobs install offline), `static-checks` (`format-check:root`,
   `markdownlint-check:root`, `lint:runtime-only`, `lint:shell` after the pinned
   shellcheck install (§Pinned system binaries), `subagents:check`, `portability:check`,
   `repo-validators:check`, `docs-validators:check`, `skills:check`, `encoding:check`), `planning-ontology`
-  (`planning-ontology:check`), `build` (`sdk-codegen` + `build`, warms the Turbo
+  (`planning-ontology:check`, below), `build` (`sdk-codegen` + `build`, warms the Turbo
   remote cache for pull requests; a push to `main` runs every Turbo task in full), `unit-tests` (`type-check`, `lint`, `test`, `mutate:foundations`), `knip-depcruise`
   (`knip:gate`, `depcruise`),
   `browser-tests` (the Playwright suites, with the browser download cached and
@@ -309,6 +321,25 @@ and the existing splits stay.
   `contents: read`) and `schema-drift-status` (its informational commit status,
   published under `statuses: write` from a job that checks out and installs
   nothing, so no PR-controlled code ever runs beside the status token).
+- A CI run that a push to `main` starts is its own, and no later push cancels or
+  replaces it: the workflow's concurrency group is the commit's. On a pull request a
+  newer push cancels the run of the one before.
+- The matrix says "If changed" of `planning-ontology:check` in CI. The job runs on
+  every pull request and every push to `main`, but on a pull request the cases of
+  the planning ontology run again only when something that could change their
+  result has changed, or when that cannot be ruled out. They are judged in shares,
+  each on a runner of its own, and the fan-in needs every share. A push to `main` runs
+  them in full, and each share that passes stores Turbo's local cache in GitHub's own
+  cache. A pull request restores the newest store of each share, and Turbo replays the pass when
+  the task's hash is the same. The cases run when a file that they read, a
+  workspace package or a locked library that they use, or the Node version has
+  changed, when `ci.yml` or the setup action has, and when no store is found. A
+  pull request stores nothing.
+- A changed plan is checked on every pull request, whatever `planning-ontology`
+  replays. `validate-plans`, a leg of `repo-validators:check` in `static-checks`,
+  holds the real plans to the rules of the planning ontology, and no cache replays
+  its verdict. The older `*.plan.md` nodes, which the ontology does not describe,
+  are held to their own schema there by `validate-plan-corpus`.
 - On a Markdown-only pull request, one where every changed path is a Markdown
   (`.md`) file at any depth, CI runs only the gates that check Markdown:
   `secret-scan`, `install`, `static-checks`, `planning-ontology` and `change-scope`. The `change-scope`
@@ -323,9 +354,10 @@ and the existing splits stay.
   first (the `pr-lifecycle` skill, "A Markdown-only push"). A merge of the default
   branch without a conflict may be in it.
 - `pnpm check` runs the full verify-only set; it does not clean first.
-- `pnpm check:docs` runs root Prettier and Markdownlint checks plus the
-  documentation-specific reference-direction, machine-local-path, internal-link,
-  patterns-index, and ratified-list validators. It runs no builds, product tests,
+- `pnpm check:docs` runs root Prettier and Markdownlint checks plus
+  `docs-validators:check`: the reference-direction, machine-local-path, lineage-name,
+  Core ADR citation, Core heading, internal-link, cited-script, cited-path and
+  patterns-index validators. It runs no builds, product tests,
   browser suites, or informational fitness reports.
 - The internal-link validator checks every internal file and directory target, not
   only Markdown targets. It also enforces PDR-105's availability invariant: a
@@ -371,3 +403,6 @@ and the existing splits stay.
 | 2026-12-24 | The pre-commit hook scans what is staged for secrets, by the owner's word of that day: a finding, a scan error or a missing `gitleaks` refuses the commit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 2026-12-24 | The options of the secret scans are stated in full.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 2026-12-24 | Every secret scan of commits refuses a merge of three or more parents, and no scan heeds a comment that asks gitleaks to leave a line out.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| 2026-12-27 | In CI a pull request no longer runs the cases of `planning-ontology:check` when nothing that they read has changed since a pass on `main`: it replays that pass from GitHub's own cache. A push to `main` runs them in full and stores the pass. The human engineer agreed that day that a pull request runs them only when the rules or their code change, and that each push to `main` goes on running them, as long as a changed plan is itself held to the ontology, which `static-checks` does on every pull request. The check set is unchanged.                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| 2026-12-27 | No routine gate scans the whole history for secrets, by the human engineer's ruling of that day: one such scan is enough, and there have been many. `pnpm check` loses its leg `secrets:scan`, and CI's `secret-scan` job its scan of every commit reachable from the checked-out one, with the install of pnpm and Node that it needed. The job now scans the commits that a pull request or a push brings, calls gitleaks as the push hook does, and fails when it cannot tell which commits they are. On `main` a run no longer waits for the one before it, so that none is dropped when a newer push comes, and it reads the last 50 commits on `main`'s own line too, in case a push had no run or its scan did not succeed. The scans of the commit and push hooks are unchanged. `secrets:scan`, `secrets:scan:all` and `secrets:scan:all-refs` stay, for use by hand.                                                                                                                          |
+| 2026-12-28 | In CI the cases of `planning-ontology:check` are judged in four shares, each on a runner of its own, since one runner no longer ended them in its fifteen minutes. A share fails unless it judged each of its own cases once, the fan-in needs them all, and each has a store of its own. When the cases run is unchanged, and so is `pnpm check`, which runs them whole.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |

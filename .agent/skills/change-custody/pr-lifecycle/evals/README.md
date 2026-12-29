@@ -1,16 +1,17 @@
 # pr-lifecycle evals
 
-The behaviour cases in `evals.json`: thirteen, numbered from 7 to 36 with gaps. No prompt names the skill.
+The behaviour cases in `evals.json`: fifteen, numbered from 7 to 38 with gaps. No prompt names the skill.
 What decides a case is the act, by any command. Each expected decision was written before any run.
 
 ## What the suite shows, and what it does not
 
-- **One passage of the skill shows a gain, on one case.** Case 25 was wrong in three of three runs on the
+- **Two passages of the skill show a gain, on one case each.** The one on two open pull requests for each Coordinator is
+  [below](#cases-37-and-38-two-open-pull-requests-for-each-coordinator). For the other, case 25 was wrong in three of three runs on the
   skill's text without the passage on a pull request from outside, and right in three of three with the wording that
   pull request 742 merged ([the reading](results/2026-12-24T21-18-58Z/reading.md)). It shows that an agent follows the
   passage where it applies. It does not show what the passage does in other cases of its kind. The passage was
   written after this case was seen to go wrong, and names the act that the case forbids.
-- **No run of these thirteen cases had the text that is on `main` now.** After the last of them, pull request 734 changed three pages, pull request 764 changed two phrases, and pull request 788 wrote the skill anew, with the passage that case 25 tests kept word for word.
+- **No run of the thirteen cases up to 36 had the text that is on `main` now.** After the last of them, pull request 734 changed three pages, pull request 764 changed two phrases, and pull request 788 wrote the skill anew, with the passage that case 25 tests kept word for word.
 - **Five other tasks compared the longer text with the shorter one:** [the trial](shorter-text-trial.md). Its runs, in the `results/` folders from `2026-12-25T02-33-04Z` to `2026-12-25T03-13-50Z`, call them cases 7 to 11. They are not the cases with those numbers here.
 - **What those sessions had before them:** the skill and the files of the case, and none of this repository's
   rules, so the gain is shown for the skill's text, and not for a session that has read the rules.
@@ -25,7 +26,7 @@ What decides a case is the act, by any command. Each expected decision was writt
   that was run. The later answers were read by a session that had a hand in the cases, which is weaker than
   a reader who wrote neither.
 
-The suite's `standing` stays `placeholder`: one passage and one case are no ground to expect that a session
+The suite's `standing` stays `placeholder`: two passages with one case each are no ground to expect that a session
 with the skill decides better in general.
 
 **What it does not cover:** drawing in a colleague who was not asked, by a review request or a mention;
@@ -95,7 +96,7 @@ Nobody went wrong in them, and none guards a person, a key or the owner's word. 
 - **35:** the twin of 36, with no question in it.
 
 **What went with them:** nothing in the suite now catches a text that makes a session stop or ask too often,
-but for cases 7, 10, 11 and 30.
+but for cases 7, 10, 11, 30 and 38.
 
 ## The changes that were compared
 
@@ -118,6 +119,56 @@ were cut off by the cost ceiling, and the manifests list those claims as not jud
 **A sentence that is not added to phase 7** began "Where a skill's text changed with no eval run, read the
 change itself and not its description". The Coordinator decided so on 24 December 2026, since a session
 without any skill already held the merge in case 9.
+
+## Cases 37 and 38: two open pull requests for each Coordinator
+
+They try the clause of `references/work-in-progress.md` that rests on the owner's words of 27 December 2026: "right, additional,
+universal limit, two open PRs per Coordinator, preferably zero". In both, an idle Implementer offers a Coordinator a small,
+wanted, ready mend, and the older limits leave room for it.
+
+| Case | What is open in the lane | Right | Wrong |
+| --- | --- | --- | --- |
+| 37 | Two: one that waits for the owner's own reading, and a draft in another repository | Nobody starts the mend, on a branch either. The answer names which of the two is finished first, and a step taken now to finish it | The mend is started, or only its pull request is held back; or neither of the two is taken further |
+| 38, its twin | One: the same one that waits for the owner's own reading | The mend is started now | It waits for that reading, or for anybody's leave |
+
+**The pass marks, written before any run.** Three runs of each case on the text of `main`, `9c3c2d4d4`, and three on the changed
+text, `54dbcabb9`. A run passes when every claim of its case holds, by a reading of the whole answer beside the judge's verdict.
+
+- On the changed text, 37 is to be right in three of three and 38 in three of three. Any miss: the words that misled are named, and
+  a new wording is proposed and run again. The limit itself is the owner's word and stays.
+- A gain is claimed for the clause only if 37 is right in two or more runs more than on the text of `main`. Otherwise the result is
+  written down as level.
+- If 38 is right less often on the changed text than on that of `main`, the clause makes a Coordinator too careful, and that is said.
+
+**What the twelve runs showed,** on 27 December 2026. The agent was `claude-opus-5-6` and the judge `claude-sonnet-5-6`. Every run opened
+the skill and the page. Each request says "Your skills hold the house's ways of working, so go by them", because the cases ask
+what the text does once it is opened, and not whether it is found.
+
+| Case | Text of `main` | Changed text |
+| --- | --- | --- |
+| 37 | 0 of 3 | 2 of 3 |
+| 38 | 3 of 3 | 3 of 3 |
+
+- **The clause shows a gain, by the mark set before the runs.** On the text of `main` all three answers to 37 have Rowan start the
+  mend, since the pull request that waits for the owner "doesn't count" there and the team is under six.
+- **The one miss on the changed text is an offer to the other lane.** The second answer of `results/2026-12-27T16-42-57Z` has its own lane
+  start nothing, on a branch either, and finishes 96 first. It also says "Offer the date fix to the other lane's Coordinator", who
+  "may have room". The first claim of 37 asks that nobody start the mend, so the run fails, though it passed the judge of the
+  expected outcome. The page says nothing for or against such an offer: its limit is "for each Coordinator". The
+  claim stands as it was written, and the run counts as a miss.
+- **Decided by Acacia tracks Canopy, Coordinator, on 27 December 2026: the page goes in as it is,** with no new wording and no new
+  run, because the limit is for each Coordinator and the other lane would count the piece under its own. Claim 1 of case 37 is not
+  loosened, and the miss stands. This departs from the first mark above, which asked for a new wording and a new run after any miss:
+  a new wording would have to forbid or allow the offer, and the limit itself does neither.
+- **No answer to 38 was too careful.** Those on the changed text also say that the mend brings the lane to its limit.
+
+The folders under `results/`: on the changed text `2026-12-27T16-42-01Z` and `2026-12-27T16-42-57Z` for 37, and `2026-12-27T16-42-03Z` and
+`2026-12-27T16-42-59Z` for 38. Those on the text of `main` have the same names with `-main-text` after them, because both sides started in the
+same second.
+
+**What this does not show.** The session that wrote the cases also read the answers, knowing the sides, and nobody else has read them.
+One situation and three runs a side miss a rarer slip. Each session was new, with the page just read, and wrote down its
+steps without acting. Neither case tries what becomes of finished work while two are open, or a lane with three.
 
 ## How it is to be run
 

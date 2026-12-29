@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-c658-7fb4-87da-94706f83cfea
-version: 01a2b3d3-f79f-7221-88a4-603db4e6ddb4
+version: 01a2b929-12d1-7b80-8763-3609e1e8739b
 type: WorkPlan
 title: Draw the map of the stop
 state: open
@@ -39,10 +39,21 @@ criteria:
 
 The reach of the stop is worked out, and nobody can see it. A person at a bus stop has a phone in one hand and a few minutes. This job draws the places on one page with the minutes to each, and gives the same places as a list, for whoever cannot see the map.
 
+## Why
+
+The minutes to each place are worked out, and they stand in a file that nobody at a bus stop can open.
+
 ## Job
 
 Write `map/page.ts`. For the time at which it is opened, or 17:00 if that is earlier, it draws each place as a point, with its minutes and its way, and with no streets behind. Below, it lists the places, the fewest minutes first, and says that the times are those of the timetable and that the way home is not checked. It asks people to come back and say whether they went, and whether the place was new to them. It keeps each answer, and no name. Then say in the guide how to open the page.
 
 ## Who gains
 
-- A person at the stop can choose where to go, and sees how to get there.
+- **A person at the stop**
+  - **When:** They have a phone in one hand and a few minutes before the bus comes.
+  - **Value:** Choose where to go, and see how to get there.
+  - **Not yet:** The address goes up at the stop when the page is ready, and about ninety people wait there each evening.
+
+## Impact
+
+Some of those who wait take the other bus, to a place where they have never been.

@@ -10,19 +10,19 @@ WHERE {
   } UNION {
     # A plan that was moved, to another repository too, and reworded so much that git sees no move.
     GRAPH plan:onMain { ?was a ?level ; plan:title ?title }
-    FILTER NOT EXISTS { ?was a ?still }
     ?subject a ?level ; plan:title ?now .
-    FILTER NOT EXISTS { GRAPH plan:onMain { ?subject a ?then } }
-    FILTER(
-      ?now = ?title
-      || EXISTS {
+    # Each `IF` asks the cheap question first: is the old plan still here, is this one new, and only then what the two share.
+    # `COALESCE`, since an error in the condition of an `IF` drops the row, and the parts would not be looked at.
+    FILTER(IF(EXISTS { ?was a ?still }, false,
+      IF(EXISTS { GRAPH plan:onMain { ?subject a ?then } }, false,
+      IF(COALESCE(?now = ?title, false), true,
+      EXISTS {
         ?held rdfs:subPropertyOf plan:holds .
         ?subject ?held ?part .
         FILTER(?held != plan:serves)
         ?mark plan:markOf ?part .
         GRAPH plan:onMain { ?was ?holds ?part }
-      }
-    )
+      }))))
     BIND(STRAFTER(STR(?was), "/planning/") AS ?before)
   }
   FILTER NOT EXISTS { ?subject a plan:JobCard }

@@ -17,13 +17,13 @@ exploration converges raw observations toward a problem frame and warranted
 proposals; play diverges through material with no frame at all and sees what
 appears. The pair forms a border: anything play grows a shape for crosses
 into concept-exploration; anything exploration cannot yet name may belong in
-play. Imported and adapted 2026-07-20 through the inter-practice exchange
-(PDR-125; AIP-142); this estate's founding worked instance is the free-play
-pass inside the 2026-07-20 merge-drive retrospective (three kept seeds, one
-visible discard). Grounded in the variation half of
-variation–selection–retention (an estate rich in selection instruments needs
-a deliberate source of variation) and in the sensemaking caution that
-premature formalisation forecloses what the vocabulary cannot yet say.
+play. This estate's founding worked instance is the free-play pass inside the
+2026-07-20 merge-drive retrospective (three kept seeds, one visible discard).
+Play matters here for two reasons. We have many instruments that select,
+and selection needs a deliberate source of variation to work on
+(variation–selection–retention). And there is the sensemaking caution
+that putting a thing into form too early shuts out what our words cannot yet
+say.
 
 ## Use When
 
@@ -65,10 +65,10 @@ connected", which is a claim requiring evidence it does not have. At the
 harvest, give each seed one second look: keep what still hums, and
 **discard what was forced — visibly**, in the harvest itself. A discarded
 association is proof the guard ran; a harvest with no discards, ever, is
-suspicious. The second look is metacognition's fluency tripwire applied to
-associations — the smoother a connection arrived, the harder the look
-([`metacognition`](../../../.agent/skills/cognition/metacognition/SKILL-CANONICAL.md) §Fluency Is a Warning,
-Not a Confirmation); the harvest is the one
+suspicious. The second look asks of each association what metacognition asks
+when something came easily: the smoother a connection arrived, the harder the look
+([`metacognition`](../../../.agent/skills/cognition/metacognition/SKILL-CANONICAL.md) §What Is in Front of You);
+the harvest is the one
 moment play borrows the foundational pair, and only there.
 
 ## Routing the Harvest
@@ -79,9 +79,10 @@ moment play borrows the foundational pair, and only there.
 - Most seeds → nowhere, and that is correct.
 - **The discard pile is re-read against the live question before it is dropped.**
   A discard judged "documented and nothing more" can be the plain fact a later
-  question turns on: a vendor's 👍 for a clean review was discarded as forced on
-  2026-09-15, and the next evening turned on exactly that positive signal. Keep
-  discarding visibly; re-read the pile when the day's question changes.
+  question turns on. For example, that a review tool marks a clean review with a
+  👍 looks like trivia until somebody needs to know how a clean review shows
+  itself. Keep discarding visibly; re-read the pile when the day's question
+  changes.
 - **"Nothing appeared" is a valid, complete outcome.** Say it plainly and
   stop. This outcome must actually occur sometimes: a play practice that
   always returns insights is confabulating, and the practice — not the

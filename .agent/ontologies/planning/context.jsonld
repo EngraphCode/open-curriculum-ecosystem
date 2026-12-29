@@ -49,7 +49,7 @@
         "stopped": "https://example.org/oce/planning#stopped"
       }
     },
-    "why": "https://example.org/oce/planning#why",
+    "why_dropped": "https://example.org/oce/planning#whyDropped",
     "reconsider_when": "https://example.org/oce/planning#reconsiderWhen",
     "priority": "https://example.org/oce/planning#priority",
     "place": "https://example.org/oce/planning#place",
@@ -351,12 +351,11 @@
     "read_from": "https://example.org/oce/planning#readFrom",
     "file_path": "https://example.org/oce/planning#filePath",
     "The vision": "https://example.org/oce/planning#theVision",
-    "The change wanted": "https://example.org/oce/planning#theChangeWanted",
-    "For whom": "https://example.org/oce/planning#forWhom",
-    "How it would be seen": "https://example.org/oce/planning#howSeen",
     "Outcome": "https://example.org/oce/planning#outcome",
     "Who gains": "https://example.org/oce/planning#whoGains",
     "Intent": "https://example.org/oce/planning#intent",
+    "Why": "https://example.org/oce/planning#why",
+    "Impact": "https://example.org/oce/planning#impact",
     "Job": "https://example.org/oce/planning#job"
   }
 }

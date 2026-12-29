@@ -22,6 +22,11 @@ export interface ComponentBinding {
    * save those named here (`editor-bindings.ts`).
    */
   readonly everyEditorBut?: readonly string[];
+  /**
+   * Where it is set, every definition whose declared tools give it the signed-in browser must be
+   * bound (`editor-bindings.ts`).
+   */
+  readonly everyBrowserHolder?: true;
 }
 
 /**
@@ -124,6 +129,12 @@ export const COMPONENT_RULES: ComponentRules = {
     ],
   },
   'behaviours/unfinished-work': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
+  // Of the coordinator's two variants only the Lead has the browser; both read the one template.
+  'behaviours/signed-in-browser': {
+    carriedBy: 'only',
+    definitions: [...EDITING_SUBAGENTS, 'coordinator'],
+    everyBrowserHolder: true,
+  },
   // The coordinator goes without, since it may edit the foundational set. The runner
   // says it in its own words, since it stops there, and does not go on and report.
   'behaviours/foundational-files': {

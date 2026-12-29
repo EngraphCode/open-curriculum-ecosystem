@@ -4,7 +4,8 @@ import { loadFrontMatter, type PlanText } from '@oaknational/graph-ingest/front-
 import { unwrap } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { buildGraph, formsOf, readOntology } from './build-graph.js';
+import { buildGraph, readOntology } from './build-graph.js';
+import { formsOf } from './forms.js';
 import { findFaults } from './check-plans.js';
 import { NO_LISTS } from './list-facts.js';
 import { NO_PLACES, NOW, ontologyFiles, plansOf } from './test-helpers/samples.js';

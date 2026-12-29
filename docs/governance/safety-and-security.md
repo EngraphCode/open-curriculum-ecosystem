@@ -46,7 +46,8 @@ sub-agent briefs: never ask a sub-agent to "grep the config" when it can
 ### Exceptions to the Secret Scan
 
 The repo is scanned with `gitleaks` by the commit hook (what is staged, each
-file shown by git as text), by the push hook and in CI. An example in tracked docs holds a placeholder that does not
+file shown by git as text), by the push hook (the pushed commits) and in CI (the
+commits that a pull request or a push to `main` brings). An example in tracked docs holds a placeholder that does not
 look like a token, such as `your_oak_api_key_here`, and a test builds a token-like
 value when it runs. Broad allowlisting is not permitted. An exception that must
 remain, beyond what a rule itself states in `.rules.gitleaks.toml`, is an entry of
@@ -61,9 +62,9 @@ says how they are upgraded.
 The scans of commits refuse a merge of three or more parents, and name it. Merge the
 branches one at a time.
 
-Escalation path:
+Nothing reads the whole history as routine. Escalation path, run by hand:
 
-- `pnpm secrets:scan` for routine checks: every commit reachable from `HEAD`, a branch or a tag
+- `pnpm secrets:scan` when gitleaks or its rules are upgraded: every commit reachable from `HEAD`, a branch or a tag
 - `pnpm secrets:scan:all` for bootstrap and audit scans of the same commits with `--full-history`
 - `pnpm secrets:scan:all-refs` for repository forensics
 

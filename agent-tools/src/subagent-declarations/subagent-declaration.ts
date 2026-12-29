@@ -16,7 +16,9 @@
  * declares no description of its own and a list of VARIANTS, each an adapter in its own
  * name with every platform field written out and the platform-specific prose its adapters
  * carry, because the variants differ by design (the owner's dual-scale label per platform
- * and per effort) and are never flattened (Director's ruling, 2026-09-14).
+ * and per effort) and are never flattened (Director's ruling, 2026-09-14). One variant may
+ * instead extend another of its template and say only what it adds (`variant-extension.ts`);
+ * it is resolved here, so whatever reads a declaration sees every variant whole.
  *
  * @packageDocumentation
  */
@@ -25,46 +27,21 @@ import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import { capability, CAPABILITIES_PATH, type Capability } from './capabilities.js';
-import { roleClaudeFields, variantClaudeFields, type ClaudeFields } from './claude-fields.js';
+import { roleClaudeFields, type ClaudeFields } from './claude-fields.js';
 import {
   SUBAGENT_PLATFORMS,
   line,
   platform,
-  prose,
   type SubagentPlatform,
 } from './declaration-scalars.js';
+import {
+  codexFields,
+  variantSchema,
+  type CodexFields,
+  type SubagentVariant,
+} from './variant-schema.js';
+import { withExtensionsResolved } from './variant-extension.js';
 import { firstZodIssue } from './zod-issue.js';
-
-/**
- * Codex adapter fields; absent means the estate's default. A description here replaces the
- * declaration's on the Codex adapter and its registry block, for a role whose description
- * states what only another platform enforces.
- */
-const codexFields = z
-  .object({
-    description: line.optional(),
-    model: line.optional(),
-    effort: line.optional(),
-    ...prose,
-  })
-  .strict();
-
-/** The adapter-name shape a variant declares, shared with the derivation that mints one. */
-export const ADAPTER_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
-
-const variantSchema = z
-  .object({
-    name: line.regex(ADAPTER_NAME, 'a lowercase hyphenated adapter name'),
-    platforms: z.array(platform).min(1),
-    description: line,
-    /** The adapter heading where it is not the name in title case. */
-    title: line.optional(),
-    /** The capability tier that sets the model on every platform, in place of a platform model. */
-    capability: capability.optional(),
-    claude: variantClaudeFields.optional(),
-    codex: codexFields.optional(),
-  })
-  .strict();
 
 /**
  * What a declaration of either shape may say of its own file, at its top level: the kind of file
@@ -110,10 +87,15 @@ function platformIssue(
   return stray === undefined ? undefined : `${stray}: a block for a platform not in platforms`;
 }
 
-/** A variant whose name is not `<template>-<suffix>`, or whose blocks are off its platforms. */
-function variantIssue(name: string, variant: z.infer<typeof variantSchema>): string | undefined {
-  if (!variant.name.startsWith(`${name}-`)) {
-    return `variants: "${variant.name}" is not a variant of ${name} (its name does not start with "${name}-")`;
+/** Whether a name is the template's own, or the template's with a word before or after it. */
+function isVariantName(name: string, variant: string): boolean {
+  return variant === name || variant.startsWith(`${name}-`) || variant.endsWith(`-${name}`);
+}
+
+/** A variant whose name does not hold its template's, or whose blocks are off its platforms. */
+function variantIssue(name: string, variant: SubagentVariant): string | undefined {
+  if (!isVariantName(name, variant.name)) {
+    return `variants: "${variant.name}" is not a variant of ${name} (its name is not "${name}", and neither starts with "${name}-" nor ends with "-${name}")`;
   }
   const issue = platformIssue(variant.platforms, variant);
   return issue === undefined ? undefined : `variants: ${variant.name}: ${issue}`;
@@ -124,9 +106,6 @@ interface FileFields {
   readonly node?: string;
   readonly role?: string;
 }
-
-export type CodexFields = z.infer<typeof codexFields>;
-export type SubagentVariant = z.infer<typeof variantSchema>;
 
 /** A role: one adapter per platform under the template's own name. */
 export interface RoleDeclaration extends FileFields {
@@ -147,7 +126,7 @@ export interface RoleDeclaration extends FileFields {
   readonly systemPrompt?: string;
 }
 
-/** A fan-out: adapters only under the variants' names, never the template's. */
+/** A fan-out: one adapter per platform under each variant's name, which may be the template's. */
 export interface FanOutDeclaration extends FileFields {
   readonly kind: 'fan-out';
   readonly name: string;
@@ -175,20 +154,42 @@ export function parseSubagentDeclaration(
   if (!parsed.success) {
     return err(`${name}: ${firstZodIssue(parsed.error, 'invalid declaration')}`);
   }
-  const issue = bindingIssue(name, parsed.data);
-  if (issue !== undefined) {
-    return err(`${name}: ${issue}`);
-  }
   if ('variants' in parsed.data) {
-    return ok({ kind: 'fan-out', name, ...parsed.data });
+    return fanOut(name, parsed.data);
   }
-  return ok({ kind: 'role', name, ...parsed.data });
+  const issue =
+    platformIssue(parsed.data.platforms, parsed.data) ?? capabilityModelIssue('', parsed.data);
+  return issue === undefined
+    ? ok({ kind: 'role', name, ...parsed.data })
+    : err(`${name}: ${issue}`);
+}
+
+/** The fan-out with every variant whole, or the first binding it breaks. */
+function fanOut(
+  name: string,
+  data: z.infer<typeof fanOutSchema>,
+): Result<FanOutDeclaration, string> {
+  const duplicate = duplicateVariantIssue(data.variants);
+  if (duplicate !== undefined) {
+    return err(`${name}: ${duplicate}`);
+  }
+  const variants = withExtensionsResolved(data.variants);
+  if (!variants.ok) {
+    return err(`${name}: ${variants.error}`);
+  }
+  const issue = variants.value
+    .map(
+      (variant, index) =>
+        variantIssue(name, variant) ?? capabilityModelIssue(`variants.${String(index)}.`, variant),
+    )
+    .find(Boolean);
+  return issue === undefined
+    ? ok({ kind: 'fan-out', name, ...data, variants: variants.value })
+    : err(`${name}: ${issue}`);
 }
 
 /** A variant name declared twice, naming the second by its index; a generator keyed by name could carry only one. */
-function duplicateVariantIssue(
-  variants: readonly z.infer<typeof variantSchema>[],
-): string | undefined {
+function duplicateVariantIssue(variants: readonly { readonly name: string }[]): string | undefined {
   const seen = new Map<string, number>();
   for (const [index, variant] of variants.entries()) {
     const first = seen.get(variant.name);
@@ -217,21 +218,4 @@ export function capabilityModelIssue(
   }
   const block = BLOCKS.find((platform) => declared[platform]?.model !== undefined);
   return block === undefined ? undefined : `${where}${block}.model: ${CAPABILITY_AND_MODEL}`;
-}
-
-/** The first binding the parsed shape breaks: a variant off its template or declared twice, a block off its platforms, a capability beside a platform model. */
-function bindingIssue(
-  name: string,
-  data: z.infer<typeof fanOutSchema> | z.infer<typeof roleSchema>,
-): string | undefined {
-  return 'variants' in data
-    ? (duplicateVariantIssue(data.variants) ??
-        data.variants
-          .map(
-            (variant, index) =>
-              variantIssue(name, variant) ??
-              capabilityModelIssue(`variants.${String(index)}.`, variant),
-          )
-          .find(Boolean))
-    : (platformIssue(data.platforms, data) ?? capabilityModelIssue('', data));
 }

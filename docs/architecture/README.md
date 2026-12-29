@@ -13,7 +13,7 @@ last_reviewed: 2026-11-13
 
 ## Start Here
 
-The architecture exists to turn Oak's openly licenced, fully sequenced and
+The architecture exists to turn Oak's openly licensed, fully sequenced and
 resourced curriculum into reusable primitives: generated SDKs, MCP and MCP App
 surfaces, hybrid semantic search, knowledge graph integration, and the
 OpenAPI-to-MCP pipeline that lets those pieces be reused inside and beyond Oak.

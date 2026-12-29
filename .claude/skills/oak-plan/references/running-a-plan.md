@@ -5,9 +5,15 @@ Part of [the `plan` skill](../SKILL.md). Read this when you hold a delivery plan
 ## Open the plan
 
 1. **See that it is agreed.** It or its strategic plan has `agreed`. If neither has, start nothing: first have it agreed, by step 7 of the skill. Upkeep goes by [its own page](upkeep.md#when-it-needs-a-yes).
-2. **See that it is the next one:** the lowest `place` among the delivery plans of its strategic plan that have not ended, with nothing left in its `waits_for`. If it is only `named`, write it in full first, with its first work plan, by step 3 of the skill.
-3. **See that each `observation` of its jobs says what is looked at,** where, and what would show that the criterion is not met. Where the proof's `shows` lacks it, write it in and merge that before the first job starts: the command refuses a job that ends with other proofs than main has.
-4. **Make it `live`, on the branch of its first job:** change its `state`, stamp it, run the plans command and commit.
+2. **See that it is the next one:** the lowest `place` among the delivery plans of its strategic plan that have not ended, with nothing left in its `waits_for`. The command refuses to have it `live` while one before it is still `named` or `written`. If it is only `named`, write it in full first, with its first work plan, by step 3 of the skill.
+3. **See that the owner has signed its list of objectives,** if it is a new delivery plan, and that the plan has been [held against the owner's own words](#the-owners-own-words). Until then, start nothing.
+4. **See that each `observation` of its jobs says what is looked at,** where, and what would show that the criterion is not met. Where the proof's `shows` lacks it, write it in and merge that before the first job starts: the command refuses a job that ends with other proofs than main has.
+5. **Make it `live`, on the branch of its first job,** if [a live place is free](planning-ontology.md#a-strategic-plan-its-limits-and-its-split): change its `state`, stamp it, run the plans command and commit.
+
+## The owner's own words
+
+- **A signed list of objectives.** Each new delivery plan has a short list of objectives in a file of its own. The plan points to it in `documents`, and does not retell it. No work under the plan starts before the owner has signed the list: the pull request that adds the list quotes that yes, with its time. Once written, it changes only with the owner's consent.
+- **Held against the owner's words.** Before work under a delivery plan starts, and again before any plan is called finished, somebody who did not make it holds it against what the owner said, in the owner's own words, and not against anybody's retelling of them. At the end they hold the result against those words too. The owner is told what is missing, and what has become thinner. A work plan or a job card that is upkeep by itself has no list, and waits for no such reading of the plan; its brief is still checked.
 
 ## Take each job
 
@@ -25,12 +31,12 @@ Part of [the `plan` skill](../SKILL.md). Read this when you hold a delivery plan
 ## Judge what comes back
 
 1. **Have somebody who did none of the work read the result against each criterion,** with its proof run as it is written. Give them the page and the result, and not your opinion of it. If you may start no reader, ask whoever started you for one. One reader may read all the jobs of a pull request at once, before it merges, and that is then its review. Until then those jobs stay `open`. A job that a later one waits for or builds on is read before that one starts. For a card, look at the evidence of each step yourself.
-2. **If a criterion is not met,** the job stays open. Send it back with the criterion and what was seen. If the page was at fault, mend it first. A criterion is never bent to the result: [the page on ending](ending-a-plan.md#before-the-end) gives the other ways on.
+2. **If a criterion is not met,** the job stays open. Give it to a fresh agent, with the criterion and what was seen. If the page was at fault, mend it first. A criterion is never bent to the result: [the page on ending](ending-a-plan.md#before-the-end) gives the other ways on.
 3. **If every criterion is met, end the job** in the pull request that carries it, as [the same page](ending-a-plan.md#what-the-file-says-at-its-end) says. A job card of a work plan has no `state`, and needs no ending.
 
 ## Step back, and take the next
 
-1. **Step back after each job, and at each of the plan's `checkpoints`:** one answers for all that fall on one moment. Does the work still serve what the plan is for? Decide: go on, reshape it or stop. Write the decision and its reason on the pull request. The plans command helps you here: `What has happened` names an appetite that is used up and a thing repaired three times or more, and `Goals that no delivery plan advances yet` names what a next delivery plan has still to take up.
+1. **Step back after each job, and at each of the plan's `checkpoints`:** one answers for all that fall on one moment. Does the work still serve what the plan is for? Decide: go on, reshape it or stop. Write the decision and its reason on the pull request. The plans command helps you here: `What has happened` names an appetite that is used up, an initiative that has ended and a thing repaired for the third time, and `Goals that no delivery plan advances yet` names what a next delivery plan has still to take up.
 2. **Open the pull request as a draft at its first job,** and mark it ready when every work plan that it carries in `stages` has ended. Carry it to its merge by the skill `pr-lifecycle`.
 3. **Go on with the next job,** from the command again.
 4. **When no job is left, end the delivery plan** by [the page on ending](ending-a-plan.md), in the pull request of the last job if the command allows it. Its own criteria are read as those of a job are.

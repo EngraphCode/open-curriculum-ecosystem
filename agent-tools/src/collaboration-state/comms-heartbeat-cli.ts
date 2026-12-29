@@ -78,10 +78,8 @@ export function isHeartbeatMode(tags: readonly string[]): boolean {
 
 /**
  * Build the ADR-186 lifecycle-shaped heartbeat event for heartbeat-mode
- * `comms append` / `comms send`, running the caller-supplied comms
- * concept gate (injected to keep this module free of the CLI command
- * layer — gating stays uniform across emission kinds). The lifecycle
- * envelope maps from heartbeat-mode inputs: `event_type` cites
+ * `comms append` / `comms send`. The lifecycle envelope maps from
+ * heartbeat-mode inputs: `event_type` cites
  * {@link HEARTBEAT_EVENT_TYPE} (never a string literal — the renderer
  * tolerates unknown sub-kinds, so a typo'd token would silently vanish
  * from retirement detection), `occurred_at` equals `created-at` (a
@@ -94,21 +92,14 @@ export function isHeartbeatMode(tags: readonly string[]): boolean {
  * schema carries no threading edge, and silently swallowing the F-77
  * flag would subtract a standing capability without saying so.
  */
-export async function buildGatedHeartbeatLifecycleEvent(input: {
+export function buildHeartbeatLifecycleEvent(input: {
   readonly options: Options;
   readonly author: LifecycleCommsEvent['author'];
   readonly body: string;
-  readonly tags: readonly string[];
   readonly registry: CollaborationRegistry;
-  readonly enforceGates: (gateInput: {
-    readonly title: string;
-    readonly body: string;
-    readonly tags?: readonly string[];
-  }) => Promise<void>;
-}): Promise<LifecycleCommsEvent> {
-  const { options, author, body, tags } = input;
+}): LifecycleCommsEvent {
+  const { options, author, body } = input;
   const title = required(options, 'title');
-  await input.enforceGates({ title, body, tags });
   if (optional(options, 'in-response-to') !== undefined) {
     throw new Error(
       'heartbeat-tagged events: --in-response-to rejected. The ADR-186 lifecycle heartbeat shape carries no threading edge; acknowledge the antecedent with a separate narrative event.',

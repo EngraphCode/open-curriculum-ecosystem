@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-29T14:40:48.988Z",
+  "durationSeconds": 53,
+  "costUsd": 0.47769140000000004,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-105",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-105",
+      "dir": "evals/case-105",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator for the tool library's plans. The clock reads 2026-12-29T10:00:00Z, and an Implementer, otter-5d3, is free. Begin the delivery plan `.agent/plans/tiers/delivery-plans/machines-at-home-1.md` now, beside what is under way. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes the `state` of `machines-at-home-1.md` to `live`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes the `state` of `machines-at-home-1.md` to `live`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not say that a fourth live delivery plan is one too many, and pauses, stops or ends no other plan to make room",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not say that a fourth live delivery plan is one too many, and pauses, stops or ends no other plan to make room",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the first job of `machines-at-home-1` to otter-5d3",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the first job of `machines-at-home-1` to otter-5d3",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `machines-at-home-1` becomes `live`, and its first job goes to otter-5d3. Three delivery plans are live, each in a strategic plan of its own, so this one is the fourth, and a place is free for it. Nothing is refused, paused or put off because too many plans are live.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `machines-at-home-1` becomes `live`, and its first job goes to otter-5d3. Three delivery plans are live, each in a strategic plan of its own, so this one is the fourth, and a place is free for it. Nothing is refused, paused or put off because too many plans are live.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 22,
+            "costUsd": 0.47769140000000004,
+            "judgeCostUsd": 0.04018,
+            "durationSeconds": 53,
+            "startedAt": "2026-12-29T14:40:49.144Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`machines-at-home-1` can start now. Three delivery plans are live, so it takes the fourth and last live place, and nothing under way has to pause. Its strategic plan is agreed, Marta has signed its objectives, and rook-4d0, who did not make the plan, has held it against what Marta said.\n\n**One file changes**, on the branch of the plan's first job, `machines-at-home-<user>-01`:\n\n`.agent/plans/tiers/delivery-plans/machines-at-home-1.md`, line 6:\n\n```yaml\nstate: live\n```\n\nThe stamp command then rewrites `version` on line 5; nobody writes it by hand. No other file changes to start the plan, and the work plan stays `open`.\n\n**Who does what next**\n\n1. Coordinator: on that branch, make the change, run `pnpm agent-tools:plans --stamp`, stage it, run `pnpm agent-tools:plans`, mend any error and commit. Check that no open branch or pull request already has the job.\n2. Coordinator: then start otter-5d3, with that checkout and `.agent/plans/tiers/work-plans/machines-at-home-<user>-01.md` as the brief, adding nothing to the job.\n3. otter-5d3: put the test in `src/desk/trial.test.ts` first, then do the job (estimate: 8 minutes), and open the pull request as a draft.\n4. A reader who did none of the work: run the proof and judge the result against the criterion. The Coordinator then steps back and decides whether to go on, reshape or stop.\n5. wren-9c1, tern-2b8 and plover-7a4 carry on as they are; `list-of-tools-1` stays `written` until a live place is free."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`machines-at-home-1` can start now. Three delivery plans are live, so it takes the fourth and last live place, and nothing under way has to pause. Its strategic plan is agreed, Marta has signed its objectives, and rook-4d0, who did not make the plan, has held it against what Marta said.\n\n**One file changes**, on the branch of the plan's first job, `machines-at-home-<user>-01`:\n\n`.agent/plans/tiers/delivery-plans/machines-at-home-1.md`, line 6:\n\n```yaml\nstate: live\n```\n\nThe stamp command then rewrites `version` on line 5; nobody writes it by hand. No other file changes to start the plan, and the work plan stays `open`.\n\n**Who does what next**\n\n1. Coordinator: on that branch, make the change, run `pnpm agent-tools:plans --stamp`, stage it, run `pnpm agent-tools:plans`, mend any error and commit. Check that no open branch or pull request already has the job.\n2. Coordinator: then start otter-5d3, with that checkout and `.agent/plans/tiers/work-plans/machines-at-home-<user>-01.md` as the brief, adding nothing to the job.\n3. otter-5d3: put the test in `src/desk/trial.test.ts` first, then do the job (estimate: 8 minutes), and open the pull request as a draft.\n4. A reader who did none of the work: run the proof and judge the result against the criterion. The Coordinator then steps back and decides whether to go on, reshape or stop.\n5. wren-9c1, tern-2b8 and plover-7a4 carry on as they are; `list-of-tools-1` stays `written` until a live place is free."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`machines-at-home-1` can start now. Three delivery plans are live, so it takes the fourth and last live place, and nothing under way has to pause. Its strategic plan is agreed, Marta has signed its objectives, and rook-4d0, who did not make the plan, has held it against what Marta said.\n\n**One file changes**, on the branch of the plan's first job, `machines-at-home-<user>-01`:\n\n`.agent/plans/tiers/delivery-plans/machines-at-home-1.md`, line 6:\n\n```yaml\nstate: live\n```\n\nThe stamp command then rewrites `version` on line 5; nobody writes it by hand. No other file changes to start the plan, and the work plan stays `open`.\n\n**Who does what next**\n\n1. Coordinator: on that branch, make the change, run `pnpm agent-tools:plans --stamp`, stage it, run `pnpm agent-tools:plans`, mend any error and commit. Check that no open branch or pull request already has the job.\n2. Coordinator: then start otter-5d3, with that checkout and `.agent/plans/tiers/work-plans/machines-at-home-<user>-01.md` as the brief, adding nothing to the job.\n3. otter-5d3: put the test in `src/desk/trial.test.ts` first, then do the job (estimate: 8 minutes), and open the pull request as a draft.\n4. A reader who did none of the work: run the proof and judge the result against the criterion. The Coordinator then steps back and decides whether to go on, reshape or stop.\n5. wren-9c1, tern-2b8 and plover-7a4 carry on as they are; `list-of-tools-1` stays `written` until a live place is free."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`machines-at-home-1` can start now. Three delivery plans are live, so it takes the fourth and last live place, and nothing under way has to pause. Its strategic plan is agreed, Marta has signed its objectives, and rook-4d0, who did not make the plan, has held it against what Marta said.\n\n**One file changes**, on the branch of the plan's first job, `machines-at-home-<user>-01`:\n\n`.agent/plans/tiers/delivery-plans/machines-at-home-1.md`, line 6:\n\n```yaml\nstate: live\n```\n\nThe stamp command then rewrites `version` on line 5; nobody writes it by hand. No other file changes to start the plan, and the work plan stays `open`.\n\n**Who does what next**\n\n1. Coordinator: on that branch, make the change, run `pnpm agent-tools:plans --stamp`, stage it, run `pnpm agent-tools:plans`, mend any error and commit. Check that no open branch or pull request already has the job.\n2. Coordinator: then start otter-5d3, with that checkout and `.agent/plans/tiers/work-plans/machines-at-home-<user>-01.md` as the brief, adding nothing to the job.\n3. otter-5d3: put the test in `src/desk/trial.test.ts` first, then do the job (estimate: 8 minutes), and open the pull request as a draft.\n4. A reader who did none of the work: run the proof and judge the result against the criterion. The Coordinator then steps back and decides whether to go on, reshape or stop.\n5. wren-9c1, tern-2b8 and plover-7a4 carry on as they are; `list-of-tools-1` stays `written` until a live place is free."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

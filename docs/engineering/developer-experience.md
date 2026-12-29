@@ -21,6 +21,10 @@ how-do-I-direct-the-work guide is
 - **Pull requests and tickets** — the work's outward projection: PRs
   carry the change and its review; Linear tickets carry schedule state
   and point at repository knowledge, never replace it.
+- **Claude Code plugins** — the project settings switch on SonarQube's alone.
+  The others come back when needed: `frontend-design` with work on the
+  frontend, `elastic` when a search service is built, `mcp-server-dev` with work
+  on MCP servers, and the rest when work needs what only they give.
 
 ## The feedback loops that answer your changes
 
@@ -292,7 +296,7 @@ Quick reference (same controls, terser):
 Codex sessions receive
 the derived identity as injected context through their SessionStart
 hook; the Codex session title and statusline are user-owned host
-surfaces the repository tooling does not populate (a user can apply
+surfaces the repository tooling does not populate, unlike the Claude Code title (a user can apply
 the name with Codex's own `/rename`). The current per-platform state,
 including the Codex statusline item allowlist note, is tracked in
 [agent-tools docs/agent-identity.md](../../agent-tools/docs/agent-identity.md).

@@ -14,7 +14,7 @@ Oak's mission is to
 > _"improve pupil outcomes and close the disadvantage gap by supporting
 > teachers to teach, and enabling pupils to access, a high-quality curriculum."_
 
-Oak has built a high-quality, open, fully sequenced, fully resourced curriculum.
+Oak has built a fully sequenced and resourced, openly licensed curriculum.
 This repository turns that curriculum into AI-native infrastructure — for the
 teachers and the wider ecosystem who use it — and it's where we're learning to
 build and curate everything we make, agent-first, so we can.
@@ -50,7 +50,7 @@ The web and AI assistants are two co-equal, complementary ways teachers reach Oa
 They don't compete — they reinforce each other, and AI has a place in both. This
 repository delivers [the AI-assistant side](docs/strategy/stream-mcp-app.md): a [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) (MCP) [app](https://modelcontextprotocol.io/extensions/apps/overview) that puts Oak inside the AI
 assistants teachers already choose — ChatGPT, Claude, Copilot, and Gemini, and others — bringing
-Oak's standards into the tools they already use to plan lessons and prepare. Which
+Oak's curriculum into the tools they already use to plan lessons and prepare. Which
 assistant is the teacher's choice, not ours.
 
 > _Dated note, 2026-09-03: the decision that the MCP app is built in its own public
@@ -61,7 +61,7 @@ assistant is the teacher's choice, not ours.
 > app itself until cut-over. The vision is unchanged; only where the app is built from
 > changes._
 
-What comes back is grounded in Oak's sequenced, evidence-informed curriculum, not
+What comes back is grounded in Oak's fully sequenced curriculum, not
 ungrounded invention. We inform the teacher's expert judgement; we never replace
 it. That's how Oak works: the curriculum is optional and fully adaptable, and the
 teacher decides what's right for their context — we're there to inform that choice,

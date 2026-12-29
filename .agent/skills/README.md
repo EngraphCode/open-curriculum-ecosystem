@@ -1,10 +1,10 @@
 # The Practice Skills Corpus
 
-`.agent/skills/` is the Practice skills corpus (owner ruling,
-2026-08-02): skills about creating this repository, its contents and
+`.agent/skills/` is the Practice skills corpus, by the human engineer's decision (2026-08-02):
+skills about creating this repository, its contents and
 mechanisms, and enabling future mechanisms — not about the host's
-product content (in OCE, pedagogy and curriculum content). The name
-lands here in doctrine; the path stays `.agent/skills`.
+product content (in OCE, pedagogy and curriculum content). "Practice
+skills corpus" is its name in our texts; the path stays `.agent/skills`.
 
 Each skill's canonical form is its `SKILL-CANONICAL.md`; the platform
 adapters under `.claude/skills/` and `.agents/skills/` are generated
@@ -44,12 +44,12 @@ directory at this root that holds no skill:
 The canonical definitions here group by concern (a family directory per
 concern — cognition, change-custody, knowledge, orientation, planning,
 specification, domain-craft, and so on);
-the generated platform adapters stay flat. That is an owner decision
-(2026-08-07, verbatim: "I want skills grouped by concern, at least in the
-core skills definitions, the vendor specific projections can remain flat.
-That is a user decision and I have made it, no debate required"): flat
-listings optimise the adapter and runtime layer, and concern-grouping is
-the discovery structure for the humans and agents navigating the corpus.
+the generated platform adapters stay flat. Grouping helps the people and
+agents who look for a skill here, and flat listings suit the adapters and
+the runtime. The human engineer has decided this (2026-08-07): "I want
+skills grouped by concern, at least in the core skills definitions, the
+vendor specific projections can remain flat. That is a user decision and I
+have made it, no debate required".
 
 Where a new capability lands — in this corpus, another audience set,
 or another lever entirely — is decided by
@@ -65,20 +65,23 @@ does not stretch one: a new set lands deliberately, as a new row here.
 | Audience set | Audience | Home | Delivery mechanism |
 | --- | --- | --- | --- |
 | Practice skills corpus | agents and humans building this repository and its mechanisms | `.agent/skills/` | generated platform adapters (`.claude/skills/`, `.agents/skills/`) |
-| Product skills (OCE: curriculum and teacher skills) | the host's users (OCE: teachers and other users of its curriculum content) | the host's plugin repository (OCE: oaknational/oak-ai-plugins, since 2026-10-21) | Claude and ChatGPT plugins |
+| Product skills (OCE: curriculum and teacher skills) | the host's users (OCE: teachers and other users of its curriculum content) | the host's plugin repository (OCE: oaknational/oak-ai-plugins) | Claude and ChatGPT plugins |
 
-Three corpora share the word "skills" and nothing else (owner, 2026-08-17:
-"the current skills lane is ONLY about the Practice skills, it is not about
-the user facing skills"): the Practice skills here in `.agent/skills`; the
-user-facing product skills, where the host has them (OCE's Claude plugin — for
-any Claude host, never "the Claude Code plugin", owner, 2026-09-17 — and its
-ChatGPT and Codex package, built and released from oaknational/oak-ai-plugins
-since 2026-10-21 and in this repository's history up to release v1.186.0), with
-their own lane and owners; and third-party
-vendor-managed skills installed by the host's vendored-skills installer (OCE's
-`skills` script) into `.agents/skills` (after
-the security review that `author-skills` asks for). Every lane
-quantifier — "finish the skill work", "all Practice skills have evals" —
-ranges over `.agent/skills` only; conflating any two mis-scopes sweeps,
-evals, reviews and lane quantifiers, so when a path, a command or a PR says
-"skills", resolve WHICH corpus before acting.
+When a path, a command or a pull request says "skills", first settle which
+corpus it means. Three share the word and nothing else, and a mix-up gives a
+sweep, a review or a set of evals the wrong scope:
+
+- **The Practice skills,** here in `.agent/skills`. The human engineer said of
+  the work on them (2026-08-17): "the current skills lane is ONLY about the Practice skills,
+  it is not about the user facing skills". We read "finish the skill work" and
+  "all Practice skills have evals" the same way: they range over
+  `.agent/skills` alone.
+- **The user-facing product skills,** where the host has them, with their own
+  lane and owners. OCE's are its Claude plugin and its ChatGPT and Codex
+  package, built and released from oaknational/oak-ai-plugins. Their earlier
+  history is in this repository, up to release v1.186.0. The Claude plugin is
+  for any Claude host, so never call it "the Claude Code plugin": the human
+  engineer decided this too (2026-09-17).
+- **Third-party skills that a vendor manages,** installed by the host's
+  vendored-skills installer (OCE's `skills` script) into `.agents/skills`, after
+  the security review that `author-skills` asks for.

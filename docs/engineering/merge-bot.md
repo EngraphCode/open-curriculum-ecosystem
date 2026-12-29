@@ -259,6 +259,7 @@ are defined in `agent-tools/src/merge-bot/token-scopes.ts`:
 | `code-scanning-alerts`      | `security_events: read`                                       | reading code-scanning alerts                                                                                                                                                                 |
 | `workflow-dispatch`         | `actions: write`                                              | dispatching the upstream carrier workflow; re-running a failed job                                                                                                                           |
 | `upstream-mirror-dispatch`  | `actions: write`, `contents: write`                           | dispatching the upstream mirror workflow: a dispatched run's own token is capped at the dispatching token's permissions, and the mirror run moves a reference with it                        |
+| `issue-work`                | `issues: write`                                               | opening, commenting on, labelling and closing an issue ([the commands](../../.agent/reference/merge-bot.md#on-an-issue))                                                                     |
 | `branch-retire`             | `contents: write`                                             | deleting one merged branch ref (what `merge-bot retire` mints itself, and only when its proof has planned a remote delete)                                                                   |
 
 That table is a **mirror**, kept inline because a reader choosing a scope
@@ -417,7 +418,7 @@ exceptions that
 
    Requested by a scope, so a missing one fails that scope's mint with `422`:
    **Pull requests: Read & write**, **Contents: Read & write**, **Workflows:
-   Read & write**, **Code scanning alerts: Read-only**, **Actions: Read &
+   Read & write**, **Issues: Read & write**, **Code scanning alerts: Read-only**, **Actions: Read &
    write** (requested by `workflow-dispatch` and `upstream-mirror-dispatch`).
 
    Granted but requested by **no** scope, so no bot token can exercise them:

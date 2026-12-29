@@ -20,8 +20,9 @@ What is live in this repository, as far as the repository alone can show; the ow
 in force; and where to look for the present. It keeps no history: what has finished goes to
 [`archive/`](archive/) (`continuity-practice.md` §Disposition).
 
-**To take the Director's seat**, read [`director-handoff.md`](director-handoff.md): the procedure, the
-readiness check and the lessons of the seat.
+**To take a Coordinator's seat**, read
+[the page on the seat](../../skills/start-right/references/coordinator-seat.md): the procedure and the
+readiness check. Who holds it is on [`director-handoff.md`](director-handoff.md).
 
 ## Where the Present Is
 

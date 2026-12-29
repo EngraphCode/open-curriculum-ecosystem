@@ -44,13 +44,12 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   forces a config migration (renamed options), migrate to the new vocabulary
   until the run is warning-free, then **prove the gate still fires**: plant a
   violation the gate must catch, watch it go red, restore byte-exact.
-- **A wave of several PRs**: the owner sanctioned stacks on 2026-08-11
-  ("where appropriate"). A later Director's ruling bases every
-  pull request on the default branch, since the merge tool cannot merge a
-  stack, and it is followed until the owner has settled the two. They merge one at
-  a time. Where the next one then needs the default
-  branch, merge it in, never rebase:
-  its tip moves, so settle and count it again before it merges.
+- **A wave of several PRs**: base every pull request on the default branch,
+  since the merge tool cannot merge a stack. That is a Director's ruling, later
+  than the owner's sanction of stacks "where appropriate" (2026-08-11); follow it until the
+  owner has settled the two. The pull requests merge one at a time. Where the
+  next one then needs the default branch, merge it in, never rebase: its tip
+  moves, so settle and count it again before it merges.
 
 ## The rebuild from nothing
 

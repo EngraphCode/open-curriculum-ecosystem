@@ -2,7 +2,7 @@
 
 Part of [the `plan` skill](../SKILL.md). Read the first part when the framework is new to you, and the rest before you run the work under a plan, or split one.
 
-Plans form one graph. Its terms, its shapes and its rule queries, in `.agent/ontologies/planning/`, are the one source of what a program holds a plan to: where this page differs from them, they are right. Every rule refuses. A plan, and each thing in it, such as a criterion, a step or a link, has an `id` of its own that never changes, and a plan has a new `version` whenever its text changes.
+Plans form one graph. Its terms, its shapes and its rule queries, in `.agent/ontologies/planning/`, are the one source of what a program holds a plan to: where this page, or the table of tiers in the skill, differs from them, they are right. Every rule refuses. A plan, and each thing in it, such as a criterion, a step or a link, has an `id` of its own that never changes, and a plan has a new `version` whenever its text changes.
 
 Before the first plan of a new repository can be checked, that repository needs three things. `.agent/ontologies/planning/README.md` names them, under "Writing a plan".
 
@@ -15,16 +15,34 @@ Before the first plan of a new repository can be checked, that repository needs 
 | Vision         | Anybody in the town can borrow the tool they need                                                                               |
 | Initiative     | People find out what they can borrow before they come                                                                           |
 | Strategic plan | The bet: a list on the website brings people who did not know of the library. It has criteria that would show whether it does   |
-| Delivery plan  | The first of at most four: the list shows each tool and whether it is in. People can use it, and it shows whether anybody looks |
+| Delivery plan  | The first of at most ten: the list shows each tool and whether it is in. People can use it, and it shows whether anybody looks |
 | Work plan      | One job in that: the list marks a tool as out when it is lent                                                                   |
 | Job card       | Closed steps inside that job: put these forty names in the agreed form                                                          |
 
 - **Links point upwards only.** A plan names the one it serves, by `id`, and what serves what is worked out from that. The one exception: a delivery plan names its own work plans in its `stages`, so that their order and their pull requests can be read. From every plan the links lead up to a vision, and the command refuses one from which they do not.
 - **A bet is taken one delivery plan at a time.** Only the next is written in full, and the later ones are only `named`. Each delivers something that people can use, or evidence that changes what is decided next. So a bet that fails is found early, with little built on it.
+- **Every plan, at each of the six levels, says why, who, when, impact and value,** a repair and a new repository's first vision too, each once, in the text of its page and in no field. A plan that lacks any of them is refused, whatever its state and however old it is, and so is one in which two of them say the same. So is one in which one of them only repeats the title, the opening paragraph, `The vision`, the `Outcome`, the `Intent`, the `Job` or a criterion, or is filled in with the words of the form, or with words that answer nothing, such as "TBD", "Not known yet" or "See the plan above". A reason that only restates the task, or says that nobody can find it out, passes the check, and so does one that only sends its reader elsewhere by a link, such as "See the plan above" with its last words made a link: whoever reviews the plan has to look for each.
+  - **Why** stands under `## Why`: the reason for the work, and not the work. For changing the battery of a smoke alarm, "The alarm needs a new battery" is the task. "If its battery runs out unnoticed, a fire could start and the alarm would stay silent" is a why. Every plan gives one, also a plan whose work has ended, and none says that the reason cannot be found. Where nobody wrote it down, work it out from the plan and, where it has them, from what its commits changed, and mark it as your own reading, as below.
+  - **Who, when and value** stand together in each entry under `## Who gains`: somebody, the situation they are in, and what they can then do. The entry ends with a time when that happened, or with what makes the author expect that it will happen. Nothing but entries stands there.
+  - **Impact** stands under `## Impact`: what changes because they can do it.
+  - **A reason or a gain that you worked out yourself is marked as yours: in the `Why` or the `Impact`, put `Our own reading:` before the first sentence that is yours,** such as "Our own reading: patients miss their appointments because the letter reaches them too late." Otherwise whoever reads the plan takes your guess for something known.
+  - **What matters and is not known** is an open question. Step 4 of the skill says [where it stands](../SKILL.md#4-write-what-no-check-can-see).
+  - **In a job card,** none of these lines tells whoever carries it out to do anything. What is to be done stands in its `steps`.
+
+  ```markdown
+  ## Who gains
+
+  - **A member who works in the daytime**
+    - **When:** They need a drill tonight, and would travel across town without knowing.
+    - **Value:** See which drills are in, and book one.
+    - **Happened:** Nine members came for a drill in October, and it was out.
+  ```
+
 - **Upkeep needs no bet of its own.** A repair points to what it `restores`, a criterion of a strategic plan or a thing in use, in place of a parent that it would only pretend to serve. A thing in use belongs to a repository, and leads to its vision.
 - **The review rounds of a pull request** are PDR-132's, and bind when the plan is written. Its size is cut then too: [small by design](special-cases.md#small-by-design).
 - **A theme is no tier.** It is a label for finding plans, and nothing serves it.
 - **The front matter has a size limit of its own,** beside the lines and characters of the page in the skill's table. The command says when it is passed.
+- **`--root`** gives the plans command another repository's plans, such as `--root seed-library=/work/seed-library/.agent/plans/tiers`.
 - **`--files` and `--records`** give the plans command another repository's checkout, and the folders of decision records and things in use: see `--help`.
 - **A plan holds the present intent alone.** Who takes the work, who reviews it, how it went and what it said before stand on the pull request and in git.
 
@@ -32,17 +50,18 @@ Before the first plan of a new repository can be checked, that repository needs 
 
 These bind whoever runs the work, and not whoever writes a plan: the Coordinator who runs a delivery plan, and an Implementer for the job cards of its job. The command says nothing when one is passed.
 
-- **Ten minutes for a work plan** are those of its one Implementer, from its start until its own proofs pass, less the wait for the premise check.
+- **Ten minutes for a work plan** are those of its one Implementer, from its start until its own proofs pass. In the estimate, a tested module copied with its tests is sized in minutes, and not as fresh code.
 - **The checks of a work plan come first.** Every `test`, `lint` and `tool` among its proofs is in place, in the file that it names in `runs`, before the rest of the work starts, so that each criterion can be measured from then on. The plan has no list of them: the `kind` of each proof says it. An `observation` has nothing to put in place. The command refuses such a proof with no file, and a file that is not there and that neither this plan nor one before it writes. That they were made first, no program sees.
 - **A step back after every work plan,** beside those that the delivery plan lists in `checkpoints`.
 - **At most two fixes and reruns together** in each work plan and in each job card that is upkeep by itself, and at most two in the whole delivery plan. Where a third would happen at either level, take a step back and assess the goal. A mend that ends harm to people never waits for the count. This covers that mend and nothing after it: as soon as the harm has ended, the fixes are counted, and where that was a third, the step back comes before any other fix.
 
 ## A strategic plan, its limits and its split
 
-- **Appetite:** at most four delivery plans, fixed when the strategic plan is written. It may be set lower. Those that are live, yielded, done or stopped count, and none of them is taken out or goes over to another strategic plan.
+- **Appetite:** at most ten delivery plans, fixed when the strategic plan is written. It may be set lower, and is never raised. The ten is for a time, until the owner has reviewed the planning limits, and it was four before. Those that are live, yielded, done or stopped count, and none of them is taken out or goes over to another strategic plan.
 - **When it is split,** the owner is shown how many delivery plans the whole has started, how many its parts now ask for in all, and whether that is still worth it.
 - **A split that would need a new initiative** comes to the owner.
-- **At most three initiatives are `active`,** and at most three strategic plans are active across all of them. Wherever either limit comes into play, the owner decides.
+- **At most three initiatives are `active`,** and at most five strategic plans are active across all of them. The five is for a time, until the owner has reviewed the planning limits, and it was three before. Wherever either limit comes into play, the owner decides. Until then a new strategic plan stays a `sketch`, and a new initiative `inactive`, within the limit of two.
+- **At most four delivery plans are `live`** over all the repositories that are read together, and at most one in each strategic plan. The four is for a time, and it was three before. It is three again when the first of the four has ended: whoever ends that plan [puts three back](ending-a-plan.md#the-limit-of-four-live-plans-goes-back-to-three), in the same piece of work. No program tells them. Upkeep for which another plan yielded is none of the four: when it ends, that plan takes its place back, and the four goes on.
 
 ## Plans that are not active yet
 

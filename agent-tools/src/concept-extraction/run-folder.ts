@@ -11,19 +11,16 @@ import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import { BRIEFS } from './briefs.js';
-import { coverageOf, type Coverage } from './coverage.js';
 import {
   comparedIn,
-  findingsInSections,
   judgementsIn,
   readingsIn,
   readJournals,
-  scansIn,
   type Compared,
   type Journals,
 } from './journals.js';
-import { joinFindings, type JoinedFinding } from './join-findings.js';
 import { markOf, resultsOfOtherJoins } from './join-mark.js';
+import { joinRun, type RunCoverage } from './join-run.js';
 import { findingLine, findingsInPlace, intoFiles, type NamedFinding } from './reading-files.js';
 import { settle } from './settle.js';
 
@@ -57,28 +54,8 @@ const openJournals = (paths: readonly string[]): Journals =>
 
 export const number = (count: number, width: number): string => String(count).padStart(width, '0');
 
-/** Give each finding of the run its id: the letter of its kind and a number. */
-function nameFindings(
-  joined: readonly { readonly name: string; readonly findings: readonly JoinedFinding[] }[],
-): readonly NamedFinding[] {
-  const counts = new Map<string, number>();
-  return joined.flatMap(({ name, findings }) => {
-    const ids = findings.map(({ kind }) => {
-      const count = (counts.get(kind) ?? 0) + 1;
-      counts.set(kind, count);
-      return `${BRIEFS.find((brief) => brief.kind === kind)?.letter ?? '?'}${number(count, 4)}`;
-    });
-    return findings.map(({ overlaps, ...one }, i) => ({
-      ...one,
-      id: ids[i] ?? '',
-      text: name,
-      mayMatch: overlaps.map((at) => ids[at] ?? ''),
-    }));
-  });
-}
-
 /** What a join came to. */
-interface JoinTotals extends Omit<Coverage<never>, 'counted'> {
+interface JoinTotals extends RunCoverage {
   /** The mark of this join, which the later workflows are given and give back. */
   readonly join: string;
   readonly scans: number;
@@ -136,28 +113,17 @@ export function writeJoin(input: {
   const read = (file: string): string => readFileSync(join(input.folder, file), 'utf8');
   const manifest = manifestSchema.parse(JSON.parse(read('manifest.json')));
   const { results, brokenLines } = openJournals(input.journals);
-  const { counted, ...coverage } = coverageOf({
-    pairs: manifest.sections.flatMap(({ id }) => BRIEFS.map(({ kind }) => `${id} ${kind}`)),
-    sections: manifest.sections.map(({ id }) => {
-      const file = read(`sections/${id}.md`);
-      return { id, body: file.slice(file.indexOf(TEXT_MARK) + TEXT_MARK.length) };
-    }),
-    scans: scansIn(results),
-  });
   const texts = manifest.texts.map((name) => ({ name, text: read(`texts/${name}.md`) }));
-  const named = nameFindings(
-    texts.map(({ name, text }) => {
-      const sections = manifest.sections.filter((section) => section.text === name);
-      const own = new Set(sections.map(({ id }) => id));
-      const findings = findingsInSections(counted, own);
-      return { name, findings: joinFindings({ text, sections, findings }) };
-    }),
-  );
+  const sections = manifest.sections.map((section) => {
+    const file = read(`sections/${section.id}.md`);
+    return { ...section, body: file.slice(file.indexOf(TEXT_MARK) + TEXT_MARK.length) };
+  });
+  const { named, scans, coverage } = joinRun({ texts, sections, results });
   const handed = writeReading(input.folder, texts, named, input.readSize);
   const tally = (state: string): number => named.filter((one) => one.quotation === state).length;
   return {
     join: handed.join,
-    scans: counted.length,
+    scans,
     brokenLines,
     ...coverage,
     findings: named.length,

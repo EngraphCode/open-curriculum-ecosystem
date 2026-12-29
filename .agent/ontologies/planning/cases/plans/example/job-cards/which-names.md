@@ -1,6 +1,6 @@
 ---
-id: 01a2b2c6-1711-7259-831e-809d267446c6
-version: 01a2b2c6-1711-7259-831e-809d267446c6
+id: 01a2b929-0c4e-771c-82c0-3172a0bebaa2
+version: 01a2b929-0c4e-771c-82c0-3172a0bebaa2
 type: JobCard
 title: Find which tools have two names
 serves:
@@ -40,6 +40,17 @@ criteria:
 
 One tool has two names. The list then holds it twice. Somebody has to look at each pair.
 
+## Why
+
+Two entries in the list may be one tool, and no program can tell.
+
 ## Who gains
 
-- The one who writes the list holds each tool once.
+- **The one who writes the list**
+  - **When:** They have two names before them, and do not know whether it is one tool.
+  - **Value:** Write each tool down once.
+  - **Happened:** The list of last spring held one drill twice.
+
+## Impact
+
+Households trust the list, since what it says is on the shelf.

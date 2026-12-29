@@ -287,6 +287,18 @@
         },
         {
           "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy: Nobody asked for a sign.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            }
+          ]
+        },
+        {
+          "at": [
             "example/work-plans/list.md"
           ],
           "changes": [
@@ -486,7 +498,7 @@
             {
               "in": "example/work-plans/sign.md",
               "from": "state: open\n",
-              "to": "state: stopped\nwhy: \"\"\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+              "to": "state: stopped\nwhy_dropped: \"\"\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
             }
           ]
         },
@@ -544,8 +556,8 @@
         ],
         [
           {
-            "in": "example/work-plans/list.md",
-            "from": "    text: The page holds every tool.\n",
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
             "to": "    text: \"8\"\n"
           }
         ]
@@ -627,6 +639,51 @@
               "to": "Progress\n--------\n\nHalf is done.\n\n## Who gains"
             }
           ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Impact\n",
+              "to": "## The change wanted\n\nSome.\n\n## Impact\n"
+            }
+          ],
+          "says": {
+            "example/initiatives/borrowing.md": "No plan has the heading \"The change wanted\". Its text goes under `## Impact`. The template of its level, in `.agent/skills/planning/plan/assets/` of the repository that the command is run in, has all that it may hold."
+          }
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Impact\n",
+              "to": "## For whom\n\nSome.\n\n## Impact\n"
+            }
+          ],
+          "says": {
+            "example/initiatives/borrowing.md": "No plan has the heading \"For whom\". Each of its people gets an entry under `## Who gains`. The template of its level, in `.agent/skills/planning/plan/assets/` of the repository that the command is run in, has all that it may hold."
+          }
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Impact\n",
+              "to": "## How it would be seen\n\nSome.\n\n## Impact\n"
+            }
+          ],
+          "says": {
+            "example/initiatives/borrowing.md": "No plan has the heading \"How it would be seen\". Its text goes in the front matter, in the `shows` of a proof of its `criteria`. The template of its level, in `.agent/skills/planning/plan/assets/` of the repository that the command is run in, has all that it may hold."
+          }
         }
       ],
       "twins": [

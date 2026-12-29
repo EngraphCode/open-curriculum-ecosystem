@@ -2,18 +2,20 @@
 
 Part of [the `start-right` skill](../SKILL.md). Read this in the cases that step 7 of the reading order names, before the first edit.
 
-Every seat, the Coordinator included, states the landing target and the finish
-condition in its first message, arms processes only for the gates on that path
-and stops them at the finish (the owner, 2026-10-02, verbatim: "you are working
-on a bounded task, not open ended, we must always understand the goal so that
-we are able to finish"). A lane carries its completion criterion, its sizing
-(files, commits, pushes, hours) and the ratified decision or owner word it
-serves before it starts; one that lacks any of the three is routed to the
-Coordinator with the gap named (the owner, the same day: "NOTHING should be worked
-on without clear completion criteria, sizing, and an unambiguous and provable
-statement of how it provides ratified value. Run a fully Cricket suite"). The
-Cricket panel runs on the seat's plan at seating and after each re-plan
-(`cricket` §When to call the panel).
+A goal that is stated can be finished. In the owner's words (2026-10-02): "you are working on
+a bounded task, not open ended, we must always understand the goal so that we
+are able to finish". So every seat, the Coordinator included, states the landing
+target and the finish condition in its first message, arms processes only for
+the gates on that path and stops them at the finish.
+
+Before a lane starts, it carries its completion criterion, its sizing (files,
+commits, pushes, hours) and the ratified decision or owner word it serves. One
+that lacks any of the three is routed to the Coordinator with the gap named. The
+owner asks for this of all work (2026-10-02): "NOTHING should be worked on without clear
+completion criteria, sizing, and an unambiguous and provable statement of how it
+provides ratified value. Run a fully Cricket suite". The Cricket panel runs on
+the seat's plan at seating and after each re-plan (`cricket` §When to call the
+panel).
 
 ## Per-Session Landing Commitment
 
@@ -43,30 +45,14 @@ genuinely blocks forward motion, as a blocker — never as an alternative
 lane. The owner names those sessions when they want them; root-cause
 investigation is incident-driven rather than menu-driven.
 
-## Session Title — `/rename` Suggestion
+## Session Title
 
-As soon as the session intent is clear and BEFORE any significant
-implementation (no source edits, no scaffolding, no claim opening
-beyond pure-reading work), suggest the user run:
+On a platform other than Claude Code that has `/rename`, suggest the user run it
+once, with your name and role:
 
-> `/rename <session-name> - <intent>`
+> `/rename <name> - <role>`
 
-where `<session-name>` is your PDR-027 display name and `<intent>` is
-the cycle, plan, or boundary you have committed to landing.
-
-The suggestion is surfaced **once**, at the moment intent first clears:
-
-- Solo sessions: typically after the Per-Session Landing Commitment
-  above is declared.
-- Team sessions: after rendezvous resolves and cycle / boundary
-  assignment is settled. See
-  [`team-bootstrap.md` First Moves, move 6](team-bootstrap.md)
-  for the team-shaped invocation point.
-
-Never surface `/rename` in closeout summaries — by then the title
-either matches the work (no-op) or no longer matches because the work
-shifted (in which case the rename is too late to inform the title's
-audience). This section is the standing rule's doctrine home.
+This section is the standing rule's doctrine home.
 
 ## Work Shape and Simple Plan
 
@@ -92,7 +78,7 @@ This order is for work that nobody gave you. Take work in the order of the plann
 Before new work starts, read the work-in-progress count:
 [the work-in-progress limit](../../../../.agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md), the bullet **The work-in-progress limit**.
 
-Research holds a **protected floor** under this ordering (owner standing
+Research holds a **protected floor** under this ordering (the owner's standing
 guidance, 2026-07-25, "with some flex"): speculative research comes
 after bugs and features, but practice/meta research — the
 improve-how-we-improve loop — keeps a protected minimum share of
@@ -122,7 +108,7 @@ Before diving in, pause and ask:
      pointer; and everything that observes, guards or serves today: an integration, a sink, an allowlist, a
      check, a permission.
    - **Before you replace or change a configuration,** list what works now and carry each over. Argue anything
-     that you leave out, and never leave it out in silence: a new tool once took the place of one that served.
+     that you leave out, and never leave it out in silence: whoever relied on it may find out only when it is gone.
    - A boundary that the human engineer states holds. What a failed check names is in. Anything else that you
      find is named and left. What the engineer calls fixed becomes a check where a program can hold it.
    - **Never do less than was asked,** narrower, fewer, in part or later, without asking first. A limit on cost is

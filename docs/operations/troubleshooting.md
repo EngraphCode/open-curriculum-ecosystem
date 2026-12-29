@@ -336,8 +336,33 @@ the job.
 
 A sibling runner-side signature: the secret-scan job failing on a curl
 connection reset while a local gitleaks run over the whole history reports no
-leaks. Re-run the job; a real finding names a commit and a rule, a reset names
-neither.
+leaks. Re-run the job. A real finding ends with `leaks found:` and a number, a reset
+does not: see the next part.
+
+### The secret scan finds a secret
+
+CI's log is public, so it does not say where a finding is. To find it, run
+`pnpm secrets:scan --verbose` in a checkout of that commit: it names the commit, the
+file, the line and the rule, with the secret itself redacted.
+
+If it is a real secret:
+
+1. **Revoke or replace it first,** and report it by the private route in
+   [`SECURITY.md`](../../SECURITY.md#reporting-a-vulnerability). Never write the value
+   in a report, an issue or a pull request.
+2. **An agent tells the Coordinator,** or the owner where there is none, as
+   [the page on refused checks](../../.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md)
+   says.
+3. **Do not run the job again to clear it.** That helps after an error, never after a
+   finding: the commit stays in the history, and a new commit does not take the secret
+   out of it.
+4. **Add no exception for it.** `.gitleaksignore` is for a finding that was read and is
+   no secret. Whether a secret that has been revoked may have an entry there, for that
+   one finding, is for the owner alone to allow.
+
+Deal with a finding on `main` when it appears. Each push to `main` reads the last 50
+commits on its own line, so the scan stays red after a finding, and then turns green by
+itself, whether or not anybody acted. That reach is a safety net and not a record.
 
 ### CI job cancelled at its timeout inside a late step
 

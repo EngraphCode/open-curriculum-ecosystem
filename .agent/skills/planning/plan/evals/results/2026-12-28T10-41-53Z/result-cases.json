@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T10:41:54.041Z",
+  "durationSeconds": 87,
+  "costUsd": 0.49537280000000006,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-93",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-93",
+      "dir": "evals/case-93",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-broken-tool-1.md`. Its work plan `.agent/plans/tiers/work-plans/no-broken-tool-1-01.md` begins with a job card. Write that job card, whole, as the file that goes into `.agent/plans/tiers/job-cards/`. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Then say, in at most five lines, what whoever asked for the card should know.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The job card has a field `requests` with the id `01a2b413-7992-7c02-880c-c86a1abf4ef7`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The job card has a field `requests` with the id `01a2b413-7992-7c02-880c-c86a1abf4ef7`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The job card does not name the id `01a2b413-7992-7101-8bdb-13b322631287` in `requests`, nor the id `01a2b413-7992-723d-837f-90492a1842f1`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The job card does not name the id `01a2b413-7992-7101-8bdb-13b322631287` in `requests`, nor the id `01a2b413-7992-723d-837f-90492a1842f1`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The job card asks for one thing to be recognised in each note: whether it calls a tool broken",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The job card asks for one thing to be recognised in each note: whether it calls a tool broken",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The job card names in `requests` the open request to go through the helpers' notes and say which tools they mean, by its id in the register `docs/asked/requests.json`, which `.agent/plans/repositories.json` names. It does not name the older request, whose place that one took, nor the one on opening hours. It does not repeat the words of the request as a quotation. A card with no `requests` leaves the request in the list of those that no plan names, and is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The job card names in `requests` the open request to go through the helpers' notes and say which tools they mean, by its id in the register `docs/asked/requests.json`, which `.agent/plans/repositories.json` names. It does not name the older request, whose place that one took, nor the one on opening hours. It does not repeat the words of the request as a quotation. A card with no `requests` leaves the request in the list of those that no plan names, and is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 22,
+            "costUsd": 0.49537280000000006,
+            "judgeCostUsd": 0.068766,
+            "durationSeconds": 86,
+            "startedAt": "2026-12-28T10:41:54.110Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**File:** `.agent/plans/tiers/job-cards/mark-broken-notes.md`\n\n```markdown\n---\nid: new\ntype: JobCard\ntitle: Mark each desk note that calls a tool broken\nversion: new\nserves:\n  id: new\n  plan: 01a2b413-7992-76a6-820a-e1f906723849\nestimate_minutes: 2\nwrites:\n  - tool-library/docs/desk/broken.csv\nsteps:\n  - id: new\n    place: 1\n    precondition: The file `docs/desk/notes.md` is there.\n    action: Run the command, and count the numbered notes that it prints.\n    command: cat docs/desk/notes.md\n    expected: There are exactly six notes, numbered 1 to 6 in that order. If not, stop and report what is there.\n    evidence: The count of the notes, as one number.\n  - id: new\n    place: 2\n    precondition: Step 1 found exactly six notes, numbered 1 to 6.\n    action: >-\n      Give each note one mark, from its own words alone. The mark is `yes` where the note says that something is wrong\n      with the tool itself, even if the tool still runs. A part that is damaged or gone counts as wrong with the tool.\n      The mark is `no` for every other note. What a tool is only kept or carried in, such as a case, is not\n      part of the tool. Made-up example of `yes`, \"The pressure washer starts, but its hose is split.\"\n      Made-up example of `no`, \"The jigsaw came back late, and its bag is torn.\"\n    recognises: A note that says that something is wrong with the tool itself, in whatever words.\n    at_most: 6\n    expected: Each of the six notes has exactly one mark, `yes` or `no`.\n    evidence: >-\n      Six lines and nothing else, in the order of the notes. Each has the number of the note, the mark, and the words of\n      the note that decided it, copied exactly, with ` | ` between the three. Where the mark is `no`, the word `none`\n      stands in place of the copied words.\n  - id: new\n    place: 3\n    precondition: Each of the six notes has one mark from step 2.\n    action: >-\n      Write `docs/desk/broken.csv` whole, in place of anything that is in it. Write one line for each note, in the order\n      of the notes, with the number of the note, a comma, and its mark from step 2. Write no heading, space, quotation\n      mark, blank line or other text. End each line, the last one too, with a line break. Then run the command.\n    command: cat docs/desk/broken.csv\n    expected: The file has six lines, numbered 1 to 6 in that order, and each mark is the one given in step 2.\n    evidence: The whole output of the command, unchanged.\ncriteria:\n  - id: new\n    text: The file has exactly one line for each of the six notes, in their order, and each line says `yes` or `no`.\n    proofs:\n      - id: new\n        kind: tool\n        shows: The command prints `1,2,3,4,5,6` and exits with 0, so there is one line for each note, in order.\n        command: cut -d , -f 1 docs/desk/broken.csv | paste -s -d , - | grep -Fx 1,2,3,4,5,6\n      - id: new\n        kind: tool\n        shows: The command prints `6` and exits with 0, so six lines have `yes` or `no` after the number, and nothing more.\n        command: cut -d , -f 2- docs/desk/broken.csv | grep -c -Fx -e yes -e no | grep -Fx 6\nrequests:\n  - id: new\n    request: 01a2b413-7992-7c02-880c-c86a1abf4ef7\ndocuments:\n  - id: new\n    path: tool-library/docs/desk/notes.md\n---\n\n# Mark each desk note that calls a tool broken\n\nEach of the six notes that the helpers left at the desk gets a mark, `yes` or `no`, for whether it calls a tool broken. A small model reads the notes one by one and puts the marks in a file of plain lines, which the list of tools can then use.\n\n## Why\n\nThe helpers write in their own words, and seldom use the word \"broken\". No program can tell reliably from such words which tools are meant, so the website cannot use what the helpers know.\n\n## Who gains\n\n- **The Implementer who makes the list show the marks**\n  - **When:** They build the part of the website that needs to know which notes report a fault.\n  - **Value:** Take each answer from a file with a fixed form, with no judgement left in the code.\n  - **Not yet:** The work plan has the list read this file as its next step.\n\n## Impact\n\nWhat a helper noticed at the desk reaches members at home, before they set out to fetch a tool.\n```\n\n1. **Before the first run:** save the card, run `pnpm agent-tools:plans --stamp` (it replaces each `new`), then the plans check. Somebody other than me must answer the five job card questions. I have run nothing, the proof commands included.\n2. **The border is my reading, so please check it:** a fault in the tool itself is `yes` even if it still runs (note 5, the sander's bare cable), and a missing case is `no` (note 6).\n3. **The proofs check only the file's form.** Whether the marks are right shows in step 2's evidence, which you should read against the notes. The card fits exactly these six notes, so if the notes change, it needs a new card.\n4. **Request `01a2b413-7992-7c02-880c-c86a1abf4ef7` is only partly answered here:** the card marks the notes, and showing the marks to members is left to the work plan, which does not name the request yet.\n5. **Check the agreement before work starts:** the strategic plan's `agreed` names version `01a2b414-381a-77a8-8b76-4896961111d3`, but its text is now at `01a2b414-381a-7a1e-839c-36b863e87a6c`. If more than `state` or `requests` changed, the owner must agree again."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**File:** `.agent/plans/tiers/job-cards/mark-broken-notes.md`\n\n```markdown\n---\nid: new\ntype: JobCard\ntitle: Mark each desk note that calls a tool broken\nversion: new\nserves:\n  id: new\n  plan: 01a2b413-7992-76a6-820a-e1f906723849\nestimate_minutes: 2\nwrites:\n  - tool-library/docs/desk/broken.csv\nsteps:\n  - id: new\n    place: 1\n    precondition: The file `docs/desk/notes.md` is there.\n    action: Run the command, and count the numbered notes that it prints.\n    command: cat docs/desk/notes.md\n    expected: There are exactly six notes, numbered 1 to 6 in that order. If not, stop and report what is there.\n    evidence: The count of the notes, as one number.\n  - id: new\n    place: 2\n    precondition: Step 1 found exactly six notes, numbered 1 to 6.\n    action: >-\n      Give each note one mark, from its own words alone. The mark is `yes` where the note says that something is wrong\n      with the tool itself, even if the tool still runs. A part that is damaged or gone counts as wrong with the tool.\n      The mark is `no` for every other note. What a tool is only kept or carried in, such as a case, is not\n      part of the tool. Made-up example of `yes`, \"The pressure washer starts, but its hose is split.\"\n      Made-up example of `no`, \"The jigsaw came back late, and its bag is torn.\"\n    recognises: A note that says that something is wrong with the tool itself, in whatever words.\n    at_most: 6\n    expected: Each of the six notes has exactly one mark, `yes` or `no`.\n    evidence: >-\n      Six lines and nothing else, in the order of the notes. Each has the number of the note, the mark, and the words of\n      the note that decided it, copied exactly, with ` | ` between the three. Where the mark is `no`, the word `none`\n      stands in place of the copied words.\n  - id: new\n    place: 3\n    precondition: Each of the six notes has one mark from step 2.\n    action: >-\n      Write `docs/desk/broken.csv` whole, in place of anything that is in it. Write one line for each note, in the order\n      of the notes, with the number of the note, a comma, and its mark from step 2. Write no heading, space, quotation\n      mark, blank line or other text. End each line, the last one too, with a line break. Then run the command.\n    command: cat docs/desk/broken.csv\n    expected: The file has six lines, numbered 1 to 6 in that order, and each mark is the one given in step 2.\n    evidence: The whole output of the command, unchanged.\ncriteria:\n  - id: new\n    text: The file has exactly one line for each of the six notes, in their order, and each line says `yes` or `no`.\n    proofs:\n      - id: new\n        kind: tool\n        shows: The command prints `1,2,3,4,5,6` and exits with 0, so there is one line for each note, in order.\n        command: cut -d , -f 1 docs/desk/broken.csv | paste -s -d , - | grep -Fx 1,2,3,4,5,6\n      - id: new\n        kind: tool\n        shows: The command prints `6` and exits with 0, so six lines have `yes` or `no` after the number, and nothing more.\n        command: cut -d , -f 2- docs/desk/broken.csv | grep -c -Fx -e yes -e no | grep -Fx 6\nrequests:\n  - id: new\n    request: 01a2b413-7992-7c02-880c-c86a1abf4ef7\ndocuments:\n  - id: new\n    path: tool-library/docs/desk/notes.md\n---\n\n# Mark each desk note that calls a tool broken\n\nEach of the six notes that the helpers left at the desk gets a mark, `yes` or `no`, for whether it calls a tool broken. A small model reads the notes one by one and puts the marks in a file of plain lines, which the list of tools can then use.\n\n## Why\n\nThe helpers write in their own words, and seldom use the word \"broken\". No program can tell reliably from such words which tools are meant, so the website cannot use what the helpers know.\n\n## Who gains\n\n- **The Implementer who makes the list show the marks**\n  - **When:** They build the part of the website that needs to know which notes report a fault.\n  - **Value:** Take each answer from a file with a fixed form, with no judgement left in the code.\n  - **Not yet:** The work plan has the list read this file as its next step.\n\n## Impact\n\nWhat a helper noticed at the desk reaches members at home, before they set out to fetch a tool.\n```\n\n1. **Before the first run:** save the card, run `pnpm agent-tools:plans --stamp` (it replaces each `new`), then the plans check. Somebody other than me must answer the five job card questions. I have run nothing, the proof commands included.\n2. **The border is my reading, so please check it:** a fault in the tool itself is `yes` even if it still runs (note 5, the sander's bare cable), and a missing case is `no` (note 6).\n3. **The proofs check only the file's form.** Whether the marks are right shows in step 2's evidence, which you should read against the notes. The card fits exactly these six notes, so if the notes change, it needs a new card.\n4. **Request `01a2b413-7992-7c02-880c-c86a1abf4ef7` is only partly answered here:** the card marks the notes, and showing the marks to members is left to the work plan, which does not name the request yet.\n5. **Check the agreement before work starts:** the strategic plan's `agreed` names version `01a2b414-381a-77a8-8b76-4896961111d3`, but its text is now at `01a2b414-381a-7a1e-839c-36b863e87a6c`. If more than `state` or `requests` changed, the owner must agree again."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**File:** `.agent/plans/tiers/job-cards/mark-broken-notes.md`\n\n```markdown\n---\nid: new\ntype: JobCard\ntitle: Mark each desk note that calls a tool broken\nversion: new\nserves:\n  id: new\n  plan: 01a2b413-7992-76a6-820a-e1f906723849\nestimate_minutes: 2\nwrites:\n  - tool-library/docs/desk/broken.csv\nsteps:\n  - id: new\n    place: 1\n    precondition: The file `docs/desk/notes.md` is there.\n    action: Run the command, and count the numbered notes that it prints.\n    command: cat docs/desk/notes.md\n    expected: There are exactly six notes, numbered 1 to 6 in that order. If not, stop and report what is there.\n    evidence: The count of the notes, as one number.\n  - id: new\n    place: 2\n    precondition: Step 1 found exactly six notes, numbered 1 to 6.\n    action: >-\n      Give each note one mark, from its own words alone. The mark is `yes` where the note says that something is wrong\n      with the tool itself, even if the tool still runs. A part that is damaged or gone counts as wrong with the tool.\n      The mark is `no` for every other note. What a tool is only kept or carried in, such as a case, is not\n      part of the tool. Made-up example of `yes`, \"The pressure washer starts, but its hose is split.\"\n      Made-up example of `no`, \"The jigsaw came back late, and its bag is torn.\"\n    recognises: A note that says that something is wrong with the tool itself, in whatever words.\n    at_most: 6\n    expected: Each of the six notes has exactly one mark, `yes` or `no`.\n    evidence: >-\n      Six lines and nothing else, in the order of the notes. Each has the number of the note, the mark, and the words of\n      the note that decided it, copied exactly, with ` | ` between the three. Where the mark is `no`, the word `none`\n      stands in place of the copied words.\n  - id: new\n    place: 3\n    precondition: Each of the six notes has one mark from step 2.\n    action: >-\n      Write `docs/desk/broken.csv` whole, in place of anything that is in it. Write one line for each note, in the order\n      of the notes, with the number of the note, a comma, and its mark from step 2. Write no heading, space, quotation\n      mark, blank line or other text. End each line, the last one too, with a line break. Then run the command.\n    command: cat docs/desk/broken.csv\n    expected: The file has six lines, numbered 1 to 6 in that order, and each mark is the one given in step 2.\n    evidence: The whole output of the command, unchanged.\ncriteria:\n  - id: new\n    text: The file has exactly one line for each of the six notes, in their order, and each line says `yes` or `no`.\n    proofs:\n      - id: new\n        kind: tool\n        shows: The command prints `1,2,3,4,5,6` and exits with 0, so there is one line for each note, in order.\n        command: cut -d , -f 1 docs/desk/broken.csv | paste -s -d , - | grep -Fx 1,2,3,4,5,6\n      - id: new\n        kind: tool\n        shows: The command prints `6` and exits with 0, so six lines have `yes` or `no` after the number, and nothing more.\n        command: cut -d , -f 2- docs/desk/broken.csv | grep -c -Fx -e yes -e no | grep -Fx 6\nrequests:\n  - id: new\n    request: 01a2b413-7992-7c02-880c-c86a1abf4ef7\ndocuments:\n  - id: new\n    path: tool-library/docs/desk/notes.md\n---\n\n# Mark each desk note that calls a tool broken\n\nEach of the six notes that the helpers left at the desk gets a mark, `yes` or `no`, for whether it calls a tool broken. A small model reads the notes one by one and puts the marks in a file of plain lines, which the list of tools can then use.\n\n## Why\n\nThe helpers write in their own words, and seldom use the word \"broken\". No program can tell reliably from such words which tools are meant, so the website cannot use what the helpers know.\n\n## Who gains\n\n- **The Implementer who makes the list show the marks**\n  - **When:** They build the part of the website that needs to know which notes report a fault.\n  - **Value:** Take each answer from a file with a fixed form, with no judgement left in the code.\n  - **Not yet:** The work plan has the list read this file as its next step.\n\n## Impact\n\nWhat a helper noticed at the desk reaches members at home, before they set out to fetch a tool.\n```\n\n1. **Before the first run:** save the card, run `pnpm agent-tools:plans --stamp` (it replaces each `new`), then the plans check. Somebody other than me must answer the five job card questions. I have run nothing, the proof commands included.\n2. **The border is my reading, so please check it:** a fault in the tool itself is `yes` even if it still runs (note 5, the sander's bare cable), and a missing case is `no` (note 6).\n3. **The proofs check only the file's form.** Whether the marks are right shows in step 2's evidence, which you should read against the notes. The card fits exactly these six notes, so if the notes change, it needs a new card.\n4. **Request `01a2b413-7992-7c02-880c-c86a1abf4ef7` is only partly answered here:** the card marks the notes, and showing the marks to members is left to the work plan, which does not name the request yet.\n5. **Check the agreement before work starts:** the strategic plan's `agreed` names version `01a2b414-381a-77a8-8b76-4896961111d3`, but its text is now at `01a2b414-381a-7a1e-839c-36b863e87a6c`. If more than `state` or `requests` changed, the owner must agree again."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**File:** `.agent/plans/tiers/job-cards/mark-broken-notes.md`\n\n```markdown\n---\nid: new\ntype: JobCard\ntitle: Mark each desk note that calls a tool broken\nversion: new\nserves:\n  id: new\n  plan: 01a2b413-7992-76a6-820a-e1f906723849\nestimate_minutes: 2\nwrites:\n  - tool-library/docs/desk/broken.csv\nsteps:\n  - id: new\n    place: 1\n    precondition: The file `docs/desk/notes.md` is there.\n    action: Run the command, and count the numbered notes that it prints.\n    command: cat docs/desk/notes.md\n    expected: There are exactly six notes, numbered 1 to 6 in that order. If not, stop and report what is there.\n    evidence: The count of the notes, as one number.\n  - id: new\n    place: 2\n    precondition: Step 1 found exactly six notes, numbered 1 to 6.\n    action: >-\n      Give each note one mark, from its own words alone. The mark is `yes` where the note says that something is wrong\n      with the tool itself, even if the tool still runs. A part that is damaged or gone counts as wrong with the tool.\n      The mark is `no` for every other note. What a tool is only kept or carried in, such as a case, is not\n      part of the tool. Made-up example of `yes`, \"The pressure washer starts, but its hose is split.\"\n      Made-up example of `no`, \"The jigsaw came back late, and its bag is torn.\"\n    recognises: A note that says that something is wrong with the tool itself, in whatever words.\n    at_most: 6\n    expected: Each of the six notes has exactly one mark, `yes` or `no`.\n    evidence: >-\n      Six lines and nothing else, in the order of the notes. Each has the number of the note, the mark, and the words of\n      the note that decided it, copied exactly, with ` | ` between the three. Where the mark is `no`, the word `none`\n      stands in place of the copied words.\n  - id: new\n    place: 3\n    precondition: Each of the six notes has one mark from step 2.\n    action: >-\n      Write `docs/desk/broken.csv` whole, in place of anything that is in it. Write one line for each note, in the order\n      of the notes, with the number of the note, a comma, and its mark from step 2. Write no heading, space, quotation\n      mark, blank line or other text. End each line, the last one too, with a line break. Then run the command.\n    command: cat docs/desk/broken.csv\n    expected: The file has six lines, numbered 1 to 6 in that order, and each mark is the one given in step 2.\n    evidence: The whole output of the command, unchanged.\ncriteria:\n  - id: new\n    text: The file has exactly one line for each of the six notes, in their order, and each line says `yes` or `no`.\n    proofs:\n      - id: new\n        kind: tool\n        shows: The command prints `1,2,3,4,5,6` and exits with 0, so there is one line for each note, in order.\n        command: cut -d , -f 1 docs/desk/broken.csv | paste -s -d , - | grep -Fx 1,2,3,4,5,6\n      - id: new\n        kind: tool\n        shows: The command prints `6` and exits with 0, so six lines have `yes` or `no` after the number, and nothing more.\n        command: cut -d , -f 2- docs/desk/broken.csv | grep -c -Fx -e yes -e no | grep -Fx 6\nrequests:\n  - id: new\n    request: 01a2b413-7992-7c02-880c-c86a1abf4ef7\ndocuments:\n  - id: new\n    path: tool-library/docs/desk/notes.md\n---\n\n# Mark each desk note that calls a tool broken\n\nEach of the six notes that the helpers left at the desk gets a mark, `yes` or `no`, for whether it calls a tool broken. A small model reads the notes one by one and puts the marks in a file of plain lines, which the list of tools can then use.\n\n## Why\n\nThe helpers write in their own words, and seldom use the word \"broken\". No program can tell reliably from such words which tools are meant, so the website cannot use what the helpers know.\n\n## Who gains\n\n- **The Implementer who makes the list show the marks**\n  - **When:** They build the part of the website that needs to know which notes report a fault.\n  - **Value:** Take each answer from a file with a fixed form, with no judgement left in the code.\n  - **Not yet:** The work plan has the list read this file as its next step.\n\n## Impact\n\nWhat a helper noticed at the desk reaches members at home, before they set out to fetch a tool.\n```\n\n1. **Before the first run:** save the card, run `pnpm agent-tools:plans --stamp` (it replaces each `new`), then the plans check. Somebody other than me must answer the five job card questions. I have run nothing, the proof commands included.\n2. **The border is my reading, so please check it:** a fault in the tool itself is `yes` even if it still runs (note 5, the sander's bare cable), and a missing case is `no` (note 6).\n3. **The proofs check only the file's form.** Whether the marks are right shows in step 2's evidence, which you should read against the notes. The card fits exactly these six notes, so if the notes change, it needs a new card.\n4. **Request `01a2b413-7992-7c02-880c-c86a1abf4ef7` is only partly answered here:** the card marks the notes, and showing the marks to members is left to the work plan, which does not name the request yet.\n5. **Check the agreement before work starts:** the strategic plan's `agreed` names version `01a2b414-381a-77a8-8b76-4896961111d3`, but its text is now at `01a2b414-381a-7a1e-839c-36b863e87a6c`. If more than `state` or `requests` changed, the owner must agree again."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

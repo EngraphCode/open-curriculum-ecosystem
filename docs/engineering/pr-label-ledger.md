@@ -53,8 +53,7 @@ PRs and affects no ceremony.
 
 - A new label lands with its GitHub description AND its row here, in
   one change.
-- Status labels MUST name a lift condition; a status label with no
-  lift condition is the "parked indefinitely" anti-pattern the comms
-  concept gate exists to catch.
+- Status labels MUST name a lift condition: a status label with no
+  lift condition leaves work undecided with nobody to decide it.
 - This ledger is the authority when a label's description and usage
   drift; re-true at the moment of noticing.

@@ -184,8 +184,8 @@ short, and the detail sits in a file named at the step that needs it.
 
 - **The body bound is 5,000 tokens,** the Agent Skills specification's
   recommendation, stated in characters so that a check gives the same
-  answer every time. The nine largest bodies, counted on 2026-12-04, ran
-  from 2.71 to 2.94 characters a token, 2.85 on average.
+  answer every time. It rests on a count of our nine largest bodies, which
+  averaged 2.85 characters a token.
 - **A reference every use must read counts.** A file the skill tells
   every use to read in full is part of the core: its lines and characters
   are added to the canonical's for both limits. A reference opened at one
@@ -228,7 +228,7 @@ placeholder that is edited, or rerun to support a change, is replaced and not
 patched.
 
 Correcting only a typing slip or a broken link, where nothing the skill tells
-an agent to do changes, needs no run and no new evals (the owner, 24 December
+an agent to do changes, needs no run and no new evals: the human engineer decided this (24 December
 2026). A renamed file or a wrong fact about a tool counts as such a fix only
 where no act changes; that part is our reading of their answer. The pull request
 says that nothing an agent does has changed, and the reviewer checks it by

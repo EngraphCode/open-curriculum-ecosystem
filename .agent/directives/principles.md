@@ -18,7 +18,8 @@ split_strategy: "This file is the source of truth for all principles. Extract on
 
 # Principles
 
-All of these principles MUST be followed at all times.
+All of these principles MUST be followed at all times. No exceptions are allowed:
+[§Strict and Complete](#strict-and-complete).
 
 ## Decision Lenses — Order of Resolution
 
@@ -138,8 +139,28 @@ work is still denominated in that end rather than in the means built so far
 
 ## Strict and Complete
 
-**Strict and complete, everywhere, all the time.** Prefer explicit, strict,
-total, fully checked systems over permissive, partial, or hand-wavy
+**No exceptions are allowed. We are strict and complete, everywhere, all the time. We do not work
+around problems, we solve them.** An exception under another name is still an exception: see cue 2 in
+[§Architectural Excellence Over Expediency](#architectural-excellence-over-expediency).
+
+In the owner's own words (2026-12-28):
+
+> All of those things are required, because without them rigour and discipline drift and suddenly
+> everything is a "special case", and the checks and balances aren't worth a damn.
+>
+> There are no special cases
+
+**Nothing is excused from the rules.** No file, plan, tool, repository, agent or moment is let off a
+rule that covers it, and nothing is let off because it is old. A rule that is wrong is changed for
+everything, by whoever has the say over it, and until then it binds all that it covers. What a rule
+covers stands in its own words and its purpose, and nobody reads it more narrowly to let something
+off.
+
+In the owner's own words (2026-12-28):
+
+> the "no exceptions" principle also extends to nothing being excused from the rules
+
+Prefer explicit, strict, total, fully checked systems over permissive, partial, or hand-wavy
 ones. Do not invent optionality, fallback options, or implied
 enforcement. Do not preserve proven-wrong ideas behind compatibility
 layers, adapters, soft migrations, "just in case" branches, or fallback
@@ -153,7 +174,7 @@ found edge, ask first whether a real input reaches it and what the user of
 the output needs; the remedy that follows is still strict (the edge is
 declared, rejected or carried, never ignored). Sizing is the question of the
 [proportionality gate](#proportionality--the-pre-decision-sizing-gate), and
-that gate never bounds strictness. We do not work around problems, we fix them.
+that gate never bounds strictness.
 
 **Enforcement mechanisms ship without bypass surfaces.** When designing a
 gate, guard, hook, or policy check, do not add a hotfix valve, an
@@ -184,8 +205,9 @@ structure, not a freeze.
 
 ## Architectural Excellence Over Expediency
 
+We choose excellence over convenience.
 We **always, ALWAYS** choose long-term architectural excellence
-over cheap, fast, or "good enough". This is absolute. The
+over cheap, fast, convenient, or "good enough". This is absolute. The
 cheap-fast option is not a respectable third choice next to "do
 it right" — it is categorically excluded from consideration.
 Decide between architectural-excellence shapes only.

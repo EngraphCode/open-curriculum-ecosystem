@@ -34,7 +34,7 @@ pnpm agent-tools merge-bot merge --pr <n>
 
 - **By this and nothing else, as the bot.** It judges checks, threads and reviews, pins the commit it judged, and refuses by name. Refused together with other acts, run it alone before you conclude that it is not allowed.
 - **A merge commit by every route, never a squash or a rebase.** If merge commits are switched off, tell the owner; never fall back.
-- **Never `--admin`, and never a direct merge with a credential that can pass the rules:** it goes through red checks with no warning, and there is no harmless try. The owner: "I am an admin, you use my credentials, you bypassed the checks". "Merge it now" means through the protections; only his fresh, explicit word that names the bypass, for this one, is an exception.
+- **Never `--admin`, and never a direct merge with a credential that can pass the rules:** it goes through red checks with no warning, and there is no harmless try. The owner: "I am an admin, you use my credentials, you bypassed the checks". "Merge it now" means through the protections; only their fresh, explicit word that names the bypass, for this one, is an exception.
 - **Bring a branch level only where the ruleset asks for it,** once, at your turn ([the landing slot](landing-slot.md)).
 
 ## To its end

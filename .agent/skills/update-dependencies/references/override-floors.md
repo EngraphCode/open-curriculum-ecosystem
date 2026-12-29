@@ -22,9 +22,8 @@ These are steps 3 to 5 of the tree.
   silences the peer conflict that should have blocked it. Bound below
   the next major when one exists; bound to the consumed line when
   consumers declare `^` ranges an open floor would drag across an
-  incompatible major (worked near-miss, OCE 2026-08-11: an unbounded
-  nanoid floor would have coerced postcss's `^3.x` onto ESM-only
-  majors). Bound even when the next major does not yet exist
+  incompatible major (an unbounded nanoid floor, for example, would
+  coerce postcss's `^3.x` onto ESM-only majors). Bound even when the next major does not yet exist
   (`<N+1`): a dated no-next-major note does not constrain the
   resolver — an open floor admits the next major the day it
   publishes, so the bound is what makes review-at-the-major
@@ -46,7 +45,7 @@ the pre-lane floors converge to that shape through the routed
 bounds-and-comments sweep, so read the commented floors as the
 pattern, not every entry as already compliant.
 
-It also names the manifests that the override rewrites. The override and
+The comment also names the manifests that the override rewrites. The override and
 those manifests move in one change, with the lockfile made again. A manifest
 raised under a standing override changes nothing, and nothing says so: the
 old version stays installed with every check green. The other way round, an

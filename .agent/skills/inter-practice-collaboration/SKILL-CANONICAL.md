@@ -35,7 +35,7 @@ Any of:
 
 Read-only looks at such an estate — mining, verification sweeps,
 estate-state checks that write and register nothing — do not fire
-this skill (owner ruling 2026-07-08: the protocols are for
+this skill (the owner's ruling, 2026-07-08: the protocols are for
 collaboration, an enhancement, never a blocker on reading files). The
 moment a read-only session decides to write, register, or claim, the
 ceremony fires before that first action.
@@ -65,24 +65,23 @@ Three situations have their own file. When one applies, read its file in full be
    one estate already carries starts from the carrying estate's bytes: a
    rename-mapped diff against its default branch comes before any write,
    shows which files differ only by host content, and shared text travels
-   as bytes; a row re-authored in the seat's own words cost a settlement
-   push and a review round to converge (2026-09-26). Before authoring a
+   as bytes. Text re-authored in your own words may have to be brought back
+   together afterwards, at the cost of another push and another review (seen once). Before authoring a
    NEW Core file (a pattern, a rule), list each estate of the exchange for
    the same name: a same-named file with different substance is a divergence only
    `git apply --check` finds, and the cure is one merged file carrying
-   both instances, the same bytes in every estate that carries it (2026-09-30). Before
+   both instances, the same bytes in every estate that carries it. Before
    bringing to one estate what only another holds, search the history of
    the estate that lacks it (`git log --all -m -S'<a distinctive line of its content>'`,
    and for a named file `git log --all -m --diff-filter=D -- <path>`, since a file's
    name is often not in its content): it may have been removed
-   on purpose, with the reason in the commit (one instance, 2026-10-01: a
-   port made from a diff met a deletion made two days earlier on four
-   reviewers' verdicts). A slice prepared
+   on purpose, with the reason in the commit, and a diff shows only that it is
+   absent, never that somebody decided so (seen once). A slice prepared
    for several estates is applied by one script in each estate's lane, committed on a
    local branch in each, and opened one estate at a time; the second copy carries
    the first review's cures as a second commit before it opens, and a cure to bytes
-   one estate has already merged travels back as its own small slice (three
-   instances, 2026-10-01 to 02). The field note or register entry is the capture of an
+   one estate has already merged travels back as its own small slice (this rests on
+   three instances). The field note or register entry is the capture of an
    observation at the estate where it arose (one made in several estates is captured in
    each) and is never copied across as a capture; the knowledge it yields lands as the
    same bytes in its home in every estate that carries it.
@@ -147,8 +146,8 @@ Three situations have their own file. When one applies, read its file in full be
    configurations over every box file and delivers only bytes they
    pass (PDR-125 clause 7). Run the receiver's format check and
    markdown lint, with the receiver's configuration files, over the
-   box paths before posting the delivery event (one file linted with
-   the home estate's config failed the receiver's gate, 2026-09-24).
+   box paths before posting the delivery event: a file that passes
+   your own estate's configuration can still fail theirs.
    When a ported artefact is a DETECTOR (a validator, a conformance
    twin, a gate), its first live run on the receiving estate is a
    detector test: porting ports the authoring estate's lexical
@@ -157,9 +156,8 @@ Three situations have their own file. When one applies, read its file in full be
    copy in the same window.
    **An anchor pass is not a reading**: a scripted pass shows each cited
    anchor exists and nothing about whether a claim is right, so a batch
-   is read for its facts, framing and support before delivery (2026-09-25:
-   a pass found every anchor in 21 notes, and a verification read then
-   found 26 defects in 16 of them).
+   is read for its facts, framing and support before delivery. Every anchor
+   can be present in a batch whose notes are mostly defective.
    **Every shared-machinery improvement carries a per-item twin
    disposition** recorded where the innovation lands (PDR-125
    clause 6): `twinned-in-window` (every exchanging estate in one window,
@@ -173,7 +171,7 @@ Three situations have their own file. When one applies, read its file in full be
    id in that commit's tree (`git rev-parse <merge>:<path>`; `git hash-object`
    hashes the working-tree file, which may have moved), so the receiving estate
    byte-checks a wholly joint file and diff-checks one where only pieces are
-   joint (a convention, followed on three receipts, 2026-09-26). A twin found divergent after such a receipt
+   joint (a convention, which rests on three receipts). A twin found divergent after such a receipt
    is read first for a later change to either copy (a correction, or the
    receiver's own formatting, which PDR-125 lets a finished receipt
    survive), and only then for a check that was not run.
@@ -190,8 +188,7 @@ Three situations have their own file. When one applies, read its file in full be
    alignment. A migration of a local file to the shared format states,
    before it runs, the exact local invariant it preserves (which values,
    in which order, read by which consumers), and its diff is judged against
-   that sentence rather than against the migrator's memory of the file
-   (2026-08-12). Where the donor's text is false
+   that sentence rather than against the migrator's memory of the file. Where the donor's text is false
    here, take the remedies in PDR-142's order: raise the standard the
    receiver lacks, cure a donor-local fact at its source, cure a shared
    contradiction jointly, and write the concept in the receiver's words

@@ -73,6 +73,9 @@ all.
 Apply "no shims, no hacks, no workarounds" at the architectural level, not
 just the structural level. Do it properly or do something else.
 
+Where you review code, a script, a hook or a test, read
+`.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md` before you judge it.
+
 When reviewing, always ask:
 
 1. **Should this code exist?** Is it working around a root cause that
@@ -234,8 +237,9 @@ not implement it.
 - [ ] Error paths fail fast without leaking sensitive detail
 - [ ] Static assets and generated documents keep safe caching and expose nothing private
 - [ ] Tests cover the security-critical behaviour that changed
-- [ ] The secret scan and the end-to-end suites still run in `pnpm check` after the change: judge
-      this from the scripts, hooks and workflows, and do not run the gate
+- [ ] The secret scan still runs in the commit hook, the push hook and CI, and the end-to-end
+      suites in `pnpm check`, after the change: judge this from the scripts, hooks and workflows,
+      and do not run the gate
 
 ## Output Format
 
