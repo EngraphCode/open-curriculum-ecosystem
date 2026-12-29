@@ -40,7 +40,12 @@ export interface Coverage<S extends Scanned> {
   readonly notOfThisRun: readonly string[];
 }
 
-/** The scanner is asked for ten words. It has opened the section if this many are there. */
+/**
+ * How many of the section's first words the scanner is asked to copy. Only so many of the words
+ * that it gives are looked for: some scanners copy more, and what follows shows nothing further.
+ */
+export const WORDS_ASKED_FOR = 10;
+/** A scanner that gives fewer words than this, of a section that has them, did not open it. */
 const ENOUGH_WORDS = 4;
 /** The words given are looked for in this many of the section's first words. */
 const OPENING_WORDS = 30;
@@ -49,9 +54,12 @@ const pairOf = ({ section, kind }: Scanned): string => `${section} ${kind}`;
 
 function wasOpened(firstWords: string, body: string): boolean {
   const opening = wordsOf(body).slice(0, OPENING_WORDS);
+  const given = wordsOf(firstWords)
+    .slice(0, WORDS_ASKED_FOR)
+    .map(({ word }) => word);
   return (
-    wordsOf(firstWords).length >= Math.min(ENOUGH_WORDS, opening.length) &&
-    (opening.length === 0 || locateQuotation(firstWords, opening).state !== 'missing')
+    given.length >= Math.min(ENOUGH_WORDS, opening.length) &&
+    (opening.length === 0 || locateQuotation(given.join(' '), opening).state !== 'missing')
   );
 }
 
