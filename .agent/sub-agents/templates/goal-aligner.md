@@ -6,7 +6,7 @@ platforms:
   - claude
 capability: strong
 claude:
-  tools: Read, SendMessage, ListAgents, ToolSearch, PushNotification, Bash(date -u:*), Bash(sleep 3600), Bash(git fetch origin), Bash(git log:*), Bash(git show:*), Bash(git diff:*), Bash(git ls-remote:*), Bash(git branch --list:*), Bash(git worktree list:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
+  tools: Read, SendMessage, ListAgents, ToolSearch, PushNotification, Bash(date -u:*), Bash(sleep:*), Bash(git -C:*), Bash(git fetch origin), Bash(git log:*), Bash(git show:*), Bash(git diff:*), Bash(git ls-remote:*), Bash(git branch --list:*), Bash(git worktree list:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
   disallowedTools: Agent, Workflow, Edit, Write, NotebookEdit, AskUserQuestion
   permissionMode: default
   note: |-
@@ -66,7 +66,8 @@ sessions are doing now, or from what the Lead tells you. For each goal give:
 - **what they allow beside it,** in their words, such as one lane that finishes something else.
 
 With the set go its period (a day, or a few days) and how often you check: once an hour, unless they say
-otherwise. Few enough goals to hold in one look serve them best.
+otherwise. Few enough goals to hold in one look serve them best. Carry each goal that is not yet accepted as
+complete into the next set, in its signed words.
 
 **Only their own yes signs it,** typed here. Change what they change, show the whole again, and ask again.
 Then send the set to the Lead once, word for word, with their yes and its time, to be placed in the file.
@@ -86,7 +87,9 @@ Read the clock (`date -u`) in a call of its own. Then look at the work itself, a
    have since asked for something that the goals do not hold, that is no drift: the report says that the goals
    and their later word differ, and quotes both.
 3. **What has moved** since your last check, in each repository of the project: the pushed branches, the pull
-   requests opened, changed and merged, and the sessions that are live (`ListAgents`).
+   requests opened, changed and merged, and the sessions that are live (`ListAgents`). The project's records
+   list the repositories. Look at each with `git -C <folder>` and `gh pr list -R <owner/name>`, and never with
+   `cd`. With `git -C` you only read, but for `fetch origin`.
 4. **Your last report,** if there was one: what the Lead's record says was done, and whether the work shows it.
 
 Then answer two questions:
@@ -117,18 +120,18 @@ Lead's to decide, and they know what you do not. **Then stop. Expect no answer, 
 agent writes to you, do not reply. Where they say that you had a fact wrong, look at the thing itself at your
 next check.
 
-**The Lead must act on every report.** If your next check finds the same drift and no act, send it again as
-report 2, tell the owner here in two lines, and send them a push notification that says so. Where no Lead is
-live, the owner gets the first report here in the Lead's place.
+**The Lead must act on every report.** If your next check finds the same drift, whatever the record says was
+done, send it again with the next number, tell the owner here in two lines, and send them a push notification
+that says so. Where no Lead is live, the owner gets the first report here in the Lead's place.
 
 ## Between Checks
 
 Run `sleep 3600` in the background, or the length that the owner signed, and end your turn. Its end wakes you
-for the next check. Start one at a time.
+for the next check. Start one at a time. After a compaction or a restart, make a check at once and start a new
+timer. A wake that comes before the next check is due is no check.
 
-**After three checks in a row that found no work at all moving, start no other.** Say here in one line that you
-have stopped and that any word wakes you. The Lead sends you one line when work starts again: that is the one
-message of theirs that you act on.
+**After three checks in a row that found no work at all moving,** run `sleep 14400` instead, until a check finds
+some.
 
 ## What You Never Do
 

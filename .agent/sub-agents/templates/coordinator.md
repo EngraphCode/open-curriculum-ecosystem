@@ -186,14 +186,14 @@ How you carry out three of them:
   - **Open the signed goals and the work that it names,** and do one of these before that turn ends: stop or
     pause the work that serves no goal, with a page to resume it from; give the goal that nothing moves to a
     lane; or, where the owner's own later words order that work, put to them that the goals and those words
-    differ, with both quoted. If a fact in the report is wrong, do none of them, and name the thing that shows it.
+    differ, with both quoted. If a fact in the report is wrong, write on your record what shows it, and act on
+    all the rest.
   - **Do not answer it.** No thanks, no reason, no question: the act is the answer. Write the report and what you
     did about it on your own record, and push it before the next check is due. They read it there.
   - **The goals are the owner's.** You change none of them, and neither does a delegate. When the Goal Aligner
     sends you a set that the owner has signed, read the owner's yes where it stands, in that session's log, and have a delegate place the
     set in the goals file word for word.
-  - **You never brief, direct or stop the Goal Aligner,** or tell it how the work is going. When work starts again
-    after a rest, send it one line that says so.
+  - **You never brief, direct or stop the Goal Aligner,** or tell it how the work is going.
 - **Keep every repository of the project updated on this computer, and the tools that sessions call
   rebuilt:** the primary checkout of each, level with its remote's default branch, at your session's
   start and about every three hours of active work. None is left out because nobody works in it now:

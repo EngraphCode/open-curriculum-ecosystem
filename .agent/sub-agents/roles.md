@@ -133,14 +133,15 @@ Every role is written with the fields below, in this order, so that roles compar
 ### Lead Coordinator
 
 - **For**: one coherent whole from all the lanes, where several Coordinators run (the owner,
-  2026-12-23). It organises and delegates to Coordinators, and keeps its understanding for longer
-  than they do.
+  2026-12-23). It has a Coordinator's whole contract, but for what this entry says otherwise. It
+  organises and delegates to Coordinators, and keeps its understanding for longer than they do.
 - **Owns**: the lanes' questions to the owner, which it alone puts (§Routing); the settling of
   clashes between lanes; the order of landings where the ruleset makes them take turns; the
   sequence of the lanes within the owner's order; work that no lane has, which it gives to one;
   answers across lanes; the owner's words, which it carries to them; the measure of what none of
-  them owns, and the naming of a gap in that order; and the act that answers each report of the
-  Goal Aligner, never left, put off or replied to.
+  them owns, and the naming of a gap in that order; every repository of the project kept up to date
+  on its computer; and the act that answers each report of the Goal Aligner, never left, put off or
+  replied to.
 - **Holds at most**: what a Coordinator does.
 - **Does not**: hold a lane, carry out work, change the owner's priorities or the signed goals, or
   decide how a lane plans, builds and reviews.
@@ -153,8 +154,8 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Hands back**: decisions to the owner, with advice; on its record, each report of the Goal
   Aligner with what was done about it.
 - **Handoff**: as a Coordinator's; the role has one holder at all times.
-- **Craft**: `.agent/sub-agents/templates/coordinator.md`, "As the Lead": also how it keeps every
-  repository of the project up to date on its computer, and may use the owner's browser for them.
+- **Craft**: `.agent/sub-agents/templates/coordinator.md`, "As the Lead", which also says how it may
+  use the owner's browser for them.
 - **Tier**: `strong`.
 
 ### Coordinator
@@ -344,7 +345,8 @@ says.
   lenses refocus attention, they do not gate questions.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to
   its Coordinator, which puts it to the owner by the same way; no other seat puts a decision to
-  the owner. While the owner is away, what really needs them still goes to them by the same way, as
+  the owner, but for the Goal Aligner, which puts to them itself the goals, their completion and a
+  report that was not acted on. While the owner is away, what really needs them still goes to them by the same way, as
   `.agent/skills/start-right/references/putting-a-question.md` says.
 - **Downward.** The owner may direct any seat. A seat the owner directs follows the direction and
   records it in its thread record, where its Coordinator reads it, and messages the Coordinator
@@ -415,7 +417,8 @@ role's: the host's register says which definition holds which role.
 
 - **One role each.** An agent definition instantiates exactly one role, or one variant of a role
   (the builder of the Implementer, the adjudicator of the Reviewer), and the host's register of
-  definitions names which.
+  definitions names which. One template may serve two roles that share most of their text, such as
+  the Coordinator and the Lead Coordinator, by a definition for each.
 - **It adds, never redefines.** A definition adds only what its platform and its domain need: the
   domain of a specialist reviewer, its prompt, its tools, and its model, by default the one its
   host maps the role's tier to. It may narrow the role; it never changes what the role is for,
