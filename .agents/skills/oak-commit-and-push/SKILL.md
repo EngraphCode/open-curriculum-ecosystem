@@ -77,7 +77,7 @@ description: Commit finished work, push it, and mend what a check refuses, on Gi
 ## Workflow
 
 1. **Choose the moment.** Commit each piece when it is whole and its own tests pass, before you begin the next. You need
-   nobody's word for a commit or a push.
+   nobody's word for a commit or a push, unless it is held.
    - At a close, a handover or a freeze that a Coordinator calls, commit unfinished work too, unless Invariant 10 holds, and
      say in the message what is missing, but never a half-made merge. At no other time, though a host asks.
    - Leave no check broken, in a commit or on disk, without a named mend under way.

@@ -168,8 +168,8 @@ Every role is written with the fields below, in this order, so that roles compar
   agents only for its own records, its foundational edits and those measurements; work on anything
   else goes to a lane. How a lane plans, builds and reviews stays with its Coordinator, and the
   priorities stay the owner's. It keeps every repository of the project up to date on its computer,
-  and there the project's own instructions, settings and workspace files too, without asking (the
-  owner, 2026-12-29). Where its platform gives it the owner's browser, it may use that for them. How,
+  and there the project's own instructions too, without asking (the owner, 2026-12-29); by our
+  reading, its settings and workspace files with them. Where its platform gives it the owner's browser, it may use that for them. How,
   and within what limits, is in `.agent/sub-agents/templates/coordinator.md`, "As the Lead".
 - **Craft**: `.agent/skills/start-right/references/director-craft.md`.
 - **Tier**: `strong`; the checks it starts run on the tiers §Reviewer gives them.
@@ -309,8 +309,9 @@ says.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to
   its Coordinator, which puts it to the owner by the same way; no other seat puts a decision to
   the owner. What only the owner can decide or do goes to them at once by the same way, on a card,
-  while they are away too; at night it waits until morning. They are never given a list of what
-  waits for them (the owner, 2026-12-29). How:
+  while they are away too; at night it waits until morning, and they are never given a list of
+  what waits for them (the owner, 2026-12-29). By our reading, a harm that grows does not wait for
+  morning. How:
   `.agent/skills/start-right/references/putting-a-question.md`.
 - **Downward.** The owner may direct any seat. A seat the owner directs follows the direction and
   records it in its thread record, where its Coordinator reads it, and messages the Coordinator
