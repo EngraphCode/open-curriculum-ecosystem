@@ -283,8 +283,9 @@ the prose the entry says it that leads in to the list, or the first item where n
 
 `shapes/entry.ttl` asks of an entry its text, its field, whose field it is and its place, of a wait its two things and
 what it holds back, of a `plan:ToldNoWait` its two things, and of all four classes that their values are of the right
-kind. Whatever else is missing is let pass. Its cases show that each `plan:EntryKind` is taken as what an entry is read
-as, and is refused as what an order means.
+kind. Whatever else is missing is let pass. One passing case reads an entry as all 19 kinds, each a `plan:EntryKind`, so
+it fails if one of them is no longer declared. And 19 cases each show that one kind is refused where the meaning of an
+order belongs.
 
 **No field of a plan in Turtle holds a block of prose.** `plan:isProse` says in `planning.ttl` of each field whose value is a
 text whether it is prose. `ontology-prose` refuses a field of a plan, a part or a gain that does not say it, so a new one
