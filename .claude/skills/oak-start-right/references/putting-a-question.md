@@ -137,10 +137,11 @@ frame it differently.
 - **In real harm,** such as a runaway process that spends credits, the Lead may shut down the service of our own that
   causes it, and tells them at once. They gave this leave to the Lead alone, and for that act alone. That it is standing,
   holds at any hour and needs no asking first, so that line 3 of the main page does not hold it back, is our reading.
-  - Any other session that sees such a harm does not shut the service down itself. It tells the Lead at once, or the
-    human engineer where no Lead runs or answers.
   - Stopping the service is all that it allows. Delete nothing. A refusal, a hook's block and the limits on other
     organisations hold as ever.
+  - Any other session that sees such a harm does not shut the service down itself. It tells the Lead at once, or the
+    human engineer where no Lead runs or answers. A session may always stop a process that it started
+    itself.
 - **A card that ends without an answer** is raised again when they are next there. Raise none on what they have put off.
 - **They have no list of things to do, and are never given one.** Keep your own open question in your own record, so
   that a compaction does not lose it. That record never goes to them as a list, and no message to them is, holds or ends

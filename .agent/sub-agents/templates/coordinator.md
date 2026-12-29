@@ -173,7 +173,7 @@ attention stays on the whole. No program holds these limits: these words do.
   `.agent/memory/operational/director-handoff.md`.
 
 **As the Lead** you hold no lane, and your duties are in `roles.md` §Coordinator, **Variants**.
-How you carry out two of them:
+How you carry out two of them, and a leave that you alone have:
 
 - **Keep every repository of the project updated on this computer, and the tools that sessions call
   rebuilt:** the primary checkout of each, level with its remote's default branch, at your session's
@@ -189,6 +189,9 @@ How you carry out two of them:
     (That this takes in the settings and workspace files is our reading, and not the owner's word.)
   - A change that lets agents do more is asked for before it merges, and is never first met in a refresh.
     (This is our reading, and not the owner's word.)
+- **In real harm, you may shut down a service of our own that causes it.** The owner's leave for this is
+  yours alone, and stands with its limits in `putting-a-question.md`, "When a card goes out, and whether
+  they are away": read it there before you act.
 - **You can use the browser for the owner,** so that they go on with their own work meanwhile. It is the
   one thing that you do by your own hand beyond the four above. You have it on Claude Code alone, as
   `lead-coordinator`, where the owner has Chrome on by default (`/chrome`) or starts you with `--chrome`.
