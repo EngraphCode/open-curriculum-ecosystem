@@ -1,0 +1,185 @@
+/** Proves that a plan whose prose stands in entries is read as the same plan whole: its page, its marks and its answers. */
+
+import { loadFrontMatter } from '@oaknational/graph-ingest/front-matter';
+import { unwrap } from '@oaknational/result';
+import { describe, expect, it } from 'vitest';
+
+import { readOntology } from './build-graph.js';
+import { runPlansCommand } from './command.js';
+import { formsOf } from './forms.js';
+import { marksOf } from './marks.js';
+import { planWordsOf } from './plan-words.js';
+import { gitOver } from './test-helpers/git.js';
+import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
+import {
+  CRITERION,
+  DELIVERY_PLAN,
+  deliveryPlanText,
+  NOW,
+  ontologyFiles,
+  WORK_PLAN,
+} from './test-helpers/samples.js';
+import { treeOf } from './test-helpers/tree.js';
+import { pageAsRead, pageFromTurtle } from './turtle-page.js';
+import { PLAN, PLAN_BASE } from './vocabulary.js';
+
+const PROOF = '01900000-0000-7000-8000-000000000004';
+const PLANS = '/alpha/.agent/plans/tiers';
+
+/** The sample context, in which a proof says what it shows. */
+const context = {
+  ...ontologyFiles.context,
+  text: ontologyFiles.context.text.replace(
+    `"kind":{"@id":"${PLAN}proofKind"`,
+    `"shows":"${PLAN}shows","kind":{"@id":"${PLAN}proofKind"`,
+  ),
+};
+const ontology = unwrap(readOntology({ ...ontologyFiles, context }));
+const { page: terms } = planWordsOf(ontology);
+
+/** A work plan with these statements of its intent, of its criterion and of what its proof shows. */
+const planWith = (prose: string): string => `
+@prefix : <${PLAN_BASE}> .
+@prefix p: <${PLAN}> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+:${WORK_PLAN} a p:WorkPlan ;
+  p:title "Write the terms" ;
+  p:serves :${DELIVERY_PLAN} ;
+  p:hasCriterion :${CRITERION} ;
+  p:agreedAt "2026-01-01T09:00:00Z"^^xsd:dateTime ;
+  p:summary "They are written down." .
+:${CRITERION} p:hasProof :${PROOF} .
+:${PROOF} p:proofKind p:test .
+${prose}
+`;
+
+const WHOLE = planWith(String.raw`
+:${WORK_PLAN} p:intent "They agree:\n\n- one *list*,\n- after the meeting.\n" .
+:${CRITERION} p:text "The terms load. All of them." .
+:${PROOF} p:shows "A test is green, and stays so." .
+`);
+
+const IN_ENTRIES = planWith(String.raw`
+:i3 a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 3 ;
+  p:layoutBefore "\n- " ; p:text "after the meeting." ; p:layoutAfter "\n" ;
+  p:readAs p:asWait ; p:tellsWait :wait .
+:i1 a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 1 ; p:text "They agree:" .
+:i2 a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 2 ;
+  p:layoutBefore "\n\n- " ; p:text "one *list*," .
+:c1 a p:Entry ; p:entryOf :${CRITERION} ; p:ofField p:text ; p:place 1 ; p:text "The terms load." .
+:c2 a p:Entry ; p:entryOf :${CRITERION} ; p:ofField p:text ; p:place 2 ;
+  p:layoutBefore " " ; p:text "All of them." .
+:s1 a p:Entry ; p:entryOf :${PROOF} ; p:ofField p:shows ; p:place 1 ; p:text "A test is green," .
+:s2 a p:Entry ; p:entryOf :${PROOF} ; p:ofField p:shows ; p:place 2 ;
+  p:layoutBefore " " ; p:text "and stays so." .
+:wait a p:ToldWait ; p:firstThing :meeting ; p:thenThing :${WORK_PLAN} ; p:holdsBack true .
+:order a p:ListOrder ; p:orderIn :${WORK_PLAN} ; p:orderOf p:hasCriterion ; p:inOrder false .
+`);
+
+const fileOf = (text: string) => ({ path: 'work-plan.ttl', text });
+
+const read = async (text: string) =>
+  unwrap(await pageAsRead(fileOf(text), terms, '/alpha/work-plan.ttl'));
+
+/** The marks of a plan, of its parts and of its agreement. */
+const marks = async (text: string) => {
+  const page = await read(text);
+  const files = [
+    { repository: 'alpha', path: 'delivery-plan.md', text: deliveryPlanText },
+    { repository: 'alpha', path: 'work-plan', text: page?.text ?? '' },
+  ];
+  return marksOf(unwrap(await loadFrontMatter(files, formsOf(ontology))), ontology.markTerms);
+};
+
+const answers = async (text: string) =>
+  runPlansCommand({
+    argv: ['--root', `alpha=${PLANS}`],
+    cwd: '/repo',
+    mint: { now: Date.parse(NOW), digits: (count) => '0'.repeat(count) },
+    ...over({
+      ...ontologyTree,
+      [`/repo/${ONTOLOGY}/${context.path}`]: context.text,
+      '/alpha/.agent/plans/repositories.json': JSON.stringify({
+        read_with: ['alpha'],
+        left_to_another_check: [],
+        not_real: [],
+      }),
+      [`${PLANS}/delivery-plan.md`]: deliveryPlanText,
+      [`${PLANS}/work-plan.ttl`]: text,
+    }),
+  });
+
+const over = (files: Readonly<Record<string, string>>) => ({
+  fileSystem: { ...treeOf(files), writeFile: async () => undefined },
+  runGit: gitOver({ tops: ['/alpha/'], files }),
+});
+
+describe('a plan whose prose stands in entries', () => {
+  it('has the page of the same plan whole, today and as main held it', async () => {
+    const whole = await read(WHOLE);
+
+    expect(whole?.text).toContain('- one *list*,\n- after the meeting.\n');
+    expect((await read(IN_ENTRIES))?.text).toBe(whole?.text);
+    expect(unwrap(pageFromTurtle(fileOf(IN_ENTRIES), terms, 'work-plan.ttl'))?.text).toBe(
+      whole?.text,
+    );
+  });
+
+  it('has the marks of the same plan whole, those of its criterion and its proof among them', async () => {
+    const inEntries = await marks(IN_ENTRIES);
+
+    expect(inEntries).toStrictEqual(await marks(WHOLE));
+    expect([...inEntries.keys()]).toStrictEqual(
+      expect.arrayContaining([WORK_PLAN, CRITERION, PROOF].map((id) => PLAN_BASE + id)),
+    );
+  });
+
+  it('gives the answers of the same plan whole', async () => {
+    const inEntries = await answers(IN_ENTRIES);
+
+    expect(inEntries).toMatchObject({ exitCode: 0, errors: [] });
+    expect(inEntries).toStrictEqual(await answers(WHOLE));
+  });
+
+  it.each([
+    ['its intent', 'one *list*', 'one *lisp*', WORK_PLAN],
+    ['its criterion', 'All of them.', 'All of then.', CRITERION],
+    ['its proof', 'stays so.', 'stays do.', PROOF],
+  ])('has another mark where one letter of %s is another', async (_, from, to, id) => {
+    const before = await marks(IN_ENTRIES);
+    const after = await marks(IN_ENTRIES.replace(from, to));
+
+    expect(after.get(PLAN_BASE + id)?.text).not.toBe(before.get(PLAN_BASE + id)?.text);
+    expect(after.get(PLAN_BASE + WORK_PLAN)?.agreement).not.toBe(
+      before.get(PLAN_BASE + WORK_PLAN)?.agreement,
+    );
+  });
+
+  it.each([
+    ['what an entry is read as', 'p:asWait', 'p:asStep'],
+    ['a wait', 'p:holdsBack true', 'p:holdsBack false'],
+    ['the order of a list', 'p:inOrder false', 'p:inOrder true'],
+  ])('keeps its marks where %s is another', async (_, from, to) => {
+    expect(await marks(IN_ENTRIES.replace(from, to))).toStrictEqual(await marks(IN_ENTRIES));
+  });
+
+  it('comes with what is said of its entries, its waits and its lists, and whole with nothing', async () => {
+    const { setAside = [] } = (await read(IN_ENTRIES)) ?? {};
+
+    expect(new Set(setAside.map(({ subject }) => subject.value))).toStrictEqual(
+      new Set(
+        ['i1', 'i2', 'i3', 'c1', 'c2', 's1', 's2', 'wait', 'order'].map((id) => PLAN_BASE + id),
+      ),
+    );
+    expect(setAside.map(({ object }) => object.value)).toContain(`${PLAN}asWait`);
+    expect((await read(WHOLE))?.setAside).toStrictEqual([]);
+  });
+
+  it('is refused by its file where a field stands both whole and in entries', async () => {
+    const text = `${IN_ENTRIES} :${WORK_PLAN} p:intent "They agree." .`;
+    const { exitCode, errors } = await answers(text);
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^bad-plan: .*work-plan\.ttl: .*both whole and in entries/u);
+  });
+});

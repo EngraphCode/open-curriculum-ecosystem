@@ -19,6 +19,7 @@ import type { PageTerms } from './page-terms.js';
 import { readTurtle } from './read-turtle.js';
 import { misreadIn } from './turtle-as-read.js';
 import { bodyOf, SUMMARY } from './turtle-body.js';
+import { joinEntries } from './turtle-entries.js';
 import { fieldsIn, LEFT_EMPTY, leaveEmpty, refuseUnplaced, type Walk } from './turtle-fields.js';
 import { isUntyped, levelsIn, plansIn, saidIn } from './turtle-subjects.js';
 import { PLAN } from './vocabulary.js';
@@ -35,9 +36,13 @@ export const isTurtle = (file: string): boolean => TURTLE.test(file);
  */
 export const speaksOfPlans = (text: string): boolean => text.includes(PLAN);
 
-/** The text of a page, and the statements that it is made from. */
-interface Page {
-  readonly text: string;
+/** The page of a plan, with what the file says of the plan's entries, which no page has. */
+interface PlanPage extends TextFile {
+  readonly setAside: readonly Quad[];
+}
+
+/** The text of a page, the statements that it is made from, and those that are set aside. */
+interface Page extends Pick<PlanPage, 'text' | 'setAside'> {
   readonly quads: readonly Quad[];
 }
 
@@ -90,12 +95,16 @@ function pageIn(
   terms: PageTerms,
   place: string,
 ): Result<Page | undefined, CouldNotRunError> {
-  const quads = readTurtle([{ path: place, text }]);
-  if (!quads.ok) {
-    return quads;
+  const parsed = readTurtle([{ path: place, text }]);
+  if (!parsed.ok) {
+    return parsed;
   }
-  const said = saidIn(quads.value);
-  const plans = plansIn(quads.value, terms);
+  const { quads, setAside, faults } = joinEntries(parsed.value);
+  if (faults.length > 0) {
+    return refused(place, faults);
+  }
+  const said = saidIn(quads);
+  const plans = plansIn(quads, terms);
   const [plan, ...more] = plans;
   if (plan === undefined) {
     return isUntyped(said, terms)
@@ -113,7 +122,7 @@ function pageIn(
   const walk: Walk = { terms, words, said, placed: new Set(), passedOn: [], faults: [] };
   const page = pageOf(plan, walk);
   return walk.faults.length === 0
-    ? ok({ text: page, quads: quads.value })
+    ? ok({ text: page, quads, setAside })
     : refused(place, walk.faults);
 }
 
@@ -127,8 +136,11 @@ export function pageFromTurtle(
   file: TextFile,
   terms: PageTerms,
   place: string,
-): Result<TextFile | undefined, CouldNotRunError> {
-  return map(pageIn(file, terms, place), (page) => page && { path: file.path, text: page.text });
+): Result<PlanPage | undefined, CouldNotRunError> {
+  return map(
+    pageIn(file, terms, place),
+    (page) => page && { path: file.path, text: page.text, setAside: page.setAside },
+  );
 }
 
 /** Make the page as {@link pageFromTurtle} does, and refuse one that the loader would read as something else. */
@@ -136,7 +148,7 @@ export async function pageAsRead(
   file: TextFile,
   terms: PageTerms,
   place: string,
-): Promise<Result<TextFile | undefined, CouldNotRunError>> {
+): Promise<Result<PlanPage | undefined, CouldNotRunError>> {
   const page = pageIn(file, terms, place);
   if (!page.ok) {
     return page;
@@ -144,7 +156,7 @@ export async function pageAsRead(
   if (page.value === undefined) {
     return ok(undefined);
   }
-  const { text, quads } = page.value;
+  const { text, quads, setAside } = page.value;
   const misread = await misreadIn(text, quads, terms);
-  return misread.length === 0 ? ok({ path: file.path, text }) : refused(place, misread);
+  return misread.length === 0 ? ok({ path: file.path, text, setAside }) : refused(place, misread);
 }
