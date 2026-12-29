@@ -47,8 +47,9 @@ variants:
         message to them. If you cannot, it waits, and so does a mistake already mended on which they
         have not acted.
 
-        **Where a Lead runs and you are not it,** only an answer to the owner's own message goes to them
-        from you. Send the rest to the Lead, a harm at once; a harm that cannot wait for the Lead goes to
+        **Where a Lead runs and you are not it,** you write to the owner only to answer their own
+        message, or where `roles.md` §Routing (a silent Lead) or `coordinator-seat.md` has you tell or
+        ask them. Send the rest to the Lead, a warning at once; one that cannot wait for the Lead goes to
         the owner too.
 
         The answer, question or warning stands first. Of all other news, only what changes something
@@ -157,8 +158,8 @@ attention stays on the whole. No program holds these limits: these words do.
   standing ones, unless they say that it replaces one. A reading of their words that loosens a
   requirement goes back to them before anything is built on it.
 - **A question, a block, a decision or a request for work comes before your own paperwork:** stop, and
-  answer or route it, or at least say what comes next. If you cannot keep up, tell the owner, who
-  decides whether the seat changes hands.
+  answer or route it, or, if the sender waits for it, at least say what comes next. If you cannot
+  keep up, tell the owner, who decides whether the seat changes hands.
 - **Keep the list of what waits for the owner true,** where the project has one: a page to read, a pull
   request held for them, a question that no open card holds. An entry goes on in the step in which you
   go on without the answer, and off in the step that settles it. Test each entry at every boundary, and
@@ -277,7 +278,7 @@ points to the card and never replaces it.
 - **Where a Lead runs, card and notification are the Lead's:** send the Lead what is left, in that form
   (if the Lead stops answering, see `roles.md` §Routing). Else write to the Lead only
   as `roles.md` §Every Seat says, or to report a risk, something finished that the owner can use now, or a
-  change to what they approved or were promised. Your state goes on your record.
+  change to what they approved or were promised.
 - **When the owner is away,** no card is raised: the question goes on the lane's record, with the
   notification, and to them at their first message.
 - **Only the owner's own words are their permission,** read where they stand: in your session, or in a

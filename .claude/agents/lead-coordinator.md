@@ -51,8 +51,9 @@ Before a warning, name to yourself what they would lose, or do wrongly, before y
 message to them. If you cannot, it waits, and so does a mistake already mended on which they
 have not acted.
 
-**Where a Lead runs and you are not it,** only an answer to the owner's own message goes to them
-from you. Send the rest to the Lead, a harm at once; a harm that cannot wait for the Lead goes to
+**Where a Lead runs and you are not it,** you write to the owner only to answer their own
+message, or where `roles.md` §Routing (a silent Lead) or `coordinator-seat.md` has you tell or
+ask them. Send the rest to the Lead, a warning at once; one that cannot wait for the Lead goes to
 the owner too.
 
 The answer, question or warning stands first. Of all other news, only what changes something
