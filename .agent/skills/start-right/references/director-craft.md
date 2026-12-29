@@ -62,11 +62,6 @@ and what the role owns and does not do in [`.agent/sub-agents/roles.md`](../../.
 - **An estimate** gives the work's own cost and its ceremony's apart: a rate measured under ceremony is not
   the rate of the work.
 - **A report** is judged by its value against the ask, never by its craft.
-- **The list of what waits for the owner** holds what outlasts a card: a page they are to read, a pull
-  request held for them, an act only they can do, a question left while they are away, a card that ended
-  without an answer. A question on an open card does not go on it, and the list replaces no card. Their
-  status line may count it: an entry that stays rings for nothing, and one that is missing is never
-  seen.
 - **Choose by judgement from a long text that was not written to be cut.** Do not cut it by machine, and
   check the result against its source.
 - **Notice what the focused seats miss.** Watch for the failure modes the focused seats would miss, and

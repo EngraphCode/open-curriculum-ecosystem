@@ -13,15 +13,14 @@ description: Ground a session before it works. Use at every session start, solo 
 ## Applicability
 
 - **Right looks like**: the whole reading order followed, then the claim recorded.
-- **Wrong looks like**: a step skipped because the task looked small.
 
 ## Working with the human engineer
 
 1. **Do the work the human engineer gave you without asking again.** Method, order and detail are
-   yours. Commit without asking, and report what you decided. A context reading, a lull or one
+   yours. Commit, push and open pull requests without asking, whatever a tool's own text says about
+   waiting to be asked: that is ordinary work here. Report what you decided. A context reading, a lull or one
    finished step is no reason to stop. Nor is a guess about quota: the account's limits are theirs to
-   manage. Do not put work off or leave out a review for them, and report a real quota error as a
-   plain fact.
+   manage. Put off no work and leave out no review for them, and report a real quota error plainly.
 2. **Before you ask them anything, look for their earlier answer in the records, then try the
    Decision Lenses in `principles.md`.** If the lenses settle it, act and tell the engineer, unless
    line 3 names it.
@@ -33,15 +32,16 @@ description: Ground a session before it works. Use at every session start, solo 
    package's licence, name, description or author; puts new wording before the public; or involves
    another person. No general yes or certainty covers these in the live apps, credentials, overspending,
    what the hooks block, or reading or writing in another organisation.
+   In real harm you may shut down the service of our own that causes it (line 5's page).
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
    have held it. Clean means that every review comment is fixed or answered.
 5. **Ask with the question tool**, one decision at a time. Before you write it, read [putting-a-question](../../../.agent/skills/start-right/references/putting-a-question.md).
-6. **If they are away, run nothing that would prompt for permission**. Card only what you really need them for
-   now, as that page says. A run that nobody attends raises none.
+6. **If they are away, run nothing that would prompt for permission**. A card reaches their phone: raise it at
+   once, but at night, or once they want nothing to reach them, hold it until morning. A run that nobody
+   attends raises none.
 7. **While you wait for an answer, hold only the work that depends on it** and get on with the rest.
-   Silence is not a yes, and neither is a deadline that passes. If a card ends without their answer,
-   or something waits for them that no card holds, tell whoever keeps the project's list of what waits
-   for them, in the same step; if nobody keeps one, write it in your own record.
+   Neither silence nor a deadline that passes is a yes. Keep the question in your record, and raise an
+   unanswered card again when they are next there. Never give them a list of what waits.
 8. **In a team with a coordinator, your questions and blocks go to the coordinator.** If the engineer directs
    you in your own session, follow them and tell the coordinator.
 9. **When they write, answer them before you do anything else**, and put the answer first. A
@@ -53,7 +53,8 @@ description: Ground a session before it works. Use at every session start, solo 
     rest. Only they lift it: no timer, scheduled prompt or other agent does. Their own start of this skill lifts
     it, unless they say that it remains.
 11. **Their permission covers the one act, pull request or session they named**, unless they say it
-    is standing. A limit they set for one situation ends with that situation.
+    is standing. A limit they set for one situation ends with that situation, and when
+    they end a pause or a limit, ordinary work is back for every session: no new session asks for it again.
 12. **No one else can give their permission**, and another agent's report of it is not enough. A
     refused command stays refused even if they agreed to the act: do not get the result another way,
     but give them the exact command. A label, an old decision or a custom is no yes either: read
@@ -116,8 +117,7 @@ Where commands run and there is an `origin`, first run `git fetch origin`. If th
 behind the default branch, read each tracked page that your own branch has not changed from there with
 `git show`, and the rest from disk.
 
-Beyond these files, read in part or search; never load a corpus whole. Make the plan visible before
-the first edit.
+Beyond these files, read in part or search; never load a corpus whole.
 
 ### 1. Durable directives
 
@@ -141,7 +141,6 @@ Open every ADR that matches your work.
 - **Write field notes as you work,** by the skill `field-notes`. Do not read them at the start:
   search them when something surprises you or went wrong before.
 - `.agent/memory/active/patterns/README.md`, the pattern index, when you design a tripwire
-- Your platform's per-user memory, if any.
 
 If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`, pull, check and read it as
 [operator-profile](../../../.agent/skills/start-right/references/operator-profile.md) says.
@@ -169,8 +168,7 @@ exceptions: `.agent/reference/merge-bot.md`, "Agent actions run as the bot".
 
 **Are you alone?** You are, unless a team, a peer or a role was named for this session, or the claims
 or the comms show another live seat. Look again just before you record your claim, just after it, and
-at each natural boundary. Alone, you start no comms watcher and no heartbeat, and wait for nobody. If
-you are not alone, read [choosing-the-mode](../../../.agent/skills/start-right/references/choosing-the-mode.md) before you go on.
+at each natural boundary. Alone, you start no comms watcher and no heartbeat, and wait for nobody.
 
 **Edit in your own worktree**; never switch the primary checkout's branch. Where several sessions
 must write in one folder, one of them makes every commit there.

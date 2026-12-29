@@ -67,8 +67,8 @@ your message and your record, and notify if you can.
   go on one card after another.
 - **Name once what only they can give**, and set no watch that only their act can end. Settle every other condition
   meanwhile.
-- **When a wait becomes theirs** (a review, their word for a merge, their yes to a plan or a design) and they are here,
-  put it on a card in that same turn, even when it holds up nothing, and again in any later turn that would only say
+- **When a wait becomes theirs** (a review, their word for a merge, their yes to a plan or a design), put it on a card
+  in that same turn, even when it holds up nothing, and while they are here again in any later turn that would only say
   that you stand by.
 
 ## When they have already decided
@@ -106,7 +106,7 @@ protection that they ratified could be broken by an order that did not have it i
 Talk in prose: the analysis, your leaning, your real doubts. Offer no list, and leave them room to
 frame it differently.
 
-## Whether they are away, and what you leave for them
+## When a card goes out, and whether they are away
 
 - **Their own word decides, then what `pnpm --silent agent-tools:presence` prints: `here` or `away`.**
   Run it at that moment, and read the word, not the exit code: only `here` means here. If it prints `unknown` or
@@ -119,13 +119,22 @@ frame it differently.
 - **Send a notification when something truly waits for them and when a long task has ended;** in doubt too, but never while
   they are asleep, save for a harm that grows: one was held back, and the work waited for nobody.
 - **Say beforehand what you are about to do** where it destroys, publishes or reaches somebody else.
-- **While they are away, card only what you really need them for now:** other work waits on it, or something is lost
-  by waiting. The rest goes on the list of what waits, and on a card when they are back. A card holds your session:
-  first hand on what others need from you, then raise it, once, with the question in your record: unanswered, it goes
-  on the list. If they are asleep, or said that nothing is to reach them, only a harm that grows does, by card or
-  notification. Take them as asleep at night by their clock, unless they have just written. Raise none on what they
-  have put off.
+- **An unknown goes through the decision lenses at once.** What does not survive them, you decide or do. What survives,
+  or is blocked on something that only they can do, goes on a card at once, through the Lead where one runs. It waits
+  for no list and for no return: a card reaches their phone, so this holds while they are away too.
+- **A card holds your session's turn:** first hand on what others need from you, then raise it.
+- **At night, or once they said that nothing is to reach them, hold the card until morning,** or until the time that
+  they named, also when work is blocked on it. Only a harm that grows reaches them then, by card or notification. Take
+  them as asleep at night by their clock, unless they have just written.
+- **In real harm,** such as a runaway process that spends credits, you may shut down the service of our own that causes
+  it, at any hour and without asking first. Tell them at once. This is their standing leave for that act alone,
+  and line 3 of the main page does not hold it back.
+- **A card that ends without an answer** is raised again when they are next there. Raise none on what they have put off.
+- **They have no list of things to do, and are never given one.** Keep your own open question in your own record, so
+  that a compaction does not lose it. That record never goes to them as a list, and no message to them ends in a list of
+  things to do.
 - **A run that nobody attends** (scheduled or unattended, not one where they are only away) raises no card: write the
-  question in your record, put it on the list, and notify if you can and they are not asleep.
+  question in your record, and notify if you can and they are not asleep. The next attended session, or the Lead,
+  raises the card.
 - **Say with the question, on a card or in your record, its facts, the answer that you propose and what may run out
   meanwhile**, and what you then do first. In public, say only that a question is open.

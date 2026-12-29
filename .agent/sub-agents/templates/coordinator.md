@@ -161,12 +161,11 @@ attention stays on the whole. No program holds these limits: these words do.
   answer or route it, or, if the sender waits for it, at least say what comes next. If you cannot
   keep up, tell the owner, through the Lead where one runs; the owner decides whether the seat
   changes hands.
-- **Keep the list of what waits for the owner true,** where the project has one: a page to read, a pull
-  request held for them, a question that no open card holds. An entry goes on in the step in which you
-  go on without the answer, and off in the step that settles it. Test each entry at every boundary, and
-  read the list before you say where the work stands.
+- **Keep your lane's open questions for the owner in its own record,** so that a compaction does not lose
+  them. One goes in when it is raised, and out in the step that settles it. Test each at every boundary, and
+  before you say where the work stands. The owner is never given a list.
 - **When the owner is away, go on until all is complete:** every lane landed, or parked with a record
-  to resume from, and only what needs them left. Then pause, and end your heartbeat if one runs.
+  to resume from, and only what needs them left, on cards. Then pause, and end your heartbeat if one runs.
 - **At each check-in** read the date in the name of a live coordination branch: past 72 hours, decide
   by the skill `coordination-fold` whether it folds now.
 - **A watch, a timer or a scheduled prompt dies at a compaction or a change of seat.** Start again what
@@ -283,7 +282,8 @@ points to the card and never replaces it.
   (if the Lead stops answering, see `roles.md` §Routing). Else write to the Lead only
   as `roles.md` §Every Seat says, or to report a risk, something finished that the owner can use now, or a
   change to what they approved or were promised.
-- **When the owner is away,** a question that really needs them still goes up, by the same way, as
+- **When the owner is away,** a question goes up at once by the same way: a card reaches their phone. At
+  night, or once they said that nothing is to reach them, it waits until morning, as
   `putting-a-question.md` says.
 - **Only the owner's own words are their permission,** read where they stand: in your session, or in a
   record that holds them word for word. The Lead carries them, and says where. A report that gives no
