@@ -19,12 +19,20 @@ const TOLD = [
 export const TOLD_TYPES: readonly string[] = TOLD.map(({ type }) => type);
 
 /**
- * Name each wait, and each thing that does not wait, that no entry tells as what it is.
+ * Name each wait, and each thing that does not wait, that no entry tells as what it is, and each
+ * thing that is said to be both.
  *
  * @param ofEntries - all that the file says of its entries
  */
 export function refuseUntold(said: Said, ofEntries: readonly Quad[], faults: string[]): void {
   const subjects = [...said.values()];
+  for (const [first] of subjects.filter((own) => TOLD_TYPES.every((type) => isA(own, type)))) {
+    if (first !== undefined) {
+      faults.push(
+        `What an entry tells, ${shown(first.subject)}, is both a \`ToldWait\` and a \`ToldNoWait\`. Keep the one that the text says, and name it by \`tellsWait\` or \`tellsNoWait\` to match. Where the text says both, give each an address of its own.`,
+      );
+    }
+  }
   for (const { type, by, name } of TOLD) {
     const told = new Set(
       ofEntries

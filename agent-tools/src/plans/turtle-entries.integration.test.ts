@@ -110,12 +110,12 @@ rule:entry-whole a sh:NodeShape ;
 `,
 );
 
-/** A query that finds each wait that an entry tells. */
-const EACH_WAIT = `
+/** A query that finds each thing of this class. */
+const each = (type: string): string => `
 PREFIX plan: <${PLAN}>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
-SELECT ?subject (sh:Violation AS ?severity) ("it is a wait" AS ?message)
-WHERE { ?subject a plan:ToldWait }
+SELECT ?subject (sh:Violation AS ?severity) ("it is a ${type}" AS ?message)
+WHERE { ?subject a plan:${type} }
 `;
 
 const answers = async (text: string, more: Readonly<Record<string, string>> = {}) =>
@@ -254,14 +254,17 @@ describe('a plan whose prose stands in entries', () => {
     expect(output.join('\n')).toContain(`work-plan.ttl) at ${id}: entry-whole: `);
   });
 
-  it('has what does not wait in the graph, where a query for waits does not find it', async () => {
+  it.each([
+    ['its wait', 'ToldWait', 'wait'],
+    ['what does not wait', 'ToldNoWait', 'noWait'],
+  ])('has %s in the graph, where a query for a %s finds it alone', async (_, type, id) => {
     const { output } = await answers(IN_ENTRIES, {
-      [`/repo/${ONTOLOGY}/queries/rules/agreed-later.rq`]: EACH_WAIT,
+      [`/repo/${ONTOLOGY}/queries/rules/agreed-later.rq`]: each(type),
     });
-    const found = output.filter((line) => line.includes('it is a wait'));
+    const found = output.filter((line) => line.includes(`it is a ${type}`));
 
     expect(found).toHaveLength(1);
-    expect(found[0]).toContain(' at wait: ');
+    expect(found[0]).toContain(` at ${id}: `);
   });
 
   it('is refused by its file where an entry with no address has a field that is misspelt', async () => {

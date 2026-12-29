@@ -186,6 +186,11 @@ describe('the entries of a plan are refused, by what is wrong and what to do', (
       `${entry('a', '1', '; p:tellsWait :n')} :n a p:ToldNoWait .`,
       'Name it by `tellsNoWait`',
     ],
+    [
+      'one thing that is both a wait and what does not wait',
+      `${entry('a', '1', '; p:tellsWait :w ; p:tellsNoWait :w')} :w a p:ToldWait, p:ToldNoWait .`,
+      'is both a `ToldWait` and a `ToldNoWait`',
+    ],
   ])('with %s', (_, turtle, words) => {
     expect(faultsWith(turtle)).toContain(words);
   });

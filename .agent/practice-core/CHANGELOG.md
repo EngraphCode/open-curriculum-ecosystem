@@ -4,6 +4,16 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-29 — the Goal Aligner also asks whether the work progresses
+
+- **The change.** The Goal Aligner answers two questions for each signed goal at each check: is the work
+  aligned with it, and has the work progressed towards it since the last check? Anything but a clear yes to
+  both goes to the Lead as a report. A yes to the second names a step that was not done then and is done now.
+- **Why.** The owner asked for it. Work can be aligned all day and finish nothing, and the first form of the
+  role would have said nothing about that.
+- **What a receiving repo does.** It has each goal signed with its steps, small enough that one is done between
+  one check and the next, and tells its Lead that more work which ends no step is no answer to a report.
+
 ## [open-curriculum-ecosystem] 2026-12-29 — the Goal Aligner is a role, and so is the Lead Coordinator
 
 - **The change.** `roles.md` has two new entries, and PDR-144 names them. The Goal Aligner keeps the goals

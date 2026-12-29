@@ -274,12 +274,17 @@ by `plan:firstThing` and `plan:thenThing`: in the one `thenThing` waits for `fir
 is true on an entry that speaks of an order which nobody has decided yet, and is left out of every other.
 
 Each of the two things is the address of a thing, which may be the plan itself, or a `plan:WaitEnd` where it is no id.
+None is left out: where the plan does not say, a thing is `plan:unnamed` or `plan:cannotTell`, and what is held back
+`plan:cannotTell`.
+
 `plan:orderMeans` and `plan:inOrder` say what the order of a list means, and whether its items stand in it. Of a list in
 the prose the entry says it that leads in to the list, or the first item where nothing does. Of a list of parts a
 `plan:ListOrder` says it.
 
-`shapes/entry.ttl` asks of an entry its text, its field, whose field it is and its place, and of all four classes
-that their values are of the right kind. Whatever else is missing is let pass.
+`shapes/entry.ttl` asks of an entry its text, its field, whose field it is and its place, of a wait its two things and
+what it holds back, of a `plan:ToldNoWait` its two things, and of all four classes that their values are of the right
+kind. Whatever else is missing is let pass. Its cases show that each `plan:EntryKind` is taken as what an entry is read
+as, and is refused as what an order means.
 
 **No field of a plan in Turtle holds a block of prose.** `plan:isProse` says in `planning.ttl` of each field whose value is a
 text whether it is prose. `ontology-prose` refuses a field of a plan, a part or a gain that does not say it, so a new one
