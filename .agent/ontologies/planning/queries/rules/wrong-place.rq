@@ -8,7 +8,8 @@ WHERE {
     plan:filePath ?path .
   ?level plan:filePattern ?pattern .
   FILTER(!REGEX(?path, ?pattern))
-  BIND(REPLACE(REPLACE(REPLACE(?pattern, "^\\^|\\$$", ""), "\\[\\^/\\][+]", "<name>"), "\\[[.]\\]", ".") AS ?form)
+  # The two endings are told as two forms of one path.
+  BIND(REPLACE(REPLACE(REPLACE(REPLACE(?pattern, "^\\^|\\$$", ""), "\\[\\^/\\][+]", "<name>"), "\\[[.]\\]", "."), "[(]md[|]ttl[)]", "md` or `.ttl") AS ?form)
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("The file is at `", ?path, "`. In the folder of plans, a plan of its level lies at `", ?form, "`. Move the file, or mend its `type`.") AS ?message)
 }

@@ -34,12 +34,14 @@ file, or one that is not there and that no plan writes; and the upkeep that goes
 ended, without an agreement of its own, with what it restores: small bug fixes, answers to critical
 advisories, small maintenance, also where it was stopped, and maintenance of a criterion, with
 whether the agreement to the strategic plan above covers it. That list is printed under errors too.
-A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .md. A
-README.md that is no plan is passed over, and so is a .DS_Store. Any other file in a root is
-refused, and so is any \`type\` there that is no level of plan. A Markdown file elsewhere in the same
-checkout is a plan too where its \`type\` is a level of plan. One with a field that only a plan has,
-and with no type that is known, is refused. So is a front matter with something before it, outside a
-code fence, that gives a level of plan, and a symbolic link that could lead to a plan.
+A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .md,
+or in .ttl where it is Turtle. A plan stands in one form, a page or Turtle: both together are refused
+as duplicate-id. A README.md that is no plan is passed over, and so is a .DS_Store. Any other file in a
+root is refused, and so is any \`type\` there that is no level of plan. A Markdown or Turtle file
+elsewhere in the same checkout is a plan too where its \`type\` is a level of plan. One with a field
+that only a plan has, and with no type that is known, is refused. So is a front matter with something
+before it, outside a code fence, that gives a level of plan, and a symbolic link that could lead to a
+plan.
 Each repository says in .agent/plans/repositories.json which repositories its plans are read with,
 which folders are left to another check, and which hold plans that are not real, such as templates.
 The print names each of those folders, with how many plans it holds. It may also name the register

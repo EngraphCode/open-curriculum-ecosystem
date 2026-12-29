@@ -21,7 +21,13 @@ export interface Past {
 
 /** How alike two files have to be for one to be the other, moved, however many files there are. */
 const DIFF = ['diff', '--name-status', '-z', '--find-renames=90%', '-l0'] as const;
-const MARKDOWN = [':(icase)*.md', ':(icase)*.markdown', ':(icase)*.mdx'] as const;
+/** The files that may hold a plan, by their endings: the pages, and Turtle. */
+const MAY_HOLD_PLANS = [
+  ':(icase)*.md',
+  ':(icase)*.markdown',
+  ':(icase)*.mdx',
+  ':(icase)*.ttl',
+] as const;
 
 /** The files of a commit, from lines of `<mode> <type> <id>`, a tab and the path. A link holds no plan itself. */
 const filesIn = (printed: string): Past['files'] =>
@@ -56,7 +62,7 @@ export function pastOf(compared: Compared, commit: string): Result<Past, CouldNo
   if (!listed.ok) {
     return gitFails(compared, `which files main had at ${commit}`, listed.error);
   }
-  const differs = runGit([...DIFF, commit, '--', ...MARKDOWN], top);
+  const differs = runGit([...DIFF, commit, '--', ...MAY_HOLD_PLANS], top);
   return differs.ok
     ? ok({ compared, commit, files: filesIn(listed.value), moved: movesIn(differs.value) })
     : gitFails(compared, `what changed since ${commit}`, differs.error);
