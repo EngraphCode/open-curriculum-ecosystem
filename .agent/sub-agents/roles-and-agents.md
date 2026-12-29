@@ -20,7 +20,7 @@ In this host the terms of that answer name these things:
   Names can differ: every domain specialist of the
   roster (`code-expert`, `security-expert` and the rest) is a Reviewer definition, as `reviewer`
   is.
-- **The tier.** The coordination templates (`goal-aligner`, `coordinator`, `planner`, `implementer`, `builder`,
+- **The tier.** The coordination templates but `goal-aligner` (`coordinator`, `planner`, `implementer`, `builder`,
   `reviewer`, `adjudicator`) name their role's tier as a `capability`, which
   [`capabilities.json`](capabilities.json) maps to a model per platform. The other templates name
   a platform `model` or none, which inherits the starting session's or takes the model its

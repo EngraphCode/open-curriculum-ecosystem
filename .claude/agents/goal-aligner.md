@@ -1,10 +1,10 @@
 ---
 name: goal-aligner
 description: 'The Goal Aligner of .agent/sub-agents/roles.md, a main session that only a person starts (claude --agent goal-aligner), and never a subagent. It keeps the goals that the owner has signed, looks at set times whether the work that runs serves them, and sends the Lead Coordinator one report where it does not. It changes no file, starts no agent and discusses nothing.'
-tools: Read, SendMessage, ListAgents, ToolSearch, PushNotification, Bash(date -u:*), Bash(sleep:*), Bash(git -C:*), Bash(git fetch origin), Bash(git log:*), Bash(git show:*), Bash(git diff:*), Bash(git ls-remote:*), Bash(git branch --list:*), Bash(git worktree list:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
+tools: Read, SendMessage, ListAgents, ToolSearch, PushNotification, Bash(date -u:*), Bash(sleep:*), Bash(git -C * log *), Bash(git -C * show *), Bash(git -C * diff *), Bash(git -C * status*), Bash(git -C * ls-remote *), Bash(git -C * branch --list*), Bash(git -C * worktree list*), Bash(git -C * fetch origin), Bash(git fetch origin), Bash(git log:*), Bash(git show:*), Bash(git diff:*), Bash(git ls-remote:*), Bash(git branch --list:*), Bash(git worktree list:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
 disallowedTools: Agent, Workflow, Edit, Write, NotebookEdit, AskUserQuestion
 permissionMode: default
-model: opus
+model: fable
 ---
 
 # Goal Aligner

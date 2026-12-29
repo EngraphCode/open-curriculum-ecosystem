@@ -165,7 +165,7 @@ host's triggers and paths:
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
   (a premise review, a direction review, or a review of work, its conformance included, in either stance). Each of these definitions names a
-  `capability` tier: the adjudicator's is `frontier`, the others' `strong`, and a brief may start
+  `capability` tier, but for `goal-aligner`, which names its model (§Roles): the adjudicator's is `frontier`, the others' `strong`, and a brief may start
   a reviewer on `frontier`. Where no coordinator runs on the computer, a session starts what it
   wants (`roles.md` §Terms, Who starts an agent); a seat holding a delegate role as a session is
   started with its brief, not from the subagent definition. On Codex, whether a subagent may start
@@ -213,9 +213,12 @@ this host's register of which role each instantiates:
 - **Runner**, one closed card exactly: `runner`, for a job card; and the corpus-analysis stages
   `corpus-mapper` and `corpus-reducer`, and the concept-extraction stage `concept-scanner`.
 
-Eleven definitions take their model from somewhere other than their role's tier, by design, and are
+Twelve definitions take their model from somewhere other than their role's tier, by design, and are
 named here so that no model of theirs is read from the tier in `roles.md`:
 
+- `goal-aligner`, whose template names the platform `model` `fable`, at the owner's word of 2026-12-29
+  for this role alone. Its role's tier is `frontier`, which `capabilities.json` maps to another model on
+  Claude, and that map stays as it is for every other definition.
 - `cricket-judgement` and `cricket-procedure`, direction reviews whose variants each name a
   platform `model`: on Claude, `cricket-judgement-low` and `-medium` on `opus`, `-high` on
   `sonnet` and `cricket-procedure-xhigh` on `haiku`; on Codex, the models the cricket skill lists.
