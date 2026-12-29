@@ -162,8 +162,9 @@ curl -i https://your-server.com/mcp \
 
 Logs are read with the Vercel command-line tool: see
 [the rule for it](../engineering/mcp-servers-for-contributors.md#the-vercel-command-line-tool).
+Where the tool does not reach the project, ask the owner for an export of the logs.
 
-Or find slow requests in logs:
+Find slow requests in the logs:
 
 ```bash
 # Downloaded/exported logs
@@ -524,9 +525,10 @@ concluding the request left no trace anywhere.
 
 Logs are read with the Vercel command-line tool: see
 [the rule for it](../engineering/mcp-servers-for-contributors.md#the-vercel-command-line-tool).
+Where the tool does not reach the project, ask the owner for an export of the logs.
 
 ```bash
-# Filter logs exported from the MCP or the Vercel dashboard
+# Filter logs exported with the command-line tool or from the Vercel dashboard
 grep '"SeverityText":"ERROR"' logs.txt | jq .
 grep '"correlationId":"req_123"' logs.txt | jq .
 ```

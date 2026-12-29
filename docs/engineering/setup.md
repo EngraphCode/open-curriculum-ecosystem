@@ -31,7 +31,8 @@ is installed inside WSL, never in PowerShell.
   `claude plugin install sonarqube@claude-plugins-official --scope local`. To switch one of the
   others on, run `claude plugin install <entry> --scope local` in the main checkout, which records
   the entry in your own `.claude/settings.local.json` and serves its worktrees too; check that
-  `"<entry>": true` stands under `enabledPlugins` there, and set it if not; then start a new
+  `"<entry>": true` stands under `enabledPlugins` there, and if not, run
+  `claude plugin enable <entry> --scope local`; then start a new
   session, or run `/reload-plugins` in an open terminal session, with `--force` if it asks.
   `<entry>` is the key exactly as it appears in the tracked file. The part after `@` names the
   marketplace the plugin comes from: most are
