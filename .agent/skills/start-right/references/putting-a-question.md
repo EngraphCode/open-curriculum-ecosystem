@@ -55,19 +55,16 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
 A question in a message does not notify them; a card does, on their phone too. With no card tool, write it in
 your message and your record, and notify if you can.
 
-- **The card has these three lines, or it does not go out:** cards still ask what they have answered, or less than
-  they asked for. A Coordinator or the Lead sends back one without them. A harm that grows goes out at once, with the
-  second alone.
-  1. Their own question or request, copied from the record with its time; if none, where you looked.
-  2. Which lens left it open, between which choices, or what makes it theirs; and what you checked.
-  3. What they asked for that no choice here gives; "nothing" only if all of it is covered.
 - **One decision, in plain words that stand alone,** with your recommendation, the fact that decides it
   and anything they might object to.
 - **An act or a sign-in goes on a card too**, and so does what does not block you. You owe one when
   your message says "your call", "shall I" or "say the word", or lays two paths before them.
-- **Each choice is an act, with what it costs.** A command that only they can run stands there exactly, with two
-  choices: run it now, or leave it. Neither lets you run it.
-- **An open question** has likely answers, and room for their own.
+- **Each choice is an act, with what it costs.** Say which lens left it open, or why it is theirs, and
+  what you checked. An agent's question that lacks this goes back to that agent.
+- **A command that only they can run** stands there exactly, with two choices: they run it now, or
+  leave it. Neither answer lets you run it.
+- **An open question** has likely answers, and room for their own. More questions than one card holds
+  go on one card after another.
 - **Name once what only they can give**, and set no watch that only their act can end. Settle every other condition
   meanwhile.
 - **When a wait becomes theirs** (a review, their word for a merge, their yes to a plan or a design) and they are here,
