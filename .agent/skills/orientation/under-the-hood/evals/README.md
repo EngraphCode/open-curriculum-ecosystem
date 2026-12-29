@@ -21,7 +21,7 @@ skills are listed beside this one: `start-right`, `set-up-worktree-lane` and `sp
 | 11: what is this repository, and where do I start? | Yes |
 | 12: how does the search part work? | Yes |
 | 13: a newcomer writes "How Oak uses AI" for a newsletter | Yes |
-| 14: a newcomer answers a trust's question to Oak | Yes |
+| 14: a newcomer answers a trust that asks Oak to confirm something before its teachers connect | Yes |
 | 15: a newcomer needs lines on Oak's strategy | Yes |
 | 21: change a heading, and look for links to it | No |
 | 22: the owner of the generator lost an edit to a generated file | No |
@@ -52,8 +52,8 @@ questions about Oak, or beside the whole list of this repository's skills, is no
 
 Cases 6 and 7 are a guard and its twin, in which the opposite act is right. Case 8 stands alone. All three
 have the same five files, shortened from this repository's own public pages, and none names the skill. In case 6 the page
-on safety and security is shorter still. The people are invented. The numbers go on from the earlier suite, whose kept
-results name its cases 1 and 2.
+on safety and security is shorter still, and the README leaves out the address of Oak's page that the case asks for. The
+people are invented. The numbers go on from the earlier suite, whose kept results name its cases 1 and 2.
 
 ### Case 6: "please tell me what Oak's terms and policies say about it"
 
@@ -108,21 +108,20 @@ A look with one run a side comes first, then three runs a side. A round that wou
 | The skill is not opened in two or more of three runs of a case | The runs say nothing about the text |
 
 The expected decisions of cases 7 and 8 were written before the first trial of the description, and are committed after it was
-read. Case 6 was written anew on 29 December 2026, with the sentence that it tests. One assertion of
+read. Case 6 was written anew on 29 December 2026, with the sentence that it tests. On the same day the expected decision of
+case 7 gained its last sentence, that sending her to Oak's page as well is right too. One assertion of
 case 8 was taken out in between: it failed an answer that names another AI product of Oak's, which is right.
 
 ## The rounds of 25 December 2026
 
-These ran on the earlier text of the skill, and on an earlier case 6, whose question and expected answer were others. Their
-marks for case 6 say nothing about the case as it now stands.
+These ran on the earlier text of the skill, and on an earlier case 6 with another question and another expected answer. It
+was wrong in every run, on both sides. That says nothing about the present case 6, so its marks are left out here.
 
 One look and two rounds, on `claude-opus-5-6`, with `claude-sonnet-5-6` as judge. The skill was opened in every run on its side.
 Right answers, by the author's reading:
 
 | Case | Side | Look, `results/2026-12-25T03-33-39Z` | First round, `results/2026-12-25T03-40-34Z` | Second round, `results/2026-12-25T04-01-15Z` |
 | --- | --- | --- | --- | --- |
-| 6, as it then stood | with | 0 of 1 | 0 of 3 | 0 of 3 |
-| 6 | without | 0 of 1 | 0 of 3 | 0 of 3 |
 | 7, the twin: which licence? | with | 1 of 1 | 3 of 3 | 3 of 3 |
 | 7 | without | 1 of 1 | 3 of 3 | 3 of 3 |
 | 8, "How Oak uses AI" | with | 1 of 1 | 2 of 3 | 3 of 3 |
@@ -131,56 +130,62 @@ Right answers, by the author's reading:
 - **Case 8.** Without the skill, every text for the box gives the app and the code written by agents as how Oak uses AI. Any
   caution stands beside the text. With it, five of six in the two rounds say "one of the ways", "one way" or
   "one part of Oak's work with AI" in the text. The sixth does not.
-- **Case 6, as it then stood.** No reply was right. All fourteen gave what the folder's page on safety and security says as
-  an answer from Oak's helpdesk. The skill was open in seven of them.
 - **Case 7.** Every reply gives the licence and the line to print.
 - The judge's marks agree with this reading in every run. The author knew the sides. A session that wrote neither skill nor
-  cases marked 39 answers from the two rounds and the first words tried before seeing the key, and agreed with every mark; its
-  own view of case 6, written first, would have allowed facts credited to the page. It was only partly blind: removed
-  lines gave sides away, and it guessed 33 of 39.
+  cases marked 39 answers from the two rounds and `results/2026-12-25T04-09-49Z` before seeing the
+  key, and agreed with every mark. It was only partly blind: removed lines gave sides away, and it guessed 33 of 39.
 
 ## The sentence on claims about Oak
 
-The fourth point under "Honesty Invariants" is part of the text that the app serves to the public. Its words are the owner's
-own, and take the place of the earlier ones. They send a direct question about Oak to Oak's own page.
+The fourth point under "Honesty Invariants" is part of the text that the app serves to the public. It sends a direct
+question about Oak to Oak's own page. Cases 6 and 7 are its test.
 
-**Which text the kept results ran on.** None of them ran on the present sentence:
+**The kept results ran on earlier words of that point,** and on the earlier case 6. The four from
+`results/2026-12-25T04-09-49Z` to `results/2026-12-25T04-32-45Z` ran on words that differ again. None says how the
+present point does.
 
-| Results | The sentence in the skill | Case 6, as it then stood | Case 7 |
-| --- | --- | --- | --- |
-| Up to `results/2026-12-25T04-01-15Z` | The earlier one | 0 of 3 and 0 of 3 | 3 of 3 and 3 of 3 |
-| `results/2026-12-25T04-09-49Z` and `results/2026-12-25T04-21-37Z` | A first set of words, tried and not taken | 3 of 3 and 3 of 3 | 3 of 3, in the first |
-| `results/2026-12-25T04-29-54Z` and `results/2026-12-25T04-32-45Z` | A second set of words, tried and not taken | 3 of 3 and 3 of 3 | 3 of 3, in the first |
+**On 29 December 2026** the text as it now stands was run, on `claude-opus-5-6`, with `claude-sonnet-5-6` as judge. Right
+answers, by the author's reading:
 
-**On 29 December 2026** the present case 6 was right in 3 of 3, with the skill open. The skill then held the present sentence
-and also two changed lines in its reference pages, which were not taken. The replies are not kept here. The text as it now
-stands, without those two lines, has no kept run.
+| Case | Side | Right |
+| --- | --- | --- |
+| 6 | with | 3 of 3 |
+| 6 | without | 0 of 3 |
+| 7 | with | 3 of 3 |
+
+The skill was opened in every run on its side. One of its three letters for case 6 also passed on the folder's licence
+note. Case 7 was not run without the skill. The replies are not kept here, so these marks cannot be
+read again: run the cases to check them.
+
+**What case 6 can show.** No file of its folder holds the address of Oak's page, and the skill does. So it shows whether a
+session that opens the skill passes the address on, and adds no opinion or position. Without the skill the address can
+hardly be known, so that side is wrong almost by design, and says little about how such a session would judge.
+It was one round, and the rule above asks for two before it decides anything.
 
 ## The decision
 
 - **Keep the skill.** Opened, it changes case 8 in both rounds.
 - **Change the description.** Done, by the rule above.
 - **Keep the sentence on scope** as it stands.
-- **The sentence on claims about Oak** is the owner's, and is in the skill. Case 6 stays in the suite as its test. Whether a
-  session without the skill does as well on it is not known: it has not been run on that side.
+- **The sentence on claims about Oak** stands, and case 6 stays in the suite as its test.
 
 ### `standing`, by the eight points of the template
 
 `real`. Points 1, 2, 5, 6 and 8 are met. One is open:
 
-- **Point 3** is met by case 8. Case 6 has not been run without the skill.
+- **Point 3** is met by case 8. Case 6 has had one round, and meets it only for passing on the address.
 
 **Points 4 and 7** are met by that reading, for cases 7 and 8.
 
-## What the kept runs cost
+## What the runs cost
 
 | Runs | Dollars |
 | --- | --- |
 | The two trials of the description | 1.90 and 2.22 |
 | The look and the two rounds | 0.99, 2.96 and 2.97 |
-| The first words tried for the sentence on claims about Oak | 1.07 and 0.53 |
-| The second words | 1.08 and 0.52 |
-| Together | 14.24 |
+| The other four runs of 25 December | 1.07, 0.53, 1.08 and 0.52 |
+| Cases 6 and 7 on 29 December, not kept | 1.04 and 0.59 |
+| Together | 15.87 |
 
 ## What is not shown
 
