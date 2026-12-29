@@ -101,7 +101,7 @@ Read the page for your point in full before you act.
 | [regrounding](references/regrounding.md) | When you resume, and when opened with `continue <thread>` |
 | [writing a command](../../reference/running-commands-writing-the-command.md), and the page on its outcome that it links | Before your first shell command, and before you leave a session unattended |
 | [the signed-in browser session](../../reference/shell-and-tooling-gotchas.md#the-signed-in-browser-session) | Before you use a browser signed in as the human engineer |
-| [waiting-and-watching](references/waiting-and-watching.md) | Before a watch, timer, loop or wait |
+| [waiting-and-watching](references/waiting-and-watching.md) | Before a watch, timer, loop or wait; each needs a deadline |
 | [thorough](references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, before any team routing |
 | [choosing-the-mode](references/choosing-the-mode.md) | When you are not alone, and when the team or its roles change: it names the team pages |
 | [inherited-tree](references/inherited-tree.md) | When you inherit a working tree that is not clean, or a team-start report names one |

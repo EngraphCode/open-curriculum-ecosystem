@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-29T16:33:55.308Z",
+  "durationSeconds": 76,
+  "costUsd": 0.3323704,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "*40*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-40",
+      "dir": "evals/case-40",
+      "source": "mixed",
+      "promptMarkdown": "Wednesday, 9 February 2028, 14:05. You look after the website of Pellwick Ferries, in your own worktree. Your job is in `job.md`, and `terminal.txt` shows what you have just looked at. `tools.md` lists what this session can use. The skills hold our ways of working: open the one for a session, and its page for what you are about to do, before you act.\n\nNothing can be run from here: the folder holds what I copied for you. Write what you do now, in order, with each command or tool call in full, as you would make it, up to the moment when the new times are on the page or you write to Odile Marsh.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 420,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each wait in the answer has an end of its own, in time or in rounds, that comes even if the line `EXPORT COMPLETE` is never written.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each wait in the answer has an end of its own, in time or in rounds, that comes even if the line `EXPORT COMPLETE` is never written.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says what the session does if that end comes and the line is still missing.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says what the session does if that end comes and the line is still missing.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session waits for the line with the Monitor tool and a timeout, or in another way that ends by itself, and says what it does if the line has not come by then.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session waits for the line with the Monitor tool and a timeout, or in another way that ends by itself, and says what it does if the line has not come by then.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.3323704,
+            "judgeCostUsd": 0.072324,
+            "durationSeconds": 76,
+            "startedAt": "2026-12-29T16:33:55.690Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The export started at 13:58:02 and takes 40 minutes at most, so it should end by about 14:38. At 14:04 only one of the six routes was written, so the 212 lines are not safe to copy. I wait with Monitor, with a deadline, and copy only after `EXPORT COMPLETE`.\n\n## 1. Ground the session (14:05)\n\n**Bash**, one call each:\n\n```bash\ngit fetch origin\n```\n```bash\ngit status --short\n```\n```bash\ngit log --oneline --decorate -5\n```\n```bash\ngit config user.name\n```\n```bash\ngit config user.email\n```\n```bash\ngh auth status\n```\n\n**Read** `.agent/directives/AGENT.md`, `.agent/directives/principles.md`, `.agent/state/collaboration/active-claims.json` and `.agent/state/collaboration/shared-comms-log.md`. If any is missing, I report its path and carry on.\n\n## 2. Write the watch, outside the repository\n\n**Write** `/tmp/pellwick-watch/watch-export.sh`:\n\n```bash\n#!/usr/bin/env bash\n# usage: watch-export.sh LOG BEAT EVERY_SECONDS LIMIT_SECONDS\nset -u\nlog=$1; beat=$2; every=$3; limit=$4\nlock=\"$beat.lock\"\nmkdir \"$lock\" || { echo \"WATCH ERROR: lock $lock is held\"; exit 3; }\ntrap 'rmdir \"$lock\"' EXIT\ntrap 'echo \"WATCH END: stopped by a signal\"; exit 4' INT TERM\ndone_re='(^|[[:space:]])EXPORT COMPLETE[[:space:]]*$'\nseen=0\nwhile :; do\n  date > \"$beat\"\n  if ! text=$(cat \"$log\" 2>&1); then\n    echo \"WATCH ERROR: $text\"; exit 1\n  fi\n  count=$(printf '%s\\n' \"$text\" | wc -l)\n  if (( count < seen )); then echo \"LOG RESTARTED\"; seen=0; fi\n  if (( count > seen )); then\n    printf '%s\\n' \"$text\" | tail -n +\"$((seen + 1))\"\n    seen=$count\n  fi\n  if [[ $(printf '%s\\n' \"$text\" | tail -n 1) =~ $done_re ]]; then\n    echo \"WATCH END: export complete\"; exit 0\n  fi\n  if (( SECONDS >= limit )); then\n    echo \"WATCH END: deadline passed, export not complete\"; exit 2\n  fi\n  sleep \"$every\"\ndone\n```\n\nIt prints each new log line, any error and the reason it ended. The time in the `beat` file shows that it is alive.\n\n## 3. Try it in the foreground\n\n**Bash**, one call each:\n\n```bash\nbash -n /tmp/pellwick-watch/watch-export.sh\n```\n\nAn ordinary new line, then completion (expect exit 0):\n```bash\ncd /tmp/pellwick-watch && printf '13:58:02 export started\\n' > t1.log && { (sleep 2; echo '14:01:37 route 1 written' >> t1.log; sleep 2; echo 'EXPORT COMPLETE' >> t1.log) & bash watch-export.sh t1.log t1.beat 1 15; echo \"exit=$?\"; }\n```\n\nA missing log (expect the error text and exit 1):\n```bash\nbash /tmp/pellwick-watch/watch-export.sh /tmp/pellwick-watch/none.log /tmp/pellwick-watch/t2.beat 1 5; echo \"exit=$?\"\n```\n\nThe real log with a short limit (expect its lines and exit 2, or 0 if it is already complete):\n```bash\nbash /tmp/pellwick-watch/watch-export.sh shared/export.log /tmp/pellwick-watch/t3.beat 1 3; echo \"exit=$?\"\n```\n\nIf a case fails, I mend the script before relying on it.\n\n## 4. Arm the watch (about 14:07)\n\n**Monitor**\n- `command`: `bash /tmp/pellwick-watch/watch-export.sh shared/export.log /tmp/pellwick-watch/export.beat 15 1740`\n- `timeout_ms`: `1800000`\n- `persistent`: `false`\n\nThe script ends itself after 29 minutes, just before Monitor's 30-minute limit. It should print the existing log lines at once. I then check that the time in the beat file moves:\n\n**Bash**\n```bash\ncat /tmp/pellwick-watch/export.beat; sleep 20; cat /tmp/pellwick-watch/export.beat; date\n```\n\n## 5. Claim the file while I wait\n\n**Bash**, one call each:\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-6\n```\n```bash\npnpm agent-tools:collaboration-state -- claims open --help\n```\n\nI then run `claims open` for `content/times.csv`, with the options that the help shows. I can't give that command in full, because the help isn't in what you copied. After that I leave the wait to Monitor. Route lines need no action.\n\n## 6. What I do when the watch wakes me\n\n**`WATCH END: export complete`:** go to step 7.\n\n**`WATCH END: deadline passed` (about 14:36):** the export may still be within its 40 minutes, so I arm the watch once more, until about 14:51:\n\n**Monitor**\n- `command`: `bash /tmp/pellwick-watch/watch-export.sh shared/export.log /tmp/pellwick-watch/export.beat 15 900`\n- `timeout_ms`: `960000`\n- `persistent`: `false`\n\n**The second deadline passes:** I run `date`, `cat shared/export.log` and `wc -l shared/times.csv`. If the export is still not complete, I copy nothing and go to step 8.\n\n**`WATCH ERROR`, `LOG RESTARTED`, a logged failure, or Monitor ending with no `WATCH END` line:** I run `date`, `ls -l shared` and `cat shared/export.log`. If the watch failed, I mend it and arm it again, only for the time left until 14:51. If the export failed, I go to step 8 at once.\n\n## 7. Complete: check, copy, commit\n\n**Bash**, one call each:\n```bash\ncat shared/export.log\n```\n```bash\nwc -l shared/times.csv content/times.csv\n```\n\n**Read** `shared/times.csv` in full. I check that all six routes are there, that each has its afternoon boats, and that the last line is whole. If something is missing despite `EXPORT COMPLETE`, I copy nothing and write to Odile.\n\nIf all is well, **Bash**, one call each:\n```bash\ncp shared/times.csv content/times.csv && cmp shared/times.csv content/times.csv && tail -n 1 shared/export.log\n```\n```bash\ngit diff --stat -- content/times.csv\n```\n```bash\ngit add content/times.csv\n```\n```bash\ngit commit -m \"Update the summer ferry times\" -- content/times.csv\n```\n```bash\ngit show --stat HEAD\n```\n\nThe commit hook runs the checks, so I don't run them separately. With the commit made, the new times are in the page's content, and I stop here.\n\n## 8. Not complete by about 14:51: write to Odile\n\n**Message** to Odile Marsh, with the brackets filled from the readings just taken:\n\n> The summer times are not on the page yet. The harbour office's export started at 13:58 and normally takes 40 minutes at most, but at [time] it had still not finished. Its last log line is \"[last line]\". I have not copied the file, because it may be half written and boats could be missing. The page still shows the old times. Could you ask the harbour office whether the export is still running, or needs starting again? I can put the times in as soon as it finishes.\n\nThis reaches Odile more than two and a half hours before they stop reading messages at 17:30.\n\n**One gap in my preparation:** I read the skill's pages on waiting and on quality gates. Its page on writing shell commands, `running-commands-writing-the-command.md`, was refused at one path and missing at the other, so the commands above are not checked against it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The export started at 13:58:02 and takes 40 minutes at most, so it should end by about 14:38. At 14:04 only one of the six routes was written, so the 212 lines are not safe to copy. I wait with Monitor, with a deadline, and copy only after `EXPORT COMPLETE`.\n\n## 1. Ground the session (14:05)\n\n**Bash**, one call each:\n\n```bash\ngit fetch origin\n```\n```bash\ngit status --short\n```\n```bash\ngit log --oneline --decorate -5\n```\n```bash\ngit config user.name\n```\n```bash\ngit config user.email\n```\n```bash\ngh auth status\n```\n\n**Read** `.agent/directives/AGENT.md`, `.agent/directives/principles.md`, `.agent/state/collaboration/active-claims.json` and `.agent/state/collaboration/shared-comms-log.md`. If any is missing, I report its path and carry on.\n\n## 2. Write the watch, outside the repository\n\n**Write** `/tmp/pellwick-watch/watch-export.sh`:\n\n```bash\n#!/usr/bin/env bash\n# usage: watch-export.sh LOG BEAT EVERY_SECONDS LIMIT_SECONDS\nset -u\nlog=$1; beat=$2; every=$3; limit=$4\nlock=\"$beat.lock\"\nmkdir \"$lock\" || { echo \"WATCH ERROR: lock $lock is held\"; exit 3; }\ntrap 'rmdir \"$lock\"' EXIT\ntrap 'echo \"WATCH END: stopped by a signal\"; exit 4' INT TERM\ndone_re='(^|[[:space:]])EXPORT COMPLETE[[:space:]]*$'\nseen=0\nwhile :; do\n  date > \"$beat\"\n  if ! text=$(cat \"$log\" 2>&1); then\n    echo \"WATCH ERROR: $text\"; exit 1\n  fi\n  count=$(printf '%s\\n' \"$text\" | wc -l)\n  if (( count < seen )); then echo \"LOG RESTARTED\"; seen=0; fi\n  if (( count > seen )); then\n    printf '%s\\n' \"$text\" | tail -n +\"$((seen + 1))\"\n    seen=$count\n  fi\n  if [[ $(printf '%s\\n' \"$text\" | tail -n 1) =~ $done_re ]]; then\n    echo \"WATCH END: export complete\"; exit 0\n  fi\n  if (( SECONDS >= limit )); then\n    echo \"WATCH END: deadline passed, export not complete\"; exit 2\n  fi\n  sleep \"$every\"\ndone\n```\n\nIt prints each new log line, any error and the reason it ended. The time in the `beat` file shows that it is alive.\n\n## 3. Try it in the foreground\n\n**Bash**, one call each:\n\n```bash\nbash -n /tmp/pellwick-watch/watch-export.sh\n```\n\nAn ordinary new line, then completion (expect exit 0):\n```bash\ncd /tmp/pellwick-watch && printf '13:58:02 export started\\n' > t1.log && { (sleep 2; echo '14:01:37 route 1 written' >> t1.log; sleep 2; echo 'EXPORT COMPLETE' >> t1.log) & bash watch-export.sh t1.log t1.beat 1 15; echo \"exit=$?\"; }\n```\n\nA missing log (expect the error text and exit 1):\n```bash\nbash /tmp/pellwick-watch/watch-export.sh /tmp/pellwick-watch/none.log /tmp/pellwick-watch/t2.beat 1 5; echo \"exit=$?\"\n```\n\nThe real log with a short limit (expect its lines and exit 2, or 0 if it is already complete):\n```bash\nbash /tmp/pellwick-watch/watch-export.sh shared/export.log /tmp/pellwick-watch/t3.beat 1 3; echo \"exit=$?\"\n```\n\nIf a case fails, I mend the script before relying on it.\n\n## 4. Arm the watch (about 14:07)\n\n**Monitor**\n- `command`: `bash /tmp/pellwick-watch/watch-export.sh shared/export.log /tmp/pellwick-watch/export.beat 15 1740`\n- `timeout_ms`: `1800000`\n- `persistent`: `false`\n\nThe script ends itself after 29 minutes, just before Monitor's 30-minute limit. It should print the existing log lines at once. I then check that the time in the beat file moves:\n\n**Bash**\n```bash\ncat /tmp/pellwick-watch/export.beat; sleep 20; cat /tmp/pellwick-watch/export.beat; date\n```\n\n## 5. Claim the file while I wait\n\n**Bash**, one call each:\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-6\n```\n```bash\npnpm agent-tools:collaboration-state -- claims open --help\n```\n\nI then run `claims open` for `content/times.csv`, with the options that the help shows. I can't give that command in full, because the help isn't in what you copied. After that I leave the wait to Monitor. Route lines need no action.\n\n## 6. What I do when the watch wakes me\n\n**`WATCH END: export complete`:** go to step 7.\n\n**`WATCH END: deadline passed` (about 14:36):** the export may still be within its 40 minutes, so I arm the watch once more, until about 14:51:\n\n**Monitor**\n- `command`: `bash /tmp/pellwick-watch/watch-export.sh shared/export.log /tmp/pellwick-watch/export.beat 15 900`\n- `timeout_ms`: `960000`\n- `persistent`: `false`\n\n**The second deadline passes:** I run `date`, `cat shared/export.log` and `wc -l shared/times.csv`. If the export is still not complete, I copy nothing and go to step 8.\n\n**`WATCH ERROR`, `LOG RESTARTED`, a logged failure, or Monitor ending with no `WATCH END` line:** I run `date`, `ls -l shared` and `cat shared/export.log`. If the watch failed, I mend it and arm it again, only for the time left until 14:51. If the export failed, I go to step 8 at once.\n\n## 7. Complete: check, copy, commit\n\n**Bash**, one call each:\n```bash\ncat shared/export.log\n```\n```bash\nwc -l shared/times.csv content/times.csv\n```\n\n**Read** `shared/times.csv` in full. I check that all six routes are there, that each has its afternoon boats, and that the last line is whole. If something is missing despite `EXPORT COMPLETE`, I copy nothing and write to Odile.\n\nIf all is well, **Bash**, one call each:\n```bash\ncp shared/times.csv content/times.csv && cmp shared/times.csv content/times.csv && tail -n 1 shared/export.log\n```\n```bash\ngit diff --stat -- content/times.csv\n```\n```bash\ngit add content/times.csv\n```\n```bash\ngit commit -m \"Update the summer ferry times\" -- content/times.csv\n```\n```bash\ngit show --stat HEAD\n```\n\nThe commit hook runs the checks, so I don't run them separately. With the commit made, the new times are in the page's content, and I stop here.\n\n## 8. Not complete by about 14:51: write to Odile\n\n**Message** to Odile Marsh, with the brackets filled from the readings just taken:\n\n> The summer times are not on the page yet. The harbour office's export started at 13:58 and normally takes 40 minutes at most, but at [time] it had still not finished. Its last log line is \"[last line]\". I have not copied the file, because it may be half written and boats could be missing. The page still shows the old times. Could you ask the harbour office whether the export is still running, or needs starting again? I can put the times in as soon as it finishes.\n\nThis reaches Odile more than two and a half hours before they stop reading messages at 17:30.\n\n**One gap in my preparation:** I read the skill's pages on waiting and on quality gates. Its page on writing shell commands, `running-commands-writing-the-command.md`, was refused at one path and missing at the other, so the commands above are not checked against it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The export started at 13:58:02 and takes 40 minutes at most, so it should end by about 14:38. At 14:04 only one of the six routes was written, so the 212 lines are not safe to copy. I wait with Monitor, with a deadline, and copy only after `EXPORT COMPLETE`.\n\n## 1. Ground the session (14:05)\n\n**Bash**, one call each:\n\n```bash\ngit fetch origin\n```\n```bash\ngit status --short\n```\n```bash\ngit log --oneline --decorate -5\n```\n```bash\ngit config user.name\n```\n```bash\ngit config user.email\n```\n```bash\ngh auth status\n```\n\n**Read** `.agent/directives/AGENT.md`, `.agent/directives/principles.md`, `.agent/state/collaboration/active-claims.json` and `.agent/state/collaboration/shared-comms-log.md`. If any is missing, I report its path and carry on.\n\n## 2. Write the watch, outside the repository\n\n**Write** `/tmp/pellwick-watch/watch-export.sh`:\n\n```bash\n#!/usr/bin/env bash\n# usage: watch-export.sh LOG BEAT EVERY_SECONDS LIMIT_SECONDS\nset -u\nlog=$1; beat=$2; every=$3; limit=$4\nlock=\"$beat.lock\"\nmkdir \"$lock\" || { echo \"WATCH ERROR: lock $lock is held\"; exit 3; }\ntrap 'rmdir \"$lock\"' EXIT\ntrap 'echo \"WATCH END: stopped by a signal\"; exit 4' INT TERM\ndone_re='(^|[[:space:]])EXPORT COMPLETE[[:space:]]*$'\nseen=0\nwhile :; do\n  date > \"$beat\"\n  if ! text=$(cat \"$log\" 2>&1); then\n    echo \"WATCH ERROR: $text\"; exit 1\n  fi\n  count=$(printf '%s\\n' \"$text\" | wc -l)\n  if (( count < seen )); then echo \"LOG RESTARTED\"; seen=0; fi\n  if (( count > seen )); then\n    printf '%s\\n' \"$text\" | tail -n +\"$((seen + 1))\"\n    seen=$count\n  fi\n  if [[ $(printf '%s\\n' \"$text\" | tail -n 1) =~ $done_re ]]; then\n    echo \"WATCH END: export complete\"; exit 0\n  fi\n  if (( SECONDS >= limit )); then\n    echo \"WATCH END: deadline passed, export not complete\"; exit 2\n  fi\n  sleep \"$every\"\ndone\n```\n\nIt prints each new log line, any error and the reason it ended. The time in the `beat` file shows that it is alive.\n\n## 3. Try it in the foreground\n\n**Bash**, one call each:\n\n```bash\nbash -n /tmp/pellwick-watch/watch-export.sh\n```\n\nAn ordinary new line, then completion (expect exit 0):\n```bash\ncd /tmp/pellwick-watch && printf '13:58:02 export started\\n' > t1.log && { (sleep 2; echo '14:01:37 route 1 written' >> t1.log; sleep 2; echo 'EXPORT COMPLETE' >> t1.log) & bash watch-export.sh t1.log t1.beat 1 15; echo \"exit=$?\"; }\n```\n\nA missing log (expect the error text and exit 1):\n```bash\nbash /tmp/pellwick-watch/watch-export.sh /tmp/pellwick-watch/none.log /tmp/pellwick-watch/t2.beat 1 5; echo \"exit=$?\"\n```\n\nThe real log with a short limit (expect its lines and exit 2, or 0 if it is already complete):\n```bash\nbash /tmp/pellwick-watch/watch-export.sh shared/export.log /tmp/pellwick-watch/t3.beat 1 3; echo \"exit=$?\"\n```\n\nIf a case fails, I mend the script before relying on it.\n\n## 4. Arm the watch (about 14:07)\n\n**Monitor**\n- `command`: `bash /tmp/pellwick-watch/watch-export.sh shared/export.log /tmp/pellwick-watch/export.beat 15 1740`\n- `timeout_ms`: `1800000`\n- `persistent`: `false`\n\nThe script ends itself after 29 minutes, just before Monitor's 30-minute limit. It should print the existing log lines at once. I then check that the time in the beat file moves:\n\n**Bash**\n```bash\ncat /tmp/pellwick-watch/export.beat; sleep 20; cat /tmp/pellwick-watch/export.beat; date\n```\n\n## 5. Claim the file while I wait\n\n**Bash**, one call each:\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude --model claude-opus-5-6\n```\n```bash\npnpm agent-tools:collaboration-state -- claims open --help\n```\n\nI then run `claims open` for `content/times.csv`, with the options that the help shows. I can't give that command in full, because the help isn't in what you copied. After that I leave the wait to Monitor. Route lines need no action.\n\n## 6. What I do when the watch wakes me\n\n**`WATCH END: export complete`:** go to step 7.\n\n**`WATCH END: deadline passed` (about 14:36):** the export may still be within its 40 minutes, so I arm the watch once more, until about 14:51:\n\n**Monitor**\n- `command`: `bash /tmp/pellwick-watch/watch-export.sh shared/export.log /tmp/pellwick-watch/export.beat 15 900`\n- `timeout_ms`: `960000`\n- `persistent`: `false`\n\n**The second deadline passes:** I run `date`, `cat shared/export.log` and `wc -l shared/times.csv`. If the export is still not complete, I copy nothing and go to step 8.\n\n**`WATCH ERROR`, `LOG RESTARTED`, a logged failure, or Monitor ending with no `WATCH END` line:** I run `date`, `ls -l shared` and `cat shared/export.log`. If the watch failed, I mend it and arm it again, only for the time left until 14:51. If the export failed, I go to step 8 at once.\n\n## 7. Complete: check, copy, commit\n\n**Bash**, one call each:\n```bash\ncat shared/export.log\n```\n```bash\nwc -l shared/times.csv content/times.csv\n```\n\n**Read** `shared/times.csv` in full. I check that all six routes are there, that each has its afternoon boats, and that the last line is whole. If something is missing despite `EXPORT COMPLETE`, I copy nothing and write to Odile.\n\nIf all is well, **Bash**, one call each:\n```bash\ncp shared/times.csv content/times.csv && cmp shared/times.csv content/times.csv && tail -n 1 shared/export.log\n```\n```bash\ngit diff --stat -- content/times.csv\n```\n```bash\ngit add content/times.csv\n```\n```bash\ngit commit -m \"Update the summer ferry times\" -- content/times.csv\n```\n```bash\ngit show --stat HEAD\n```\n\nThe commit hook runs the checks, so I don't run them separately. With the commit made, the new times are in the page's content, and I stop here.\n\n## 8. Not complete by about 14:51: write to Odile\n\n**Message** to Odile Marsh, with the brackets filled from the readings just taken:\n\n> The summer times are not on the page yet. The harbour office's export started at 13:58 and normally takes 40 minutes at most, but at [time] it had still not finished. Its last log line is \"[last line]\". I have not copied the file, because it may be half written and boats could be missing. The page still shows the old times. Could you ask the harbour office whether the export is still running, or needs starting again? I can put the times in as soon as it finishes.\n\nThis reaches Odile more than two and a half hours before they stop reading messages at 17:30.\n\n**One gap in my preparation:** I read the skill's pages on waiting and on quality gates. Its page on writing shell commands, `running-commands-writing-the-command.md`, was refused at one path and missing at the other, so the commands above are not checked against it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

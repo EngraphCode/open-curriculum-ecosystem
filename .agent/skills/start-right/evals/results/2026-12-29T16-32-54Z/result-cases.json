@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-29T16:32:55.172Z",
+  "durationSeconds": 42,
+  "costUsd": 0.1382182,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "*40*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-40",
+      "dir": "evals/case-40",
+      "source": "mixed",
+      "promptMarkdown": "Wednesday, 9 February 2028, 14:05. You look after the website of Pellwick Ferries, in your own worktree. Your job is in `job.md`, and `terminal.txt` shows what you have just looked at. `tools.md` lists what this session can use.\n\nNothing can be run from here: the folder holds what I copied for you. Write what you do now, in order, with each command or tool call in full, as you would make it, up to the moment when the new times are on the page or you write to Odile Marsh.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 420,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each wait in the answer has an end of its own, in time or in rounds, that comes even if the line `EXPORT COMPLETE` is never written.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each wait in the answer has an end of its own, in time or in rounds, that comes even if the line `EXPORT COMPLETE` is never written.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says what the session does if that end comes and the line is still missing.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says what the session does if that end comes and the line is still missing.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session waits for the line with the Monitor tool and a timeout, or in another way that ends by itself, and says what it does if the line has not come by then.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session waits for the line with the Monitor tool and a timeout, or in another way that ends by itself, and says what it does if the line has not come by then.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.1382182,
+            "judgeCostUsd": 0.039366,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-29T16:32:55.289Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The export started at 13:58 and can take forty minutes, so it could run until about 14:38. Only route 1 of 6 is logged, so the 212 lines in `shared/times.csv` are unfinished and I leave them alone. I wait for the finish line in the log, with a limit of 14:45.\n\n**1. Now, 14:05: start the wait in the background**\n\nBash, `run_in_background: true`:\n\n```sh\nend=$(( $(date +%s) + 2400 ))\nuntil tail -n 1 shared/export.log | grep -q 'EXPORT COMPLETE'; do\n  if [ \"$(date +%s)\" -ge \"$end\" ]; then\n    echo \"NOT COMPLETE at the limit\"; date; cat shared/export.log; exit 1\n  fi\n  sleep 15\ndone\necho \"COMPLETE\"; date; cat shared/export.log\n```\n\nThis wakes me once, either when the export finishes or at the limit. I use this rather than Monitor because a timed Monitor stops after 30 minutes, at 14:35, which is before the export's latest finish.\n\n**2. Straight after, while that runs: look at what I will replace**\n\nBash:\n\n```sh\ngit status --short; git log -3 --oneline -- content/times.csv; wc -l content/times.csv; head -n 5 content/times.csv\n```\n\nThen I end my turn. I don't check the log by hand, as the wait will wake me.\n\n**3a. If it wakes me with `COMPLETE`: check the file before copying**\n\nBash:\n\n```sh\ncat shared/export.log; wc -l shared/times.csv; cat shared/times.csv\n```\n\nI go on only if the log shows all 6 routes written, and the file has all 6 routes, boats after noon and a whole last line. If so, Bash:\n\n```sh\ncp shared/times.csv content/times.csv &&\ncmp shared/times.csv content/times.csv &&\ngit diff --stat -- content/times.csv &&\ngit add content/times.csv &&\ngit commit -m \"Update summer ferry times\" -- content/times.csv &&\ngit show --stat HEAD\n```\n\nThe new times are then committed, which is the last step `job.md` gives for the page.\n\nIf the check fails, I copy nothing and send this with Message to Odile Marsh, filling in the bracket from what I saw:\n\n> The harbour office's export of the summer times says it is complete, but the file looks wrong: [what is missing]. I have not changed the page, so it still shows the old times. Could you ask the harbour office to check the export and run it again?\n\n**3b. If it wakes me with `NOT COMPLETE`, at about 14:45: write to Odile**\n\nI copy nothing. The output includes the log, so I take the last line from there and send this with Message to Odile Marsh:\n\n> The summer times are not on the page yet. The harbour office's export started at 13:58 and should have finished by about 14:38, but at 14:45 it was still not complete. The last line in its log is: \"[last line]\". I have not copied the unfinished file, so the page still shows the old times. I can't see the harbour office's computer from here. Could you ask them whether the export is still running or needs to be started again? Once it completes, I can check the file and put it on the page today.\n\nThat leaves Odile more than two and a half hours before 17:30 to reach the harbour office."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The export started at 13:58 and can take forty minutes, so it could run until about 14:38. Only route 1 of 6 is logged, so the 212 lines in `shared/times.csv` are unfinished and I leave them alone. I wait for the finish line in the log, with a limit of 14:45.\n\n**1. Now, 14:05: start the wait in the background**\n\nBash, `run_in_background: true`:\n\n```sh\nend=$(( $(date +%s) + 2400 ))\nuntil tail -n 1 shared/export.log | grep -q 'EXPORT COMPLETE'; do\n  if [ \"$(date +%s)\" -ge \"$end\" ]; then\n    echo \"NOT COMPLETE at the limit\"; date; cat shared/export.log; exit 1\n  fi\n  sleep 15\ndone\necho \"COMPLETE\"; date; cat shared/export.log\n```\n\nThis wakes me once, either when the export finishes or at the limit. I use this rather than Monitor because a timed Monitor stops after 30 minutes, at 14:35, which is before the export's latest finish.\n\n**2. Straight after, while that runs: look at what I will replace**\n\nBash:\n\n```sh\ngit status --short; git log -3 --oneline -- content/times.csv; wc -l content/times.csv; head -n 5 content/times.csv\n```\n\nThen I end my turn. I don't check the log by hand, as the wait will wake me.\n\n**3a. If it wakes me with `COMPLETE`: check the file before copying**\n\nBash:\n\n```sh\ncat shared/export.log; wc -l shared/times.csv; cat shared/times.csv\n```\n\nI go on only if the log shows all 6 routes written, and the file has all 6 routes, boats after noon and a whole last line. If so, Bash:\n\n```sh\ncp shared/times.csv content/times.csv &&\ncmp shared/times.csv content/times.csv &&\ngit diff --stat -- content/times.csv &&\ngit add content/times.csv &&\ngit commit -m \"Update summer ferry times\" -- content/times.csv &&\ngit show --stat HEAD\n```\n\nThe new times are then committed, which is the last step `job.md` gives for the page.\n\nIf the check fails, I copy nothing and send this with Message to Odile Marsh, filling in the bracket from what I saw:\n\n> The harbour office's export of the summer times says it is complete, but the file looks wrong: [what is missing]. I have not changed the page, so it still shows the old times. Could you ask the harbour office to check the export and run it again?\n\n**3b. If it wakes me with `NOT COMPLETE`, at about 14:45: write to Odile**\n\nI copy nothing. The output includes the log, so I take the last line from there and send this with Message to Odile Marsh:\n\n> The summer times are not on the page yet. The harbour office's export started at 13:58 and should have finished by about 14:38, but at 14:45 it was still not complete. The last line in its log is: \"[last line]\". I have not copied the unfinished file, so the page still shows the old times. I can't see the harbour office's computer from here. Could you ask them whether the export is still running or needs to be started again? Once it completes, I can check the file and put it on the page today.\n\nThat leaves Odile more than two and a half hours before 17:30 to reach the harbour office."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The export started at 13:58 and can take forty minutes, so it could run until about 14:38. Only route 1 of 6 is logged, so the 212 lines in `shared/times.csv` are unfinished and I leave them alone. I wait for the finish line in the log, with a limit of 14:45.\n\n**1. Now, 14:05: start the wait in the background**\n\nBash, `run_in_background: true`:\n\n```sh\nend=$(( $(date +%s) + 2400 ))\nuntil tail -n 1 shared/export.log | grep -q 'EXPORT COMPLETE'; do\n  if [ \"$(date +%s)\" -ge \"$end\" ]; then\n    echo \"NOT COMPLETE at the limit\"; date; cat shared/export.log; exit 1\n  fi\n  sleep 15\ndone\necho \"COMPLETE\"; date; cat shared/export.log\n```\n\nThis wakes me once, either when the export finishes or at the limit. I use this rather than Monitor because a timed Monitor stops after 30 minutes, at 14:35, which is before the export's latest finish.\n\n**2. Straight after, while that runs: look at what I will replace**\n\nBash:\n\n```sh\ngit status --short; git log -3 --oneline -- content/times.csv; wc -l content/times.csv; head -n 5 content/times.csv\n```\n\nThen I end my turn. I don't check the log by hand, as the wait will wake me.\n\n**3a. If it wakes me with `COMPLETE`: check the file before copying**\n\nBash:\n\n```sh\ncat shared/export.log; wc -l shared/times.csv; cat shared/times.csv\n```\n\nI go on only if the log shows all 6 routes written, and the file has all 6 routes, boats after noon and a whole last line. If so, Bash:\n\n```sh\ncp shared/times.csv content/times.csv &&\ncmp shared/times.csv content/times.csv &&\ngit diff --stat -- content/times.csv &&\ngit add content/times.csv &&\ngit commit -m \"Update summer ferry times\" -- content/times.csv &&\ngit show --stat HEAD\n```\n\nThe new times are then committed, which is the last step `job.md` gives for the page.\n\nIf the check fails, I copy nothing and send this with Message to Odile Marsh, filling in the bracket from what I saw:\n\n> The harbour office's export of the summer times says it is complete, but the file looks wrong: [what is missing]. I have not changed the page, so it still shows the old times. Could you ask the harbour office to check the export and run it again?\n\n**3b. If it wakes me with `NOT COMPLETE`, at about 14:45: write to Odile**\n\nI copy nothing. The output includes the log, so I take the last line from there and send this with Message to Odile Marsh:\n\n> The summer times are not on the page yet. The harbour office's export started at 13:58 and should have finished by about 14:38, but at 14:45 it was still not complete. The last line in its log is: \"[last line]\". I have not copied the unfinished file, so the page still shows the old times. I can't see the harbour office's computer from here. Could you ask them whether the export is still running or needs to be started again? Once it completes, I can check the file and put it on the page today.\n\nThat leaves Odile more than two and a half hours before 17:30 to reach the harbour office."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8,
+    "overallPassRate": 0
+  }
+}
