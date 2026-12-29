@@ -6,11 +6,11 @@
 
 import path from 'node:path';
 
-import type { FrontMatterError, PlanText } from '@oaknational/graph-ingest/front-matter';
-import type { Result } from '@oaknational/result';
+import type { PlanText } from '@oaknational/graph-ingest/front-matter';
+import { err, type Result } from '@oaknational/result';
 
 import type { PlanningOntology } from './build-graph.js';
-import { couldNotRun, type CommandResult } from './command-result.js';
+import { couldNotRun, type CommandResult, type CouldNotRunError } from './command-result.js';
 import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
 import type { ReadError, TextFile } from './file-system.js';
 import { inOrder } from './in-order.js';
@@ -24,6 +24,7 @@ import { planIn, type Root } from './read-roots.js';
 import { stamp } from './stamp.js';
 import { stampedVersion } from './stamp-ontology.js';
 import type { Mint } from './uuid-v7.js';
+import { isTurtle } from './turtle-page.js';
 import { writeOne, type PlanWriter, type WriteError } from './write-file.js';
 
 const said = (output: readonly string[]): CommandResult => ({ exitCode: 0, output, errors: [] });
@@ -35,12 +36,25 @@ export interface Stamping extends Sources {
   readonly ontology: PlanningOntology;
 }
 
+/** Why a plan in Turtle is not stamped: what is stamped here is the text of a page, which must not take the place of the Turtle. */
+const NO_PAGE = {
+  name: 'not-a-page',
+  message:
+    'It is Turtle, and the stamp writes into pages only, so the file is as it was. By its text it needs an id or a new version.',
+};
+
 /** A file that was not stamped, with a line for each cause. */
 const notStamped = (
   plan: PlanText,
-  faults: readonly (FrontMatterError | WriteError)[],
-): { readonly file: string; readonly lines: readonly string[] } => ({
+  faults: readonly Pick<CouldNotRunError, 'name' | 'message'>[],
+): {
+  readonly file: string;
+  readonly lines: readonly string[];
+  /** Whether the disk did not take it. */
+  readonly isClosed: boolean;
+} => ({
   file: fileOf(plan),
+  isClosed: faults.some(({ name }) => name === 'unwritable'),
   lines: faults.map(({ name, message }) => onOneLine(`- ${fileOf(plan)}: ${name}: ${message}`)),
 });
 
@@ -53,6 +67,15 @@ const listLines = (all: readonly Pick<PlansOfRepository, 'lists'>[]): readonly s
       leftOnMain: new Map(),
     })),
   );
+
+/** Put the new text of a plan in its place, or say why it is not put there. */
+async function putText(
+  fileSystem: PlanWriter,
+  file: string,
+  text: string,
+): Promise<Result<void, WriteError | typeof NO_PAGE>> {
+  return isTurtle(file) ? err(NO_PAGE) : writeOne(fileSystem, file, text);
+}
 
 /**
  * Write an id for each `id: new`, and a new version into each plan whose text has changed, wherever
@@ -76,18 +99,16 @@ export async function stampPlans(
   );
   const written: string[] = [];
   const left: ReturnType<typeof notStamped>[] = [];
-  let isClosed = false;
   for (const { file, plan } of found) {
     const stamped = await stamp(plan, mint, ontology);
     if (!stamped.ok) {
       left.push(notStamped(plan, stamped.error));
     } else if (stamped.value !== plan.text) {
-      const put = await writeOne(fileSystem, file, stamped.value);
-      if (put.ok) {
+      const placed = await putText(fileSystem, file, stamped.value);
+      if (placed.ok) {
         written.push(fileOf(plan));
       } else {
-        isClosed = true;
-        left.push(notStamped(plan, [put.error]));
+        left.push(notStamped(plan, [placed.error]));
       }
     }
   }
@@ -101,7 +122,7 @@ export async function stampPlans(
     ? said(output)
     : {
         // A plan is at fault with 1, and not where the disk is.
-        exitCode: isClosed ? 2 : 1,
+        exitCode: left.some(({ isClosed }) => isClosed) ? 2 : 1,
         output: [...output, '', ...section('Not stamped', causes, String(left.length))],
         errors: [],
       };

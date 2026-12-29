@@ -3,7 +3,7 @@
 import { unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { oneWordEach, wordsOf } from './words.js';
+import { fieldsOf, oneWordEach, wordsOf } from './words.js';
 
 const TERM = 'https://example.test/plans#';
 const context = {
@@ -34,6 +34,25 @@ describe('the words of a context', () => {
 
   it.each(['{', '[]', '{}'])('are none where the text holds no context: %s', (text) => {
     expect(wordsOf(text).size).toBe(0);
+  });
+});
+
+describe('the fields of a context', () => {
+  it('are each told by its word, its type, what its addresses are typed without, and its own words', () => {
+    const state = {
+      '@id': `${TERM}state`,
+      '@type': '@vocab',
+      '@context': { '@base': 'https://example.test/base/', 'not begun': `${TERM}notBegun` },
+    };
+    const fields = fieldsOf(JSON.stringify({ '@context': { state, title: `${TERM}title` } }));
+
+    expect(fields.get(`${TERM}state`)).toStrictEqual({
+      word: 'state',
+      type: '@vocab',
+      base: 'https://example.test/base/',
+      values: new Map([[`${TERM}notBegun`, 'not begun']]),
+    });
+    expect(fields.get(`${TERM}title`)).toStrictEqual({ word: 'title', values: new Map() });
   });
 });
 

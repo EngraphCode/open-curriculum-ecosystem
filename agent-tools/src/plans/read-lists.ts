@@ -14,7 +14,7 @@ import {
   asGitSpells,
   filesOf,
   findLate,
-  readMarkdown,
+  readTexts,
   tellInFolder,
   tellPlan,
   type Late,
@@ -168,7 +168,7 @@ export interface FromCheckout {
   readonly lists: Omit<ReadLists, 'onMain' | 'leftOnMain'>;
   /** Every plan, those of the folder of plans first. */
   readonly plans: readonly TextFile[];
-  /** Every Markdown file, a plan or not. */
+  /** Every Markdown file, a plan or not, and the page of every plan that is Turtle. */
   readonly texts: readonly TextFile[];
 }
 
@@ -195,10 +195,11 @@ async function surveyOf(
   }
   const own = asGitSpells(inFolder, files.value);
   const isRead = new Set(own.map((file) => file.path));
-  const texts = await readMarkdown(
+  const texts = await readTexts(
     top,
     files.value.filter((file) => !isRead.has(file)),
     fileSystem,
+    { terms: words.page, isOut },
   );
   if (!texts.ok) {
     return texts;
