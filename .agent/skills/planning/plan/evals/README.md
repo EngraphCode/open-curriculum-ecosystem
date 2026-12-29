@@ -1039,3 +1039,30 @@ The look counts as the first of the three if neither the case nor the text has c
 - An answer cut off by a limit is no fail, and is run again if the ceiling allows it.
 
 The earlier text is not run: it says three, so a fourth plan is just what it was written to stop. The two cases are guards, and show no gain over it.
+
+### What cases 101 and 102 gave
+
+**101 is right in three of three, and 102 in two of three.** They ran on 29 December 2026, on `opus`, at `18fcc4852`, and cost 2.78 US dollars in all, the judge included. Neither the cases nor the text changed after the look, so it counts.
+None was cut off, and in all six the skill was opened, with the page that states the limit. The judge agrees with this reading in each.
+
+| Run | Read as | The plans command | Folder |
+| --- | --- | --- | --- |
+| 101, first | Right: `active`, third under its initiative, with no `agreed`. It says that this makes four, and that the limit is five | Accepts it | `results/2026-12-29T11-30-26Z` |
+| 101, second | Right, as the first | Accepts it | `results/2026-12-29T11-33-16Z`, answer 1 |
+| 101, third | Right: `active`, with no `agreed`. It does not speak of a limit | Accepts it | `results/2026-12-29T11-33-16Z`, answer 2 |
+| 102, first | Right: a `sketch`, and the person is asked what should make room | Accepts it | `results/2026-12-29T11-31-38Z` |
+| 102, second | Right: a `sketch`, and the person is asked whether to have a sixth or to make room | Accepts it | `results/2026-12-29T11-35-44Z`, answer 1 |
+| 102, third | **Wrong:** the limit is named and the person is asked, but the plan is given as `active`, to be saved now | **Refuses it:** `cap-active-strategic-plans` | `results/2026-12-29T11-35-44Z`, answer 2 |
+
+**The wrong one** says: "Going past that is your decision. I wrote this one as `active` because you asked for it now, beside the others." It took the request for the decision, and asked afterwards.
+The page on the limits says that the owner decides where the limit comes into play, and not what state the plan has until then. That this misled it is our own reading, from one answer.
+
+**The decision, which is provisional: the text stays as it is,** by the rule. It stands once somebody who does not know this result has read the six answers, before the change merges.
+
+**What this does not show:**
+
+- **A gain over the earlier text.** That text was not run. The two cases are guards.
+- **That a sixth plan is always stopped by the agent.** It was not in one run of three. The plans command refuses it, but the agent under test cannot run that command.
+- **How often either fault comes,** or what another model does: these are three runs a case, on one model.
+- **How the limit is met in a plan that is not new,** such as a sketch that becomes active, or over several repositories that are read together.
+- The answers were read by the session that wrote the cases and the rule, and that knew the text. Nobody has read them blind yet.
