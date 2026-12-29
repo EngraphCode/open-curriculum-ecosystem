@@ -108,6 +108,14 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Handoff**: none.
 - **Tier**: none; a human.
 
+### Goal Aligner
+
+Makes sure work stay aligned with agreed priorities. Keeps track of goals. Periodically checks if work is current work is aligned with those goals. If it is no longer aligned, raises the issue using a template to the Lead Coordinator, the Lead Coordinator then addresses the issue without replying to the Goal Aligner, the Goal Aligner stops until their next check is due, there is no back and forth, no discussion, just an evaluation and if work is found lacking a report, nothing else. Starts no subagents. Does almost nothing. Preserves understanding and context on a much longer timescale that the Lead Coordinator.
+
+### Lead Coordinator
+
+Leads coordination, organise and delegates to Coordinators, does not implement. Works on a longer timescale than a Coordinator, preserves understanding and context on a longer timescale than a Coordinator.
+
 ### Coordinator
 
 - **For**: one lane's continuity and its coherence per unit of owner attention, while the agents
@@ -259,6 +267,8 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
   a fresh adjudicator who has not seen their verdicts settles it.
 
 ### Intake
+
+Deprecated: replaced by the idea page
 
 - **For**: keeping the owner's stream of ideas, requests and feedback from derailing what runs now.
 - **Owns**: recording each item word for word, and routing it as one of three kinds: a ruling on

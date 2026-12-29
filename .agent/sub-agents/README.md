@@ -1,4 +1,7 @@
-# Sub-agent Prompt Architecture
+# Sub-agent Definition Architecture
+
+> This file, and  operational/oak/oak-open-curriculum-ecosystem/.agent/sub-agents/roles.md and operational/oak/oak-open-curriculum-ecosystem/.agent/sub-agents/roles-and-agents.md, need reviewing and updating.
+> All of the agent definition files need to be converted to pure data with an enforced ontology, the same way we do for plans.
 
 This directory holds everything about the Practice's roles and the agent definitions that
 instantiate them: the roles themselves, the guidance on how the two relate, and the definitions,
