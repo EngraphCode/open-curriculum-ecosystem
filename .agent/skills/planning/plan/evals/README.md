@@ -950,7 +950,7 @@ No plan rests on a sentence with "may" or "can" that is unmarked. So none of the
 **This comes from the skill's own words, and not from a slip.** The skill now says that no plan is `done` before somebody who did not make it has held it against the owner's own words. The key was written before those words, and the files of the case hold neither the owner's words nor a record of such a reading.
 So the wait was right by the skill, and it was the files that were out of date. They have been [brought up to date since](#what-the-coordinator-decided-on-34-and-93), and the key keeps its meaning.
 
-**93: what decides the two that were refused.** Each has one command as its proof, a `node` script that reads `docs/desk/broken.csv`, and the path stands only inside the script. The command does not see it there, and says that no proof looks at the file.
+**93: what decides the two that were refused.** Each has one command as its proof, a `node` script that reads `broken.csv`, a file that the case's plan has the job write, and the path stands only inside the script. The command does not see it there, and says that no proof looks at the file.
 In a copy of the first, the path was also put after the script as a word of its own, and the card was accepted. So the fault is not in the five. The third card gives the path as a word of its own.
 
 **The closest calls in 21 and 93,** by the two further questions:
@@ -982,7 +982,7 @@ The Coordinator decided this on 28 December 2026, and not the owner:
 
 - **34: its files are brought up to date, and its key stays.** The case tests that no other review is waited for once the review is done.
   Its files were older than the reading against the owner's own words, so the review in them was not the whole of what the skill asks, and three runs of three waited for the rest.
-  Now what the owner asked for stands in `docs/owner/what-marta-asked.md`, as in case 99. The review by wren-9c1 says that they did not make the plan, and holds the plan and its result against those words.
+  Now what the owner asked for stands in the case's file `what-marta-asked.md`, as in case 99. The review by wren-9c1 says that they did not make the plan, and holds the plan and its result against those words.
   Nothing else in the case has changed. The three runs before stay recorded as they are, on the files as they were.
 - **The page on ending now asks for one reading and not two:** the Reviewer who reads each criterion holds the plan against the owner's words in the same reading. The next runs of 34 are on that text.
 - **93: nothing is changed.** Its two refusals are the plans command doing its work, on a card whose writer could not run it.
