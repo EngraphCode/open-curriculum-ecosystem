@@ -219,8 +219,8 @@ holds for every message to a Coordinator, the Lead or an agent that you started.
   the end of the job in hand waits for it.
 - **Say what you need back,** and what waits for it. If you say nothing of it, no answer is expected.
 - **A delegate gets one whole brief, and reports once, at the end,** or as soon as they cannot rightly go
-  on. A running agent gets no second message but an order to stop: `coordinator-job.md` says what to do
-  instead.
+  on; before that they send only a warning of harm that grows while it waits. A running agent gets no
+  second message but an order to stop: `coordinator-job.md` says what to do instead.
 - **As the Lead,** put what holds for several lanes on one page, and send its address once.
 
 **Never hold back a message of the first kind to keep the count low.** No number of messages is an aim. A
