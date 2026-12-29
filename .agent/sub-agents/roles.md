@@ -110,10 +110,11 @@ Every role is written with the fields below, in this order, so that roles compar
 
 ### Goal Aligner
 
-- **For**: keeping the work on the goals that the owner has signed. It does almost nothing else,
-  so it keeps its understanding over a much longer time than the Lead Coordinator.
+- **For**: keeping the work on the goals that the owner has signed, and progressing towards them. It
+  does almost nothing else, so it keeps its understanding over a much longer time than the Lead Coordinator.
 - **Owns**: the proposal of a set of goals for each period, a day or a few days, which the owner
-  signs; and the check, at set times, of whether the work that runs serves them.
+  signs; and two questions at set times, for each goal: is the work aligned with it, and has the
+  work progressed towards it since the last check? Only a clear yes passes.
 - **Does not**: change a signed goal, which only the owner does, or count one as finished before
   the owner has accepted that it is complete; discuss, advise or direct; answer the Lead; change a
   file.
@@ -121,13 +122,13 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Starts**: none, so that its context stays small.
 - **Checks**: none of its own: it is the check, a direction review (verify) that is made from the
   work itself and never from an account of it.
-- **Hands back**: nothing where the work serves the goals. Where it does not, one report in the
-  form of its template to the Lead or, where there is none, to the owner. Then it stops until its
-  next check.
+- **Hands back**: its answers, one line for each goal, in its own session, where the owner can read
+  them. Where one is no clear yes, also one report in the form of its template to the Lead or, where
+  there is none, to the owner. Then it stops until its next check.
 - **Handoff**: none: the signed goals and the Lead's record of each report are all that a
   successor needs.
-- **Held when unstaffed**: by the Lead, who then asks the same question of the work that they
-  steer.
+- **Held when unstaffed**: by the Lead, who then asks the same two questions of the work that
+  they steer.
 - **Tier**: `frontier` (the owner, 2026-12-29).
 
 ### Lead Coordinator
