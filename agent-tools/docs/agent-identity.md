@@ -256,9 +256,9 @@ explicit owner/operator override.
 ### Claude Code `SessionStart` wiring
 
 The Claude Code `SessionStart` hook fires when the harness starts a new
-session or resumes one. The harness pipes a JSON object on stdin containing
-`session_id`, `transcript_path`, `cwd`, `hook_event_name`, `source`, and
-`model`. The wiring is:
+session, resumes one or has compacted one. The harness pipes a JSON object on stdin containing
+`session_id`, `transcript_path`, `cwd`, `hook_event_name`, `source`,
+sometimes `model` and, for a session started with an agent, `agent_type`. The wiring is:
 
 1. `.claude/settings.json` declares a `SessionStart` hook entry running
    `.claude/hooks/practice-session-identity.mjs`.
@@ -284,7 +284,10 @@ session or resumes one. The harness pipes a JSON object on stdin containing
    export line to the file path given in `$CLAUDE_ENV_FILE` (per the
    [Claude Code hooks docs](https://code.claude.com/docs/en/hooks)), and
    prints a `hookSpecificOutput` JSON object whose `additionalContext`
-   carries the agent identity row.
+   carries the agent identity row. Where `source` is `compact` and the payload
+   has no `agent_id`, it adds the words of
+   `agent-tools/src/claude/after-compaction.ts`, which lead the session back to
+   its role's template and the regrounding steps.
 4. Subsequent Bash tool calls in the session see
    `$PRACTICE_AGENT_SESSION_ID_CLAUDE`, so any tool using CLI identity
    resolution (e.g. `pnpm agent-tools:agent-identity --platform <label> --format display`)
