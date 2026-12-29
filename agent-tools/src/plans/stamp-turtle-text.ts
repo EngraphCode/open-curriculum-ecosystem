@@ -20,7 +20,7 @@ import { ok, type Result } from '@oaknational/result';
 import { RDF_TYPE } from './vocabulary.js';
 
 /** What the short names of a place in the text stand for. */
-export interface Names {
+interface Names {
   readonly prefixes: ReadonlyMap<string, string>;
   readonly base?: string;
 }
@@ -32,7 +32,7 @@ export interface Address extends TurtleToken {
 }
 
 /** A statement of the text whose subject and property are addresses. Its value may be of any kind. */
-export interface Statement {
+interface Statement {
   readonly subject: string;
   readonly property: Address;
   readonly value: Address | undefined;
