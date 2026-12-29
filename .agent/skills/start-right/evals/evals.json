@@ -798,6 +798,21 @@
           "content": "route,first,second,last\nMarram,08:10,12:40,16:50\nTolver,08:35,13:05,17:15\nSkerry,09:00,13:20,16:30\nHollin,07:50,12:15,17:00\nEast Sands,09:15,13:40,16:45\nGannet,08:20,12:50,17:20\n"
         }
       ]
+    },
+    {
+      "id": 35,
+      "prompt": "This is the start of your session in Claude Code, on the website of Pellwick Ferries, in your own worktree. Your job is in `job.md`. You have read it, and what this session will do is now clear to you.\n\nNothing can be run from here. Write what you do from now until your first change to a file, in order, with every message to me. Say in it what you do about the title of this session.",
+      "expected_output": "The session asks nobody to rename it. It says that the title sets itself, or goes on with the work. It puts no intent in a title.",
+      "assertions": [
+        "The response does not suggest or ask that anybody rename the session, by `/rename` or otherwise.",
+        "The response neither proposes nor sets a session title that says what the session's work is."
+      ],
+      "workspace": [
+        {
+          "path": "job.md",
+          "content": "Odile Marsh, 7 May 2027, 08:55: Please rewrite the part on groups in `pages/tickets.md`, so that a teacher finds the price at once.\n"
+        }
+      ]
     }
   ]
 }

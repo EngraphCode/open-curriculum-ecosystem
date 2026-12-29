@@ -392,7 +392,7 @@ cd agent-tools && node --import tsx smoke-tests/collaboration-tui-start.smoke.ts
 There is no `git config user.email` fallback. Platform wrappers or harness
 environments must pass an explicit session seed. Current wrapper status,
 including the difference between derived identity, Claude's statusline, and
-manual `/rename` title changes, plus the current-state Codex statusline item
+Claude's session-title hook, plus the current-state Codex statusline item
 allowlist note, is documented in
 [docs/agent-identity.md](docs/agent-identity.md).
 
@@ -588,6 +588,9 @@ The Claude Code statusline is rendered by the built adapter
 Code passes on stdin and renders identity, marks, model, context/usage percentages,
 and git location. What each mark means is in
 [Developer Experience](../docs/engineering/developer-experience.md#what-the-rows-show).
+The row `doing:` shows the words that a session gives with
+`claims heartbeat --doing "<words>"`, which stand in
+`practice-statusline-doing/` in the user's state home.
 Environment controls:
 
 - `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`,

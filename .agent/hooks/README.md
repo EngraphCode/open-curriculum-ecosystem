@@ -79,8 +79,12 @@ The hook layer follows a small Policy Spine. The layers are not peers.
    does not redefine the policy. Hooks that activate no policy are
    registered here without a policy key: the `SessionStart` identity
    adapters (Claude Code and Codex), which add session context; the Read and `UserPromptSubmit`
-   secrets scans, which block a read or a prompt that holds a secret; and
-   the `PreCompact` observer, which observes and never decides.
+   secrets scans, which block a read or a prompt that holds a secret; Claude
+   Code's `UserPromptSubmit` session-title hook
+   (`agent-tools/dist/src/bin/claude-session-title-hook.js`, through the
+   `log-hook-errors.sh` wrapper), which sets the session's title and
+   decides nothing; and the `PreCompact` observer, which observes and never
+   decides.
 3. **Workspace-owned runtime** — the single prebuilt
    `agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js` dispatcher
    artefact, shared by the Bash, Edit, and Write matchers and invoked through
@@ -422,7 +426,11 @@ The native activation invokes a **prebuilt** artefact
 serving the Bash, Edit, and Write matchers), not the
 TypeScript source. The PreCompact observer
 (`agent-tools/dist/src/bin/claude-pre-compact-observe-hook.js`) is a second
-prebuilt artefact under the same two freshness points. `dist/` is gitignored,
+prebuilt artefact under the same two freshness points, and the session-title hook
+(`agent-tools/dist/src/bin/claude-session-title-hook.js`) a third. Where the
+session-title hook is not built, `node` exits 1 at each prompt: the wrapper logs it in
+`.claude/logs/hook-errors.log`, and the prompt goes on, since only exit 2 blocks
+one. `dist/` is gitignored,
 so each artefact is materialised by the build, and its freshness is
 guaranteed at two points:
 

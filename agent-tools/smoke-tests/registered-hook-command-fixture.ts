@@ -67,22 +67,26 @@ const eventGroupsSchema = z.array(
 );
 
 /**
- * The one command `.claude/settings.json` registers for the event and matcher.
+ * The one command `.claude/settings.json` registers for the event, matcher and
+ * script.
  *
  * @param event - The hook event, such as `PreCompact` or `UserPromptSubmit`.
  * @param matcher - The matcher group's `matcher`, such as `Read`; when it is
  *   omitted, every group registered for the event counts.
+ * @param script - The file name of the script that the command runs, to pick one
+ *   of several commands of an event.
  * @returns The command text; the smoke fails when none or several are registered.
  */
-export function registeredHookCommand(event: string, matcher?: string): string {
+export function registeredHookCommand(event: string, matcher?: string, script?: string): string {
   const text = readFileSync(join(repoRoot, '.claude', 'settings.json'), 'utf8');
   const parsed: unknown = JSON.parse(text);
   const groups = eventGroupsSchema.parse(settingsSchema.parse(parsed).hooks[event] ?? []);
   const commands = groups
     .filter((group) => matcher === undefined || group.matcher === matcher)
-    .flatMap((group) => group.hooks.map((hook) => hook.command));
+    .flatMap((group) => group.hooks.map((hook) => hook.command))
+    .filter((command) => script === undefined || command.includes(`/${script}`));
   if (commands.length !== 1) {
-    const selection = matcher === undefined ? event : `${event} ${matcher}`;
+    const selection = [event, matcher, script].filter((part) => part !== undefined).join(' ');
     assert.fail(`expected exactly one ${selection} command, found ${commands.length}`);
   }
   return commands[0];
