@@ -287,7 +287,8 @@ sometimes `model` and, for a session started with an agent, `agent_type`. The wi
    carries the agent identity row. Where `source` is `compact` and the payload
    has no `agent_id`, it adds the words of
    `agent-tools/src/claude/after-compaction.ts`: identify your agent role, read
-   its definition again, and take the regrounding steps. They name the role's
+   its definition again, take the regrounding steps unless it says otherwise,
+   and stay stopped if the human engineer had stopped you. They name the role's
    template where its agent file does.
 4. Subsequent Bash tool calls in the session see
    `$PRACTICE_AGENT_SESSION_ID_CLAUDE`, so any tool using CLI identity

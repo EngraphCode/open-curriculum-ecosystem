@@ -9,8 +9,8 @@
  * agent file, which already names it, so there is no second list either.
  *
  * `agent_type` comes from outside: only a plain agent name is ever made part of
- * a path. Whatever cannot be read or used gives the same words without the
- * template's path, or none at all, and never a failure.
+ * a path. Whatever cannot be read or used gives the words for a session that
+ * may have no role, or none at all, and never a failure.
  *
  * @packageDocumentation
  */
@@ -57,8 +57,11 @@ export function afterCompactionContext(input: AfterCompactionInput): string | un
   }
   const regrounding = `${projectRoot}/${REGROUNDING_PATH}`;
   const template = templateFor(fields.agent_type, projectRoot, readTextFile);
-  const definition = template === undefined ? '' : `: \`${template}\``;
-  return `[After a compaction] Identify your agent role, and read its definition again, whole, before anything else${definition}. Then take the four first steps in \`${regrounding}\`.`;
+  const role =
+    template === undefined
+      ? 'Identify your agent role, if you have one, and read its definition again, whole, before anything else.'
+      : `Identify your agent role, and read its definition again, whole, before anything else: \`${template}\`.`;
+  return `[After a compaction] ${role} Then, unless it says otherwise, take the four first steps in \`${regrounding}\`. If the human engineer had stopped you, stay stopped.`;
 }
 
 /** The path of the role's template, where its agent file names one that is there. */

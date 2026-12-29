@@ -47,12 +47,24 @@ describe('the SessionStart context after a compaction', () => {
     ['a role whose template is gone', { agent_type: 'lost' }],
     ['a role that leads out of the agents folder', { agent_type: '../outside' }],
     ['a role that is not text', { agent_type: ['guide'] }],
-  ])('gives a session with %s the same text, without the path', (_case, fields) => {
+  ])('gives a session with %s the same text, but takes no role for granted', (_case, fields) => {
     const withPath = contextFor({ source: 'compact', agent_type: 'guide' });
 
     expect(contextFor({ source: 'compact', ...fields })).toBe(
-      withPath.replace(`: \`${TEMPLATE}\``, ''),
+      withPath
+        .replace('your agent role,', 'your agent role, if you have one,')
+        .replace(`: \`${TEMPLATE}\``, ''),
     );
+  });
+
+  it.each([
+    ['a role', { agent_type: 'guide' }],
+    ['no role', {}],
+  ])('lets the definition and a stop outrank the steps, with %s', (_case, fields) => {
+    const context = contextFor({ source: 'compact', ...fields });
+
+    expect(context).toContain('unless it says otherwise, take the four first steps');
+    expect(context).toContain('If the human engineer had stopped you, stay stopped.');
   });
 
   it.each(['startup', 'resume', 'clear', 'fork', undefined])(
