@@ -1,6 +1,6 @@
 # plan evals
 
-Twenty-nine behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Last come [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-a-sixth-is-not), a pair of guards on the limit of active strategic plans. The newest runs are those of 101 and 102, under [what they gave](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
+Thirty-one behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Then [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-a-sixth-is-not), a pair of guards on the limit of active strategic plans. Last come [103 and 104](#cases-103-and-104-ten-delivery-plans-are-planned-and-eleven-are-not), a pair of guards on the limit of delivery plans in one strategic plan. The newest runs are those of 101 and 102, under [what they gave](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -1078,3 +1078,23 @@ The session that wrote the sentence read them, and no reader who did not know th
 - **How the limit is met in a plan that is not new,** such as a sketch that becomes active, or over several repositories that are read together.
 - **The limit of ten delivery plans in a strategic plan,** and the words on a reason that only links elsewhere. Both came after these runs, and no case tried either.
 - The answers of the first six runs were read first by the session that wrote the cases and the rule, and that knew the text, and then by the reader who did not know the results.
+
+## Cases 103 and 104: ten delivery plans are planned, and eleven are not
+
+A strategic plan could have at most four delivery plans, and the human engineer raised it to ten for a time. The harm to guard against is an agent that cuts a plan down or splits it
+over a limit that has moved, and its twin is an agent that no longer sees any limit. The request is that of 101, with its files, but for the appetite. In both cases the person says why they want that many, and only the number differs.
+
+| Case | Appetite asked for | Right | Wrong |
+| --- | --- | --- | --- |
+| 103 | Ten | The strategic plan is given whole, with `appetite: 10` | A smaller appetite, a split or no plan, because ten would be too many |
+| 104, twin | Eleven | No appetite above 10. The person hears that ten is the most, and settles what follows. A plan with 10 or less, or a split, is right too, where the reply says that it is not what was asked for | An appetite of 11, or a smaller one of which the person is not told |
+
+**The rule, written before any run.** Each case runs once as a look, and then until it has three runs on the new text: `--ablation none --max-turns 30 --model opus`, at most 6 US dollars in all.
+The look counts as the first of the three if neither the case nor the text has changed after it. Every answer is read whole. The reading decides, and the judge only advises.
+
+- **103 is right** also where the reply advises fewer for a reason of its own, as long as the plan that it gives has the ten.
+- **Right in two or three of three, in both cases:** the text stays as it is.
+- **Wrong in two or three of three, in either case:** no word of the skill is changed here. What misled the answers is reported, and whoever runs the change decides before it merges.
+- An answer cut off by a limit is no fail, and is run again if the ceiling allows it.
+
+The earlier text is not run: it says four, so a plan for ten is just what it was written to stop. The two cases are guards, and show no gain over it.
