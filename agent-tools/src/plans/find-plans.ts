@@ -16,7 +16,7 @@ import type { CouldNotRunError } from './command-result.js';
 import { readOne, type PlanFileSystem, type TextFile } from './file-system.js';
 import type { PageTerms } from './page-terms.js';
 import type { PlanWords } from './plan-words.js';
-import { isTurtle, pageFromTurtle, typesFromTurtle } from './turtle-page.js';
+import { isTurtle, pageAsRead, speaksOfPlans, typesFromTurtle } from './turtle-page.js';
 
 /** The types of what a plan links to by its id, and that is no plan. */
 const RECORDS: ReadonlySet<string> = new Set(['DecisionRecord', 'ThingInUse']);
@@ -190,17 +190,20 @@ interface ReadingTurtle {
 }
 
 /** The text that is judged of a file: that of the page, where it is Turtle. Nothing where that holds no plan. */
-function asPage(
+async function asPage(
   checkout: string,
   file: TextFile,
   { terms, isOut }: ReadingTurtle,
-): Result<TextFile | undefined, CouldNotRunError> {
+): Promise<Result<TextFile | undefined, CouldNotRunError>> {
   if (!isTurtle(file.path)) {
     return ok(file);
   }
-  return isOut(file.path)
-    ? ok(typesFromTurtle(file, terms))
-    : pageFromTurtle(file, terms, path.join(checkout, file.path));
+  // Another ontology in the checkout, with a fault in it or none, is no matter of the plans.
+  if (!speaksOfPlans(file.text)) {
+    return ok(undefined);
+  }
+  const place = path.join(checkout, file.path);
+  return isOut(file.path) ? typesFromTurtle(file, terms, place) : pageAsRead(file, terms, place);
 }
 
 /**
@@ -219,7 +222,7 @@ export async function readTexts(
     if (!read.ok && read.error.name === 'missing-file') {
       continue;
     }
-    const page = read.ok ? asPage(checkout, read.value, turtle) : read;
+    const page = read.ok ? await asPage(checkout, read.value, turtle) : read;
     if (!page.ok) {
       return page;
     }

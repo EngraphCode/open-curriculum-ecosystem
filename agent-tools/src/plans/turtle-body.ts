@@ -10,8 +10,17 @@ import type { PageTerms } from './page-terms.js';
 import { PLAN, XSD_STRING } from './vocabulary.js';
 
 const TITLE = `${PLAN}title`;
+/** The title as the page opens with it, which the loader gives apart from the field. */
+export const PAGE_HEADING = `${PLAN}pageHeading`;
 /** The text between the title and the first section, which has no heading of its own. */
 export const SUMMARY = `${PLAN}summary`;
+
+/** What stands under the front matter. */
+export interface Body {
+  readonly text: string;
+  /** What went into it, by the property that the loader gives each block. */
+  readonly blocks: ReadonlyMap<string, string>;
+}
 
 /** The Markdown of one block of the page, or nothing where the plan has none. */
 function proseOf(own: readonly Quad[], property: string, faults: string[]): string | undefined {
@@ -35,17 +44,28 @@ export function bodyOf(
   own: readonly Quad[],
   { headings }: Pick<PageTerms, 'headings'>,
   faults: string[],
-): string {
+): Body {
+  const blocks = new Map<string, string>();
   const title = own.find(({ predicate }) => predicate.value === TITLE)?.object.value;
-  const summary = proseOf(own, SUMMARY, faults);
-  const sections = [...headings].flatMap(([property, heading]) => {
+  if (title !== undefined) {
+    blocks.set(PAGE_HEADING, title);
+  }
+  for (const property of [SUMMARY, ...headings.keys()]) {
     const text = proseOf(own, property, faults);
+    if (text !== undefined) {
+      blocks.set(property, text);
+    }
+  }
+  const summary = blocks.get(SUMMARY);
+  const sections = [...headings].flatMap(([property, heading]) => {
+    const text = blocks.get(property);
     return text === undefined ? [] : [`## ${heading}`, text];
   });
-  return [
+  const text = [
     // A heading is one line, whatever the title is.
     ...(title === undefined ? [] : [`# ${title.replaceAll(/\s+/gu, ' ')}`]),
     ...(summary === undefined ? [] : [summary]),
     ...sections,
   ].join('\n\n');
+  return { text, blocks };
 }

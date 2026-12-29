@@ -13,6 +13,8 @@ import { fieldsOf, wordsOf, type Field } from './words.js';
 
 /** What a page is made by. Everything is known by its address. */
 export interface PageTerms {
+  /** The text of the context. */
+  readonly context: string;
   /** Each field, in the order in which a page gives them. */
   readonly fields: ReadonlyMap<string, Field>;
   /** The word for every term, a level of plan among them. */
@@ -37,6 +39,7 @@ export function pageTermsOf(terms: readonly Quad[], contextText: string): PageTe
         .map(({ subject }) => subject.value),
     );
   return {
+    context: contextText,
     fields: fieldsOf(contextText),
     words: wordsOf(contextText),
     levels: allWith(RDFS_SUB_CLASS_OF, `${PLAN}Plan`),

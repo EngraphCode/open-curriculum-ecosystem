@@ -1,7 +1,7 @@
 /** Proves, from source and over a tree in memory, that the command reads a plan in Turtle as it reads its page. */
 
 import { loadFrontMatter } from '@oaknational/graph-ingest/front-matter';
-import { unwrap, unwrapOrThrow } from '@oaknational/result';
+import { unwrap } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { readOntology } from './build-graph.js';
@@ -32,7 +32,7 @@ const PLANS = '/alpha/.agent/plans/tiers';
 const DELIVERY = `${PLANS}/delivery-plan.md`;
 
 /** The sample work plan as Turtle. */
-const workPlanTurtle = (proofKind = 'test'): string => `
+const workPlanTurtle = (proofKind = 'test', summary = 'They are written down.'): string => `
 @prefix : <${PLAN_BASE}> .
 @prefix p: <${PLAN}> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -41,7 +41,7 @@ const workPlanTurtle = (proofKind = 'test'): string => `
   p:serves :${DELIVERY_PLAN} ;
   p:hasCriterion :${CRITERION} ;
   p:agreedAt "2026-01-01T09:00:00Z"^^xsd:dateTime ;
-  p:summary "They are written down." .
+  p:summary "${summary}" .
 :${CRITERION} p:text "The terms load" ; p:hasProof :01900000-0000-7000-8000-000000000004 .
 :01900000-0000-7000-8000-000000000004 p:proofKind p:${proofKind} .
 `;
@@ -117,11 +117,12 @@ describe('a plan in Turtle', () => {
     );
   });
 
-  it('has the marks of its page, that of its agreement among them', async () => {
+  it('has the marks of its page, those of its agreement and its sections among them', async () => {
     const ontology = unwrap(readOntology(ontologyFiles));
+    const turtle = `${workPlanTurtle()} :${WORK_PLAN} p:intent "Everybody uses *one* list." .`;
     const page = unwrap(
       pageFromTurtle(
-        { path: 'work-plan.ttl', text: workPlanTurtle() },
+        { path: 'work-plan.ttl', text: turtle },
         planWordsOf(ontology).page,
         'work-plan.ttl',
       ),
@@ -131,26 +132,93 @@ describe('a plan in Turtle', () => {
         { repository: 'alpha', path: 'delivery-plan.md', text: deliveryPlanText },
         { repository: 'alpha', path: 'work-plan', text },
       ];
-      const loaded = await loadFrontMatter(files, formsOf(ontology));
-      return marksOf(
-        loaded.ok ? loaded.value : unwrapOrThrow({ ok: false, error: new Error(text) }),
-        ontology.markTerms,
-      );
+      return marksOf(unwrap(await loadFrontMatter(files, formsOf(ontology))), ontology.markTerms);
     };
 
-    expect(await marks(page?.text)).toStrictEqual(await marks(workPlanText()));
+    const ofThePage = await marks(`${workPlanText()}\n## Intent\n\nEverybody uses *one* list.\n`);
+    expect(await marks(page?.text)).toStrictEqual(ofThePage);
+    expect(ofThePage).not.toStrictEqual(await marks(workPlanText()));
   });
 
   it.each([
-    ['holds no plan', `<${PLAN_BASE}a> <${PLAN}title> "A" .`, 'bad-plan'],
-    ['is no Turtle', 'a b', 'bad-turtle'],
-    ['has a term with no word', `${workPlanTurtle()} :${WORK_PLAN} p:colour "red" .`, 'bad-plan'],
-  ])('ends the run by its path, where a file in the folder of plans %s', async (_, text, name) => {
-    const { exitCode, output, errors } = await run({ [`${PLANS}/work/a.ttl`]: text });
+    [
+      'holds no plan',
+      `${PLANS}/work/a.ttl`,
+      `<${PLAN_BASE}a> <${PLAN}title> "A" .`,
+      'bad-plan',
+      'It holds no plan, and lies in the folder of plans.',
+    ],
+    ['is no Turtle', `${PLANS}/work/a.ttl`, 'a b', 'bad-turtle', 'on line 1'],
+    [
+      'speaks of a plan elsewhere, and is no Turtle',
+      '/alpha/docs/a.ttl',
+      `<${PLAN_BASE}a> a <${PLAN}WorkPlan>`,
+      'bad-turtle',
+      'on line 1',
+    ],
+    [
+      'has a heading in its prose, which would begin a section',
+      `${PLANS}/work/a.ttl`,
+      workPlanTurtle('test', String.raw`Written.\n\n## Intent\n\nNobody stated it.`),
+      'bad-plan',
+      `<${PLAN}intent> is not read from the page as it is said here.`,
+    ],
+    [
+      'has a title that is no plain words',
+      '/alpha/docs/a.ttl',
+      workPlanTurtle().replace('"Write the terms"', '"Write *the* terms"'),
+      'bad-plan',
+      `<${PLAN}pageHeading> is not read from the page as it is said here.`,
+    ],
+  ])('ends the run by its path, where a file %s', async (_, file, text, name, words) => {
+    const { exitCode, output, errors } = await run({ [file]: text });
 
     expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
     expect(errors.join('\n')).toContain(`${name}: `);
-    expect(errors.join('\n')).toContain(`${PLANS}/work/a.ttl: `);
+    expect(errors.join('\n')).toContain(`${file}: `);
+    expect(errors.join('\n')).toContain(words);
+  });
+
+  it.each([
+    ['a term with no word', 'p:colour "red"', 'colour: red', 'colour is not a field here'],
+    [
+      'a heading that the program works out',
+      'p:pageHeading "Two"',
+      'page_heading: Two',
+      'page_heading is added by the program: leave it out',
+    ],
+  ])('is refused for %s by the words of its page', async (_, statement, field, words) => {
+    const turtle = `${workPlanTurtle()} :${WORK_PLAN} ${statement} .`;
+    const page = workPlanText().replace('type: WorkPlan', `type: WorkPlan\n${field}`);
+    const ofTurtle = await run({ [`${PLANS}/work-plan.ttl`]: turtle });
+    const ofPage = await run({ [`${PLANS}/work-plan.md`]: page });
+
+    expect([ofTurtle.exitCode, ofPage.exitCode]).toStrictEqual([1, 1]);
+    expect(ofTurtle.output.join('\n')).toContain(words);
+    expect(ofPage.output.join('\n')).toContain(words);
+  });
+
+  it('is read as far as it goes where it stood on main, and tells each term that was renamed since', async () => {
+    const ontology = unwrap(readOntology(ontologyFiles));
+    const page = unwrap(
+      pageFromTurtle(
+        {
+          path: 'work-plan.ttl',
+          text: `${workPlanTurtle()} :${WORK_PLAN} p:goal :two ; p:why "So." ; p:id "x" . :two p:text "A" .`,
+        },
+        planWordsOf(ontology).page,
+        'work-plan.ttl',
+      ),
+    );
+    const files = [{ repository: 'alpha', path: 'work-plan', text: page?.text ?? '' }];
+    const loaded = unwrap(
+      await loadFrontMatter(files, { ...formsOf(ontology), asFarAsItGoes: true }),
+    );
+
+    expect(new Set(loaded.leftOut.map(({ key }) => key))).toStrictEqual(
+      new Set(['goal', `${PLAN}id`, 'why']),
+    );
+    expect(loaded.quads.map(({ object }) => object.value)).toContain('The terms load');
   });
 
   it('is counted, and not judged, in a folder of plans that are not real', async () => {
@@ -184,8 +252,11 @@ describe('a plan in Turtle', () => {
 });
 
 describe('Turtle that holds no plan', () => {
-  it('is passed over outside the folder of plans', async () => {
-    const { exitCode } = await run({ '/alpha/docs/a.ttl': `<${PLAN_BASE}a> <${PLAN}title> "A" .` });
+  it.each([
+    ['', `<${PLAN_BASE}a> <${PLAN}title> "A" .`],
+    [', broken, with no term of the plans', '<https://example.org/a> a'],
+  ])('is passed over outside the folder of plans%s', async (_, text) => {
+    const { exitCode } = await run({ '/alpha/docs/a.ttl': text });
 
     expect(exitCode).toBe(0);
   });

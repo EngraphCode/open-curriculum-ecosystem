@@ -20,7 +20,7 @@ import {
   type TextFile,
 } from './file-system.js';
 import type { PageTerms } from './page-terms.js';
-import { isTurtle, pageFromTurtle } from './turtle-page.js';
+import { isTurtle, pageAsRead } from './turtle-page.js';
 
 /** Where a folder of plans is in the checkout that holds it. */
 export interface Checkout {
@@ -109,15 +109,15 @@ function asRootError(repository: string, error: ReadError): ReadError {
 }
 
 /** Give each plan that is Turtle as its page. One that holds no plan is refused, since each file here is one. */
-function asPages(
+async function asPages(
   folder: string,
   files: readonly TextFile[],
   terms: PageTerms,
-): Result<readonly TextFile[], CouldNotRunError> {
+): Promise<Result<readonly TextFile[], CouldNotRunError>> {
   const pages: TextFile[] = [];
   for (const file of files) {
     const place = path.join(folder, file.path);
-    const page = isTurtle(file.path) ? pageFromTurtle(file, terms, place) : ok(file);
+    const page = isTurtle(file.path) ? await pageAsRead(file, terms, place) : ok(file);
     if (!page.ok) {
       return page;
     }
@@ -145,7 +145,7 @@ async function readRoot(
     return err(asRootError(repository, there.error));
   }
   const files = await readTree(fileSystem, folder, isPlanFile, whyNoPlan);
-  const pages = files.ok ? asPages(folder, files.value, terms) : files;
+  const pages = files.ok ? await asPages(folder, files.value, terms) : files;
   return pages.ok ? ok(pages.value.map((file) => ({ repository, ...file }))) : pages;
 }
 

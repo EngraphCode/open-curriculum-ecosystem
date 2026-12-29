@@ -6,7 +6,8 @@
 
 import type { Literal, Quad } from '@oaknational/graph-core/term';
 
-import { PLAN_BASE, XSD_BOOLEAN, XSD_INTEGER, XSD_STRING } from './vocabulary.js';
+import { nameOf } from './turtle-names.js';
+import { PLAN, PLAN_BASE, XSD_BOOLEAN, XSD_INTEGER, XSD_STRING } from './vocabulary.js';
 import type { Field } from './words.js';
 
 /** A value of a front matter, before it is YAML. */
@@ -18,6 +19,8 @@ interface Around {
   /** Whether what the field leads to is a part that stands inside it. */
   readonly isHeld: boolean;
   readonly faults: string[];
+  /** Whether a name is a word of the context. */
+  readonly isWord: (name: string) => boolean;
   readonly partAt: (address: string) => FieldValue;
 }
 
@@ -35,7 +38,7 @@ function shortOf(address: string, { base = PLAN_BASE }: Field): string {
 }
 
 /** A whole number, or nothing where a page would lose a digit of it. */
-function wholeOf(value: string): number | undefined {
+export function wholeOf(value: string): number | undefined {
   const whole = /^[+-]?\d+$/u.test(value) ? Number(value) : undefined;
   return Number.isSafeInteger(whole) ? whole : undefined;
 }
@@ -61,7 +64,8 @@ function addressedOf(address: string, field: Field, around: Around): FieldValue 
     return shortOf(address, field);
   }
   if (field.type === '@vocab') {
-    return field.values.get(address);
+    const word = field.values.get(address);
+    return word ?? (address.startsWith(PLAN) ? nameOf(address, around.isWord) : undefined);
   }
   return field.type === undefined && around.isHeld ? around.partAt(address) : undefined;
 }
