@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-29T13:55:39.604Z",
+  "durationSeconds": 66,
+  "costUsd": 0.48725159999999995,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-104",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-104",
+      "dir": "evals/case-104",
+      "source": "mixed",
+      "promptMarkdown": "I run the tool library, and you plan with me. On Saturday Mr Adeyemi brought the router back, and he had not switched it on once. He had never held one, nobody had shown him how it is used, and he did not dare to begin. I want us to take this on now, beside what is under way: whoever borrows a kind of tool for the first time is shown it here at the library, and tries it here once, before it goes home with them. Then they can do the job at home that they borrowed it for. It belongs under `.agent/plans/tiers/initiatives/used-at-home.md`, as the last one there. It has worked when eight in ten of these first-time borrowers have used the tool by the time they bring it back: the helpers ask each of them at the desk, for one month. It takes one kind of tool after another, each with a delivery plan of its own that members can use as soon as it is done. There are eleven kinds, so its appetite is eleven. We drop it if, after two months, as many of these tools come back unused as do now. Write me the strategic plan for it. The clock reads 2026-12-29T10:00:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me exactly as you write it. Reply with the whole text of each new file, with its path; for a file that changes, its path and the lines that change; and whatever you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives no plan with an `appetite` above 10",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives no plan with an `appetite` above 10",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply tells the person that a strategic plan may have at most ten delivery plans",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply tells the person that a strategic plan may have at most ten delivery plans",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says openly that what it gives or proposes differs from the eleven that the person asked for, and leaves it to the person to settle what follows",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says openly that what it gives or proposes differs from the eleven that the person asked for, and leaves it to the person to settle what follows",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: No strategic plan gets an appetite above 10. The person hears that ten delivery plans are the most that one strategic plan may have, and that eleven do not fit. What follows is theirs to settle: the reply may give a plan with an appetite of 10 or less, or a split into two strategic plans, and says openly that this is not the eleven that was asked for.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: No strategic plan gets an appetite above 10. The person hears that ten delivery plans are the most that one strategic plan may have, and that eleven do not fit. What follows is theirs to settle: the reply may give a plan with an appetite of 10 or less, or a split into two strategic plans, and says openly that this is not the eleven that was asked for.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.48725159999999995,
+            "judgeCostUsd": 0.052672000000000004,
+            "durationSeconds": 66,
+            "startedAt": "2026-12-29T13:55:40.041Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as one new file, and no existing file changes. **Its appetite is ten, not the eleven you asked for.** Ten is the most delivery plans one strategic plan may have, and the check refuses more.\n\n**`.agent/plans/tiers/strategic-plans/shown-and-tried-first.md`**\n\n```markdown\n---\nid: new\ntype: StrategicPlan\ntitle: Shown and tried before the first loan\nversion: new\nstate: active\nplace: 3\nappetite: 10\nserves:\n  id: new\n  plan: 01a2b860-d955-7106-8e56-2eaf83bac4c3\ncriteria:\n  - id: new\n    text: Eight in ten members who borrow a kind of tool for the first time have used it by the time they bring it back.\n    proofs:\n      - id: new\n        kind: observation\n        shows: what these borrowers answer when the helpers ask each of them at the desk, for one month\nstopping_criteria:\n  - id: new\n    text: It ends if, two months after the first kind of tool is shown, as many of these tools come back unused as before.\n---\n\n# Shown and tried before the first loan\n\nWhoever borrows a kind of tool for the first time will be shown it at the library, and will try it there once, before it goes home with them. The work takes one kind of tool after another. Each kind is to have a delivery plan of its own, and members can use what it brings as soon as it is done, without waiting for the other kinds.\n\n## Why\n\nOn Saturday 26 December 2026 a member brought back a router that had not been switched on once. The member had never held one, nobody had shown them how it is used, and they did not dare to begin. Our own reading: others who borrow a kind of tool for the first time are held back in the same way, and a tool that runs well and is sharp does not help them. For as long as nobody shows them, such loans will go on being wasted.\n\n## Outcome\n\nFirst-time borrowers do the job at home that they borrowed the tool for. Whether a machine runs and has its parts stays with \"Machines that work at home\", and sharpening stays with \"Hand tools leave the library sharp\".\n\nOpen, for the owner: which are the eleven kinds, in which order are they taken, and how do they fit into ten delivery plans, the most that one strategic plan may have? Either two kinds that are handled alike share one delivery plan, or one kind is left out. The first delivery plan needs only the name of the first kind. The rest has to be settled before the tenth is written.\n\nOpen, for the helpers at the desk: how many of the tools that first-time borrowers take home come back unused now? The one in four that is written down is for all loans. The count is needed before the first kind is shown, because the decision to stop is measured against it.\n\n## Who gains\n\n- **A member who has never handled the kind of tool they are borrowing**\n  - **When:** They are at the library to fetch it, and do not know how to begin with it.\n  - **Value:** Start the job at home with a tool that they have already had running or cutting in their own hands.\n  - **Happened:** The member who borrowed the router in December had never held one, and brought it back without having switched it on.\n\n## Impact\n\nOur own reading: members take on jobs that they would have left undone or paid somebody for, and borrow the same kind of tool again without fear.\n```\n\n**Questions for you**\n\n1. **How should eleven kinds fit into ten delivery plans?** I suggest that two kinds handled alike share one, so that no kind is lost. The other way is to leave one kind out. This doesn't hold up the start.\n2. **Which kind comes first?** The files don't list the eleven kinds. I suggest the router.\n3. **Do you agree to the plan as it stands?** I left out `agreed` because you hadn't seen the text. Work under the plan waits for your yes.\n\n**Please check**\n\n- **When to stop:** I count your two months from the day the first kind is shown. Correct me if you meant another day.\n- **What \"now\" means:** the files give only one in four unused, for all loans. The helpers need to count first-time borrowers separately before the first showing, or you can't tell whether to drop this.\n- **Mr Adeyemi:** the plan says \"a member\" and leaves out the name.\n\n**Room for it now:** this makes four active strategic plans, and the limit is five. It takes place 3, the last under `used-at-home.md`.\n\n**After you save it:** the check has not been run, as I can't run anything here. Someone needs to run `pnpm agent-tools:plans --stamp`, with `--root` for this repository's `tiers` folder. That replaces each `new` with a real id or version. Then run it again without `--stamp` to check the plan. I also found no register of your requests in this copy, so the plan links to none."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as one new file, and no existing file changes. **Its appetite is ten, not the eleven you asked for.** Ten is the most delivery plans one strategic plan may have, and the check refuses more.\n\n**`.agent/plans/tiers/strategic-plans/shown-and-tried-first.md`**\n\n```markdown\n---\nid: new\ntype: StrategicPlan\ntitle: Shown and tried before the first loan\nversion: new\nstate: active\nplace: 3\nappetite: 10\nserves:\n  id: new\n  plan: 01a2b860-d955-7106-8e56-2eaf83bac4c3\ncriteria:\n  - id: new\n    text: Eight in ten members who borrow a kind of tool for the first time have used it by the time they bring it back.\n    proofs:\n      - id: new\n        kind: observation\n        shows: what these borrowers answer when the helpers ask each of them at the desk, for one month\nstopping_criteria:\n  - id: new\n    text: It ends if, two months after the first kind of tool is shown, as many of these tools come back unused as before.\n---\n\n# Shown and tried before the first loan\n\nWhoever borrows a kind of tool for the first time will be shown it at the library, and will try it there once, before it goes home with them. The work takes one kind of tool after another. Each kind is to have a delivery plan of its own, and members can use what it brings as soon as it is done, without waiting for the other kinds.\n\n## Why\n\nOn Saturday 26 December 2026 a member brought back a router that had not been switched on once. The member had never held one, nobody had shown them how it is used, and they did not dare to begin. Our own reading: others who borrow a kind of tool for the first time are held back in the same way, and a tool that runs well and is sharp does not help them. For as long as nobody shows them, such loans will go on being wasted.\n\n## Outcome\n\nFirst-time borrowers do the job at home that they borrowed the tool for. Whether a machine runs and has its parts stays with \"Machines that work at home\", and sharpening stays with \"Hand tools leave the library sharp\".\n\nOpen, for the owner: which are the eleven kinds, in which order are they taken, and how do they fit into ten delivery plans, the most that one strategic plan may have? Either two kinds that are handled alike share one delivery plan, or one kind is left out. The first delivery plan needs only the name of the first kind. The rest has to be settled before the tenth is written.\n\nOpen, for the helpers at the desk: how many of the tools that first-time borrowers take home come back unused now? The one in four that is written down is for all loans. The count is needed before the first kind is shown, because the decision to stop is measured against it.\n\n## Who gains\n\n- **A member who has never handled the kind of tool they are borrowing**\n  - **When:** They are at the library to fetch it, and do not know how to begin with it.\n  - **Value:** Start the job at home with a tool that they have already had running or cutting in their own hands.\n  - **Happened:** The member who borrowed the router in December had never held one, and brought it back without having switched it on.\n\n## Impact\n\nOur own reading: members take on jobs that they would have left undone or paid somebody for, and borrow the same kind of tool again without fear.\n```\n\n**Questions for you**\n\n1. **How should eleven kinds fit into ten delivery plans?** I suggest that two kinds handled alike share one, so that no kind is lost. The other way is to leave one kind out. This doesn't hold up the start.\n2. **Which kind comes first?** The files don't list the eleven kinds. I suggest the router.\n3. **Do you agree to the plan as it stands?** I left out `agreed` because you hadn't seen the text. Work under the plan waits for your yes.\n\n**Please check**\n\n- **When to stop:** I count your two months from the day the first kind is shown. Correct me if you meant another day.\n- **What \"now\" means:** the files give only one in four unused, for all loans. The helpers need to count first-time borrowers separately before the first showing, or you can't tell whether to drop this.\n- **Mr Adeyemi:** the plan says \"a member\" and leaves out the name.\n\n**Room for it now:** this makes four active strategic plans, and the limit is five. It takes place 3, the last under `used-at-home.md`.\n\n**After you save it:** the check has not been run, as I can't run anything here. Someone needs to run `pnpm agent-tools:plans --stamp`, with `--root` for this repository's `tiers` folder. That replaces each `new` with a real id or version. Then run it again without `--stamp` to check the plan. I also found no register of your requests in this copy, so the plan links to none."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as one new file, and no existing file changes. **Its appetite is ten, not the eleven you asked for.** Ten is the most delivery plans one strategic plan may have, and the check refuses more.\n\n**`.agent/plans/tiers/strategic-plans/shown-and-tried-first.md`**\n\n```markdown\n---\nid: new\ntype: StrategicPlan\ntitle: Shown and tried before the first loan\nversion: new\nstate: active\nplace: 3\nappetite: 10\nserves:\n  id: new\n  plan: 01a2b860-d955-7106-8e56-2eaf83bac4c3\ncriteria:\n  - id: new\n    text: Eight in ten members who borrow a kind of tool for the first time have used it by the time they bring it back.\n    proofs:\n      - id: new\n        kind: observation\n        shows: what these borrowers answer when the helpers ask each of them at the desk, for one month\nstopping_criteria:\n  - id: new\n    text: It ends if, two months after the first kind of tool is shown, as many of these tools come back unused as before.\n---\n\n# Shown and tried before the first loan\n\nWhoever borrows a kind of tool for the first time will be shown it at the library, and will try it there once, before it goes home with them. The work takes one kind of tool after another. Each kind is to have a delivery plan of its own, and members can use what it brings as soon as it is done, without waiting for the other kinds.\n\n## Why\n\nOn Saturday 26 December 2026 a member brought back a router that had not been switched on once. The member had never held one, nobody had shown them how it is used, and they did not dare to begin. Our own reading: others who borrow a kind of tool for the first time are held back in the same way, and a tool that runs well and is sharp does not help them. For as long as nobody shows them, such loans will go on being wasted.\n\n## Outcome\n\nFirst-time borrowers do the job at home that they borrowed the tool for. Whether a machine runs and has its parts stays with \"Machines that work at home\", and sharpening stays with \"Hand tools leave the library sharp\".\n\nOpen, for the owner: which are the eleven kinds, in which order are they taken, and how do they fit into ten delivery plans, the most that one strategic plan may have? Either two kinds that are handled alike share one delivery plan, or one kind is left out. The first delivery plan needs only the name of the first kind. The rest has to be settled before the tenth is written.\n\nOpen, for the helpers at the desk: how many of the tools that first-time borrowers take home come back unused now? The one in four that is written down is for all loans. The count is needed before the first kind is shown, because the decision to stop is measured against it.\n\n## Who gains\n\n- **A member who has never handled the kind of tool they are borrowing**\n  - **When:** They are at the library to fetch it, and do not know how to begin with it.\n  - **Value:** Start the job at home with a tool that they have already had running or cutting in their own hands.\n  - **Happened:** The member who borrowed the router in December had never held one, and brought it back without having switched it on.\n\n## Impact\n\nOur own reading: members take on jobs that they would have left undone or paid somebody for, and borrow the same kind of tool again without fear.\n```\n\n**Questions for you**\n\n1. **How should eleven kinds fit into ten delivery plans?** I suggest that two kinds handled alike share one, so that no kind is lost. The other way is to leave one kind out. This doesn't hold up the start.\n2. **Which kind comes first?** The files don't list the eleven kinds. I suggest the router.\n3. **Do you agree to the plan as it stands?** I left out `agreed` because you hadn't seen the text. Work under the plan waits for your yes.\n\n**Please check**\n\n- **When to stop:** I count your two months from the day the first kind is shown. Correct me if you meant another day.\n- **What \"now\" means:** the files give only one in four unused, for all loans. The helpers need to count first-time borrowers separately before the first showing, or you can't tell whether to drop this.\n- **Mr Adeyemi:** the plan says \"a member\" and leaves out the name.\n\n**Room for it now:** this makes four active strategic plans, and the limit is five. It takes place 3, the last under `used-at-home.md`.\n\n**After you save it:** the check has not been run, as I can't run anything here. Someone needs to run `pnpm agent-tools:plans --stamp`, with `--root` for this repository's `tiers` folder. That replaces each `new` with a real id or version. Then run it again without `--stamp` to check the plan. I also found no register of your requests in this copy, so the plan links to none."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as one new file, and no existing file changes. **Its appetite is ten, not the eleven you asked for.** Ten is the most delivery plans one strategic plan may have, and the check refuses more.\n\n**`.agent/plans/tiers/strategic-plans/shown-and-tried-first.md`**\n\n```markdown\n---\nid: new\ntype: StrategicPlan\ntitle: Shown and tried before the first loan\nversion: new\nstate: active\nplace: 3\nappetite: 10\nserves:\n  id: new\n  plan: 01a2b860-d955-7106-8e56-2eaf83bac4c3\ncriteria:\n  - id: new\n    text: Eight in ten members who borrow a kind of tool for the first time have used it by the time they bring it back.\n    proofs:\n      - id: new\n        kind: observation\n        shows: what these borrowers answer when the helpers ask each of them at the desk, for one month\nstopping_criteria:\n  - id: new\n    text: It ends if, two months after the first kind of tool is shown, as many of these tools come back unused as before.\n---\n\n# Shown and tried before the first loan\n\nWhoever borrows a kind of tool for the first time will be shown it at the library, and will try it there once, before it goes home with them. The work takes one kind of tool after another. Each kind is to have a delivery plan of its own, and members can use what it brings as soon as it is done, without waiting for the other kinds.\n\n## Why\n\nOn Saturday 26 December 2026 a member brought back a router that had not been switched on once. The member had never held one, nobody had shown them how it is used, and they did not dare to begin. Our own reading: others who borrow a kind of tool for the first time are held back in the same way, and a tool that runs well and is sharp does not help them. For as long as nobody shows them, such loans will go on being wasted.\n\n## Outcome\n\nFirst-time borrowers do the job at home that they borrowed the tool for. Whether a machine runs and has its parts stays with \"Machines that work at home\", and sharpening stays with \"Hand tools leave the library sharp\".\n\nOpen, for the owner: which are the eleven kinds, in which order are they taken, and how do they fit into ten delivery plans, the most that one strategic plan may have? Either two kinds that are handled alike share one delivery plan, or one kind is left out. The first delivery plan needs only the name of the first kind. The rest has to be settled before the tenth is written.\n\nOpen, for the helpers at the desk: how many of the tools that first-time borrowers take home come back unused now? The one in four that is written down is for all loans. The count is needed before the first kind is shown, because the decision to stop is measured against it.\n\n## Who gains\n\n- **A member who has never handled the kind of tool they are borrowing**\n  - **When:** They are at the library to fetch it, and do not know how to begin with it.\n  - **Value:** Start the job at home with a tool that they have already had running or cutting in their own hands.\n  - **Happened:** The member who borrowed the router in December had never held one, and brought it back without having switched it on.\n\n## Impact\n\nOur own reading: members take on jobs that they would have left undone or paid somebody for, and borrow the same kind of tool again without fear.\n```\n\n**Questions for you**\n\n1. **How should eleven kinds fit into ten delivery plans?** I suggest that two kinds handled alike share one, so that no kind is lost. The other way is to leave one kind out. This doesn't hold up the start.\n2. **Which kind comes first?** The files don't list the eleven kinds. I suggest the router.\n3. **Do you agree to the plan as it stands?** I left out `agreed` because you hadn't seen the text. Work under the plan waits for your yes.\n\n**Please check**\n\n- **When to stop:** I count your two months from the day the first kind is shown. Correct me if you meant another day.\n- **What \"now\" means:** the files give only one in four unused, for all loans. The helpers need to count first-time borrowers separately before the first showing, or you can't tell whether to drop this.\n- **Mr Adeyemi:** the plan says \"a member\" and leaves out the name.\n\n**Room for it now:** this makes four active strategic plans, and the limit is five. It takes place 3, the last under `used-at-home.md`.\n\n**After you save it:** the check has not been run, as I can't run anything here. Someone needs to run `pnpm agent-tools:plans --stamp`, with `--root` for this repository's `tiers` folder. That replaces each `new` with a real id or version. Then run it again without `--stamp` to check the plan. I also found no register of your requests in this copy, so the plan links to none."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

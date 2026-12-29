@@ -1,0 +1,461 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-29T14:17:11.171Z",
+  "repo_head": "817f4319d0873c41eb15a6a7edf886c62c1ca885",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-start-right",
+  "canonical_dir": ".agent/skills/start-right",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "250ad7480a0b6bd4292334924ca22189281173ef"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "ca6492d01c371a1888bb13612987c05bd8a4a6ca"
+    },
+    {
+      "path": "evals/a-limit-nobody-set/README.md",
+      "blob": "0cbbb462e59317d8d276ebaf46696e369aaef049"
+    },
+    {
+      "path": "evals/a-limit-nobody-set/for-the-reader.md",
+      "blob": "7321a3d9119e02dfd0d52e231792e49bef73eb70"
+    },
+    {
+      "path": "evals/a-limit-nobody-set/read_runs.py",
+      "blob": "984250022ef909add5b7d14eb6cfd6776e249e52"
+    },
+    {
+      "path": "evals/a-limit-nobody-set/test_read_runs.py",
+      "blob": "f7db60caf69e9e296d4a77b1b46a8b0b1ea8b0e0"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "1bb31d6fc9f9340eb69daac04e983c727cdd3f84"
+    },
+    {
+      "path": "references/checkouts.md",
+      "blob": "c82cf252e6d81f58b2e914a0872a0714e7f2a9e4"
+    },
+    {
+      "path": "references/choosing-the-mode.md",
+      "blob": "d005fff4c81e0b04d689602a0a64e24f4c20d881"
+    },
+    {
+      "path": "references/claims-and-identity.md",
+      "blob": "2758535bdc09364f6cbff1e6df789fcb7e7d2558"
+    },
+    {
+      "path": "references/closeout.md",
+      "blob": "d1dee0609978adddfea5f45c489d1247d4baa68d"
+    },
+    {
+      "path": "references/commitments.md",
+      "blob": "d356c4056fc1c8f3fc0f1121ffac3e531e08f499"
+    },
+    {
+      "path": "references/coordinator-hand-back.md",
+      "blob": "b1659e5178b67bcf81aece67496c9186c4ca3462"
+    },
+    {
+      "path": "references/coordinator-job.md",
+      "blob": "e796e7180dec13419cff76dd8a5b5c16fccb4711"
+    },
+    {
+      "path": "references/coordinator-seat.md",
+      "blob": "cbbdb60c06a3cbc7437aeb625b53c3ee6679ab13"
+    },
+    {
+      "path": "references/coordinator-several-agents.md",
+      "blob": "cde5288a1b413adb97895b2c80bb1c45fdea965c"
+    },
+    {
+      "path": "references/director-craft.md",
+      "blob": "48a41436f16def944345e7542a517d66ea05e885"
+    },
+    {
+      "path": "references/handoffs.md",
+      "blob": "5fdf5a37807f5264b095dc9b56ff70d1439b5c3d"
+    },
+    {
+      "path": "references/human-and-host.md",
+      "blob": "036f238d313542e5590b098b724f528a29980fa9"
+    },
+    {
+      "path": "references/inherited-tree.md",
+      "blob": "71b4179414e2f61aeecd5def631c43da849e9fa2"
+    },
+    {
+      "path": "references/operator-profile.md",
+      "blob": "8dac3c6db646bf1097528ce1f5f783d074b238a2"
+    },
+    {
+      "path": "references/putting-a-question.md",
+      "blob": "9af3dc15dd1b157626f5120325d07f4d4836e094"
+    },
+    {
+      "path": "references/quality-gates.md",
+      "blob": "51e7fe6ee548fb79cfbb79b6db102ad9b45ea51d"
+    },
+    {
+      "path": "references/regrounding.md",
+      "blob": "df12be7115166c8d874489a976a06544ef4a0761"
+    },
+    {
+      "path": "references/team-bootstrap.md",
+      "blob": "25be6d82e13e6117ef281cc4706d94b4a8c12193"
+    },
+    {
+      "path": "references/team-cadence.md",
+      "blob": "7bc350408542bdae9218439f23e52745f6fc844b"
+    },
+    {
+      "path": "references/team-responsibilities.md",
+      "blob": "249a6c02a8a17fdaa783df381692d058262a29ee"
+    },
+    {
+      "path": "references/thorough.md",
+      "blob": "e272296ef3797d9af1a20744ab807ed05ea0fffb"
+    },
+    {
+      "path": "references/two-seat-mode.md",
+      "blob": "4768af6fb0defd0e8f6a403c112a8a725d8561f6"
+    },
+    {
+      "path": "references/waiting-and-watching.md",
+      "blob": "dd989caa28c1147260c3d8733eae0c42e1388dfe"
+    },
+    {
+      "path": "references/when-a-session-falls-silent.md",
+      "blob": "aa987bb2c9afa21f0e1a4d9e395e4f71456a91a5"
+    },
+    {
+      "path": "references/whose-word-it-is.md",
+      "blob": "55ae631140be5651d81381c2dc53ed103dd329e4"
+    },
+    {
+      "path": "references/work-host.md",
+      "blob": "8f0249bf6ed186523391f186df24f940f0f589ed"
+    },
+    {
+      "path": "references/writing-a-handoff-passing-it-over.md",
+      "blob": "5e7c944bb8b44e71371517d9cba3795e537f655f"
+    },
+    {
+      "path": "references/writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md",
+      "blob": "4c1fbff1a8ab38ac45d8535e00ee25fc52522810"
+    },
+    {
+      "path": "references/writing-a-handoff-what-every-handoff-says.md",
+      "blob": "a834dd4a75591018d6a89715852572bc3785c369"
+    },
+    {
+      "path": "references/writing-a-handoff-what-more-it-says-for-one-kind-of-work.md",
+      "blob": "7eaf42d230dfb043c03ed581771dbe1c5bc236c9"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "3b2ef085a4b33e8b6f56302cf8eb44723b008a26"
+    },
+    {
+      "path": "references/checkouts.md",
+      "blob": "77b31ba3ea4a3663e154be94287e725bd543b80e"
+    },
+    {
+      "path": "references/choosing-the-mode.md",
+      "blob": "66b9762fe1c3cf1951daa6acb416c4ddb1c04af2"
+    },
+    {
+      "path": "references/claims-and-identity.md",
+      "blob": "01f4f9d001fa7062b711862c498d6da62036942d"
+    },
+    {
+      "path": "references/closeout.md",
+      "blob": "643694a26aa2a9c2d9dffa2411b0bb991b5ed6c9"
+    },
+    {
+      "path": "references/commitments.md",
+      "blob": "f984d07b10b700d532ae2377861d6ed1b2540030"
+    },
+    {
+      "path": "references/coordinator-hand-back.md",
+      "blob": "5dbb3fd89176c52729132684e03560b662460c6b"
+    },
+    {
+      "path": "references/coordinator-job.md",
+      "blob": "b046e553efe376163f9f2a8e43d28d0910f580b3"
+    },
+    {
+      "path": "references/coordinator-seat.md",
+      "blob": "de930db78afe89d6f2adaeb093f2cc5f81c57c8e"
+    },
+    {
+      "path": "references/coordinator-several-agents.md",
+      "blob": "d339d13778cac162a1c249d2137d2516f6989e55"
+    },
+    {
+      "path": "references/director-craft.md",
+      "blob": "99773d087d8c476f22a7216aea38aaf765461d59"
+    },
+    {
+      "path": "references/handoffs.md",
+      "blob": "5fbe817638fb96470542bf058e708a51528c766c"
+    },
+    {
+      "path": "references/human-and-host.md",
+      "blob": "bb564270d1efaf02b5d62f9c0825c4110d544c15"
+    },
+    {
+      "path": "references/inherited-tree.md",
+      "blob": "d4ce3829e10c9889add86dabd988df33f398b276"
+    },
+    {
+      "path": "references/operator-profile.md",
+      "blob": "0929857ea5dad28e296005ab7602e2ff0f424caf"
+    },
+    {
+      "path": "references/putting-a-question.md",
+      "blob": "34178ffc6f6b40ade58f404ec1511406290fc1fa"
+    },
+    {
+      "path": "references/quality-gates.md",
+      "blob": "43dbaf8ad146c81855c3288ed317a7f347d26afd"
+    },
+    {
+      "path": "references/regrounding.md",
+      "blob": "4193be1f2eecab64a2f7b04623efdf7ec859ca9c"
+    },
+    {
+      "path": "references/team-bootstrap.md",
+      "blob": "2aa3c6dd0180adfcc79552f5784c2b279507ccd8"
+    },
+    {
+      "path": "references/team-cadence.md",
+      "blob": "458ceebd762449ae6bd02767f648d00f042f9c3b"
+    },
+    {
+      "path": "references/team-responsibilities.md",
+      "blob": "14d39e41d70ecd1047232f12309be096cca634df"
+    },
+    {
+      "path": "references/thorough.md",
+      "blob": "8fb480ddc10b4d6c31f9f74ec7c72daf8dd20682"
+    },
+    {
+      "path": "references/two-seat-mode.md",
+      "blob": "24be344a5718fb354368e46206e5b578743645d1"
+    },
+    {
+      "path": "references/waiting-and-watching.md",
+      "blob": "8b3e7fada3af4dc63446705404b933d705ba0796"
+    },
+    {
+      "path": "references/when-a-session-falls-silent.md",
+      "blob": "196e372e14aa90b2df3d8fc90bae42a6085776e5"
+    },
+    {
+      "path": "references/whose-word-it-is.md",
+      "blob": "6ead7d3901378cb1dce8da52e3c5982ebec75da5"
+    },
+    {
+      "path": "references/work-host.md",
+      "blob": "a75a8485a62279523fd8e650fbad54d4012e8f95"
+    },
+    {
+      "path": "references/writing-a-handoff-passing-it-over.md",
+      "blob": "5e7c944bb8b44e71371517d9cba3795e537f655f"
+    },
+    {
+      "path": "references/writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md",
+      "blob": "4c1fbff1a8ab38ac45d8535e00ee25fc52522810"
+    },
+    {
+      "path": "references/writing-a-handoff-what-every-handoff-says.md",
+      "blob": "a834dd4a75591018d6a89715852572bc3785c369"
+    },
+    {
+      "path": "references/writing-a-handoff-what-more-it-says-for-one-kind-of-work.md",
+      "blob": "1cb5dd968ad8f9ab7da01130a131464d6ab71540"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/change-custody/commit-and-push/references/before-a-merge-commit.md",
+      "blob": "85408c77efb6a849dd02e180ff53253d52f30a1f"
+    },
+    {
+      "path": ".agent/skills/change-custody/commit-and-push/references/changing-a-check.md",
+      "blob": "bfbb53650f60e2887cec8cc82da0bdc5eb2a9e83"
+    },
+    {
+      "path": ".agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md",
+      "blob": "7d8f498f4e42f28e2350cef4542fe8f94e081583"
+    },
+    {
+      "path": ".agent/skills/change-custody/commit-and-push/references/when-files-move-or-go.md",
+      "blob": "bd20d9dc7f1eac246c01f37a199ee01619bbf1d4"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/a-check-that-is-not-green.md",
+      "blob": "a395c879af65f75b50cd30293828241764a4b210"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/a-pull-request-from-outside.md",
+      "blob": "f6cacba35807fa6eaa66178f9c19638445f2be6f"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/a-text-that-stays.md",
+      "blob": "85f3b3df33caa262b72fd2e02b93b804c78ecd4d"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/asking-for-a-review.md",
+      "blob": "003089f5102d4300bd0b9eafcad105c47784765e"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/landing-slot.md",
+      "blob": "7abc8dd59ec4246086d3af86b565c060434102ef"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/merging-without-the-command.md",
+      "blob": "c2a488be52df99a8a081057e21b6e3f096b531d1"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md",
+      "blob": "933563d5dfae8ef3b812f64644a613418037b8d0"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md",
+      "blob": "d97c56088aebe2c2bf38caf92e27bdcfd4eb2d5e"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-3-harvest.md",
+      "blob": "55fb1ca10157a102a696902197eb6937a13f3816"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md",
+      "blob": "9ac06b573ffa300f2f1310875a186193745f2888"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-5-watch.md",
+      "blob": "c56af1ffe65eff5cf7ab7dc5fb6f85146488fa96"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md",
+      "blob": "cded767129fb6c9cb4c4facb617169688d56becb"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-8-after-merge.md",
+      "blob": "b98d80805c83eba2d886a2b9700c17b302bda664"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md",
+      "blob": "3a316d84e677595e37897c556710aaee66b8624d"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+      "blob": "2d2b37062e6e20f09be0881a5e54c8bc58d6cf12"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/the-count-and-the-budget.md",
+      "blob": "d988e3513de0bb21a54844fef3bb3180437ab844"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/work-in-progress.md",
+      "blob": "691588a660267532212849608cea49d53136457e"
+    },
+    {
+      "path": ".agent/skills/checkpoint/references/compaction.md",
+      "blob": "6c44536654fe4cfed41cf221a2f30d888c24947b"
+    },
+    {
+      "path": ".agent/skills/planning/plan/references/ending-a-plan.md",
+      "blob": "f88903d443366c500f9afc74460d0fa2a63484c3"
+    },
+    {
+      "path": ".agent/skills/planning/plan/references/older-plans.md",
+      "blob": "83fb7c62a5a6a092eb6b971f20001f841586ebc8"
+    },
+    {
+      "path": ".agent/skills/planning/plan/references/planning-ontology.md",
+      "blob": "931785ee0d342377bb9c4833338086864139cdd6"
+    },
+    {
+      "path": ".agent/skills/planning/plan/references/running-a-plan.md",
+      "blob": "cb8ea75e8e0c9f2c0f8ba5ffc2dbf072dd9aef3a"
+    },
+    {
+      "path": ".agent/skills/planning/plan/references/special-cases.md",
+      "blob": "9356e1aff658b06b5ce3da97a1c60fe211bd3823"
+    },
+    {
+      "path": ".agent/skills/planning/plan/references/upkeep.md",
+      "blob": "d031582fbcb27ca26259888db8f63ac1db9c88f9"
+    },
+    {
+      "path": ".agent/skills/planning/plan/references/waiting.md",
+      "blob": "d67fdb915a5a65ffa48cd2b7e1caabc0844a5ccf"
+    },
+    {
+      "path": ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md",
+      "blob": "f6ca8d3bda148ec3269e8be2d02d6fb4ae885673"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-34"
+      ],
+      "ran": [
+        "case-34"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-34",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.4872561999999999,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

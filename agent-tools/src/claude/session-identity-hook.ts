@@ -43,8 +43,8 @@ export interface ClaudeSessionIdentityHookInput {
  *
  * @remarks
  * Empty object is emitted when no derivation is possible. `hookSpecificOutput`
- * carries `additionalContext` only — `SessionStart` does not support a
- * session-title field. Title-setting is documented as `UserPromptSubmit`-only.
+ * carries `additionalContext` only: the session's title is set at a prompt, by
+ * `session-title.ts`.
  */
 export interface ClaudeSessionIdentityHookOutput {
   readonly hookSpecificOutput?: {
@@ -64,6 +64,32 @@ export interface ClaudeSessionIdentityHookPlan {
   };
 }
 
+/** A session's seed, and the name and prefix that it gives. */
+export interface SessionIdentity {
+  readonly sessionId: string;
+  readonly displayName: string;
+  readonly prefix: string;
+}
+
+/**
+ * The identity that a Claude Code hook payload and environment give, or
+ * `undefined` when they give no seed. The one derivation that the hooks share.
+ */
+export function resolveSessionIdentity(
+  input: ClaudeSessionIdentityHookInput,
+): SessionIdentity | undefined {
+  const sessionId = resolveSeed(input);
+  if (sessionId === undefined) {
+    return undefined;
+  }
+  const override = nonEmpty(input.environment.PRACTICE_AGENT_IDENTITY_OVERRIDE);
+  const displayName = deriveIdentity(
+    sessionId,
+    override === undefined ? {} : { override },
+  ).displayName;
+  return { sessionId, displayName, prefix: sessionIdPrefix(sessionId) };
+}
+
 /**
  * Plan Claude Code `SessionStart` hook output and env-file persistence.
  *
@@ -73,17 +99,11 @@ export interface ClaudeSessionIdentityHookPlan {
 export function planClaudeSessionIdentityHook(
   input: ClaudeSessionIdentityHookInput,
 ): ClaudeSessionIdentityHookPlan {
-  const sessionId = resolveSeed(input);
-  if (sessionId === undefined) {
+  const identity = resolveSessionIdentity(input);
+  if (identity === undefined) {
     return { hookOutput: {} };
   }
-
-  const override = nonEmpty(input.environment.PRACTICE_AGENT_IDENTITY_OVERRIDE);
-  const displayName = deriveIdentity(
-    sessionId,
-    override === undefined ? {} : { override },
-  ).displayName;
-  const prefix = sessionIdPrefix(sessionId);
+  const { sessionId, displayName, prefix } = identity;
   const additionalContext = identityContext({ displayName, prefix });
 
   const hookOutput: ClaudeSessionIdentityHookOutput = {
@@ -189,8 +209,7 @@ function identityContext(input: { readonly displayName: string; readonly prefix:
     `Session identity (PDR-027): ${input.displayName}.`,
     `PDR-027 session_id_prefix (first 6 of the PDR-027 seed): ${input.prefix}.`,
     'PRACTICE_AGENT_SESSION_ID_CLAUDE is set in $CLAUDE_ENV_FILE so shell tools (e.g. `pnpm agent-tools:agent-identity --platform claude-code --format display`) resolve the same identity without --seed.',
-    `Once the session intent is clear, suggest the user run: /rename ${input.displayName} - <intent>`,
-    'so the agent name is the first part of the session title. Do not auto-rename — the user owns the title.',
+    'The session title sets itself from your name and role and stays constant, so suggest no /rename.',
   ].join('\n');
 }
 

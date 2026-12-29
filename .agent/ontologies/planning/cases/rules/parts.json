@@ -14,6 +14,18 @@
               "to": ""
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    text: The page holds every tool.\n",
+              "to": "    text: \"1\"\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -22,6 +34,13 @@
             "in": "example/work-plans/list.md",
             "from": "    text: The page holds every tool.\n",
             "to": "    text: The page holds each tool.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    text: The page holds every tool.\n",
+            "to": "    text: 1 page.\n"
           }
         ]
       ]
@@ -326,6 +345,18 @@
               "to": ""
             }
           ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "        shows: The loans book names more than half of the households.\n",
+              "to": "        shows: \"1\"\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -568,7 +599,7 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "    at: 2026-01-06T09:00:00Z\n    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n",
+              "from": "    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
               "to": "    at: 2026-01-06T09:00:00Z\n"
             }
           ]

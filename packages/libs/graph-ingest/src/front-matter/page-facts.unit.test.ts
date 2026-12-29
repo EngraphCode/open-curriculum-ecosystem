@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { readPageFacts } from './page-facts.js';
 
+const NOT_KNOWN =
+  'No plan has the heading "Notes". What still holds of its text goes in the field, or under the heading, that the template of its level has for it, in `.agent/skills/planning/plan/assets/` of the repository that the command is run in.';
 const HEADINGS = ['Job', 'Who gains'];
 
 function pageText(...lines: readonly string[]): string {
@@ -396,6 +398,18 @@ describe('readPageFacts, on counts and faults', () => {
     });
   });
 
+  it.each([
+    ['The change wanted', 'under `## Impact`'],
+    ['For whom', 'under `## Who gains`'],
+    ['How it would be seen', 'in the `shows` of a proof of its `criteria`'],
+  ])('says of an old heading where its text goes: %s', (heading, place) => {
+    const result = readPageFacts(pageText('## Job', 'a', `## ${heading}`, 'b'), HEADINGS);
+    const message = result.ok ? '' : result.error[0]?.message;
+
+    expect(message).toContain(place);
+    expect(message).toContain('.agent/skills/planning/plan/assets/');
+  });
+
   it('says how to write a title when the page opens with an unknown level-two heading', () => {
     const page = pageText('', '<!-- a note -->', '## The terms', 'What they are.', '## Notes');
 
@@ -407,7 +421,7 @@ describe('readPageFacts, on counts and faults', () => {
           message:
             'No plan has the heading "The terms". If it is the title of the plan, write it with one `#`.',
         },
-        { key: 'Notes', message: 'No plan has the heading "Notes".' },
+        { key: 'Notes', message: NOT_KNOWN },
       ],
     });
   });
@@ -419,7 +433,7 @@ describe('readPageFacts, on counts and faults', () => {
   ])('says nothing of the title when %s opens the page', (_name, lines) => {
     expect(readPageFacts(pageText(...lines), HEADINGS)).toMatchObject({
       ok: false,
-      error: [{ key: 'Notes', message: 'No plan has the heading "Notes".' }],
+      error: [{ key: 'Notes', message: NOT_KNOWN }],
     });
   });
 

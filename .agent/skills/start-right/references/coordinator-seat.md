@@ -21,8 +21,11 @@ pasted.
    - Which open verdicts are yours, and what does each need before its merge or its acceptance?
    - What waits for the owner, and what can the team do now?
    - What is the one next safe step?
-   - Is the outgoing Coordinator really standing down: by a written stand-down that names you, by their
-     retirement message, or by the owner's word? A heartbeat that stopped is none.
+   - Is the outgoing Coordinator really standing down: by a written stand-down that names you, by a
+     retirement message that names you, or by the owner's word? A heartbeat that stopped is none.
+   - If you take the Lead's role: what did the owner last type to each lane's holder, and does any stop or
+     hold still stand? Ask the outgoing Coordinator and each holder, before your first order. Say openly
+     what you could not find out.
 3. **Run the liveness check, and paste its output:**
 
    ```bash
@@ -34,10 +37,14 @@ pasted.
    UTC: never do it by hand or against a local clock, since a successor once took a seat early over an
    hour that was not there. A `stale` row does not show a stand-down, and a `fresh` one is a reason not to
    act. Where the registry file does not exist, as in a new clone, say so and paste the written stand-down
-   or the owner's word instead; with neither, ask the owner.
-4. **While an answer or the output is missing, you are not ready:** read on, and do not acknowledge. Too
-   early is worse than too late. Check at first hand the fact that your authority rests on, most strictly
-   when it suits you.
+   or the owner's word instead; with neither, ask the owner. Where the file has no row for the outgoing
+   Coordinator, say so openly: the written stand-down that names you, or the owner's word, then decides.
+   With neither, ask the owner, also where a retirement message does not name you.
+4. **While an answer or the output is missing, you are not ready:** read on, and do not acknowledge. A
+   gap in what the owner last typed to a lane, once you have said it openly, does not count; but until
+   its holder or the owner has told you that no stop or hold stands, give that lane no order to start or
+   go on. Too early is worse than too late. Check at first hand the fact that your authority rests on,
+   most strictly when it suits you.
 5. **Take the seat:** open your own claim, in place of theirs where the registry holds one, then
    acknowledge, write yourself on the seat's page, and start again what the seat still needs
    ([waiting and watching](waiting-and-watching.md)).

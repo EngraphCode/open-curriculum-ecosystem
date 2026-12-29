@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-c9bb-7cfd-80e3-2e3d38a2e4a5
-version: 01a2b3d3-f79f-7492-8432-8a2fe9622d29
+version: 01a2b941-457c-7642-8797-01bf01dd9462
 type: StrategicPlan
 title: Bus times that anybody can use
 state: done
@@ -25,12 +25,16 @@ criteria:
 agreed:
   - id: 01a2b1d5-c9bb-7b3d-8b1f-274bfab57833
     at: 2026-01-05T10:00:00Z
-    version: 01a2b3d4-35fd-7bdf-809b-2ab860b9f98a
+    version: 01a2b941-457c-7a03-808f-4590f297a509
 ---
 
 # Bus times that anybody can use
 
-The bus company of Umbleworth makes a file of its times every night, and nobody outside it knew where the file was or how to read it. A map by the minute needs those times as data, and so does anybody else who builds something for people who travel. The guide now leads to the file, which anybody may take.
+The bus company of Umbleworth makes a file of its times every night, and nobody outside it knew where the file was or how to read it. The guide now leads to the file, which anybody may take.
+
+## Why
+
+A map by the minute needs the times of the buses as data, and so does anybody else who builds something for people who travel.
 
 ## Outcome
 
@@ -38,4 +42,11 @@ Anybody takes the bus times of the day and builds on them, without asking.
 
 ## Who gains
 
-- A person who makes a map or a display can use the bus times of the whole town at no cost.
+- **Somebody who makes a map or a display**
+  - **When:** They need the bus times of the whole town, and have no money for them.
+  - **Value:** Take the times of the day, and build on them.
+  - **Happened:** A school asked the bus company three times for the times, and typed them in by hand.
+
+## Impact
+
+More people see when their bus comes, in more places than one map.

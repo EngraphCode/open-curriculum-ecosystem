@@ -41,12 +41,12 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 
 | The upkeep | What it needs before it starts |
 | --- | --- |
-| The answer to a critical advisory on a thing in use | Nothing |
-| A bug fix or maintenance of a thing in use that is one work plan, or one job card by itself | Nothing. The Coordinator says first that it is upkeep, and of which class. Whoever must approve a change to the live thing still does |
+| The answer to a critical advisory on a thing in use | No yes. An answer the size of a delivery plan has its [signed list of objectives](running-a-plan.md#the-owners-own-words) first, like any delivery plan. |
+| A bug fix or maintenance of a thing in use that is one work plan, or one job card by itself | No yes. The Coordinator says first that it is upkeep, and of which class. Whoever must approve a change to the live thing still does |
 | A repair or maintenance of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
-| Any other upkeep of a thing in use that is the size of a delivery plan | `agreed` on itself, or on the strategic plan that it serves |
+| Any other upkeep of a thing in use that is the size of a delivery plan | `agreed` on itself, or on the strategic plan that it serves, and its [signed list of objectives](running-a-plan.md#the-owners-own-words) |
 
-**Where no plan file can hold it:** as long as the repository has no vision under `tiers/`, or its CI refuses a `thing`, upkeep of a thing in use that needs nothing in this table, and that is one job no larger than a work plan, goes ahead with no plan file, as work that is [done now](#something-found-with-no-outside-signal). Its commit says what shows that it is done, and who checked it. It has a pull request of its own, which names it as upkeep and gives its class, such as maintenance. The description of that pull request holds this exact line:
+**Where no plan file can hold it:** as long as the repository has no vision under `tiers/`, or its CI refuses a `thing`, upkeep of a thing in use that needs no yes in this table, and that is one job no larger than a work plan, goes ahead with no plan file, as work that is [done now](#something-found-with-no-outside-signal). Its commit says what shows that it is done, and who checked it. It has a pull request of its own, which names it as upkeep and gives its class, such as maintenance. The description of that pull request holds this exact line:
 
 ```text
 Small upkeep: goes ahead without an agreement of its own.
@@ -77,9 +77,12 @@ Ending harm waits for none of these.
 
 ## What it takes
 
-- **An item the size of a work plan takes no place in any delivery plan,** so it goes ahead also when every live one is full. It takes a place among the work that its Coordinator has in hand, and has two fixes and reruns of its own. A job card that is upkeep by itself has the same. Maintenance that a live plan needs is the exception: it is one of that plan's twelve.
-- **An item the size of a delivery plan takes one of the three live places.**
-- **Where no live place is free,** the lowest-priority live work yields, at the end of the work plan or job card in hand. A delivery plan that gives up its live place is `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. The command refuses it where no live delivery plan of upkeep has the place.
+Upkeep is real work, however often it comes back. **Every item takes one of the four live places, a small one too,** until it ends. The four is [for a time](planning-ontology.md#a-strategic-plan-its-limits-and-its-split), and it was three before.
+
+- **An item the size of a delivery plan** takes its place by being `live`.
+- **A work plan or a job card that is upkeep by itself** takes a place that the command does not count, so the Coordinator counts it. It has two fixes and reruns of its own. Maintenance that a live plan needs is no item by itself: it is one of that plan's twelve.
+- **Where no place is free, other work is paused:** the lowest-priority live work, at the end of the work plan or job card in hand. For upkeep the size of a delivery plan, the paused plan becomes `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. For a smaller item the paused plan stays `live`, since the command refuses `yielded` there, and starts no job until the item has ended.
+- **Only where no other work can safely be paused or finished first is there one extra place.** It is for upkeep alone, ends with the item, and there is never a second. The command refuses a fifth `live` delivery plan there too: ask the owner before one starts.
 - But for the batch of maintenance, upkeep counts against no initiative's limits and no strategic plan's appetite.
 
 ## The order of priority
@@ -102,7 +105,7 @@ A work plan leaves nothing to decide, so a mend cannot be planned before its cau
 
 ## Something found, with no outside signal
 
-**Work that somebody should do is done now, placed in a plan, or, if the owner did not ask for it, not done, with the reason.** "Done now" is for work that needs no new yes, and for one job no larger than a work plan. Its commit says what shows that it is done, and who checked it. What needs a second job is placed in a plan.
+**Work that somebody should do is done now, placed in a plan, or, if the owner did not ask for it, not done, with the reason.** "Done now" is for work that needs no new yes, and for one job no larger than a work plan. Its commit says what shows that it is done, and who checked it. What needs a second job is placed in a plan. Upkeep that is done now [takes a place](#what-it-takes) too.
 
 Two things are not yet work:
 

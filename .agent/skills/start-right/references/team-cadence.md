@@ -59,8 +59,7 @@ wait for, and what you hold. A wait that stands only in one session's thoughts e
   you wait for the session that runs git in the coordination worktree, naming the paths. Never poll in silence.
 - Announce a run of the whole gates in a tree that others share, with its start and likely end. The others there
   start none.
-- The first message introduces you to an active coordinator, and a lane's names its worktree beside the claim. An
-  agent that another started does the same.
+- The first message introduces you to an active coordinator, and a lane's names its worktree beside the claim.
 - Move the to-do list, and the heartbeat's label where one runs, at each real change of phase and at a long wait
   for the human engineer, not once for each piece of work.
 - Whatever you hand out, or somebody must start again, has a deadline and what happens without an answer.
@@ -84,8 +83,8 @@ right. Send at once what somebody has to act on: a question, a block, a request.
 
 ### Answer what was sent to you
 
-**Answer a message that gives you work, or asks you something, soon and in your own words,** if only in one line
-that says when the full answer comes. For new work: reply, then claim, then start. Without that, the sender
+**Unless your role's page says otherwise, answer a message that gives you work, or asks you something, soon and
+in your own words,** if only in one line that says when the full answer comes. For new work: reply, then claim, then start. Without that, the sender
 cannot tell a message that was taken in from one that was lost.
 
 - Say what you took from it and what happens next, never a bare "ACK". Do not write "verified" of what you were

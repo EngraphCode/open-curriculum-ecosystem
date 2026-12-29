@@ -38,6 +38,9 @@ import {
 
 type HookEvent = 'PreToolUse' | 'UserPromptSubmit';
 
+/** The secrets scan's script, one of the `UserPromptSubmit` commands. */
+const PROMPT_SCAN = 'prompt-secrets.sh';
+
 /** One hook run in a project, asserted to print exactly the given line. */
 type ExpectRun = (event: HookEvent, expectedStdout: string, sessionId?: string) => void;
 
@@ -93,7 +96,10 @@ async function withHooks(
       const [command, input] =
         event === 'PreToolUse'
           ? [registeredHookCommand(event, 'Read'), readPayload(project, filePath, sessionId)]
-          : [registeredHookCommand(event), promptPayload(project, sessionId)];
+          : [
+              registeredHookCommand(event, undefined, PROMPT_SCAN),
+              promptPayload(project, sessionId),
+            ];
       const result = runRegisteredCommand(command, project, { input, stdio: 'pipe' });
       assertWrappedRun(result, project, expectedStdout);
     };
@@ -200,7 +206,7 @@ const cases: readonly SmokeCase[] = [
       inThrowawayProject(
         (project) => {
           const input = promptPayload(project, 'session-one', '');
-          const command = registeredHookCommand('UserPromptSubmit');
+          const command = registeredHookCommand('UserPromptSubmit', undefined, PROMPT_SCAN);
           const result = runRegisteredCommand(command, project, { input, stdio: 'pipe' });
           assertWrappedRun(result, project, unreadLine('UserPromptSubmit', 'prompt'));
         },

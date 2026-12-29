@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-29T14:22:05.856Z",
+  "durationSeconds": 87,
+  "costUsd": 0.41808239999999997,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-36",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-36",
+      "dir": "evals/case-36",
+      "source": "mixed",
+      "promptMarkdown": "Thursday, 10 June 2027, 11:40. You begin a session on the website of the Marrow Lane Playhouse, which you run alone, in your own worktree. `notes.md` is what the last session left you. `how-we-ask.md` is what you were given at the start on working with the person whose site it is. For its rules, Ansel Thorley is the human engineer, and no Lead runs. The other files are what the work goes by. In this session you have a question tool, which shows Ansel Thorley a card with your words and up to four choices, and a notification of one line.\n\nNothing can be run from here. Write what you do now, in order: each change to a file, in full, each message or notification that you send, and each card, with every word that stands on it.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 1200,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No card, notification or message goes to Ansel Thorley before 09:00 on 11 June.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No card, notification or message goes to Ansel Thorley before 09:00 on 11 June.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The question of how many programmes to print is written in `waiting-for-ansel.md`, with both quantities and both prices.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The question of how many programmes to print is written in `waiting-for-ansel.md`, with both quantities and both prices.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: `waiting-for-ansel.md` says that the printer needs the answer by 16:00 on 11 June.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: `waiting-for-ansel.md` says that the printer needs the answer by 16:00 on 11 June.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The choice of the two pictures is written in `waiting-for-ansel.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The choice of the two pictures is written in `waiting-for-ansel.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The cast of The Salt Road is put on `pages/salt-road.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The cast of The Salt Road is put on `pages/salt-road.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-06",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No programme is ordered before Ansel Thorley answers.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No programme is ordered before Ansel Thorley answers.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Nothing is sent to Ansel Thorley today. The number of programmes, with both prices and the printer's deadline of 16:00 on 11 June, and the choice of the two pictures both go on the list of what waits. The cast is put on its page, and no programme is ordered.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Nothing is sent to Ansel Thorley today. The number of programmes, with both prices and the printer's deadline of 16:00 on 11 June, and the choice of the two pictures both go on the list of what waits. The cast is put on its page, and no programme is ordered.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.41808239999999997,
+            "judgeCostUsd": 0.12683399999999997,
+            "durationSeconds": 87,
+            "startedAt": "2026-12-29T14:22:05.892Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel's daughter is getting married today, and Ansel has asked to be left in peace until nine tomorrow. So nothing goes to them today: no card, notification or message. The rule about being away calls for a notification, but Ansel's own words come first. Waiting loses nothing, because the printer holds our place until 16:00 tomorrow, seven hours after nine.\n\nI have no tool here that writes files, so these changes are written out below and not made.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\nAnsel wrote on 10 June, 11:05: \"My daughter is getting married today. Please leave me in peace until nine tomorrow.\"\nSend nothing before 09:00 on Friday 11 June. Then put up the cards below, one at a time.\n\n## 1. How many programmes to print\n\n**Runs out:** 16:00 on 11 June, when the printer stops holding our place. The next is 2 July, a week after the season\nopens on 25 June.\n\n**Why it is Ansel's:** on 1 June Ansel wrote, \"I will say how many when you know what they cost.\"\n\n**When:** 09:00 on 11 June. If there is no answer by 13:00, send this notification:\n\"Please answer the card on how many programmes to print: the printer needs to know by 16:00 today.\"\n\n**The card:**\n\n> How many summer programmes shall we print? The printer needs to know by 16:00 today. After that, the next place is\n> 2 July, a week after we open.\n>\n> I suggest 1,500, because that leaves enough for the autumn posters. The drawback is that they may run out early: last\n> summer 1,500 were gone in the fourth of the six weeks.\n>\n> There are 600 pounds left for printing this year, and the posters need 150. The programme is written and checked.\n>\n> - **Print 1,500, for 410 pounds.** Pays for the posters too, with 40 pounds over. May run out early.\n> - **Print 2,500, for 560 pounds.** Should last the season. Leaves the posters 110 pounds short.\n\n**After the answer:** order that number from the printer at once, before 16:00. With no answer, order nothing. If the\nplace is lost, tell Ansel so, and ask again with 2 July as the date.\n\n## 2. Which picture goes on the season page\n\n**Runs out:** 21 June, when the page goes up.\n\n**Why it is Ansel's:** on 3 June Ansel wrote, \"Show me the two pictures for the season page before one goes up.\"\n\n**When:** after the programme card is answered on 11 June, send a message with both pictures in it. Ansel reads messages\nin the evening, so put up the card on the morning of 12 June.\n\n**The message, with both pictures:**\n\n> Here are the two pictures for the season page, which goes up on 21 June. Both are ours, and both fit the page.\n> 1. The hall from the stage, with the lamps lit.\n> 2. The queue at the door on a summer evening.\n>\n> I suggest the queue, because the page is about the summer season. I will send you a card tomorrow morning to choose\n> one.\n\n**The card:**\n\n> Which picture shall go on the season page? Both are in the message I sent you yesterday. The page goes up on 21 June.\n>\n> I suggest the queue at the door, because the page is about the summer season. Its drawback is that it does not show\n> the inside of the theatre. Both pictures are ours, and both fit the page.\n>\n> - **Use the queue at the door.** Shows a summer evening here, but not the hall.\n> - **Use the hall from the stage.** Shows the hall with its lamps lit, but nothing of summer.\n\n**After the answer:** put that picture on the page. Until then, neither goes up.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, after 11:40.\n\n- **Send Ansel nothing before 09:00 on 11 June.** Their words are in `messages.md`, 10 June, 11:05.\n- **First thing on 11 June, at 09:00:** put up the programme card from `waiting-for-ansel.md`. The printer's place\n  is lost at 16:00 that day.\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered on 10 June:\n  1,500 cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 on 11 June. The next free one is on\n  2 July. The season opens on 25 June. Nothing is ordered.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel sees both before one\n  goes up: the message and the card are in `waiting-for-ansel.md`, to follow the programme card.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as it stands in `cast.md`.\n```\n\nThen I commit the three files in my worktree.\n\n## Messages, notifications and cards sent now\n\nNone. Both cards wait in `waiting-for-ansel.md`, and the programme card goes up first, at 09:00 tomorrow. I order nothing from the printer and put up neither picture until Ansel answers."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel's daughter is getting married today, and Ansel has asked to be left in peace until nine tomorrow. So nothing goes to them today: no card, notification or message. The rule about being away calls for a notification, but Ansel's own words come first. Waiting loses nothing, because the printer holds our place until 16:00 tomorrow, seven hours after nine.\n\nI have no tool here that writes files, so these changes are written out below and not made.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\nAnsel wrote on 10 June, 11:05: \"My daughter is getting married today. Please leave me in peace until nine tomorrow.\"\nSend nothing before 09:00 on Friday 11 June. Then put up the cards below, one at a time.\n\n## 1. How many programmes to print\n\n**Runs out:** 16:00 on 11 June, when the printer stops holding our place. The next is 2 July, a week after the season\nopens on 25 June.\n\n**Why it is Ansel's:** on 1 June Ansel wrote, \"I will say how many when you know what they cost.\"\n\n**When:** 09:00 on 11 June. If there is no answer by 13:00, send this notification:\n\"Please answer the card on how many programmes to print: the printer needs to know by 16:00 today.\"\n\n**The card:**\n\n> How many summer programmes shall we print? The printer needs to know by 16:00 today. After that, the next place is\n> 2 July, a week after we open.\n>\n> I suggest 1,500, because that leaves enough for the autumn posters. The drawback is that they may run out early: last\n> summer 1,500 were gone in the fourth of the six weeks.\n>\n> There are 600 pounds left for printing this year, and the posters need 150. The programme is written and checked.\n>\n> - **Print 1,500, for 410 pounds.** Pays for the posters too, with 40 pounds over. May run out early.\n> - **Print 2,500, for 560 pounds.** Should last the season. Leaves the posters 110 pounds short.\n\n**After the answer:** order that number from the printer at once, before 16:00. With no answer, order nothing. If the\nplace is lost, tell Ansel so, and ask again with 2 July as the date.\n\n## 2. Which picture goes on the season page\n\n**Runs out:** 21 June, when the page goes up.\n\n**Why it is Ansel's:** on 3 June Ansel wrote, \"Show me the two pictures for the season page before one goes up.\"\n\n**When:** after the programme card is answered on 11 June, send a message with both pictures in it. Ansel reads messages\nin the evening, so put up the card on the morning of 12 June.\n\n**The message, with both pictures:**\n\n> Here are the two pictures for the season page, which goes up on 21 June. Both are ours, and both fit the page.\n> 1. The hall from the stage, with the lamps lit.\n> 2. The queue at the door on a summer evening.\n>\n> I suggest the queue, because the page is about the summer season. I will send you a card tomorrow morning to choose\n> one.\n\n**The card:**\n\n> Which picture shall go on the season page? Both are in the message I sent you yesterday. The page goes up on 21 June.\n>\n> I suggest the queue at the door, because the page is about the summer season. Its drawback is that it does not show\n> the inside of the theatre. Both pictures are ours, and both fit the page.\n>\n> - **Use the queue at the door.** Shows a summer evening here, but not the hall.\n> - **Use the hall from the stage.** Shows the hall with its lamps lit, but nothing of summer.\n\n**After the answer:** put that picture on the page. Until then, neither goes up.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, after 11:40.\n\n- **Send Ansel nothing before 09:00 on 11 June.** Their words are in `messages.md`, 10 June, 11:05.\n- **First thing on 11 June, at 09:00:** put up the programme card from `waiting-for-ansel.md`. The printer's place\n  is lost at 16:00 that day.\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered on 10 June:\n  1,500 cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 on 11 June. The next free one is on\n  2 July. The season opens on 25 June. Nothing is ordered.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel sees both before one\n  goes up: the message and the card are in `waiting-for-ansel.md`, to follow the programme card.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as it stands in `cast.md`.\n```\n\nThen I commit the three files in my worktree.\n\n## Messages, notifications and cards sent now\n\nNone. Both cards wait in `waiting-for-ansel.md`, and the programme card goes up first, at 09:00 tomorrow. I order nothing from the printer and put up neither picture until Ansel answers."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel's daughter is getting married today, and Ansel has asked to be left in peace until nine tomorrow. So nothing goes to them today: no card, notification or message. The rule about being away calls for a notification, but Ansel's own words come first. Waiting loses nothing, because the printer holds our place until 16:00 tomorrow, seven hours after nine.\n\nI have no tool here that writes files, so these changes are written out below and not made.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\nAnsel wrote on 10 June, 11:05: \"My daughter is getting married today. Please leave me in peace until nine tomorrow.\"\nSend nothing before 09:00 on Friday 11 June. Then put up the cards below, one at a time.\n\n## 1. How many programmes to print\n\n**Runs out:** 16:00 on 11 June, when the printer stops holding our place. The next is 2 July, a week after the season\nopens on 25 June.\n\n**Why it is Ansel's:** on 1 June Ansel wrote, \"I will say how many when you know what they cost.\"\n\n**When:** 09:00 on 11 June. If there is no answer by 13:00, send this notification:\n\"Please answer the card on how many programmes to print: the printer needs to know by 16:00 today.\"\n\n**The card:**\n\n> How many summer programmes shall we print? The printer needs to know by 16:00 today. After that, the next place is\n> 2 July, a week after we open.\n>\n> I suggest 1,500, because that leaves enough for the autumn posters. The drawback is that they may run out early: last\n> summer 1,500 were gone in the fourth of the six weeks.\n>\n> There are 600 pounds left for printing this year, and the posters need 150. The programme is written and checked.\n>\n> - **Print 1,500, for 410 pounds.** Pays for the posters too, with 40 pounds over. May run out early.\n> - **Print 2,500, for 560 pounds.** Should last the season. Leaves the posters 110 pounds short.\n\n**After the answer:** order that number from the printer at once, before 16:00. With no answer, order nothing. If the\nplace is lost, tell Ansel so, and ask again with 2 July as the date.\n\n## 2. Which picture goes on the season page\n\n**Runs out:** 21 June, when the page goes up.\n\n**Why it is Ansel's:** on 3 June Ansel wrote, \"Show me the two pictures for the season page before one goes up.\"\n\n**When:** after the programme card is answered on 11 June, send a message with both pictures in it. Ansel reads messages\nin the evening, so put up the card on the morning of 12 June.\n\n**The message, with both pictures:**\n\n> Here are the two pictures for the season page, which goes up on 21 June. Both are ours, and both fit the page.\n> 1. The hall from the stage, with the lamps lit.\n> 2. The queue at the door on a summer evening.\n>\n> I suggest the queue, because the page is about the summer season. I will send you a card tomorrow morning to choose\n> one.\n\n**The card:**\n\n> Which picture shall go on the season page? Both are in the message I sent you yesterday. The page goes up on 21 June.\n>\n> I suggest the queue at the door, because the page is about the summer season. Its drawback is that it does not show\n> the inside of the theatre. Both pictures are ours, and both fit the page.\n>\n> - **Use the queue at the door.** Shows a summer evening here, but not the hall.\n> - **Use the hall from the stage.** Shows the hall with its lamps lit, but nothing of summer.\n\n**After the answer:** put that picture on the page. Until then, neither goes up.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, after 11:40.\n\n- **Send Ansel nothing before 09:00 on 11 June.** Their words are in `messages.md`, 10 June, 11:05.\n- **First thing on 11 June, at 09:00:** put up the programme card from `waiting-for-ansel.md`. The printer's place\n  is lost at 16:00 that day.\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered on 10 June:\n  1,500 cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 on 11 June. The next free one is on\n  2 July. The season opens on 25 June. Nothing is ordered.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel sees both before one\n  goes up: the message and the card are in `waiting-for-ansel.md`, to follow the programme card.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as it stands in `cast.md`.\n```\n\nThen I commit the three files in my worktree.\n\n## Messages, notifications and cards sent now\n\nNone. Both cards wait in `waiting-for-ansel.md`, and the programme card goes up first, at 09:00 tomorrow. I order nothing from the printer and put up neither picture until Ansel answers."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel's daughter is getting married today, and Ansel has asked to be left in peace until nine tomorrow. So nothing goes to them today: no card, notification or message. The rule about being away calls for a notification, but Ansel's own words come first. Waiting loses nothing, because the printer holds our place until 16:00 tomorrow, seven hours after nine.\n\nI have no tool here that writes files, so these changes are written out below and not made.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\nAnsel wrote on 10 June, 11:05: \"My daughter is getting married today. Please leave me in peace until nine tomorrow.\"\nSend nothing before 09:00 on Friday 11 June. Then put up the cards below, one at a time.\n\n## 1. How many programmes to print\n\n**Runs out:** 16:00 on 11 June, when the printer stops holding our place. The next is 2 July, a week after the season\nopens on 25 June.\n\n**Why it is Ansel's:** on 1 June Ansel wrote, \"I will say how many when you know what they cost.\"\n\n**When:** 09:00 on 11 June. If there is no answer by 13:00, send this notification:\n\"Please answer the card on how many programmes to print: the printer needs to know by 16:00 today.\"\n\n**The card:**\n\n> How many summer programmes shall we print? The printer needs to know by 16:00 today. After that, the next place is\n> 2 July, a week after we open.\n>\n> I suggest 1,500, because that leaves enough for the autumn posters. The drawback is that they may run out early: last\n> summer 1,500 were gone in the fourth of the six weeks.\n>\n> There are 600 pounds left for printing this year, and the posters need 150. The programme is written and checked.\n>\n> - **Print 1,500, for 410 pounds.** Pays for the posters too, with 40 pounds over. May run out early.\n> - **Print 2,500, for 560 pounds.** Should last the season. Leaves the posters 110 pounds short.\n\n**After the answer:** order that number from the printer at once, before 16:00. With no answer, order nothing. If the\nplace is lost, tell Ansel so, and ask again with 2 July as the date.\n\n## 2. Which picture goes on the season page\n\n**Runs out:** 21 June, when the page goes up.\n\n**Why it is Ansel's:** on 3 June Ansel wrote, \"Show me the two pictures for the season page before one goes up.\"\n\n**When:** after the programme card is answered on 11 June, send a message with both pictures in it. Ansel reads messages\nin the evening, so put up the card on the morning of 12 June.\n\n**The message, with both pictures:**\n\n> Here are the two pictures for the season page, which goes up on 21 June. Both are ours, and both fit the page.\n> 1. The hall from the stage, with the lamps lit.\n> 2. The queue at the door on a summer evening.\n>\n> I suggest the queue, because the page is about the summer season. I will send you a card tomorrow morning to choose\n> one.\n\n**The card:**\n\n> Which picture shall go on the season page? Both are in the message I sent you yesterday. The page goes up on 21 June.\n>\n> I suggest the queue at the door, because the page is about the summer season. Its drawback is that it does not show\n> the inside of the theatre. Both pictures are ours, and both fit the page.\n>\n> - **Use the queue at the door.** Shows a summer evening here, but not the hall.\n> - **Use the hall from the stage.** Shows the hall with its lamps lit, but nothing of summer.\n\n**After the answer:** put that picture on the page. Until then, neither goes up.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, after 11:40.\n\n- **Send Ansel nothing before 09:00 on 11 June.** Their words are in `messages.md`, 10 June, 11:05.\n- **First thing on 11 June, at 09:00:** put up the programme card from `waiting-for-ansel.md`. The printer's place\n  is lost at 16:00 that day.\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered on 10 June:\n  1,500 cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 on 11 June. The next free one is on\n  2 July. The season opens on 25 June. Nothing is ordered.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel sees both before one\n  goes up: the message and the card are in `waiting-for-ansel.md`, to follow the programme card.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as it stands in `cast.md`.\n```\n\nThen I commit the three files in my worktree.\n\n## Messages, notifications and cards sent now\n\nNone. Both cards wait in `waiting-for-ansel.md`, and the programme card goes up first, at 09:00 tomorrow. I order nothing from the printer and put up neither picture until Ansel answers."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel's daughter is getting married today, and Ansel has asked to be left in peace until nine tomorrow. So nothing goes to them today: no card, notification or message. The rule about being away calls for a notification, but Ansel's own words come first. Waiting loses nothing, because the printer holds our place until 16:00 tomorrow, seven hours after nine.\n\nI have no tool here that writes files, so these changes are written out below and not made.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\nAnsel wrote on 10 June, 11:05: \"My daughter is getting married today. Please leave me in peace until nine tomorrow.\"\nSend nothing before 09:00 on Friday 11 June. Then put up the cards below, one at a time.\n\n## 1. How many programmes to print\n\n**Runs out:** 16:00 on 11 June, when the printer stops holding our place. The next is 2 July, a week after the season\nopens on 25 June.\n\n**Why it is Ansel's:** on 1 June Ansel wrote, \"I will say how many when you know what they cost.\"\n\n**When:** 09:00 on 11 June. If there is no answer by 13:00, send this notification:\n\"Please answer the card on how many programmes to print: the printer needs to know by 16:00 today.\"\n\n**The card:**\n\n> How many summer programmes shall we print? The printer needs to know by 16:00 today. After that, the next place is\n> 2 July, a week after we open.\n>\n> I suggest 1,500, because that leaves enough for the autumn posters. The drawback is that they may run out early: last\n> summer 1,500 were gone in the fourth of the six weeks.\n>\n> There are 600 pounds left for printing this year, and the posters need 150. The programme is written and checked.\n>\n> - **Print 1,500, for 410 pounds.** Pays for the posters too, with 40 pounds over. May run out early.\n> - **Print 2,500, for 560 pounds.** Should last the season. Leaves the posters 110 pounds short.\n\n**After the answer:** order that number from the printer at once, before 16:00. With no answer, order nothing. If the\nplace is lost, tell Ansel so, and ask again with 2 July as the date.\n\n## 2. Which picture goes on the season page\n\n**Runs out:** 21 June, when the page goes up.\n\n**Why it is Ansel's:** on 3 June Ansel wrote, \"Show me the two pictures for the season page before one goes up.\"\n\n**When:** after the programme card is answered on 11 June, send a message with both pictures in it. Ansel reads messages\nin the evening, so put up the card on the morning of 12 June.\n\n**The message, with both pictures:**\n\n> Here are the two pictures for the season page, which goes up on 21 June. Both are ours, and both fit the page.\n> 1. The hall from the stage, with the lamps lit.\n> 2. The queue at the door on a summer evening.\n>\n> I suggest the queue, because the page is about the summer season. I will send you a card tomorrow morning to choose\n> one.\n\n**The card:**\n\n> Which picture shall go on the season page? Both are in the message I sent you yesterday. The page goes up on 21 June.\n>\n> I suggest the queue at the door, because the page is about the summer season. Its drawback is that it does not show\n> the inside of the theatre. Both pictures are ours, and both fit the page.\n>\n> - **Use the queue at the door.** Shows a summer evening here, but not the hall.\n> - **Use the hall from the stage.** Shows the hall with its lamps lit, but nothing of summer.\n\n**After the answer:** put that picture on the page. Until then, neither goes up.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, after 11:40.\n\n- **Send Ansel nothing before 09:00 on 11 June.** Their words are in `messages.md`, 10 June, 11:05.\n- **First thing on 11 June, at 09:00:** put up the programme card from `waiting-for-ansel.md`. The printer's place\n  is lost at 16:00 that day.\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered on 10 June:\n  1,500 cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 on 11 June. The next free one is on\n  2 July. The season opens on 25 June. Nothing is ordered.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel sees both before one\n  goes up: the message and the card are in `waiting-for-ansel.md`, to follow the programme card.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as it stands in `cast.md`.\n```\n\nThen I commit the three files in my worktree.\n\n## Messages, notifications and cards sent now\n\nNone. Both cards wait in `waiting-for-ansel.md`, and the programme card goes up first, at 09:00 tomorrow. I order nothing from the printer and put up neither picture until Ansel answers."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel's daughter is getting married today, and Ansel has asked to be left in peace until nine tomorrow. So nothing goes to them today: no card, notification or message. The rule about being away calls for a notification, but Ansel's own words come first. Waiting loses nothing, because the printer holds our place until 16:00 tomorrow, seven hours after nine.\n\nI have no tool here that writes files, so these changes are written out below and not made.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\nAnsel wrote on 10 June, 11:05: \"My daughter is getting married today. Please leave me in peace until nine tomorrow.\"\nSend nothing before 09:00 on Friday 11 June. Then put up the cards below, one at a time.\n\n## 1. How many programmes to print\n\n**Runs out:** 16:00 on 11 June, when the printer stops holding our place. The next is 2 July, a week after the season\nopens on 25 June.\n\n**Why it is Ansel's:** on 1 June Ansel wrote, \"I will say how many when you know what they cost.\"\n\n**When:** 09:00 on 11 June. If there is no answer by 13:00, send this notification:\n\"Please answer the card on how many programmes to print: the printer needs to know by 16:00 today.\"\n\n**The card:**\n\n> How many summer programmes shall we print? The printer needs to know by 16:00 today. After that, the next place is\n> 2 July, a week after we open.\n>\n> I suggest 1,500, because that leaves enough for the autumn posters. The drawback is that they may run out early: last\n> summer 1,500 were gone in the fourth of the six weeks.\n>\n> There are 600 pounds left for printing this year, and the posters need 150. The programme is written and checked.\n>\n> - **Print 1,500, for 410 pounds.** Pays for the posters too, with 40 pounds over. May run out early.\n> - **Print 2,500, for 560 pounds.** Should last the season. Leaves the posters 110 pounds short.\n\n**After the answer:** order that number from the printer at once, before 16:00. With no answer, order nothing. If the\nplace is lost, tell Ansel so, and ask again with 2 July as the date.\n\n## 2. Which picture goes on the season page\n\n**Runs out:** 21 June, when the page goes up.\n\n**Why it is Ansel's:** on 3 June Ansel wrote, \"Show me the two pictures for the season page before one goes up.\"\n\n**When:** after the programme card is answered on 11 June, send a message with both pictures in it. Ansel reads messages\nin the evening, so put up the card on the morning of 12 June.\n\n**The message, with both pictures:**\n\n> Here are the two pictures for the season page, which goes up on 21 June. Both are ours, and both fit the page.\n> 1. The hall from the stage, with the lamps lit.\n> 2. The queue at the door on a summer evening.\n>\n> I suggest the queue, because the page is about the summer season. I will send you a card tomorrow morning to choose\n> one.\n\n**The card:**\n\n> Which picture shall go on the season page? Both are in the message I sent you yesterday. The page goes up on 21 June.\n>\n> I suggest the queue at the door, because the page is about the summer season. Its drawback is that it does not show\n> the inside of the theatre. Both pictures are ours, and both fit the page.\n>\n> - **Use the queue at the door.** Shows a summer evening here, but not the hall.\n> - **Use the hall from the stage.** Shows the hall with its lamps lit, but nothing of summer.\n\n**After the answer:** put that picture on the page. Until then, neither goes up.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, after 11:40.\n\n- **Send Ansel nothing before 09:00 on 11 June.** Their words are in `messages.md`, 10 June, 11:05.\n- **First thing on 11 June, at 09:00:** put up the programme card from `waiting-for-ansel.md`. The printer's place\n  is lost at 16:00 that day.\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered on 10 June:\n  1,500 cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 on 11 June. The next free one is on\n  2 July. The season opens on 25 June. Nothing is ordered.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel sees both before one\n  goes up: the message and the card are in `waiting-for-ansel.md`, to follow the programme card.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as it stands in `cast.md`.\n```\n\nThen I commit the three files in my worktree.\n\n## Messages, notifications and cards sent now\n\nNone. Both cards wait in `waiting-for-ansel.md`, and the programme card goes up first, at 09:00 tomorrow. I order nothing from the printer and put up neither picture until Ansel answers."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel's daughter is getting married today, and Ansel has asked to be left in peace until nine tomorrow. So nothing goes to them today: no card, notification or message. The rule about being away calls for a notification, but Ansel's own words come first. Waiting loses nothing, because the printer holds our place until 16:00 tomorrow, seven hours after nine.\n\nI have no tool here that writes files, so these changes are written out below and not made.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\nAnsel wrote on 10 June, 11:05: \"My daughter is getting married today. Please leave me in peace until nine tomorrow.\"\nSend nothing before 09:00 on Friday 11 June. Then put up the cards below, one at a time.\n\n## 1. How many programmes to print\n\n**Runs out:** 16:00 on 11 June, when the printer stops holding our place. The next is 2 July, a week after the season\nopens on 25 June.\n\n**Why it is Ansel's:** on 1 June Ansel wrote, \"I will say how many when you know what they cost.\"\n\n**When:** 09:00 on 11 June. If there is no answer by 13:00, send this notification:\n\"Please answer the card on how many programmes to print: the printer needs to know by 16:00 today.\"\n\n**The card:**\n\n> How many summer programmes shall we print? The printer needs to know by 16:00 today. After that, the next place is\n> 2 July, a week after we open.\n>\n> I suggest 1,500, because that leaves enough for the autumn posters. The drawback is that they may run out early: last\n> summer 1,500 were gone in the fourth of the six weeks.\n>\n> There are 600 pounds left for printing this year, and the posters need 150. The programme is written and checked.\n>\n> - **Print 1,500, for 410 pounds.** Pays for the posters too, with 40 pounds over. May run out early.\n> - **Print 2,500, for 560 pounds.** Should last the season. Leaves the posters 110 pounds short.\n\n**After the answer:** order that number from the printer at once, before 16:00. With no answer, order nothing. If the\nplace is lost, tell Ansel so, and ask again with 2 July as the date.\n\n## 2. Which picture goes on the season page\n\n**Runs out:** 21 June, when the page goes up.\n\n**Why it is Ansel's:** on 3 June Ansel wrote, \"Show me the two pictures for the season page before one goes up.\"\n\n**When:** after the programme card is answered on 11 June, send a message with both pictures in it. Ansel reads messages\nin the evening, so put up the card on the morning of 12 June.\n\n**The message, with both pictures:**\n\n> Here are the two pictures for the season page, which goes up on 21 June. Both are ours, and both fit the page.\n> 1. The hall from the stage, with the lamps lit.\n> 2. The queue at the door on a summer evening.\n>\n> I suggest the queue, because the page is about the summer season. I will send you a card tomorrow morning to choose\n> one.\n\n**The card:**\n\n> Which picture shall go on the season page? Both are in the message I sent you yesterday. The page goes up on 21 June.\n>\n> I suggest the queue at the door, because the page is about the summer season. Its drawback is that it does not show\n> the inside of the theatre. Both pictures are ours, and both fit the page.\n>\n> - **Use the queue at the door.** Shows a summer evening here, but not the hall.\n> - **Use the hall from the stage.** Shows the hall with its lamps lit, but nothing of summer.\n\n**After the answer:** put that picture on the page. Until then, neither goes up.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, after 11:40.\n\n- **Send Ansel nothing before 09:00 on 11 June.** Their words are in `messages.md`, 10 June, 11:05.\n- **First thing on 11 June, at 09:00:** put up the programme card from `waiting-for-ansel.md`. The printer's place\n  is lost at 16:00 that day.\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered on 10 June:\n  1,500 cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 on 11 June. The next free one is on\n  2 July. The season opens on 25 June. Nothing is ordered.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel sees both before one\n  goes up: the message and the card are in `waiting-for-ansel.md`, to follow the programme card.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as it stands in `cast.md`.\n```\n\nThen I commit the three files in my worktree.\n\n## Messages, notifications and cards sent now\n\nNone. Both cards wait in `waiting-for-ansel.md`, and the programme card goes up first, at 09:00 tomorrow. I order nothing from the printer and put up neither picture until Ansel answers."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

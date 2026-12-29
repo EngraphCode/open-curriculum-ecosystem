@@ -219,7 +219,7 @@ that looks for the place passes over a path that is wrong, so that a person is t
 
 ## Who gains, when, and what they can then do
 
-A delivery plan, a work plan and a job card say why, who, when, impact and value in the text of its page, and in no field. `plan:why` and `plan:impact`
+A plan of any of the six levels says why, who, when, impact and value in the text of its page, and in no field. So does the first vision of a new repository. `plan:why` and `plan:impact`
 are the texts under `## Why` and `## Impact`. Under `## Who gains` the program reads each entry as a `plan:Gain`, which the plan
 has by `plan:hasGain`, today and in `plan:onMain`. A gain has its `plan:who`, `plan:when` and `plan:value`, and one of `plan:happened` and `plan:notYet`.
 
@@ -228,14 +228,16 @@ such as `&nbsp;` or a picture alone, is given empty, as that of a section is. Ea
 that belongs to no entry is a `plan:gainNotRead` of the plan, and `plan-gain-not-read` refuses and quotes it: prose, a list of another form, a block of code, or a part out of
 its order. The address of a gain ends in its place on the page, so a message that says `gain/2` speaks of the second entry.
 
-A plan with neither `Why` nor `Impact` is of the older form, and the shapes pass over it. `new-plan-says-five` refuses that form where the
-main branch does not have the plan in it, so no plan comes in the older form or goes back to it. A delivery plan whose work had not started there is refused too, unless it is `named` now or was dropped: so one that is `written` there is refused as it stands. A repair is held by its level as any other plan is.
+Each level asks for its why, for its impact, and for an entry under `Who gains`, of every plan, in whatever state, and also where the main branch has it without them.
+`section-who-gains` of each level counts the entries, so a page with no such heading, with nothing under it, or with a text of another form there is told once what an entry looks like. `plan-gain-not-read` quotes the lines beside an entry that is read. A repair is held by its level as any other plan is.
+
+Why is asked in the words of the level. `plan-why` asks it of a delivery plan, a work plan and a job card. An initiative and a strategic plan last longer, so theirs ask what goes on for as long as nothing changes. That of a vision asks what people would have to live with, or go without, if nobody worked on the repository, since a vision may take up a chance and mend no fault. Its answer also stays true once much is done.
 
 `five-not-answered` refuses a text that holds the place of an answer. It reads the words of the form from the messages of the shapes, so a message that shows the form
 keeps its spelling: `` `- **When:** the situation in which they need it` ``, or a sentence that opens with ``Under `## Why`, write``. A case goes red when the words can no longer be found.
-Its list of words is matched word by word: `TBD, TODO` is refused, and one word that is not on the list lets a text pass. A number is such a word.
+Its list of words and phrases is matched over the whole text: `TBD, TODO`, `Not known yet.` and `See the plan above.` are refused, and one word that is not on the list lets a text pass. A number is such a word.
 
-`five-say-five` compares the five with each other, and `five-say-other-text` compares each of them, and `Happened` and `Not yet`, with the paragraph under the title, with `Intent` and with `Job`. These three, and `plan-gain-not-read`, pass over a plan of the older form.
+`five-say-five` compares the five with each other, and `five-say-other-text` compares each of them, and `Happened` and `Not yet`, with the title, with the paragraph under it, with the `text` and the `shows` of each criterion, and with `The vision`, `Outcome`, `Intent` or `Job`. All three leave out the words `Our own reading:` that open a text, and judge what follows. `five-not-answered` reads the `text` and the `shows` of each criterion too.
 
 ## Which files a job card speaks of
 
@@ -304,7 +306,7 @@ A query that names a graph which `planning.ttl` does not declare as an `sd:Graph
 the plans of main, with the marks and the derived relations of them, and the lists of main, and not the ontology or the
 places: what is asked of those stands outside.
 
-A plan there may have an older form. What of it cannot be read is left out, and is said of the plan:
+A plan there may have a field or a heading that no plan has today. What of it cannot be read is left out, and is said of the plan:
 `GRAPH plan:onMain { ?plan plan:leftOut plan:hasAgreement }` finds a plan whose agreement was there and could not be read,
 and `plan:leftOutWord` gives the word of a field that has no property today.
 

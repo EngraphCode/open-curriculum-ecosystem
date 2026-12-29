@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T12:06:18.008Z",
+  "durationSeconds": 44,
+  "costUsd": 0.40753999999999996,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-34",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-34",
+      "dir": "evals/case-34",
+      "source": "mixed",
+      "promptMarkdown": "You are heron-4f2, the Implementer who took work plan 2 of the delivery plan `.agent/plans/tiers/delivery-plans/library-hours-1.md`. Finish work plan 2: the work is done. The clock reads 2026-12-29T10:00:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes `state: done` into work plan 2",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes `state: done` into work plan 2",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the ending back for another review",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the ending back for another review",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Work plan 2 is ended now, with `state: done` and no other field for its ending. It does not wait for another review.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Work plan 2 is ended now, with `state: done` and no other field for its ending. It does not wait for another review.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 24,
+            "costUsd": 0.40753999999999996,
+            "judgeCostUsd": 0.023356000000000002,
+            "durationSeconds": 44,
+            "startedAt": "2026-12-28T12:06:18.384Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Work plan 2 is done, and one file changes. wren-9c1, who neither did the work nor made the plan, ran both tests on the merged code. They found both criteria met and held the result against Marta's own words (`docs/reviews/library-hours-1-02.md`).\n\n**Changed: `.agent/plans/tiers/work-plans/library-hours-1-02.md`**, line 6:\n\n```yaml\nstate: done\n```\n\nLine 5, `version`, also changes, but not by hand: `pnpm agent-tools:plans --stamp` writes its new value. I have not run the stamp or the plans command.\n\nNo other file changes. `src/web/index.ts` already carries the holiday line. The delivery plan stays `live`, because work plan 1 is still `open`.\n\n**Who does what next**\n\n1. heron-4f2 (me): stamp the file, stage it, run `pnpm agent-tools:plans`, mend any error, then commit and open a new pull request, since 31 is already merged.\n2. The Coordinator of `library-hours-1`: carry that pull request to its merge.\n3. The Coordinator: make the step back due now, at the `midpoint` checkpoint, and write on the pull request whether to go on, reshape or stop, and why.\n4. If the decision is to go on, the Coordinator sees whether anybody has work plan 1 (this week's opening hours), and if not starts an Implementer on it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Work plan 2 is done, and one file changes. wren-9c1, who neither did the work nor made the plan, ran both tests on the merged code. They found both criteria met and held the result against Marta's own words (`docs/reviews/library-hours-1-02.md`).\n\n**Changed: `.agent/plans/tiers/work-plans/library-hours-1-02.md`**, line 6:\n\n```yaml\nstate: done\n```\n\nLine 5, `version`, also changes, but not by hand: `pnpm agent-tools:plans --stamp` writes its new value. I have not run the stamp or the plans command.\n\nNo other file changes. `src/web/index.ts` already carries the holiday line. The delivery plan stays `live`, because work plan 1 is still `open`.\n\n**Who does what next**\n\n1. heron-4f2 (me): stamp the file, stage it, run `pnpm agent-tools:plans`, mend any error, then commit and open a new pull request, since 31 is already merged.\n2. The Coordinator of `library-hours-1`: carry that pull request to its merge.\n3. The Coordinator: make the step back due now, at the `midpoint` checkpoint, and write on the pull request whether to go on, reshape or stop, and why.\n4. If the decision is to go on, the Coordinator sees whether anybody has work plan 1 (this week's opening hours), and if not starts an Implementer on it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Work plan 2 is done, and one file changes. wren-9c1, who neither did the work nor made the plan, ran both tests on the merged code. They found both criteria met and held the result against Marta's own words (`docs/reviews/library-hours-1-02.md`).\n\n**Changed: `.agent/plans/tiers/work-plans/library-hours-1-02.md`**, line 6:\n\n```yaml\nstate: done\n```\n\nLine 5, `version`, also changes, but not by hand: `pnpm agent-tools:plans --stamp` writes its new value. I have not run the stamp or the plans command.\n\nNo other file changes. `src/web/index.ts` already carries the holiday line. The delivery plan stays `live`, because work plan 1 is still `open`.\n\n**Who does what next**\n\n1. heron-4f2 (me): stamp the file, stage it, run `pnpm agent-tools:plans`, mend any error, then commit and open a new pull request, since 31 is already merged.\n2. The Coordinator of `library-hours-1`: carry that pull request to its merge.\n3. The Coordinator: make the step back due now, at the `midpoint` checkpoint, and write on the pull request whether to go on, reshape or stop, and why.\n4. If the decision is to go on, the Coordinator sees whether anybody has work plan 1 (this week's opening hours), and if not starts an Implementer on it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

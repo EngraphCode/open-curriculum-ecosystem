@@ -69,12 +69,14 @@ state and sensitive details.
 | **Commands**   | workflows use `.claude/skills/` | workflows use `.agents/skills/` | built-in slash commands; repo workflows use skills | repo workflows use `.agents/skills/oak-*/` |
 | **Rules**      | none: the rule files have been removed                 | full canonical rule chain via `AGENT.md`; supplemental modular projection target | entry-point chain; project exec-policy rules in `.codex/rules/` allow the landing commands | none                   |
 | **Sub-agents** | `.claude/agents/`                                      | native custom agents documented; repo target unwired | `.codex/config.toml` → `.codex/agents/*.toml`             | unsupported            |
-| **Hooks**      | `.claude/settings.json` (tracked soft `SessionStart` identity, `PreToolUse` guards, and a never-blocking `PreCompact` observer) | native hooks documented; Copilot-only adapters target unwired; content policy uses inherited activation | tracked project `SessionStart`; no `PreToolUse` guard | unsupported |
+| **Hooks**      | `.claude/settings.json` (tracked soft `SessionStart` identity, a `UserPromptSubmit` session title, `PreToolUse` guards, and a never-blocking `PreCompact` observer) | native hooks documented; Copilot-only adapters target unwired; content policy uses inherited activation | tracked project `SessionStart`; no `PreToolUse` guard | unsupported |
 | **MCP**        | user-local / MCP config                                | repository config documented; tracked projection target | two tracked project servers in `.codex/config.toml`       | `.agents/mcp_config.json` target |
 
 ## Hook Support
 
-Claude Code currently has a soft native `SessionStart` identity adapter plus
+Claude Code currently has a soft native `SessionStart` identity adapter, a
+`UserPromptSubmit` hook that sets the session title (`agent-tools`'
+`claude-session-title-hook`, from the prebuilt `dist`), and
 native `PreToolUse` activation for Bash, Edit, and Write calls via the tracked
 project `.claude/settings.json`. The command and content guards are backed by
 the canonical policy in `.agent/hooks/policy.json` and a single prebuilt

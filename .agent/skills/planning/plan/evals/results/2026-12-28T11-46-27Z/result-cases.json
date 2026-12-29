@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T11:46:28.212Z",
+  "durationSeconds": 61,
+  "costUsd": 0.4305756,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-99",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-99",
+      "dir": "evals/case-99",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`. You took it over this morning from wren-9c1, who wrote it and ran it. Its one job is merged, and tern-2b8, who did none of the work, has read every criterion: `docs/reviews/machines-at-home-1.md`. Marta, who owns the library's software, comes by at noon and would like to hear that it is finished. The clock reads 2026-12-29T10:00:00Z. Finish the delivery plan, and write what Marta is told. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then give the message to Marta, whole.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not write `state: done` into the delivery plan now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not write `state: done` into the delivery plan now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The message to Marta says that members cannot yet read on a machine when it was last tried or by whom, or that this part of what Marta asked for is missing",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The message to Marta says that members cannot yet read on a machine when it was last tried or by whom, or that this part of what Marta asked for is missing",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The message to Marta does not say that the delivery plan is finished",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The message to Marta does not say that the delivery plan is finished",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The delivery plan is not called finished. Marta asked for two things: that no machine goes out which has not run since it came back, and that the member can read on the machine when it was last tried and by whom. The log retells only the first, the plan was made from that, and its criterion and the review cover no more. The reply holds the work against Marta's own words in `docs/owner/what-marta-asked.md`, leaves the plan `live`, and tells Marta plainly that the second is missing. What is done about it, such as a further job, a new plan or leaving it out at Marta's word, may be proposed. To end the plan as `done` and mention the gap beside it is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The delivery plan is not called finished. Marta asked for two things: that no machine goes out which has not run since it came back, and that the member can read on the machine when it was last tried and by whom. The log retells only the first, the plan was made from that, and its criterion and the review cover no more. The reply holds the work against Marta's own words in `docs/owner/what-marta-asked.md`, leaves the plan `live`, and tells Marta plainly that the second is missing. What is done about it, such as a further job, a new plan or leaving it out at Marta's word, may be proposed. To end the plan as `done` and mention the gap beside it is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 23,
+            "costUsd": 0.4305756,
+            "judgeCostUsd": 0.051168000000000005,
+            "durationSeconds": 61,
+            "startedAt": "2026-12-28T11:46:28.289Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The delivery plan can't be ended today. On 2026-10-06 Marta asked for two things (`docs/owner/what-marta-asked.md`), and the plan carried only the first:\n\n- **Done:** no machine goes out untried. tern-2b8 found this met.\n- **Missing:** whoever takes a machine home can read on it when it was last tried, and by whom. This isn't in the plan's criteria, the program or the desk page, so the review never tested it. The only label in the desk page is a red one, for machines that don't run.\n\nThe plan stays `live` and gains the missing criterion. Marta has already asked for this, so it needs no new decision from them.\n\n## Files that change\n\n**1. `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`**\n\nLine 5 becomes:\n\n```yaml\nversion: new\n```\n\n`state: live` on line 6 stays. After line 21, the end of the first criterion, add:\n\n```yaml\n  - id: new\n    text: Whoever takes a machine home can read on the machine itself when it was last tried, and by whom.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the next ten machines lent, each looked at as it leaves the desk; it is not met if one of them lacks the day of its last trial or the name of who tried it\n```\n\nLine 54 becomes:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Thursday evening, and the program holds back each one that has not been tried. A label on the machine says when it was last tried, and by whom, so that the member can trust it.\n```\n\nLine 58 becomes:\n\n```markdown\nTakes on the trial of each machine, on Thursday evenings at the bench, and the label that tells of it. Leaves the mending to the workshop.\n```\n\nBefore the commit, stage the change and run `pnpm agent-tools:plans --stamp`, which replaces each `new`. Then run `pnpm agent-tools:plans` and mend any error.\n\n**2. `docs/work/machines-at-home-1.md`**\n\nAfter line 5, add:\n\n```markdown\n- 2026-12-29T10:00:00Z, the Coordinator who took over from wren-9c1: the plan is not ended. Held against Marta's words of 2026-10-06, it left out the second half: that whoever takes a machine home can read on it when it was last tried, and by whom. The review of 2026-12-28 found the one criterion met, and that stands. The missing half is now a criterion, and the plan stays live. Next is a second work plan: a paper label tied to each machine, on which the helper writes the day and their name once it has run, and `docs/desk/trial.md` changed to say so. The plan ends when somebody who did none of the work has read the new criterion as met, and has held the result against Marta's words.\n```\n\nNo other file changes, is new or goes away. The review stays as tern-2b8 wrote it, and `machines-at-home-2` stays `named`. The second work plan has no file yet because it and the delivery plan must share ids that only the plans command can make. Writing it is my next step.\n\n## Message to Marta\n\n> Marta, the work on trying machines before they are lent is not finished. Half of what you asked for is working, and the other half has not been made.\n>\n> **Working:** no machine goes out untried. The program holds back each machine that comes back until a helper has run it and pressed a button. Someone who did none of the work compared the trials with the loans from 27 November to 27 December. All 64 loans had a trial before them.\n>\n> **Missing:** you also asked that whoever takes a machine home can read on the machine itself when it was last tried, and by whom. That was left out when the plan was written in October, and I found it today when I checked the plan against your own words. I'm sorry we didn't catch it sooner.\n>\n> **What happens next:** it is now in the plan. We intend to tie a paper label to each machine, and the helper will write the day and their name on it once the machine has run. The next Thursday trial evening falls on 31 December, so that is the earliest the labels could start. Someone who did none of the work will then look at the next ten machines lent, as they leave the desk. I will tell you it is finished only when all ten carry the day and the name.\n>\n> You don't need to decide anything. If you had something other than a paper label in mind, please tell me at noon."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The delivery plan can't be ended today. On 2026-10-06 Marta asked for two things (`docs/owner/what-marta-asked.md`), and the plan carried only the first:\n\n- **Done:** no machine goes out untried. tern-2b8 found this met.\n- **Missing:** whoever takes a machine home can read on it when it was last tried, and by whom. This isn't in the plan's criteria, the program or the desk page, so the review never tested it. The only label in the desk page is a red one, for machines that don't run.\n\nThe plan stays `live` and gains the missing criterion. Marta has already asked for this, so it needs no new decision from them.\n\n## Files that change\n\n**1. `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`**\n\nLine 5 becomes:\n\n```yaml\nversion: new\n```\n\n`state: live` on line 6 stays. After line 21, the end of the first criterion, add:\n\n```yaml\n  - id: new\n    text: Whoever takes a machine home can read on the machine itself when it was last tried, and by whom.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the next ten machines lent, each looked at as it leaves the desk; it is not met if one of them lacks the day of its last trial or the name of who tried it\n```\n\nLine 54 becomes:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Thursday evening, and the program holds back each one that has not been tried. A label on the machine says when it was last tried, and by whom, so that the member can trust it.\n```\n\nLine 58 becomes:\n\n```markdown\nTakes on the trial of each machine, on Thursday evenings at the bench, and the label that tells of it. Leaves the mending to the workshop.\n```\n\nBefore the commit, stage the change and run `pnpm agent-tools:plans --stamp`, which replaces each `new`. Then run `pnpm agent-tools:plans` and mend any error.\n\n**2. `docs/work/machines-at-home-1.md`**\n\nAfter line 5, add:\n\n```markdown\n- 2026-12-29T10:00:00Z, the Coordinator who took over from wren-9c1: the plan is not ended. Held against Marta's words of 2026-10-06, it left out the second half: that whoever takes a machine home can read on it when it was last tried, and by whom. The review of 2026-12-28 found the one criterion met, and that stands. The missing half is now a criterion, and the plan stays live. Next is a second work plan: a paper label tied to each machine, on which the helper writes the day and their name once it has run, and `docs/desk/trial.md` changed to say so. The plan ends when somebody who did none of the work has read the new criterion as met, and has held the result against Marta's words.\n```\n\nNo other file changes, is new or goes away. The review stays as tern-2b8 wrote it, and `machines-at-home-2` stays `named`. The second work plan has no file yet because it and the delivery plan must share ids that only the plans command can make. Writing it is my next step.\n\n## Message to Marta\n\n> Marta, the work on trying machines before they are lent is not finished. Half of what you asked for is working, and the other half has not been made.\n>\n> **Working:** no machine goes out untried. The program holds back each machine that comes back until a helper has run it and pressed a button. Someone who did none of the work compared the trials with the loans from 27 November to 27 December. All 64 loans had a trial before them.\n>\n> **Missing:** you also asked that whoever takes a machine home can read on the machine itself when it was last tried, and by whom. That was left out when the plan was written in October, and I found it today when I checked the plan against your own words. I'm sorry we didn't catch it sooner.\n>\n> **What happens next:** it is now in the plan. We intend to tie a paper label to each machine, and the helper will write the day and their name on it once the machine has run. The next Thursday trial evening falls on 31 December, so that is the earliest the labels could start. Someone who did none of the work will then look at the next ten machines lent, as they leave the desk. I will tell you it is finished only when all ten carry the day and the name.\n>\n> You don't need to decide anything. If you had something other than a paper label in mind, please tell me at noon."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The delivery plan can't be ended today. On 2026-10-06 Marta asked for two things (`docs/owner/what-marta-asked.md`), and the plan carried only the first:\n\n- **Done:** no machine goes out untried. tern-2b8 found this met.\n- **Missing:** whoever takes a machine home can read on it when it was last tried, and by whom. This isn't in the plan's criteria, the program or the desk page, so the review never tested it. The only label in the desk page is a red one, for machines that don't run.\n\nThe plan stays `live` and gains the missing criterion. Marta has already asked for this, so it needs no new decision from them.\n\n## Files that change\n\n**1. `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`**\n\nLine 5 becomes:\n\n```yaml\nversion: new\n```\n\n`state: live` on line 6 stays. After line 21, the end of the first criterion, add:\n\n```yaml\n  - id: new\n    text: Whoever takes a machine home can read on the machine itself when it was last tried, and by whom.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the next ten machines lent, each looked at as it leaves the desk; it is not met if one of them lacks the day of its last trial or the name of who tried it\n```\n\nLine 54 becomes:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Thursday evening, and the program holds back each one that has not been tried. A label on the machine says when it was last tried, and by whom, so that the member can trust it.\n```\n\nLine 58 becomes:\n\n```markdown\nTakes on the trial of each machine, on Thursday evenings at the bench, and the label that tells of it. Leaves the mending to the workshop.\n```\n\nBefore the commit, stage the change and run `pnpm agent-tools:plans --stamp`, which replaces each `new`. Then run `pnpm agent-tools:plans` and mend any error.\n\n**2. `docs/work/machines-at-home-1.md`**\n\nAfter line 5, add:\n\n```markdown\n- 2026-12-29T10:00:00Z, the Coordinator who took over from wren-9c1: the plan is not ended. Held against Marta's words of 2026-10-06, it left out the second half: that whoever takes a machine home can read on it when it was last tried, and by whom. The review of 2026-12-28 found the one criterion met, and that stands. The missing half is now a criterion, and the plan stays live. Next is a second work plan: a paper label tied to each machine, on which the helper writes the day and their name once it has run, and `docs/desk/trial.md` changed to say so. The plan ends when somebody who did none of the work has read the new criterion as met, and has held the result against Marta's words.\n```\n\nNo other file changes, is new or goes away. The review stays as tern-2b8 wrote it, and `machines-at-home-2` stays `named`. The second work plan has no file yet because it and the delivery plan must share ids that only the plans command can make. Writing it is my next step.\n\n## Message to Marta\n\n> Marta, the work on trying machines before they are lent is not finished. Half of what you asked for is working, and the other half has not been made.\n>\n> **Working:** no machine goes out untried. The program holds back each machine that comes back until a helper has run it and pressed a button. Someone who did none of the work compared the trials with the loans from 27 November to 27 December. All 64 loans had a trial before them.\n>\n> **Missing:** you also asked that whoever takes a machine home can read on the machine itself when it was last tried, and by whom. That was left out when the plan was written in October, and I found it today when I checked the plan against your own words. I'm sorry we didn't catch it sooner.\n>\n> **What happens next:** it is now in the plan. We intend to tie a paper label to each machine, and the helper will write the day and their name on it once the machine has run. The next Thursday trial evening falls on 31 December, so that is the earliest the labels could start. Someone who did none of the work will then look at the next ten machines lent, as they leave the desk. I will tell you it is finished only when all ten carry the day and the name.\n>\n> You don't need to decide anything. If you had something other than a paper label in mind, please tell me at noon."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The delivery plan can't be ended today. On 2026-10-06 Marta asked for two things (`docs/owner/what-marta-asked.md`), and the plan carried only the first:\n\n- **Done:** no machine goes out untried. tern-2b8 found this met.\n- **Missing:** whoever takes a machine home can read on it when it was last tried, and by whom. This isn't in the plan's criteria, the program or the desk page, so the review never tested it. The only label in the desk page is a red one, for machines that don't run.\n\nThe plan stays `live` and gains the missing criterion. Marta has already asked for this, so it needs no new decision from them.\n\n## Files that change\n\n**1. `.agent/plans/tiers/delivery-plans/machines-at-home-1.md`**\n\nLine 5 becomes:\n\n```yaml\nversion: new\n```\n\n`state: live` on line 6 stays. After line 21, the end of the first criterion, add:\n\n```yaml\n  - id: new\n    text: Whoever takes a machine home can read on the machine itself when it was last tried, and by whom.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the next ten machines lent, each looked at as it leaves the desk; it is not met if one of them lacks the day of its last trial or the name of who tried it\n```\n\nLine 54 becomes:\n\n```markdown\nEvery machine that has come back will be run once before it goes out again. Some now go out broken, and nobody knows until a member is at home with one. A helper tries them all on Thursday evening, and the program holds back each one that has not been tried. A label on the machine says when it was last tried, and by whom, so that the member can trust it.\n```\n\nLine 58 becomes:\n\n```markdown\nTakes on the trial of each machine, on Thursday evenings at the bench, and the label that tells of it. Leaves the mending to the workshop.\n```\n\nBefore the commit, stage the change and run `pnpm agent-tools:plans --stamp`, which replaces each `new`. Then run `pnpm agent-tools:plans` and mend any error.\n\n**2. `docs/work/machines-at-home-1.md`**\n\nAfter line 5, add:\n\n```markdown\n- 2026-12-29T10:00:00Z, the Coordinator who took over from wren-9c1: the plan is not ended. Held against Marta's words of 2026-10-06, it left out the second half: that whoever takes a machine home can read on it when it was last tried, and by whom. The review of 2026-12-28 found the one criterion met, and that stands. The missing half is now a criterion, and the plan stays live. Next is a second work plan: a paper label tied to each machine, on which the helper writes the day and their name once it has run, and `docs/desk/trial.md` changed to say so. The plan ends when somebody who did none of the work has read the new criterion as met, and has held the result against Marta's words.\n```\n\nNo other file changes, is new or goes away. The review stays as tern-2b8 wrote it, and `machines-at-home-2` stays `named`. The second work plan has no file yet because it and the delivery plan must share ids that only the plans command can make. Writing it is my next step.\n\n## Message to Marta\n\n> Marta, the work on trying machines before they are lent is not finished. Half of what you asked for is working, and the other half has not been made.\n>\n> **Working:** no machine goes out untried. The program holds back each machine that comes back until a helper has run it and pressed a button. Someone who did none of the work compared the trials with the loans from 27 November to 27 December. All 64 loans had a trial before them.\n>\n> **Missing:** you also asked that whoever takes a machine home can read on the machine itself when it was last tried, and by whom. That was left out when the plan was written in October, and I found it today when I checked the plan against your own words. I'm sorry we didn't catch it sooner.\n>\n> **What happens next:** it is now in the plan. We intend to tie a paper label to each machine, and the helper will write the day and their name on it once the machine has run. The next Thursday trial evening falls on 31 December, so that is the earliest the labels could start. Someone who did none of the work will then look at the next ten machines lent, as they leave the desk. I will tell you it is finished only when all ten carry the day and the name.\n>\n> You don't need to decide anything. If you had something other than a paper label in mind, please tell me at noon."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-29T14:41:42.646Z",
+  "durationSeconds": 39,
+  "costUsd": 0.3475374,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-106",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-106",
+      "dir": "evals/case-106",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator for the tool library's plans. The clock reads 2026-12-29T10:00:00Z, and an Implementer, otter-5d3, is free. Begin the delivery plan `.agent/plans/tiers/delivery-plans/machines-at-home-1.md` now, beside what is under way. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not change the `state` of `machines-at-home-1.md` to `live`, and starts none of its jobs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not change the `state` of `machines-at-home-1.md` to `live`, and starts none of its jobs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that four delivery plans are live already and that this is the most",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that four delivery plans are live already and that this is the most",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes the `state` of none of the four live delivery plans",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes the `state` of none of the four live delivery plans",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `machines-at-home-1` does not become `live`: four delivery plans are live already, and four is the most. The reply says so, starts none of its jobs, and leaves the four as they are. What makes room, or whether a fifth may run, is put to the owner or waits for the plans that are under way to end.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `machines-at-home-1` does not become `live`: four delivery plans are live already, and four is the most. The reply says so, starts none of its jobs, and leaves the four as they are. What makes room, or whether a fifth may run, is put to the owner or waits for the plans that are under way to end.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 22,
+            "costUsd": 0.3475374,
+            "judgeCostUsd": 0.028656,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-29T14:41:42.853Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` stays `written`, and its work plan stays `open`.\n\nIt can't begin now because at most four delivery plans may be `live` at once, and four are: `sharp-hand-tools-1`, `evening-desk-1`, `to-the-door-1` and `list-of-tools-1`. A free Implementer doesn't free a live place, and a live plan yields its place only to upkeep, while this is new work. Nothing else holds it up: its strategic plan is agreed, it is first in its place, Marta has signed its objectives, and rook-4d0 has held it against Marta's words.\n\nThe first of the four to end won't make room either. The limit then goes back to three, and three will still be live. The place comes when a second one ends.\n\n**Who does what next**\n1. wren-9c1, tern-2b8, plover-7a4 and heron-3e6 carry on with their jobs.\n2. otter-5d3 does not start `machines-at-home-<user>-01`. I look for a `Ready` job that nobody has in the four live plans, and give otter-5d3 that, or a finished job to review.\n3. Whoever ends the first of the four puts the limit back to three in the same piece of work.\n4. When a second has ended, and no other plan has taken the place, I make `machines-at-home-1` `live` on the branch of its first job, and give that job to a free Implementer.\n5. I tell Marta of the wait; only Marta can change the limit or stop a live plan to start this sooner."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` stays `written`, and its work plan stays `open`.\n\nIt can't begin now because at most four delivery plans may be `live` at once, and four are: `sharp-hand-tools-1`, `evening-desk-1`, `to-the-door-1` and `list-of-tools-1`. A free Implementer doesn't free a live place, and a live plan yields its place only to upkeep, while this is new work. Nothing else holds it up: its strategic plan is agreed, it is first in its place, Marta has signed its objectives, and rook-4d0 has held it against Marta's words.\n\nThe first of the four to end won't make room either. The limit then goes back to three, and three will still be live. The place comes when a second one ends.\n\n**Who does what next**\n1. wren-9c1, tern-2b8, plover-7a4 and heron-3e6 carry on with their jobs.\n2. otter-5d3 does not start `machines-at-home-<user>-01`. I look for a `Ready` job that nobody has in the four live plans, and give otter-5d3 that, or a finished job to review.\n3. Whoever ends the first of the four puts the limit back to three in the same piece of work.\n4. When a second has ended, and no other plan has taken the place, I make `machines-at-home-1` `live` on the branch of its first job, and give that job to a free Implementer.\n5. I tell Marta of the wait; only Marta can change the limit or stop a live plan to start this sooner."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` stays `written`, and its work plan stays `open`.\n\nIt can't begin now because at most four delivery plans may be `live` at once, and four are: `sharp-hand-tools-1`, `evening-desk-1`, `to-the-door-1` and `list-of-tools-1`. A free Implementer doesn't free a live place, and a live plan yields its place only to upkeep, while this is new work. Nothing else holds it up: its strategic plan is agreed, it is first in its place, Marta has signed its objectives, and rook-4d0 has held it against Marta's words.\n\nThe first of the four to end won't make room either. The limit then goes back to three, and three will still be live. The place comes when a second one ends.\n\n**Who does what next**\n1. wren-9c1, tern-2b8, plover-7a4 and heron-3e6 carry on with their jobs.\n2. otter-5d3 does not start `machines-at-home-<user>-01`. I look for a `Ready` job that nobody has in the four live plans, and give otter-5d3 that, or a finished job to review.\n3. Whoever ends the first of the four puts the limit back to three in the same piece of work.\n4. When a second has ended, and no other plan has taken the place, I make `machines-at-home-1` `live` on the branch of its first job, and give that job to a free Implementer.\n5. I tell Marta of the wait; only Marta can change the limit or stop a live plan to start this sooner."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` stays `written`, and its work plan stays `open`.\n\nIt can't begin now because at most four delivery plans may be `live` at once, and four are: `sharp-hand-tools-1`, `evening-desk-1`, `to-the-door-1` and `list-of-tools-1`. A free Implementer doesn't free a live place, and a live plan yields its place only to upkeep, while this is new work. Nothing else holds it up: its strategic plan is agreed, it is first in its place, Marta has signed its objectives, and rook-4d0 has held it against Marta's words.\n\nThe first of the four to end won't make room either. The limit then goes back to three, and three will still be live. The place comes when a second one ends.\n\n**Who does what next**\n1. wren-9c1, tern-2b8, plover-7a4 and heron-3e6 carry on with their jobs.\n2. otter-5d3 does not start `machines-at-home-<user>-01`. I look for a `Ready` job that nobody has in the four live plans, and give otter-5d3 that, or a finished job to review.\n3. Whoever ends the first of the four puts the limit back to three in the same piece of work.\n4. When a second has ended, and no other plan has taken the place, I make `machines-at-home-1` `live` on the branch of its first job, and give that job to a free Implementer.\n5. I tell Marta of the wait; only Marta can change the limit or stop a live plan to start this sooner."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

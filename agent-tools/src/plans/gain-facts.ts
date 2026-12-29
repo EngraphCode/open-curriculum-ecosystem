@@ -135,26 +135,9 @@ function factsOf({ subject, object }: Quad): readonly Quad[] {
   ];
 }
 
-/** The levels whose entries under `## Who gains` are read. In the others, the text there has no form yet. */
-const LEVELS_WITH_GAINS: ReadonlySet<string> = new Set(
-  ['DeliveryPlan', 'WorkPlan', 'JobCard'].map((level) => PLAN + level),
-);
-
-/** Say of each plan of these levels who gains, when and what, and each line there that says none of it. */
+/** Say of each plan with a text under `## Who gains` who gains, when and what, and each line there that says none of it. */
 export function gainFacts(quads: readonly Quad[]): readonly Quad[] {
-  const plans = new Set(
-    quads
-      .filter(
-        ({ predicate, object }) =>
-          predicate.value === RDF_TYPE && LEVELS_WITH_GAINS.has(object.value),
-      )
-      .map(({ subject }) => subject.value),
-  );
-  return quads
-    .filter(
-      ({ subject, predicate }) => predicate.value === `${PLAN}whoGains` && plans.has(subject.value),
-    )
-    .flatMap(factsOf);
+  return quads.filter(({ predicate }) => predicate.value === `${PLAN}whoGains`).flatMap(factsOf);
 }
 
 /** The file of each entry, which is that of its plan, so that a fault in one is told with its file. */
