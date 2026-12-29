@@ -1,7 +1,8 @@
 # Looks for a field of prose that holds a text and has no entry beside it. The program joins the entries of a field into its text, so the graph holds both, and a text with no entry was typed whole.
 # Which fields hold prose is said by `plan:isProse` of each property, and `ontology-prose` refuses a property that does not say it. So no field is named here but `whoGains`, which becomes gains.
 # A plan that is a page is passed over: a page has no word for an entry. Records and requests are no plans, and are passed over too.
-# The program makes the text of `whoGains` from gains that are data, and makes gains, at an address under that of the plan, from a text of `whoGains`. What it made is not judged a second time.
+# The program makes the text of `whoGains` from gains that are data, and makes gains from a text of `whoGains`, so the graph holds both, whichever the file has. The address tells nothing: a file may give a gain the address that the program would make.
+# The entries tell. Where a gain of the plan has one, the file holds gains, and each text of each of them is judged. Where none has one, `whoGains` is judged, and is refused once for all of it.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
@@ -11,7 +12,6 @@ WHERE {
   ?level rdfs:subClassOf plan:Plan .
   ?plan a ?level ; plan:filePath ?path .
   FILTER(STRENDS(?path, ".ttl"))
-  BIND(CONCAT(STR(?plan), "/gain/") AS ?made)
   {
     # What a group binds is worked out before it meets the rest, so each group asks for the plan itself.
     ?plan plan:filePath ?own .
@@ -26,16 +26,15 @@ WHERE {
     ?part ?within ?subject .
   } UNION {
     ?plan plan:hasGain ?subject .
-    FILTER(!STRSTARTS(STR(?subject), CONCAT(STR(?plan), "/gain/")))
+    FILTER EXISTS { ?plan plan:hasGain/^plan:entryOf ?ofGain }
   }
   ?field plan:isProse true .
   ?subject ?field ?text .
   FILTER NOT EXISTS { ?entry plan:entryOf ?subject ; plan:ofField ?field }
-  OPTIONAL { ?plan plan:hasGain ?gain . FILTER(!STRSTARTS(STR(?gain), ?made)) }
-  FILTER(?field != plan:whoGains || !BOUND(?gain))
+  FILTER(?field != plan:whoGains || NOT EXISTS { ?plan plan:hasGain/^plan:entryOf ?ofGain })
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("`plan:", REPLACE(STR(?field), "^.*#", ""), "`") AS ?name)
   BIND(CONCAT(?name, " holds a block of prose, whose statements no program can tell apart. ", IF(?field = plan:whoGains,
-    "Give each who gains a `plan:Gain` with an address of its own, which the plan names by `plan:hasGain`: `plan:place` counts from 1, `plan:who` names them, and `plan:when`, `plan:value`, and `plan:happened` or `plan:notYet` stand in entries. Then take the whole text out.",
+    "Give each who gains a `plan:Gain` with an address of its own, which the plan names by `plan:hasGain`: `plan:place` counts from 1, `plan:who` names them, and `plan:when`, `plan:value`, and `plan:happened` or `plan:notYet` stand in entries. Then take the whole text out. Where the file has its gains already, only the entries of their texts are missing.",
     CONCAT("Give each statement a `plan:Entry` of its own, also where there is only one: `plan:entryOf` names what has the field, `plan:ofField` is ", ?name, ", `plan:place` counts from 1, and `plan:text` holds the words. Line breaks, spaces and list marks between two of them go into `plan:layoutBefore`. Then take the whole text out. Entries that join into the same text, to the letter, change no agreement."))) AS ?message)
 }

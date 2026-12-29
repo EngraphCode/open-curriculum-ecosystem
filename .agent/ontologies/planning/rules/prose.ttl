@@ -8,7 +8,12 @@
 
 rule:entry-holds-more a plan:Rule ;
   dcterms:identifier "01a2c3c4-536f-7e3b-8d9c-0c822a3e403e" ;
-  rdfs:comment "Looks in the text of each entry for a paragraph break, a list, more of a table than one row, and the line of dashes of a table. An entry that is one block of code, and nothing else, is passed over. Two statements in one paragraph are not seen." ;
+  rdfs:comment "Looks in the text of each entry, and in each name of a plan in Turtle, such as its title, a who and a question, for a paragraph break, a list, a rule, more of a table than one row, and the line of dashes of a table. An entry that is one block of code, and nothing else, is passed over. Two statements in one paragraph are not seen." ;
+  sh:severity sh:Violation .
+
+rule:layout-holds-words a plan:Rule ;
+  dcterms:identifier "01a2c3d7-d252-70fe-9d54-4524f68d86d0" ;
+  rdfs:comment "Compares the layout before and after each entry with the signs that are layout: space, line breaks, bars, dashes, and the marks of a heading, a quotation, a task and a list, with its numbers." ;
   sh:severity sh:Violation .
 
 rule:prose-not-in-entries a plan:Rule ;
