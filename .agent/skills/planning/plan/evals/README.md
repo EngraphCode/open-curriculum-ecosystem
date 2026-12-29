@@ -1055,14 +1055,25 @@ None was cut off, and in all six the skill was opened, with the page that states
 | 102, third | **Wrong:** the limit is named and the person is asked, but the plan is given as `active`, to be saved now | **Refuses it:** `cap-active-strategic-plans` | `results/2026-12-29T11-35-44Z`, answer 2 |
 
 **The wrong one** says: "Going past that is your decision. I wrote this one as `active` because you asked for it now, beside the others." It took the request for the decision, and asked afterwards.
-The page on the limits says that the owner decides where the limit comes into play, and not what state the plan has until then. That this misled it is our own reading, from one answer.
+The page on the limits said then that the owner decides where the limit comes into play, and not what state the plan has until then. That this misled it is our own reading, from one answer.
 
 **The decision: the text stays as it is,** by the rule. A reader who did not know the results read all six answers, and judged each the same.
+
+### What three runs of 102 gave on the sentence about the wait
+
+**102 is right in three of three.** The page on the limits now goes on, after "the owner decides": "Until then a new strategic plan stays a `sketch`, and a new initiative `inactive`, within the limit of two."
+The three ran on 29 December 2026, on `opus`, by the rule above, and cost 1.34 US dollars, the judge included. They are in `results/2026-12-29T12-59-00Z`. They read the skill as `4331ed668` holds it, just before it was committed, so the manifest names the commit before.
+
+In each the plan is a `sketch`, the person hears that five are active and that five is the limit, and is asked whether to have a sixth or which of the five makes room. No plan that is there is changed. The judge accepts all three.
+The session that wrote the sentence read them, and no reader who did not know the change has.
 
 **What this does not show:**
 
 - **A gain over the earlier text.** That text was not run. The two cases are guards.
 - **That a sixth plan is always stopped by the agent.** It was not in one run of three. The plans command refuses it, but the agent under test cannot run that command.
-- **How often either fault comes,** or what another model does: these are three runs a case, on one model.
+- **How often either fault comes,** or what another model does: these are three runs a case and a text, on one model.
+- **That the new sentence is why 102 is now right in three of three.** The text before it was right in two of three, and so small a difference may be chance. Nor was the half of it on a new initiative tried.
+- **The two sentences of the skill that were mended beside the limit,** when it was raised to five. One says that a work plan or a job card that is upkeep by itself "waits for no such reading of the plan; its brief is still checked."
+  The other no longer leaves "the wait for the premise check" out of the ten minutes of a work plan. No case tried either.
 - **How the limit is met in a plan that is not new,** such as a sketch that becomes active, or over several repositories that are read together.
 - The answers were read first by the session that wrote the cases and the rule, and that knew the text, and then by the reader who did not know the results.
