@@ -210,8 +210,8 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
   its computer, also the checks it wants (§Terms, Who starts an agent).
 - **Checks**: a premise review of its brief, before it starts: the cheapest place to correct a
   misconception (the owner, 2026-12-19; in place of a review of its reading, 2026-12-29,
-  PDR-146). Where that was not done, the components `nobody-can-answer` and
-  `sweeps-when-unreviewed` hold (the owner, 2026-12-24).
+  PDR-146). The component `nobody-can-answer` always holds; where that review was not done,
+  `sweeps-when-unreviewed` holds too (the owner, 2026-12-24).
 - **Hands back**: compressed verdicts in the normal records (its thread record, its pull request),
   claiming only what a gate exercised. Repository-wide substance goes up to its starter, not into
   repository-wide surfaces from a feature branch.
