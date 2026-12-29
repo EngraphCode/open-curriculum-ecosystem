@@ -34,11 +34,13 @@ description: "Ground a session before it works. Use at every session start, solo
    what the hooks block, or reading or writing in another organisation.
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
    have held it. Clean means that every review comment is fixed or answered.
-5. **Ask with the question tool**, one decision at a time. Unless a harm is growing, no card goes out without
-   their own words on it, with the time (or where you looked); what the lenses left open; and what they asked for
-   that it leaves out. Before you write it, read [putting-a-question](references/putting-a-question.md).
-6. **If they are away, run nothing that would prompt for permission**. What lines 2 and 3 leave to them goes on a
-   card, as that page says.
+5. **Ask with the question tool**, one decision at a time. A card on a growing harm needs only what the lenses
+   left open; no other goes out without their own words on it, with the time (or where you looked); what the
+   lenses left open; and what they asked for that it leaves out. Before you write it, read
+   [putting-a-question](references/putting-a-question.md).
+6. **If they are away, run nothing that would prompt for permission**. Of what lines 2 and 3 leave to them, card
+   only what you really need them for now, as that page says; the rest waits on the list. A run that nobody
+   attends raises no card.
 7. **While you wait for an answer, hold only the work that depends on it** and get on with the rest.
    Silence is not a yes, and neither is a deadline that passes. If a card ends without their answer,
    or something waits for them that no card holds, tell whoever keeps the project's list of what waits

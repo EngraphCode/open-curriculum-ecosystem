@@ -53,15 +53,14 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
 ## What the card holds
 
 A question in a message does not notify them; a card does, on their phone too. With no card tool, write it in
-your message and on the pull request or your record, and notify if you can.
+your message and your record, and notify if you can.
 
 - **The card has these three lines, or it does not go out:** cards still ask what they have answered, or less than
   they asked for. A Coordinator or the Lead sends back one without them. A harm that grows goes out at once, with the
   second alone.
   1. Their own question or request, copied from the record with its time; if none, where you looked.
   2. Which lens left it open, between which choices, or what makes it theirs; and what you checked.
-  3. What they asked for that this card leaves out: each part of the first that no choice gives; "nothing" only when
-     every part has one.
+  3. What they asked for that no choice here gives; "nothing" only if all of it is covered.
 - **One decision, in plain words that stand alone,** with your recommendation, the fact that decides it
   and anything they might object to.
 - **An act or a sign-in goes on a card too**, and so does what does not block you. You owe one when
@@ -122,8 +121,12 @@ frame it differently.
 - **Send a notification when something truly waits for them and when a long task has ended;** in doubt too:
   one was held back, and the work waited for nobody.
 - **Say beforehand what you are about to do** where it destroys, publishes or reaches somebody else.
-- **While they are away, card only what you really need them for;** the rest goes on the list of what waits, and on a
-  card when they are back. A card holds your session: first hand on what others need from you, then raise it. If they
-  are asleep, or said that nothing is to reach them, only a harm that grows does, by card or notification. Raise none on
-  what they have put off.
+- **While they are away, card only what you really need them for now:** other work waits on it, or something is lost
+  by waiting. The rest goes on the list of what waits, and on a card when they are back. A card holds your session:
+  first hand on what others need from you, then raise it, once, with the question in your record: unanswered, it goes
+  on the list. If they are asleep, or said that nothing is to reach them, only a harm that grows does, by card or
+  notification. Take them as asleep at night by their clock, unless they have just written. Raise none on what they
+  have put off.
+- **A run that nobody attends** (scheduled or unattended, not one where they are only away) raises no card: write the
+  question in your record, put it on the list, and notify if you can.
 - **Say on the card what may run out meanwhile**, and what you then do first. In public, say only that a question is open.
