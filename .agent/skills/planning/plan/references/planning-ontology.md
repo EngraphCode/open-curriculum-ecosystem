@@ -61,6 +61,7 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 - **When it is split,** the owner is shown how many delivery plans the whole has started, how many its parts now ask for in all, and whether that is still worth it.
 - **A split that would need a new initiative** comes to the owner.
 - **At most three initiatives are `active`,** and at most five strategic plans are active across all of them. The five is for a time, until the owner has reviewed the planning limits, and it was three before. Wherever either limit comes into play, the owner decides. Until then a new strategic plan stays a `sketch`, and a new initiative `inactive`, within the limit of two.
+- **At most four delivery plans are `live`** over all the repositories that are read together, and at most one in each strategic plan. The four is for a time, and it was three before. It is three again when the first of the four has ended: whoever ends that plan [puts three back](ending-a-plan.md#the-limit-of-four-live-plans-goes-back-to-three), in the same piece of work. No program tells them. Upkeep for which another plan yielded is none of the four: when it ends, that plan takes its place back, and the four goes on.
 
 ## Plans that are not active yet
 
