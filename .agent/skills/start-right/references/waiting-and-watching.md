@@ -4,12 +4,13 @@ Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this before you s
 
 ## Wait with the host's monitor
 
-**Wait for whatever changes with the host's monitor,** never with a loop of your own or a command left in the background: five scripts of our own failed in silence within four days.
+**No wait goes without a deadline.** A wait loop with none ran for hours, because the line it waited for never reached the file. **Wait for whatever changes with the host's monitor and a timeout,** never with a loop of your own or a command left in the background: five scripts of our own failed in silence within four days.
 
-- **One command that simply ends** may be the host's own background task, where the host tells you of the end. No script watches, nothing is cut loose in the shell, and you read the output and the exit code. A command whose lines matter while it runs, or that only waits for something else to change, stays on the monitor.
+- **One command that simply ends** may be the host's own background task, where the host tells you of the end: rely on that notice. No script watches, nothing is cut loose in the shell, and you read the output and the exit code. A command whose lines matter while it runs, or that only waits for something else to change, stays on the monitor.
 - **A monitor has its longest timeout,** 30 minutes, and is armed again at each expiry while its work goes on. One on a pull request, a review or a CI run reads checks, threads and merge state together, speaks when one changes and on every state that means stuck, and ends at the final state.
 - **A poller that prints a stream runs under the monitor too.** A watch that writes only to a file wakes nobody, unless something wakes you to read the file, or you declared when you will. It moves the read position on, so its messages are lost and not late.
-- **On a host with no monitor,** wait by that host's own proven notice, never by a poll. On Codex a single wait is a bounded one in the foreground, since its relay cannot start an idle agent.
+- **Where you have no monitor,** wait by your host's own proven notice, never by a poll. Where it has no such notice either, give the wait a limit in time or in rounds, and say so when it runs out. On Codex a single wait is such a limited one, in the foreground, since its relay cannot start an idle agent.
+- **An agent that another started** waits in foreground calls that end by themselves, where its own page or brief says so.
 - **Where a script cannot be avoided,** it sets its own paths, locks itself, passes `bash -n` and shows its failures. One needed twice becomes a command of the agent tools.
 - Check on a fixed rhythm only what sends no stream.
 
