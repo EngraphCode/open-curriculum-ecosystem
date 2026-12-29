@@ -35,8 +35,8 @@ description: "Ground a session before it works. Use at every session start, solo
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
    have held it. Clean means that every review comment is fixed or answered.
 5. **Ask with the question tool**, one decision at a time. Before you write it, read [putting-a-question](references/putting-a-question.md).
-6. **If they are away, raise no question card and run nothing that would prompt for permission**.
-   Record the question and send a push notification.
+6. **If they are away, run nothing that would prompt for permission**. Card only what you really need them for
+   now, as that page says. A run that nobody attends raises none.
 7. **While you wait for an answer, hold only the work that depends on it** and get on with the rest.
    Silence is not a yes, and neither is a deadline that passes. If a card ends without their answer,
    or something waits for them that no card holds, tell whoever keeps the project's list of what waits

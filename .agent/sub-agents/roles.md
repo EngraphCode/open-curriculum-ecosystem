@@ -307,9 +307,8 @@ says.
   lenses refocus attention, they do not gate questions.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to
   its Coordinator, which puts it to the owner by the same way; no other seat puts a decision to
-  the owner. An owner-only decision while the owner is away goes on the lane's record, with a
-  notification from the Lead or, where there is none, from the Coordinator, and is put to the owner
-  at their first message.
+  the owner. While the owner is away, what really needs them still goes to them by the same way, as
+  `.agent/skills/start-right/references/putting-a-question.md` says.
 - **Downward.** The owner may direct any seat. A seat the owner directs follows the direction and
   records it in its thread record, where its Coordinator reads it, and messages the Coordinator
   only when the direction raises a question or a request. Owner word arriving in a seat's own
