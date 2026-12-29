@@ -1,4 +1,4 @@
-# Compares what a plan says beside the five with its why, its impact, and each part of an entry under `## Who gains`: the paragraph under the title, the text and the proofs of each criterion, and the text under `## The vision`, `## Outcome`, `## Intent` or `## Job`.
+# Compares what a plan says beside the five with its why, its impact, and each part of an entry under `## Who gains`: the title, the paragraph under it, the text and the proofs of each criterion, and the text under `## The vision`, `## Outcome`, `## Intent` or `## Job`.
 # Only letters and digits count, and a capital is the same as a small letter. It is a comparison of whole texts, so two that share a fact pass.
 # The words "Our own reading:" that open a text are left out.
 PREFIX plan: <https://example.org/oce/planning#>
@@ -14,6 +14,7 @@ WHERE {
     (plan:outcome "`Outcome`" "the one thing that the plan bets on")
     (plan:intent "`Intent`" "what will be there when the delivery is done")
     (plan:job "`Job`" "what is to be done")
+    (plan:title "the title" "what the plan is called")
     (plan:summary "the paragraph under the title" "what the plan is, for a reader who has nothing else open")
     (plan:text "the `text` of a criterion" "what is true once the plan is complete")
     (plan:shows "the `shows` of a proof" "what will be seen if the criterion is met")

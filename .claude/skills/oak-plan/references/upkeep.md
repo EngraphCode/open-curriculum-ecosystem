@@ -42,7 +42,7 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 | The upkeep | What it needs before it starts |
 | --- | --- |
 | The answer to a critical advisory on a thing in use | No yes. An answer the size of a delivery plan has its [signed list of objectives](running-a-plan.md#the-owners-own-words) first, like any delivery plan. |
-| A bug fix or maintenance of a thing in use that is one work plan, or one job card by itself | Nothing. The Coordinator says first that it is upkeep, and of which class. Whoever must approve a change to the live thing still does |
+| A bug fix or maintenance of a thing in use that is one work plan, or one job card by itself | No yes. The Coordinator says first that it is upkeep, and of which class. Whoever must approve a change to the live thing still does |
 | A repair or maintenance of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
 | Any other upkeep of a thing in use that is the size of a delivery plan | `agreed` on itself, or on the strategic plan that it serves, and its [signed list of objectives](running-a-plan.md#the-owners-own-words) |
 
