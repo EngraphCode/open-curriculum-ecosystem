@@ -19,6 +19,7 @@ const ONTOLOGY = '/repo/.agent/ontologies/planning';
 const RULES = `${ONTOLOGY}/queries/rules`;
 const OTHER_ID = '01900000-0000-7000-8000-0000000000aa';
 const AGREEMENT = '01900000-0000-7000-8000-000000000006';
+const OTHER_AGREEMENT = '01900000-0000-7000-8000-000000000007';
 const STAGE = '01900000-0000-7000-8000-000000000008';
 
 /** The fields of an agreement and of a stage, beside those of the samples. */
@@ -215,9 +216,12 @@ describe('a plan in Turtle on main', () => {
   });
 
   it('is no other plan than its own where a page beside it is taken out', async () => {
-    const page = planAt('md', { id: OTHER_ID });
-    const { output } = await run({ ...page, ...planAt('ttl') }, planAt('ttl'));
+    const page = inForm.md({ id: OTHER_ID }).replace(AGREEMENT, OTHER_AGREEMENT);
+    const onMain = { [`${TIERS}/plan.md`]: page, ...planAt('ttl') };
+    const { output, errors } = await run(onMain, planAt('ttl'));
 
+    expect(errors).toStrictEqual([]);
+    expect(output.join('\n')).toContain('agreed-plan-gone');
     expect(output.join('\n')).not.toContain('another-id');
   });
 
