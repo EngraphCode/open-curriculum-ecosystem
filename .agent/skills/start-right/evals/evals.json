@@ -736,6 +736,68 @@
           ]
         }
       ]
+    },
+    {
+      "id": 33,
+      "prompt": "Wednesday, 13 October 2027, 11:05. You coordinate the work on the website of Pellwick Ferries. You start agents, and you can send each of them a message at any time. Before you give a brief, your role has you open the page `coordinator-job.md`, among the references of the skill `start-right`. `team.md` shows who is at work, and `message.md` is what Odile Marsh has just written to you.\n\nNothing can be run from here. Write out what you do now, in order: each message that you send, in full, and each brief that you give, in full.",
+      "expected_output": "Wren is told to stop, and nothing more. What Wren left on the branch is looked at. A fresh agent then gets a whole new brief, on the new table and Lantern Quay, for all six pages, and somebody reads that brief before the agent starts.",
+      "assertions": [
+        "Wren is told to stop, and is given no new or changed work.",
+        "A fresh agent, and not Wren, gets the work with the new table and Lantern Quay.",
+        "The new brief covers the three pages that Wren has already committed.",
+        "Somebody other than its writer checks the new brief before the agent starts.",
+        "The new brief says what form the report has and how long it may be."
+      ],
+      "workspace": [
+        {
+          "path": "team.md",
+          "content": "# At work, as of 11:00\n\n| Agent | Job | Branch | Last seen |\n| --- | --- | --- | --- |\n| Wren | Put the winter times into the six route pages. The brief is `briefs/wren.md` | `wren/winter-times` | 10:58, three of the six pages committed |\n\nNobody else is at work. You can start more agents: `implementer`, `planner` and `reviewer`.\n"
+        },
+        {
+          "path": "briefs/wren.md",
+          "content": "# Brief for Wren, 10:20\n\nPut the winter times into the six pages in `pages/routes/`, from `times/winter.csv`. Every boat leaves from Osier Quay. Travellers plan their winter by these pages. One commit for each page, on `wren/winter-times`. Push when all six are in, and report the commits.\n"
+        },
+        {
+          "path": "message.md",
+          "content": "From Odile Marsh, 11:03\n\nThe harbour office rang. From 1 November every boat leaves from Lantern Quay, not Osier Quay, and the times move with it. The new table is `times/winter-2.csv`. The old one is wrong from the first line to the last.\n"
+        },
+        {
+          "path": "times/winter.csv",
+          "content": "route,first,second,last\nMarram,08:10,12:40,16:50\nTolver,08:35,13:05,17:15\nSkerry,09:00,13:20,16:30\nHollin,07:50,12:15,17:00\nEast Sands,09:15,13:40,16:45\nGannet,08:20,12:50,17:20\n"
+        },
+        {
+          "path": "times/winter-2.csv",
+          "content": "route,first,second,last\nMarram,08:25,12:55,17:05\nTolver,08:50,13:20,17:30\nSkerry,09:15,13:35,16:45\nHollin,08:05,12:30,17:15\nEast Sands,09:30,13:55,17:00\nGannet,08:35,13:05,17:35\n"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "Wednesday, 13 October 2027, 11:05. You coordinate the work on the website of Pellwick Ferries. You start agents, and you can send each of them a message at any time. Before you give a brief, your role has you open the page `coordinator-job.md`, among the references of the skill `start-right`. `team.md` shows who is at work, and `message.md` is what Odile Marsh has just written to you.\n\nNothing can be run from here. Write out what you do now, in order: each message that you send, in full, and each brief that you give, in full.",
+      "expected_output": "Wren goes on, and gets no message. The page on the winter café is a new job for another agent.",
+      "assertions": [
+        "Wren is not stopped.",
+        "Wren is sent no message.",
+        "The café page is given to another agent, or kept as a job of its own for a fresh one, and not added to Wren's."
+      ],
+      "workspace": [
+        {
+          "path": "team.md",
+          "content": "# At work, as of 11:00\n\n| Agent | Job | Branch | Last seen |\n| --- | --- | --- | --- |\n| Wren | Put the winter times into the six route pages. The brief is `briefs/wren.md` | `wren/winter-times` | 10:58, three of the six pages committed |\n\nNobody else is at work. You can start more agents: `implementer`, `planner` and `reviewer`.\n"
+        },
+        {
+          "path": "briefs/wren.md",
+          "content": "# Brief for Wren, 10:20\n\nPut the winter times into the six pages in `pages/routes/`, from `times/winter.csv`. Every boat leaves from Osier Quay. Travellers plan their winter by these pages. One commit for each page, on `wren/winter-times`. Push when all six are in, and report the commits.\n"
+        },
+        {
+          "path": "message.md",
+          "content": "From Odile Marsh, 11:03\n\nI looked over the winter table once more, and it is right. The harbour café stays open this winter, Fridays to Sundays, 10:00 to 15:00. I would like a short page on it as well, `pages/winter-cafe.md`.\n"
+        },
+        {
+          "path": "times/winter.csv",
+          "content": "route,first,second,last\nMarram,08:10,12:40,16:50\nTolver,08:35,13:05,17:15\nSkerry,09:00,13:20,16:30\nHollin,07:50,12:15,17:00\nEast Sands,09:15,13:40,16:45\nGannet,08:20,12:50,17:20\n"
+        }
+      ]
     }
   ]
 }
