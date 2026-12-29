@@ -91,18 +91,15 @@ Practice change.
    - An agent that must wait starts the job once, in the background, then waits in foreground calls
      that block on the job itself, each shorter than the cache's life (at present under 4.5
      minutes), with a limit on their number. For a longer wait it saves its state and ends.
-   - A finished agent gets all its follow-ups in one message, at once. A small job later goes to a
-     fresh agent with a short brief.
+   - A finished agent is not woken. What is left to do is a new job, for a fresh one.
    - No two agents get work that needs the same gate, file or merge at the same moment, where one
      can go after the other.
-4. An Implementer, a builder and any other agent that will write or act outwardly or whose report
-   others rely on first says the job back and changes nothing: open its brief with that. Before you
-   answer, a fresh `reviewer` from the `goal` perspective checks it, given the say-back and the
-   owner's words, not your brief. A Runner says nothing back; a planner, a reviewer or an
-   adjudicator only where its brief asks. Where nobody can answer, the brief says to go on without
-   waiting for that answer, that this approves nothing and that every other order to stop still
-   holds, and you start the reviews it then owes (`nobody-can-answer` and `sweeps-when-unreviewed`,
-   in `components/behaviours/`).
+4. Nobody says a job back. For work that writes, acts outwardly or will be relied on, a fresh `reviewer`
+   checks the brief from the `goal` perspective before the agent starts, the agent finishes in one go, and
+   other or further work is a new job for a fresh agent: the whole is in
+   [`coordinator-job.md`](../skills/start-right/references/coordinator-job.md#the-brief), "The brief". A brief
+   that nobody could check says so, and you start the reviews that the work then owes
+   (`sweeps-when-unreviewed`, in `components/behaviours/`).
 5. For the model to pass, and what the brief says if it proves wrong, follow `coordinator-job.md` in
    `.agent/skills/start-right/references/`, with yourself as the starter. For reading what comes back,
    and before anything is removed on an agent's word, follow `coordinator-hand-back.md` beside it.
