@@ -292,8 +292,9 @@ cannot be forgotten. Two rules hold the plans to it:
 
 - `prose-not-in-entries` refuses a text in a field of prose with no entry beside it, also a text of one sentence. The
   text of `plan:whoGains` becomes gains, whose `when`, `value`, `happened` and `notYet` are prose, and whose `who` is a name.
-- `entry-holds-more` refuses an entry whose own text has a paragraph break, a list or a table. An entry that is one block of code,
-  and nothing else, is let pass.
+- `entry-holds-more` refuses an entry whose own text has a paragraph break, a list, two rows of a table, or its line of dashes.
+  One row of a table is one entry, the head row too, since a cell alone says nothing. The line breaks between the rows and the line of
+  dashes stand in the layout. An entry that is one block of code, and nothing else, is let pass.
 
 What only a reader can see is not claimed: two statements in one paragraph or one sentence, words that somebody put into a
 layout, or prose that is dressed as code. A plan that is a page is passed over, since a page has no word for an entry, so these

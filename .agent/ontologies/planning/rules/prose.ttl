@@ -8,7 +8,7 @@
 
 rule:entry-holds-more a plan:Rule ;
   dcterms:identifier "01a2c3c4-536f-7e3b-8d9c-0c822a3e403e" ;
-  rdfs:comment "Looks in the text of each entry for a paragraph break, a list and a table. An entry that is one block of code, and nothing else, is passed over. Two statements in one paragraph are not seen." ;
+  rdfs:comment "Looks in the text of each entry for a paragraph break, a list, more of a table than one row, and the line of dashes of a table. An entry that is one block of code, and nothing else, is passed over. Two statements in one paragraph are not seen." ;
   sh:severity sh:Violation .
 
 rule:prose-not-in-entries a plan:Rule ;
