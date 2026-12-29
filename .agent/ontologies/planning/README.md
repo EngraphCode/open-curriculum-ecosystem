@@ -95,6 +95,7 @@ The families of the rules that are queries:
 | `order`        | What comes before what: waits and places in an order                 |
 | `paths`        | The files that a plan names, and where the plan itself is            |
 | `repositories` | Which repositories a run reads together                              |
+| `prose`        | Whether the prose of a plan in Turtle stands in entries              |
 | `requests`     | What one request says of another                                     |
 | `states`       | The state of a plan beside the one it had, and those around it       |
 | `upkeep`       | What a repair restores, and when it may start                        |
@@ -279,6 +280,19 @@ the prose the entry says it that leads in to the list, or the first item where n
 
 `shapes/entry.ttl` asks of an entry its text, its field, whose field it is and its place, and of all four classes
 that their values are of the right kind. Whatever else is missing is let pass.
+
+**No field of a plan in Turtle holds a block of prose.** `plan:isProse` says in `planning.ttl` of each field whose value is a
+text whether it is prose. `ontology-prose` refuses a field of a plan, a part or a gain that does not say it, so a new one
+cannot be forgotten. Two rules hold the plans to it:
+
+- `prose-not-in-entries` refuses a text in a field of prose with no entry beside it, also a text of one sentence. The
+  text of `plan:whoGains` becomes gains, whose `when`, `value`, `happened` and `notYet` are prose, and whose `who` is a name.
+- `entry-holds-more` refuses an entry whose own text has a paragraph break, a list or a table. An entry that is one block of code,
+  and nothing else, is let pass.
+
+What only a reader can see is not claimed: two statements in one paragraph or one sentence, words that somebody put into a
+layout, or prose that is dressed as code. A plan that is a page is passed over, since a page has no word for an entry, so these
+rules do not say that every plan is free of blocks. The plans of the cases, and the vision of this repository, are pages. A record or a request is no plan, and is not looked at.
 
 ## Which files a job card speaks of
 

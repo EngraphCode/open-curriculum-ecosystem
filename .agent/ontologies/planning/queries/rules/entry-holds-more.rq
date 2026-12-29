@@ -1,0 +1,21 @@
+# Looks in the text of each entry for what shows by its form alone that it holds more than one statement: a paragraph break, a list or a table.
+# The layout between two entries stands in `plan:layoutBefore` and `plan:layoutAfter`, so the text of an entry has none of it. A line that merely runs on is let pass.
+# A number opens a list on the first line, and on a later one only where it is 1, as on a page: "in\n2026. Nobody" is one paragraph.
+# One block of code is one thing, whatever stands in it. It is passed over only where the entry holds nothing else.
+# Two statements in one paragraph, or in one sentence, are for a reader to see.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:Entry ; plan:text ?text .
+  VALUES (?form ?pattern) {
+    ("a paragraph break" "\\n[ \\t\\r]*\\n")
+    ("a list" "^[ \\t]*([-*+]|[0-9]{1,9}[.)])[ \\t]+[^ \\t]|\\n[ \\t]*([-*+]|0*1[.)])[ \\t]+[^ \\t]")
+    ("a table" "(^|\\n)[ \\t]*[|]|\\n[ \\t]*:?-+:?[ \\t]*[|][ \\t]*:?-+:?")
+  }
+  FILTER(REGEX(?text, ?pattern))
+  FILTER(!REGEX(?text, "^```[^`\\n]*\\n((([^`\\n]|`[^`\\n]|``[^`\\n])[^\\n]*|`{0,2})\\n)*```$"))
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This entry holds more than one statement, since its `plan:text` has ", ?form, ". Give each paragraph, each item of a list and each cell of a table an entry of its own, and put the line breaks, the list marks and the lines of the table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A block of code may stay whole, as an entry that holds nothing else.") AS ?message)
+}

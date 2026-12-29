@@ -1,0 +1,20 @@
+# Compares the properties whose value is a text, and that a plan, a part or a gain can have, with those that say whether the text is prose. A new field can then not be forgotten by the rule that asks for entries.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject rdfs:range xsd:string ; rdfs:domain/(owl:unionOf/rdf:rest*/rdf:first)? ?class .
+  FILTER(?class IN (plan:Plan, plan:Part, plan:Gain) || EXISTS { ?class rdfs:subClassOf+ ?above . FILTER(?above IN (plan:Plan, plan:Part)) })
+  # A property that another is under, such as `section`, is no field by itself.
+  FILTER NOT EXISTS { ?narrower rdfs:subPropertyOf ?subject }
+  OPTIONAL { ?subject plan:isProse ?said }
+  OPTIONAL { ?subject plan:isProse ?other . FILTER(?other != ?said) }
+  FILTER(!BOUND(?said) || BOUND(?other))
+  BIND(sh:Violation AS ?severity)
+  BIND("Say once of this property, by `plan:isProse` in `planning.ttl`, whether its text is prose. It is `true` where the text says something, which then stands in entries, and `false` where it is a name, a path, a command or a word that the program works out. The ontology is at fault, and no plan." AS ?message)
+}
