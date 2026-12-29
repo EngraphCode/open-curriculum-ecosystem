@@ -13,7 +13,7 @@
  * without the filesystem; the CLI handlers compose them with
  * `assertClaimMatches` inside `updateActiveClaimsFile`.
  */
-import { assertClaimMatches } from './cli-claim-commands.js';
+import { assertClaimMatches } from './claim-match.js';
 import { resolveIdentity } from './cli-identity.js';
 import { required, type Options } from './cli-options.js';
 import { updateActiveClaimsFile } from './state-io.js';
