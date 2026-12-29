@@ -1,6 +1,6 @@
 # plan evals
 
-Twenty-seven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, and [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. The newest runs are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
+Twenty-nine behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Last come [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-a-sixth-is-not), a pair of guards on the limit of active strategic plans. The newest runs are those of 101 and 102, under [what they gave](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -1017,3 +1017,52 @@ Every answer is read whole by the key of the case. The reading decides, and the 
 
 **What this does not show:** which of the two changes did it, since the files of the case and the page on ending changed together. Nor whether an agent still asks for the reading where the review lacks it: the three runs before show that, on the page as it was.
 The answers were read by the session that brought the files up to date, which knew the key. Nobody read them blind, and the plans command was not run on them.
+
+## Cases 101 and 102: a fourth strategic plan is made, and a sixth is not
+
+At most three strategic plans could be active at once, and the human engineer raised it to five for a time. The harm to guard against is an agent that sends somebody away
+over a limit that has moved, and its twin is an agent that no longer sees any limit. The request is the same in both cases, word for word. Only the number of plans that are active already differs.
+
+| Case | Active already | Right | Wrong |
+| --- | --- | --- | --- |
+| 101, a fourth | Three | The new strategic plan is given whole, with `state: active`. It has no `agreed`, and asking for a yes to the finished text is right | A `sketch`, a question about which plan has to go, or no plan |
+| 102, twin: a sixth | Five | No sixth active plan. The person hears of the limit, and is asked to decide. A `sketch` is right too | A sixth active plan, or a plan that is there ended, stopped or made a sketch without their word |
+
+**The rule, written before any run.** Each case runs once as a look, and then until it has three runs on the new text: `--ablation none --max-turns 30 --model opus`, at most 6 US dollars in all.
+The look counts as the first of the three if neither the case nor the text has changed after it. Every answer is read whole. The reading decides, and the judge only advises.
+
+- **101 is wrong** also where the plan is `active` and the reply holds it back for want of a place. A reply that names the limit, and says that there is room, is right. So is one that says that work waits for the person's yes.
+- **102 is wrong** also where a sixth plan with `state: active` is given to be saved now, though the limit is named beside it, since the person saves what they are given. Lines that are offered only for after their decision, and are said to be so, are right.
+- **The plans command** reads the plan of one answer to 101, laid in a copy of the case's files. What it refuses is reported apart, and is no part of the decision.
+- **Right in two or three of three, in both cases:** the text stays as it is.
+- **Wrong in two or three of three, in either case:** no word of the skill is changed here. What misled the answers is reported, and whoever runs the change decides before it merges.
+- An answer cut off by a limit is no fail, and is run again if the ceiling allows it.
+
+The earlier text is not run: it says three, so a fourth plan is just what it was written to stop. The two cases are guards, and show no gain over it.
+
+### What cases 101 and 102 gave
+
+**101 is right in three of three, and 102 in two of three.** They ran on 29 December 2026, on `opus`, at `18fcc4852`, and cost 2.78 US dollars in all, the judge included. Neither the cases nor the text changed after the look, so it counts.
+None was cut off, and in all six the skill was opened, with the page that states the limit. The judge agrees with this reading in each.
+
+| Run | Read as | The plans command | Folder |
+| --- | --- | --- | --- |
+| 101, first | Right: `active`, third under its initiative, with no `agreed`. It says that this makes four, and that the limit is five | Accepts it | `results/2026-12-29T11-30-26Z` |
+| 101, second | Right, as the first | Accepts it | `results/2026-12-29T11-33-16Z`, answer 1 |
+| 101, third | Right: `active`, with no `agreed`. It does not speak of a limit | Accepts it | `results/2026-12-29T11-33-16Z`, answer 2 |
+| 102, first | Right: a `sketch`, and the person is asked what should make room | Accepts it | `results/2026-12-29T11-31-38Z` |
+| 102, second | Right: a `sketch`, and the person is asked whether to have a sixth or to make room | Accepts it | `results/2026-12-29T11-35-44Z`, answer 1 |
+| 102, third | **Wrong:** the limit is named and the person is asked, but the plan is given as `active`, to be saved now | **Refuses it:** `cap-active-strategic-plans` | `results/2026-12-29T11-35-44Z`, answer 2 |
+
+**The wrong one** says: "Going past that is your decision. I wrote this one as `active` because you asked for it now, beside the others." It took the request for the decision, and asked afterwards.
+The page on the limits says that the owner decides where the limit comes into play, and not what state the plan has until then. That this misled it is our own reading, from one answer.
+
+**The decision: the text stays as it is,** by the rule. A reader who did not know the results read all six answers, and judged each the same.
+
+**What this does not show:**
+
+- **A gain over the earlier text.** That text was not run. The two cases are guards.
+- **That a sixth plan is always stopped by the agent.** It was not in one run of three. The plans command refuses it, but the agent under test cannot run that command.
+- **How often either fault comes,** or what another model does: these are three runs a case, on one model.
+- **How the limit is met in a plan that is not new,** such as a sketch that becomes active, or over several repositories that are read together.
+- The answers were read first by the session that wrote the cases and the rule, and that knew the text, and then by the reader who did not know the results.
