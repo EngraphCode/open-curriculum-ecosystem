@@ -25,9 +25,17 @@ const files: Tree = {
   '/repo/docs/a.md': `<${ADDRESS}a>`,
 };
 
+/** The disk where it is not as git has it: files that are gone from it, and whether it takes no text. */
+interface Disk {
+  readonly gone?: readonly string[];
+  readonly isClosed?: boolean;
+}
+
 /** Run the command over files that keep what is written into them, and give them back as they are then. */
-async function run(...argv: readonly string[]) {
-  const held: Record<string, string> = { ...files };
+async function runOn({ gone = [], isClosed = false }: Disk, argv: readonly string[]) {
+  const held: Record<string, string> = Object.fromEntries(
+    typeSafeEntries(files).filter(([file]) => !gone.includes(file)),
+  );
   const { exitCode, output, errors } = await runPlansCommand({
     argv,
     cwd: '/repo',
@@ -40,6 +48,9 @@ async function run(...argv: readonly string[]) {
     fileSystem: {
       ...treeOf(held),
       writeFile: async (file, text) => {
+        if (isClosed) {
+          throw Object.assign(new Error('permission denied'), { code: 'EACCES' });
+        }
         held[withSlashes(file)] = text;
       },
     },
@@ -47,6 +58,8 @@ async function run(...argv: readonly string[]) {
   const changed = typeSafeEntries(held).filter(([file, text]) => files[file] !== text);
   return { exitCode, output, errors, held, changed: changed.map(([file]) => file) };
 }
+
+const run = async (...argv: readonly string[]) => runOn({}, argv);
 
 describe('the command that changes the address', () => {
   it('changes it in the ontology and in the program, and nowhere else', async () => {
@@ -68,6 +81,21 @@ describe('the command that changes the address', () => {
     const { held } = await run('--address', NEW);
 
     expect(held[VERSION]).toContain(`owl:versionIRI <${NEW}planning/version/`);
+  });
+
+  it('says how to go on where a file cannot be written, and ends with 2', async () => {
+    const { exitCode, errors } = await runOn({ isClosed: true }, ['--address', NEW]);
+
+    expect(exitCode).toBe(2);
+    expect(errors.join()).toContain(`--address-was ${ADDRESS}`);
+  });
+
+  it('says what to do where a file that git tracks is gone, and writes nothing', async () => {
+    const gone = ['/repo/agent-tools/src/a.ts'];
+    const { exitCode, errors, output } = await runOn({ gone }, ['--address', NEW]);
+
+    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
+    expect(errors.join()).toContain('Put it back, or stage its deletion, and run again.');
   });
 
   it.each([

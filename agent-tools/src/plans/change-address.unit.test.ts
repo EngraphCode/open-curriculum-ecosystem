@@ -97,6 +97,10 @@ describe('a change of the address', () => {
     expect(changed(`<${was}a> <${NEW}b>`, { was })).toBe(`<${NEW}a> <${NEW}b>`);
   });
 
+  it('has nothing left to change where an earlier run changed every file', () => {
+    expect(change(`<${NEW}a>`, { was: OLD })).toStrictEqual(ok([]));
+  });
+
   it('refuses an old address that stands nowhere, with no new one either', () => {
     expect(change('nothing')).toMatchObject({ ok: false, error: { name: 'address-not-found' } });
   });

@@ -12,6 +12,7 @@ import path from 'node:path';
 import { err, mapErr, ok, type Result } from '@oaknational/result';
 
 import type { GitRunner } from '../coordination/git.js';
+import { escapeRegExp } from '../core/escape-reg-exp.js';
 import { couldNotRun, type CommandResult, type CouldNotRunError } from './command-result.js';
 import { readOne, type PlanFileSystem, type TextFile } from './file-system.js';
 import { onOneLine } from './print.js';
@@ -33,10 +34,7 @@ export interface AddressChange {
 /** The ways in which a dot is written: as it is, and as a pattern escapes it, also inside a string. */
 const DOTS = ['.', '[.]', String.raw`\.`, String.raw`\\.`] as const;
 
-/** A text as a pattern that finds it. */
-const literally = (text: string): string => text.replaceAll(/[\\.[\]]/gu, String.raw`\$&`);
-
-const ANY_DOT = `(?:${DOTS.map(literally).join('|')})`;
+const ANY_DOT = `(?:${DOTS.map(escapeRegExp).join('|')})`;
 
 const FIRST_DOT = new RegExp(ANY_DOT, 'u');
 
@@ -128,7 +126,13 @@ async function trackedFiles(
     if (FOLDERS.some((folder) => name.startsWith(folder))) {
       const file = await readOne(fileSystem, cwd, name);
       if (!file.ok) {
-        return file;
+        const { error } = file;
+        return error.name === 'missing-file'
+          ? err({
+              ...error,
+              message: `${error.message} Put it back, or stage its deletion, and run again.`,
+            })
+          : file;
       }
       files.push(file.value);
     }
