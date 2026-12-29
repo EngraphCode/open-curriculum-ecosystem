@@ -159,7 +159,8 @@ attention stays on the whole. No program holds these limits: these words do.
   requirement goes back to them before anything is built on it.
 - **A question, a block, a decision or a request for work comes before your own paperwork:** stop, and
   answer or route it, or, if the sender waits for it, at least say what comes next. If you cannot
-  keep up, tell the owner, who decides whether the seat changes hands.
+  keep up, tell the owner, through the Lead where one runs; the owner decides whether the seat
+  changes hands.
 - **Keep the list of what waits for the owner true,** where the project has one: a page to read, a pull
   request held for them, a question that no open card holds. An entry goes on in the step in which you
   go on without the answer, and off in the step that settles it. Test each entry at every boundary, and

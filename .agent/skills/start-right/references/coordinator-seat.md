@@ -21,8 +21,8 @@ pasted.
    - Which open verdicts are yours, and what does each need before its merge or its acceptance?
    - What waits for the owner, and what can the team do now?
    - What is the one next safe step?
-   - Is the outgoing Coordinator really standing down: by a written stand-down that names you, by their
-     retirement message, or by the owner's word? A heartbeat that stopped is none.
+   - Is the outgoing Coordinator really standing down: by a written stand-down that names you, by a
+     retirement message that names you, or by the owner's word? A heartbeat that stopped is none.
    - If you take the Lead's role: what did the owner last type to each lane's holder, and does any stop or
      hold still stand? Ask the outgoing Coordinator and each holder, before your first order. Say openly
      what you could not find out.
