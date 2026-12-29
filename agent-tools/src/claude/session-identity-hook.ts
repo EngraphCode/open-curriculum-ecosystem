@@ -98,12 +98,12 @@ export function resolveSessionIdentity(
  *
  * @param input - Raw stdin JSON and environment values.
  * @param readTextFile - Reads the agent files that name a role's template, after
- *   a compaction only. With the default, which finds no file, no role is found.
+ *   a compaction only.
  * @returns Hook stdout payload plus an optional env-file write description.
  */
 export function planClaudeSessionIdentityHook(
   input: ClaudeSessionIdentityHookInput,
-  readTextFile: ReadTextFile = () => undefined,
+  readTextFile: ReadTextFile,
 ): ClaudeSessionIdentityHookPlan {
   const identity = resolveSessionIdentity(input);
   if (identity === undefined) {

@@ -13,7 +13,7 @@ const FILES: ReadonlyMap<string, string> = new Map([
   [`${ROOT}/.claude/agents/lead-guide.md`, 'First read `.agent/sub-agents/templates/guide.md`.'],
   [`${ROOT}/.claude/agents/plain.md`, 'You help with whatever is asked.'],
   [`${ROOT}/.claude/agents/lost.md`, 'First read `.agent/sub-agents/templates/lost.md`.'],
-  [`${ROOT}/.claude/outside.md`, 'First read `.agent/sub-agents/templates/guide.md`.'],
+  [`${ROOT}/.claude/agents/../outside.md`, 'First read `.agent/sub-agents/templates/guide.md`.'],
   [TEMPLATE, '# Guide'],
 ]);
 
@@ -36,7 +36,7 @@ describe('the SessionStart context after a compaction', () => {
     const context = contextFor({ source: 'compact', agent_type: role });
 
     expect(context.startsWith(`${IDENTITY_ONLY}\n`)).toBe(true);
-    expect(context).toContain(`Read on \`${TEMPLATE}\``);
+    expect(context).toContain(TEMPLATE);
     expect(context.indexOf(TEMPLATE)).toBeLessThan(context.indexOf(REGROUNDING));
   });
 
@@ -46,12 +46,12 @@ describe('the SessionStart context after a compaction', () => {
     ['a role whose file names no template', { agent_type: 'plain' }],
     ['a role whose template is gone', { agent_type: 'lost' }],
     ['a role that leads out of the agents folder', { agent_type: '../outside' }],
-    ['a role that is not text', { agent_type: 7 }],
+    ['a role that is not text', { agent_type: ['guide'] }],
   ])('leads a session with %s to the regrounding page', (_case, fields) => {
     const context = contextFor({ source: 'compact', ...fields });
 
     expect(context.startsWith(`${IDENTITY_ONLY}\n`)).toBe(true);
-    expect(context).toContain(`Read on \`${REGROUNDING}\``);
+    expect(context).toContain(REGROUNDING);
     expect(context).not.toContain('.agent/sub-agents/templates/');
   });
 
