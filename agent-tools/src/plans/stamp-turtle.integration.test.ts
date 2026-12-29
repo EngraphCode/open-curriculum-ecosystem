@@ -58,9 +58,13 @@ interface Run extends CommandResult {
   readonly written: Readonly<Record<string, string>>;
 }
 
-/** Stamp the plans of a tree that holds this file. */
-async function stamp(text: string, file = FILE): Promise<Run> {
-  const files = { ...tree, [file]: text };
+/** Stamp the plans of a tree that holds this file, and more. */
+async function stamp(
+  text: string,
+  file = FILE,
+  more: Readonly<Record<string, string>> = {},
+): Promise<Run> {
+  const files = { ...tree, [file]: text, ...more };
   const written: Record<string, string> = {};
   let given = 0;
   const result = await runPlansCommand({
@@ -339,12 +343,20 @@ describe('the stamp of a plan in Turtle', () => {
     ).toContain('colour is not a field here');
   });
 
-  it('does no work, and says why, where a file is no Turtle', async () => {
-    const { exitCode, errors, written } = await stamp(
-      TURTLE.replace('a p:WorkPlan ;', 'a p:WorkPlan'),
-    );
+  it('names each file that cannot be read, and stamps the others', async () => {
+    const broken = TURTLE.replace('a p:WorkPlan ;', 'a p:WorkPlan');
+    const { exitCode, errors, output, written } = await stamp(TURTLE, FILE, {
+      '/plans/b.ttl': broken,
+      '/docs/c.ttl': broken,
+    });
 
-    expect({ exitCode, written }).toStrictEqual({ exitCode: 2, written: {} });
-    expect(errors.join('\n')).toMatch(/bad-turtle: .*a\.ttl/u);
+    expect({ exitCode, errors }).toStrictEqual({ exitCode: 1, errors: [] });
+    expect(Object.keys(written)).toStrictEqual([FILE]);
+    expect(output).toContain('Stamped 1 of 3 plans');
+    expect(output.slice(-3)).toStrictEqual([
+      'Not stamped (2)',
+      expect.stringMatching(/^- alpha\/docs\/c\.ttl: bad-turtle: /u),
+      expect.stringMatching(/^- alpha\/plans\/b\.ttl: bad-turtle: /u),
+    ]);
   });
 });

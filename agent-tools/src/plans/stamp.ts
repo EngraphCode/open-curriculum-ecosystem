@@ -7,11 +7,7 @@
  * @packageDocumentation
  */
 
-import {
-  loadFrontMatter,
-  type FrontMatterError,
-  type PlanText,
-} from '@oaknational/graph-ingest/front-matter';
+import type { FrontMatterError, PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 import {
   isMap,
@@ -26,6 +22,7 @@ import {
 
 import type { PlanningOntology } from './build-graph.js';
 import { formsOf } from './forms.js';
+import { loadPlans } from './load-plans.js';
 import { marksOf, type Marks } from './marks.js';
 import { edited, TO_BE_GIVEN, type Edit } from './stamp-edit.js';
 import { markIn, newId, versionOf, type Mint } from './uuid-v7.js';
@@ -211,7 +208,7 @@ export async function judge(
   ontology: PlanningOntology,
 ): Promise<Result<{ readonly head: Head; readonly due: Due }, readonly FrontMatterError[]>> {
   const { repository, path, text } = plan;
-  const read = await loadFrontMatter([{ repository, path, text }], {
+  const read = await loadPlans([{ repository, path, text }], {
     ...formsOf(ontology),
     isPartOfSet: true,
   });

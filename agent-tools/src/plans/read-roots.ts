@@ -23,6 +23,7 @@ import {
 } from './file-system.js';
 import type { PageTerms } from './page-terms.js';
 import { isTurtle, pageAsRead } from './turtle-page.js';
+import type { ReadFiles, Unread } from './unread.js';
 
 /** Where a folder of plans is in the checkout that holds it. */
 export interface Checkout {
@@ -114,45 +115,53 @@ function asRootError(repository: string, error: ReadError): ReadError {
     : error;
 }
 
-/** Give each plan that is Turtle as its page. One that holds no plan is refused, since each file here is one. */
+/** Give each plan that is Turtle as its page. One that holds no plan cannot be read either, since each file here is one. */
 async function asPages(
   folder: string,
   files: readonly TextFile[],
   terms: PageTerms,
-): Promise<Result<readonly PlanFile[], CouldNotRunError>> {
+): Promise<ReadFiles> {
   const pages: PlanFile[] = [];
+  const unread: Unread[] = [];
   for (const file of files) {
     const place = path.join(folder, file.path);
     const page = isTurtle(file.path) ? await pageAsRead(file, terms, place) : ok(file);
     if (!page.ok) {
-      return page;
+      unread.push({ path: file.path, error: page.error });
+    } else if (page.value === undefined) {
+      const message = `${place}: It holds no plan, and lies in the folder of plans. Say in it of which level its plan is, or move it out of the root.`;
+      unread.push({ path: file.path, error: { name: 'bad-plan', message } });
+    } else {
+      pages.push(page.value);
     }
-    if (page.value === undefined) {
-      return err({
-        name: 'bad-plan',
-        message: `${place}: It holds no plan, and lies in the folder of plans. Say in it of which level its plan is, or move it out of the root.`,
-      });
-    }
-    pages.push(page.value);
   }
-  return ok(pages);
+  return { files: pages, unread };
 }
 
 async function readRoot(
   { repository, folder, inCheckout }: Root,
   fileSystem: PlanFileSystem,
   terms: PageTerms,
-): Promise<Result<readonly PlanWithEntries[], CouldNotRunError>> {
+): Promise<Result<ReadFiles, CouldNotRunError>> {
   const there = await readFolder(fileSystem, folder);
   if (!there.ok && there.error.name === 'missing-file' && inCheckout !== undefined) {
-    return ok([]);
+    return ok({ files: [], unread: [] });
   }
   if (!there.ok) {
     return err(asRootError(repository, there.error));
   }
   const files = await readTree(fileSystem, folder, isPlanFile, whyNoPlan);
-  const pages = files.ok ? await asPages(folder, files.value, terms) : files;
-  return pages.ok ? ok(pages.value.map((file) => ({ repository, ...file }))) : pages;
+  return files.ok ? ok(await asPages(folder, files.value, terms)) : files;
+}
+
+/** A file that cannot be read as a plan, and whose it is. */
+interface UnreadIn extends Unread {
+  readonly repository: string;
+}
+
+/** The plans under some roots, and what cannot be read as one there. */
+interface PlansOfRoots extends Pick<PlanSet, 'plans' | 'repositories'> {
+  readonly unread: readonly UnreadIn[];
 }
 
 /**
@@ -162,26 +171,30 @@ async function readRoot(
  * refused, since it may be a plan saved under another ending.
  *
  * The names of the roots are judged before anything is read. The first root or
- * file that cannot be read ends the reading, since a part of the plans would be
- * judged as if it were all of them.
+ * file that the disk does not give ends the reading, since a part of the plans would be
+ * judged as if it were all of them. Each file of Turtle that cannot be read as a plan is given
+ * with why, and whoever judges the plans together has to refuse them all.
  */
 export async function readRoots(
   roots: readonly Root[],
   fileSystem: PlanFileSystem,
   terms: PageTerms,
-): Promise<Result<Pick<PlanSet, 'plans' | 'repositories'>, CouldNotRunError>> {
+): Promise<Result<PlansOfRoots, CouldNotRunError>> {
   const repositories = roots.map(({ repository }) => repository);
   const names = judgeNames(repositories);
   if (!names.ok) {
     return names;
   }
   const plans: PlanWithEntries[] = [];
+  const unread: UnreadIn[] = [];
   for (const root of roots) {
     const read = await readRoot(root, fileSystem, terms);
     if (!read.ok) {
       return read;
     }
-    plans.push(...read.value);
+    const { repository } = root;
+    plans.push(...read.value.files.map((file) => ({ repository, ...file })));
+    unread.push(...read.value.unread.map((one) => ({ repository, ...one })));
   }
-  return ok({ repositories, plans });
+  return ok({ repositories, plans, unread });
 }

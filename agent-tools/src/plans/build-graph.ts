@@ -7,11 +7,7 @@
 import { posix } from 'node:path';
 
 import type { Quad } from '@oaknational/graph-core/term';
-import {
-  loadFrontMatter,
-  type FrontMatterError,
-  type PlanOrigin,
-} from '@oaknational/graph-ingest/front-matter';
+import { type FrontMatterError, type PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 import type { DerivedRelation, ReadyRelation, RuleQuery } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
@@ -24,6 +20,7 @@ import { formsOf } from './forms.js';
 import { findOut } from './found-facts.js';
 import { headingsOf } from './headings.js';
 import type { RepositoryLists } from './list-facts.js';
+import { loadPlans } from './load-plans.js';
 import { mainFacts, type RelationError } from './main-facts.js';
 import { markTermsOf, type MarkTerms } from './mark-terms.js';
 import { refuseUnknownGraphsOfRules } from './named-graphs.js';
@@ -188,7 +185,7 @@ export async function buildGraph(
   const { plans, records, main, lists } = run;
   const { classes, context, relations, terms } = ontology;
   const files = [...plans, ...records];
-  const loaded = await loadFrontMatter(files, formsOf(ontology));
+  const loaded = await loadPlans(files, formsOf(ontology));
   if (!loaded.ok) {
     return loaded;
   }

@@ -61,12 +61,6 @@ function faultIn(quads: readonly Quad[], plan: string): Fault | undefined {
     : undefined;
 }
 
-/** A fault of the page, without its line, which is none of the file. */
-const ofNoLine = ({ name, message }: Fault): Fault => ({
-  name,
-  message: message.replace(/^Line \d+: /u, ''),
-});
-
 /** Say what a plan is due by the text of its page, or what its statements ask for that cannot be given. */
 async function dueTo(
   page: PlanText,
@@ -79,7 +73,7 @@ async function dueTo(
     return err([fault]);
   }
   const judged = await judge(page, ontology);
-  return judged.ok ? ok(judged.value.due) : err(judged.error.map(ofNoLine));
+  return judged.ok ? ok(judged.value.due) : judged;
 }
 
 /** Each version that the plan is due, its own and that of each agreement that asks for one. */

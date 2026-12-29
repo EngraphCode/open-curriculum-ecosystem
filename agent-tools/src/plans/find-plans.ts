@@ -17,6 +17,7 @@ import { readOne, type PlanFile, type PlanFileSystem, type TextFile } from './fi
 import type { PageTerms } from './page-terms.js';
 import type { PlanWords } from './plan-words.js';
 import { isTurtle, pageAsRead, speaksOfPlans, typesFromTurtle } from './turtle-page.js';
+import type { ReadFiles, Unread } from './unread.js';
 
 /** The types of what a plan links to by its id, and that is no plan. */
 const RECORDS: ReadonlySet<string> = new Set(['DecisionRecord', 'ThingInUse']);
@@ -169,10 +170,10 @@ export function filesOf(
  * Name each file that was read from the disk as git names it. A Mac can hold a name with its accents
  * apart where git gives it with them joined, and the file would then be read twice, as its own copy.
  */
-export function asGitSpells(
-  read: readonly PlanFile[],
+export function asGitSpells<T extends Pick<TextFile, 'path'>>(
+  read: readonly T[],
   files: readonly string[],
-): readonly PlanFile[] {
+): readonly T[] {
   const inGit = new Set(files);
   const spelled = new Map(files.map((file) => [file.normalize('NFC'), file]));
   return read.map((file) =>
@@ -208,25 +209,31 @@ async function asPage(
 
 /**
  * Read each Markdown file of these, and each file of Turtle that holds a plan, as the page of the
- * plan. One that git lists and that is gone is taken out by this change.
+ * plan. One that git lists and that is gone is taken out by this change. Each that is no good Turtle,
+ * or no plan as it stands, is given with why.
  */
 export async function readTexts(
   checkout: string,
   files: readonly string[],
   fileSystem: PlanFileSystem,
   turtle: ReadingTurtle,
-): Promise<Result<readonly PlanFile[], CouldNotRunError>> {
+): Promise<Result<ReadFiles, CouldNotRunError>> {
   const texts: PlanFile[] = [];
+  const unread: Unread[] = [];
   for (const file of files.filter((one) => isMarkdown(one) || isTurtle(one))) {
     const read = await readOne(fileSystem, checkout, file);
     if (!read.ok && read.error.name === 'missing-file') {
       continue;
     }
-    const page = read.ok ? await asPage(checkout, read.value, turtle) : read;
-    if (!page.ok) {
-      return page;
+    if (!read.ok) {
+      return read;
     }
-    texts.push(...(page.value === undefined ? [] : [page.value]));
+    const page = await asPage(checkout, read.value, turtle);
+    if (!page.ok) {
+      unread.push({ path: file, error: page.error });
+    } else if (page.value !== undefined) {
+      texts.push(page.value);
+    }
   }
-  return ok(texts);
+  return ok({ files: texts, unread });
 }

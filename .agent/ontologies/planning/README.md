@@ -30,7 +30,8 @@ both. A plan stands in one form: a page and a Turtle file with the same `id`, bo
 2. **Fill it in** as its comments say, and take the comments out. Each plan names the one above it by its `id`. Where
    you write plans that name each other, get their ids first: `pnpm agent-tools:plans --ids 5` prints five.
 3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the other ids and the version. Do this after each change.
-   In Turtle it writes the version alone: take every id from `--ids`.
+   In Turtle it writes the version and, for a job card, whose id is its version, the address of the card: take every other id
+   from `--ids`.
 4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
    prints which work is ready.
 

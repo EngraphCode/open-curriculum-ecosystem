@@ -6,7 +6,7 @@
 
 import path from 'node:path';
 
-import type { PlanText } from '@oaknational/graph-ingest/front-matter';
+import type { PlanOrigin, PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlanningOntology } from './build-graph.js';
@@ -43,7 +43,7 @@ const OF_THE_DISK: ReadonlySet<string> = new Set(['unwritable', 'unreadable', 'm
 
 /** A file that was not stamped, with a line for each cause. */
 const notStamped = (
-  plan: PlanText,
+  plan: PlanOrigin,
   faults: readonly Fault[],
 ): {
   readonly file: string;
@@ -109,7 +109,10 @@ export async function stampPlans(
     plans.map((file) => ({ top: checkout.top, plan: planIn(repository, checkout, file) })),
   );
   const written: string[] = [];
-  const left: ReturnType<typeof notStamped>[] = [];
+  const left = all.value.flatMap(({ repository, unread }) =>
+    unread.map(({ path: file, error }) => notStamped({ repository, path: file }, [error])),
+  );
+  const count = found.length + left.length;
   for (const one of found) {
     const isWritten = await stampFile(one, stamping);
     if (!isWritten.ok) {
@@ -121,7 +124,7 @@ export async function stampPlans(
   const causes = left.toSorted((a, b) => inOrder(a.file, b.file)).flatMap((one) => one.lines);
   const output = [
     ...listLines(all.value),
-    `Stamped ${String(written.length)} of ${String(found.length)} plans`,
+    `Stamped ${String(written.length)} of ${String(count)} plans`,
     ...written.toSorted(inOrder).map((file) => onOneLine(`- ${file}`)),
   ];
   return left.length === 0
