@@ -588,6 +588,9 @@ The Claude Code statusline is rendered by the built adapter
 Code passes on stdin and renders identity, marks, model, context/usage percentages,
 and git location. What each mark means is in
 [Developer Experience](../docs/engineering/developer-experience.md#what-the-rows-show).
+The row `doing:` shows the words that a session gives with
+`claims heartbeat --doing "<words>"`, which stand in
+`practice-statusline-doing/` in the user's state home.
 Environment controls:
 
 - `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`,
