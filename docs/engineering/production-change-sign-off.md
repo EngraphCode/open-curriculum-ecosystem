@@ -96,8 +96,8 @@ that waits for the answer, and starts no new work until it is answered, so
 that a held change is not left waiting behind a queue that keeps growing.
 
 When the owner is away, the question goes on a card at once all the same. At
-night, or once they said that nothing is to reach them, it waits until morning
-([how to ask](../../.agent/skills/start-right/references/putting-a-question.md)).
+night, or once they said that nothing is to reach them, it waits until morning,
+or the time that they named ([how to ask](../../.agent/skills/start-right/references/putting-a-question.md)).
 Either way the agent writes the question on the pull request, with the facts and
 its recommendation. A run that nobody attends, such as a scheduled one, raises
 no card: the next attended session, or the Lead, raises it. An owner who is only

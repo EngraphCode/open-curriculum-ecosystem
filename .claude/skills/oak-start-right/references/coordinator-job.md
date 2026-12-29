@@ -25,8 +25,9 @@ an adjudicator, see `roles.md` §Reviewer). With none, the job waits, and you sa
 
 ## The brief
 
-**The brief is most of what your colleague will know,** so write it for somebody capable who was not
-there. Before new work, read the work-in-progress count (`pr-lifecycle` phase 7).
+**The brief, with the skills that it names, is most of what your colleague will know,** so write it for
+somebody capable who was not there. Before new work, read the work-in-progress count (`pr-lifecycle`
+phase 7).
 
 - **A job with a page of its own,** a work plan or a job card, gets that page's path and a few lines:
   your name, the worktree and the branch, the limits that the page lacks, the time limit, the progress
@@ -36,9 +37,13 @@ there. Before new work, read the work-in-progress count (`pr-lifecycle` phase 7)
   minutes or two compactions, `roles.md` §The Governing Principle), the size, form and length of the
   answer, your name, and that you run on its computer, where you do. A resource provided or a constraint
   agreed is no planning word.
-- **Write out each limit in words,** not a rule's name: what it may not touch, what it may only read,
-  whose name it writes under. A limit set by the owner, the repository or a refusal binds it as it binds
-  you; the limits of your own role do not.
+- **Name the skill that holds a rule, and do not write the rule out.** The owner, asked on 29 December
+  2026 to have a rule repeated in each brief: "No, because that would duplicate official guidance, and
+  it would lead to incredibly long briefs as we accumulate rules. We will use the proper skills to
+  convey the rules". Write out only the limits of this job that no skill, template or standing
+  instruction gives its reader, such as what it may not touch here, what it may only read, or whose name
+  it writes under. A limit set by the owner, the repository or a refusal binds it as it binds you; the
+  limits of your own role do not.
 - **Give the content of what they commit or post,** with the owner's own words where it carries their
   direction.
 - **For a change of content,** name the main source and use an exact verb (copy word for word, edit in
@@ -52,8 +57,9 @@ there. Before new work, read the work-in-progress count (`pr-lifecycle` phase 7)
   point at which the agent asks whether the work still serves its purpose, which is a step back and never
   a stop.
 - **Mark each fact the job rests on** as checked now, from a fixture, or inferred, and call no contested
-  point settled. Say: if something named here is missing, or the job or a limit proves wrong, stop and
-  report, and make nothing like it; if only a fact is wrong, go on by the true one and say so.
+  point settled. Where the agent's definition does not say it, say: if something named here is missing,
+  or the job or a limit proves wrong, stop and report, and make nothing like it; if only a fact is
+  wrong, go on by the true one and say so.
 
 **An agent finishes in one go.** Nobody says a job back first. A misunderstanding is put right in the
 brief instead, before the agent starts: for work that writes, acts outwardly or will be relied on, have

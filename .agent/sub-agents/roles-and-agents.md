@@ -75,7 +75,8 @@ Practice change.
    §Routing and §Terms allow it.
 2. Find its definition in the register: the roster's specialist for one domain, the `reviewer` for a
    general review. A role with none starts with its brief.
-3. Write the brief by `roles.md` §Briefs, with each limit in words, not a rule's name: what it may
+3. Write the brief by `roles.md` §Briefs. Name the skill that holds a rule, and write out only the
+   limits of this job that no skill, template or standing instruction gives its reader: what it may
    not touch or may only read, whose name it writes under. A limit set by the owner, the repository
    or a refusal binds it too; the limits of your own role do not. Name a change by an exact verb. An
    agent whose definition does not hold it (any but our builder, implementer, planner and runners) is

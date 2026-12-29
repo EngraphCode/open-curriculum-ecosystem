@@ -17,8 +17,9 @@ a PDR is proposed or applied, and before a directive or a rule is edited.
         not deleted; a trinity section is rewritten with a reference to what replaces it.
       - **Drift** from it: does the trinity still say how work happens, the templates which stack we use, a PDR's Notes
         what this repo is? Drift is commoner than contradiction, and shows only to a deliberate look.
-   2. **Give the user a numbered list:** the surface, the kind of change, and one sentence with the evidence and the
-      proposed amendment.
+   2. **Write each find in the session's own record:** the surface, the kind of change, and one sentence with the evidence
+      and the proposed amendment. The user is given no list of them. What only the user can decide goes to them on a card
+      at once, one decision each, as `.agent/skills/start-right/references/putting-a-question.md` says.
    3. **Who edits, and with whose consent.**
       - **Only a Coordinator edits these files or, where none runs, a solo session with the owner's permission. Never a
         sub-agent,** in any pass
@@ -29,8 +30,8 @@ a PDR is proposed or applied, and before a directive or a rule is edited.
         beforehand
         ([PDR-104](../../../../.agent/practice-core/decision-records/PDR-104-best-effort-doctrine-authoring-in-consolidation.md)).
         **In any other pass** a substantive edit needs the owner's consent in the loop. In either, an edit that only
-        records a ruling of the owner's, or corrects a fact, has that consent, and is listed to the owner after it
-        merges.
+        records a ruling of the owner's, or corrects a fact, has that consent, and is reported to the owner after
+        it merges.
       - **Before it edits,** a Coordinator looks for the same file or subject in the other lanes and the open pull
         requests (`.agent/sub-agents/roles.md`, Routing, "Two Coordinators, one foundational file"). It takes care with
         dense Core text, and consults.

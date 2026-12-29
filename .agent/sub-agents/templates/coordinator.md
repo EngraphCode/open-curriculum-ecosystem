@@ -288,8 +288,8 @@ points to the card and never replaces it.
   as `roles.md` §Every Seat says, or to report a risk, something finished that the owner can use now, or a
   change to what they approved or were promised.
 - **When the owner is away,** a question goes up at once by the same way: a card reaches their phone. At
-  night, or once they said that nothing is to reach them, it waits until morning, as
-  `putting-a-question.md` says.
+  night, or once they said that nothing is to reach them, it waits until morning, or
+  the time that they named, as `putting-a-question.md` says.
 - **Only the owner's own words are their permission,** read where they stand: in your session, or in a
   record that holds them word for word. The Lead carries them, and says where. A report that gives no
   place, the Lead's too, is not a yes and is checked with them. No verdict or silence stands in for one.

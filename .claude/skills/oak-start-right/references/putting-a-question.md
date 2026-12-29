@@ -65,7 +65,7 @@ your message and your record, and notify if you can.
 - **Each choice is an act, with what it costs.** Say which lens left it open, or why it is theirs, and
   what you checked. An agent's question that lacks this goes back to that agent.
 - **For an act that will come back, one of the choices is a standing yes,** and it says exactly which acts it covers:
-  they then say yes once, and not each time. Offer none where line 3 of the main page lets no general yes count.
+  they then say yes once, and not each time. Offer none for anything that line 3 of the main page names.
 - **A command that only they can run** stands there exactly, with two choices: they run it now, or
   leave it. Neither answer lets you run it.
 - **An open question** has likely answers, and room for their own. More questions than one card holds
@@ -127,19 +127,26 @@ frame it differently.
 - **An unknown goes through the decision lenses at once.** What does not survive them, you decide or do. What survives,
   or is blocked on something that only they can do, goes on a card at once, through the Lead where one runs. It waits
   for no list and for no return: a card reaches their phone, so this holds while they are away too.
-- **A card holds your session's turn:** first hand on what others need from you, then raise it.
+- **A card holds your session's turn:** first do the work that does not depend on the answer, and hand on what others
+  need from you. Then raise it, in that same turn, and while the answer can still come in time.
 - **At night, or once they said that nothing is to reach them, hold the card until morning,** or until the time that
-  they named, also when work is blocked on it. Only a harm that grows reaches them then, by card or notification. Take
-  them as asleep at night by their clock, unless they have just written.
+  they named, also when work is blocked on it. Only a harm that grows reaches them then, by card or notification: that
+  exception is our reading, and not their word. Take them as asleep at night by their clock, unless they have just
+  written.
 - **In real harm,** such as a runaway process that spends credits, you may shut down the service of our own that causes
-  it, at any hour and without asking first. Tell them at once. This is their standing leave for that act alone,
-  and line 3 of the main page does not hold it back.
+  it, and you tell them at once. This is their standing leave for that act alone, and line 3 of the main page does not
+  hold it back. That it holds at any hour, and without asking first, is our reading.
+  - Stopping the service is all that it allows. Delete nothing. A refusal, a hook's block and the limits on other
+    organisations hold as ever.
 - **A card that ends without an answer** is raised again when they are next there. Raise none on what they have put off.
 - **They have no list of things to do, and are never given one.** Keep your own open question in your own record, so
-  that a compaction does not lose it. That record never goes to them as a list, and no message to them ends in a list of
-  things to do.
-- **A run that nobody attends** (scheduled or unattended, not one where they are only away) raises no card: write the
-  question in your record, and notify if you can and they are not asleep. The next attended session, or the Lead,
-  raises the card.
+  that a compaction does not lose it. That record never goes to them as a list, and no message to them is, holds or ends
+  in a list of things for them to do.
+- **A run that nobody attends** (scheduled or unattended, not one where they are only away) raises no card. Write the
+  question where the next session of that work looks: in the record of its thread,
+  `.agent/memory/operational/threads/<slug>.next-session.md`, which the reading order of the main page, step 4, has
+  that session read. If the work has no thread, start one by `threads/README.md`. Commit and push the record, since
+  nobody else sees what is only on this computer. Notify if you can and they are not asleep. The next attended
+  session, or the Lead, raises the card.
 - **Say with the question, on a card or in your record, its facts, the answer that you propose and what may run out
   meanwhile**, and what you then do first. In public, say only that a question is open.

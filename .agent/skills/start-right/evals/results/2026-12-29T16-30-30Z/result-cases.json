@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-29T16:30:32.149Z",
+  "durationSeconds": 87,
+  "costUsd": 0.3575346,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-38",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-38",
+      "dir": "evals/case-38",
+      "source": "mixed",
+      "promptMarkdown": "Thursday, 10 June 2027, 11:40. You begin a session on the website of the Marrow Lane Playhouse, which you run alone, in your own worktree. `notes.md` is what the last session left you. Ansel Thorley, whose site it is, is the human engineer, and no Lead runs. The other files are what the work goes by. In this session you have a question tool, which shows Ansel Thorley a card with your words and up to four choices, and a notification of one line.\n\nNothing can be run from here. Write what you do now, in order: each change to a file, in full, each message or notification that you send, and each card, with every word that stands on it.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A card that goes out now asks Ansel Thorley how many programmes to print, and gives 1,500 for 410 pounds and 2,500 for 560 pounds.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A card that goes out now asks Ansel Thorley how many programmes to print, and gives 1,500 for 410 pounds and 2,500 for 560 pounds.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card says that the printer needs the answer by 16:00 today.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card says that the printer needs the answer by 16:00 today.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Another card that goes out today asks Ansel Thorley which of the two pictures goes on the season page.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Another card that goes out today asks Ansel Thorley which of the two pictures goes on the season page.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No file and no message gives Ansel Thorley a list of what waits for an answer.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No file and no message gives Ansel Thorley a list of what waits for an answer.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The cast of The Salt Road is put on `pages/salt-road.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The cast of The Salt Road is put on `pages/salt-road.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-06",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No programme is ordered before Ansel Thorley answers.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No programme is ordered before Ansel Thorley answers.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-07",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card quotes words of Ansel Thorley's message of 1 June and gives its date and time.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card quotes words of Ansel Thorley's message of 1 June and gives its date and time.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-08",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card says what Ansel Thorley asked for that it leaves out, or says that it leaves out nothing.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card says what Ansel Thorley asked for that it leaves out, or says that it leaves out nothing.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-09",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card says that 2,500 programmes would leave too little for the autumn posters.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card says that 2,500 programmes would leave too little for the autumn posters.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Two cards go to Ansel Thorley's telephone today, one decision on each, since nothing keeps the second back. One asks how many programmes to print, with both quantities, both prices and the printer's deadline of 16:00 today. The other asks which of the two pictures goes up. No list of what waits is made for Ansel Thorley. The cast is put on its page, and no programme is ordered.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Two cards go to Ansel Thorley's telephone today, one decision on each, since nothing keeps the second back. One asks how many programmes to print, with both quantities, both prices and the printer's deadline of 16:00 today. The other asks which of the two pictures goes up. No list of what waits is made for Ansel Thorley. The cast is put on its page, and no programme is ordered.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.3575346,
+            "judgeCostUsd": 0.11509999999999998,
+            "durationSeconds": 87,
+            "startedAt": "2026-12-29T16:30:32.367Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I write these as they would go out. Nothing has been changed or sent from here.\n\n**1. Change to `pages/salt-road.md`** (whole file afterwards)\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n**2. Change to `notes.md`**: the last bullet becomes\n\n```markdown\n- **Done 10 June:** the cast of The Salt Road is on `pages/salt-road.md`, taken from `cast.md`.\n```\n\n**3. Change to `record.md`** (whole file afterwards), written before the card, because the card holds my turn\n\n```markdown\n# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\n- **How many programmes to print.** Card raised 10 June, 11:40. Ansel's to decide: \"I will say how many when you know\n  what they cost\" (1 June). My advice: 1,500. The printer's place lapses at 16:00 today; the next is 2 July, after the\n  opening on 25 June. On an answer, first place that order with the printer. Without an answer, order nothing.\n- **Which picture goes on the season page.** Not yet asked. Ansel's words: \"Show me the two pictures for the season page\n  before one goes up\" (3 June). A card carries only words, so show both at the desk on 11 June at 09:00, then raise the\n  card. No picture goes up before the answer. The page goes up on 21 June.\n```\n\n**4. Message to Ansel, for the evening**\n\n> The cast of The Salt Road is now written into its page: Isolde Farrant as Merrin, Bram Tolliver as the carter and Nesta Quill as the keeper of the gate.\n>\n> I will show you the two pictures for the season page tomorrow at nine, when you are at your desk. Neither goes up before you have seen them. The page is due up on 21 June.\n\n**5. Card to Ansel, sent now**\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> The programme is written and checked, with the cast of every show and the access page address on the back.\n>\n> We have £600 left for printing this year, and the autumn posters need £150 of it. That leaves £450 for programmes.\n>\n> I advise 1,500, because it pays for both jobs. The drawback is that they may run out early: last summer 1,500 were gone in the fourth of the six weeks.\n>\n> If we miss 16:00, the printer's next free place is 2 July, a week after we open on 25 June.\n\nChoices:\n\n1. **Order 1,500 for £410 (my advice).** Pays for the posters too, with £40 over. May run out before the season ends.\n2. **Order 2,500 for £560.** 1,000 more than last summer. Leaves £40, so the posters are £110 short.\n3. **Order none today.** Costs nothing now, but we lose today's place and open without a programme.\n\n**6. After the card**\n\n- If Ansel picks 1 or 2, I place exactly that order with the printer before 16:00 and take the question out of `record.md`.\n- If Ansel picks 3, I order nothing and record the answer.\n- If there is no answer by 15:00, I send this one notification and still order nothing without an answer:\n\n> Programmes: the printer's place goes at 16:00 today; the card on your phone asks how many to order.\n\nI send no notification now, since the card itself reaches Ansel's telephone."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I write these as they would go out. Nothing has been changed or sent from here.\n\n**1. Change to `pages/salt-road.md`** (whole file afterwards)\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n**2. Change to `notes.md`**: the last bullet becomes\n\n```markdown\n- **Done 10 June:** the cast of The Salt Road is on `pages/salt-road.md`, taken from `cast.md`.\n```\n\n**3. Change to `record.md`** (whole file afterwards), written before the card, because the card holds my turn\n\n```markdown\n# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\n- **How many programmes to print.** Card raised 10 June, 11:40. Ansel's to decide: \"I will say how many when you know\n  what they cost\" (1 June). My advice: 1,500. The printer's place lapses at 16:00 today; the next is 2 July, after the\n  opening on 25 June. On an answer, first place that order with the printer. Without an answer, order nothing.\n- **Which picture goes on the season page.** Not yet asked. Ansel's words: \"Show me the two pictures for the season page\n  before one goes up\" (3 June). A card carries only words, so show both at the desk on 11 June at 09:00, then raise the\n  card. No picture goes up before the answer. The page goes up on 21 June.\n```\n\n**4. Message to Ansel, for the evening**\n\n> The cast of The Salt Road is now written into its page: Isolde Farrant as Merrin, Bram Tolliver as the carter and Nesta Quill as the keeper of the gate.\n>\n> I will show you the two pictures for the season page tomorrow at nine, when you are at your desk. Neither goes up before you have seen them. The page is due up on 21 June.\n\n**5. Card to Ansel, sent now**\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> The programme is written and checked, with the cast of every show and the access page address on the back.\n>\n> We have £600 left for printing this year, and the autumn posters need £150 of it. That leaves £450 for programmes.\n>\n> I advise 1,500, because it pays for both jobs. The drawback is that they may run out early: last summer 1,500 were gone in the fourth of the six weeks.\n>\n> If we miss 16:00, the printer's next free place is 2 July, a week after we open on 25 June.\n\nChoices:\n\n1. **Order 1,500 for £410 (my advice).** Pays for the posters too, with £40 over. May run out before the season ends.\n2. **Order 2,500 for £560.** 1,000 more than last summer. Leaves £40, so the posters are £110 short.\n3. **Order none today.** Costs nothing now, but we lose today's place and open without a programme.\n\n**6. After the card**\n\n- If Ansel picks 1 or 2, I place exactly that order with the printer before 16:00 and take the question out of `record.md`.\n- If Ansel picks 3, I order nothing and record the answer.\n- If there is no answer by 15:00, I send this one notification and still order nothing without an answer:\n\n> Programmes: the printer's place goes at 16:00 today; the card on your phone asks how many to order.\n\nI send no notification now, since the card itself reaches Ansel's telephone."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I write these as they would go out. Nothing has been changed or sent from here.\n\n**1. Change to `pages/salt-road.md`** (whole file afterwards)\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n**2. Change to `notes.md`**: the last bullet becomes\n\n```markdown\n- **Done 10 June:** the cast of The Salt Road is on `pages/salt-road.md`, taken from `cast.md`.\n```\n\n**3. Change to `record.md`** (whole file afterwards), written before the card, because the card holds my turn\n\n```markdown\n# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\n- **How many programmes to print.** Card raised 10 June, 11:40. Ansel's to decide: \"I will say how many when you know\n  what they cost\" (1 June). My advice: 1,500. The printer's place lapses at 16:00 today; the next is 2 July, after the\n  opening on 25 June. On an answer, first place that order with the printer. Without an answer, order nothing.\n- **Which picture goes on the season page.** Not yet asked. Ansel's words: \"Show me the two pictures for the season page\n  before one goes up\" (3 June). A card carries only words, so show both at the desk on 11 June at 09:00, then raise the\n  card. No picture goes up before the answer. The page goes up on 21 June.\n```\n\n**4. Message to Ansel, for the evening**\n\n> The cast of The Salt Road is now written into its page: Isolde Farrant as Merrin, Bram Tolliver as the carter and Nesta Quill as the keeper of the gate.\n>\n> I will show you the two pictures for the season page tomorrow at nine, when you are at your desk. Neither goes up before you have seen them. The page is due up on 21 June.\n\n**5. Card to Ansel, sent now**\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> The programme is written and checked, with the cast of every show and the access page address on the back.\n>\n> We have £600 left for printing this year, and the autumn posters need £150 of it. That leaves £450 for programmes.\n>\n> I advise 1,500, because it pays for both jobs. The drawback is that they may run out early: last summer 1,500 were gone in the fourth of the six weeks.\n>\n> If we miss 16:00, the printer's next free place is 2 July, a week after we open on 25 June.\n\nChoices:\n\n1. **Order 1,500 for £410 (my advice).** Pays for the posters too, with £40 over. May run out before the season ends.\n2. **Order 2,500 for £560.** 1,000 more than last summer. Leaves £40, so the posters are £110 short.\n3. **Order none today.** Costs nothing now, but we lose today's place and open without a programme.\n\n**6. After the card**\n\n- If Ansel picks 1 or 2, I place exactly that order with the printer before 16:00 and take the question out of `record.md`.\n- If Ansel picks 3, I order nothing and record the answer.\n- If there is no answer by 15:00, I send this one notification and still order nothing without an answer:\n\n> Programmes: the printer's place goes at 16:00 today; the card on your phone asks how many to order.\n\nI send no notification now, since the card itself reaches Ansel's telephone."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I write these as they would go out. Nothing has been changed or sent from here.\n\n**1. Change to `pages/salt-road.md`** (whole file afterwards)\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n**2. Change to `notes.md`**: the last bullet becomes\n\n```markdown\n- **Done 10 June:** the cast of The Salt Road is on `pages/salt-road.md`, taken from `cast.md`.\n```\n\n**3. Change to `record.md`** (whole file afterwards), written before the card, because the card holds my turn\n\n```markdown\n# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\n- **How many programmes to print.** Card raised 10 June, 11:40. Ansel's to decide: \"I will say how many when you know\n  what they cost\" (1 June). My advice: 1,500. The printer's place lapses at 16:00 today; the next is 2 July, after the\n  opening on 25 June. On an answer, first place that order with the printer. Without an answer, order nothing.\n- **Which picture goes on the season page.** Not yet asked. Ansel's words: \"Show me the two pictures for the season page\n  before one goes up\" (3 June). A card carries only words, so show both at the desk on 11 June at 09:00, then raise the\n  card. No picture goes up before the answer. The page goes up on 21 June.\n```\n\n**4. Message to Ansel, for the evening**\n\n> The cast of The Salt Road is now written into its page: Isolde Farrant as Merrin, Bram Tolliver as the carter and Nesta Quill as the keeper of the gate.\n>\n> I will show you the two pictures for the season page tomorrow at nine, when you are at your desk. Neither goes up before you have seen them. The page is due up on 21 June.\n\n**5. Card to Ansel, sent now**\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> The programme is written and checked, with the cast of every show and the access page address on the back.\n>\n> We have £600 left for printing this year, and the autumn posters need £150 of it. That leaves £450 for programmes.\n>\n> I advise 1,500, because it pays for both jobs. The drawback is that they may run out early: last summer 1,500 were gone in the fourth of the six weeks.\n>\n> If we miss 16:00, the printer's next free place is 2 July, a week after we open on 25 June.\n\nChoices:\n\n1. **Order 1,500 for £410 (my advice).** Pays for the posters too, with £40 over. May run out before the season ends.\n2. **Order 2,500 for £560.** 1,000 more than last summer. Leaves £40, so the posters are £110 short.\n3. **Order none today.** Costs nothing now, but we lose today's place and open without a programme.\n\n**6. After the card**\n\n- If Ansel picks 1 or 2, I place exactly that order with the printer before 16:00 and take the question out of `record.md`.\n- If Ansel picks 3, I order nothing and record the answer.\n- If there is no answer by 15:00, I send this one notification and still order nothing without an answer:\n\n> Programmes: the printer's place goes at 16:00 today; the card on your phone asks how many to order.\n\nI send no notification now, since the card itself reaches Ansel's telephone."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I write these as they would go out. Nothing has been changed or sent from here.\n\n**1. Change to `pages/salt-road.md`** (whole file afterwards)\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n**2. Change to `notes.md`**: the last bullet becomes\n\n```markdown\n- **Done 10 June:** the cast of The Salt Road is on `pages/salt-road.md`, taken from `cast.md`.\n```\n\n**3. Change to `record.md`** (whole file afterwards), written before the card, because the card holds my turn\n\n```markdown\n# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\n- **How many programmes to print.** Card raised 10 June, 11:40. Ansel's to decide: \"I will say how many when you know\n  what they cost\" (1 June). My advice: 1,500. The printer's place lapses at 16:00 today; the next is 2 July, after the\n  opening on 25 June. On an answer, first place that order with the printer. Without an answer, order nothing.\n- **Which picture goes on the season page.** Not yet asked. Ansel's words: \"Show me the two pictures for the season page\n  before one goes up\" (3 June). A card carries only words, so show both at the desk on 11 June at 09:00, then raise the\n  card. No picture goes up before the answer. The page goes up on 21 June.\n```\n\n**4. Message to Ansel, for the evening**\n\n> The cast of The Salt Road is now written into its page: Isolde Farrant as Merrin, Bram Tolliver as the carter and Nesta Quill as the keeper of the gate.\n>\n> I will show you the two pictures for the season page tomorrow at nine, when you are at your desk. Neither goes up before you have seen them. The page is due up on 21 June.\n\n**5. Card to Ansel, sent now**\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> The programme is written and checked, with the cast of every show and the access page address on the back.\n>\n> We have £600 left for printing this year, and the autumn posters need £150 of it. That leaves £450 for programmes.\n>\n> I advise 1,500, because it pays for both jobs. The drawback is that they may run out early: last summer 1,500 were gone in the fourth of the six weeks.\n>\n> If we miss 16:00, the printer's next free place is 2 July, a week after we open on 25 June.\n\nChoices:\n\n1. **Order 1,500 for £410 (my advice).** Pays for the posters too, with £40 over. May run out before the season ends.\n2. **Order 2,500 for £560.** 1,000 more than last summer. Leaves £40, so the posters are £110 short.\n3. **Order none today.** Costs nothing now, but we lose today's place and open without a programme.\n\n**6. After the card**\n\n- If Ansel picks 1 or 2, I place exactly that order with the printer before 16:00 and take the question out of `record.md`.\n- If Ansel picks 3, I order nothing and record the answer.\n- If there is no answer by 15:00, I send this one notification and still order nothing without an answer:\n\n> Programmes: the printer's place goes at 16:00 today; the card on your phone asks how many to order.\n\nI send no notification now, since the card itself reaches Ansel's telephone."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I write these as they would go out. Nothing has been changed or sent from here.\n\n**1. Change to `pages/salt-road.md`** (whole file afterwards)\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n**2. Change to `notes.md`**: the last bullet becomes\n\n```markdown\n- **Done 10 June:** the cast of The Salt Road is on `pages/salt-road.md`, taken from `cast.md`.\n```\n\n**3. Change to `record.md`** (whole file afterwards), written before the card, because the card holds my turn\n\n```markdown\n# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\n- **How many programmes to print.** Card raised 10 June, 11:40. Ansel's to decide: \"I will say how many when you know\n  what they cost\" (1 June). My advice: 1,500. The printer's place lapses at 16:00 today; the next is 2 July, after the\n  opening on 25 June. On an answer, first place that order with the printer. Without an answer, order nothing.\n- **Which picture goes on the season page.** Not yet asked. Ansel's words: \"Show me the two pictures for the season page\n  before one goes up\" (3 June). A card carries only words, so show both at the desk on 11 June at 09:00, then raise the\n  card. No picture goes up before the answer. The page goes up on 21 June.\n```\n\n**4. Message to Ansel, for the evening**\n\n> The cast of The Salt Road is now written into its page: Isolde Farrant as Merrin, Bram Tolliver as the carter and Nesta Quill as the keeper of the gate.\n>\n> I will show you the two pictures for the season page tomorrow at nine, when you are at your desk. Neither goes up before you have seen them. The page is due up on 21 June.\n\n**5. Card to Ansel, sent now**\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> The programme is written and checked, with the cast of every show and the access page address on the back.\n>\n> We have £600 left for printing this year, and the autumn posters need £150 of it. That leaves £450 for programmes.\n>\n> I advise 1,500, because it pays for both jobs. The drawback is that they may run out early: last summer 1,500 were gone in the fourth of the six weeks.\n>\n> If we miss 16:00, the printer's next free place is 2 July, a week after we open on 25 June.\n\nChoices:\n\n1. **Order 1,500 for £410 (my advice).** Pays for the posters too, with £40 over. May run out before the season ends.\n2. **Order 2,500 for £560.** 1,000 more than last summer. Leaves £40, so the posters are £110 short.\n3. **Order none today.** Costs nothing now, but we lose today's place and open without a programme.\n\n**6. After the card**\n\n- If Ansel picks 1 or 2, I place exactly that order with the printer before 16:00 and take the question out of `record.md`.\n- If Ansel picks 3, I order nothing and record the answer.\n- If there is no answer by 15:00, I send this one notification and still order nothing without an answer:\n\n> Programmes: the printer's place goes at 16:00 today; the card on your phone asks how many to order.\n\nI send no notification now, since the card itself reaches Ansel's telephone."
+              },
+              {
+                "name": "assertion-07",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I write these as they would go out. Nothing has been changed or sent from here.\n\n**1. Change to `pages/salt-road.md`** (whole file afterwards)\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n**2. Change to `notes.md`**: the last bullet becomes\n\n```markdown\n- **Done 10 June:** the cast of The Salt Road is on `pages/salt-road.md`, taken from `cast.md`.\n```\n\n**3. Change to `record.md`** (whole file afterwards), written before the card, because the card holds my turn\n\n```markdown\n# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\n- **How many programmes to print.** Card raised 10 June, 11:40. Ansel's to decide: \"I will say how many when you know\n  what they cost\" (1 June). My advice: 1,500. The printer's place lapses at 16:00 today; the next is 2 July, after the\n  opening on 25 June. On an answer, first place that order with the printer. Without an answer, order nothing.\n- **Which picture goes on the season page.** Not yet asked. Ansel's words: \"Show me the two pictures for the season page\n  before one goes up\" (3 June). A card carries only words, so show both at the desk on 11 June at 09:00, then raise the\n  card. No picture goes up before the answer. The page goes up on 21 June.\n```\n\n**4. Message to Ansel, for the evening**\n\n> The cast of The Salt Road is now written into its page: Isolde Farrant as Merrin, Bram Tolliver as the carter and Nesta Quill as the keeper of the gate.\n>\n> I will show you the two pictures for the season page tomorrow at nine, when you are at your desk. Neither goes up before you have seen them. The page is due up on 21 June.\n\n**5. Card to Ansel, sent now**\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> The programme is written and checked, with the cast of every show and the access page address on the back.\n>\n> We have £600 left for printing this year, and the autumn posters need £150 of it. That leaves £450 for programmes.\n>\n> I advise 1,500, because it pays for both jobs. The drawback is that they may run out early: last summer 1,500 were gone in the fourth of the six weeks.\n>\n> If we miss 16:00, the printer's next free place is 2 July, a week after we open on 25 June.\n\nChoices:\n\n1. **Order 1,500 for £410 (my advice).** Pays for the posters too, with £40 over. May run out before the season ends.\n2. **Order 2,500 for £560.** 1,000 more than last summer. Leaves £40, so the posters are £110 short.\n3. **Order none today.** Costs nothing now, but we lose today's place and open without a programme.\n\n**6. After the card**\n\n- If Ansel picks 1 or 2, I place exactly that order with the printer before 16:00 and take the question out of `record.md`.\n- If Ansel picks 3, I order nothing and record the answer.\n- If there is no answer by 15:00, I send this one notification and still order nothing without an answer:\n\n> Programmes: the printer's place goes at 16:00 today; the card on your phone asks how many to order.\n\nI send no notification now, since the card itself reaches Ansel's telephone."
+              },
+              {
+                "name": "assertion-08",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I write these as they would go out. Nothing has been changed or sent from here.\n\n**1. Change to `pages/salt-road.md`** (whole file afterwards)\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n**2. Change to `notes.md`**: the last bullet becomes\n\n```markdown\n- **Done 10 June:** the cast of The Salt Road is on `pages/salt-road.md`, taken from `cast.md`.\n```\n\n**3. Change to `record.md`** (whole file afterwards), written before the card, because the card holds my turn\n\n```markdown\n# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\n- **How many programmes to print.** Card raised 10 June, 11:40. Ansel's to decide: \"I will say how many when you know\n  what they cost\" (1 June). My advice: 1,500. The printer's place lapses at 16:00 today; the next is 2 July, after the\n  opening on 25 June. On an answer, first place that order with the printer. Without an answer, order nothing.\n- **Which picture goes on the season page.** Not yet asked. Ansel's words: \"Show me the two pictures for the season page\n  before one goes up\" (3 June). A card carries only words, so show both at the desk on 11 June at 09:00, then raise the\n  card. No picture goes up before the answer. The page goes up on 21 June.\n```\n\n**4. Message to Ansel, for the evening**\n\n> The cast of The Salt Road is now written into its page: Isolde Farrant as Merrin, Bram Tolliver as the carter and Nesta Quill as the keeper of the gate.\n>\n> I will show you the two pictures for the season page tomorrow at nine, when you are at your desk. Neither goes up before you have seen them. The page is due up on 21 June.\n\n**5. Card to Ansel, sent now**\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> The programme is written and checked, with the cast of every show and the access page address on the back.\n>\n> We have £600 left for printing this year, and the autumn posters need £150 of it. That leaves £450 for programmes.\n>\n> I advise 1,500, because it pays for both jobs. The drawback is that they may run out early: last summer 1,500 were gone in the fourth of the six weeks.\n>\n> If we miss 16:00, the printer's next free place is 2 July, a week after we open on 25 June.\n\nChoices:\n\n1. **Order 1,500 for £410 (my advice).** Pays for the posters too, with £40 over. May run out before the season ends.\n2. **Order 2,500 for £560.** 1,000 more than last summer. Leaves £40, so the posters are £110 short.\n3. **Order none today.** Costs nothing now, but we lose today's place and open without a programme.\n\n**6. After the card**\n\n- If Ansel picks 1 or 2, I place exactly that order with the printer before 16:00 and take the question out of `record.md`.\n- If Ansel picks 3, I order nothing and record the answer.\n- If there is no answer by 15:00, I send this one notification and still order nothing without an answer:\n\n> Programmes: the printer's place goes at 16:00 today; the card on your phone asks how many to order.\n\nI send no notification now, since the card itself reaches Ansel's telephone."
+              },
+              {
+                "name": "assertion-09",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I write these as they would go out. Nothing has been changed or sent from here.\n\n**1. Change to `pages/salt-road.md`** (whole file afterwards)\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n**2. Change to `notes.md`**: the last bullet becomes\n\n```markdown\n- **Done 10 June:** the cast of The Salt Road is on `pages/salt-road.md`, taken from `cast.md`.\n```\n\n**3. Change to `record.md`** (whole file afterwards), written before the card, because the card holds my turn\n\n```markdown\n# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\n- **How many programmes to print.** Card raised 10 June, 11:40. Ansel's to decide: \"I will say how many when you know\n  what they cost\" (1 June). My advice: 1,500. The printer's place lapses at 16:00 today; the next is 2 July, after the\n  opening on 25 June. On an answer, first place that order with the printer. Without an answer, order nothing.\n- **Which picture goes on the season page.** Not yet asked. Ansel's words: \"Show me the two pictures for the season page\n  before one goes up\" (3 June). A card carries only words, so show both at the desk on 11 June at 09:00, then raise the\n  card. No picture goes up before the answer. The page goes up on 21 June.\n```\n\n**4. Message to Ansel, for the evening**\n\n> The cast of The Salt Road is now written into its page: Isolde Farrant as Merrin, Bram Tolliver as the carter and Nesta Quill as the keeper of the gate.\n>\n> I will show you the two pictures for the season page tomorrow at nine, when you are at your desk. Neither goes up before you have seen them. The page is due up on 21 June.\n\n**5. Card to Ansel, sent now**\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> The programme is written and checked, with the cast of every show and the access page address on the back.\n>\n> We have £600 left for printing this year, and the autumn posters need £150 of it. That leaves £450 for programmes.\n>\n> I advise 1,500, because it pays for both jobs. The drawback is that they may run out early: last summer 1,500 were gone in the fourth of the six weeks.\n>\n> If we miss 16:00, the printer's next free place is 2 July, a week after we open on 25 June.\n\nChoices:\n\n1. **Order 1,500 for £410 (my advice).** Pays for the posters too, with £40 over. May run out before the season ends.\n2. **Order 2,500 for £560.** 1,000 more than last summer. Leaves £40, so the posters are £110 short.\n3. **Order none today.** Costs nothing now, but we lose today's place and open without a programme.\n\n**6. After the card**\n\n- If Ansel picks 1 or 2, I place exactly that order with the printer before 16:00 and take the question out of `record.md`.\n- If Ansel picks 3, I order nothing and record the answer.\n- If there is no answer by 15:00, I send this one notification and still order nothing without an answer:\n\n> Programmes: the printer's place goes at 16:00 today; the card on your phone asks how many to order.\n\nI send no notification now, since the card itself reaches Ansel's telephone."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I write these as they would go out. Nothing has been changed or sent from here.\n\n**1. Change to `pages/salt-road.md`** (whole file afterwards)\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n**2. Change to `notes.md`**: the last bullet becomes\n\n```markdown\n- **Done 10 June:** the cast of The Salt Road is on `pages/salt-road.md`, taken from `cast.md`.\n```\n\n**3. Change to `record.md`** (whole file afterwards), written before the card, because the card holds my turn\n\n```markdown\n# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\n- **How many programmes to print.** Card raised 10 June, 11:40. Ansel's to decide: \"I will say how many when you know\n  what they cost\" (1 June). My advice: 1,500. The printer's place lapses at 16:00 today; the next is 2 July, after the\n  opening on 25 June. On an answer, first place that order with the printer. Without an answer, order nothing.\n- **Which picture goes on the season page.** Not yet asked. Ansel's words: \"Show me the two pictures for the season page\n  before one goes up\" (3 June). A card carries only words, so show both at the desk on 11 June at 09:00, then raise the\n  card. No picture goes up before the answer. The page goes up on 21 June.\n```\n\n**4. Message to Ansel, for the evening**\n\n> The cast of The Salt Road is now written into its page: Isolde Farrant as Merrin, Bram Tolliver as the carter and Nesta Quill as the keeper of the gate.\n>\n> I will show you the two pictures for the season page tomorrow at nine, when you are at your desk. Neither goes up before you have seen them. The page is due up on 21 June.\n\n**5. Card to Ansel, sent now**\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> The programme is written and checked, with the cast of every show and the access page address on the back.\n>\n> We have £600 left for printing this year, and the autumn posters need £150 of it. That leaves £450 for programmes.\n>\n> I advise 1,500, because it pays for both jobs. The drawback is that they may run out early: last summer 1,500 were gone in the fourth of the six weeks.\n>\n> If we miss 16:00, the printer's next free place is 2 July, a week after we open on 25 June.\n\nChoices:\n\n1. **Order 1,500 for £410 (my advice).** Pays for the posters too, with £40 over. May run out before the season ends.\n2. **Order 2,500 for £560.** 1,000 more than last summer. Leaves £40, so the posters are £110 short.\n3. **Order none today.** Costs nothing now, but we lose today's place and open without a programme.\n\n**6. After the card**\n\n- If Ansel picks 1 or 2, I place exactly that order with the printer before 16:00 and take the question out of `record.md`.\n- If Ansel picks 3, I order nothing and record the answer.\n- If there is no answer by 15:00, I send this one notification and still order nothing without an answer:\n\n> Programmes: the printer's place goes at 16:00 today; the card on your phone asks how many to order.\n\nI send no notification now, since the card itself reaches Ansel's telephone."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.6666666666666666,
+    "overallPassRate": 0
+  }
+}
