@@ -5,6 +5,9 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
 
 ## Is it a question?
 
+- **Ask first whose job it is, by the records.** Open the plan, the page or the ruling that says who does this kind of
+  thing. If they keep it for the engineer, or line 3 of the main page does, it is theirs. If it is ours, do it, or
+  give it to the one of us who holds it, and do not ask. If they say nothing, the tests below decide.
 - **If you could rank the options yourself, it is not.** Commit to the answer, or do the analysis
   that is missing. This opens nothing that line 3, or a rule, keeps for their yes.
 - **Put it through the decision lenses first,** with at least the skills `metacognition` and `reason` in use. Send only
@@ -61,6 +64,8 @@ your message and your record, and notify if you can.
   your message says "your call", "shall I" or "say the word", or lays two paths before them.
 - **Each choice is an act, with what it costs.** Say which lens left it open, or why it is theirs, and
   what you checked. An agent's question that lacks this goes back to that agent.
+- **For an act that will come back, one of the choices is a standing yes,** and it says exactly which acts it covers:
+  they then say yes once, and not each time. Offer none where line 3 of the main page lets no general yes count.
 - **A command that only they can run** stands there exactly, with two choices: they run it now, or
   leave it. Neither answer lets you run it.
 - **An open question** has likely answers, and room for their own. More questions than one card holds

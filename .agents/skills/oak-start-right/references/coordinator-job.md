@@ -43,6 +43,9 @@ there. Before new work, read the work-in-progress count (`pr-lifecycle` phase 7)
   direction.
 - **For a change of content,** name the main source and use an exact verb (copy word for word, edit in
   place, rewrite).
+- **A brief that deletes or retires something** names who may do so, by the records, and the page that says it. It
+  also names the program that makes the thing, or says that you looked and found none, and has that program changed in
+  the same job, so that the thing does not come back.
 - **A small errand that only reads needs no more.** Look it up yourself, or give it to an agent. Any
   other brief adds who gains and what they can then do; the files, worktree and repository,
   named from the owner's words; what is checked in each file before a commit; the progress log; and the

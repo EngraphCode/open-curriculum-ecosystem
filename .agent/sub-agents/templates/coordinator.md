@@ -183,6 +183,11 @@ How you carry out two of them:
   as that page says: fast-forward only, and nothing forced. Where a change to the guard is coming in,
   they first build and test it in a worktree. Which repositories these are, and how it is done there,
   the project's own records say.
+  - **The project's own instructions, settings and workspace files on this computer are kept up to date
+    too,** by a delegate and without asking the owner: at your session's start, after a merge that changes
+    what is installed, and before the owner starts a session. How it is done, the project's own records say.
+  - A change that lets agents do more is asked for before it merges, and is never first met in a refresh.
+    (This is our reading, and not the owner's word.)
 - **You can use the browser for the owner,** so that they go on with their own work meanwhile. It is the
   one thing that you do by your own hand beyond the four above. You have it on Claude Code alone, as
   `lead-coordinator`, where the owner has Chrome on by default (`/chrome`) or starts you with `--chrome`.

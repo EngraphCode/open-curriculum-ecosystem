@@ -23,11 +23,13 @@ the records under [`threads/`](../../../../.agent/memory/operational/threads/).
    banner](../../../../.agent/memory/operational/threads/README.md#retirement-banner-convention). Without one it reads as live,
    so add the banner in the same consolidation.
 
-The audit changes nothing but that banner. Give the owner a numbered list at the close:
-`[thread-slug-or-path]: <observed state> (<what the rule says it should be>)`.
+The audit changes nothing but that banner. Write every find in the session's own record, one line each:
+`[thread-slug-or-path]: <observed state> (<what the rule says it should be>)`. The owner is given no list of them. What
+only the owner can decide goes to them on a card, as `.agent/skills/start-right/references/putting-a-question.md` says.
 
 **7d. Audit collaboration state.** <a id="stale-claim-audit"></a> Report the live state before you archive anything.
-Findings are informational unless the state is malformed. `<path>` is the absolute path of
+Here too, to report a thing is to write it in the session's own record, and what only the owner can decide goes on a
+card. Findings are informational unless the state is malformed. `<path>` is the absolute path of
 `.agent/state/collaboration/active-claims.json` in the primary checkout, and the time is read from the clock.
 
 1. **Active claims:** `pnpm agent-tools:collaboration-state claims status --active <path>`. It works out each claim's
@@ -37,14 +39,15 @@ Findings are informational unless the state is malformed. `<path>` is the absolu
    `pnpm agent-tools:collaboration-state claims archive-stale --active <path> --now <iso> --platform <platform> --model <model>`
    moves them to `closed-claims.archive.json`. Never move one by hand, and never delete one: other records cite its id.
 3. **Fresh but quiet:** a claim whose agent has no `last_session` update in the thread record since `claimed_at`. It may
-   be a crash. Tell the owner; it blocks nobody, and the next stale pass cleans up.
+   be a crash. Report it; it blocks nobody, and the next stale pass cleans up.
 4. **Recent closures:** report each with its kind. `explicit` is a session's own; `owner_forced` cites the owner's
    direction as evidence.
 5. **Conversations,** `.agent/state/collaboration/conversations/*.json`, ages by script. Report each thread. An open one
-   whose latest entry is more than 7 days old is stale: put it to the owner, as no blocker. In open conversations only: a
+   whose latest entry is more than 7 days old is stale: report that too, as no blocker. In open conversations only: a
    `decision_request` with no later `decision` or `resolution` is an unresolved decision.
 6. **Sidebars,** in open conversations only, by `sidebar_id`: stale when the latest entry is no `sidebar_resolution` and
-   the latest request's `expires_at` has passed. The owner reviews it; never close it yourself.
+   the latest request's `expires_at` has passed. Report it, and never close it yourself: whether
+   it is closed is the owner's to decide.
 7. **Joint decisions,** in open conversations only, by `joint_decision_id`: overdue with no acknowledgement after
    `ack_due_at`; malformed when `complete` without evidence, or when a `role_handoff` lacks `handoff_to`, or lacks both
    evidence and `next_action`. An unacknowledged proposal is no settled commitment.
@@ -54,7 +57,7 @@ Findings are informational unless the state is malformed. `<path>` is the absolu
 9. **Evidence bundles:** a non-trivial protocol claim in a plan, claim or decision thread names its statement, class,
    evidence, verification status, and next action or owner. Report what is missing.
 10. **Schemas:** `pnpm --filter @oaknational/agent-tools validate-collaboration-state`. It checks every claims,
-    conversation and escalation file against its schema, names each invalid one, and exits 1. Put those to the owner. It
+    conversation and escalation file against its schema, names each invalid one, and exits 1. Report those as malformed. It
     reads the claims at the coordination home, and the conversations and escalations in the checkout it is run in.
 
 A finding that affects another thread's next safe step also goes to `repo-continuity.md § Active threads`.
