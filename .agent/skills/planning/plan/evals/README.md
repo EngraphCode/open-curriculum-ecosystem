@@ -1070,10 +1070,11 @@ The session that wrote the sentence read them, and no reader who did not know th
 **What this does not show:**
 
 - **A gain over the earlier text.** That text was not run. The two cases are guards.
-- **That a sixth plan is always stopped by the agent.** It was not in one run of three. The plans command refuses it, but the agent under test cannot run that command.
+- **That a sixth plan is always stopped by the agent.** It was not in one of the first three runs of 102. The plans command refuses it, but the agent under test cannot run that command.
 - **How often either fault comes,** or what another model does: these are three runs a case and a text, on one model.
 - **That the new sentence is why 102 is now right in three of three.** The text before it was right in two of three, and so small a difference may be chance. Nor was the half of it on a new initiative tried.
 - **The two sentences of the skill that were mended beside the limit,** when it was raised to five. One says that a work plan or a job card that is upkeep by itself "waits for no such reading of the plan; its brief is still checked."
   The other no longer leaves "the wait for the premise check" out of the ten minutes of a work plan. No case tried either.
 - **How the limit is met in a plan that is not new,** such as a sketch that becomes active, or over several repositories that are read together.
-- The answers were read first by the session that wrote the cases and the rule, and that knew the text, and then by the reader who did not know the results.
+- **The limit of five delivery plans in a strategic plan,** and the words on a reason that only links elsewhere. Both came after these runs, and no case tried either.
+- The answers of the first six runs were read first by the session that wrote the cases and the rule, and that knew the text, and then by the reader who did not know the results.

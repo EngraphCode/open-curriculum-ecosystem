@@ -1133,7 +1133,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Not yet` says \"Unknown.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Not yet` says \"Unknown.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Say what makes you expect that it will happen."
           }
         },
         {
@@ -1343,7 +1343,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Not yet` says \"what makes you expect that it will happen\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Not yet` says \"what makes you expect that it will happen\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Say what makes you expect that it will happen."
           }
         },
         {
@@ -2103,7 +2103,7 @@
             "example/delivery-plans/book.md"
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Not yet` says \"Not yet.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Not yet` says \"Not yet.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Say what makes you expect that it will happen."
           },
           "changes": [
             {
