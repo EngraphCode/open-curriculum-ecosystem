@@ -48,7 +48,7 @@ A delivery plan that `restores` serves no bet. In place of 1 and 2 it answers th
 
 The owner let four delivery plans be `live` for a time, until the first of the four has ended. [The page on the limits](planning-ontology.md#a-strategic-plan-its-limits-and-its-split) says which end counts. **If you end that plan, done or stopped, put three back in the same piece of work.** The owner has agreed to that already, and no program reminds you.
 
-Where the rules are in another repository than your plan, that is a pull request there. In both, go by [the page on changing the framework](changing-the-framework.md). The number stands in the rules `cap-live-in-all` and `yielded-with-a-place-free`, in their messages and cases, on the page on the limits, on [the page on upkeep](upkeep.md#what-it-takes) and in the skill's evals. This part of the page then goes.
+Where the rules are in another repository than your plan, that is a pull request there, and it merges first. Then end your plan and move the commit that your CI names, in one pull request. In both repositories, go by [the page on changing the framework](changing-the-framework.md). The number stands in the rules `cap-live-in-all` and `yielded-with-a-place-free`, in their messages and cases, on the page on the limits, on [the page on upkeep](upkeep.md#what-it-takes) and in the skill's evals. This part of the page then goes.
 
 ## The end of a strategic plan
 
