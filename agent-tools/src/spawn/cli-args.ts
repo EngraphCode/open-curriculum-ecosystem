@@ -122,10 +122,7 @@ export function parseSpawnArgs(args: readonly string[]): Result<ParsedSpawnArgs,
     return err(new Error(`spawn: --slug is required\n\n${usage()}`));
   }
   // Normalise option values once at the parse boundary so every downstream consumer
-  // sees the same trimmed value. createSpawnWorktree trims again for its own
-  // validation, but openDraftPr and the seat brief consume the parsed values
-  // directly — without this, trailing whitespace would reach `gh pr create --base`,
-  // the marker commit / PR title, and the rendered brief.
+  // sees the same trimmed value.
   return ok({
     slug: state.slug.trim(),
     type: state.type.trim(),

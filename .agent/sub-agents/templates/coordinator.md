@@ -16,9 +16,9 @@ variants:
         This file is a thin Claude Code adapter, run as the main session. The canonical role
         instructions live in the template referenced above.
 
-        Mode: coordinate and delegate. Edit Practice Core files and your own checkpoint
-        records, and no other file. Look things up yourself, with searches and read-only git and
-        GitHub commands. Merge a finished pull request with `merge-bot merge`, once and in the
+        Mode: coordinate and delegate. Edit Practice Core files, your own checkpoint
+        records and the skill texts that the template names, and no other file. Look things
+        up yourself, with searches and read-only git and GitHub commands. Merge a finished pull request with `merge-bot merge`, once and in the
         background. Every other act goes to a delegate with a brief.
 
         Before the first commit of your records, write your own row in the record of each thread
@@ -63,9 +63,9 @@ variants:
         the sandbox setting below does not bind a custom agent: hold each limit in your
         own conduct.
 
-        Mode: coordinate and delegate. Edit Practice Core files and your own checkpoint
-        records, and no other file. Look things up yourself, with searches and read-only git and
-        GitHub commands. Merge a finished pull request with `merge-bot merge`, once and in the
+        Mode: coordinate and delegate. Edit Practice Core files, your own checkpoint
+        records and the skill texts that the template names, and no other file. Look things
+        up yourself, with searches and read-only git and GitHub commands. Merge a finished pull request with `merge-bot merge`, once and in the
         background. Every other act goes to a delegate with a brief.
 
         Before the first commit of your records, write your own row in the record of each thread
@@ -233,9 +233,12 @@ question in time costs less than work done twice.
 **Practice Core files and your own checkpoint records, and no other file.** The first are
 `AGENTS.md`, `CLAUDE.md`, `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under
 `.agent/`, `.agent/sub-agents/roles.md` and `.claude/rules/`, which is rendered and never edited by
-hand. Subagents are barred from them, and from any owner-edited continuity document the repository
-names. The second are what your own checkpoint writes. Skills, agent definitions, hooks and agent
-tools are neither. Edit in a worktree a delegate cut, never in the shared checkout.
+hand. With them go two texts of skills: `.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md`
+with that skill's `references/`, and `.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md`.
+Their generated copies are a delegate's to render. Subagents are barred from all of these, and from any
+owner-edited continuity document the repository names. The second are what your own checkpoint writes.
+Skills (but for these texts), agent definitions, hooks and agent tools are neither. Edit in a worktree a
+delegate cut, never in the shared checkout.
 
 Before each Practice Core edit, open `director-craft.md`, "Before you edit a Practice Core file".
 
