@@ -17,6 +17,7 @@ import {
   deliveryPlanText,
   NOW,
   ontologyFiles,
+  shapesFile,
   WORK_PLAN,
 } from './test-helpers/samples.js';
 import { treeOf } from './test-helpers/tree.js';
@@ -62,7 +63,7 @@ const WHOLE = planWith(String.raw`
 const IN_ENTRIES = planWith(String.raw`
 :i3 a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 3 ;
   p:layoutBefore "\n- " ; p:text "after the meeting." ; p:layoutAfter "\n" ;
-  p:readAs p:asWait ; p:tellsWait :wait .
+  p:readAs p:asOrder ; p:tellsWait :wait .
 :i1 a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 1 ; p:text "They agree:" .
 :i2 a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 2 ;
   p:layoutBefore "\n\n- " ; p:text "one *list*," .
@@ -72,7 +73,7 @@ const IN_ENTRIES = planWith(String.raw`
 :s1 a p:Entry ; p:entryOf :${PROOF} ; p:ofField p:shows ; p:place 1 ; p:text "A test is green," .
 :s2 a p:Entry ; p:entryOf :${PROOF} ; p:ofField p:shows ; p:place 2 ;
   p:layoutBefore " " ; p:text "and stays so." .
-:wait a p:ToldWait ; p:firstThing :meeting ; p:thenThing :${WORK_PLAN} ; p:holdsBack true .
+:wait a p:ToldWait ; p:firstThing :meeting ; p:thenThing :${WORK_PLAN} ; p:holdsBack p:toStart .
 :order a p:ListOrder ; p:orderIn :${WORK_PLAN} ; p:orderOf p:hasCriterion ; p:inOrder false .
 `);
 
@@ -91,6 +92,20 @@ const marks = async (text: string) => {
   return marksOf(unwrap(await loadFrontMatter(files, formsOf(ontology))), ontology.markTerms);
 };
 
+/** The shape that is closed over an entry, with the one kind of value that a test breaks. */
+const ENTRY_SHAPE = shapesFile(
+  'entry.ttl',
+  `
+rule:entry-whole a sh:NodeShape ;
+  sh:targetClass plan:Entry ; sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:text plan:entryOf plan:ofField plan:place plan:layoutBefore plan:layoutAfter plan:readAs plan:tellsWait
+  ) ;
+  sh:node [ sh:property [ sh:path plan:tellsWait ; sh:class plan:ToldWait ] ] ;
+  sh:message "an entry has another field" .
+`,
+);
+
 const answers = async (text: string) =>
   runPlansCommand({
     argv: ['--root', `alpha=${PLANS}`],
@@ -99,6 +114,7 @@ const answers = async (text: string) =>
     ...over({
       ...ontologyTree,
       [`/repo/${ONTOLOGY}/${context.path}`]: context.text,
+      [`/repo/${ONTOLOGY}/shapes/${ENTRY_SHAPE.path}`]: ENTRY_SHAPE.text,
       '/alpha/.agent/plans/repositories.json': JSON.stringify({
         read_with: ['alpha'],
         left_to_another_check: [],
@@ -156,10 +172,11 @@ describe('a plan whose prose stands in entries', () => {
   });
 
   it.each([
-    ['what an entry is read as', 'p:asWait', 'p:asStep'],
-    ['a wait', 'p:holdsBack true', 'p:holdsBack false'],
+    ['what an entry is read as', 'p:asOrder', 'p:asStep'],
+    ['a wait', 'p:holdsBack p:toStart', 'p:holdsBack p:toLand'],
     ['the order of a list', 'p:inOrder false', 'p:inOrder true'],
   ])('keeps its marks where %s is another', async (_, from, to) => {
+    expect(IN_ENTRIES).toContain(from);
     expect(await marks(IN_ENTRIES.replace(from, to))).toStrictEqual(await marks(IN_ENTRIES));
   });
 
@@ -171,8 +188,19 @@ describe('a plan whose prose stands in entries', () => {
         ['i1', 'i2', 'i3', 'c1', 'c2', 's1', 's2', 'wait', 'order'].map((id) => PLAN_BASE + id),
       ),
     );
-    expect(setAside.map(({ object }) => object.value)).toContain(`${PLAN}asWait`);
+    expect(setAside.map(({ object }) => object.value)).toContain(`${PLAN}asOrder`);
     expect((await read(WHOLE))?.setAside).toStrictEqual([]);
+  });
+
+  it.each([
+    ['a field that is misspelt', 'p:layoutBefore " "', 'p:layoutBefor " "', 'c2'],
+    ['a wait that is none', 'p:tellsWait :wait', `p:tellsWait :wait, :${CRITERION}`, 'i3'],
+  ])('is refused by its file and the id of the entry with %s', async (_, from, to, id) => {
+    expect(IN_ENTRIES).toContain(from);
+    const { exitCode, output } = await answers(IN_ENTRIES.replace(from, to));
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain(`work-plan.ttl) at ${id}: entry-whole: `);
   });
 
   it('is refused by its file where a field stands both whole and in entries', async () => {

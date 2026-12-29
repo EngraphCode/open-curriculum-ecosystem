@@ -97,7 +97,7 @@ function pageIn(
   if (!parsed.ok) {
     return parsed;
   }
-  const { quads, setAside, faults } = joinEntries(parsed.value);
+  const { quads, setAside, faults } = joinEntries(parsed.value, terms);
   if (faults.length > 0) {
     return refused(place, faults);
   }

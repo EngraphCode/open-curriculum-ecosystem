@@ -4,7 +4,7 @@
  * Each goal, reason, step and wait may be an entry of its own. All that reads a plan was made for one
  * text in each field, and the marks of an agreement are made from that text. So the entries are
  * joined here, to the letter, before anything else looks at the file. What only the entries say, such
- * as what one is read as, is set aside: no page has it, and no mark is made from it.
+ * as what one is read as, is set aside for the graph: no page has it, and no mark is made from it.
  *
  * @packageDocumentation
  */
@@ -12,8 +12,9 @@
 import { literal, quad } from '@oaknational/graph-core/data-factory';
 import type { NamedNode, Quad } from '@oaknational/graph-core/term';
 
+import type { PageTerms } from './page-terms.js';
 import { PLACE } from './turtle-order.js';
-import { saidIn, type Said } from './turtle-subjects.js';
+import { levelsIn, saidIn, type Said } from './turtle-subjects.js';
 import { wholeOf } from './turtle-values.js';
 import { PLAN, RDF_TYPE, XSD_INTEGER, XSD_STRING } from './vocabulary.js';
 
@@ -34,13 +35,12 @@ export interface JoinedEntries {
 
 /** One entry, as its statements give it. */
 interface Entry {
-  readonly name: string;
   readonly holder: NamedNode;
   readonly field: NamedNode;
   readonly place: number;
   readonly before: string;
   readonly text: string;
-  readonly after: string | undefined;
+  readonly after: string;
 }
 
 /** A property of an entry: how its value is read, and what it is to be. */
@@ -122,10 +122,10 @@ function entryIn(own: readonly Quad[], faults: string[]): Entry | undefined {
   const place = oneOf(ENTRY_PLACE);
   const text = oneOf(TEXT);
   const before = anyOf(BEFORE) ?? '';
-  const after = anyOf(AFTER);
+  const after = anyOf(AFTER) ?? '';
   return holder === undefined || field === undefined || place === undefined || text === undefined
     ? undefined
-    : { name, holder, field, place, before, text, after };
+    : { holder, field, place, before, text, after };
 }
 
 /** Join the entries of one field, in the order of their places, into the statement that they were. */
@@ -137,15 +137,8 @@ function fieldOf(entries: readonly [Entry, ...Entry[]], faults: string[]): Quad 
       `The entries of <${field.value}> of <${holder.value}> have no one order. Give each a \`place\`, counted from 1, with none doubled and none left out.`,
     );
   }
-  for (const { name, after } of sorted.slice(0, -1)) {
-    if (after !== undefined) {
-      faults.push(
-        `The entry ${name} has a \`layoutAfter\`, and is not the last of its field. Put that text into the \`layoutBefore\` of the next one.`,
-      );
-    }
-  }
-  const pieces = sorted.map(({ before, text }) => before + text);
-  return quad(holder, field, literal([...pieces, sorted.at(-1)?.after ?? ''].join('')));
+  const pieces = sorted.map(({ before, text, after }) => before + text + after);
+  return quad(holder, field, literal(pieces.join('')));
 }
 
 /** The entries by the field that they stand in, in the order in which the file first has each. */
@@ -189,6 +182,19 @@ function refuseMisplaced(fields: readonly Quad[], kept: readonly Quad[], faults:
   }
 }
 
+/** Name each plan that would be set aside whole, by another type that it has. */
+function refusePlans(
+  setAside: readonly Quad[],
+  terms: Pick<PageTerms, 'levels'>,
+  faults: string[],
+): void {
+  for (const { subject } of levelsIn(setAside, terms)) {
+    faults.push(
+      `${shown(subject)} is a plan, and is also said to be an entry, a wait or the order of a list. Take out that other type, or give what it speaks of an address of its own.`,
+    );
+  }
+}
+
 /** Name each wait that no entry tells. */
 function refuseUntold(said: Said, faults: string[]): void {
   const subjects = [...said.values()];
@@ -211,19 +217,26 @@ function refuseUntold(said: Said, faults: string[]): void {
 /**
  * Join the entries of a file into the fields that they stand in, and set aside what is said of them.
  * A file with none comes back as it is.
+ *
+ * @param terms - by which a plan is known, so that none is set aside
  */
-export function joinEntries(quads: readonly Quad[]): JoinedEntries {
+export function joinEntries(
+  quads: readonly Quad[],
+  terms: Pick<PageTerms, 'levels'>,
+): JoinedEntries {
   const said = saidIn(quads);
   const isAside = ({ subject }: Quad): boolean =>
     isA(said.get(subject.value) ?? [], ENTRY, TOLD_WAIT, LIST_ORDER);
   const kept = quads.filter((one) => !isAside(one));
+  const setAside = quads.filter(isAside);
   const faults: string[] = [];
   const entries = [...said.values()]
     .filter((own) => isA(own, ENTRY))
     .flatMap((own) => entryIn(own, faults) ?? []);
   // An entry that cannot be read leaves a gap in its field, which would be told as a second fault.
   const fields = faults.length === 0 ? byField(entries).map((some) => fieldOf(some, faults)) : [];
+  refusePlans(setAside, terms, faults);
   refuseMisplaced(fields, kept, faults);
   refuseUntold(said, faults);
-  return { quads: [...kept, ...fields], setAside: quads.filter(isAside), faults };
+  return { quads: [...kept, ...fields], setAside, faults };
 }

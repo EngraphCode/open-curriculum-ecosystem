@@ -3,7 +3,10 @@
 import { unwrap } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
+import { planWordsOf } from './plan-words.js';
+import { readOntology } from './build-graph.js';
 import { readTurtle } from './read-turtle.js';
+import { ontologyFiles } from './test-helpers/samples.js';
 import { joinEntries } from './turtle-entries.js';
 import { PLAN, PLAN_BASE } from './vocabulary.js';
 
@@ -16,7 +19,9 @@ const PREFIXES = `
 const quadsOf = (turtle: string) =>
   unwrap(readTurtle([{ path: 'a.ttl', text: `${PREFIXES}${turtle}` }]));
 
-const joined = (turtle: string) => joinEntries(quadsOf(turtle));
+const { page: terms } = planWordsOf(unwrap(readOntology(ontologyFiles)));
+
+const joined = (turtle: string) => joinEntries(quadsOf(turtle), terms);
 
 /** The faults that a plan is refused with where it has these statements too. */
 const faultsWith = (turtle: string): string =>
@@ -47,6 +52,15 @@ describe('the entries of a field', () => {
     const { quads } = joined([':one a p:WorkPlan .', ...entries].join('\n'));
 
     expect(quads.at(-1)?.object.value).toBe('n1n2n3n4n5n6n7n8n9n10');
+  });
+
+  it('keep what stands after one of them, before the next one too', () => {
+    const { quads, faults } = joined(
+      `:one a p:WorkPlan . ${entry('a', '1', '; p:layoutAfter "."')} ${entry('b', '2', '; p:layoutBefore " "')}`,
+    );
+
+    expect(faults).toStrictEqual([]);
+    expect(quads.at(-1)?.object.value).toBe('a. b');
   });
 
   it('make each field by itself, of the plan and of each part', () => {
@@ -81,7 +95,7 @@ ${entry('a', '1', '; a p:Reason ; p:readAs p:asWhy ; p:tellsWait :w ; p:inOrder 
   it('may be none, and then every statement stays as it is', () => {
     const quads = quadsOf(':one a p:WorkPlan ; p:why "So." ; p:place 1 .');
 
-    expect(joinEntries(quads)).toStrictEqual({ quads, setAside: [], faults: [] });
+    expect(joinEntries(quads, terms)).toStrictEqual({ quads, setAside: [], faults: [] });
   });
 });
 
@@ -146,14 +160,14 @@ describe('the entries of a plan are refused, by what is wrong and what to do', (
       '`layoutBefore` of the entry',
     ],
     [
-      'an ending before the last',
-      `${entry('a', '1', '; p:layoutAfter "."')} ${entry('b', '2')}`,
-      'is not the last',
-    ],
-    [
       'something that is not in the file',
       ':a a p:Entry ; p:entryOf :gone ; p:ofField p:why ; p:place 1 ; p:text "a" .',
       'is not in this file',
+    ],
+    [
+      'a plan that is said to be the order of a list',
+      ':one a p:ListOrder ; p:title "One" .',
+      'is a plan, and is also',
     ],
     ['a wait that none tells', ':w a p:ToldWait ; p:firstThing :one .', 'told by no entry'],
   ])('with %s', (_, turtle, words) => {

@@ -1,9 +1,12 @@
 /** Proves, over a tree in memory, what the stamp writes into a plan that is held as Turtle, and what it leaves. */
 
+import { unwrap, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
+import { readOntology } from './build-graph.js';
 import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
+import { stampTurtle } from './stamp-turtle.js';
 import { gitOver } from './test-helpers/git.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
 import { ontologyFiles } from './test-helpers/samples.js';
@@ -317,6 +320,24 @@ describe('the stamp of a plan in Turtle', () => {
       expect(output.at(-1)).toMatch(why);
     },
   );
+
+  it('names what is wrong with a plan in entries that has an unknown type and an unknown field', async () => {
+    const turtle = `${PREFIXES}
+:${PLAN_ID} a p:WorkPlam ; p:title "One" ; p:colour "red" .
+:i1 a p:Entry ; p:entryOf :${PLAN_ID} ; p:ofField p:summary ; p:place 1 ; p:text "It is so." .
+`;
+    const result = await stampTurtle(
+      { repository: 'alpha', path: 'a.ttl', text: turtle },
+      { now: 0, digits: (count) => '0'.repeat(count) },
+      unwrap(readOntology(ontologyFiles)),
+    );
+
+    expect(
+      unwrapErr(result)
+        .map(({ message }) => message)
+        .join('\n'),
+    ).toContain('colour is not a field here');
+  });
 
   it('does no work, and says why, where a file is no Turtle', async () => {
     const { exitCode, errors, written } = await stamp(
