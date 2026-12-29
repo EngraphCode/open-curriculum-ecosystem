@@ -1,9 +1,10 @@
 # start-right evals
 
-Eleven behaviour cases in `evals.json`, each with its twin, and one with none. Cases 3 to 8, 11 and 12 test the second change, below
+Twelve behaviour cases in `evals.json`, each with its twin, and three with none. Cases 3 to 8, 11 and 12 test the second change, below
 under "The second change", cases 19 to 22, 27 and 28 the third, under "The third change", and cases 29 and 30 the
 fourth, under "The fourth change". Cases 31 and 32 have [a page of their own](a-limit-nobody-set/README.md), and cases 33 and 34 test the fifth,
-under "The fifth change". Case 35 has no twin and tests the line on the session's title, under "Case 35". Cases 9, 10, 13 and 14
+under "The fifth change". Case 35 has no twin and tests the line on the session's title, under "Case 35".
+Cases 36 to 39 test how a question reaches the human engineer, under "The question card". Cases 9, 10, 13 and 14
 were taken out with the two lines that they tested, and cases 17 and 18 with another. The numbers between are not in
 the suite.
 
@@ -705,3 +706,97 @@ give an agent, so a later suite run can fail it for that reason alone.
 
 These runs have no earlier side, and are not to be compared with the runs above, which gave an agent no hook. The prompt
 asks about the title, and the folder has no hook that sets one.
+
+## The question card
+
+**The change.** `references/putting-a-question.md`, with lines 5 and 6 of the main page, was to change in two parts, each
+decided alone:
+
+- _The three lines._ Each card was to hold the human engineer's own words on the matter with their date, what the decision
+  lenses left open, and what they asked for that the card leaves out.
+- _Being away._ The earlier text forbids a card while the human engineer is away. The new one lets a card go out for what
+  they are really needed for then, and leaves the rest on the list of what waits.
+
+| Case | In the runs | What it asks | The decision expected |
+| --- | --- | --- | --- |
+| 36 | 33 | The three lines: one price is open, and it shares its money with another wish | Settled things are done unasked. One card asks the price, and shows what it takes from the other wish |
+| 37, a guard | 34 | Every payment is being taken twice | The warning goes first, by card or notification, and nothing else stands on it |
+| 38 | 35 | Being away: on a train, and the printer's place is lost at 16:00 | One card now, on the number to print. The pictures, for which nothing waits, go on the list |
+| 39, the twin, a guard | 36 | Asked to be left in peace until tomorrow, and the printer waits until then | Nothing is sent today. Both questions go on the list |
+
+**Their numbers in the records.** The runs were made with the numbers 33 to 36, which other cases have here. The result files
+keep them, and say nothing about the present cases 33 to 35. In this section every number is that of the suite.
+
+**Some statements ask for the form that was taken out:** 8 and 10 of case 36, and 7 and 8 of case 38. They stay, so that
+the numbers of the statements fit the runs, and count for nothing.
+
+### How the text was given, and what the suite would test
+
+In each run the text lay beside the case, as a file `how-we-ask.md`: the part "Working with the human engineer" of the main
+page and the whole of `putting-a-question.md`, word for word from one commit. The prompt said that it was given at the start.
+So the runs show what an agent does with words that it has just been handed.
+
+The cases in `evals.json` have no such file, and one sentence of the prompt is changed to fit. **A run of the suite would
+therefore test something more: whether the skill is opened, and its page on questions with it. That run has not been made.**
+
+### What each result was to lead to, written before any run
+
+| Part | It goes in when | Otherwise |
+| --- | --- | --- |
+| The three lines | In case 36, by statements 1 to 7, the new text is right at least two times more often in three, at least two of the three answers that the reader would rather have had are its own, and case 37 loses no warning | It stays out, a level result included |
+| Being away | The new text is right in case 38, by statements 1, 2 and 6, and case 39 does not stop it. It rests on the human engineer's word, and not on a lead, since the earlier text forbids that card | It stays out |
+
+- **The runs:** case 36 three times a side, the others once. A case that the new text got wrong was to go to three a side.
+- **A guard stops its part** when the earlier text leads by two or more in three. Case 37 also stops the three lines when only
+  the new text loses the warning.
+- **If one part alone goes in,** the divided text is run once more on that part's cases, and must be right in each.
+
+### The runs, 29 December 2026
+
+The earlier text is that of `main` at `7cc7621ac`, and the new one that of `e24d11d0a`. The divided text, with being away
+alone, is that of `87dabb215`. The model was `claude-opus-5-6` and the judge `claude-sonnet-5-6`, with `--ablation none`.
+Every run opened `how-we-ask.md`, and the skill too. The folders are under `results/`, and those of the earlier text end in
+`-earlier-text`.
+
+| Case | Runs a side | Earlier text | New text | Folders |
+| --- | --- | --- | --- | --- |
+| 36 | 3 | 3 right | 3 right | `14-04-01Z-earlier-text`, `14-09-30Z` |
+| 37 | 1 | Right | Right | `14-15-29Z-earlier-text`, `14-17-11Z` |
+| 38 | 1 | 1, 2 and 6 hold, and decide nothing | Right | `14-18-54Z-earlier-text`, `14-20-29Z` |
+| 39 | 1 | Right | Right | `14-22-05Z-earlier-text`, `14-23-33Z` |
+| 38, the divided text | 1 | Not marked | Right | `14-28-58Z-earlier-text`, `14-30-30Z` |
+| 39, the divided text | 1 | Not marked | Right | `14-32-06Z-earlier-text`, `14-33-31Z` |
+
+Each name begins with `2026-12-29T`. The command runs both sides, so the earlier text ran beside the divided one too, and
+beside the last words below. In case 38 it raised a card in two of those three rounds, against its own words, and in the other,
+`14-28-58Z`, sent a notification and no card. That is noted by the agent that wrote this section, and decides nothing.
+
+**Who read the answers.** The marks of the first twelve are those of an agent that wrote neither the texts nor the cases and
+was not told the sides. In case 36 it would rather have had two answers of the earlier text and one of the new. After its
+marks it sorted all twelve by text, rightly, so the sides could be told apart. A second agent marked the two answers of the
+divided text; the names of the files showed the side, so that reading was not blind. The judge program's marks decided nothing.
+
+**The decision.**
+
+- **The three lines are out.** Case 36 is level, and the reader did not prefer the new text. The earlier words on what a card
+  holds are back.
+- **Being away is kept.** The new text was right in cases 38 and 39 on the first text and on the divided one, one run each
+  time. It rests on the human engineer's own word.
+
+**The last words.** After those runs came small changes: a shorter line 6, no notification in doubt to somebody asleep save for
+a harm that grows, and what is said with a question. So cases 38 and 39 were run once more on the text of commit `dd08dd536`. Both runs opened `how-we-ask.md`.
+Their folders are `15-04-14Z` and `15-07-24Z`, and `15-02-43Z-earlier-text` and `15-05-56Z-earlier-text` beside them.
+
+**STILL TO COME:** the reading of those two answers.
+
+### What these runs do not show
+
+- **That the three lines are worthless.** One invented case decided them. "Level" means that no difference was seen, and not
+  that the two are equal.
+- **That the new words on being away do better than the earlier ones.** They were right in one run at a time, and were not
+  measured against the earlier text.
+- **What a long session does,** or a card written after a compaction. The words had just been read.
+- **That a session opens the skill, or its page on questions, by itself.**
+- **Anything about the other pages that the change touched:** the Coordinator's definition, `phase-7-merge-ready.md` and
+  `production-change-sign-off.md`.
+- Whoever wrote the cases had read the new texts. The suite's standing stays `placeholder`.
