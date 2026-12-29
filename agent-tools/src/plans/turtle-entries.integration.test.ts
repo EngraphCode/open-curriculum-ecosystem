@@ -106,7 +106,7 @@ rule:entry-whole a sh:NodeShape ;
 `,
 );
 
-const answers = async (text: string) =>
+const answers = async (text: string, more: Readonly<Record<string, string>> = {}) =>
   runPlansCommand({
     argv: ['--root', `alpha=${PLANS}`],
     cwd: '/repo',
@@ -122,8 +122,35 @@ const answers = async (text: string) =>
       }),
       [`${PLANS}/delivery-plan.md`]: deliveryPlanText,
       [`${PLANS}/work-plan.ttl`]: text,
+      ...more,
     }),
   });
+
+const PART = '01900000-0000-7000-8000-0000000000b1';
+const OTHER_PLAN = '01900000-0000-7000-8000-0000000000b2';
+
+/** Another work plan, with one entry, one wait and one order of a list, one of which has the given id. */
+const otherPlan = (id: string): string => {
+  const named = (one: string): string => (one === id ? id : `other-${one}`);
+  return `
+@prefix : <${PLAN_BASE}> .
+@prefix p: <${PLAN}> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+:${OTHER_PLAN} a p:WorkPlan ;
+  p:title "Write the rest" ;
+  p:serves :${DELIVERY_PLAN} ;
+  p:agreedAt "2026-01-01T09:00:00Z"^^xsd:dateTime ;
+  p:summary "It is written down." .
+:${named('i1')} a p:Entry ; p:entryOf :${OTHER_PLAN} ; p:ofField p:intent ; p:place 1 ;
+  p:text "They differ." ; p:tellsWait :${named('wait')} .
+:${named('wait')} a p:ToldWait ; p:firstThing :meeting ; p:thenThing :${OTHER_PLAN} ; p:holdsBack p:toStart .
+:${named('order')} a p:ListOrder ; p:orderIn :${OTHER_PLAN} ; p:orderOf p:hasCriterion ; p:inOrder false .
+`;
+};
+
+/** What the command prints of a file, one id of which stands in another file too. */
+const takenBy = (file: string, id: string, other: string): string =>
+  `- alpha/.agent/plans/tiers/${file}: duplicate-id: The id ${id} is taken by alpha/.agent/plans/tiers/${other} as well. [${id}]`;
 
 const over = (files: Readonly<Record<string, string>>) => ({
   fileSystem: { ...treeOf(files), writeFile: async () => undefined },
@@ -201,6 +228,48 @@ describe('a plan whose prose stands in entries', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(`work-plan.ttl) at ${id}: entry-whole: `);
+  });
+
+  it('is refused by its file where an entry with no address has a field that is misspelt', async () => {
+    const text = IN_ENTRIES.replace(':c2 a p:Entry', '[] a p:Entry').replace(
+      'p:layoutBefore " "',
+      'p:layoutBefor " "',
+    );
+    const { exitCode, output } = await answers(text);
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain('/work-plan.ttl): entry-whole: ');
+    expect(output.join('\n')).not.toContain('in no plan');
+  });
+
+  it.each([
+    ['an entry', 'i1'],
+    ['a wait', 'wait'],
+    ['the order of a list', 'order'],
+  ])('is refused where %s has an address that another plan gives one too', async (_, id) => {
+    const { exitCode, output } = await answers(IN_ENTRIES, {
+      [`${PLANS}/other-plan.ttl`]: otherPlan(id),
+    });
+
+    expect(exitCode).toBe(1);
+    expect(output).toContain(takenBy('other-plan.ttl', id, 'work-plan.ttl'));
+    expect(output).toContain(takenBy('work-plan.ttl', id, 'other-plan.ttl'));
+  });
+
+  it.each([
+    ['another plan', DELIVERY_PLAN],
+    ['a part of another plan', PART],
+  ])('is refused where an entry has the address of %s', async (_, id) => {
+    const { exitCode, output } = await answers(IN_ENTRIES.replace(':i1 a', `:${id} a`), {
+      [`${PLANS}/delivery-plan.md`]: deliveryPlanText.replace(
+        'title: The terms',
+        `title: The terms\ncriteria:\n  - id: ${PART}\n    text: It ends`,
+      ),
+    });
+
+    expect(exitCode).toBe(1);
+    expect(output).toContain(takenBy('delivery-plan.md', id, 'work-plan.ttl'));
+    expect(output).toContain(takenBy('work-plan.ttl', id, 'delivery-plan.md'));
   });
 
   it('is refused by its file where a field stands both whole and in entries', async () => {

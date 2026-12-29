@@ -135,6 +135,13 @@ const addressInNoPlan = (address: string, graph: PlanningGraph): Place => ({
   inWords: inNoPlan(labelOf(address, graph) ?? lastPartOf(address)),
 });
 
+/** The place of a file as a whole, with the title of its plan. */
+function placeInFile(origin: PlanOrigin, graph: PlanningGraph): Place {
+  const place = fileOf(origin);
+  const title = titleOf(place, graph);
+  return { place, ...(title !== undefined && { title }) };
+}
+
 /**
  * The place of an address: the file of a plan or of a part of one, a class, or the
  * run as a whole. Any other address that the graph describes is
@@ -144,9 +151,7 @@ const addressInNoPlan = (address: string, graph: PlanningGraph): Place => ({
 function placeOfAddress({ value }: NamedNode, graph: PlanningGraph): Place | undefined {
   const origin = graph.origins.get(value);
   if (origin !== undefined) {
-    const place = fileOf(origin);
-    const title = titleOf(place, graph);
-    return { place, ...partOf(value, graph), ...(title !== undefined && { title }) };
+    return { ...placeInFile(origin, graph), ...partOf(value, graph) };
   }
   if (value === PLANNING || hasType(value, OWL_CLASS, graph)) {
     return { place: 'all plans' };
@@ -173,6 +178,11 @@ export function placesOf(subject: Subject, graph: PlanningGraph): readonly Place
   }
   if (subject.termType === 'NamedNode') {
     return [addressInNoPlan(subject.value, graph)];
+  }
+  // Nothing holds an entry or the order of a list, so one with no address is known by its file alone.
+  const origin = subject.termType === 'BlankNode' ? graph.origins.get(subject.value) : undefined;
+  if (origin !== undefined) {
+    return [placeInFile(origin, graph)];
   }
   const value = subject.termType === 'BlankNode' ? 'a part with no name' : subject.value;
   return [{ place: inNoPlan(value) }];

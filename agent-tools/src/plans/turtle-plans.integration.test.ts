@@ -360,6 +360,18 @@ describe('a plan in Turtle', () => {
     expect(output.join('\n')).toContain('not real, and passed over, 1 in docs/tries/');
   });
 
+  it('is named where it cannot be read, though its folder is left out, and the folder is not called empty', async () => {
+    const { exitCode, output, errors } = await run({
+      [LISTS]: listsWith('docs/tries/'),
+      '/alpha/docs/tries/a.ttl': `<${PLAN_BASE}a> a <${PLAN}WorkPlan>`,
+    });
+
+    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
+    expect(errors.join('\n').split('\n')).toStrictEqual([
+      expect.stringMatching(/^bad-turtle: .*\/docs\/tries\/a\.ttl: .*on line 1/u),
+    ]);
+  });
+
   it('is refused behind a symbolic link, as a page is', async () => {
     const { exitCode, errors } = await run({}, [], ['/alpha/docs/a.ttl']);
 

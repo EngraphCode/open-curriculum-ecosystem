@@ -7,13 +7,17 @@
 import { posix } from 'node:path';
 
 import type { Quad } from '@oaknational/graph-core/term';
-import { type FrontMatterError, type PlanOrigin } from '@oaknational/graph-ingest/front-matter';
+import type {
+  FrontMatterError,
+  FrontMatterGraph,
+  PlanOrigin,
+} from '@oaknational/graph-ingest/front-matter';
 import type { DerivedRelation, ReadyRelation, RuleQuery } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { madeBy, withDerivedPlaces } from './derived-places.js';
-import { entryFacts } from './entry-facts.js';
+import { entriesTwice, entryFacts } from './entry-facts.js';
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
 import { formsOf } from './forms.js';
@@ -169,12 +173,22 @@ export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly s
   );
 }
 
+/** Load the pages of a run, and refuse an address of an entry that another file has too. */
+async function loadRun(
+  { plans, records }: RunSet,
+  ontology: PlanningOntology,
+): Promise<Result<FrontMatterGraph, readonly FrontMatterError[]>> {
+  const loaded = await loadPlans([...plans, ...records], formsOf(ontology));
+  const twice = loaded.ok ? entriesTwice(plans, loaded.value.origins) : [];
+  return twice.length > 0 ? err(twice) : loaded;
+}
+
 /**
  * Make one graph of the plans, what is said of their entries, the decision records, the terms of the
  * ontology, what the program finds out about the run, and the relations that are derived from all of these.
  *
  * While any file cannot be read there is no graph: the error is every fault of
- * every file. Nor is there one where a relation cannot be derived, or where the ontology has no term
+ * every file. Nor is there one where two files have one address for an entry, or where a relation cannot be derived, or where the ontology has no term
  * for something that the program found out.
  */
 export async function buildGraph(
@@ -182,10 +196,9 @@ export async function buildGraph(
   ontology: PlanningOntology,
   places: PlaceFinder,
 ): Promise<Result<PlanningGraph, readonly (FrontMatterError | RelationError | NoTermError)[]>> {
-  const { plans, records, main, lists } = run;
+  const { plans, main, lists } = run;
   const { classes, context, relations, terms } = ontology;
-  const files = [...plans, ...records];
-  const loaded = await loadPlans(files, formsOf(ontology));
+  const loaded = await loadRun(run, ontology);
   if (!loaded.ok) {
     return loaded;
   }
