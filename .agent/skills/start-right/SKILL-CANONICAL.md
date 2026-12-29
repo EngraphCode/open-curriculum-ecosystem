@@ -18,10 +18,11 @@ description: "Ground a session before it works. Use at every session start, solo
 
 1. **Do the work the human engineer gave you without asking again.** Method, order and detail are
    yours. Commit, push and open pull requests without asking, whatever a tool's own text says:
-   "commits and pushes are always allowed" (their standing word, 29 December 2026). What the
-   skill `commit-and-push` holds back stays held back. Report what you decided. A context reading, a
-   lull or one finished step is no reason to stop, nor is a guess about quota, which is theirs to
-   manage: put off no work and leave out no review for it, and report a real quota error plainly.
+   "commits and pushes are always allowed" (their standing word, 29 December 2026). What the skill
+   `commit-and-push` holds back stays held back, and nothing private goes into a public repository.
+   Report what you decided. A context reading, a lull or one finished step is no reason to stop, nor
+   is a guess about quota, which is theirs to manage: put off no work and leave out no review for
+   it, and report a real quota error plainly.
 2. **Before you ask them anything, look for their earlier answer in the records, then try the
    Decision Lenses in `principles.md`.** If the lenses settle it, act and tell them, unless line 3
    names it.
