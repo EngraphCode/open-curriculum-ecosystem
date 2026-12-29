@@ -114,9 +114,11 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
    - `join` is the mark of this join, and `files` the number of files. The next steps need both.
    - A scan here is one section looked through for one kind, so an agent with the eight usual kinds makes eight of them.
    - `notScanned` names each section and kind that no scan came back for, or none that opened the section. Each
-     scanner copies the first words of its section, and the join looks for them there. A scan without them adds
-     nothing. Start the scan again with that list as `only`, then join again with every journal. The eight usual
-     kinds are always expected, and `question` and `wish` only where some scan in the journals came back for them.
+     scanner is asked to copy the first ten words of its section, and the join looks for them there, small slips
+     allowed. Some copy more, and some put a heading first: of a longer copy it is enough that the first ten
+     words, the first thirty or all of them are there. A scan without them adds nothing. Start the scan again
+     with that list as `only`, then join again with every journal. The eight usual kinds are always expected,
+     and `question` and `wish` only where some scan in the journals came back for them.
    - `notLookedFor` names each kind that no scan of this run came back for. After the usual scan alone it holds
      `question` and `wish`, and that is no fault. If you did start a scan for a kind that it names, first see
      that you gave `join` the journal of that scan. If you did, no look for that kind came back: start it again, and

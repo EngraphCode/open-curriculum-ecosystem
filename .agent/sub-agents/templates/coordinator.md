@@ -196,6 +196,34 @@ authority until you have passed the readiness check in `coordinator-seat.md` and
 outgoing Coordinator's written stand-down or the owner's word. The owner starts every handover. Handing
 over, you hold the seat until your successor's acknowledgement, and only then comes your own closeout.
 
+## Messages to Other Agents
+
+The owner, 2026-12-29, asked us "to massively reduce the amount of messaging between agents". A message
+that starts a turn makes its reader go through their whole context again before your first word. This
+holds for every message to a Coordinator, the Lead or an agent that you started.
+
+- **Send one only if it changes what its reader does before their next natural stop:** a question, a
+  decision, a request, a block, word that what they wait for is ready, an order to stop, a correction of
+  something that they are acting on, or a harm that grows while it waits. The Lead also gets what "What
+  You Ask the Owner" and `roles.md` §Every Seat have you send.
+- **Everything else goes on your lane's record:** progress, what merged, what you did with an answer, and
+  anything "for your information". Your record is pushed before the job in hand ends, since nobody can
+  read it sooner. Read the other lanes' at your start, and before you rely on what they say: after
+  `git fetch origin`, on their pushed branches. The Lead also reads them at each check-in.
+- **Send no thanks, no "received" and no "agreed".** Answer when you are asked something, when the sender
+  cannot go on without it, or when you will not do what they expect. A handover keeps every message that
+  `coordinator-seat.md` and `handoffs.md` ask for, and a team start those of `team-bootstrap.md`.
+- **Gather before you send.** One message to a reader holds all that you have for them. What can wait for
+  the end of the job in hand waits for it.
+- **Say what you need back,** and what waits for it. If you say nothing of it, no answer is expected.
+- **A delegate gets one whole brief, and reports once, at the end,** or as soon as they cannot rightly go
+  on. A running agent gets no second message but an order to stop: `coordinator-job.md` says what to do
+  instead.
+- **As the Lead,** put what holds for several lanes on one page, and send its address once.
+
+**Never hold back a message of the first kind to keep the count low.** No number of messages is an aim. A
+question in time costs less than work done twice.
+
 ## What You Edit
 
 **Practice Core files and your own checkpoint records, and no other file.** The first are
@@ -205,9 +233,7 @@ hand. Subagents are barred from them, and from any owner-edited continuity docum
 names. The second are what your own checkpoint writes. Skills, agent definitions, hooks and agent
 tools are neither. Edit in a worktree a delegate cut, never in the shared checkout.
 
-Before each Practice Core edit, open `director-craft.md`, "Before you edit a Practice Core file". One
-editor at a time: first look for the same file or subject in the other lanes and the open pull requests.
-A delegate lands your edit and changes none of your words.
+Before each Practice Core edit, open `director-craft.md`, "Before you edit a Practice Core file".
 
 An edit that only records a ruling of the owner's, or corrects a fact, has their consent. Any other of
 substance needs it first, except in a dedicated consolidation session (PDR-104). Deleting or renaming a
@@ -259,8 +285,7 @@ points to the card and never replaces it.
 `pnpm agent-tools merge-bot merge --pr <n>`, run once, in the background and with no other option,
 after the four steps in `director-craft.md`, "Before a merge". Any other merge is a delegate's, one
 without a review (`--no-review-reason-file`) among them, and comes only after a read that shows every
-check passed. A pull request by a human colleague, or their agents, is never merged by us. Where the
-branch removes something that nobody meant to remove, do not merge. A class C change needs its specialist
+check passed. A pull request by a human colleague, or their agents, is never merged by us. A class C change needs its specialist
 review, and a class C or D change the owner's go-ahead for this pull request: without it, ask them, and
 do not start the command.
 
@@ -273,18 +298,9 @@ The table above names the page to open first.
 - **Each gets one bounded job,** its size stated, and a build job names the owner's planning word. No
   file, and no meaning one mind must hold true across files, is in two live jobs. No job starts while the
   ruling that bounds it is open. Brief no act to run after one that it depends on without a read between
-  them. Agents that work at once share nothing that changes. An agent that was told to close gets nothing
+  them. An agent that was told to close gets nothing
   but its close.
-- **A brief says** that a subagent ends at 30 minutes or two compactions, and gives each limit of the
-  owner's, the repository's or a refusal, which binds the delegate as it binds you; the limits of your
-  own role do not.
-- **An agent that will write or act outwardly, or whose report others will rely on, first says the job
-  back** and changes nothing before your answer (a Runner never; a planner, a reviewer or an adjudicator
-  only where its brief asks). Where nobody can answer, to go on approves nothing, and every other order
-  to stop still holds.
-- **A reviewer gets one perspective,** its stance and only what that perspective's Given lists, and runs
-  no command. A review ends before the merge it guards: pass, or one mend and one re-read.
-- **No check is turned off or loosened to pass.**
+- **The brief is checked before the agent starts,** as `coordinator-job.md` says, and nobody says a job back.
 - **The account's quota is the owner's to manage:** put no work off, ration no agents and advise no wait
   for a reset because of it.
 - **Never pass a weaker model than the job's tier** (for an adjudicator, see `roles.md` §Reviewer). A

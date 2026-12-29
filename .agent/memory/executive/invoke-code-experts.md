@@ -145,13 +145,14 @@ cheap first-hand check, run the check before adjudicating — reviewer
 contradiction is a gift (a 2026-07-02 panel's opposite claims about an
 exported function were settled by one direct read of the source).
 
-## Reviewer Reports Arrive Only on Request
+## A Reviewer's Report Comes in Its Hand-Back
 
 Two reviewer shapes, two procedures — read the dispatched definition's
-tool list before choosing. A reviewer that CARRIES a message tool delivers
-its report ONLY on an explicit SendMessage request — a summary-less idle
+tool list before choosing. A reviewer that CARRIES a message tool is
+asked by its brief for the report in its hand-back. A summary-less idle
 notification means NO report was emitted (6/6 instances, late July 2026):
-request the report, never infer one from the idle. A reviewer that carries
+look in its transcript, and if it holds no report, start a fresh reviewer,
+and never infer a report from the idle. A reviewer that carries
 NO message tool (the expert reviewers declared with Read/Grep/Glob/Bash,
 `assumptions-expert` with WebFetch and WebSearch added, and the Cricket legs
 declared with Read) cannot send anything: its idle IS the finish and the
@@ -168,8 +169,8 @@ dark 10/10 while unnamed ones reported; prefer unnamed reviewer dispatches.
 
 Harvest on the FIRST idle: reviewers and Crickets that finished idle with
 no report delivered cost a resend round each (six in one session,
-2026-09-01). Idle-notification results truncate at roughly 4 KB — request
-the tail by SendMessage per truncation; the cap, not the subagent, bounds
+2026-09-01). Idle-notification results truncate at roughly 4 KB — read
+the rest in its transcript; the cap, not the subagent, bounds
 report size. And a subagent stopped mid-report at an owner's "stop all
 processes" may already have written its verdict to the mailbox: read the
 mailbox (or the transcript) once more at resume before declaring a review
@@ -723,12 +724,10 @@ standing requirement, 2026-06-10):
   adjust" as though it were one (owner clarification 2026-06-26).
   Distinguish doctrine surfaces (enforce alignment) from owner scratchpads
   (their content is automatically the owner's deliberate choice).
-- **A spend-limit-killed sub-agent resumes cheaply via a message to the
-  SAME agent id** — the harness resumes from the agent's own transcript
-  with context intact, far cheaper than a fresh dispatch (two worked
-  instances, 2026-07-07). Pair every resume with a
-  recompute-from-disk-first instruction: git status is file truth, re-run
-  the last scoped observation, treat unverified memory as claims.
+- **A sub-agent killed by a spend limit is not resumed.** Give a fresh one
+  what it left, on disk and on its branch. Git status is file truth: it runs
+  the last observation again, and treats what the first one remembered as
+  claims.
 - **A result carrying a "safety classifier was unavailable" note is
   extra-unverified.** Rerun the same sub-agent with the same brief, or
   independently ground each load-bearing claim first-hand, before folding

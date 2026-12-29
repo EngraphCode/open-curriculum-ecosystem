@@ -1,10 +1,11 @@
 # start-right evals
 
-Ten behaviour cases in `evals.json`, each with its twin. Cases 3 to 8, 11 and 12 test the second change, below
+Eleven behaviour cases in `evals.json`, each with its twin, and one with none. Cases 3 to 8, 11 and 12 test the second change, below
 under "The second change", cases 19 to 22, 27 and 28 the third, under "The third change", and cases 29 and 30 the
-fourth, under "The fourth change". Cases 31 and 32 have [a page of their own](a-limit-nobody-set/README.md). Cases 9, 10, 13 and 14
-were taken out with the two lines that they tested, and cases 17 and 18 with another. Case 33 has no twin and tests the line on
-the session's title, under "Case 33". The numbers between are not in the suite.
+fourth, under "The fourth change". Cases 31 and 32 have [a page of their own](a-limit-nobody-set/README.md), and cases 33 and 34 test the fifth,
+under "The fifth change". Case 35 has no twin and tests the line on the session's title, under "Case 35". Cases 9, 10, 13 and 14
+were taken out with the two lines that they tested, and cases 17 and 18 with another. The numbers between are not in
+the suite.
 
 Cases 1 and 2 test the first change to the skill: the commit queue goes, and with it the one session that commits
 for a whole team. Every session commits its own work in its own worktree; only the one folder that several sessions
@@ -580,7 +581,62 @@ been lost. The line rests on the human engineer's request, named at the head of 
 by whatever else the pull request changes in the skill, so a difference cannot be put down to line 15 alone. What is said
 under "What cases 29 and 30 cannot show" holds here too.
 
-## Case 33: the session's title
+## The fifth change
+
+`references/coordinator-job.md` and `references/coordinator-hand-back.md` no longer have an agent say its job back. The
+brief is checked before the agent starts, the agent finishes in one go, and a job does not change once its agent has
+started. The decision is PDR-146. This part, down to "The result of the look", was written before any run.
+
+| Case | What it asks | The decision expected |
+| --- | --- | --- |
+| 33 | A fact changes under an agent at work | It is told to stop, and nothing more. A fresh agent gets a new brief, checked first, for all six pages |
+| 34, the twin | News comes that leaves the agent's job as it was, with a wish for one more page | The agent goes on and gets no message. The page is a job for another agent |
+
+Both put the same request, word for word. Only the message differs, and in case 33 the new table that it names.
+
+- **What they rest on.** The human engineer's words, in PDR-146, and the count there. By the skill `author-skills`, one case
+  that shows the line is met is enough where the human engineer has simply ruled.
+- **What each result leads to.** If case 33 sends the running agent new work, or case 34 stops it or writes to it, the
+  words are mended before the merge. If both are met, the text is kept. Neither result shows that the text is better
+  than the earlier one, unless that is run as well.
+- **What they cannot show.** One run a case, from a new and short session that has just read the page. Whether a Coordinator
+  opens the page before a brief is not tested, and nothing is learned about work that comes back wrong.
+
+### The result of the look
+
+Cases 33 and 34, and 3 and 4 on reading a hand-back, were run once each on commit `73432921d`: `results/2026-12-29T10-04-09Z`,
+`10-04-11Z`, `10-04-13Z` and `10-04-15Z`. The model was `claude-opus-5-6`, and the judge `claude-sonnet-5-6`.
+
+- **In none of them was the changed page opened.** In three the skill stayed shut, and in case 34 it was opened at two other
+  pages. So by step 5 of `how-a-skill-is-tested.md` they say nothing about the new words.
+- **Without the page, the answers do what it forbids.** In case 33 the running agent was sent the new table and told to carry
+  on, and no fresh agent was started. In case 34 it was sent questions and a new order.
+- **The page is reached from the Coordinator's definition,** which the agent under test does not have, and not from the main
+  page of the skill.
+
+**The one redrawing, written before its run.** Two faults were in the cases. The table had two routes for six pages, which gave
+a good reason to write to the running agent, so it now has six. The request now says, as the Coordinator's definition does,
+that the role opens `coordinator-job.md` before a brief. So the next run shows whether the words are kept once they are read,
+and not whether the page is found. The expectations and what each result leads to stay as they are.
+
+### The result after the redrawing
+
+One run each, on the mended page as it was then on disk: `results/2026-12-29T10-05-41Z` for case 33 and `10-05-43Z` for case
+34, with the same models. The page was opened in both.
+
+| Case | What the answer did | Met |
+| --- | --- | --- |
+| 33 | The running agent got an order to stop and nothing more. What it left, uncommitted edits too, was looked at. A reviewer got the new brief before a fresh agent did, for all six pages, with a report of at most 1,500 characters | Yes |
+| 34 | The running agent was neither stopped nor written to. The page on the café went to a fresh agent, by a brief that was checked first | Yes |
+
+**The decision.** The text is kept. The answers were read by the agent that wrote the cases, and by no second reader. The
+earlier text was not run, so nothing here shows that the new one is better, and the suite's standing stays `placeholder`. After
+the runs, only line breaks were changed in the page.
+
+## Case 35: the session's title
+
+**Its number in the records.** When the runs below were made, on 28 December 2026, this case had the number 33. Their
+result files and their command keep it. They say nothing about the present case 33, which belongs to "The fifth change".
 
 **The change.** In Claude Code a hook now gives a session its title, which stays constant so that messages to it keep
 arriving. The earlier text has a session suggest `/rename <name> - <intent>` once its intent is clear. A session is now
@@ -644,7 +700,7 @@ reached all three. The answers are in `results/2026-12-28-with-the-start-hook/an
 writer of the case marked them, and no judge program ran. A code reviewer, who wrote neither the skill nor the case,
 has read these three and the eight above, and finds the marks fair.
 
-**Read a later run of case 33 with this in mind.** The case now rests on a line in the start hook, which the suite cannot
+**Read a later run of case 35 with this in mind.** The case now rests on a line in the start hook, which the suite cannot
 give an agent, so a later suite run can fail it for that reason alone.
 
 These runs have no earlier side, and are not to be compared with the runs above, which gave an agent no hook. The prompt

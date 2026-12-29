@@ -16,7 +16,7 @@
       },
       {
         "in": "example/strategic-plans/more.md",
-        "from": "    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n",
+        "from": "    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
         "to": ""
       },
       {
@@ -41,7 +41,7 @@
       },
       {
         "write": "other/planning-vision.md",
-        "text": "---\nid: {new4}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new5}\nagreed:\n  - id: {new6}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+        "text": "---\nid: {new4}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new5}\nagreed:\n  - id: {new6}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
       },
       {
         "listOf": "other",

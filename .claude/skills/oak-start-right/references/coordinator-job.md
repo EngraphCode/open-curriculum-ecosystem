@@ -5,9 +5,8 @@ your first brief. It holds for any session that starts an agent.
 
 ## Who gets it
 
-First check the live claims and the open pull requests. Read an agent's state just before you send them
-more work, and send none to one that was told to close or whose context is high, but to a fresh one:
-starting such a session again does not refresh it.
+First check the live claims and the open pull requests. Each job goes to a fresh agent, and never to one
+that is at work or has finished.
 
 - `implementer`: volume work, such as long reading, mending files and records not yours, commits,
   pushes, pull requests and gates.
@@ -24,7 +23,7 @@ for a review, `light` for a mechanical check, `medium` for judgement inside a gi
 unavailable, try once more, then take the next more capable one the owner allows, at lower effort (for
 an adjudicator, see `roles.md` §Reviewer). With none, the job waits, and you say so.
 
-## The brief, and the say-back
+## The brief
 
 **The brief is most of what your colleague will know,** so write it for somebody capable who was not
 there. Before new work, read the work-in-progress count (`pr-lifecycle` phase 7).
@@ -44,24 +43,49 @@ there. Before new work, read the work-in-progress count (`pr-lifecycle` phase 7)
   direction.
 - **For a change of content,** name the main source and use an exact verb (copy word for word, edit in
   place, rewrite).
-- **A small errand that only reads needs no more.** Look it up yourself, or give it to an agent whose
-  definition asks for no say-back. Any other brief adds who gains and what they can then do; the files,
-  worktree and repository, named from the owner's words; what is checked in each file before a commit;
-  the progress log; and the point at which the agent asks whether the work still serves its purpose,
-  which is a step back and never a stop.
+- **A small errand that only reads needs no more.** Look it up yourself, or give it to an agent. Any
+  other brief adds who gains and what they can then do; the files, worktree and repository,
+  named from the owner's words; what is checked in each file before a commit; the progress log; and the
+  point at which the agent asks whether the work still serves its purpose, which is a step back and never
+  a stop.
 - **Mark each fact the job rests on** as checked now, from a fixture, or inferred, and call no contested
   point settled. Say: if something named here is missing, or the job or a limit proves wrong, stop and
   report, and make nothing like it; if only a fact is wrong, go on by the true one and say so.
 
-**The say-back is where a misunderstanding is cheapest to put right.** An Implementer, a builder, and
-any other agent that will write or act outwardly or whose report others will rely on, says the job back
-first and changes nothing: open the brief with that. A Runner says nothing back; a planner, a reviewer
-or an adjudicator only where its brief asks. Have a `reviewer` check the say-back from the `goal`
-perspective, given it and the owner's words, not your brief. Your answer, with the verdict, starts the
-work. Where nobody will be able to answer, the brief tells the agent to go on without waiting, that this
-approves nothing and that every other order to stop still holds, and you start the reviews it is then
-owed (`nobody-can-answer.md` and `sweeps-when-unreviewed.md` in
-`.agent/sub-agents/components/behaviours/`).
+**An agent finishes in one go.** Nobody says a job back first. A misunderstanding is put right in the
+brief instead, before the agent starts: for work that writes, acts outwardly or will be relied on, have
+a `reviewer` check the brief from the `goal` perspective, given the brief and the owner's words. Then
+write in the brief who checked it. A small job that only reads needs no such check, and its brief says so.
+A brief that nobody could check says that, and you start the two sweeps that the work then owes, before
+any push (`sweeps-when-unreviewed.md` in `.agent/sub-agents/components/behaviours/`).
+
+A brief that ends in one go has:
+
+- **its inputs finished:** start nobody on a page that you are still changing;
+- **conditions in place of "wait for my word":** "push when the checks named here pass", and never a step
+  held back for you;
+- **a closed set of results,** "cannot tell" among them, and what to do in doubt;
+- **the permitted way past each guard that you know they will meet;**
+- **the form of the report, its largest size in characters, and what to leave out.** A planner, a
+  builder or an explorer may also write the whole to a file, with appendices, and report the result and
+  the path. No limit holds back a risk, a refusal or a fault in the brief.
+
+**If they could not finish,** write in a line or two what the brief lacked, mend the brief, or the
+template that it came from, and give it to a fresh agent, naming the branch, the worktree and what the
+first one left there, uncommitted work too. If that one cannot finish either, step back: the job has the
+wrong shape.
+
+**A job does not change once its agent has started.** Send them nothing but an order to stop. Where different
+work is needed, stop them, see that they have stopped and what they left, on their branch and uncommitted
+in their worktree, and start a fresh agent with a new brief that names both. More work, a mend that a
+review asks for and a changed fact are new jobs too, and no failure. A job ends before a wait for GitHub's
+checks, a person or another agent, and what comes after the wait is the next job. So whatever the next
+agent needs stands in a file or on the branch, and not only in the last one's report.
+
+**Before a large job, send a scout,** where it rests on something that nobody has checked. A scout only
+reads: it gets the few assumptions whose failure would change the job, and answers each with "holds", "does not
+hold" or "cannot tell", and the place that shows it. Mend the brief by that before the work starts. A small job, or
+one whose assumptions you have checked yourself, needs none.
 
 ## The checks it owes
 

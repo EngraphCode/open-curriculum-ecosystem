@@ -97,24 +97,40 @@ async function treeWithTemplates(): Promise<Tree> {
   return { ...ontology, ...written };
 }
 
-/** The tree with the template of a note, of eighteen lines, changed. */
+/** The template of a note, as the command makes it. */
+const noteOf = (tree: Tree): string => tree[`/repo/${NOTE}`] ?? '';
+
+/** The tree with the template of a note changed. */
 async function withNote(change: (text: string) => string): Promise<Tree> {
   const tree = await treeWithTemplates();
-  return { ...tree, [`/repo/${NOTE}`]: change(tree[`/repo/${NOTE}`] ?? '') };
+  return { ...tree, [`/repo/${NOTE}`]: change(noteOf(tree)) };
 }
+
+/** The number of the line that says what a title is, counted from 1. */
+const lineOfName = (text: string): number => text.split('\n').indexOf('# Its name.') + 1;
+/** The number of the last line, counted from 1. */
+const lastLine = (text: string): number => text.trimEnd().split('\n').length;
 
 describe('the comparison of the templates with the ontology', () => {
   const CHANGES = [
     {
       what: 'one letter changed',
-      line: 9,
-      change: (text: string) => text.replace('name', 'nane'),
+      line: lineOfName,
+      change: (text: string) => text.replace('Its name', 'Its nane'),
     },
-    { what: 'one line more at the end', line: 20, change: (text: string) => `${text}More.\n` },
-    { what: 'no end to its last line', line: 19, change: (text: string) => text.trimEnd() },
+    {
+      what: 'one line more at the end',
+      line: (text: string) => lastLine(text) + 1,
+      change: (text: string) => `${text}More.\n`,
+    },
+    {
+      what: 'no end to its last line',
+      line: lastLine,
+      change: (text: string) => text.trimEnd(),
+    },
     {
       what: 'its last line gone',
-      line: 19,
+      line: lastLine,
       change: (text: string) => text.replace(/-->\n$/u, ''),
     },
   ];
@@ -122,11 +138,12 @@ describe('the comparison of the templates with the ontology', () => {
   it.each(CHANGES)(
     'refuses a template with $what, and names the line',
     async ({ line, change }) => {
+      const at = line(noteOf(await treeWithTemplates()));
       const { exitCode, errors, written } = await run(await withNote(change), []);
 
       expect(exitCode).toBe(1);
       expect(errors).toStrictEqual([
-        expect.stringContaining(`\`${NOTE}\` differs from the ontology from line ${line}.`),
+        expect.stringContaining(`\`${NOTE}\` differs from the ontology from line ${at}.`),
       ]);
       expect(written).toStrictEqual({});
     },
@@ -145,11 +162,12 @@ describe('the comparison of the templates with the ontology', () => {
 
   it('names each of two templates that are wrong', async () => {
     const tree = await withNote((text) => `${text}\n`);
+    const at = lastLine(noteOf(await treeWithTemplates())) + 1;
     const { errors } = await run({ ...tree, [`/repo/${GARDEN}`]: 'Mine.' }, []);
 
     expect(errors).toStrictEqual([
       expect.stringContaining(`\`${GARDEN}\` differs from the ontology from line 1.`),
-      expect.stringContaining(`\`${NOTE}\` differs from the ontology from line 20.`),
+      expect.stringContaining(`\`${NOTE}\` differs from the ontology from line ${at}.`),
     ]);
   });
 
@@ -193,6 +211,7 @@ describe('the making of the templates', () => {
       ...(await treeWithTemplates()),
       [TERMS]: termsWith().replace('Its name.', 'What it is called.'),
     };
+    const at = lineOfName(noteOf(changed));
     const before = await run(changed, []);
     const { written } = await run(changed, [], '--fix');
     const after = await run({ ...changed, ...written }, []);
@@ -200,8 +219,8 @@ describe('the making of the templates', () => {
     expect(before).toMatchObject({
       exitCode: 1,
       errors: [
-        expect.stringContaining(`\`${GARDEN}\` differs from the ontology from line 9.`),
-        expect.stringContaining(`\`${NOTE}\` differs from the ontology from line 9.`),
+        expect.stringContaining(`\`${GARDEN}\` differs from the ontology from line ${at}.`),
+        expect.stringContaining(`\`${NOTE}\` differs from the ontology from line ${at}.`),
       ],
     });
     expect(after.exitCode).toBe(0);

@@ -4,7 +4,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you end a wo
 
 ## Before the end
 
-A Reviewer who did none of the work reads each criterion, with its proof run as it is written. That stands on the pull request, and not in the plan. If one is not met, the plan is not `done`, and there are three ways on:
+A Reviewer who did none of the work reads each criterion, with its proof run as it is written. Where they did not make the plan either, they [hold it and its result against the owner's own words](running-a-plan.md#the-owners-own-words) in the same reading, so that one reading serves both. Where they did make it, somebody who did not holds it against those words. All of this stands on the pull request, and not in the plan. If a criterion is not met, the plan is not `done`, and there are three ways on:
 
 - **Meet it.** The work stays open until every criterion is met, unless it is stopped.
 - **Have the criterion or its proof taken out or loosened,** by new wording too. That needs a Reviewer who neither planned nor built the work, who has assessed it critically and found that it was not appropriate. The owner is then told. Where the owner approved the criterion, the owner decides. It is merged first, with the plan as it was, and the plan ends in a later change: the command refuses a plan that ends with other criteria or proofs than those on main.

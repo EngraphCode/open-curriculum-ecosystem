@@ -6,7 +6,7 @@
       },
       {
         "write": "another/planning-vision.md",
-        "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+        "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
       },
       {
         "listOf": "example",
@@ -26,7 +26,7 @@
     "the strategic plan is agreed again": [
       {
         "in": "example/strategic-plans/first-loans.md",
-        "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n",
+        "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
         "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
       }
     ],
@@ -63,7 +63,7 @@
     "the garden tools have a strategic plan, with new work that is live": [
       {
         "write": "example/strategic-plans/garden.md",
-        "text": "---\nid: d0000004-0000-7000-8000-000000000009\nversion: 01a2b014-6a93-741c-8d69-0302b00dadf5\ntype: StrategicPlan\ntitle: Garden tools\nstate: active\nplace: 2\nappetite: 3\nserves:\n  - id: d0000004-0000-7000-8000-00000000000a\n    plan: {init}\ncriteria:\n  - id: d0000004-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d0000004-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d0000004-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d0000004-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d0000004-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n---\n\n# Garden tools\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- A household with no drill can hang a shelf.\n"
+        "text": "---\nid: d0000004-0000-7000-8000-000000000009\nversion: 01a2b014-6a93-741c-8d69-0302b00dadf5\ntype: StrategicPlan\ntitle: Garden tools\nstate: active\nplace: 2\nappetite: 3\nserves:\n  - id: d0000004-0000-7000-8000-00000000000a\n    plan: {init}\ncriteria:\n  - id: d0000004-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d0000004-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d0000004-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d0000004-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d0000004-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n---\n\n# Garden tools\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
       },
       {
         "agree": "example/strategic-plans/garden.md"
@@ -80,7 +80,7 @@
     "the kitchen tools have a strategic plan, with new work that is live": [
       {
         "write": "example/strategic-plans/kitchen.md",
-        "text": "---\nid: d0000005-0000-7000-8000-000000000009\nversion: 01a2b014-6a93-741c-8d69-0302b00dadf5\ntype: StrategicPlan\ntitle: Kitchen tools\nstate: active\nplace: 3\nappetite: 3\nserves:\n  - id: d0000005-0000-7000-8000-00000000000a\n    plan: {init}\ncriteria:\n  - id: d0000005-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d0000005-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d0000005-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d0000005-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d0000005-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n---\n\n# Kitchen tools\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- A household with no drill can hang a shelf.\n"
+        "text": "---\nid: d0000005-0000-7000-8000-000000000009\nversion: 01a2b014-6a93-741c-8d69-0302b00dadf5\ntype: StrategicPlan\ntitle: Kitchen tools\nstate: active\nplace: 3\nappetite: 3\nserves:\n  - id: d0000005-0000-7000-8000-00000000000a\n    plan: {init}\ncriteria:\n  - id: d0000005-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d0000005-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d0000005-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d0000005-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d0000005-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n---\n\n# Kitchen tools\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
       },
       {
         "agree": "example/strategic-plans/kitchen.md"
@@ -1491,9 +1491,6 @@
               "move": "example/delivery-plans/more-3.md",
               "to": "another/delivery-plans/more-3.md"
             }
-          ],
-          "also": [
-            "cap-active-strategic-plans at all plans"
           ]
         }
       ],
@@ -1792,6 +1789,26 @@
             },
             {
               "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-3.md",
+              "title": "More loans 3"
+            },
+            {
+              "in": "example/strategic-plans/more-3.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: active\nplace: 3"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-4.md",
+              "title": "More loans 4"
+            },
+            {
+              "in": "example/strategic-plans/more-4.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: active\nplace: 4"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
               "to": "example/strategic-plans/more-9.md",
               "title": "More loans 9"
             },
@@ -1954,6 +1971,26 @@
           },
           {
             "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more-3.md",
+            "title": "More loans 3"
+          },
+          {
+            "in": "example/strategic-plans/more-3.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: active\nplace: 3"
+          },
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more-4.md",
+            "title": "More loans 4"
+          },
+          {
+            "in": "example/strategic-plans/more-4.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: active\nplace: 4"
+          },
+          {
+            "copy": "example/strategic-plans/first-loans.md",
             "to": "example/strategic-plans/more-9.md",
             "title": "More loans 9"
           },
@@ -1961,6 +1998,13 @@
             "in": "example/strategic-plans/more-9.md",
             "from": "state: active\nplace: 1",
             "to": "state: sketch\nplace: 9"
+          },
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "move": "example/strategic-plans/more-9.md",
+            "to": "another/strategic-plans/more-9.md"
           }
         ]
       ]

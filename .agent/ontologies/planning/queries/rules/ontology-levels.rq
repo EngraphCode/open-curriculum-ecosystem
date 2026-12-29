@@ -1,4 +1,4 @@
-# Reads the limits and the path that the ontology gives each level.
+# Reads the limits, the path and the line on the five that the ontology gives each level.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
@@ -8,7 +8,7 @@ WHERE {
   {
     SELECT ?subject ?says (COUNT(DISTINCT ?value) AS ?values)
     WHERE {
-      VALUES ?says { plan:maxLines plan:maxCharacters plan:maxFrontMatter plan:filePattern }
+      VALUES ?says { plan:maxLines plan:maxCharacters plan:maxFrontMatter plan:filePattern plan:ownAnswers }
       ?subject rdfs:subClassOf plan:Plan .
       OPTIONAL { ?subject ?says ?value }
     }
@@ -16,5 +16,5 @@ WHERE {
   }
   FILTER(?values != 1)
   BIND(sh:Violation AS ?severity)
-  BIND("Each level has one `plan:maxLines`, one `plan:maxCharacters`, one `plan:maxFrontMatter` and one `plan:filePattern`. The ontology is at fault, and no plan." AS ?message)
+  BIND("Each level has one `plan:maxLines`, one `plan:maxCharacters`, one `plan:maxFrontMatter`, one `plan:filePattern` and one `plan:ownAnswers`. The ontology is at fault, and no plan." AS ?message)
 }

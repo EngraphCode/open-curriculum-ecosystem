@@ -32,6 +32,10 @@ const IDENTITY = join(CHECKOUT, 'agent-tools/dist/src/bin/agent-identity.js');
 const ADAPTER = 'agent-tools/dist/src/claude/statusline-identity.js';
 const SESSION = 'c32a7d1d-a40b-4864-b4cd-bc4332a3e362';
 const LONG_AGO = new Date('2020-01-01T00:00:00Z');
+const CLI = join(CHECKOUT, 'agent-tools/dist/src/bin/agent-tools.js');
+const CLAIM_ID = '4d2f8a1c-9b3e-4c5d-8e7f-0a1b2c3d4e5f';
+/** No process that this check starts may take longer. */
+const TIME_LIMIT_MS = 30_000;
 
 const root = realpathSync(mkdtempSync(join(tmpdir(), 'statusline-smoke-')));
 const primary = join(root, 'primary');
@@ -39,7 +43,7 @@ const lane = join(root, 'lane');
 const env = { ...hermeticGitEnv(root), CLAUDE_CONFIG_DIR: join(root, 'claude') };
 
 function git(...args: readonly string[]): void {
-  execFileSync('git', [...args], { cwd: primary, env, stdio: 'pipe' });
+  execFileSync('git', [...args], { cwd: primary, env, stdio: 'pipe', timeout: TIME_LIMIT_MS });
 }
 
 function redraw(cwd: string, projectDir = CHECKOUT, more: Record<string, string> = {}) {
@@ -48,6 +52,7 @@ function redraw(cwd: string, projectDir = CHECKOUT, more: Record<string, string>
     env: { ...env, ...more, CLAUDE_PROJECT_DIR: projectDir },
     input: JSON.stringify({ session_id: SESSION, workspace: { current_dir: cwd } }),
     encoding: 'utf8',
+    timeout: TIME_LIMIT_MS,
   });
 }
 
@@ -63,7 +68,31 @@ function identityOf(more: Record<string, string> = {}): string {
   return execFileSync(process.execPath, args, {
     env: { ...env, ...more },
     encoding: 'utf8',
+    timeout: TIME_LIMIT_MS,
   }).trim();
+}
+
+/** The built `claims heartbeat --doing`, on a made-up claim of this session in the throwaway folder. */
+function sayDoing(words: string, more: Record<string, string> = {}): void {
+  // The write gate picks its schema by the file's name.
+  const claims = join(root, 'active-claims.json');
+  const agent = { agent_name: 'Smoke', platform: 'claude-code', model: 'none' };
+  const claim = {
+    claim_id: CLAIM_ID,
+    agent_id: { ...agent, session_id_prefix: SESSION.slice(0, 6) },
+    thread: 'smoke',
+    areas: [{ kind: 'files', patterns: ['tracked.txt'] }],
+    claimed_at: new Date().toISOString(),
+    intent: 'A made-up claim of the smoke check.',
+  };
+  writeFileSync(claims, JSON.stringify({ schema_version: '1.4.0', claims: [claim] }));
+  const args = ['collaboration-state', 'claims', 'heartbeat', '--active', claims];
+  execFileSync(process.execPath, [CLI, ...args, '--claim-id', CLAIM_ID, '--doing', words], {
+    cwd: root,
+    env: { ...env, ...more, PRACTICE_AGENT_SESSION_ID_CLAUDE: SESSION },
+    stdio: 'pipe',
+    timeout: TIME_LIMIT_MS,
+  });
 }
 
 /** A project folder whose built statusline is this program, or that has none. */
@@ -98,6 +127,14 @@ try {
   writeFileSync(saidAway, '');
   assert.ok(shown(primary).includes('\u{1F6B6}'), 'the statusline does not say away');
 
+  // The words that the built `claims heartbeat --doing` writes, the built statusline shows.
+  // Once with HOME alone, and once with a state home that both processes are given.
+  sayDoing('smoking');
+  assert.match(shown(primary), /doing: smoking \(\d+m\)/u);
+  const stateHome = { XDG_STATE_HOME: join(root, 'state') };
+  sayDoing('smoking elsewhere', stateHome);
+  assert.match(shown(primary, stateHome), /doing: smoking elsewhere \(\d+m\)/u);
+
   // The file is as git knows it, and only its time has moved: a `git status`
   // that is free to write would write the new time to the index.
   const index = join(primary, '.git/index');
@@ -114,7 +151,11 @@ try {
   assert.match(inLane, /primary: trunk/u);
   assert.match(inLane, /lane.*side/u);
   git('checkout', '--detach');
-  const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: primary, env });
+  const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], {
+    cwd: primary,
+    env,
+    timeout: TIME_LIMIT_MS,
+  });
   assert.ok(shown(lane).includes(`primary: ${commit.toString().trim()}`));
 
   const unbuilt = redraw(primary, projectWith('unbuilt', undefined));

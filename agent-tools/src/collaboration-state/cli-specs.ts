@@ -1,7 +1,9 @@
 import { withResolvedActive } from './claim-active-path.js';
 import { withResolvedClosed } from './claim-closed-path.js';
 import { withResolvedNow } from './claim-now-default.js';
-import { archiveClaims, closeClaim, heartbeatClaim, openClaim } from './cli-claim-commands.js';
+import { diskDoingFs } from '../claude/statusline-doing.js';
+import { heartbeatCommand } from './claim-heartbeat.js';
+import { archiveClaims, closeClaim, openClaim } from './cli-claim-commands.js';
 import { adoptClaim, setHandoffClaim } from './cli-claim-handoff-commands.js';
 import { assertWatcherLive } from './cli-comms-assert-watcher-live.js';
 import {
@@ -70,6 +72,14 @@ import {
   identityPreflightHelp,
   tuiHelp,
 } from './cli-spec-help.js';
+import { updateActiveClaimsFile } from './state-io.js';
+
+const heartbeatClaim = heartbeatCommand({
+  updateClaims: updateActiveClaimsFile,
+  doingFs: diskDoingFs,
+  clock: () => new Date().toISOString(),
+});
+
 export const specs: Readonly<Record<string, CommandSpec>> = {
   'identity:preflight': commandSpec({
     help: identityPreflightHelp,
@@ -156,7 +166,7 @@ export const specs: Readonly<Record<string, CommandSpec>> = {
   }),
   'claims:heartbeat': commandSpec({
     help: claimsHeartbeatHelp,
-    options: ['active', 'claim-id', 'now', 'repo-root'],
+    options: ['active', 'claim-id', 'doing', 'now', 'repo-root'],
     handler: withResolvedActive(withResolvedNow(heartbeatClaim)),
   }),
   'claims:adopt': commandSpec({
