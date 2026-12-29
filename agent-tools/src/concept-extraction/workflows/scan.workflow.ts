@@ -18,6 +18,7 @@ import type {
   HarnessPhase,
 } from '../../corpus-analysis/workflows/harness-types.js';
 import { renderAllKinds, renderBrief } from '../briefs.js';
+import { WORDS_ASKED_FOR } from '../coverage.js';
 import { BRIEF_FORMS, chooseScans } from './accounting.js';
 import { AT_ONCE, choiceArg, countArg, listArg, powerArg, textArg } from './run-args.js';
 import { allKindsSchema, scanSchema } from './schemas.js';
@@ -44,7 +45,7 @@ const sectionPrompt = (path: string, answer: string): string => `
 
 Read this one file whole with the Read tool, and open nothing else: ${path}
 What stands above the line "=== TEXT ===" tells you where the section belongs. Use it to understand the text and for \`lead_in\`. Take findings only from below that line.
-In \`first_words\`, copy the first ten words that stand below that line, or all of them where there are fewer: they show that you read the text. If you could not open or read the file, write "not read" there and give no findings.
+In \`first_words\`, copy the first ${WORDS_ASKED_FOR} words that stand below that line, or all of them where there are fewer: they show that you read the text. If you could not open or read the file, write "not read" there and give no findings.
 ${answer}`;
 
 export async function main(): Promise<ScanTotals> {

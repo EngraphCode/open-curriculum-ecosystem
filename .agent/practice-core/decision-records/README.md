@@ -280,3 +280,4 @@ Practice-Core concept ↔ ADR map):
 | [PDR-143](PDR-143-the-practice-as-a-standalone-entity.md) | The Practice as a Standalone Entity — What Is Extracted, What Is Installed, and How It Keeps Learning | Accepted (ratified 2026-10-04; amended 2026-10-02, 2026-10-04) |
 | [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) | The Practice's Roles Are Defined in One Place | Accepted |
 | [PDR-145](PDR-145-schemas-and-ontologies-are-structured-data.md) | Schemas and Ontologies Are Structured Data | Accepted (amended 2026-12-21) |
+| [PDR-146](PDR-146-agents-finish-a-job-in-one-go.md) | Agents Finish a Job in One Go, From a Brief Checked First | Accepted |
