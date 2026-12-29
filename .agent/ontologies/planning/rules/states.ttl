@@ -1,8 +1,8 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix plan: <https://example.org/oce/planning#> .
+@prefix plan: <https://terms.example.org/planning#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix rule: <https://terms.example.org/planning-shapes#> .
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # The state of a plan beside the one that it had, and beside those of the plans above and below it.

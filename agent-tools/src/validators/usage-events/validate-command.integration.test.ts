@@ -113,7 +113,7 @@ describe('a fault', () => {
         [inOntology('roles.ttl')]:
           `${FILES[inOntology('roles.ttl')] ?? ''} usage:runner a usage:Role ; rdfs:label "runner" .`,
       },
-      '- https://example.org/oce/usage-events#runner is a value of a list, and has no word in the context',
+      '- https://terms.example.org/usage-events#runner is a value of a list, and has no word in the context',
     ],
     [
       'a role that the terms spell in another way',
@@ -123,7 +123,7 @@ describe('a fault', () => {
           '"Reviewer"',
         ),
       },
-      '- https://example.org/oce/usage-events#reviewer is "reviewer" in the context, and has another label or none',
+      '- https://terms.example.org/usage-events#reviewer is "reviewer" in the context, and has another label or none',
     ],
   ])('is %s', async (_, change, line) => {
     const result = await validate(change);

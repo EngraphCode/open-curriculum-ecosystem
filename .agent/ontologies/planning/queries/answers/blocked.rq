@@ -4,7 +4,7 @@
 #   its delivery plan. Of a delivery plan and its work plans, the delivery plan alone is named;
 # - `conflicts`: it, or its delivery plan, conflicts with another such work plan or with that one's delivery plan.
 #   One plan states a conflict, and it is read from both.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 

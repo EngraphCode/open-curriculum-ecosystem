@@ -1,7 +1,7 @@
 # Reads the identifier of each class, property, listed value, rule, shape, graph, theme and list of themes, and of each step, moment, beginning, agreement and staying that the ontology names, and compares it with all the others.
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sd: <http://www.w3.org/ns/sparql-service-description#>

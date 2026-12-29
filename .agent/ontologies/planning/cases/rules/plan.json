@@ -195,7 +195,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:Gain a owl:Class ;",
-              "to": "<https://example.org/oce/planning/{book}> plan:why \"Something more\" .\n\nplan:Gain a owl:Class ;"
+              "to": "<https://terms.example.org/planning/{book}> plan:why \"Something more\" .\n\nplan:Gain a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -837,7 +837,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:Gain a owl:Class ;",
-              "to": "<https://example.org/oce/planning/{book}> plan:impact \"Something more\" .\n\nplan:Gain a owl:Class ;"
+              "to": "<https://terms.example.org/planning/{book}> plan:impact \"Something more\" .\n\nplan:Gain a owl:Class ;"
             },
             {
               "stampOntology": true

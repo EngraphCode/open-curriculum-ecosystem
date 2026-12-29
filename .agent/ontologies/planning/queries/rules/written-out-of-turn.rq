@@ -1,6 +1,6 @@
 # Compares the state of each delivery plan with those of the plans before it in the order of their strategic plan.
 # One is written in full when none before it is still `named`, and begun when each before it has begun too: so the next one may be written while this one is at work.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message

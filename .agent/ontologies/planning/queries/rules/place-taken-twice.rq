@@ -1,6 +1,6 @@
 # Compares the place of each plan, stage, pull request and step with those of the others beside it, and the priority of
 # each initiative that has not ended with those of the other such initiatives, over every repository read.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>

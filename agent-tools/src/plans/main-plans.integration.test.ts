@@ -29,7 +29,7 @@ const listsWith = (notReal: readonly string[]): string =>
 
 /** A rule that is broken wherever the id that a plan had is known, and says which it was. */
 const TELLS_ID = `@prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix plan: <https://example.org/oce/planning#> .
+@prefix plan: <https://terms.example.org/planning#> .
 @prefix rule: <${RULE_BASE}> .
 rule:had-id a sh:NodeShape ; sh:targetClass plan:WorkPlan ; sh:property rule:had-this-id .
 rule:had-this-id a sh:PropertyShape ; sh:path plan:idBefore ;
@@ -298,7 +298,7 @@ describe('the id that a plan had on main', () => {
 });
 
 describe('the place of a plan on main', () => {
-  const MOVED = `PREFIX plan: <https://example.org/oce/planning#>
+  const MOVED = `PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT ?subject (sh:Violation AS ?severity) (CONCAT("it was at ", ?was) AS ?message) WHERE {
   ?subject plan:filePath ?is . GRAPH plan:onMain { ?subject plan:filePath ?was } FILTER(?is != ?was)

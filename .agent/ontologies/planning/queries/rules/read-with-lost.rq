@@ -1,5 +1,5 @@
 # Compares each list with the one that the main branch has, and looks, for each name that is gone, whether that repository was read and has no plan under way, now or on its main branch.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
@@ -22,7 +22,7 @@ WHERE {
     FILTER NOT EXISTS { ?state rdf:type/rdfs:subClassOf* plan:EndedState }
     BIND(CONCAT("this plan there is under way, now or on the main branch of `", ?other, "`: \"", ?title, "\" (", ?other, "/", ?file, "). The limits would no longer count it. Put the name back, and take it out when that plan has ended and its end is merged") AS ?why)
   }
-  BIND(<https://example.org/oce/planning> AS ?subject)
+  BIND(<https://terms.example.org/planning> AS ?subject)
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("`", ?repository, "/.agent/plans/repositories.json` no longer names `", ?other, "` in `read_with`, as the main branch does, and ", ?why, ".") AS ?message)
 }

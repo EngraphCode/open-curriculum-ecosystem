@@ -4,7 +4,7 @@
 # A text is refused when each of its words is on the list, so signs beside them change nothing. One other word lets it pass, and a number is one: "14 pending → 0 pending" is an answer.
 # Only a `Why` and an `Impact` may be the writer's own reading, so the message tells the writer of those two alone how to mark one.
 # It is a comparison of whole texts. A short answer passes, and whether an answer is a good one is for a person to judge.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>

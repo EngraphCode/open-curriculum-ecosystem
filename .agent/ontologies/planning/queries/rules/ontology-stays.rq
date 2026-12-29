@@ -1,6 +1,6 @@
 # Compares the lines that say from when a property stays with the properties that a plan, a criterion, a proof or an entry of `requests` can have, for each class that can have one.
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>

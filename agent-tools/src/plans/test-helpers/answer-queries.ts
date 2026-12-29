@@ -3,7 +3,7 @@
  * the columns of the ontology's own, and conditions that are no more than a test needs.
  */
 
-const PREFIX = 'PREFIX plan: <https://example.org/oce/planning#>';
+const PREFIX = 'PREFIX plan: <https://terms.example.org/planning#>';
 
 export const answerQueries: Readonly<Record<string, string>> = {
   'requests.rq': `${PREFIX}

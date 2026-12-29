@@ -39,7 +39,7 @@ describe('printCheck', () => {
   });
 
   it('names a thing of the ontology by its words, and not by its address', () => {
-    const place = 'in no plan (https://example.org/oce/theme/soil)';
+    const place = 'in no plan (https://terms.example.org/theme/soil)';
     const faults = [{ ...fault, place, inWords: 'in no plan (soil)' }];
 
     expect(printCheck({ rulesRan: true, faults })).toContain(

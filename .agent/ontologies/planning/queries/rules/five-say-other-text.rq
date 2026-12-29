@@ -1,7 +1,7 @@
 # Compares what a plan says beside the five with its why, its impact, and each part of an entry under `## Who gains`: the title, the paragraph under it, the text and the proofs of each criterion, and the text under `## The vision`, `## Outcome`, `## Intent` or `## Job`.
 # Only letters and digits count, and a capital is the same as a small letter. It is a comparison of whole texts, so two that share a fact pass.
 # The words "Our own reading:" that open a text are left out.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 

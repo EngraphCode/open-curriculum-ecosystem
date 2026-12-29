@@ -1,6 +1,6 @@
 # Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.
 # Where a delivery plan is in a ring, each of its work plans is too, so only the delivery plans are named.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message

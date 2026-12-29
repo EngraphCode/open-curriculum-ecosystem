@@ -6,11 +6,11 @@ import { describe, expect, it } from 'vitest';
 import { placesOf } from './places.js';
 import { OWL_CLASS, PLAN, PLANNING, RDF_FIRST, RDF_REST, RDF_TYPE } from './vocabulary.js';
 
-const one = namedNode('https://example.org/oce/planning/one');
-const two = namedNode('https://example.org/oce/planning/two');
-const criterion = namedNode('https://example.org/oce/planning/c1');
-const theme = namedNode('https://example.org/oce/theme/soil');
-const onlyCarried = namedNode('https://example.org/oce/theme/gone');
+const one = namedNode('https://terms.example.org/planning/one');
+const two = namedNode('https://terms.example.org/planning/two');
+const criterion = namedNode('https://terms.example.org/planning/c1');
+const theme = namedNode('https://terms.example.org/theme/soil');
+const onlyCarried = namedNode('https://terms.example.org/theme/gone');
 const part = blankNode('part');
 const cell = blankNode('cell');
 const lastCell = blankNode('last-cell');

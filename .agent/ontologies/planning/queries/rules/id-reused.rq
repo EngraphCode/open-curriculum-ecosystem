@@ -1,5 +1,5 @@
 # Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title and the file do and neither a criterion nor a decision has the id and the words that it had. A path that is read or updated, or a link, says nothing of which plan this is, since many plans have the same.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message

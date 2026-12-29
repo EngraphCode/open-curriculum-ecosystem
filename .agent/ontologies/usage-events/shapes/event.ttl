@@ -1,5 +1,5 @@
-@prefix usage: <https://example.org/oce/usage-events#> .
-@prefix rule:  <https://example.org/oce/usage-events-shapes#> .
+@prefix usage: <https://terms.example.org/usage-events#> .
+@prefix rule:  <https://terms.example.org/usage-events-shapes#> .
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix sh:    <http://www.w3.org/ns/shacl#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
@@ -74,7 +74,7 @@ rule:is-whole a sh:NodeShape ;
 
 rule:is-event-or-none a sh:NodeShape ;
   sh:or (
-    [ sh:pattern "^https://example\\.org/oce/usage-events/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" ]
+    [ sh:pattern "^https://terms\\.example\\.org/usage-events/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" ]
     [ sh:in ( usage:none usage:notKnown ) ]
   ) .
 
@@ -83,7 +83,7 @@ rule:is-event-or-none a sh:NodeShape ;
 # That the `id` is also the name of the file is held by the program.
 rule:event-id a sh:NodeShape ;
   sh:targetSubjectsOf usage:heldIn ;
-  sh:pattern "^https://example\\.org/oce/usage-events/[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ;
+  sh:pattern "^https://terms\\.example\\.org/usage-events/[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ;
   sh:message "id" .
 
 # ================================================================ field-value
@@ -106,7 +106,7 @@ rule:field-value-serves a sh:PropertyShape ;
   sh:path usage:serves ;
   sh:minCount 1 ;
   sh:or (
-    [ sh:pattern "^https://example\\.org/oce/planning/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" ]
+    [ sh:pattern "^https://terms\\.example\\.org/planning/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" ]
     [ sh:in ( usage:none usage:notKnown ) ]
   ) ;
   sh:message "serves" .

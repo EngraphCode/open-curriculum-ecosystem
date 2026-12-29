@@ -1588,7 +1588,7 @@
           },
           {
             "ontology": "context.jsonld",
-            "from": "https://example.org/oce/planning#outcome",
+            "from": "https://terms.example.org/planning#outcome",
             "to": "https://example.org/ways#outcome"
           },
           {
@@ -2106,7 +2106,7 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001)"
+            "in no plan (https://terms.example.org/planning/01a2b000-0000-7000-8000-000000000001)"
           ],
           "changes": [
             {
@@ -2138,7 +2138,7 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000004)"
+            "in no plan (https://terms.example.org/planning/b0000009-0000-7000-8000-000000000004)"
           ],
           "changes": [
             {
@@ -2155,12 +2155,12 @@
             }
           ],
           "also": [
-            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000004)"
+            "started-left-main at in no plan (https://terms.example.org/planning/b0000009-0000-7000-8000-000000000004)"
           ]
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+            "in no plan (https://terms.example.org/planning/b0000009-0000-7000-8000-000000000009)"
           ],
           "changes": [
             {
@@ -2179,7 +2179,7 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+            "in no plan (https://terms.example.org/planning/b0000009-0000-7000-8000-000000000009)"
           ],
           "changes": [
             {
@@ -2193,12 +2193,12 @@
             }
           ],
           "also": [
-            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+            "started-left-main at in no plan (https://terms.example.org/planning/b0000009-0000-7000-8000-000000000009)"
           ]
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)"
+            "in no plan (https://terms.example.org/planning/01a2b000-0000-7000-8000-00000000002a)"
           ],
           "changes": [
             {
@@ -2214,7 +2214,7 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)"
+            "in no plan (https://terms.example.org/planning/01a2b000-0000-7000-8000-00000000002a)"
           ],
           "changes": [
             {
@@ -2236,12 +2236,12 @@
             }
           ],
           "also": [
-            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)"
+            "started-left-main at in no plan (https://terms.example.org/planning/01a2b000-0000-7000-8000-00000000002a)"
           ]
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+            "in no plan (https://terms.example.org/planning/b0000009-0000-7000-8000-000000000025)"
           ],
           "changes": [
             {
@@ -2260,7 +2260,7 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+            "in no plan (https://terms.example.org/planning/b0000009-0000-7000-8000-000000000025)"
           ],
           "changes": [
             {
@@ -2290,7 +2290,7 @@
             }
           ],
           "also": [
-            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+            "started-left-main at in no plan (https://terms.example.org/planning/b0000009-0000-7000-8000-000000000025)"
           ]
         },
         {

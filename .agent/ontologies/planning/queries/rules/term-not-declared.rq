@@ -2,7 +2,7 @@
 # A term of the ontology itself is declared, and never borrowed. A reason is a text that is more than spaces.
 # An address that begins with `urn:value:` stands for a value that the program gives, such as the time.
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sd: <http://www.w3.org/ns/sparql-service-description#>
@@ -19,7 +19,7 @@ WHERE {
   MINUS { ?term rdf:type/rdfs:subClassOf+ plan:ListedValue }
   FILTER NOT EXISTS {
     ?term a plan:BorrowedTerm ; rdfs:comment ?reason .
-    FILTER(!STRSTARTS(STR(?term), "https://example.org/oce/planning#"))
+    FILTER(!STRSTARTS(STR(?term), "https://terms.example.org/planning#"))
     FILTER(isLiteral(?reason) && REGEX(STR(?reason), "\\S"))
   }
   FILTER(!STRSTARTS(STR(?term), "urn:value:"))

@@ -1,5 +1,5 @@
 # Compares each part of a plan with each part that the main branch has in the same plan, by the marks of what they say. An id has changed where what stood under it stands under another alone, and that other said something else on the main branch, or was not there.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message

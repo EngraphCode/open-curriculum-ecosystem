@@ -137,8 +137,8 @@
       "refused": [
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010)",
-            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000018)"
+            "in no plan (https://terms.example.org/planning/01a2b000-0000-7000-8000-000000000010)",
+            "in no plan (https://terms.example.org/planning/01a2b000-0000-7000-8000-000000000018)"
           ],
           "changes": [
             {
@@ -154,8 +154,8 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)",
-            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)"
+            "in no plan (https://terms.example.org/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)",
+            "in no plan (https://terms.example.org/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)"
           ],
           "changes": [
             {
@@ -171,7 +171,7 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+            "in no plan (https://terms.example.org/planning/b0000009-0000-7000-8000-000000000025)"
           ],
           "changes": [
             {
@@ -192,7 +192,7 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+            "in no plan (https://terms.example.org/planning/b0000009-0000-7000-8000-000000000025)"
           ],
           "changes": [
             {
@@ -208,7 +208,7 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/{id of example/job-cards/ladder-line.md})"
+            "in no plan (https://terms.example.org/planning/{id of example/job-cards/ladder-line.md})"
           ],
           "changes": [
             {

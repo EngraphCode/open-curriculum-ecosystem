@@ -343,7 +343,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:Gain a owl:Class ;",
-              "to": "<https://example.org/oce/planning/{strat}> plan:why \"Something more\" .\n\nplan:Gain a owl:Class ;"
+              "to": "<https://terms.example.org/planning/{strat}> plan:why \"Something more\" .\n\nplan:Gain a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -526,7 +526,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:Gain a owl:Class ;",
-              "to": "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009> plan:whoGains \"Something more\" .\n\nplan:Gain a owl:Class ;"
+              "to": "<https://terms.example.org/planning/01a2b000-0000-7000-8000-000000000009> plan:whoGains \"Something more\" .\n\nplan:Gain a owl:Class ;"
             },
             {
               "stampOntology": true

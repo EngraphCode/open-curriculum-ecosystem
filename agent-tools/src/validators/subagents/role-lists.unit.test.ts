@@ -9,7 +9,7 @@ const REGISTER = 'lists/README.md';
 const IN_REGISTER = `${REGISTER} §Roles (the register)`;
 const WHAT_TO_DO = 'see "Add or Change a Role" in .agent/sub-agents/roles-and-agents.md';
 
-const PREFIXES = `@prefix usage: <https://example.org/oce/usage-events#> .
+const PREFIXES = `@prefix usage: <https://terms.example.org/usage-events#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 `;
 
@@ -79,7 +79,7 @@ describe('the roles for people and the roles for programs', () => {
     expect(
       issuesOf({ programs: `${programs('planner', 'runner')}usage:x a usage:Role .` }),
     ).toStrictEqual([
-      `${PEOPLE}: lacks the role \`https://example.org/oce/usage-events#x\`, which ${PROGRAMS} has: ${WHAT_TO_DO}`,
+      `${PEOPLE}: lacks the role \`https://terms.example.org/usage-events#x\`, which ${PROGRAMS} has: ${WHAT_TO_DO}`,
     ]);
   });
 

@@ -1,149 +1,149 @@
 {
   "@context": {
     "@version": 1.1,
-    "@base": "https://example.org/oce/usage-events/",
+    "@base": "https://terms.example.org/usage-events/",
     "id": "@id",
     "type": "@type",
-    "UsageEvent": "https://example.org/oce/usage-events#UsageEvent",
-    "form": "https://example.org/oce/usage-events#form",
+    "UsageEvent": "https://terms.example.org/usage-events#UsageEvent",
+    "form": "https://terms.example.org/usage-events#form",
     "serves": {
-      "@id": "https://example.org/oce/usage-events#serves",
+      "@id": "https://terms.example.org/usage-events#serves",
       "@type": "@vocab",
       "@context": {
-        "@base": "https://example.org/oce/planning/",
-        "none": "https://example.org/oce/usage-events#none",
-        "not known": "https://example.org/oce/usage-events#notKnown"
+        "@base": "https://terms.example.org/planning/",
+        "none": "https://terms.example.org/usage-events#none",
+        "not known": "https://terms.example.org/usage-events#notKnown"
       }
     },
     "run": {
-      "@id": "https://example.org/oce/usage-events#run",
+      "@id": "https://terms.example.org/usage-events#run",
       "@type": "@vocab",
       "@context": {
-        "implementation": "https://example.org/oce/usage-events#implementation",
-        "premise check": "https://example.org/oce/usage-events#premiseCheck",
-        "review": "https://example.org/oce/usage-events#review",
-        "other": "https://example.org/oce/usage-events#other",
-        "not said": "https://example.org/oce/usage-events#notSaid"
+        "implementation": "https://terms.example.org/usage-events#implementation",
+        "premise check": "https://terms.example.org/usage-events#premiseCheck",
+        "review": "https://terms.example.org/usage-events#review",
+        "other": "https://terms.example.org/usage-events#other",
+        "not said": "https://terms.example.org/usage-events#notSaid"
       }
     },
     "role": {
-      "@id": "https://example.org/oce/usage-events#role",
+      "@id": "https://terms.example.org/usage-events#role",
       "@type": "@vocab",
       "@context": {
-        "coordinator": "https://example.org/oce/usage-events#coordinator",
-        "planner": "https://example.org/oce/usage-events#planner",
-        "implementer": "https://example.org/oce/usage-events#implementer",
-        "runner": "https://example.org/oce/usage-events#runner",
-        "reviewer": "https://example.org/oce/usage-events#reviewer",
-        "intake": "https://example.org/oce/usage-events#intake",
-        "not known": "https://example.org/oce/usage-events#notKnown"
+        "coordinator": "https://terms.example.org/usage-events#coordinator",
+        "planner": "https://terms.example.org/usage-events#planner",
+        "implementer": "https://terms.example.org/usage-events#implementer",
+        "runner": "https://terms.example.org/usage-events#runner",
+        "reviewer": "https://terms.example.org/usage-events#reviewer",
+        "intake": "https://terms.example.org/usage-events#intake",
+        "not known": "https://terms.example.org/usage-events#notKnown"
       }
     },
     "started_by": {
-      "@id": "https://example.org/oce/usage-events#startedBy",
+      "@id": "https://terms.example.org/usage-events#startedBy",
       "@type": "@vocab",
       "@context": {
-        "none": "https://example.org/oce/usage-events#none",
-        "not known": "https://example.org/oce/usage-events#notKnown"
+        "none": "https://terms.example.org/usage-events#none",
+        "not known": "https://terms.example.org/usage-events#notKnown"
       }
     },
     "continues": {
-      "@id": "https://example.org/oce/usage-events#continues",
+      "@id": "https://terms.example.org/usage-events#continues",
       "@type": "@vocab",
       "@context": {
-        "none": "https://example.org/oce/usage-events#none",
-        "not known": "https://example.org/oce/usage-events#notKnown"
+        "none": "https://terms.example.org/usage-events#none",
+        "not known": "https://terms.example.org/usage-events#notKnown"
       }
     },
     "started_at": {
-      "@id": "https://example.org/oce/usage-events#startedAt",
+      "@id": "https://terms.example.org/usage-events#startedAt",
       "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
     },
     "ended_at": {
-      "@id": "https://example.org/oce/usage-events#endedAt",
+      "@id": "https://terms.example.org/usage-events#endedAt",
       "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
     },
-    "active_seconds": "https://example.org/oce/usage-events#activeSeconds",
+    "active_seconds": "https://terms.example.org/usage-events#activeSeconds",
     "stretches": {
-      "@id": "https://example.org/oce/usage-events#stretches",
+      "@id": "https://terms.example.org/usage-events#stretches",
       "@container": "@list"
     },
     "from": {
-      "@id": "https://example.org/oce/usage-events#from",
+      "@id": "https://terms.example.org/usage-events#from",
       "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
     },
     "to": {
-      "@id": "https://example.org/oce/usage-events#to",
+      "@id": "https://terms.example.org/usage-events#to",
       "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
     },
-    "turns": "https://example.org/oce/usage-events#turns",
-    "compactions": "https://example.org/oce/usage-events#compactions",
-    "brief_characters": "https://example.org/oce/usage-events#briefCharacters",
+    "turns": "https://terms.example.org/usage-events#turns",
+    "compactions": "https://terms.example.org/usage-events#compactions",
+    "brief_characters": "https://terms.example.org/usage-events#briefCharacters",
     "proofs_passed_at": {
-      "@id": "https://example.org/oce/usage-events#proofsPassedAt",
+      "@id": "https://terms.example.org/usage-events#proofsPassedAt",
       "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
     },
-    "tokens": "https://example.org/oce/usage-events#tokens",
-    "model": "https://example.org/oce/usage-events#model",
+    "tokens": "https://terms.example.org/usage-events#tokens",
+    "model": "https://terms.example.org/usage-events#model",
     "effort": {
-      "@id": "https://example.org/oce/usage-events#effort",
+      "@id": "https://terms.example.org/usage-events#effort",
       "@type": "@vocab",
       "@context": {
-        "low": "https://example.org/oce/usage-events#low",
-        "medium": "https://example.org/oce/usage-events#medium",
-        "high": "https://example.org/oce/usage-events#high",
-        "xhigh": "https://example.org/oce/usage-events#xhigh",
-        "max": "https://example.org/oce/usage-events#max",
-        "not known": "https://example.org/oce/usage-events#notKnown"
+        "low": "https://terms.example.org/usage-events#low",
+        "medium": "https://terms.example.org/usage-events#medium",
+        "high": "https://terms.example.org/usage-events#high",
+        "xhigh": "https://terms.example.org/usage-events#xhigh",
+        "max": "https://terms.example.org/usage-events#max",
+        "not known": "https://terms.example.org/usage-events#notKnown"
       }
     },
-    "input": "https://example.org/oce/usage-events#input",
-    "cache_write_1h": "https://example.org/oce/usage-events#cacheWrite1h",
-    "cache_write_5m": "https://example.org/oce/usage-events#cacheWrite5m",
-    "cache_read": "https://example.org/oce/usage-events#cacheRead",
-    "output": "https://example.org/oce/usage-events#output",
-    "web_searches": "https://example.org/oce/usage-events#webSearches",
-    "web_fetches": "https://example.org/oce/usage-events#webFetches",
+    "input": "https://terms.example.org/usage-events#input",
+    "cache_write_1h": "https://terms.example.org/usage-events#cacheWrite1h",
+    "cache_write_5m": "https://terms.example.org/usage-events#cacheWrite5m",
+    "cache_read": "https://terms.example.org/usage-events#cacheRead",
+    "output": "https://terms.example.org/usage-events#output",
+    "web_searches": "https://terms.example.org/usage-events#webSearches",
+    "web_fetches": "https://terms.example.org/usage-events#webFetches",
     "host": {
-      "@id": "https://example.org/oce/usage-events#host",
+      "@id": "https://terms.example.org/usage-events#host",
       "@type": "@vocab",
       "@context": {
-        "computer": "https://example.org/oce/usage-events#computer",
-        "cloud": "https://example.org/oce/usage-events#cloud",
-        "not known": "https://example.org/oce/usage-events#notKnown"
+        "computer": "https://terms.example.org/usage-events#computer",
+        "cloud": "https://terms.example.org/usage-events#cloud",
+        "not known": "https://terms.example.org/usage-events#notKnown"
       }
     },
     "harness": {
-      "@id": "https://example.org/oce/usage-events#harness",
+      "@id": "https://terms.example.org/usage-events#harness",
       "@type": "@vocab",
       "@context": {
-        "claude-code": "https://example.org/oce/usage-events#claudeCode"
+        "claude-code": "https://terms.example.org/usage-events#claudeCode"
       }
     },
     "harness_versions": {
-      "@id": "https://example.org/oce/usage-events#harnessVersions",
+      "@id": "https://terms.example.org/usage-events#harnessVersions",
       "@container": "@list"
     },
     "ended": {
-      "@id": "https://example.org/oce/usage-events#ended",
+      "@id": "https://terms.example.org/usage-events#ended",
       "@type": "@vocab",
       "@context": {
-        "finished": "https://example.org/oce/usage-events#finished",
-        "stopped": "https://example.org/oce/usage-events#stopped",
-        "cut off": "https://example.org/oce/usage-events#cutOff",
-        "not known": "https://example.org/oce/usage-events#notKnown"
+        "finished": "https://terms.example.org/usage-events#finished",
+        "stopped": "https://terms.example.org/usage-events#stopped",
+        "cut off": "https://terms.example.org/usage-events#cutOff",
+        "not known": "https://terms.example.org/usage-events#notKnown"
       }
     },
     "counts": {
-      "@id": "https://example.org/oce/usage-events#counts",
+      "@id": "https://terms.example.org/usage-events#counts",
       "@type": "@vocab",
       "@context": {
-        "complete": "https://example.org/oce/usage-events#complete",
-        "incomplete": "https://example.org/oce/usage-events#incomplete"
+        "complete": "https://terms.example.org/usage-events#complete",
+        "incomplete": "https://terms.example.org/usage-events#incomplete"
       }
     },
     "not_known": {
-      "@id": "https://example.org/oce/usage-events#fieldNotKnown",
+      "@id": "https://terms.example.org/usage-events#fieldNotKnown",
       "@type": "@vocab"
     }
   }

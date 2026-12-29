@@ -1,5 +1,5 @@
 # Counts, for each pull request of a delivery plan, the checkpoints of that plan that stand before it, and looks for one that stands before the pull request of another.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message

@@ -27,7 +27,7 @@ const FAULT = `Errors (1)
 - Lire (alpha/plans/work-plan.md): retitled: on main it was Écrire at work-plan.md
 `;
 
-const RETITLED = `PREFIX plan: <https://example.org/oce/planning#>
+const RETITLED = `PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT ?subject (sh:Violation AS ?severity) (CONCAT("on main it was ", ?was, " at ", ?place) AS ?message)
 WHERE {

@@ -12,7 +12,7 @@
  * What the address of every term of ours starts with. It is a placeholder that names no project.
  * `pnpm agent-tools:plans --address <new>` changes it, here and wherever else it stands.
  */
-export const ADDRESS = 'https://example.org/oce/';
+export const ADDRESS = 'https://terms.example.org/';
 
 const ONTOLOGY = `${ADDRESS}planning`;
 

@@ -3,19 +3,19 @@
  * rule of each sort that the ontology's own has. No test reads a file.
  */
 
-const USAGE = 'https://example.org/oce/usage-events#';
+const USAGE = 'https://terms.example.org/usage-events#';
 const FOLDER = '/repo/.agent/ontologies/usage-events';
 
 const CONTEXT = {
   '@version': 1.1,
-  '@base': 'https://example.org/oce/usage-events/',
+  '@base': 'https://terms.example.org/usage-events/',
   id: '@id',
   type: '@type',
   UsageEvent: `${USAGE}UsageEvent`,
   serves: {
     '@id': `${USAGE}serves`,
     '@type': '@vocab',
-    '@context': { '@base': 'https://example.org/oce/planning/', none: `${USAGE}none` },
+    '@context': { '@base': 'https://terms.example.org/planning/', none: `${USAGE}none` },
   },
   run: { '@id': `${USAGE}run`, '@type': '@vocab', '@context': { review: `${USAGE}review` } },
   role: { '@id': `${USAGE}role`, '@type': '@vocab', '@context': { reviewer: `${USAGE}reviewer` } },
@@ -36,7 +36,7 @@ const CONTEXT = {
 
 const PREFIXES = `
 @prefix usage: <${USAGE}> .
-@prefix rule: <https://example.org/oce/usage-events-shapes#> .
+@prefix rule: <https://terms.example.org/usage-events-shapes#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
@@ -67,7 +67,7 @@ rule:field-value-type a sh:PropertyShape ;
   sh:path rdf:type ; sh:hasValue usage:UsageEvent ; sh:message "type" .
 rule:field-value-serves a sh:PropertyShape ;
   sh:path usage:serves ; sh:minCount 1 ;
-  sh:pattern "^https://example.org/oce/(planning/[0-9a-f-]{36}|usage-events#none)$" ;
+  sh:pattern "^https://terms.example.org/(planning/[0-9a-f-]{36}|usage-events#none)$" ;
   sh:message "serves" .
 rule:field-value-run a sh:PropertyShape ;
   sh:path usage:run ; sh:minCount 1 ; sh:class usage:RunKind ; sh:message "run" .

@@ -1,7 +1,7 @@
 # A time names a day that there is not, such as 30 February. SHACL looks only at how a time is written.
 # A time that is not a real one has no year.
 PREFIX sh: <http://www.w3.org/ns/shacl#>
-PREFIX usage: <https://example.org/oce/usage-events#>
+PREFIX usage: <https://terms.example.org/usage-events#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {

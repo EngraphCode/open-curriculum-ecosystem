@@ -8,7 +8,7 @@
 # The order: critical advisories; bug fixes; then the initiatives by `priority` and, in each, maintenance
 # before new work, that of a thing in use first, by the `place` of the strategic plan, of the delivery plan, of the stage and of the pull
 # request. The address comes last, so that the order never changes by itself.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 

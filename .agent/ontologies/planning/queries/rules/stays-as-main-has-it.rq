@@ -1,6 +1,6 @@
 # Compares each property that the ontology says stays, always, once the plan has started or once it has ended, with what the main branch has for it: in a plan, in a criterion of it, in a proof of that, and in an entry that leads to a request.
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>

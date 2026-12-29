@@ -133,7 +133,7 @@ describe('the check of plans', () => {
         ...ontologyTree,
         ...plans,
         '/plans/work-plan.md': workPlanText({ proofKind: 'reading' }),
-        [`${IN}/queries/answers/without-an-agreement.rq`]: `PREFIX plan: <https://example.org/oce/planning#>
+        [`${IN}/queries/answers/without-an-agreement.rq`]: `PREFIX plan: <https://terms.example.org/planning#>
 SELECT ?plan ?title ("maintenance" AS ?kind) ("open" AS ?state) (?plan AS ?thing) (?title AS ?thingTitle) (false AS ?covered)
 WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
       },

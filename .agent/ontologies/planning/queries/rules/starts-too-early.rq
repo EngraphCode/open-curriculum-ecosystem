@@ -1,7 +1,7 @@
 # Finds each delivery plan that this change starts, and each plan that it calls done, and reads the states of what must end before it.
 # What the main branch has started or ended already is passed over: a wait may be found late, and an earlier plan may be opened again after this one ended. One that is still in hand waits for it again.
 # A plan that is waited for by name, by this plan or by its delivery plan, meets that wait when it is `done`. A job of an earlier stage meets the boundary when it was stopped too.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>

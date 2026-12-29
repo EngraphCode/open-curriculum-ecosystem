@@ -1,6 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
-@prefix plan: <https://example.org/oce/planning#> .
+@prefix plan: <https://terms.example.org/planning#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
@@ -18,7 +18,7 @@
 # - The label of a `plan:section` is the exact heading that it stands under.
 # - The templates of the plans are made from this file. There, `skos:example` is a value as an author writes it.
 
-<https://example.org/oce/planning> a owl:Ontology ;
+<https://terms.example.org/planning> a owl:Ontology ;
   dcterms:identifier "01a2ae99-3b92-737a-8a63-cd4629087909" ;
   rdfs:label "Planning ontology"@en ;
   skos:definition "The six levels of plan, what each holds, and how they relate."@en .

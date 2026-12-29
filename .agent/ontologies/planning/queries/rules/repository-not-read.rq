@@ -1,5 +1,5 @@
 # Compares the repository of each place that a plan names with the repositories whose files were read. It passes over a plan that was dropped, and over one that has ended and that the main branch has as ended already. A job card that is a step of a work plan has ended as that work plan has.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>

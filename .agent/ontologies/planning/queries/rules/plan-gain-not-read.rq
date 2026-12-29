@@ -1,6 +1,6 @@
 # Looks for a line under `## Who gains` that belongs to no entry, and quotes it.
 # With no entry at all, the rule of the level on `## Who gains` refuses the plan and gives the form, so nothing is said here a second time.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message

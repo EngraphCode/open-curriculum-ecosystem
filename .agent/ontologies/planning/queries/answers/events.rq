@@ -2,7 +2,7 @@
 # an initiative has ended, and one thing is repaired for the third time or more. The thing is one in use, or a criterion of a
 # strategic plan. A repair counts from the time when it is to be carried out, so that a third is told while it is still in
 # hand. Maintenance keeps a thing in which nothing is broken, so it is no repair.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 

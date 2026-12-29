@@ -1,7 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix plan: <https://example.org/oce/planning#> .
+@prefix plan: <https://terms.example.org/planning#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix rule: <https://terms.example.org/planning-shapes#> .
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # The files that a plan names, and where the plan itself is.

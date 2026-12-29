@@ -6,7 +6,7 @@ import { typeSafeEntries } from '@oaknational/type-helpers';
 
 import type { AnswerRows } from '../answers.js';
 
-const BASE = 'https://example.org/oce/planning/';
+const BASE = 'https://terms.example.org/planning/';
 
 /** The address of a plan, by the short name that stands in the place of its UUID. */
 export const at = (plan: string): string => `${BASE}${plan}`;

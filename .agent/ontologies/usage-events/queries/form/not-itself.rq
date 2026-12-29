@@ -1,6 +1,6 @@
 # An event says that it started itself, or that it continues itself.
 PREFIX sh: <http://www.w3.org/ns/shacl#>
-PREFIX usage: <https://example.org/oce/usage-events#>
+PREFIX usage: <https://terms.example.org/usage-events#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {

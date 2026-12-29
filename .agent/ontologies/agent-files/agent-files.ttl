@@ -1,5 +1,5 @@
-@prefix agent: <https://example.org/oce/agent-files#> .
-@prefix usage: <https://example.org/oce/usage-events#> .
+@prefix agent: <https://terms.example.org/agent-files#> .
+@prefix usage: <https://terms.example.org/usage-events#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
@@ -19,7 +19,7 @@
 #   roles.ttl beside it. This file adds only where a role is found, and an example.
 # - The namespace is a placeholder until the ontology is published at an address of its own.
 
-<https://example.org/oce/agent-files>
+<https://terms.example.org/agent-files>
   a owl:Ontology ;
   rdfs:label "Agent files ontology"@en ;
   skos:definition "The kinds of file that instruct our agents, where each is found, and how they relate."@en ;

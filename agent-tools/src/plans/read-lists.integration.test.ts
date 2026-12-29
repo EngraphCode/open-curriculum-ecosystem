@@ -145,7 +145,10 @@ describe('the lists of a repository', () => {
   it.each([
     ['unclosed front matter', '---\ntype: WorkPlan\n'],
     ['a type in quotes', '---\n"type": "WorkPlan"\n---\n'],
-    ['the whole address of a type', '---\ntype: https://example.org/oce/planning#WorkPlan\n---\n'],
+    [
+      'the whole address of a type',
+      '---\ntype: https://terms.example.org/planning#WorkPlan\n---\n',
+    ],
     ['an empty line before it', '\n---\ntype: WorkPlan\n---\n'],
     ['bad YAML after it', '---\ntype: WorkPlan\ntitle: [\n---\n'],
   ])('count a plan that has %s', async (_, text) => {

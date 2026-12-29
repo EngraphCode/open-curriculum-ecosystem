@@ -1,6 +1,6 @@
 # Two entries of tokens have the same model and effort. They are one entry, written in two parts.
 PREFIX sh: <http://www.w3.org/ns/shacl#>
-PREFIX usage: <https://example.org/oce/usage-events#>
+PREFIX usage: <https://terms.example.org/usage-events#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {

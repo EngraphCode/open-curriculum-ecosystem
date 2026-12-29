@@ -2,7 +2,7 @@
 # A day alone has no time, and is given none. Where one side is a day alone, the two are compared by their days, a whole
 # time by its day in UTC: the later request may have been made until the last moment of its day, and this one from the
 # first moment of its own. So the same day passes, because the order is not known, and only an earlier day is refused.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 

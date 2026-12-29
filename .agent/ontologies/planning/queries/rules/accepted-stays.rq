@@ -1,5 +1,5 @@
 # Compares the criteria of each plan that ends here with what it promised with those that the main branch has for the same plan: the text of each, and what each of its proofs is and shows.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>

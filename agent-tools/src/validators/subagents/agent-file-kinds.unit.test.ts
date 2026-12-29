@@ -8,8 +8,8 @@ const TERMS_PATH = 'terms/agent-files.ttl';
 const ROLES_PATH = 'terms/roles.ttl';
 const REGISTER_PATH = 'agents/README.md';
 
-const PREFIXES = `@prefix agent: <https://example.org/oce/agent-files#> .
-@prefix usage: <https://example.org/oce/usage-events#> .
+const PREFIXES = `@prefix agent: <https://terms.example.org/agent-files#> .
+@prefix usage: <https://terms.example.org/usage-events#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 `;

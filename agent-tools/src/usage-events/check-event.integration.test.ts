@@ -41,17 +41,21 @@ describe('an identifier or a word that JSON-LD would take for another spelling o
   const plan = '11111111-2222-4333-8444-555555555555';
 
   it.each([
-    ['a whole address', { serves: `https://example.org/oce/planning/${plan}` }, 'serves'],
+    ['a whole address', { serves: `https://terms.example.org/planning/${plan}` }, 'serves'],
     ['a relative address', { serves: `./${plan}` }, 'serves'],
-    ['the whole address of a word', { run: 'https://example.org/oce/usage-events#review' }, 'run'],
+    [
+      'the whole address of a word',
+      { run: 'https://terms.example.org/usage-events#review' },
+      'run',
+    ],
     [
       'the whole address of a type',
-      { type: 'https://example.org/oce/usage-events#UsageEvent' },
+      { type: 'https://terms.example.org/usage-events#UsageEvent' },
       'type',
     ],
     [
       'the whole address of an effort',
-      withEffort('https://example.org/oce/usage-events#medium'),
+      withEffort('https://terms.example.org/usage-events#medium'),
       'effort',
     ],
   ])('is refused: %s', async (_, change, field) => {

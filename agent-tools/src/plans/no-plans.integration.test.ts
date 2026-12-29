@@ -25,7 +25,7 @@ const LISTS = JSON.stringify({
 });
 
 /** A rule that is broken by each plan that main has and that is gone here. */
-const GONE = `PREFIX plan: <https://example.org/oce/planning#>
+const GONE = `PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT ?subject (sh:Violation AS ?severity) ("it is gone" AS ?message)
 WHERE {
@@ -35,7 +35,7 @@ WHERE {
 `;
 
 /** A rule that is broken by each repository in which there is no delivery plan. */
-const WANTED = `PREFIX plan: <https://example.org/oce/planning#>
+const WANTED = `PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT ?subject (sh:Violation AS ?severity) ("it has no delivery plan" AS ?message)
 WHERE {

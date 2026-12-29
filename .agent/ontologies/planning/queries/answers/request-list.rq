@@ -1,7 +1,7 @@
 # Each wording of each request of the registers that were read, and each plan or decision record that names the request,
 # with where a plan stands. A plan that was dropped answers nothing, so it is left out, and so is a job card of it, as in `requests`.
 # Where a later request took the place of this one, it is given too.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 

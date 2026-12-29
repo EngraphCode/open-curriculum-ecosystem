@@ -316,7 +316,7 @@ renamed since gives only its old word, and a second front matter only "something
 that had an agreement on main, or may have had one, and has none today:
 
 ```sparql
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 SELECT ?plan WHERE {
   GRAPH plan:onMain {
     { ?plan plan:hasAgreement ?agreement }

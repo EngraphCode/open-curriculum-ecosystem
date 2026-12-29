@@ -1,7 +1,7 @@
 # What serves what, from each vision down: each plan with the one that it stands under. What restores a
 # criterion stands under the strategic plan that has the criterion, and what restores a thing in use stands
 # under the vision of the repository that holds the thing.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT DISTINCT ?plan ?title ?parent ?place ?state

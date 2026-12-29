@@ -15,7 +15,7 @@ const pageOf = (...rows: readonly string[]): string =>
   ['# Impact areas', '', '| Area | What it covers |', '| --- | --- |', ...rows, ''].join('\n');
 
 const PREFIXES = `
-  @prefix theme: <https://example.org/oce/theme/> .
+  @prefix theme: <https://terms.example.org/theme/> .
   @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
   @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
   theme:all a skos:ConceptScheme ; rdfs:label "Impact areas"@en ; skos:definition "All."@en .

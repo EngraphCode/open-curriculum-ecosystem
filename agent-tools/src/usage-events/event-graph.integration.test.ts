@@ -6,7 +6,7 @@ import { expect, it } from 'vitest';
 import { toGraph } from './event-graph.js';
 import { AGENT_EVENT } from './test-helpers/sample-event.js';
 
-const USAGE = 'https://example.org/oce/usage-events#';
+const USAGE = 'https://terms.example.org/usage-events#';
 
 it('keeps in the graph what the event names as not known', async () => {
   const event = {

@@ -1,5 +1,5 @@
 # Compares each path in a command of a job card, and each between backticks in what a step says, with the files that the card names, and with what lies in the folders among its documents. The command of a proof may name a folder that holds a file that the card changes.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 

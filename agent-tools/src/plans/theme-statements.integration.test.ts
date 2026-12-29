@@ -12,8 +12,8 @@ const LIST = `
 @prefix plan: <${PLAN}> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix theme: <https://example.org/oce/theme/> .
-@prefix themes: <https://example.org/oce/themes/> .
+@prefix theme: <https://terms.example.org/theme/> .
+@prefix themes: <https://terms.example.org/themes/> .
 themes:garden a skos:ConceptScheme ; dcterms:identifier "1" ; rdfs:label "Garden"@en ;
   skos:definition "All of it."@en ; plan:themesOf "garden" .
 theme:soil a skos:Concept ; dcterms:identifier "2" ; skos:inScheme themes:garden ;

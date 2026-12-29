@@ -1,5 +1,5 @@
 # Compares the version of each job card with the card's own id. Since the version changes with the text, but not with the `state` or the `requests`, a changed card is another card.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message

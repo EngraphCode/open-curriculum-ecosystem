@@ -1,11 +1,11 @@
-@prefix answer: <https://example.org/oce/planning-answers#> .
+@prefix answer: <https://terms.example.org/planning-answers#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix plan: <https://example.org/oce/planning#> .
-@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix plan: <https://terms.example.org/planning#> .
+@prefix rule: <https://terms.example.org/planning-shapes#> .
 
 # Which states a shape, an answer or a relation means by their names, where it means those and no kind of state, and why.
 # A rule that is a query has this beside the rest that is said of it, in `rules/`. An answer is `answer:<name>`, and a
-# relation is `https://example.org/oce/planning-relations#<name>`.
+# relation is `https://terms.example.org/planning-relations#<name>`.
 
 rule:delivery-plan-checkpoints plan:meansState plan:named , plan:stopped .
 [] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-checkpoints ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;

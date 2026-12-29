@@ -1,5 +1,5 @@
 # Compares the lines and the characters of the page, and the characters of the front matter, with the limits of its level.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message

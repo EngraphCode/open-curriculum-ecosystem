@@ -21,7 +21,7 @@ import { PLAN, PLAN_BASE, PLANNING, RDF_TYPE, RULE_BASE } from './vocabulary.js'
 
 const themesOf = (repository: string): string => `
 @prefix plan: <${PLAN}> .
-<https://example.org/oce/themes/${repository}> plan:themesOf "${repository}" .`;
+<https://terms.example.org/themes/${repository}> plan:themesOf "${repository}" .`;
 
 /** The ontology's files, with a list of themes for `alpha`, and another elsewhere for `beta`. */
 const files = treeOf({
@@ -76,7 +76,7 @@ describe('the ontology', () => {
 });
 
 const themeListOf = (repository: string): string =>
-  `https://example.org/oce/themes/${repository} ${PLAN}themesOf ${repository}`;
+  `https://terms.example.org/themes/${repository} ${PLAN}themesOf ${repository}`;
 
 describe('the graph', () => {
   it('holds the plans, the terms, the themes and the rules of the ontology', async () => {

@@ -1,6 +1,6 @@
 # Compares each step from one state to another with the states of its level and with the other steps, and looks for a state that no step leads to.
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 

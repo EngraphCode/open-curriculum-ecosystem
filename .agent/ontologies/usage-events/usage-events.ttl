@@ -1,5 +1,5 @@
-@prefix usage: <https://example.org/oce/usage-events#> .
-@prefix plan:  <https://example.org/oce/planning#> .
+@prefix usage: <https://terms.example.org/usage-events#> .
+@prefix plan:  <https://terms.example.org/planning#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -19,7 +19,7 @@
 #   rule reads the list by its class. The roles are in roles.ttl.
 # - The namespace is a placeholder until the ontology is published at an address of its own.
 
-<https://example.org/oce/usage-events>
+<https://terms.example.org/usage-events>
   a owl:Ontology ;
   rdfs:label "Usage events ontology"@en ;
   skos:definition "What one session or agent used, for which plan, and when it worked."@en ;

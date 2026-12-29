@@ -1,6 +1,6 @@
 # Each request that a plan names, where no register was read, so that nobody could see whether it is there. Where one was
 # read, the rule `request-not-there` refuses a request that is in none.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 
 SELECT DISTINCT ?plan ?title ?id
 WHERE {

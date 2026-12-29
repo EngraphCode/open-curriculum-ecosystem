@@ -3,255 +3,255 @@
     "@version": 1.1,
     "id": "@id",
     "type": "@type",
-    "Vision": "https://example.org/oce/planning#Vision",
-    "Initiative": "https://example.org/oce/planning#Initiative",
-    "StrategicPlan": "https://example.org/oce/planning#StrategicPlan",
-    "DeliveryPlan": "https://example.org/oce/planning#DeliveryPlan",
-    "WorkPlan": "https://example.org/oce/planning#WorkPlan",
-    "JobCard": "https://example.org/oce/planning#JobCard",
-    "DecisionRecord": "https://example.org/oce/planning#DecisionRecord",
-    "ThingInUse": "https://example.org/oce/planning#ThingInUse",
-    "Request": "https://example.org/oce/planning#Request",
+    "Vision": "https://terms.example.org/planning#Vision",
+    "Initiative": "https://terms.example.org/planning#Initiative",
+    "StrategicPlan": "https://terms.example.org/planning#StrategicPlan",
+    "DeliveryPlan": "https://terms.example.org/planning#DeliveryPlan",
+    "WorkPlan": "https://terms.example.org/planning#WorkPlan",
+    "JobCard": "https://terms.example.org/planning#JobCard",
+    "DecisionRecord": "https://terms.example.org/planning#DecisionRecord",
+    "ThingInUse": "https://terms.example.org/planning#ThingInUse",
+    "Request": "https://terms.example.org/planning#Request",
     "version": {
-      "@id": "https://example.org/oce/planning#hasVersion",
+      "@id": "https://terms.example.org/planning#hasVersion",
       "@type": "@id",
       "@context": {
-        "@base": "https://example.org/oce/planning/version/"
+        "@base": "https://terms.example.org/planning/version/"
       }
     },
-    "title": "https://example.org/oce/planning#title",
+    "title": "https://terms.example.org/planning#title",
     "themes": {
-      "@id": "https://example.org/oce/planning#hasTheme",
+      "@id": "https://terms.example.org/planning#hasTheme",
       "@type": "@id",
       "@context": {
-        "@base": "https://example.org/oce/theme/"
+        "@base": "https://terms.example.org/theme/"
       }
     },
     "repository": {
-      "@id": "https://example.org/oce/planning#visionOf"
+      "@id": "https://terms.example.org/planning#visionOf"
     },
     "state": {
-      "@id": "https://example.org/oce/planning#state",
+      "@id": "https://terms.example.org/planning#state",
       "@type": "@vocab",
       "@context": {
-        "active": "https://example.org/oce/planning#active",
-        "inactive": "https://example.org/oce/planning#inactive",
-        "met": "https://example.org/oce/planning#met",
-        "retired": "https://example.org/oce/planning#retired",
-        "sketch": "https://example.org/oce/planning#sketch",
-        "named": "https://example.org/oce/planning#named",
-        "written": "https://example.org/oce/planning#written",
-        "live": "https://example.org/oce/planning#live",
-        "yielded": "https://example.org/oce/planning#yielded",
-        "open": "https://example.org/oce/planning#open",
-        "reopened": "https://example.org/oce/planning#reopened",
-        "done": "https://example.org/oce/planning#done",
-        "stopped": "https://example.org/oce/planning#stopped"
+        "active": "https://terms.example.org/planning#active",
+        "inactive": "https://terms.example.org/planning#inactive",
+        "met": "https://terms.example.org/planning#met",
+        "retired": "https://terms.example.org/planning#retired",
+        "sketch": "https://terms.example.org/planning#sketch",
+        "named": "https://terms.example.org/planning#named",
+        "written": "https://terms.example.org/planning#written",
+        "live": "https://terms.example.org/planning#live",
+        "yielded": "https://terms.example.org/planning#yielded",
+        "open": "https://terms.example.org/planning#open",
+        "reopened": "https://terms.example.org/planning#reopened",
+        "done": "https://terms.example.org/planning#done",
+        "stopped": "https://terms.example.org/planning#stopped"
       }
     },
-    "why_dropped": "https://example.org/oce/planning#whyDropped",
-    "reconsider_when": "https://example.org/oce/planning#reconsiderWhen",
-    "priority": "https://example.org/oce/planning#priority",
-    "place": "https://example.org/oce/planning#place",
-    "appetite": "https://example.org/oce/planning#appetite",
+    "why_dropped": "https://terms.example.org/planning#whyDropped",
+    "reconsider_when": "https://terms.example.org/planning#reconsiderWhen",
+    "priority": "https://terms.example.org/planning#priority",
+    "place": "https://terms.example.org/planning#place",
+    "appetite": "https://terms.example.org/planning#appetite",
     "serves": {
-      "@id": "https://example.org/oce/planning#serves",
+      "@id": "https://terms.example.org/planning#serves",
       "@context": {
         "plan": {
-          "@id": "https://example.org/oce/planning#toPlan",
+          "@id": "https://terms.example.org/planning#toPlan",
           "@type": "@id"
         }
       }
     },
     "restores": {
-      "@id": "https://example.org/oce/planning#restores",
+      "@id": "https://terms.example.org/planning#restores",
       "@context": {
         "criterion": {
-          "@id": "https://example.org/oce/planning#toCriterion",
+          "@id": "https://terms.example.org/planning#toCriterion",
           "@type": "@id"
         },
         "thing": {
-          "@id": "https://example.org/oce/planning#toThing",
+          "@id": "https://terms.example.org/planning#toThing",
           "@type": "@id"
         }
       }
     },
     "kind": {
-      "@id": "https://example.org/oce/planning#workKind",
+      "@id": "https://terms.example.org/planning#workKind",
       "@type": "@vocab",
       "@context": {
-        "new work": "https://example.org/oce/planning#newWork",
-        "critical advisory": "https://example.org/oce/planning#criticalAdvisory",
-        "bug fix": "https://example.org/oce/planning#bugFix",
-        "maintenance": "https://example.org/oce/planning#maintenance"
+        "new work": "https://terms.example.org/planning#newWork",
+        "critical advisory": "https://terms.example.org/planning#criticalAdvisory",
+        "bug fix": "https://terms.example.org/planning#bugFix",
+        "maintenance": "https://terms.example.org/planning#maintenance"
       }
     },
-    "advisory": "https://example.org/oce/planning#advisory",
+    "advisory": "https://terms.example.org/planning#advisory",
     "unmet": {
-      "@id": "https://example.org/oce/planning#leavesUnmet",
+      "@id": "https://terms.example.org/planning#leavesUnmet",
       "@context": {
         "criterion": {
-          "@id": "https://example.org/oce/planning#toCriterion",
+          "@id": "https://terms.example.org/planning#toCriterion",
           "@type": "@id"
         }
       }
     },
     "advances": {
-      "@id": "https://example.org/oce/planning#advances",
+      "@id": "https://terms.example.org/planning#advances",
       "@context": {
         "criterion": {
-          "@id": "https://example.org/oce/planning#toCriterion",
+          "@id": "https://terms.example.org/planning#toCriterion",
           "@type": "@id"
         }
       }
     },
     "criteria": {
-      "@id": "https://example.org/oce/planning#hasCriterion",
+      "@id": "https://terms.example.org/planning#hasCriterion",
       "@context": {
-        "text": "https://example.org/oce/planning#text",
+        "text": "https://terms.example.org/planning#text",
         "proofs": {
-          "@id": "https://example.org/oce/planning#hasProof",
+          "@id": "https://terms.example.org/planning#hasProof",
           "@context": {
             "kind": {
-              "@id": "https://example.org/oce/planning#proofKind",
+              "@id": "https://terms.example.org/planning#proofKind",
               "@type": "@vocab",
               "@context": {
-                "test": "https://example.org/oce/planning#test",
-                "lint": "https://example.org/oce/planning#lint",
-                "tool": "https://example.org/oce/planning#tool",
-                "observation": "https://example.org/oce/planning#observation",
-                "human judgement": "https://example.org/oce/planning#humanJudgement"
+                "test": "https://terms.example.org/planning#test",
+                "lint": "https://terms.example.org/planning#lint",
+                "tool": "https://terms.example.org/planning#tool",
+                "observation": "https://terms.example.org/planning#observation",
+                "human judgement": "https://terms.example.org/planning#humanJudgement"
               }
             },
-            "shows": "https://example.org/oce/planning#shows",
-            "runs": "https://example.org/oce/planning#runs",
-            "command": "https://example.org/oce/planning#command"
+            "shows": "https://terms.example.org/planning#shows",
+            "runs": "https://terms.example.org/planning#runs",
+            "command": "https://terms.example.org/planning#command"
           }
         }
       }
     },
     "stopping_criteria": {
-      "@id": "https://example.org/oce/planning#hasStoppingCriterion",
+      "@id": "https://terms.example.org/planning#hasStoppingCriterion",
       "@context": {
-        "text": "https://example.org/oce/planning#text"
+        "text": "https://terms.example.org/planning#text"
       }
     },
     "wordings": {
-      "@id": "https://example.org/oce/planning#hasWording",
+      "@id": "https://terms.example.org/planning#hasWording",
       "@context": {
-        "text": "https://example.org/oce/planning#text",
+        "text": "https://terms.example.org/planning#text",
         "at": {
-          "@id": "https://example.org/oce/planning#saidAt",
+          "@id": "https://terms.example.org/planning#saidAt",
           "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
         },
         "on": {
-          "@id": "https://example.org/oce/planning#saidOn",
+          "@id": "https://terms.example.org/planning#saidOn",
           "@type": "http://www.w3.org/2001/XMLSchema#date"
         }
       }
     },
     "standing": {
-      "@id": "https://example.org/oce/planning#standing",
+      "@id": "https://terms.example.org/planning#standing",
       "@type": "@vocab",
       "@context": {
-        "open": "https://example.org/oce/planning#requestOpen",
-        "settled": "https://example.org/oce/planning#requestSettled",
-        "holds for all work": "https://example.org/oce/planning#requestForAllWork"
+        "open": "https://terms.example.org/planning#requestOpen",
+        "settled": "https://terms.example.org/planning#requestSettled",
+        "holds for all work": "https://terms.example.org/planning#requestForAllWork"
       }
     },
     "replaced_by": {
-      "@id": "https://example.org/oce/planning#replacedBy",
+      "@id": "https://terms.example.org/planning#replacedBy",
       "@type": "@id"
     },
     "agreed": {
-      "@id": "https://example.org/oce/planning#hasAgreement",
+      "@id": "https://terms.example.org/planning#hasAgreement",
       "@context": {
         "at": {
-          "@id": "https://example.org/oce/planning#agreedAt",
+          "@id": "https://terms.example.org/planning#agreedAt",
           "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
         },
         "version": {
-          "@id": "https://example.org/oce/planning#agreesTo",
+          "@id": "https://terms.example.org/planning#agreesTo",
           "@type": "@id",
           "@context": {
-            "@base": "https://example.org/oce/planning/version/"
+            "@base": "https://terms.example.org/planning/version/"
           }
         }
       }
     },
     "decision_records": {
-      "@id": "https://example.org/oce/planning#hasDecisionRecord",
+      "@id": "https://terms.example.org/planning#hasDecisionRecord",
       "@context": {
         "record": {
-          "@id": "https://example.org/oce/planning#toRecord",
+          "@id": "https://terms.example.org/planning#toRecord",
           "@type": "@id"
         }
       }
     },
     "requests": {
-      "@id": "https://example.org/oce/planning#answersRequest",
+      "@id": "https://terms.example.org/planning#answersRequest",
       "@context": {
         "request": {
-          "@id": "https://example.org/oce/planning#toRequest",
+          "@id": "https://terms.example.org/planning#toRequest",
           "@type": "@id"
         }
       }
     },
     "documents": {
-      "@id": "https://example.org/oce/planning#hasDocument",
+      "@id": "https://terms.example.org/planning#hasDocument",
       "@context": {
-        "path": "https://example.org/oce/planning#path"
+        "path": "https://terms.example.org/planning#path"
       }
     },
-    "path": "https://example.org/oce/planning#path",
+    "path": "https://terms.example.org/planning#path",
     "find_first": {
-      "@id": "https://example.org/oce/planning#findsFirst",
+      "@id": "https://terms.example.org/planning#findsFirst",
       "@context": {
-        "path": "https://example.org/oce/planning#path"
+        "path": "https://terms.example.org/planning#path"
       }
     },
     "update_after": {
-      "@id": "https://example.org/oce/planning#updatesAfter",
+      "@id": "https://terms.example.org/planning#updatesAfter",
       "@context": {
-        "path": "https://example.org/oce/planning#path"
+        "path": "https://terms.example.org/planning#path"
       }
     },
     "checkpoints": {
-      "@id": "https://example.org/oce/planning#hasCheckpoint",
+      "@id": "https://terms.example.org/planning#hasCheckpoint",
       "@context": {
         "when": {
-          "@id": "https://example.org/oce/planning#checkpointKind",
+          "@id": "https://terms.example.org/planning#checkpointKind",
           "@type": "@vocab",
           "@context": {
-            "after first work plan": "https://example.org/oce/planning#afterFirstWorkPlan",
-            "tripwire": "https://example.org/oce/planning#tripwire",
-            "midpoint": "https://example.org/oce/planning#midpoint",
-            "before pull request": "https://example.org/oce/planning#beforePullRequest"
+            "after first work plan": "https://terms.example.org/planning#afterFirstWorkPlan",
+            "tripwire": "https://terms.example.org/planning#tripwire",
+            "midpoint": "https://terms.example.org/planning#midpoint",
+            "before pull request": "https://terms.example.org/planning#beforePullRequest"
           }
         },
         "after": {
-          "@id": "https://example.org/oce/planning#comesAfter",
+          "@id": "https://terms.example.org/planning#comesAfter",
           "@context": {
             "plan": {
-              "@id": "https://example.org/oce/planning#toPlan",
+              "@id": "https://terms.example.org/planning#toPlan",
               "@type": "@id"
             }
           }
         },
         "limit": {
-          "@id": "https://example.org/oce/planning#limitedBy",
+          "@id": "https://terms.example.org/planning#limitedBy",
           "@context": {
             "stopping_criterion": {
-              "@id": "https://example.org/oce/planning#toStoppingCriterion",
+              "@id": "https://terms.example.org/planning#toStoppingCriterion",
               "@type": "@id"
             }
           }
         },
         "before": {
-          "@id": "https://example.org/oce/planning#comesBefore",
+          "@id": "https://terms.example.org/planning#comesBefore",
           "@context": {
             "pull_request": {
-              "@id": "https://example.org/oce/planning#toPullRequest",
+              "@id": "https://terms.example.org/planning#toPullRequest",
               "@type": "@id"
             }
           }
@@ -259,18 +259,18 @@
       }
     },
     "stages": {
-      "@id": "https://example.org/oce/planning#hasStage",
+      "@id": "https://terms.example.org/planning#hasStage",
       "@context": {
-        "place": "https://example.org/oce/planning#place",
+        "place": "https://terms.example.org/planning#place",
         "pull_requests": {
-          "@id": "https://example.org/oce/planning#hasPullRequest",
+          "@id": "https://terms.example.org/planning#hasPullRequest",
           "@context": {
-            "place": "https://example.org/oce/planning#place",
+            "place": "https://terms.example.org/planning#place",
             "work_plans": {
-              "@id": "https://example.org/oce/planning#carries",
+              "@id": "https://terms.example.org/planning#carries",
               "@context": {
                 "plan": {
-                  "@id": "https://example.org/oce/planning#toPlan",
+                  "@id": "https://terms.example.org/planning#toPlan",
                   "@type": "@id"
                 }
               }
@@ -280,82 +280,82 @@
       }
     },
     "waits_for": {
-      "@id": "https://example.org/oce/planning#waitsFor",
+      "@id": "https://terms.example.org/planning#waitsFor",
       "@context": {
         "plan": {
-          "@id": "https://example.org/oce/planning#toPlan",
+          "@id": "https://terms.example.org/planning#toPlan",
           "@type": "@id"
         }
       }
     },
     "shares_interface_with": {
-      "@id": "https://example.org/oce/planning#sharesInterfaceWith",
+      "@id": "https://terms.example.org/planning#sharesInterfaceWith",
       "@context": {
         "plan": {
-          "@id": "https://example.org/oce/planning#toPlan",
+          "@id": "https://terms.example.org/planning#toPlan",
           "@type": "@id"
         }
       }
     },
     "conflicts_with": {
-      "@id": "https://example.org/oce/planning#conflictsWith",
+      "@id": "https://terms.example.org/planning#conflictsWith",
       "@context": {
         "plan": {
-          "@id": "https://example.org/oce/planning#toPlan",
+          "@id": "https://terms.example.org/planning#toPlan",
           "@type": "@id"
         }
       }
     },
     "decisions": {
-      "@id": "https://example.org/oce/planning#hasDecision",
+      "@id": "https://terms.example.org/planning#hasDecision",
       "@context": {
-        "question": "https://example.org/oce/planning#question",
-        "answer": "https://example.org/oce/planning#answer",
+        "question": "https://terms.example.org/planning#question",
+        "answer": "https://terms.example.org/planning#answer",
         "measured_by": {
-          "@id": "https://example.org/oce/planning#measuredBy",
+          "@id": "https://terms.example.org/planning#measuredBy",
           "@context": {
             "plan": {
-              "@id": "https://example.org/oce/planning#toPlan",
+              "@id": "https://terms.example.org/planning#toPlan",
               "@type": "@id"
             }
           }
         }
       }
     },
-    "estimate_minutes": "https://example.org/oce/planning#estimateMinutes",
-    "writes": "https://example.org/oce/planning#writes",
+    "estimate_minutes": "https://terms.example.org/planning#estimateMinutes",
+    "writes": "https://terms.example.org/planning#writes",
     "steps": {
-      "@id": "https://example.org/oce/planning#hasStep",
+      "@id": "https://terms.example.org/planning#hasStep",
       "@context": {
-        "place": "https://example.org/oce/planning#place",
-        "precondition": "https://example.org/oce/planning#precondition",
-        "action": "https://example.org/oce/planning#action",
-        "recognises": "https://example.org/oce/planning#recognises",
-        "at_most": "https://example.org/oce/planning#atMost",
-        "script": "https://example.org/oce/planning#script",
-        "command": "https://example.org/oce/planning#command",
-        "expected": "https://example.org/oce/planning#expected",
-        "evidence": "https://example.org/oce/planning#evidence"
+        "place": "https://terms.example.org/planning#place",
+        "precondition": "https://terms.example.org/planning#precondition",
+        "action": "https://terms.example.org/planning#action",
+        "recognises": "https://terms.example.org/planning#recognises",
+        "at_most": "https://terms.example.org/planning#atMost",
+        "script": "https://terms.example.org/planning#script",
+        "command": "https://terms.example.org/planning#command",
+        "expected": "https://terms.example.org/planning#expected",
+        "evidence": "https://terms.example.org/planning#evidence"
       }
     },
     "page": "@nest",
-    "lines": "https://example.org/oce/planning#lineCount",
-    "characters": "https://example.org/oce/planning#characterCount",
-    "front_matter_characters": "https://example.org/oce/planning#frontMatterCount",
-    "front_matter_comments": "https://example.org/oce/planning#frontMatterCommentCount",
-    "ticked_boxes": "https://example.org/oce/planning#tickedBoxCount",
-    "left_empty": "https://example.org/oce/planning#leftEmpty",
-    "page_heading": "https://example.org/oce/planning#pageHeading",
-    "page_summary": "https://example.org/oce/planning#summary",
-    "id_before": "https://example.org/oce/planning#idBefore",
-    "read_from": "https://example.org/oce/planning#readFrom",
-    "file_path": "https://example.org/oce/planning#filePath",
-    "The vision": "https://example.org/oce/planning#theVision",
-    "Outcome": "https://example.org/oce/planning#outcome",
-    "Who gains": "https://example.org/oce/planning#whoGains",
-    "Intent": "https://example.org/oce/planning#intent",
-    "Why": "https://example.org/oce/planning#why",
-    "Impact": "https://example.org/oce/planning#impact",
-    "Job": "https://example.org/oce/planning#job"
+    "lines": "https://terms.example.org/planning#lineCount",
+    "characters": "https://terms.example.org/planning#characterCount",
+    "front_matter_characters": "https://terms.example.org/planning#frontMatterCount",
+    "front_matter_comments": "https://terms.example.org/planning#frontMatterCommentCount",
+    "ticked_boxes": "https://terms.example.org/planning#tickedBoxCount",
+    "left_empty": "https://terms.example.org/planning#leftEmpty",
+    "page_heading": "https://terms.example.org/planning#pageHeading",
+    "page_summary": "https://terms.example.org/planning#summary",
+    "id_before": "https://terms.example.org/planning#idBefore",
+    "read_from": "https://terms.example.org/planning#readFrom",
+    "file_path": "https://terms.example.org/planning#filePath",
+    "The vision": "https://terms.example.org/planning#theVision",
+    "Outcome": "https://terms.example.org/planning#outcome",
+    "Who gains": "https://terms.example.org/planning#whoGains",
+    "Intent": "https://terms.example.org/planning#intent",
+    "Why": "https://terms.example.org/planning#why",
+    "Impact": "https://terms.example.org/planning#impact",
+    "Job": "https://terms.example.org/planning#job"
   }
 }

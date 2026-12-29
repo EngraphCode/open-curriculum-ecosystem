@@ -1,5 +1,5 @@
 # Compares the repositories that the lists name with those whose plans were read, and looks, for each two that were read, whether a path of lists leads from one to the other, in the lists of today, in those of the main branch, or over from the one to the other once.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
@@ -25,6 +25,6 @@ WHERE {
     }
     BIND(CONCAT("This run read the plans of `", ?repository, "` and of `", ?beside, "`, and no `read_with` ties the two, neither directly nor through other repositories of the run. Each limit would count them together, though they are not read together. If they belong together, name `", ?beside, "` in the `read_with` of `.agent/plans/repositories.json` in `", ?repository, "`, or in a repository that is tied to it. If they do not, run the command once for each group, with a `--root` for the repositories of that group alone.") AS ?message)
   }
-  BIND(<https://example.org/oce/planning> AS ?subject)
+  BIND(<https://terms.example.org/planning> AS ?subject)
   BIND(sh:Violation AS ?severity)
 }

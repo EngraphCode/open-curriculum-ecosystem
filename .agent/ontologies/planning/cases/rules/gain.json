@@ -99,7 +99,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:Gain a owl:Class ;",
-              "to": "<https://example.org/oce/planning/{book}/gain/1> plan:who \"Something more\" .\n\nplan:Gain a owl:Class ;"
+              "to": "<https://terms.example.org/planning/{book}/gain/1> plan:who \"Something more\" .\n\nplan:Gain a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -108,13 +108,13 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning#aGain)"
+            "in no plan (https://terms.example.org/planning#aGain)"
           ],
           "changes": [
             {
               "ontology": "planning.ttl",
               "from": "plan:Gain a owl:Class ;",
-              "to": "<https://example.org/oce/planning/{book}> plan:hasGain plan:aGain .\nplan:aGain a plan:Gain ; plan:when \"Now\" ; plan:value \"Book a drill\" ; plan:notYet \"It is new\" .\n\nplan:Gain a owl:Class ;"
+              "to": "<https://terms.example.org/planning/{book}> plan:hasGain plan:aGain .\nplan:aGain a plan:Gain ; plan:when \"Now\" ; plan:value \"Book a drill\" ; plan:notYet \"It is new\" .\n\nplan:Gain a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -1082,7 +1082,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:Gain a owl:Class ;",
-              "to": "<https://example.org/oce/planning/{book}/gain/1> plan:text \"Something more\" .\n\nplan:Gain a owl:Class ;"
+              "to": "<https://terms.example.org/planning/{book}/gain/1> plan:text \"Something more\" .\n\nplan:Gain a owl:Class ;"
             },
             {
               "stampOntology": true

@@ -1,6 +1,6 @@
 # Finds each delivery plan that this change makes live while one that it conflicts with is live. One of the two states the conflict, and it is read from both.
 # Two that are live on the main branch already are passed over, so that a conflict that is found late can be written down. The print of what is held back names it.
-PREFIX plan: <https://example.org/oce/planning#>
+PREFIX plan: <https://terms.example.org/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message

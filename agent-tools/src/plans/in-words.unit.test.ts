@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { inWords } from './in-words.js';
 import { PLAN, PLAN_BASE, RDFS_LABEL, RULE_BASE } from './vocabulary.js';
 
-const THEME = 'https://example.org/oce/theme/soil';
+const THEME = 'https://terms.example.org/theme/soil';
 const origin = { repository: 'alpha', path: 'one.md' };
 const graph = {
   quads: [
