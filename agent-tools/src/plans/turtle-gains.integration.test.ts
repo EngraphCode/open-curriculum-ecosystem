@@ -275,6 +275,18 @@ describe('a plan whose gains are data', () => {
     expect(output.join('\n')).toContain('duplicate-id: The id g1 is taken by');
   });
 
+  it('leaves to a gain of another plan the address that a block of its own would give, since no gain is made for it', async () => {
+    const made = `<${PLAN_BASE}${WORK_PLAN}/gain/1>`;
+    const given = await answers(GAINS, {
+      [`${PLANS}/other-plan.ttl`]: planWith(
+        `:${OTHER_PLAN} p:hasGain ${made} . ${made} a p:Gain ; p:place 1 ; p:who "A" ; p:value "See." .`,
+        OTHER_PLAN,
+      ),
+    });
+
+    expect(given).toMatchObject({ exitCode: 0, errors: [] });
+  });
+
   describe('beside a plan with a block, whose gains have addresses that are made', () => {
     const others = {
       [`${PLANS}/other-plan.ttl`]: planWith(
