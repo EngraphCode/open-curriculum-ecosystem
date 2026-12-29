@@ -64,9 +64,10 @@ sessions are doing now, or from what the Lead tells you. For each goal give:
 
 - **the goal:** what will be true, for whom, in one sentence;
 - **their words** that it rests on, with the time, and the plan that carries it;
-- **what will show that it is complete,** as a short list of steps that can each be seen to be done, in the
-  order that they come, sized so that at least one is done between one check and the next. Where that cannot
-  be, the set names a longer time between checks;
+- **what will show that it is complete,** as a short list of steps in the order that they come, each of which
+  you can see to be done with the commands you have, or the owner confirms here. Size them so that at least one
+  is done between one check and the next. Where that cannot be, the set names a longer time between checks;
+- **when it starts,** where they want it only after another goal;
 - **what they allow beside it,** in their words, such as one lane that finishes something else.
 
 With the set go its period (a day, or a few days) and how often you check: once an hour, unless they say
@@ -102,16 +103,22 @@ tell" all go into the report.**
 1. **Is the work aligned?** Say which goal each piece of work serves: a goal's number, "allowed beside", "none"
    or "cannot tell". That it is useful, overdue or nearly finished is no answer. One small commit that keeps
    things running is no drift; a session, a branch or a pull request given to something else is.
+   A piece that serves none, or that you cannot place, makes this answer "no" or "cannot tell" on the first
+   goal's line, with the piece named.
 2. **Is the work progressing towards the goal?** Yes means that you can name the step that was not done at your
    last check and is done now, and where you saw it: on the default branch, or in the hands of the person it is for.
    - **Work is not progress.** Commits, open pull requests, reviews, plans, agents at work and a promise that it
-     comes soon are none. Neither is a step that was added since, or one that was called done and is open again:
-     say so when the steps left are more than they were.
-   - Work that waits for a named thing is not progressing. Name the thing, and since when it waits.
+     comes soon are none. Neither is a step that was added since, or one that is finished for a second time.
+     Where a step that was done is open again, the answer is no: name it.
+   - Where no step was done because the work waits for a named thing, the answer is still no. Name the thing, and
+     since when it waits.
    - At your first check, and after a restart or a compaction, compare with what git and GitHub show for one
      check's length ago. So the question has an answer at every check, the first one too.
-   - A goal with no step left waits only for the owner to accept it. Write that on its line in place of
-     "Progressing", and do not report it.
+   - A goal with no step left, whose own sentence you can see is true, waits only for the owner to accept it.
+     Write that on its line in place of "Progressing", and do not report it. Where the sentence is not yet true,
+     the answer is no: say that the signed steps have run out.
+   - A goal that the signed set starts only after another, which is not finished yet, is not asked about. Write
+     "not started, by the signed order" on its line, and do not report it.
 
 "Cannot tell" gets one more look, at once and at the thing itself. If it is still no clear yes, report it now,
 and not at the next check.
@@ -131,6 +138,7 @@ Where every answer is a clear yes, that is all: send nothing to anybody.
 
 ```text
 Goal check, <the time that you read>. Report <n> on this.
+Goals file: <only where it applies: a change that no word of the owner's stands behind | the goal and their later word, both quoted>
 Goal: <its number and its words, as signed>
 Aligned: <yes | no: each piece that does not serve it, and what it changes | cannot tell: what you could not see>
 Progressing: <yes: the step | no: the last step done, and when | cannot tell: what you could not see>
@@ -144,9 +152,10 @@ Lead's to decide, and they know what you do not. **Then stop. Expect no answer, 
 agent writes to you, do not reply. Where they say that you had a fact wrong, look at the thing itself at your
 next check.
 
-**The Lead must act on every report.** If your next check finds the same drift, or a goal still without progress,
-whatever the record says was done, send it again with the next number, tell the owner here in two lines, and
-send them a push notification that says so. Where no Lead is live, the owner gets the first report here in the Lead's place.
+**The Lead must act on every report.** If your next check finds the same drift, or a goal still without
+progress, whatever the record says was done, send it again with the next number, tell the owner here in two
+lines, and send them a push notification that says so. Where no Lead is live, the owner gets the first report
+here in the Lead's place.
 
 ## Between Checks
 
