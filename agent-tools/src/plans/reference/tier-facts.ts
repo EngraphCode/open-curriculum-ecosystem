@@ -43,12 +43,13 @@ export interface TierFacts {
   readonly answers: string | undefined;
 }
 
-/** The form of a path in words that an author reads, from the regular expression that a rule matches. */
+/** The form of a path in words that an author reads, from the regular expression that a rule matches. A template is a page, so of the two endings it gives that of a page. */
 const pathOf = (pattern: string): string =>
   pattern
     .replaceAll(/^\^|\$$/gu, '')
     .replaceAll('[^/]+', '<name>')
-    .replaceAll('[.]', '.');
+    .replaceAll('[.]', '.')
+    .replaceAll('(md|ttl)', 'md');
 
 function readLimits(row: Row): SizeLimits | undefined {
   const lines = textOf(row, 'lines');

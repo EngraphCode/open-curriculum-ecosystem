@@ -6,14 +6,15 @@
  */
 
 import type { PlanningOntology } from './build-graph.js';
-import { PLAN, RDFS_SUB_CLASS_OF } from './vocabulary.js';
-import { wordsOf } from './words.js';
+import { pageTermsOf, type PageTerms } from './page-terms.js';
 
 export interface PlanWords {
   /** The words for a level of plan, each a `type`. */
   readonly levels: ReadonlySet<string>;
   /** The fields at the top of a front matter that only a plan has. */
   readonly onlyInPlans: ReadonlySet<string>;
+  /** What the page of a plan in Turtle is made by. */
+  readonly page: PageTerms;
 }
 
 /** Find the words in the ontology. */
@@ -21,15 +22,8 @@ export function planWordsOf({
   context,
   terms,
 }: Pick<PlanningOntology, 'context' | 'terms'>): PlanWords {
-  const words = wordsOf(context);
-  const wordsOfAll = (property: string, value: string): ReadonlySet<string> =>
-    new Set(
-      terms
-        .filter(({ predicate, object }) => predicate.value === property && object.value === value)
-        .flatMap(({ subject }) => words.get(subject.value) ?? []),
-    );
-  return {
-    levels: wordsOfAll(RDFS_SUB_CLASS_OF, `${PLAN}Plan`),
-    onlyInPlans: wordsOfAll(`${PLAN}onlyInPlans`, 'true'),
-  };
+  const page = pageTermsOf(terms, context);
+  const wordsFor = (addresses: ReadonlySet<string>): ReadonlySet<string> =>
+    new Set([...addresses].flatMap((address) => page.words.get(address) ?? []));
+  return { levels: wordsFor(page.levels), onlyInPlans: wordsFor(page.onlyInPlans), page };
 }

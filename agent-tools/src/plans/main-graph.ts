@@ -48,7 +48,7 @@ export function noKnownType({ field, types }: Untold): string {
 }
 
 /** Say that a file on main cannot be read, and what is wrong with it. */
-const unreadable = (
+export const unreadable = (
   { repository }: { readonly repository: string },
   { commit }: Past,
   why: readonly string[],
