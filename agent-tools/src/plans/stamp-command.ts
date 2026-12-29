@@ -107,11 +107,16 @@ export async function stampPlans(
       };
 }
 
-/** Write a version of the text of the ontology's files into the file that holds it. */
+/**
+ * Write a version of the text of the ontology's files into the file that holds it.
+ *
+ * @param versionBase - as {@link stampedVersion} takes it
+ */
 export async function stampOntology(
   cwd: string,
   fileSystem: PlanWriter,
   mint: Mint,
+  versionBase?: string,
 ): Promise<CommandResult> {
   const files: Result<{ versioned: readonly TextFile[] }, ReadError> = await readOntologyFiles(
     cwd,
@@ -120,7 +125,7 @@ export async function stampOntology(
   if (!files.ok) {
     return couldNotRun(files.error);
   }
-  const stamped = stampedVersion(files.value.versioned, mint);
+  const stamped = stampedVersion(files.value.versioned, mint, versionBase);
   if (!stamped.ok) {
     return couldNotRun({ name: 'no-version', message: stamped.error });
   }

@@ -20,6 +20,7 @@ import {
   type PlanningGraph,
   type PlanningOntology,
 } from './build-graph.js';
+import { runAddressChange } from './change-address.js';
 import { formsOf } from './forms.js';
 import { checkPlans, type PlanCheck } from './check-plans.js';
 import {
@@ -236,6 +237,9 @@ export async function runPlansCommand(input: PlansCommandInput): Promise<Command
   if ('ids' in asked.value) {
     const output = Array.from({ length: asked.value.ids }, () => newId(input.mint));
     return { exitCode: 0, output, errors: [] };
+  }
+  if ('address' in asked.value) {
+    return runAddressChange(asked.value.address, input);
   }
   return runAsked(asked.value, input);
 }

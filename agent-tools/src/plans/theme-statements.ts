@@ -7,7 +7,7 @@
 
 import type { Quad } from '@oaknational/graph-core/term';
 
-import { PLAN, RDF_TYPE, RDFS_LABEL, SKOS } from './vocabulary.js';
+import { ADDRESS, PLAN, RDF_TYPE, RDFS_LABEL, SKOS } from './vocabulary.js';
 
 const CONCEPT = `${SKOS}Concept`;
 const SCHEME = `${SKOS}ConceptScheme`;
@@ -23,11 +23,8 @@ interface Kind {
 }
 
 const KINDS: ReadonlyMap<string, Kind> = new Map([
-  [CONCEPT, { start: 'https://example.org/oce/theme/', texts: new Set(TEXTS) }],
-  [
-    SCHEME,
-    { start: 'https://example.org/oce/themes/', texts: new Set([...TEXTS, `${PLAN}themesOf`]) },
-  ],
+  [CONCEPT, { start: `${ADDRESS}theme/`, texts: new Set(TEXTS) }],
+  [SCHEME, { start: `${ADDRESS}themes/`, texts: new Set([...TEXTS, `${PLAN}themesOf`]) }],
 ]);
 
 /** Whether a statement is one of those that the list allows. */

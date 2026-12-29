@@ -7,7 +7,9 @@
  * @packageDocumentation
  */
 
-const ONTOLOGY = 'https://example.org/oce/usage-events';
+import { ADDRESS } from '../plans/vocabulary.js';
+
+const ONTOLOGY = `${ADDRESS}usage-events`;
 
 /** What every term of the ontology starts with. */
 export const USAGE = `${ONTOLOGY}#`;

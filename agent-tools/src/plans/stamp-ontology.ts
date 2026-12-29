@@ -17,16 +17,22 @@ export interface StampedVersion extends TextFile {
   readonly version: string;
 }
 
-/** Give the file of the version that of the text of all these files, or say why it cannot be. */
+/**
+ * Give the file of the version that of the text of all these files, or say why it cannot be.
+ *
+ * @param versionBase - what the address of the version starts with, where the files have just been
+ *   given another than this program was built with
+ */
 export function stampedVersion(
   versioned: readonly TextFile[],
   mint: Mint,
+  versionBase: string = VERSION_BASE,
 ): Result<StampedVersion, string> {
   const file = versioned.find(({ path }) => path === VERSION_FILE);
   if (file === undefined || !VERSION.test(file.text)) {
     return err(`${VERSION_FILE} has no owl:versionIRI.`);
   }
-  const version = `${VERSION_BASE}${versionOf(ontologyMark(versioned), mint)}`;
+  const version = `${versionBase}${versionOf(ontologyMark(versioned), mint)}`;
   const text = file.text.replace(
     VERSION,
     (_all, before: string, after: string) => before + version + after,

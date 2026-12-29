@@ -376,6 +376,11 @@ pnpm --filter @oaknational/agent-tools validate-planning-ontology --rule wait-cy
 
 Each may be given more than once, and both together. A name that is no rule's or no family's is an error.
 
+## Changing the address of the terms
+
+What every term's address starts with is a placeholder that names no project. After `pnpm agent-tools:build`, the command
+`pnpm agent-tools:plans --address <new>` changes it everywhere, or back, and names each file. Then build and format again.
+
 ## Joining two lanes
 
 Take either `version.ttl`, since both lanes have stamped it and it holds nothing else.

@@ -9,6 +9,7 @@ import path from 'node:path';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { parseFlags } from '../core/parse-flags.js';
+import type { AddressChange } from './change-address.js';
 import { ONTOLOGY_FOLDER } from './read-ontology.js';
 import type { Root } from './read-roots.js';
 
@@ -22,6 +23,7 @@ const MAIN = 'origin/main';
 export const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder>]... [--requests] [--map]
        pnpm agent-tools:plans --stamp [--root <repository>=<folder>]...
        pnpm agent-tools:plans --ids <number>
+       pnpm agent-tools:plans --address <new> [--address-was <old>]
 
 Prints which folder each repository's plans are read from. Then it checks the plan files against the
 rules of the planning ontology, and prints every error. With none, it prints what has happened,
@@ -71,6 +73,14 @@ Options (none is required):
                                    Each plan that cannot be read is named, with the cause.
   --stamp-ontology                 Write the version of the ontology into it, and check nothing.
   --ids <number>                   Print as many new ids, and do nothing else.
+  --address <new>                  Put another start in the place of that of the address of every term,
+                                   in each file that git tracks under .agent/ontologies/ and
+                                   agent-tools/, name those files, write the version of the ontology,
+                                   and do nothing else. It begins with https:// and ends with /, and
+                                   stands in none of those files yet. Build and format after it.
+  --address-was <old>              With --address: the start to change, where it is another than the
+                                   one that the program holds, as after a merge. The new one may then
+                                   stand in the files already.
   --help                           Print this.
 
 Exit codes: 0 with no error in a plan, 1 with one or with a plan that was not stamped, 2 when the
@@ -103,6 +113,11 @@ export interface AskedIds {
   readonly ids: number;
 }
 
+/** Which start the address of every term is given, where nothing else is asked for. */
+export interface AskedAddress {
+  readonly address: Pick<AddressChange, 'to' | 'was'>;
+}
+
 type Flags = Extract<ReturnType<typeof parse>, { ok: true }>['value'];
 
 const parse = (argv: readonly string[]) =>
@@ -118,6 +133,8 @@ const parse = (argv: readonly string[]) =>
       stamp: { type: 'boolean' },
       'stamp-ontology': { type: 'boolean' },
       ids: { type: 'string' },
+      address: { type: 'string' },
+      'address-was': { type: 'string' },
       help: { type: 'boolean' },
     },
   });
@@ -168,13 +185,20 @@ function modeOf(flags: Flags): Asked['mode'] {
 export function readFlags(
   argv: readonly string[],
   cwd: string,
-): Result<Asked | AskedIds | 'help', string> {
+): Result<Asked | AskedAddress | AskedIds | 'help', string> {
   const flags = parse(argv);
   if (!flags.ok) {
     return err(flags.error.message);
   }
   if (flags.value.help === true) {
     return ok('help');
+  }
+  const { address: to, 'address-was': was } = flags.value;
+  if (to !== undefined) {
+    return ok({ address: { to, was } });
+  }
+  if (was !== undefined) {
+    return err('Invalid flags: --address-was is given without --address.');
   }
   return flags.value.ids === undefined ? readAsked(flags.value, cwd) : toIds(flags.value.ids);
 }

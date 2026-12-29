@@ -8,7 +8,13 @@
  * @packageDocumentation
  */
 
-const ONTOLOGY = 'https://example.org/oce/planning';
+/**
+ * What the address of every term of ours starts with. It is a placeholder that names no project.
+ * `pnpm agent-tools:plans --address <new>` changes it, here and wherever else it stands.
+ */
+export const ADDRESS = 'https://example.org/oce/';
+
+const ONTOLOGY = `${ADDRESS}planning`;
 
 /** The ontology itself, which stands in the graph for the run that reads the plans. */
 export const PLANNING = ONTOLOGY;

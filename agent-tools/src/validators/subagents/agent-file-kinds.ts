@@ -25,7 +25,7 @@ import { z } from 'zod';
 
 import { readTurtle } from '../../plans/read-turtle.js';
 import type { TextFile } from '../../plans/file-system.js';
-import { RDFS_LABEL } from '../../plans/vocabulary.js';
+import { ADDRESS, RDFS_LABEL } from '../../plans/vocabulary.js';
 import { FRONTMATTER_FENCE_LINE } from '../../rule-declarations/frontmatter-lines.js';
 import { line } from '../../subagent-declarations/declaration-scalars.js';
 import { readSubagentDeclaration } from '../../subagent-declarations/read-subagent-declaration.js';
@@ -33,7 +33,7 @@ import { firstZodIssue } from '../../subagent-declarations/zod-issue.js';
 
 import { readForPrograms, type RoleList, rolesInRegister } from './role-lists.js';
 
-const FOUND_IN = 'https://example.org/oce/agent-files#foundIn';
+const FOUND_IN = `${ADDRESS}agent-files#foundIn`;
 
 /** The inputs of {@link getAgentFileKindIssues}. */
 export interface GetAgentFileKindIssuesArgs {
