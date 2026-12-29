@@ -13,7 +13,7 @@ WHERE {
     }
     GROUP BY ?subject
   }
-  FILTER(?count > 4)
+  FILTER(?count > 3)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("There are ", STR(?count), " live delivery plans over every repository read, and the most is 4. Put one that is not `live` on the main branch yet back to the `state` that it had, or end one. For upkeep, another plan yields its place. The 4 is for a time: it was 3 before, and it is 3 again when the first of the four has ended. So another goes live only when two of them have ended. Before you mend this, look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
+  BIND(CONCAT("There are ", STR(?count), " live delivery plans over every repository read, and the most is 3. Put one that is not `live` on the main branch yet back to the `state` that it had, or end one. For upkeep, another plan yields its place. Before you mend this, look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
 }

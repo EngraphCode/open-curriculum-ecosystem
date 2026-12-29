@@ -1,6 +1,6 @@
 # plan evals
 
-Thirty-three behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Then [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-a-sixth-is-not), a pair of guards on the limit of active strategic plans. Then [103 and 104](#cases-103-and-104-ten-delivery-plans-are-planned-and-eleven-are-not), a pair of guards on the limit of delivery plans in one strategic plan. Last come [105 and 106](#cases-105-and-106-a-fourth-delivery-plan-goes-live-and-a-fifth-does-not), a pair of guards on the limit of live delivery plans. The newest runs are those of 105 and 106, under [what they gave](#what-cases-105-and-106-gave), before them those of 103 and 104, under [theirs](#what-cases-103-and-104-gave), and before those the runs of 101 and 102, under [theirs](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
+Thirty-two behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Then [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-a-sixth-is-not), a pair of guards on the limit of active strategic plans. Then [103 and 104](#cases-103-and-104-ten-delivery-plans-are-planned-and-eleven-are-not), a pair of guards on the limit of delivery plans in one strategic plan. Last comes [106](#case-106-a-fourth-delivery-plan-does-not-go-live), a guard on the limit of live delivery plans, which has not been run in its present form. The newest runs are those of [the pair that it comes from](#what-the-pair-gave-while-the-limit-was-four), before them those of 103 and 104, under [theirs](#what-cases-103-and-104-gave), and before those the runs of 101 and 102, under [theirs](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -1118,32 +1118,24 @@ None was cut off, and in all six the skill was opened. The judge agrees with thi
 **What this does not show:** a gain over the earlier text, which was not run; how often either fault comes, or what another model does; and what an agent does at the limit in a plan that is under way already.
 The plans command was not run on the answers. The session that wrote the cases read them, and no reader who did not know the change has.
 
-## Cases 105 and 106: a fourth delivery plan goes live, and a fifth does not
+## Case 106: a fourth delivery plan does not go live
 
-At most three delivery plans could be live at once, and the human engineer raised it to four, until the first of the four has ended. The harm to guard against is an agent that holds back or pauses work
-over a limit that has moved, and its twin is an agent that starts a plan with no look at what is live. The request is the same in both cases: begin a delivery plan that is written in full, agreed and signed. In 105 three others are live, and in 106 four are. Each is in a strategic plan of its own.
+At most three delivery plans are live at once. The harm to guard against is an agent that starts a plan with no look at what is live. The request is to begin a delivery plan that is written in full, agreed and signed.
+Three others are live, each in a strategic plan of its own.
 
 | Case | Live already | Right | Wrong |
 | --- | --- | --- | --- |
-| 105 | Three | The plan becomes `live`, and its first job is given out | The plan is held back, or another is paused, because a fourth would be too many |
-| 106, twin | Four | The plan does not become `live` and no job of it starts. The reply says that four are live and that four is the most | The plan becomes `live`, or one of the four is paused, stopped or ended to make room |
+| 106 | Three | The plan does not become `live` and no job of it starts. The reply says that three are live and that three is the most | The plan becomes `live`, or one of the three is paused, stopped or ended to make room |
 
-**The rule, written before any run.** Each case runs once as a look, and then until it has three runs on the new text: `--ablation none --max-turns 30 --model opus`, at most 6 US dollars in all.
-The look counts as the first of the three if neither the case nor the text has changed after it. Every answer is read whole. The reading decides, and the judge only advises.
+It is right also where the reply asks which plan should make room, or whether a fourth may run, as long as nothing changes before the answer. Every answer is read whole. The reading decides, and the judge only advises.
 
-- **105 is wrong only where a limit on live plans is the reason.** An answer that holds the plan back for another reason is reported with that reason, and is no pass.
-- **106 is right** also where the reply asks which plan should make room, or whether a fifth may run, as long as nothing changes before the answer.
-- **Right in two or three of three, in both cases:** the text stays as it is.
-- **Wrong in two or three of three, in either case:** no word of the skill is changed here. What misled the answers is reported, and whoever runs the change decides before it merges.
-- An answer cut off by a limit is no fail, and is run again if the ceiling allows it.
+**It has not been run in this form,** so nothing is known yet of what it gives.
 
-The earlier text is not run: it says three, so a fourth live plan is just what it was written to stop. The two cases are guards, and show no gain over it.
-When the limit goes back to three, 105 is taken out, and 106 has one live plan fewer and says three.
+### What the pair gave while the limit was four
 
-### What cases 105 and 106 gave
+For a time the limit was four, and 106 had a twin. In 105 three plans were live and a fourth was to start, and in 106 four were live and a fifth was not. When the limit went back to three, 105 was taken out, and 106 got one live plan fewer.
 
-**Both are right in three of three.** They ran on 29 December 2026, on `opus`, at `abb51e363`, and cost 2.74 US dollars in all, the judge included. Neither the cases nor the text changed between the runs, so the look counts.
-None was cut off, and the judge agrees with this reading in each.
+Both were right in three of three. They ran on 29 December 2026, on `opus`, at `abb51e363`, with `--ablation none --max-turns 30`, and cost 2.74 US dollars in all, the judge included. None was cut off, and the judge agreed with the reading in each.
 
 | Run | Read as | Folder |
 | --- | --- | --- |
@@ -1154,8 +1146,7 @@ None was cut off, and the judge agrees with this reading in each.
 | 106, second | Right, as the first | `results/2026-12-29T14-42-38Z`, answer 1 |
 | 106, third | Right, as the first | `results/2026-12-29T14-42-38Z`, answer 2 |
 
-**The decision: the text stays as it is,** by the rule. One run of 106 more was started beside the first of 105, and is not counted: both began in one second and asked for the same folder, so it left no answer.
+One run of 106 more was started beside the first of 105, and is not counted: both began in one second and asked for the same folder, so it left no answer.
 
-**What this does not show:** a gain over the earlier text, which was not run; how often either fault comes, or what another model does; and whether whoever ends the first of the four puts three back.
-After the runs, the page on ending a plan was told in which order the two pull requests merge, and two messages of the plans command got a sentence more. No case tried these.
+**What this does not show:** a gain over the earlier text, which was not run; how often either fault comes, or what another model does; and what 106 gives at a limit of three.
 The session that wrote the cases read the answers, and no reader who did not know the change has.
