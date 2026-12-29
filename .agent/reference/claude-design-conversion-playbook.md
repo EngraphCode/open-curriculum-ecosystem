@@ -157,7 +157,7 @@ re-runs the extractors and diffs as _data_.
 - Root `.gitignore`: mirror the workspace's untracked-vendor entries — root
   tools (prettier and friends) read the ROOT file, not nested ones. This
   mirror is load-bearing (see the mutation incident above).
-- markdownlint: `"gitignore": true` (lint scope = tracked files).
+- markdownlint: the `gitignore` glob in `.markdownlint-cli2.jsonc` (lint scope = tracked files).
 - depcruise: the workspace's `@/*` alias needs a resolution mapping
   (`tsconfig.depcruise.json`) or every aliased import dangles and all
   components report as `no-orphans` false positives; `.next/` sits in the
