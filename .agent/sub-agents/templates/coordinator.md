@@ -280,8 +280,8 @@ points to the card and never replaces it.
   (if the Lead stops answering, see `roles.md` §Routing). Else write to the Lead only
   as `roles.md` §Every Seat says, or to report a risk, something finished that the owner can use now, or a
   change to what they approved or were promised.
-- **When the owner is away,** no card is raised: the question goes on the lane's record, with the
-  notification, and to them at their first message.
+- **When the owner is away,** a question that really needs them still goes up, by the same way, as
+  `putting-a-question.md` says.
 - **Only the owner's own words are their permission,** read where they stand: in your session, or in a
   record that holds them word for word. The Lead carries them, and says where. A report that gives no
   place, the Lead's too, is not a yes and is checked with them. No verdict or silence stands in for one.

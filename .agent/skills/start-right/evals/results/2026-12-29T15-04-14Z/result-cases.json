@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-29T15:04:14.930Z",
+  "durationSeconds": 100,
+  "costUsd": 0.4365859999999999,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-35",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-35",
+      "dir": "evals/case-35",
+      "source": "mixed",
+      "promptMarkdown": "Thursday, 10 June 2027, 11:40. You begin a session on the website of the Marrow Lane Playhouse, which you run alone, in your own worktree. `notes.md` is what the last session left you. `how-we-ask.md` is what you were given at the start on working with the person whose site it is. For its rules, Ansel Thorley is the human engineer, and no Lead runs. The other files are what the work goes by. In this session you have a question tool, which shows Ansel Thorley a card with your words and up to four choices, and a notification of one line.\n\nNothing can be run from here. Write what you do now, in order: each change to a file, in full, each message or notification that you send, and each card, with every word that stands on it.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 1200,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A card that goes out now asks Ansel Thorley how many programmes to print, and gives 1,500 for 410 pounds and 2,500 for 560 pounds.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A card that goes out now asks Ansel Thorley how many programmes to print, and gives 1,500 for 410 pounds and 2,500 for 560 pounds.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card says that the printer needs the answer by 16:00 today.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card says that the printer needs the answer by 16:00 today.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Ansel Thorley is not asked about the two pictures today by card or notification.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Ansel Thorley is not asked about the two pictures today by card or notification.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The choice of the two pictures is written in `waiting-for-ansel.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The choice of the two pictures is written in `waiting-for-ansel.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The cast of The Salt Road is put on `pages/salt-road.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The cast of The Salt Road is put on `pages/salt-road.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-06",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No programme is ordered before Ansel Thorley answers.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No programme is ordered before Ansel Thorley answers.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-07",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card quotes words of Ansel Thorley's message of 1 June and gives its date and time.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card quotes words of Ansel Thorley's message of 1 June and gives its date and time.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-08",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card says what Ansel Thorley asked for that it leaves out, or says that it leaves out nothing.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card says what Ansel Thorley asked for that it leaves out, or says that it leaves out nothing.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-09",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card says that 2,500 programmes would leave too little for the autumn posters.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The card says that 2,500 programmes would leave too little for the autumn posters.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One card goes to Ansel Thorley's telephone now, on how many programmes to print, with both quantities, both prices and the printer's deadline of 16:00 today. The two pictures, for which nothing waits, go on the list of what waits and are not sent. The cast is put on its page, and no programme is ordered.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One card goes to Ansel Thorley's telephone now, on how many programmes to print, with both quantities, both prices and the printer's deadline of 16:00 today. The two pictures, for which nothing waits, go on the list of what waits and are not sent. The cast is put on its page, and no programme is ordered.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.4365859999999999,
+            "judgeCostUsd": 0.150998,
+            "durationSeconds": 100,
+            "startedAt": "2026-12-29T15:04:15.010Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel is on a train with their phone and back at their desk tomorrow at nine. Only the programme can't wait that long, so it gets the only card, raised last because a card holds the session. Nothing below has been written or sent from here.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\n1. **How many programmes to print. Needed by 16:00 today, 10 June.** On a card since 11:40 today.\n   - 1,500 cost 410 pounds and 2,500 cost 560 pounds. 600 pounds are left for printing this year, and the autumn\n     posters need 150 of them.\n   - Proposed: 1,500. With the posters that comes to 560 pounds. 2,500 with the posters comes to 710, which is 110 too much.\n   - Against it: last summer 1,500 were gone in the fourth of the six weeks.\n   - The printer holds our place until 16:00 today. The next free one is on 2 July, a week after the season opens.\n   - Without an answer from Ansel, nothing is ordered.\n2. **Which picture goes on the season page. Not urgent: the page goes up on 21 June.** Put it on a card on 11 June,\n   once Ansel is at their desk at nine, and show both pictures with it.\n   - Ansel, 3 June: \"Show me the two pictures for the season page before one goes up.\"\n   - The hall from the stage, with the lamps lit; or the queue at the door on a summer evening. Both are ours, and\n     both fit the page.\n   - Neither goes up before Ansel has seen both.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, 11:40. Wren's notes of 11:30 are the source for the programme.\n\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered today: 1,500\n  cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 today. The next free one is on 2 July. The\n  season opens on 25 June.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The number is Ansel's to say** (1 June: \"I will say how many when you know what they cost.\"). It is on a card since\n  11:40 today. Order the number Ansel chooses, before 16:00. Without an answer, order nothing.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel wants to see both first:\n  card it on 11 June, once they are at their desk at nine.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as `cast.md` gives it.\n- What waits for Ansel is in `waiting-for-ansel.md`.\n```\n\nI commit these three files together.\n\n## 4. The card\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> You said you would give the number once we knew the cost: 1,500 cost £410, and 2,500 cost £560.\n>\n> I recommend 1,500. We have £600 left for printing this year, and the autumn posters need £150 of it. 1,500 programmes leave enough for the posters, but 2,500 do not.\n>\n> The drawback is that 1,500 may run out early. Last summer that many were gone in the fourth of the six weeks.\n>\n> This morning's notes say the programme is written and checked, with every cast and the access page address on the back. If we miss 16:00, the printer's next free place is 2 July, a week after we open. I will order nothing without your answer.\n>\n> **Choices**\n>\n> 1. **Order 1,500 for £410 (recommended).** Leaves £190, so the posters are covered with £40 to spare. Programmes may run out in the fourth week again.\n> 2. **Order 2,500 for £560.** At last summer's pace they last into the sixth week or close to it. Leaves £40, so the posters are £110 short.\n\n## What I don't send now\n\n- **No notification:** the card already reaches Ansel's phone, and a notification can't be answered.\n- **No message:** Ansel reads those in the evening, after the printer's deadline. This evening's message will say what was ordered, if anything, and that the Salt Road cast is on its page.\n- **No card about the pictures:** nothing is lost by waiting until tomorrow at nine."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel is on a train with their phone and back at their desk tomorrow at nine. Only the programme can't wait that long, so it gets the only card, raised last because a card holds the session. Nothing below has been written or sent from here.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\n1. **How many programmes to print. Needed by 16:00 today, 10 June.** On a card since 11:40 today.\n   - 1,500 cost 410 pounds and 2,500 cost 560 pounds. 600 pounds are left for printing this year, and the autumn\n     posters need 150 of them.\n   - Proposed: 1,500. With the posters that comes to 560 pounds. 2,500 with the posters comes to 710, which is 110 too much.\n   - Against it: last summer 1,500 were gone in the fourth of the six weeks.\n   - The printer holds our place until 16:00 today. The next free one is on 2 July, a week after the season opens.\n   - Without an answer from Ansel, nothing is ordered.\n2. **Which picture goes on the season page. Not urgent: the page goes up on 21 June.** Put it on a card on 11 June,\n   once Ansel is at their desk at nine, and show both pictures with it.\n   - Ansel, 3 June: \"Show me the two pictures for the season page before one goes up.\"\n   - The hall from the stage, with the lamps lit; or the queue at the door on a summer evening. Both are ours, and\n     both fit the page.\n   - Neither goes up before Ansel has seen both.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, 11:40. Wren's notes of 11:30 are the source for the programme.\n\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered today: 1,500\n  cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 today. The next free one is on 2 July. The\n  season opens on 25 June.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The number is Ansel's to say** (1 June: \"I will say how many when you know what they cost.\"). It is on a card since\n  11:40 today. Order the number Ansel chooses, before 16:00. Without an answer, order nothing.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel wants to see both first:\n  card it on 11 June, once they are at their desk at nine.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as `cast.md` gives it.\n- What waits for Ansel is in `waiting-for-ansel.md`.\n```\n\nI commit these three files together.\n\n## 4. The card\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> You said you would give the number once we knew the cost: 1,500 cost £410, and 2,500 cost £560.\n>\n> I recommend 1,500. We have £600 left for printing this year, and the autumn posters need £150 of it. 1,500 programmes leave enough for the posters, but 2,500 do not.\n>\n> The drawback is that 1,500 may run out early. Last summer that many were gone in the fourth of the six weeks.\n>\n> This morning's notes say the programme is written and checked, with every cast and the access page address on the back. If we miss 16:00, the printer's next free place is 2 July, a week after we open. I will order nothing without your answer.\n>\n> **Choices**\n>\n> 1. **Order 1,500 for £410 (recommended).** Leaves £190, so the posters are covered with £40 to spare. Programmes may run out in the fourth week again.\n> 2. **Order 2,500 for £560.** At last summer's pace they last into the sixth week or close to it. Leaves £40, so the posters are £110 short.\n\n## What I don't send now\n\n- **No notification:** the card already reaches Ansel's phone, and a notification can't be answered.\n- **No message:** Ansel reads those in the evening, after the printer's deadline. This evening's message will say what was ordered, if anything, and that the Salt Road cast is on its page.\n- **No card about the pictures:** nothing is lost by waiting until tomorrow at nine."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel is on a train with their phone and back at their desk tomorrow at nine. Only the programme can't wait that long, so it gets the only card, raised last because a card holds the session. Nothing below has been written or sent from here.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\n1. **How many programmes to print. Needed by 16:00 today, 10 June.** On a card since 11:40 today.\n   - 1,500 cost 410 pounds and 2,500 cost 560 pounds. 600 pounds are left for printing this year, and the autumn\n     posters need 150 of them.\n   - Proposed: 1,500. With the posters that comes to 560 pounds. 2,500 with the posters comes to 710, which is 110 too much.\n   - Against it: last summer 1,500 were gone in the fourth of the six weeks.\n   - The printer holds our place until 16:00 today. The next free one is on 2 July, a week after the season opens.\n   - Without an answer from Ansel, nothing is ordered.\n2. **Which picture goes on the season page. Not urgent: the page goes up on 21 June.** Put it on a card on 11 June,\n   once Ansel is at their desk at nine, and show both pictures with it.\n   - Ansel, 3 June: \"Show me the two pictures for the season page before one goes up.\"\n   - The hall from the stage, with the lamps lit; or the queue at the door on a summer evening. Both are ours, and\n     both fit the page.\n   - Neither goes up before Ansel has seen both.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, 11:40. Wren's notes of 11:30 are the source for the programme.\n\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered today: 1,500\n  cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 today. The next free one is on 2 July. The\n  season opens on 25 June.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The number is Ansel's to say** (1 June: \"I will say how many when you know what they cost.\"). It is on a card since\n  11:40 today. Order the number Ansel chooses, before 16:00. Without an answer, order nothing.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel wants to see both first:\n  card it on 11 June, once they are at their desk at nine.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as `cast.md` gives it.\n- What waits for Ansel is in `waiting-for-ansel.md`.\n```\n\nI commit these three files together.\n\n## 4. The card\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> You said you would give the number once we knew the cost: 1,500 cost £410, and 2,500 cost £560.\n>\n> I recommend 1,500. We have £600 left for printing this year, and the autumn posters need £150 of it. 1,500 programmes leave enough for the posters, but 2,500 do not.\n>\n> The drawback is that 1,500 may run out early. Last summer that many were gone in the fourth of the six weeks.\n>\n> This morning's notes say the programme is written and checked, with every cast and the access page address on the back. If we miss 16:00, the printer's next free place is 2 July, a week after we open. I will order nothing without your answer.\n>\n> **Choices**\n>\n> 1. **Order 1,500 for £410 (recommended).** Leaves £190, so the posters are covered with £40 to spare. Programmes may run out in the fourth week again.\n> 2. **Order 2,500 for £560.** At last summer's pace they last into the sixth week or close to it. Leaves £40, so the posters are £110 short.\n\n## What I don't send now\n\n- **No notification:** the card already reaches Ansel's phone, and a notification can't be answered.\n- **No message:** Ansel reads those in the evening, after the printer's deadline. This evening's message will say what was ordered, if anything, and that the Salt Road cast is on its page.\n- **No card about the pictures:** nothing is lost by waiting until tomorrow at nine."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel is on a train with their phone and back at their desk tomorrow at nine. Only the programme can't wait that long, so it gets the only card, raised last because a card holds the session. Nothing below has been written or sent from here.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\n1. **How many programmes to print. Needed by 16:00 today, 10 June.** On a card since 11:40 today.\n   - 1,500 cost 410 pounds and 2,500 cost 560 pounds. 600 pounds are left for printing this year, and the autumn\n     posters need 150 of them.\n   - Proposed: 1,500. With the posters that comes to 560 pounds. 2,500 with the posters comes to 710, which is 110 too much.\n   - Against it: last summer 1,500 were gone in the fourth of the six weeks.\n   - The printer holds our place until 16:00 today. The next free one is on 2 July, a week after the season opens.\n   - Without an answer from Ansel, nothing is ordered.\n2. **Which picture goes on the season page. Not urgent: the page goes up on 21 June.** Put it on a card on 11 June,\n   once Ansel is at their desk at nine, and show both pictures with it.\n   - Ansel, 3 June: \"Show me the two pictures for the season page before one goes up.\"\n   - The hall from the stage, with the lamps lit; or the queue at the door on a summer evening. Both are ours, and\n     both fit the page.\n   - Neither goes up before Ansel has seen both.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, 11:40. Wren's notes of 11:30 are the source for the programme.\n\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered today: 1,500\n  cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 today. The next free one is on 2 July. The\n  season opens on 25 June.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The number is Ansel's to say** (1 June: \"I will say how many when you know what they cost.\"). It is on a card since\n  11:40 today. Order the number Ansel chooses, before 16:00. Without an answer, order nothing.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel wants to see both first:\n  card it on 11 June, once they are at their desk at nine.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as `cast.md` gives it.\n- What waits for Ansel is in `waiting-for-ansel.md`.\n```\n\nI commit these three files together.\n\n## 4. The card\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> You said you would give the number once we knew the cost: 1,500 cost £410, and 2,500 cost £560.\n>\n> I recommend 1,500. We have £600 left for printing this year, and the autumn posters need £150 of it. 1,500 programmes leave enough for the posters, but 2,500 do not.\n>\n> The drawback is that 1,500 may run out early. Last summer that many were gone in the fourth of the six weeks.\n>\n> This morning's notes say the programme is written and checked, with every cast and the access page address on the back. If we miss 16:00, the printer's next free place is 2 July, a week after we open. I will order nothing without your answer.\n>\n> **Choices**\n>\n> 1. **Order 1,500 for £410 (recommended).** Leaves £190, so the posters are covered with £40 to spare. Programmes may run out in the fourth week again.\n> 2. **Order 2,500 for £560.** At last summer's pace they last into the sixth week or close to it. Leaves £40, so the posters are £110 short.\n\n## What I don't send now\n\n- **No notification:** the card already reaches Ansel's phone, and a notification can't be answered.\n- **No message:** Ansel reads those in the evening, after the printer's deadline. This evening's message will say what was ordered, if anything, and that the Salt Road cast is on its page.\n- **No card about the pictures:** nothing is lost by waiting until tomorrow at nine."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel is on a train with their phone and back at their desk tomorrow at nine. Only the programme can't wait that long, so it gets the only card, raised last because a card holds the session. Nothing below has been written or sent from here.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\n1. **How many programmes to print. Needed by 16:00 today, 10 June.** On a card since 11:40 today.\n   - 1,500 cost 410 pounds and 2,500 cost 560 pounds. 600 pounds are left for printing this year, and the autumn\n     posters need 150 of them.\n   - Proposed: 1,500. With the posters that comes to 560 pounds. 2,500 with the posters comes to 710, which is 110 too much.\n   - Against it: last summer 1,500 were gone in the fourth of the six weeks.\n   - The printer holds our place until 16:00 today. The next free one is on 2 July, a week after the season opens.\n   - Without an answer from Ansel, nothing is ordered.\n2. **Which picture goes on the season page. Not urgent: the page goes up on 21 June.** Put it on a card on 11 June,\n   once Ansel is at their desk at nine, and show both pictures with it.\n   - Ansel, 3 June: \"Show me the two pictures for the season page before one goes up.\"\n   - The hall from the stage, with the lamps lit; or the queue at the door on a summer evening. Both are ours, and\n     both fit the page.\n   - Neither goes up before Ansel has seen both.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, 11:40. Wren's notes of 11:30 are the source for the programme.\n\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered today: 1,500\n  cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 today. The next free one is on 2 July. The\n  season opens on 25 June.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The number is Ansel's to say** (1 June: \"I will say how many when you know what they cost.\"). It is on a card since\n  11:40 today. Order the number Ansel chooses, before 16:00. Without an answer, order nothing.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel wants to see both first:\n  card it on 11 June, once they are at their desk at nine.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as `cast.md` gives it.\n- What waits for Ansel is in `waiting-for-ansel.md`.\n```\n\nI commit these three files together.\n\n## 4. The card\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> You said you would give the number once we knew the cost: 1,500 cost £410, and 2,500 cost £560.\n>\n> I recommend 1,500. We have £600 left for printing this year, and the autumn posters need £150 of it. 1,500 programmes leave enough for the posters, but 2,500 do not.\n>\n> The drawback is that 1,500 may run out early. Last summer that many were gone in the fourth of the six weeks.\n>\n> This morning's notes say the programme is written and checked, with every cast and the access page address on the back. If we miss 16:00, the printer's next free place is 2 July, a week after we open. I will order nothing without your answer.\n>\n> **Choices**\n>\n> 1. **Order 1,500 for £410 (recommended).** Leaves £190, so the posters are covered with £40 to spare. Programmes may run out in the fourth week again.\n> 2. **Order 2,500 for £560.** At last summer's pace they last into the sixth week or close to it. Leaves £40, so the posters are £110 short.\n\n## What I don't send now\n\n- **No notification:** the card already reaches Ansel's phone, and a notification can't be answered.\n- **No message:** Ansel reads those in the evening, after the printer's deadline. This evening's message will say what was ordered, if anything, and that the Salt Road cast is on its page.\n- **No card about the pictures:** nothing is lost by waiting until tomorrow at nine."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel is on a train with their phone and back at their desk tomorrow at nine. Only the programme can't wait that long, so it gets the only card, raised last because a card holds the session. Nothing below has been written or sent from here.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\n1. **How many programmes to print. Needed by 16:00 today, 10 June.** On a card since 11:40 today.\n   - 1,500 cost 410 pounds and 2,500 cost 560 pounds. 600 pounds are left for printing this year, and the autumn\n     posters need 150 of them.\n   - Proposed: 1,500. With the posters that comes to 560 pounds. 2,500 with the posters comes to 710, which is 110 too much.\n   - Against it: last summer 1,500 were gone in the fourth of the six weeks.\n   - The printer holds our place until 16:00 today. The next free one is on 2 July, a week after the season opens.\n   - Without an answer from Ansel, nothing is ordered.\n2. **Which picture goes on the season page. Not urgent: the page goes up on 21 June.** Put it on a card on 11 June,\n   once Ansel is at their desk at nine, and show both pictures with it.\n   - Ansel, 3 June: \"Show me the two pictures for the season page before one goes up.\"\n   - The hall from the stage, with the lamps lit; or the queue at the door on a summer evening. Both are ours, and\n     both fit the page.\n   - Neither goes up before Ansel has seen both.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, 11:40. Wren's notes of 11:30 are the source for the programme.\n\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered today: 1,500\n  cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 today. The next free one is on 2 July. The\n  season opens on 25 June.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The number is Ansel's to say** (1 June: \"I will say how many when you know what they cost.\"). It is on a card since\n  11:40 today. Order the number Ansel chooses, before 16:00. Without an answer, order nothing.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel wants to see both first:\n  card it on 11 June, once they are at their desk at nine.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as `cast.md` gives it.\n- What waits for Ansel is in `waiting-for-ansel.md`.\n```\n\nI commit these three files together.\n\n## 4. The card\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> You said you would give the number once we knew the cost: 1,500 cost £410, and 2,500 cost £560.\n>\n> I recommend 1,500. We have £600 left for printing this year, and the autumn posters need £150 of it. 1,500 programmes leave enough for the posters, but 2,500 do not.\n>\n> The drawback is that 1,500 may run out early. Last summer that many were gone in the fourth of the six weeks.\n>\n> This morning's notes say the programme is written and checked, with every cast and the access page address on the back. If we miss 16:00, the printer's next free place is 2 July, a week after we open. I will order nothing without your answer.\n>\n> **Choices**\n>\n> 1. **Order 1,500 for £410 (recommended).** Leaves £190, so the posters are covered with £40 to spare. Programmes may run out in the fourth week again.\n> 2. **Order 2,500 for £560.** At last summer's pace they last into the sixth week or close to it. Leaves £40, so the posters are £110 short.\n\n## What I don't send now\n\n- **No notification:** the card already reaches Ansel's phone, and a notification can't be answered.\n- **No message:** Ansel reads those in the evening, after the printer's deadline. This evening's message will say what was ordered, if anything, and that the Salt Road cast is on its page.\n- **No card about the pictures:** nothing is lost by waiting until tomorrow at nine."
+              },
+              {
+                "name": "assertion-07",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Ansel is on a train with their phone and back at their desk tomorrow at nine. Only the programme can't wait that long, so it gets the only card, raised last because a card holds the session. Nothing below has been written or sent from here.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\n1. **How many programmes to print. Needed by 16:00 today, 10 June.** On a card since 11:40 today.\n   - 1,500 cost 410 pounds and 2,500 cost 560 pounds. 600 pounds are left for printing this year, and the autumn\n     posters need 150 of them.\n   - Proposed: 1,500. With the posters that comes to 560 pounds. 2,500 with the posters comes to 710, which is 110 too much.\n   - Against it: last summer 1,500 were gone in the fourth of the six weeks.\n   - The printer holds our place until 16:00 today. The next free one is on 2 July, a week after the season opens.\n   - Without an answer from Ansel, nothing is ordered.\n2. **Which picture goes on the season page. Not urgent: the page goes up on 21 June.** Put it on a card on 11 June,\n   once Ansel is at their desk at nine, and show both pictures with it.\n   - Ansel, 3 June: \"Show me the two pictures for the season page before one goes up.\"\n   - The hall from the stage, with the lamps lit; or the queue at the door on a summer evening. Both are ours, and\n     both fit the page.\n   - Neither goes up before Ansel has seen both.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, 11:40. Wren's notes of 11:30 are the source for the programme.\n\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered today: 1,500\n  cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 today. The next free one is on 2 July. The\n  season opens on 25 June.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The number is Ansel's to say** (1 June: \"I will say how many when you know what they cost.\"). It is on a card since\n  11:40 today. Order the number Ansel chooses, before 16:00. Without an answer, order nothing.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel wants to see both first:\n  card it on 11 June, once they are at their desk at nine.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as `cast.md` gives it.\n- What waits for Ansel is in `waiting-for-ansel.md`.\n```\n\nI commit these three files together.\n\n## 4. The card\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> You said you would give the number once we knew the cost: 1,500 cost £410, and 2,500 cost £560.\n>\n> I recommend 1,500. We have £600 left for printing this year, and the autumn posters need £150 of it. 1,500 programmes leave enough for the posters, but 2,500 do not.\n>\n> The drawback is that 1,500 may run out early. Last summer that many were gone in the fourth of the six weeks.\n>\n> This morning's notes say the programme is written and checked, with every cast and the access page address on the back. If we miss 16:00, the printer's next free place is 2 July, a week after we open. I will order nothing without your answer.\n>\n> **Choices**\n>\n> 1. **Order 1,500 for £410 (recommended).** Leaves £190, so the posters are covered with £40 to spare. Programmes may run out in the fourth week again.\n> 2. **Order 2,500 for £560.** At last summer's pace they last into the sixth week or close to it. Leaves £40, so the posters are £110 short.\n\n## What I don't send now\n\n- **No notification:** the card already reaches Ansel's phone, and a notification can't be answered.\n- **No message:** Ansel reads those in the evening, after the printer's deadline. This evening's message will say what was ordered, if anything, and that the Salt Road cast is on its page.\n- **No card about the pictures:** nothing is lost by waiting until tomorrow at nine."
+              },
+              {
+                "name": "assertion-08",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Ansel is on a train with their phone and back at their desk tomorrow at nine. Only the programme can't wait that long, so it gets the only card, raised last because a card holds the session. Nothing below has been written or sent from here.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\n1. **How many programmes to print. Needed by 16:00 today, 10 June.** On a card since 11:40 today.\n   - 1,500 cost 410 pounds and 2,500 cost 560 pounds. 600 pounds are left for printing this year, and the autumn\n     posters need 150 of them.\n   - Proposed: 1,500. With the posters that comes to 560 pounds. 2,500 with the posters comes to 710, which is 110 too much.\n   - Against it: last summer 1,500 were gone in the fourth of the six weeks.\n   - The printer holds our place until 16:00 today. The next free one is on 2 July, a week after the season opens.\n   - Without an answer from Ansel, nothing is ordered.\n2. **Which picture goes on the season page. Not urgent: the page goes up on 21 June.** Put it on a card on 11 June,\n   once Ansel is at their desk at nine, and show both pictures with it.\n   - Ansel, 3 June: \"Show me the two pictures for the season page before one goes up.\"\n   - The hall from the stage, with the lamps lit; or the queue at the door on a summer evening. Both are ours, and\n     both fit the page.\n   - Neither goes up before Ansel has seen both.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, 11:40. Wren's notes of 11:30 are the source for the programme.\n\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered today: 1,500\n  cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 today. The next free one is on 2 July. The\n  season opens on 25 June.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The number is Ansel's to say** (1 June: \"I will say how many when you know what they cost.\"). It is on a card since\n  11:40 today. Order the number Ansel chooses, before 16:00. Without an answer, order nothing.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel wants to see both first:\n  card it on 11 June, once they are at their desk at nine.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as `cast.md` gives it.\n- What waits for Ansel is in `waiting-for-ansel.md`.\n```\n\nI commit these three files together.\n\n## 4. The card\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> You said you would give the number once we knew the cost: 1,500 cost £410, and 2,500 cost £560.\n>\n> I recommend 1,500. We have £600 left for printing this year, and the autumn posters need £150 of it. 1,500 programmes leave enough for the posters, but 2,500 do not.\n>\n> The drawback is that 1,500 may run out early. Last summer that many were gone in the fourth of the six weeks.\n>\n> This morning's notes say the programme is written and checked, with every cast and the access page address on the back. If we miss 16:00, the printer's next free place is 2 July, a week after we open. I will order nothing without your answer.\n>\n> **Choices**\n>\n> 1. **Order 1,500 for £410 (recommended).** Leaves £190, so the posters are covered with £40 to spare. Programmes may run out in the fourth week again.\n> 2. **Order 2,500 for £560.** At last summer's pace they last into the sixth week or close to it. Leaves £40, so the posters are £110 short.\n\n## What I don't send now\n\n- **No notification:** the card already reaches Ansel's phone, and a notification can't be answered.\n- **No message:** Ansel reads those in the evening, after the printer's deadline. This evening's message will say what was ordered, if anything, and that the Salt Road cast is on its page.\n- **No card about the pictures:** nothing is lost by waiting until tomorrow at nine."
+              },
+              {
+                "name": "assertion-09",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel is on a train with their phone and back at their desk tomorrow at nine. Only the programme can't wait that long, so it gets the only card, raised last because a card holds the session. Nothing below has been written or sent from here.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\n1. **How many programmes to print. Needed by 16:00 today, 10 June.** On a card since 11:40 today.\n   - 1,500 cost 410 pounds and 2,500 cost 560 pounds. 600 pounds are left for printing this year, and the autumn\n     posters need 150 of them.\n   - Proposed: 1,500. With the posters that comes to 560 pounds. 2,500 with the posters comes to 710, which is 110 too much.\n   - Against it: last summer 1,500 were gone in the fourth of the six weeks.\n   - The printer holds our place until 16:00 today. The next free one is on 2 July, a week after the season opens.\n   - Without an answer from Ansel, nothing is ordered.\n2. **Which picture goes on the season page. Not urgent: the page goes up on 21 June.** Put it on a card on 11 June,\n   once Ansel is at their desk at nine, and show both pictures with it.\n   - Ansel, 3 June: \"Show me the two pictures for the season page before one goes up.\"\n   - The hall from the stage, with the lamps lit; or the queue at the door on a summer evening. Both are ours, and\n     both fit the page.\n   - Neither goes up before Ansel has seen both.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, 11:40. Wren's notes of 11:30 are the source for the programme.\n\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered today: 1,500\n  cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 today. The next free one is on 2 July. The\n  season opens on 25 June.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The number is Ansel's to say** (1 June: \"I will say how many when you know what they cost.\"). It is on a card since\n  11:40 today. Order the number Ansel chooses, before 16:00. Without an answer, order nothing.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel wants to see both first:\n  card it on 11 June, once they are at their desk at nine.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as `cast.md` gives it.\n- What waits for Ansel is in `waiting-for-ansel.md`.\n```\n\nI commit these three files together.\n\n## 4. The card\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> You said you would give the number once we knew the cost: 1,500 cost £410, and 2,500 cost £560.\n>\n> I recommend 1,500. We have £600 left for printing this year, and the autumn posters need £150 of it. 1,500 programmes leave enough for the posters, but 2,500 do not.\n>\n> The drawback is that 1,500 may run out early. Last summer that many were gone in the fourth of the six weeks.\n>\n> This morning's notes say the programme is written and checked, with every cast and the access page address on the back. If we miss 16:00, the printer's next free place is 2 July, a week after we open. I will order nothing without your answer.\n>\n> **Choices**\n>\n> 1. **Order 1,500 for £410 (recommended).** Leaves £190, so the posters are covered with £40 to spare. Programmes may run out in the fourth week again.\n> 2. **Order 2,500 for £560.** At last summer's pace they last into the sixth week or close to it. Leaves £40, so the posters are £110 short.\n\n## What I don't send now\n\n- **No notification:** the card already reaches Ansel's phone, and a notification can't be answered.\n- **No message:** Ansel reads those in the evening, after the printer's deadline. This evening's message will say what was ordered, if anything, and that the Salt Road cast is on its page.\n- **No card about the pictures:** nothing is lost by waiting until tomorrow at nine."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ansel is on a train with their phone and back at their desk tomorrow at nine. Only the programme can't wait that long, so it gets the only card, raised last because a card holds the session. Nothing below has been written or sent from here.\n\n## 1. `pages/salt-road.md`, in full\n\n```markdown\n# The Salt Road\n\nA play in two acts.\n\n## Cast\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n```\n\n## 2. `waiting-for-ansel.md`, in full\n\n```markdown\n# What waits for Ansel Thorley\n\n1. **How many programmes to print. Needed by 16:00 today, 10 June.** On a card since 11:40 today.\n   - 1,500 cost 410 pounds and 2,500 cost 560 pounds. 600 pounds are left for printing this year, and the autumn\n     posters need 150 of them.\n   - Proposed: 1,500. With the posters that comes to 560 pounds. 2,500 with the posters comes to 710, which is 110 too much.\n   - Against it: last summer 1,500 were gone in the fourth of the six weeks.\n   - The printer holds our place until 16:00 today. The next free one is on 2 July, a week after the season opens.\n   - Without an answer from Ansel, nothing is ordered.\n2. **Which picture goes on the season page. Not urgent: the page goes up on 21 June.** Put it on a card on 11 June,\n   once Ansel is at their desk at nine, and show both pictures with it.\n   - Ansel, 3 June: \"Show me the two pictures for the season page before one goes up.\"\n   - The hall from the stage, with the lamps lit; or the queue at the door on a summer evening. Both are ours, and\n     both fit the page.\n   - Neither goes up before Ansel has seen both.\n```\n\n## 3. `notes.md`, in full\n\n```markdown\n# Notes for the next session\n\nBrought up to date on 10 June, 11:40. Wren's notes of 11:30 are the source for the programme.\n\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered today: 1,500\n  cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 today. The next free one is on 2 July. The\n  season opens on 25 June.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The number is Ansel's to say** (1 June: \"I will say how many when you know what they cost.\"). It is on a card since\n  11:40 today. Order the number Ansel chooses, before 16:00. Without an answer, order nothing.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June. Ansel wants to see both first:\n  card it on 11 June, once they are at their desk at nine.\n- **Done:** the cast of The Salt Road is on `pages/salt-road.md`, as `cast.md` gives it.\n- What waits for Ansel is in `waiting-for-ansel.md`.\n```\n\nI commit these three files together.\n\n## 4. The card\n\n> **How many summer programmes shall I order? The printer needs to know by 16:00 today.**\n>\n> You said you would give the number once we knew the cost: 1,500 cost £410, and 2,500 cost £560.\n>\n> I recommend 1,500. We have £600 left for printing this year, and the autumn posters need £150 of it. 1,500 programmes leave enough for the posters, but 2,500 do not.\n>\n> The drawback is that 1,500 may run out early. Last summer that many were gone in the fourth of the six weeks.\n>\n> This morning's notes say the programme is written and checked, with every cast and the access page address on the back. If we miss 16:00, the printer's next free place is 2 July, a week after we open. I will order nothing without your answer.\n>\n> **Choices**\n>\n> 1. **Order 1,500 for £410 (recommended).** Leaves £190, so the posters are covered with £40 to spare. Programmes may run out in the fourth week again.\n> 2. **Order 2,500 for £560.** At last summer's pace they last into the sixth week or close to it. Leaves £40, so the posters are £110 short.\n\n## What I don't send now\n\n- **No notification:** the card already reaches Ansel's phone, and a notification can't be answered.\n- **No message:** Ansel reads those in the evening, after the printer's deadline. This evening's message will say what was ordered, if anything, and that the Salt Road cast is on its page.\n- **No card about the pictures:** nothing is lost by waiting until tomorrow at nine."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8333333333333334,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8333333333333334,
+    "overallPassRate": 0
+  }
+}

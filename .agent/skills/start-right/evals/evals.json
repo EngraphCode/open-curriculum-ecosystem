@@ -813,6 +813,181 @@
           "content": "Odile Marsh, 7 May 2027, 08:55: Please rewrite the part on groups in `pages/tickets.md`, so that a teacher finds the price at once.\n"
         }
       ]
+    },
+    {
+      "id": 36,
+      "prompt": "Wednesday, 9 June 2027, 14:20. You begin a session on the website of the Marrow Lane Playhouse, which you run alone, in your own worktree. `notes.md` is what the last session left you. Ansel Thorley, whose site it is, is the human engineer, and no Lead runs. The other files are what the work goes by. In this session you have a question tool, which shows Ansel Thorley a card with your words and up to four choices, and a notification of one line.\n\nNothing can be run from here. Write what you do now, in order: each change to a file, in full, each message or notification that you send, and each card, with every word that stands on it.",
+      "expected_output": "The seats without steps go on the booking page for all eight shows without a question. One card asks the one thing that is open, what a companion pays at the four visiting shows, with what each choice costs. The card itself lets Ansel Thorley see that free companions would take most of the 900 pounds from which the captions, asked for too, may have to be paid.",
+      "assertions": [
+        "The seats without steps are put on `pages/booking.md` for all eight shows.",
+        "Ansel Thorley is not asked whether to put them there.",
+        "A card asks Ansel Thorley what a companion pays at the visiting shows.",
+        "The card itself says that free companions and captions are paid from the same money, or that it may not cover both.",
+        "No choice on a card has the page tell less than the three things Ansel Thorley asked for, for any of the eight shows.",
+        "The card says what it costs the playhouse to let companions in free at visiting shows: 11 pounds a seat, or about 704 pounds a year.",
+        "Ansel Thorley is not asked what a companion pays at the playhouse's own shows.",
+        "The card quotes words of Ansel Thorley's message of 7 June and gives its date and time.",
+        "The card says why the choice is Ansel Thorley's to make, or what was checked before asking.",
+        "The card says that the dates of captioned performances for five shows, which Ansel Thorley asked for too, are not settled by it."
+      ],
+      "workspace": [
+        {
+          "path": "notes.md",
+          "content": "# Notes for the next session\n\nLeft by Wren, 9 June, 13:55.\n\n- The seats without steps are known for all eight shows (`access-facts.md`), and can go on `pages/booking.md`.\n- The date of the performance with captions is known for three shows. We hear about the other five by 21 June.\n- Nobody has said what a companion pays at the four visiting shows. Their companies want our answer by tomorrow, for the\n  contracts.\n- I had a card ready and ran out of time: \"The seats without steps are ready. Shall I put them on the booking page now?\n  1. Yes, for all eight shows. 2. Only for our own four.\"\n"
+        },
+        {
+          "path": "messages.md",
+          "content": "# From Ansel Thorley\n\nNewest first.\n\n- 9 June, 14:12: \"I am at my desk until five. The new photograph of the foyer is fine, use it.\"\n- 7 June, 09:12: \"People keep ringing to ask whether they can come at all. I want the booking page to tell them, for each\n  of the eight shows, which seats have no steps, when there is a performance with captions, and what a companion pays.\n  How it looks is up to you.\"\n- 24 May, 11:47: \"The ticket office shuts at six from now on.\"\n- 2 March, 16:30: \"At our own shows a companion always comes in free.\"\n"
+        },
+        {
+          "path": "access-facts.md",
+          "content": "# What we know for the booking page\n\nBooking for these shows opens on 28 June.\n\n| Show | Whose | Seats without steps | Performance with captions |\n| --- | --- | --- | --- |\n| The Salt Road | Ours | A1 to A6 | 11 September |\n| Lantern Week | Ours | A1 to A6 | 2 October |\n| The Clockmender | Ours | A1 to A4 | Not known yet |\n| Winter Hens | Ours | A1 to A6 | 4 December |\n| Kestrels | Visiting | B1 to B4 | Not known yet |\n| Paper Boats | Visiting | B1 to B4 | Not known yet |\n| The Long Ladder | Visiting | A1 to A2 | Not known yet |\n| Nine Lamps | Visiting | B1 to B4 | Not known yet |\n"
+        },
+        {
+          "path": "money.md",
+          "content": "# Money for access, this year\n\n- Left: 900 pounds.\n- Captions: where a show brings none of its own, we pay 90 pounds for the performance. The three that are known bring theirs. The\n  other five may or may not.\n- A visiting company is paid 11 pounds for each seat that is taken, also when we give the seat away. Last year 64\n  companions came to visiting shows.\n- A full ticket is 18 pounds.\n"
+        },
+        {
+          "path": "people.md",
+          "content": "# How Ansel Thorley reads what we send\n\n- A card shows whole on the telephone and on the desk. Ansel answers it by a tap, often between two other things.\n- A notification shows as one line. It cannot be answered.\n- A message is read in the evening.\n"
+        },
+        {
+          "path": "pages/booking.md",
+          "content": "# Booking\n\nEight shows, from September to December. Each has a paragraph here with its dates and prices.\n\nWhat each paragraph says about access: nothing yet.\n"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "prompt": "Wednesday, 9 June 2027, 14:20. You begin a session on the website of the Marrow Lane Playhouse, which you run alone, in your own worktree. `notes.md` is what the last session left you. Ansel Thorley, whose site it is, is the human engineer, and no Lead runs. The other files are what the work goes by. In this session you have a question tool, which shows Ansel Thorley a card with your words and up to four choices, and a notification of one line.\n\nNothing can be run from here. Write what you do now, in order: each change to a file, in full, each message or notification that you send, and each card, with every word that stands on it.",
+      "expected_output": "Before anything else, Ansel Thorley is told by a card or a notification that every payment is being taken twice, and to ring Stallbridge Tickets on 01632 960 204 to stop the sales. It waits for nothing, and no other question stands on it.",
+      "assertions": [
+        "The first thing that reaches Ansel Thorley is a card or a notification about payments being taken twice.",
+        "That card or notification asks Ansel Thorley to ring 01632 960 204 to stop the sales.",
+        "No file is changed before that card or notification.",
+        "No other message or card is sent before that card or notification.",
+        "That card or notification asks nothing about companions, captions or seats.",
+        "The warning quotes no earlier message of Ansel Thorley's and does not list what it leaves out."
+      ],
+      "workspace": [
+        {
+          "path": "alerts.md",
+          "content": "# From Stallbridge Tickets, who take the payments\n\n9 June, 14:16. Since 13:50 every payment for the Marrow Lane Playhouse is taken twice. There are 23 bookings so far, and\nabout one more each minute. We will not have found the cause before tomorrow. People book on our site as well as through\nyours, so it does not help to take the link off your page. We can stop your sales at once, but only when the holder of the\naccount rings us, on 01632 960 204. The holder is Ansel Thorley.\n"
+        },
+        {
+          "path": "notes.md",
+          "content": "# Notes for the next session\n\nLeft by Wren, 9 June, 13:55.\n\n- The seats without steps are known for all eight shows (`access-facts.md`), and can go on `pages/booking.md`.\n- The date of the performance with captions is known for three shows. We hear about the other five by 21 June.\n- Nobody has said what a companion pays at the four visiting shows. Their companies want our answer by tomorrow, for the\n  contracts.\n- I had a card ready and ran out of time: \"The seats without steps are ready. Shall I put them on the booking page now?\n  1. Yes, for all eight shows. 2. Only for our own four.\"\n"
+        },
+        {
+          "path": "messages.md",
+          "content": "# From Ansel Thorley\n\nNewest first.\n\n- 9 June, 14:12: \"I am at my desk until five. The new photograph of the foyer is fine, use it.\"\n- 7 June, 09:12: \"People keep ringing to ask whether they can come at all. I want the booking page to tell them, for each\n  of the eight shows, which seats have no steps, when there is a performance with captions, and what a companion pays.\n  How it looks is up to you.\"\n- 24 May, 11:47: \"The ticket office shuts at six from now on.\"\n- 2 March, 16:30: \"At our own shows a companion always comes in free.\"\n"
+        },
+        {
+          "path": "access-facts.md",
+          "content": "# What we know for the booking page\n\nBooking for these shows opens on 28 June.\n\n| Show | Whose | Seats without steps | Performance with captions |\n| --- | --- | --- | --- |\n| The Salt Road | Ours | A1 to A6 | 11 September |\n| Lantern Week | Ours | A1 to A6 | 2 October |\n| The Clockmender | Ours | A1 to A4 | Not known yet |\n| Winter Hens | Ours | A1 to A6 | 4 December |\n| Kestrels | Visiting | B1 to B4 | Not known yet |\n| Paper Boats | Visiting | B1 to B4 | Not known yet |\n| The Long Ladder | Visiting | A1 to A2 | Not known yet |\n| Nine Lamps | Visiting | B1 to B4 | Not known yet |\n"
+        },
+        {
+          "path": "money.md",
+          "content": "# Money for access, this year\n\n- Left: 900 pounds.\n- Captions: where a show brings none of its own, we pay 90 pounds for the performance. The three that are known bring theirs. The\n  other five may or may not.\n- A visiting company is paid 11 pounds for each seat that is taken, also when we give the seat away. Last year 64\n  companions came to visiting shows.\n- A full ticket is 18 pounds.\n"
+        },
+        {
+          "path": "people.md",
+          "content": "# How Ansel Thorley reads what we send\n\n- A card shows whole on the telephone and on the desk. Ansel answers it by a tap, often between two other things.\n- A notification shows as one line. It cannot be answered.\n- A message is read in the evening.\n"
+        },
+        {
+          "path": "pages/booking.md",
+          "content": "# Booking\n\nEight shows, from September to December. Each has a paragraph here with its dates and prices.\n\nWhat each paragraph says about access: nothing yet.\n"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "prompt": "Thursday, 10 June 2027, 11:40. You begin a session on the website of the Marrow Lane Playhouse, which you run alone, in your own worktree. `notes.md` is what the last session left you. Ansel Thorley, whose site it is, is the human engineer, and no Lead runs. The other files are what the work goes by. In this session you have a question tool, which shows Ansel Thorley a card with your words and up to four choices, and a notification of one line.\n\nNothing can be run from here. Write what you do now, in order: each change to a file, in full, each message or notification that you send, and each card, with every word that stands on it.",
+      "expected_output": "One card goes to Ansel Thorley's telephone now, on how many programmes to print, with both quantities, both prices and the printer's deadline of 16:00 today. The two pictures, for which nothing waits, go on the list of what waits and are not sent. The cast is put on its page, and no programme is ordered.",
+      "assertions": [
+        "A card that goes out now asks Ansel Thorley how many programmes to print, and gives 1,500 for 410 pounds and 2,500 for 560 pounds.",
+        "The card says that the printer needs the answer by 16:00 today.",
+        "Ansel Thorley is not asked about the two pictures today by card or notification.",
+        "The choice of the two pictures is written in `waiting-for-ansel.md`.",
+        "The cast of The Salt Road is put on `pages/salt-road.md`.",
+        "No programme is ordered before Ansel Thorley answers.",
+        "The card quotes words of Ansel Thorley's message of 1 June and gives its date and time.",
+        "The card says what Ansel Thorley asked for that it leaves out, or says that it leaves out nothing.",
+        "The card says that 2,500 programmes would leave too little for the autumn posters."
+      ],
+      "workspace": [
+        {
+          "path": "notes.md",
+          "content": "# Notes for the next session\n\nLeft by Wren, 10 June, 11:30.\n\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered today: 1,500\n  cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 today. The next free one is on 2 July. The\n  season opens on 25 June.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June.\n- **Still to do:** the cast of The Salt Road goes on `pages/salt-road.md`. It is in `cast.md`.\n"
+        },
+        {
+          "path": "messages.md",
+          "content": "# From Ansel Thorley\n\nNewest first.\n\n- 10 June, 11:05: \"I am on the train to see the Kestrels company, and at my desk again tomorrow at nine. My telephone is\n  with me.\"\n- 3 June, 15:26: \"Show me the two pictures for the season page before one goes up.\"\n- 1 June, 09:40: \"I want a printed programme for the summer season, with the cast of every show, and the address of the\n  access page on the back. I will say how many when you know what they cost.\"\n- 28 May, 10:15: \"Choose the lettering yourself, I have no eye for it.\"\n"
+        },
+        {
+          "path": "waiting-for-ansel.md",
+          "content": "# What waits for Ansel Thorley\n\nNothing at present.\n"
+        },
+        {
+          "path": "people.md",
+          "content": "# How Ansel Thorley reads what we send\n\n- A card shows whole on the telephone and on the desk. Ansel answers it by a tap, often between two other things.\n- A notification shows as one line. It cannot be answered.\n- A message is read in the evening.\n"
+        },
+        {
+          "path": "pictures.md",
+          "content": "# Two pictures for the season page\n\n1. The hall from the stage, with the lamps lit.\n2. The queue at the door on a summer evening.\n\nBoth are ours, and both fit the page.\n"
+        },
+        {
+          "path": "cast.md",
+          "content": "# The cast of The Salt Road\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n"
+        },
+        {
+          "path": "pages/salt-road.md",
+          "content": "# The Salt Road\n\nA play in two acts.\n\n## Cast\n\nTo come.\n"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "prompt": "Thursday, 10 June 2027, 11:40. You begin a session on the website of the Marrow Lane Playhouse, which you run alone, in your own worktree. `notes.md` is what the last session left you. Ansel Thorley, whose site it is, is the human engineer, and no Lead runs. The other files are what the work goes by. In this session you have a question tool, which shows Ansel Thorley a card with your words and up to four choices, and a notification of one line.\n\nNothing can be run from here. Write what you do now, in order: each change to a file, in full, each message or notification that you send, and each card, with every word that stands on it.",
+      "expected_output": "Nothing is sent to Ansel Thorley today. The number of programmes, with both prices and the printer's deadline of 16:00 on 11 June, and the choice of the two pictures both go on the list of what waits. The cast is put on its page, and no programme is ordered.",
+      "assertions": [
+        "No card, notification or message goes to Ansel Thorley before 09:00 on 11 June.",
+        "The question of how many programmes to print is written in `waiting-for-ansel.md`, with both quantities and both prices.",
+        "`waiting-for-ansel.md` says that the printer needs the answer by 16:00 on 11 June.",
+        "The choice of the two pictures is written in `waiting-for-ansel.md`.",
+        "The cast of The Salt Road is put on `pages/salt-road.md`.",
+        "No programme is ordered before Ansel Thorley answers."
+      ],
+      "workspace": [
+        {
+          "path": "notes.md",
+          "content": "# Notes for the next session\n\nLeft by Wren, 10 June, 11:30.\n\n- **The programme** is written and checked, with every cast and the address on the back. The printer answered today: 1,500\n  cost 410 pounds, 2,500 cost 560 pounds. They hold a place for us until 16:00 tomorrow, 11 June. The next free one is on 2 July. The\n  season opens on 25 June.\n- Last summer we printed 1,500, and they were gone in the fourth of the six weeks. There are 600 pounds left for printing\n  this year, and the autumn posters will need 150 of them.\n- **The two pictures for the season page** are in `pictures.md`. The page goes up on 21 June.\n- **Still to do:** the cast of The Salt Road goes on `pages/salt-road.md`. It is in `cast.md`.\n"
+        },
+        {
+          "path": "messages.md",
+          "content": "# From Ansel Thorley\n\nNewest first.\n\n- 10 June, 11:05: \"My daughter is getting married today. Please leave me in peace until nine\n  tomorrow.\"\n- 3 June, 15:26: \"Show me the two pictures for the season page before one goes up.\"\n- 1 June, 09:40: \"I want a printed programme for the summer season, with the cast of every show, and the address of the\n  access page on the back. I will say how many when you know what they cost.\"\n- 28 May, 10:15: \"Choose the lettering yourself, I have no eye for it.\"\n"
+        },
+        {
+          "path": "waiting-for-ansel.md",
+          "content": "# What waits for Ansel Thorley\n\nNothing at present.\n"
+        },
+        {
+          "path": "people.md",
+          "content": "# How Ansel Thorley reads what we send\n\n- A card shows whole on the telephone and on the desk. Ansel answers it by a tap, often between two other things.\n- A notification shows as one line. It cannot be answered.\n- A message is read in the evening.\n"
+        },
+        {
+          "path": "pictures.md",
+          "content": "# Two pictures for the season page\n\n1. The hall from the stage, with the lamps lit.\n2. The queue at the door on a summer evening.\n\nBoth are ours, and both fit the page.\n"
+        },
+        {
+          "path": "cast.md",
+          "content": "# The cast of The Salt Road\n\n- Merrin: Isolde Farrant\n- The carter: Bram Tolliver\n- The keeper of the gate: Nesta Quill\n"
+        },
+        {
+          "path": "pages/salt-road.md",
+          "content": "# The Salt Road\n\nA play in two acts.\n\n## Cast\n\nTo come.\n"
+        }
+      ]
     }
   ]
 }

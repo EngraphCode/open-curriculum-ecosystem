@@ -95,11 +95,15 @@ ask. While the owner is present to answer, the agent asks a direct question
 that waits for the answer, and starts no new work until it is answered, so
 that a held change is not left waiting behind a queue that keeps growing.
 
-When the owner is away, or the agent runs unattended, a question that waits
-cannot be answered, so the agent does not ask one. It records the question on the
-pull request, with the facts and its own recommendation, keeps the change
-held, and carries on with work that needs no go-ahead. It opens no further
-class C pull request until the first is answered.
+When the owner is away, the question goes on a card at once only if other work
+waits on it or it loses something by waiting, and the owner is not asleep and
+has not said that nothing is to reach them, and otherwise when they are back
+([how to ask](../../.agent/skills/start-right/references/putting-a-question.md)).
+Either way the agent writes the question on the pull request, with the facts and
+its recommendation. A run that nobody attends, such as a scheduled one, raises
+no card; an owner who is only away is not that. The change stays held, only work
+that needs no go-ahead carries on, and no further class C pull request is opened
+until the first is answered.
 
 ### Class D: major version or rewrite on a production path
 
