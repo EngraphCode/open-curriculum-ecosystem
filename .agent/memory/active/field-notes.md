@@ -1313,3 +1313,21 @@ One case, one session of a Lead Coordinator, as the Lead reported it.
   agent's own definition, which is in view at every turn, and says what to write in place of the message. The words are now
   in `lead-coordinator`. What would show it wrong: a Lead started from that definition who still writes to the human
   engineer because an agent wrote. Then more words will not help, and it needs a check.
+
+## 2026-12-28: five things seen in upkeep, each once (Herring rides Reef, f21b01)
+
+- **A new field on the shared claims file would have stopped every older checkout from writing claims.** Seen in the code by
+  the builder, before the merge, and not tried. The value got a file of its own. What it changes: before a field is added to a
+  file that many checkouts write, read how an older checkout parses it.
+- **A line in a skill's reference reached a session in two of four runs,** only where the page had been opened. The same line in
+  the start hook's text was followed in three of three. What it changes: what every session must do at its start stands in
+  what it is given at its start.
+- **A decision record of the Practice Core still held the old rule on removing tests after the directives had been mended.** A
+  search line by line had also missed an old name that was wrapped over two lines. What it changes: search the Core as well as
+  the directives, and across line ends.
+- **The commit hook lints the packages that the working tree changes, and not what is staged.** Two Coordinators had believed
+  otherwise, and reading the hook settled it. What it changes: a commit of Markdown alone is quick only where no package has an
+  uncommitted change.
+- **Work left uncommitted over a night of quiet met a hold in the morning,** given before its first commit (29 December). It
+  stood on one computer until the hold was lifted. What it changes: before a night when no gate may run, finish or commit each
+  piece while gates may still run, and start no new one that cannot be committed.
