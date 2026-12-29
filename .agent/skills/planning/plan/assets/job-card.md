@@ -6,7 +6,7 @@
 # Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.
 # The front matter has at most 5,000 characters, and the page below it at most 60 lines and 4,000 characters.
 # The file lies at `job-cards/<name>.md` in the folder of its repository's plans. To check it, run `pnpm agent-tools:plans` with `--root <repository>=<that folder>` for its repository, and for each that its plans are read with.
-# Where a card falls short, take its file out, and write a better card with an `id` of its own.
+# Where a card falls short, take its file out, and write a better card with an `id` of its own. A card with a step that writes code or a test names the skill `write-code` in `documents`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first.
 id: new
 type: JobCard
 # The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
@@ -153,7 +153,7 @@ What the five add here to the plan above: what goes wrong without these steps, w
 ## Why
 
 <!--
-Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, the text begins with `Our own reading:`. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so.
+Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, put `Our own reading:` before the first sentence that is yours. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so.
 Under `## Why`, write why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done.
 -->
 
@@ -167,6 +167,6 @@ The page has the heading `## Who gains`, with an entry for each who gains under 
 ## Impact
 
 <!--
-What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round. Where nobody told you of a gain and you worked it out yourself, the text begins with `Our own reading:`.
+What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round. Where nobody told you of a gain and you worked it out yourself, put `Our own reading:` before the first sentence that is yours.
 Under `## Impact`, write what changes for people, or in the world, once those who gain can do what their `Value` says.
 -->

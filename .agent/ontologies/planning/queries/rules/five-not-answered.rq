@@ -2,6 +2,7 @@
 # The words of the form are read from the messages themselves, so a new wording there is held at once. Where a message on a heading goes on with "Say", what follows that is held too, by itself, with its word "Say", and with the sentence before it. The first sentence, and the whole, are held with their word "write" too. A message that holds none of them is compared whole, and no answer is that. A definition is held whole, without what it says last of the writer's own reading, which opens with "Where nobody told you", and by its first sentence. Only letters and digits count, and a capital is the same as a small letter.
 # The words "Our own reading:" that open a text are left out, and what follows them is judged. A text with nothing after them is refused, and so is a criterion whose only letters are those of a sign such as `&nbsp;`.
 # A text is refused when each of its words is on the list, so signs beside them change nothing. One other word lets it pass, and a number is one: "14 pending → 0 pending" is an answer.
+# Only a `Why` and an `Impact` may be the writer's own reading, so the message tells the writer of those two alone how to mark one.
 # It is a comparison of whole texts. A short answer passes, and whether an answer is a good one is for a person to judge.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -24,6 +25,7 @@ WHERE {
       VALUES ?listed {
         "TBD" "TBC" "TBA" "TODO" "to be decided" "to be confirmed" "to be written" "to be determined" "to be announced"
         "none" "n/a" "not applicable" "unknown" "not known" "pending" "placeholder" "FIXME" "WIP" "xxx"
+        "yet" "not yet" "not yet known" "see the plan above"
       }
       # Between two letters of one word a sign may stand, as in `T.B.A.`.
       BIND(REPLACE(LCASE(REPLACE(?listed, "[^\\p{L}]+", "")), "(.)", "-?$1") AS ?letters)
@@ -72,5 +74,5 @@ WHERE {
     LCASE(REPLACE(?answer, "[^\\p{L}\\p{N}]+", "")) = LCASE(REPLACE(STR(?words), "[^\\p{L}\\p{N}]+", ""))) AS ?same)
   FILTER(?same)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("`", ?name, "` says \"", ?text, "\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing.") AS ?message)
+  BIND(CONCAT("`", ?name, "` says \"", ?text, "\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing.", IF(?part IN (plan:why, plan:impact), " Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`.", "")) AS ?message)
 }

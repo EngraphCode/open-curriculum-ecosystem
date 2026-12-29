@@ -40,7 +40,8 @@ plan:Vision a owl:Class ;
   plan:maxLines 30 ;
   plan:maxCharacters 2000 ;
   plan:maxFrontMatter 1000 ;
-  plan:ownAnswers "No plan stands above this one. Its five hold for the whole repository, for as long as it is there: why it exists at all, who gains from everything in it, and what then changes for them." .
+  plan:ownAnswers "No plan stands above this one. Its five hold for the whole repository, for as long as it is there: why it exists at all, who gains from everything in it, and what then changes for them." ;
+  skos:scopeNote "The limit of 2,000 characters holds until plans become data, unless the human engineer's review of the limits changes it first."@en .
 
 plan:Initiative a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7af3-bfa6-9e0152021638" ;
@@ -98,7 +99,7 @@ plan:JobCard a owl:Class ;
   plan:maxCharacters 4000 ;
   plan:maxFrontMatter 5000 ;
   plan:ownAnswers "What the five add here to the plan above: what goes wrong without these steps, who uses their result, and what is different for them as soon as the card has been run. Repeat none of what stands above." ;
-  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own."@en .
+  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own. A card with a step that writes code or a test names the skill `write-code` in `documents`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first."@en .
 
 # ---------------- what a plan holds
 
@@ -1101,7 +1102,7 @@ plan:job a owl:DatatypeProperty ;
 plan:why a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-792d-8924-e22f2c884d85" ;
   rdfs:label "Why"@en ;
-  skos:definition "Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, the text begins with `Our own reading:`. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so."@en ;
+  skos:definition "Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, put `Our own reading:` before the first sentence that is yours. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
@@ -1109,7 +1110,7 @@ plan:why a owl:DatatypeProperty ;
 plan:impact a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-7b31-8084-c8405233d785" ;
   rdfs:label "Impact"@en ;
-  skos:definition "What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round. Where nobody told you of a gain and you worked it out yourself, the text begins with `Our own reading:`."@en ;
+  skos:definition "What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round. Where nobody told you of a gain and you worked it out yourself, put `Our own reading:` before the first sentence that is yours."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .

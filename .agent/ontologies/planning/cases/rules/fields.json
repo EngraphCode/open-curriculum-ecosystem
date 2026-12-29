@@ -1043,7 +1043,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"TBD\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"TBD\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1058,7 +1058,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"TODO\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Impact` says \"TODO\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1148,7 +1148,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"To be decided\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"To be decided\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1193,7 +1193,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"None.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Impact` says \"None.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1238,7 +1238,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"FIXME\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"FIXME\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1253,7 +1253,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"WIP\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Impact` says \"WIP\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1358,7 +1358,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"Why this work is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"Why this work is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1373,7 +1373,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once those who gain can do what their `Value` says.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once those who gain can do what their `Value` says.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1414,7 +1414,7 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "Fewer trips are wasted, so members try again next time.",
-              "to": "What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round. Where nobody told you of a gain and you worked it out yourself, the text begins with `Our own reading:`."
+              "to": "What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round. Where nobody told you of a gain and you worked it out yourself, put `Our own reading:` before the first sentence that is yours."
             }
           ]
         },
@@ -1430,7 +1430,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1445,7 +1445,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once those who gain can do what the work lets them do.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once those who gain can do what the work lets them do.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1460,7 +1460,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"To be determined\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"To be determined\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1505,7 +1505,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"Pending.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Impact` says \"Pending.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1520,7 +1520,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"TBD TBD\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"TBD TBD\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1535,7 +1535,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"TBD, TODO\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Impact` says \"TBD, TODO\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1625,7 +1625,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"What is wrong or missing today, or about to happen, and what follows if nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"What is wrong or missing today, or about to happen, and what follows if nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1640,7 +1640,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"Why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"Why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1655,7 +1655,7 @@
             }
           ],
           "says": {
-            "example/planning-vision.md": "`Why` says \"Why this repository is there.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/planning-vision.md": "`Why` says \"Why this repository is there.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1670,7 +1670,7 @@
             }
           ],
           "says": {
-            "example/planning-vision.md": "`Why` says \"What people would have to live with, or go without, if nobody worked on it.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/planning-vision.md": "`Why` says \"What people would have to live with, or go without, if nobody worked on it.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1685,7 +1685,7 @@
             }
           ],
           "says": {
-            "example/planning-vision.md": "`Why` says \"Why this repository is there. Say what people would have to live with, or go without, if nobody worked on it.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/planning-vision.md": "`Why` says \"Why this repository is there. Say what people would have to live with, or go without, if nobody worked on it.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1700,7 +1700,7 @@
             }
           ],
           "says": {
-            "example/initiatives/borrowing.md": "`Why` says \"Why this change is wanted.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/initiatives/borrowing.md": "`Why` says \"Why this change is wanted.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1715,7 +1715,7 @@
             }
           ],
           "says": {
-            "example/initiatives/borrowing.md": "`Why` says \"What is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/initiatives/borrowing.md": "`Why` says \"What is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1730,7 +1730,7 @@
             }
           ],
           "says": {
-            "example/initiatives/borrowing.md": "`Why` says \"Why this change is wanted. Say what is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/initiatives/borrowing.md": "`Why` says \"Why this change is wanted. Say what is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1745,7 +1745,7 @@
             }
           ],
           "says": {
-            "example/strategic-plans/first-loans.md": "`Why` says \"Why this bet is made.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/strategic-plans/first-loans.md": "`Why` says \"Why this bet is made.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1760,7 +1760,7 @@
             }
           ],
           "says": {
-            "example/strategic-plans/first-loans.md": "`Why` says \"What is wrong or missing, and what goes on, or gets worse, for as long as nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/strategic-plans/first-loans.md": "`Why` says \"What is wrong or missing, and what goes on, or gets worse, for as long as nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1775,7 +1775,7 @@
             }
           ],
           "says": {
-            "example/strategic-plans/first-loans.md": "`Why` says \"Why this bet is made. Say what is wrong or missing, and what goes on, or gets worse, for as long as nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/strategic-plans/first-loans.md": "`Why` says \"Why this bet is made. Say what is wrong or missing, and what goes on, or gets worse, for as long as nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1790,7 +1790,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"Say what is wrong or missing today, or about to happen, and what follows if nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"Say what is wrong or missing today, or about to happen, and what follows if nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1805,7 +1805,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"Write why this work is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"Write why this work is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1820,7 +1820,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"Why this work is done, for a reader who does not know.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"Why this work is done, for a reader who does not know.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1835,7 +1835,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1846,11 +1846,11 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "Nobody can see from home what is in, and more members give up each month.",
-              "to": "Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, the text begins with `Our own reading:`. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so."
+              "to": "Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, put `Our own reading:` before the first sentence that is yours. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so."
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, the text begins with `Our own reading:`. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, put `Our own reading:` before the first sentence that is yours. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1865,7 +1865,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"Write why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"Write why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -1990,7 +1990,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"Our own reading: TBD\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"Our own reading: TBD\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -2005,7 +2005,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"**Our own reading:** to be decided\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Impact` says \"**Our own reading:** to be decided\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -2020,7 +2020,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"Our own reading:\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"Our own reading:\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
         },
         {
@@ -2035,8 +2035,83 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"Our own reading: why this work is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+            "example/delivery-plans/book.md": "`Why` says \"Our own reading: why this work is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
           }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says \"Not known yet.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
+          },
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "Not known yet."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says \"Not yet known.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
+          },
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "Not yet known."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says \"See the plan above.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
+          },
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "See the plan above."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Not yet` says \"Not yet.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing."
+          },
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "**Happened:** Nine members came for a drill in October, and it was out.",
+              "to": "**Not yet:** Not yet."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` says \"Yet to be decided.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and its commits, and begin with `Our own reading:`."
+          },
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "Yet to be decided."
+            }
+          ]
         }
       ],
       "twins": [
@@ -2201,6 +2276,27 @@
             "in": "example/delivery-plans/book.md",
             "from": "Fewer trips are wasted, so members try again next time.",
             "to": "Our own reading: fewer trips are wasted."
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Nobody can see from home what is in, and more members give up each month.",
+            "to": "It is not known yet which tools are in, so more members give up each month."
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Nobody can see from home what is in, and more members give up each month.",
+            "to": "See the plan above, The first loans: it ended with two households that came for nothing."
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "**Happened:** Nine members came for a drill in October, and it was out.",
+            "to": "**Not yet:** Not yet. The members of the next street join in May, and will need one."
           }
         ]
       ]
@@ -2880,6 +2976,21 @@
           "says": {
             "example/delivery-plans/book.md": "`Impact` says the same as `Intent`. There stands what will be there when the delivery is done, and that is not what `Impact` is for. Say in `Impact` what it alone answers."
           }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says the same as the title. There stands what the plan is called, and that is not what `Why` is for. Say in `Why` what it alone answers."
+          },
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "The loans book."
+            }
+          ]
         }
       ],
       "twins": [
@@ -2966,6 +3077,13 @@
             "in": "example/delivery-plans/book.md",
             "from": "Fewer trips are wasted, so members try again next time.",
             "to": "Our own reading: with one thing that a household can use by itself, fewer trips are wasted."
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Nobody can see from home what is in, and more members give up each month.",
+            "to": "The loans book is on paper, so nobody can see from home what is in."
           }
         ]
       ]

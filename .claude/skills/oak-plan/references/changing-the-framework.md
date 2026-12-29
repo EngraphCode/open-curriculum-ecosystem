@@ -19,7 +19,8 @@ Green checks do not show that pages, messages and other repositories' plans stil
    private record. That a plan does not fit is no reason: a limit that moves for one plan holds none.
 2. **Edit the rule, and run it at once over the plans of every repository that uses the rules,** all in one run, since
    some limits count across them. Ask the Coordinator which they are.
-   - A rule lands only in the change in which every current plan passes it. No new rule compares with the main branch in
+   - A rule lands only in the change in which every current plan of this repository passes it. Those of other
+     repositories are brought into line as step 8 says. No new rule compares with the main branch in
      order to let a plan pass. These still pass over what that branch already has: `conflicting-both-live`,
      `ended-with-unmet`, `enters-with-nothing`, `new-work-while-yielded`, `place-not-found`, `proof-names-run`,
      `repair-of-paused`, `repository-not-read`, `restores-accepted` and `starts-too-early` a plan that is live, started or
