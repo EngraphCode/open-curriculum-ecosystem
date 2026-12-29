@@ -56,7 +56,7 @@ export interface TextFile {
 
 /** What a file says beside its text, where it holds a plan whose prose stands in entries, or whose gains are data. */
 export interface WithEntries {
-  /** What is said of the entries, of the waits that they tell, of the orders of lists and of the gains, which no page has. */
+  /** What is said of the entries, of what they tell to wait or not to wait, of the orders of lists and of the gains, which no page has. */
   readonly setAside?: readonly Quad[];
   /** The statements by which the plan has the gains of its file, in their order. */
   readonly gains?: readonly Quad[];

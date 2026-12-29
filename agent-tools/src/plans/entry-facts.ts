@@ -20,11 +20,11 @@ import { PLAN_BASE } from './vocabulary.js';
 /** A plan as the text of its page, with what its file says of its entries. */
 export interface PlanWithEntries extends PlanText, WithEntries {}
 
-/** All that is said of the entries of some plans, of the waits that they tell and of the orders of lists. */
+/** All that is said of the entries of some plans, of what they tell to wait or not to wait, and of the orders of lists. */
 export const entryFacts = (plans: readonly PlanWithEntries[]): readonly Quad[] =>
   plans.flatMap(({ setAside = [] }) => setAside);
 
-/** The file of each entry, wait and order of a list, so that a fault in one is told with its file. */
+/** The file of each entry, wait, thing that does not wait and order of a list, so that a fault in one is told with its file. */
 export const entryOrigins = (plans: readonly PlanWithEntries[]): ReadonlyMap<string, PlanOrigin> =>
   new Map(
     plans.flatMap(({ repository, path, setAside = [] }) =>
@@ -44,7 +44,7 @@ function madeOrigins(
   return gainOrigins(gainFacts(inBlocks), origins);
 }
 
-/** The addresses that a file gives to its entries, its waits, its orders of lists and its gains. */
+/** The addresses that a file gives to its entries, its waits, what does not wait, its orders of lists and its gains. */
 function addressesIn({ setAside = [], gains = [] }: PlanWithEntries): ReadonlySet<string> {
   return new Set(
     [...setAside.map(({ subject }) => subject), ...gains.map(({ object }) => object)]
@@ -72,8 +72,8 @@ function filesOfEntries(
 }
 
 /**
- * Refuse each address of an entry, a wait, the order of a list or a gain that another file has too, for one of its
- * own, for a plan or a part of one, or for a gain whose address is made. All that is said of an address meets in
+ * Refuse each address of an entry, a wait, what does not wait, the order of a list or a gain that another file has
+ * too, for one of its own, for a plan or a part of one, or for a gain whose address is made. All that is said of an address meets in
  * the graph, so the two would be read as one thing. Each file has its fault, in the words that the loader has for
  * the id of two plans.
  *

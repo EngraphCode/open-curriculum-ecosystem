@@ -256,23 +256,34 @@ Its list of words and phrases is matched over the whole text: `TBD, TODO`, `Not 
 `planning.ttl` declares how the prose of a plan is held as data, one statement at a time. `context.jsonld` has no word
 for these terms, so they are for Turtle alone.
 
-| Class            | What it holds                                                                                            |
-| ---------------- | -------------------------------------------------------------------------------------------------------- |
-| `plan:Entry`     | One smallest statement, to the letter, in `plan:text`                                                     |
-| `plan:ToldWait`  | A wait that an entry tells: what comes first, what comes after, and what of it is held back               |
-| `plan:ListOrder` | What the order of a list of the plan's own parts says, such as that of its criteria                       |
+| Class             | What it holds                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------- |
+| `plan:Entry`      | One smallest statement, to the letter, in `plan:text`                                       |
+| `plan:ToldWait`   | A wait that an entry tells: what comes first, what comes after, and what of it is held back |
+| `plan:ToldNoWait` | What an entry tells of two things where one does not wait for the other                     |
+| `plan:ListOrder`  | What the order of a list of the plan's own parts says, such as that of its criteria         |
 
 An entry says in which field of which plan or part it stands, by `plan:ofField` and `plan:entryOf`, and its
 `plan:place` among the entries of that field. `plan:layoutBefore` is the layout before it, and `plan:layoutAfter` what stands
 after the last entry of the field. `plan:readAs` says what it does in the plan, by a `plan:EntryKind`.
 
-An end of a wait is the address of a thing, which may be the plan itself, or a `plan:WaitEnd` where it is no id.
+An entry leads to each wait by `plan:tellsWait`, and to each `plan:ToldNoWait` by `plan:tellsNoWait`. Both name their two things
+by `plan:firstThing` and `plan:thenThing`: in the one `thenThing` waits for `firstThing`, and in the other it does not. A
+`plan:ToldNoWait` has no `plan:holdsBack`. It is no `plan:ToldWait`, so a query for waits does not find it. `plan:orderUndecided`
+is true on an entry that speaks of an order which nobody has decided yet, and is left out of every other.
+
+Each of the two things is the address of a thing, which may be the plan itself, or a `plan:WaitEnd` where it is no id.
+None is left out: where the plan does not say, a thing is `plan:unnamed` or `plan:cannotTell`, and what is held back
+`plan:cannotTell`.
+
 `plan:orderMeans` and `plan:inOrder` say what the order of a list means, and whether its items stand in it. Of a list in
 the prose the entry says it that leads in to the list, or the first item where nothing does. Of a list of parts a
 `plan:ListOrder` says it.
 
-`shapes/entry.ttl` asks of an entry its text, its field, whose field it is and its place, and of all three classes
-that their values are of the right kind. Whatever else is missing is let pass.
+`shapes/entry.ttl` asks of an entry its text, its field, whose field it is and its place, of a wait its two things and
+what it holds back, of a `plan:ToldNoWait` its two things, and of all four classes that their values are of the right
+kind. Whatever else is missing is let pass. Its cases show that each `plan:EntryKind` is taken as what an entry is read
+as, and is refused as what an order means.
 
 ## Which files a job card speaks of
 
