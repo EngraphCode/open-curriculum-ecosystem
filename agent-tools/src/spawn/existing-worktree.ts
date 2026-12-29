@@ -10,11 +10,9 @@ import { type CommandRunner } from '../core/command-runner.js';
  * a throw, so the failure is visible to the type system at every call site.
  *
  * @remarks
- * Aliased to the shared `core/` seam shape, which was hoisted once the gh runner
- * became the third independent consumer of the `(args, cwd) => Result<T, Error>`
- * shape (git + pnpm + gh). The alias keeps the
- * semantic `SpawnGitRunner` name at its call sites (`create.ts`, `git.ts`) while
- * sharing one declaration of the seam shape rather than redeclaring it.
+ * Aliased to the shared `core/` seam shape. The alias keeps the semantic
+ * `SpawnGitRunner` name at its call sites (`create.ts`, `git.ts`) while sharing one
+ * declaration of the seam shape rather than redeclaring it.
  */
 export type SpawnGitRunner = CommandRunner<string>;
 

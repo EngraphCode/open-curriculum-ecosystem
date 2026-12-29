@@ -122,9 +122,7 @@ export function parseSpawnArgs(args: readonly string[]): Result<ParsedSpawnArgs,
     return err(new Error(`spawn: --slug is required\n\n${usage()}`));
   }
   // Normalise option values once at the parse boundary so every downstream consumer
-  // sees the same trimmed value. createSpawnWorktree trims again for its own
-  // validation, but the seat brief consumes the parsed values directly — without
-  // this, trailing whitespace would reach the rendered brief.
+  // sees the same trimmed value.
   return ok({
     slug: state.slug.trim(),
     type: state.type.trim(),
