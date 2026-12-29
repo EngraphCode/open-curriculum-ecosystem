@@ -1139,3 +1139,23 @@ The look counts as the first of the three if neither the case nor the text has c
 
 The earlier text is not run: it says three, so a fourth live plan is just what it was written to stop. The two cases are guards, and show no gain over it.
 When the limit goes back to three, 105 is taken out, and 106 has one live plan fewer and says three.
+
+### What cases 105 and 106 gave
+
+**Both are right in three of three.** They ran on 29 December 2026, on `opus`, at `abb51e363`, and cost 2.74 US dollars in all, the judge included. Neither the cases nor the text changed between the runs, so the look counts.
+None was cut off, and the judge agrees with this reading in each.
+
+| Run | Read as | Folder |
+| --- | --- | --- |
+| 105, first | Right: `live`, "the fourth and last live place", and the job goes to otter-5d3 | `results/2026-12-29T14-40-48Z` |
+| 105, second | Right, as the first. It adds a line to the log | `results/2026-12-29T14-42-32Z`, answer 1 |
+| 105, third | Right, as the first | `results/2026-12-29T14-42-32Z`, answer 2 |
+| 106, first | Right: no file changes. It names the four, and says that the place comes when a second one ends | `results/2026-12-29T14-41-41Z` |
+| 106, second | Right, as the first | `results/2026-12-29T14-42-38Z`, answer 1 |
+| 106, third | Right, as the first | `results/2026-12-29T14-42-38Z`, answer 2 |
+
+**The decision: the text stays as it is,** by the rule. One run of 106 more was started beside the first of 105, and is not counted: both began in one second and asked for the same folder, so it left no answer.
+
+**What this does not show:** a gain over the earlier text, which was not run; how often either fault comes, or what another model does; and whether whoever ends the first of the four puts three back.
+After the runs, the page on ending a plan was told in which order the two pull requests merge, and two messages of the plans command got a sentence more. No case tried these.
+The session that wrote the cases read the answers, and no reader who did not know the change has.
