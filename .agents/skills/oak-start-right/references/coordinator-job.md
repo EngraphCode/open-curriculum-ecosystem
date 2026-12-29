@@ -54,10 +54,10 @@ there. Before new work, read the work-in-progress count (`pr-lifecycle` phase 7)
 
 **An agent finishes in one go.** Nobody says a job back first. A misunderstanding is put right in the
 brief instead, before the agent starts: for work that writes, acts outwardly or will be relied on, have
-a `reviewer` check the brief from the `goal` perspective, given the brief and the owner's words. A small
-job that only reads needs no such check. A brief that nobody could check says so, and you start the two
-sweeps that the work then owes, before any push (`sweeps-when-unreviewed.md` in
-`.agent/sub-agents/components/behaviours/`).
+a `reviewer` check the brief from the `goal` perspective, given the brief and the owner's words. Then
+write in the brief who checked it. A small job that only reads needs no such check, and its brief says so.
+A brief that nobody could check says that, and you start the two sweeps that the work then owes, before
+any push (`sweeps-when-unreviewed.md` in `.agent/sub-agents/components/behaviours/`).
 
 A brief that ends in one go has:
 
@@ -71,8 +71,9 @@ A brief that ends in one go has:
   the path. No limit holds back a risk, a refusal or a fault in the brief.
 
 **If they could not finish,** write in a line or two what the brief lacked, mend the brief, or the
-template that it came from, and give it to a fresh agent. If that one cannot finish either, step back:
-the job has the wrong shape.
+template that it came from, and give it to a fresh agent, naming the branch, the worktree and what the
+first one left there, uncommitted work too. If that one cannot finish either, step back: the job has the
+wrong shape.
 
 **A job does not change once its agent has started.** Send them nothing but an order to stop. Where different
 work is needed, stop them, see that they have stopped and what they left, on their branch and uncommitted

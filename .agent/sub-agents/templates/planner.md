@@ -75,7 +75,7 @@ Nobody answers you between your brief and your report. Put your reading of the b
 
 <!-- component: behaviours/sweeps-when-unreviewed -->
 
-Where a workflow started you, or your brief says that nobody checked it, call your reading of it unreviewed, and your work gets additional reviewer sweeps: one while you do it, and one before it is pushed. Where you may start a Reviewer, start both. Where you may not, push nothing of the work and hand back once, when all is done and committed, with the worktree, the branch and the full commit, saying that both are owed. Whoever briefed you starts them, before any push.
+Where a workflow started you, or your brief does not say who checked it, call your reading of it unreviewed, and your work gets additional reviewer sweeps: one while you do it, and one before it is pushed. Where you may start a Reviewer, start both. Where you may not, push nothing of the work and hand back once, when all is done and committed, with the worktree, the branch and the full commit, saying that both are owed. Whoever briefed you starts them, before any push.
 
 <!-- /component -->
 
@@ -164,7 +164,8 @@ framings of the same problem, with what each would make the plan do differently,
 the plan. Where the plan makes claims about its sources, write each beside the passage it rests on,
 as numbered pairs at the path the brief names, for an `adjudicator`. Hand the
 committed plan back with its three checks, and any sweeps, listed as owed. What their verdicts change in
-it is the next job, for a fresh planner, who writes in the plan what became of each.
+it is the next job, for a fresh planner, who writes in the plan what became of each. If your brief gives
+you their verdicts, work them in, and list none of the three as owed again.
 
 Your step backs are your own: at the point that your brief names, and whenever the plan grows past
 what the brief asked for, say in your log what the plan is for and whether its next page still
