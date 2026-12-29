@@ -1,0 +1,56 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What an entry of the prose of a plan holds, with the wait that it tells, and what is said of the order of a list.
+# Only what a program needs to put the prose together again is asked for. Any other field may be missing.
+
+rule:entry-whole a sh:NodeShape ;
+  dcterms:identifier "01a2c318-5344-7b46-8925-ec270af5dec0" ;
+  rdfs:comment "Counts the text, the holder, the field, the place and the layouts of each entry, reads the kinds of its values, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:Entry ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:text plan:entryOf plan:ofField plan:place plan:layoutBefore plan:layoutAfter plan:readAs plan:tellsWait plan:orderMeans plan:inOrder
+  ) ;
+  sh:node [ sh:property
+    [ sh:path plan:text ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:entryOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path plan:ofField ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path plan:place ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:layoutBefore ; sh:maxCount 1 ] ,
+    [ sh:path plan:layoutAfter ; sh:maxCount 1 ] ,
+    [ sh:path plan:readAs ; sh:class plan:EntryKind ] ,
+    [ sh:path plan:tellsWait ; sh:class plan:ToldWait ] ,
+    [ sh:path plan:orderMeans ; sh:class plan:OrderMeaning ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "An entry has one `plan:text`, one `plan:entryOf` and one `plan:ofField`, each of the two an address, and one `plan:place`. It has one `plan:layoutBefore` and one `plan:layoutAfter` at most. It may have `plan:readAs`, a `plan:EntryKind`; `plan:tellsWait`, a `plan:ToldWait`; `plan:orderMeans`, a `plan:OrderMeaning`; and `plan:inOrder`. It has no other field." .
+
+rule:told-wait-whole a sh:NodeShape ;
+  dcterms:identifier "01a2c318-5344-77db-874c-7ebc47c33bcc" ;
+  rdfs:comment "Reads the kinds of the values of each wait that an entry tells, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:ToldWait ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:firstThing plan:thenThing plan:holdsBack ) ;
+  sh:node [ sh:property
+    [ sh:path plan:firstThing ; sh:nodeKind sh:IRI ] ,
+    [ sh:path plan:thenThing ; sh:nodeKind sh:IRI ] ,
+    [ sh:path plan:holdsBack ; sh:class plan:HeldPart ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A wait that an entry tells may have `plan:firstThing` and `plan:thenThing`, each the address of a thing or a `plan:WaitEnd` such as `plan:unnamed`, and `plan:holdsBack`, a `plan:HeldPart`. It has no other field." .
+
+rule:list-order-whole a sh:NodeShape ;
+  dcterms:identifier "01a2c318-5344-782b-8cb1-3daf3f803d6d" ;
+  rdfs:comment "Reads the kinds of the values of what is said of the order of each list, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:ListOrder ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:orderIn plan:orderOf plan:orderMeans plan:inOrder ) ;
+  sh:node [ sh:property
+    [ sh:path plan:orderIn ; sh:nodeKind sh:IRI ] ,
+    [ sh:path plan:orderOf ; sh:nodeKind sh:IRI ] ,
+    [ sh:path plan:orderMeans ; sh:class plan:OrderMeaning ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "What is said of the order of a list may have `plan:orderIn`, the address of the plan, `plan:orderOf`, the property that holds the parts, `plan:orderMeans`, a `plan:OrderMeaning`, and `plan:inOrder`. It has no other field." .
