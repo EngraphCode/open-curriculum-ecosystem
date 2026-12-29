@@ -11,13 +11,13 @@
  *
  * The hook's input holds the message that was sent. Nothing of it is kept, logged
  * or printed: of the input only the session id, the title and the agent type are
- * read, and a failure is logged as `session-title-error-line.ts` says.
+ * read. A failure is logged in fixed words: an error's message, name and code can
+ * all carry the input, so nothing that came with it is logged.
  *
  * @packageDocumentation
  */
 
 import { isPlainObject } from '../core/json-narrowing.js';
-import { type SessionTitleFailure, sessionTitleErrorLine } from './session-title-error-line.js';
 import {
   type ClaudeSessionIdentityHookEnvironment,
   resolveSessionIdentity,
@@ -32,6 +32,9 @@ const ROLE_WORDS: ReadonlyMap<string, string> = new Map([
 
 /** An agent type that may stand as a role in a title: a short run of plain characters. */
 const ROLE_TYPE = /^[A-Za-z0-9:_-]{1,64}$/u;
+
+/** What failed, in fixed words. */
+type SessionTitleFailure = 'input not read' | 'input not usable' | 'title not set';
 
 /** What the hook reads and writes, passed in so that tests need only values. */
 export interface SessionTitleHookIo {
@@ -54,7 +57,7 @@ interface PromptFields {
  */
 export function runSessionTitleHook(io: SessionTitleHookIo): void {
   const fail = (failure: SessionTitleFailure) => {
-    io.logError(sessionTitleErrorLine(io.nowIso(), failure));
+    io.logError(`[${io.nowIso()}] session-title: ${failure}\n`);
   };
   let stdinText: string;
   try {

@@ -75,8 +75,8 @@ state and sensitive details.
 ## Hook Support
 
 Claude Code currently has a soft native `SessionStart` identity adapter, a
-`UserPromptSubmit` hook that sets the session title
-(`.claude/hooks/session-prompt.mjs`), and
+`UserPromptSubmit` hook that sets the session title (`agent-tools`'
+`claude-session-title-hook`, from the prebuilt `dist`), and
 native `PreToolUse` activation for Bash, Edit, and Write calls via the tracked
 project `.claude/settings.json`. The command and content guards are backed by
 the canonical policy in `.agent/hooks/policy.json` and a single prebuilt

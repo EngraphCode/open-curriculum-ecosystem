@@ -96,13 +96,8 @@ claims and the log, write the tracked record, post nothing, and leave out no che
    comms. **This step structurally requires coordination and
    communication to be the precondition for work-start.**
 6. **Suggest any rename that is due** under `commitments.md` §"Session Title".
-   The team-shaped intent-clarity moment is **coordination-resolution**
-   (immediately after move 4 settles cycle / boundary assignment and
-   move 5 reports a green inherited tree, or after the team has
-   coordinated a non-green response with its Coordinator, or with the owner
-   where it has none), not session-open as in solo sessions. The rename must be surfaced BEFORE any
-   significant implementation, source claim, or staging operation in
-   move 7.
+   The rename must be surfaced BEFORE any significant implementation, source
+   claim, or staging operation in move 7.
 7. **Open the work claim** in `active-claims.json` for the agreed
    boundary only after cycle/boundary coordination resolves, the
    gate-state report is observable, and any rename suggestion that is due has been

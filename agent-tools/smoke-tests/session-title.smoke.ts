@@ -1,46 +1,46 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import type { SpawnSyncOptionsWithStringEncoding, SpawnSyncReturns } from 'node:child_process';
 import {
+  closeSync,
   mkdirSync,
-  mkdtempSync,
+  openSync,
   readdirSync,
   readFileSync,
-  realpathSync,
-  rmSync,
-  symlinkSync,
+  unlinkSync,
   writeFileSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { dirname, join, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
 import { deriveIdentity } from '../src/core/agent-identity/index.js';
+import {
+  inThrowawayProject,
+  proveUnquotedPathSplits,
+  registeredHookCommand,
+  runRegisteredCommand,
+} from './registered-hook-command-fixture.js';
+import { runCases } from './secrets-hook-fixture.js';
 
 /**
- * The built session-title hook, run as Claude Code runs it: through the
- * project's starter file, with a prompt on stdin.
+ * Production-shaped smoke for the session-title hook: the command that
+ * `.claude/settings.json` registers for it, run as the harness runs it, through
+ * the hook-error wrapper and with a prompt on stdin, in a throwaway project
+ * (`registered-hook-command-fixture.ts`).
  *
- * It shows what only the real programs can: a prompt gets its title; a hook that
- * cannot do its work exits 0 and prints nothing, whether its input is unusable,
- * it is not built or does not load, or its starter cannot load its line format;
- * and the message that was sent reaches neither stdout nor stderr.
+ * It shows what only the real programs can: a prompt gets its title; a failure
+ * that the hook catches ends with exit 0 and is logged once, in fixed words; a
+ * checkout where the hook is not built ends with exit 1, which stops no prompt,
+ * and is logged by the wrapper; and the message that was sent reaches neither
+ * stdout, stderr nor any file of the project.
  *
- * The hook's home and temporary folders are inside the smoke's own folder, and
- * every file under that folder is compared before and after each run: a title
- * changes no file, and a failure changes the project's error log alone, to one
- * fixed line. A file written anywhere outside that folder is not seen.
+ * A file written outside the throwaway project is not seen.
  */
 
-const CHECKOUT = fileURLToPath(new URL('../../', import.meta.url));
-const SHIM = join(CHECKOUT, '.claude/hooks/session-prompt.mjs');
-const ADAPTER = 'agent-tools/dist/src/bin/claude-session-title-hook.js';
+/** The built program, which picks its command among those of the event. */
+const PROGRAM = 'claude-session-title-hook.js';
 /** Short enough for the JSON parser to quote it whole in its error. */
 const MESSAGE = 'made-up-7f3a9c';
 const SESSION_ID = 'c32a7d1d-a40b-4864-b4cd-bc4332a3e362';
-const LOG = '.claude/logs/hook-errors.log';
-
-/** Mechanics, not an assertion: a hung hook fails the run and does not hang it. */
-const RUN_TIMEOUT_MS = 10_000;
+const LOG = join('.claude', 'logs', 'hook-errors.log');
 const PAYLOAD = JSON.stringify({
   session_id: SESSION_ID,
   hook_event_name: 'UserPromptSubmit',
@@ -48,71 +48,33 @@ const PAYLOAD = JSON.stringify({
   prompt: MESSAGE,
 });
 
-const root = realpathSync(mkdtempSync(join(tmpdir(), 'session-title-smoke-')));
+const command = registeredHookCommand('UserPromptSubmit', undefined, PROGRAM);
 
-const HOME = join(root, 'home');
-const TMPDIR = join(root, 'tmp');
-mkdirSync(HOME);
-mkdirSync(TMPDIR);
-
-/**
- * Variables of the session that runs the smoke that the hook is not given: those
- * that would give it that session's seed, and that session's env file.
- */
-const UNSET = {
-  CLAUDE_ENV_FILE: undefined,
-  PRACTICE_AGENT_SESSION_ID_CLAUDE: undefined,
-  PRACTICE_AGENT_IDENTITY_OVERRIDE: undefined,
-  CLAUDE_CODE_REMOTE_SESSION_ID: undefined,
-};
-
-function prompt(projectDir: string, input = PAYLOAD, shim = SHIM) {
-  const result = spawnSync(process.execPath, [shim], {
-    cwd: root,
-    env: { ...process.env, ...UNSET, HOME, TMPDIR, CLAUDE_PROJECT_DIR: projectDir },
-    input,
-    encoding: 'utf8',
-    timeout: RUN_TIMEOUT_MS,
-  });
-  assert.equal(result.status, 0, 'the hook did not exit 0');
-  assert.equal(result.stderr, '', 'the hook wrote to stderr');
-  assert.ok(!result.stdout.includes(MESSAGE), 'the message was printed');
-  return result;
-}
-
-/** A project folder whose built hook is this program, or that has none. */
-function projectWith(name: string, program: string | undefined): string {
-  const project = join(root, name);
-  mkdirSync(dirname(join(project, ADAPTER)), { recursive: true });
-  writeFileSync(join(project, 'package.json'), '{"type":"module"}');
-  if (program !== undefined) {
-    writeFileSync(join(project, ADAPTER), program);
-  }
-  return project;
-}
-
-/** A project folder whose `agent-tools` is this checkout's, so the built hook is the real one. */
-function projectWithRealHook(name: string): string {
-  const project = join(root, name);
-  mkdirSync(project);
-  symlinkSync(join(CHECKOUT, 'agent-tools'), join(project, 'agent-tools'));
-  return project;
-}
-
-/** Every file under a folder, with its text. A link is not followed, and is not a file. */
-function filesUnder(folder: string): [string, string][] {
-  return readdirSync(folder, { withFileTypes: true }).flatMap((entry): [string, string][] => {
+/** Every file under a folder of the project, with its text. A link is not followed, and is no file. */
+function filesUnder(project: string, folder = ''): [path: string, text: string][] {
+  return readdirSync(join(project, folder), { withFileTypes: true }).flatMap((entry) => {
     const path = join(folder, entry.name);
-    if (entry.isSymbolicLink()) {
-      return [];
+    if (entry.isDirectory()) {
+      return filesUnder(project, path);
     }
-    return entry.isDirectory()
-      ? filesUnder(path)
-      : [[relative(root, path), readFileSync(path, 'utf8')]];
+    return entry.isFile() ? [[path, readFileSync(join(project, path), 'utf8')]] : [];
   });
 }
 
-/** The whole log of one failure: its time, then fixed words and nothing else. */
+/** Send one prompt, and prove that the message went nowhere. */
+function send(
+  project: string,
+  input: string,
+  stdio: SpawnSyncOptionsWithStringEncoding['stdio'] = 'pipe',
+): { readonly result: SpawnSyncReturns<string>; readonly files: Record<string, string> } {
+  const result = runRegisteredCommand(command, project, { input, stdio });
+  const files = Object.fromEntries(filesUnder(project));
+  const left = JSON.stringify([result.stdout, result.stderr, files]);
+  assert.ok(!left.includes(MESSAGE), 'the message was printed or kept');
+  return { result, files };
+}
+
+/** One failure's line: its time, then fixed words and nothing else. */
 function oneLine(failure: string): RegExp {
   return new RegExp(
     String.raw`^\[\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z\] session-title: ${failure}\n$`,
@@ -120,63 +82,87 @@ function oneLine(failure: string): RegExp {
   );
 }
 
-/**
- * Send one prompt and prove what it left: no file removed, and none added or
- * changed but, for a failure, the project's error log with its one line.
- *
- * @returns What the hook printed.
- */
-function printedBy(
-  project: string,
-  failure: string | undefined,
-  input = PAYLOAD,
-  shim = SHIM,
-): string {
-  const before = new Map(filesUnder(root));
-  const { stdout } = prompt(project, input, shim);
-  const after = new Map(filesUnder(root));
-  const log = relative(root, join(project, LOG));
-  assert.deepEqual(
-    [...before.keys()].filter((path) => !after.has(path)),
-    [],
-    'the hook removed a file',
-  );
-  assert.deepEqual(
-    [...after].filter(([path, text]) => before.get(path) !== text).map(([path]) => path),
-    failure === undefined ? [] : [log],
-  );
-  if (failure !== undefined) {
-    assert.match(after.get(log) ?? '', oneLine(failure));
-  }
-  return stdout;
+/** A failure that the hook catches: exit 0, no title, and the log alone changed, by one line. */
+function assertCaught({ result, files }: ReturnType<typeof send>, failure: string): void {
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, '');
+  const { [LOG]: log = '', ...others } = files;
+  assert.deepEqual(others, {});
+  assert.match(log, oneLine(failure));
 }
 
-try {
-  const { displayName } = deriveIdentity(SESSION_ID);
-  const hookSpecificOutput = {
-    hookEventName: 'UserPromptSubmit',
-    sessionTitle: `${displayName} (c32a7d) - Coordinator`,
-  };
-  assert.equal(
-    printedBy(projectWithRealHook('good'), undefined),
-    `${JSON.stringify({ hookSpecificOutput })}\n`,
-  );
-
-  const unusable = projectWithRealHook('unusable');
-  assert.equal(printedBy(unusable, 'input not usable', MESSAGE), '');
-
-  assert.equal(printedBy(projectWith('unbuilt', undefined), 'adapter not built'), '');
-
-  const broken = projectWith('broken', `throw new TypeError('${MESSAGE}');`);
-  assert.equal(printedBy(broken, 'adapter not loaded'), '');
-
-  const alone = projectWith('alone', undefined);
-  const loneShim = join(alone, '.claude/hooks/session-prompt.mjs');
-  mkdirSync(dirname(loneShim), { recursive: true });
-  writeFileSync(loneShim, readFileSync(SHIM, 'utf8'));
-  assert.equal(printedBy(alone, 'line format not loaded', PAYLOAD, loneShim), '');
-
-  process.stdout.write('session title smoke OK\n');
-} finally {
-  rmSync(root, { recursive: true, force: true });
+async function proveTitle(): Promise<void> {
+  await inThrowawayProject((project) => {
+    const { result, files } = send(project, PAYLOAD);
+    const hookSpecificOutput = {
+      hookEventName: 'UserPromptSubmit',
+      sessionTitle: `${deriveIdentity(SESSION_ID).displayName} (c32a7d) - Coordinator`,
+    };
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stderr, '');
+    assert.equal(result.stdout, `${JSON.stringify({ hookSpecificOutput })}\n`);
+    // The wrapper makes the log on every run; empty, it shows that nothing failed.
+    assert.deepEqual(files, { [LOG]: '' });
+  });
 }
+
+async function proveUnusableInput(): Promise<void> {
+  await inThrowawayProject((project) => {
+    const sent = send(project, MESSAGE);
+    assert.equal(sent.result.stdout, '');
+    assertCaught(sent, 'input not usable');
+  });
+}
+
+/** Stdout is a descriptor that can only be read, so the title cannot be written. */
+async function proveUnwritableStdout(): Promise<void> {
+  await inThrowawayProject((project) => {
+    const readOnly = openSync('/dev/null', 'r');
+    try {
+      const sent = send(project, PAYLOAD, ['pipe', readOnly, 'pipe']);
+      assertCaught(sent, 'title not set');
+    } finally {
+      closeSync(readOnly);
+    }
+  });
+}
+
+/** The log is a folder, so the line goes to stderr. */
+async function proveUnwritableLog(): Promise<void> {
+  await inThrowawayProject((project) => {
+    mkdirSync(join(project, LOG), { recursive: true });
+    const { result, files } = send(project, MESSAGE);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, oneLine('input not usable'));
+    assert.deepEqual(files, {});
+  });
+}
+
+/** The project has an `agent-tools` with no build in it. */
+async function proveUnbuiltCheckout(): Promise<void> {
+  await inThrowawayProject((project) => {
+    unlinkSync(join(project, 'agent-tools'));
+    mkdirSync(join(project, 'agent-tools'));
+    writeFileSync(join(project, 'agent-tools', 'package.json'), '{"type":"module"}');
+    const before = Object.fromEntries(filesUnder(project));
+    const { result, files } = send(project, PAYLOAD);
+    assert.equal(result.status, 1, result.stderr);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, /Cannot find module/u);
+    const { [LOG]: log = '', ...others } = files;
+    assert.deepEqual(others, before);
+    assert.equal(log.match(/\] hook-error$/gmu)?.length, 1, log);
+    assert.match(log, /^ {2}exit: {4}1$/mu);
+    assert.ok(log.includes(PROGRAM), log);
+  });
+}
+
+await runCases('session-title', [
+  ['a prompt gets its title', proveTitle],
+  ['input that is not JSON', proveUnusableInput],
+  ['stdout that cannot be written', proveUnwritableStdout],
+  ['a log that cannot be written', proveUnwritableLog],
+  ['a checkout that is not built', proveUnbuiltCheckout],
+  ['quotes removed: the path splits', () => proveUnquotedPathSplits(command)],
+]);
