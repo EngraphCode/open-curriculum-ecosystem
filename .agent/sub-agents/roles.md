@@ -346,8 +346,9 @@ says.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to
   its Coordinator, which puts it to the owner by the same way; no other seat puts a decision to
   the owner, but for the Goal Aligner, which puts to them itself the goals, their completion and a
-  drift that outlasts a report. While the owner is away, what really needs them still goes to them
-  by the same way, as `.agent/skills/start-right/references/putting-a-question.md` says.
+  drift that outlasts a report or is found where no Lead runs. While the owner is away, what really
+  needs them still goes to them by the same way, as
+  `.agent/skills/start-right/references/putting-a-question.md` says.
 - **Downward.** The owner may direct any seat. A seat the owner directs follows the direction and
   records it in its thread record, where its Coordinator reads it, and messages the Coordinator
   only when the direction raises a question or a request. Owner word arriving in a seat's own
