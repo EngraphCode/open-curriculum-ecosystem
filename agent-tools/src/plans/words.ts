@@ -75,6 +75,46 @@ export const wordsOf = (contextText: string): ReadonlyMap<string, string> =>
       .toReversed(),
   );
 
+/** A field, as the context has it. */
+export interface Field {
+  readonly word: string;
+  /** What JSON-LD takes the field's text for: an address, one of some words, or the type of a value. */
+  readonly type?: string;
+  /** What the addresses in it are typed without. */
+  readonly base?: string;
+  /** The word for each address that the field itself has words for. */
+  readonly values: ReadonlyMap<string, string>;
+}
+
+/** The word of each address that a term's own context has one for. */
+const ownWords = (definition: unknown): ReadonlyMap<string, string> =>
+  new Map(
+    termsIn(definition).flatMap(([word, inner]): readonly [string, string][] => {
+      const address = addressOf(inner);
+      return address === undefined || word.startsWith('@') ? [] : [[address, word]];
+    }),
+  );
+
+/** The fields of a JSON-LD context, at any depth, by the address of each, in the order of the context. */
+export function fieldsOf(contextText: string): ReadonlyMap<string, Field> {
+  const fields = new Map<string, Field>();
+  for (const [word, definition] of definitionsIn(contextText)) {
+    const address = addressOf(definition);
+    if (address === undefined || fields.has(address)) {
+      continue;
+    }
+    const type = isJsonObject(definition) ? getJsonValue(definition, '@type') : undefined;
+    const base = baseOf(definition);
+    fields.set(address, {
+      word,
+      ...(typeof type === 'string' && { type }),
+      ...(base !== undefined && { base }),
+      values: ownWords(definition),
+    });
+  }
+  return fields;
+}
+
 /** What the names typed under a field are typed without, by the address of the field. */
 export const basesOf = (contextText: string): ReadonlyMap<string, string> =>
   new Map(

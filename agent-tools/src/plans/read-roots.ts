@@ -4,12 +4,13 @@
  * @packageDocumentation
  */
 
-import { posix } from 'node:path';
+import path, { posix } from 'node:path';
 
 import type { FrontMatterGraph, PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
+import type { CouldNotRunError } from './command-result.js';
 import {
   LEFT_BY_MACOS,
   readFolder,
@@ -18,6 +19,8 @@ import {
   type ReadError,
   type TextFile,
 } from './file-system.js';
+import type { PageTerms } from './page-terms.js';
+import { isTurtle, pageAsRead } from './turtle-page.js';
 
 /** Where a folder of plans is in the checkout that holds it. */
 export interface Checkout {
@@ -85,13 +88,13 @@ const PASSED_OVER: ReadonlySet<string> = new Set(['README.md', 'repositories.jso
 
 /** Whether a file of this name in a folder of plans is one. */
 export const isPlanFile = (name: string): boolean =>
-  name.toLowerCase().endsWith('.md') && !PASSED_OVER.has(name);
+  (name.toLowerCase().endsWith('.md') && !PASSED_OVER.has(name)) || isTurtle(name);
 
 /** Why something in a root is refused, when it is no plan and is not passed over. */
 const whyNoPlan = (name: string): string | undefined =>
   PASSED_OVER.has(name)
     ? undefined
-    : 'is no plan, which is a file whose name ends in .md. Rename it if it is a plan, or move it out of the root.';
+    : 'is no plan, which is a file whose name ends in .md, or in .ttl where it is Turtle. Rename it if it is a plan, or move it out of the root.';
 
 /** Say of a root that is no folder whose it is, and what to give in its place. */
 function asRootError(repository: string, error: ReadError): ReadError {
@@ -105,10 +108,35 @@ function asRootError(repository: string, error: ReadError): ReadError {
     : error;
 }
 
+/** Give each plan that is Turtle as its page. One that holds no plan is refused, since each file here is one. */
+async function asPages(
+  folder: string,
+  files: readonly TextFile[],
+  terms: PageTerms,
+): Promise<Result<readonly TextFile[], CouldNotRunError>> {
+  const pages: TextFile[] = [];
+  for (const file of files) {
+    const place = path.join(folder, file.path);
+    const page = isTurtle(file.path) ? await pageAsRead(file, terms, place) : ok(file);
+    if (!page.ok) {
+      return page;
+    }
+    if (page.value === undefined) {
+      return err({
+        name: 'bad-plan',
+        message: `${place}: It holds no plan, and lies in the folder of plans. Say in it of which level its plan is, or move it out of the root.`,
+      });
+    }
+    pages.push(page.value);
+  }
+  return ok(pages);
+}
+
 async function readRoot(
   { repository, folder, inCheckout }: Root,
   fileSystem: PlanFileSystem,
-): Promise<Result<readonly PlanText[], ReadError>> {
+  terms: PageTerms,
+): Promise<Result<readonly PlanText[], CouldNotRunError>> {
   const there = await readFolder(fileSystem, folder);
   if (!there.ok && there.error.name === 'missing-file' && inCheckout !== undefined) {
     return ok([]);
@@ -117,13 +145,14 @@ async function readRoot(
     return err(asRootError(repository, there.error));
   }
   const files = await readTree(fileSystem, folder, isPlanFile, whyNoPlan);
-  return files.ok ? ok(files.value.map((file) => ({ repository, ...file }))) : files;
+  const pages = files.ok ? await asPages(folder, files.value, terms) : files;
+  return pages.ok ? ok(pages.value.map((file) => ({ repository, ...file }))) : pages;
 }
 
 /**
  * Read every plan under each root: each file, at any depth, whose name ends in
- * `.md` in any capitals, but a `README.md`, which is found with the plans that lie
- * elsewhere where it is one. A `.DS_Store` is passed over, and anything else is
+ * `.md` in any capitals, or in `.ttl` where the plan is Turtle, which is given as its
+ * page. A `README.md` is found with the plans that lie elsewhere where it is one. A `.DS_Store` is passed over, and anything else is
  * refused, since it may be a plan saved under another ending.
  *
  * The names of the roots are judged before anything is read. The first root or
@@ -133,7 +162,8 @@ async function readRoot(
 export async function readRoots(
   roots: readonly Root[],
   fileSystem: PlanFileSystem,
-): Promise<Result<Pick<PlanSet, 'plans' | 'repositories'>, ReadError>> {
+  terms: PageTerms,
+): Promise<Result<Pick<PlanSet, 'plans' | 'repositories'>, CouldNotRunError>> {
   const repositories = roots.map(({ repository }) => repository);
   const names = judgeNames(repositories);
   if (!names.ok) {
@@ -141,7 +171,7 @@ export async function readRoots(
   }
   const plans: PlanText[] = [];
   for (const root of roots) {
-    const read = await readRoot(root, fileSystem);
+    const read = await readRoot(root, fileSystem, terms);
     if (!read.ok) {
       return read;
     }

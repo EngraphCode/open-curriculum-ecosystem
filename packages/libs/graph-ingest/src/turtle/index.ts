@@ -32,7 +32,7 @@
 
 import { createDataset, type DatasetCore } from '@oaknational/graph-core/dataset';
 import { err, ok, type Result } from '@oaknational/result';
-import { Parser as N3Parser } from 'n3';
+import { Lexer as N3Lexer, Parser as N3Parser, type Token as N3Token } from 'n3';
 
 import { isNormalizeError, normalizeQuad, type NormalizeError } from '../normalize-rdfjs.js';
 import { quadKey, type SourceLocation, type SourceMap } from '../source-path/index.js';
@@ -130,4 +130,73 @@ export function parseTurtle(input: string): Result<TurtleParseOutput, TurtlePars
 
   const sourceMap: SourceMap = new Map(entries);
   return ok({ dataset, sourceMap });
+}
+
+/**
+ * A piece of a Turtle text as the parser reads it, and where it stands.
+ *
+ * `kind` is the name that n3.js has for it: `IRI`, `prefixed`, `literal`, a mark such as `;`, or a
+ * keyword such as `@prefix`. `value` has its escapes undone.
+ */
+export interface TurtleToken {
+  readonly kind: string;
+  readonly value: string;
+  /** The prefix of a prefixed name, and the datatype of a number or a boolean. Else empty. */
+  readonly prefix: string;
+  /** Where it starts in the text, as an index of the string. */
+  readonly from: number;
+  /** Where it ends in the text: the index after its last character. */
+  readonly to: number;
+}
+
+/** Why a Turtle text could not be cut into its tokens. */
+export type TurtleTokenError = Extract<TurtleParseError, { readonly kind: 'turtle-syntax' }>;
+
+/** A token with its columns, which n3.js gives and its published types leave out. */
+interface PlacedToken extends N3Token {
+  readonly start: number;
+  /** A column of `endLine`, where the token has one, and else of `line`. */
+  readonly end: number;
+  readonly endLine?: number;
+}
+
+const isPlaced = (token: N3Token): token is PlacedToken =>
+  'start' in token &&
+  typeof token.start === 'number' &&
+  'end' in token &&
+  typeof token.end === 'number' &&
+  (!('endLine' in token) || typeof token.endLine === 'number');
+
+/**
+ * Cut a Turtle text into the tokens that {@link parseTurtle} reads it by, each with its place, for
+ * a program that changes one of them and leaves every other character as it was.
+ *
+ * It judges no grammar: a text of good tokens may still be no Turtle.
+ */
+export function turtleTokens(input: string): Result<readonly TurtleToken[], TurtleTokenError> {
+  let n3Tokens;
+  try {
+    n3Tokens = new N3Lexer({ n3: false }).tokenize(input);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return err({ kind: 'turtle-syntax', message });
+  }
+  const lineStarts = [
+    0,
+    ...[...input.matchAll(/\r\n|\r|\n/gu)].map((end) => end.index + end[0].length),
+  ];
+  const indexOf = (line: number, column: number): number => (lineStarts[line - 1] ?? 0) + column;
+  const tokens: TurtleToken[] = [];
+  for (const token of n3Tokens.filter(({ type }) => type !== 'eof')) {
+    const { type, value = '', prefix = '', line } = token;
+    if (!isPlaced(token)) {
+      return err({
+        kind: 'turtle-syntax',
+        message: `No place is known for a token on line ${String(line)}.`,
+      });
+    }
+    const [from, to] = [indexOf(line, token.start), indexOf(token.endLine ?? line, token.end)];
+    tokens.push({ kind: type, value, prefix, from, to });
+  }
+  return ok(tokens);
 }
