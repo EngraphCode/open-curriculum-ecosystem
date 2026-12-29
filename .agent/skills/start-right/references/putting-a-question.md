@@ -112,11 +112,12 @@ frame it differently.
   Run it at that moment, and read the word, not the exit code: only `here` means here. If it prints `unknown` or
   cannot run, only a recent message of theirs counts, and they are away when they have typed nothing for fifteen minutes
   or write from another device. Whatever it prints, they are away once you have tried to get their
-  attention and had no answer for ten minutes. No event or output of yours shows that they are here.
+  attention and had no answer for ten minutes. No monitor's line, CI event,
+  notification or output of yours shows that they are here.
 - **When they say that they are away or back, record it:** `pnpm agent-tools:presence away` or `back`. `away`
   outranks whatever is measured.
-- **Send a notification when something truly waits for them and when a long task has ended;** in doubt too:
-  one was held back, and the work waited for nobody.
+- **Send a notification when something truly waits for them and when a long task has ended;** in doubt too, unless they are
+  asleep: one was held back, and the work waited for nobody.
 - **Say beforehand what you are about to do** where it destroys, publishes or reaches somebody else.
 - **While they are away, card only what you really need them for now:** other work waits on it, or something is lost
   by waiting. The rest goes on the list of what waits, and on a card when they are back. A card holds your session:
@@ -125,5 +126,6 @@ frame it differently.
   notification. Take them as asleep at night by their clock, unless they have just written. Raise none on what they
   have put off.
 - **A run that nobody attends** (scheduled or unattended, not one where they are only away) raises no card: write the
-  question in your record, put it on the list, and notify if you can.
-- **Say on the card what may run out meanwhile**, and what you then do first. In public, say only that a question is open.
+  question in your record, put it on the list, and notify if you can and they are not asleep.
+- **Say with the question, on a card or in your record, its facts, the answer that you propose and what may run out
+  meanwhile**, and what you then do first. In public, say only that a question is open.
