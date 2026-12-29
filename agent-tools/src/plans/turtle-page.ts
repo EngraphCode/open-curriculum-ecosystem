@@ -19,8 +19,8 @@ import type { PageTerms } from './page-terms.js';
 import { readTurtle } from './read-turtle.js';
 import { misreadIn } from './turtle-as-read.js';
 import { bodyOf, SUMMARY } from './turtle-body.js';
-import { joinEntries } from './turtle-entries.js';
 import { fieldsIn, LEFT_EMPTY, leaveEmpty, refuseUnplaced, type Walk } from './turtle-fields.js';
+import { wholePlan } from './turtle-gains.js';
 import { isUntyped, levelsIn, plansIn, saidIn } from './turtle-subjects.js';
 import { PLAN } from './vocabulary.js';
 
@@ -36,11 +36,11 @@ export const isTurtle = (file: string): boolean => TURTLE.test(file);
  */
 export const speaksOfPlans = (text: string): boolean => text.includes(PLAN);
 
-/** The page of a plan, with what the file says of the plan's entries, which no page has. */
+/** The page of a plan, with what the file says of the plan's entries and gains, which no page has. */
 type PlanPage = Required<PlanFile>;
 
 /** The text of a page, the statements that it is made from, and those that are set aside. */
-interface Page extends Pick<PlanPage, 'text' | 'setAside'> {
+interface Page extends Pick<PlanPage, 'text' | 'setAside' | 'gains'> {
   readonly quads: readonly Quad[];
 }
 
@@ -97,7 +97,7 @@ function pageIn(
   if (!parsed.ok) {
     return parsed;
   }
-  const { quads, setAside, faults } = joinEntries(parsed.value, terms);
+  const { quads, setAside, gains, faults } = wholePlan(parsed.value, terms);
   if (faults.length > 0) {
     return refused(place, faults);
   }
@@ -120,7 +120,7 @@ function pageIn(
   const walk: Walk = { terms, words, said, placed: new Set(), passedOn: [], faults: [] };
   const page = pageOf(plan, walk);
   return walk.faults.length === 0
-    ? ok({ text: page, quads, setAside })
+    ? ok({ text: page, quads, setAside, gains })
     : refused(place, walk.faults);
 }
 
@@ -137,7 +137,8 @@ export function pageFromTurtle(
 ): Result<PlanPage | undefined, CouldNotRunError> {
   return map(
     pageIn(file, terms, place),
-    (page) => page && { path: file.path, text: page.text, setAside: page.setAside },
+    (page) =>
+      page && { path: file.path, text: page.text, setAside: page.setAside, gains: page.gains },
   );
 }
 
@@ -154,7 +155,9 @@ export async function pageAsRead(
   if (page.value === undefined) {
     return ok(undefined);
   }
-  const { text, quads, setAside } = page.value;
+  const { text, quads, setAside, gains } = page.value;
   const misread = await misreadIn(text, quads, terms);
-  return misread.length === 0 ? ok({ path: file.path, text, setAside }) : refused(place, misread);
+  return misread.length === 0
+    ? ok({ path: file.path, text, setAside, gains })
+    : refused(place, misread);
 }

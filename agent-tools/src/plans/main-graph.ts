@@ -38,6 +38,8 @@ export interface PlansThen {
   readonly texts: ReadonlyMap<string, string>;
   /** Those that have a field of a plan, and no type that is known today, in words. */
   readonly untold: ReadonlyMap<string, string>;
+  /** The statements by which plans had the gains of their files, those of one plan in their order. */
+  readonly gains: readonly Quad[];
 }
 
 /** Say that a file has a field of a plan, and no type that is known. */
@@ -101,9 +103,13 @@ export async function graphThen(
     untold.has(origins.get(value)?.path ?? '');
   return ok({
     ...loaded.value,
-    quads: quads.filter(
-      ({ subject, predicate }) => predicate.value !== RDF_TYPE || !isUntold(subject),
-    ),
+    quads: [
+      ...quads.filter(
+        ({ subject, predicate }) => predicate.value !== RDF_TYPE || !isUntold(subject),
+      ),
+      // No page has these, so they say only which address each gain had.
+      ...then.gains,
+    ],
     leftOut: [...leftOut, ...noType],
   });
 }

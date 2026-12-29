@@ -35,7 +35,10 @@ export async function findOut(
   { context, markTerms }: PlanningOntology,
   places: PlaceFinder,
 ): Promise<Found> {
-  const gains = gainFacts(quads);
+  const gains = gainFacts(
+    quads,
+    plans.flatMap(({ gains: inFile = [] }) => inFile),
+  );
   const reading = { places, typed, origins, words: wordsOf(context) };
   return {
     facts: [

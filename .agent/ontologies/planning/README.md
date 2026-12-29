@@ -233,7 +233,12 @@ has by `plan:hasGain`, today and in `plan:onMain`. A gain has its `plan:who`, `p
 A part that is missing is left out of the gain, and one that stands twice is given twice, so that a shape can say which. A text that shows its reader nothing,
 such as `&nbsp;` or a picture alone, is given empty, as that of a section is. Each line
 that belongs to no entry is a `plan:gainNotRead` of the plan, and `plan-gain-not-read` refuses and quotes it: prose, a list of another form, a block of code, or a part out of
-its order. The address of a gain ends in its place on the page, so a message that says `gain/2` speaks of the second entry.
+its order. The address of a gain that is read from a page ends in its place there, so a message that says `gain/2` speaks of the second entry.
+
+A plan in Turtle may hold its gains as data, in place of the text of `plan:whoGains`. The plan has each by `plan:hasGain`. Each is a `plan:Gain` with an address of
+its own, which it keeps in the graph, today and in `plan:onMain`, and a `plan:place` from 1, which orders them and is not passed on. Its texts may stand in entries, by `plan:entryOf` the gain.
+The program makes the entries of the page from them, one line for each text, so the rules and the marks are the same for both forms. It refuses a file
+that has both forms, a gain that no plan has or that two have, places in no one order, and a text that would be read as something else on a page, such as one with a line break.
 
 Each level asks for its why, for its impact, and for an entry under `Who gains`, of every plan, in whatever state, and also where the main branch has it without them.
 `section-who-gains` of each level counts the entries, so a page with no such heading, with nothing under it, or with a text of another form there is told once what an entry looks like. `plan-gain-not-read` quotes the lines beside an entry that is read. A repair is held by its level as any other plan is.

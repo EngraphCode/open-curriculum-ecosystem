@@ -53,10 +53,12 @@ interface Property<Value> {
 const addressIn = (object: Quad['object']): NamedNode | undefined =>
   object.termType === 'NamedNode' ? object : undefined;
 
-const textIn = (object: Quad['object']): string | undefined =>
+/** A plain text, or nothing where it has a language or another type. */
+export const textIn = (object: Quad['object']): string | undefined =>
   object.termType === 'Literal' && object.datatype.value === XSD_STRING ? object.value : undefined;
 
-function placeIn(object: Quad['object']): number | undefined {
+/** A whole number, or nothing where it is none. */
+export function placeIn(object: Quad['object']): number | undefined {
   const isWhole = object.termType === 'Literal' && object.datatype.value === XSD_INTEGER;
   return isWhole ? wholeOf(object.value) : undefined;
 }

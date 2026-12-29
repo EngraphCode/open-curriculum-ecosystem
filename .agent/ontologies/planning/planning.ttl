@@ -1462,12 +1462,12 @@ plan:mayMean a owl:DatatypeProperty ;
 plan:Gain a owl:Class ;
   dcterms:identifier "01a2b83a-2797-7573-83da-c6c745b9219c" ;
   rdfs:label "Gain"@en ;
-  skos:definition "One entry under `Who gains`: somebody who gains, in what situation, and what they can then do. The program reads it from the page."@en .
+  skos:definition "One entry under `Who gains`: somebody who gains, in what situation, and what they can then do. The program reads it from the page. A plan in Turtle may hold it as data in its place, with an address of its own and a `place` among the plan's gains, counted from 1, by which the program orders them and which it does not pass on."@en .
 
 plan:hasGain a owl:ObjectProperty ;
   dcterms:identifier "01a2b83a-2797-7f63-8723-c3c4ba097eeb" ;
   rdfs:label "has gain"@en ;
-  skos:definition "An entry under `Who gains`. The program says it."@en ;
+  skos:definition "An entry under `Who gains`. The program says it, or the file of a plan in Turtle, which then has no `whoGains`."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range plan:Gain .
 
@@ -1481,7 +1481,7 @@ plan:gainNotRead a owl:DatatypeProperty ;
 plan:who a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-76dc-8c5b-8af8dda182a6" ;
   rdfs:label "who"@en ;
-  skos:definition "Somebody to whom the work gives its value, a person or an agent. It is the bold line that opens an entry."@en ;
+  skos:definition "Somebody to whom the work gives its value, a person or an agent. On a page it is the bold line that opens an entry."@en ;
   rdfs:domain plan:Gain ;
   rdfs:range xsd:string .
 

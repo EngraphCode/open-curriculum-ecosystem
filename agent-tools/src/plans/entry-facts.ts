@@ -26,26 +26,35 @@ export const entryOrigins = (plans: readonly PlanWithEntries[]): ReadonlyMap<str
     ),
   );
 
-/** The files that say something of each address, by the address, where one of them says it of an entry, a wait or an order. */
+/** The addresses that a file gives to its entries, its waits, its orders of lists and its gains. */
+function addressesIn({ setAside = [], gains = [] }: PlanWithEntries): ReadonlySet<string> {
+  return new Set(
+    [...setAside.map(({ subject }) => subject), ...gains.map(({ object }) => object)]
+      .filter(({ termType }) => termType === 'NamedNode')
+      .map(({ value }) => value),
+  );
+}
+
+/** The files that say something of each address, by the address, where one of them has it for what no page has. */
 function filesOfEntries(
   plans: readonly PlanWithEntries[],
   origins: ReadonlyMap<string, PlanOrigin>,
 ): ReadonlyMap<string, ReadonlyMap<string, PlanOrigin>> {
   const files = new Map<string, Map<string, PlanOrigin>>();
-  for (const { repository, path, setAside = [] } of plans) {
-    const origin = { repository, path };
-    for (const { subject } of setAside.filter((one) => one.subject.termType === 'NamedNode')) {
-      const holder = origins.get(subject.value);
+  for (const plan of plans) {
+    const origin = { repository: plan.repository, path: plan.path };
+    for (const address of addressesIn(plan)) {
+      const holder = origins.get(address);
       const there =
-        files.get(subject.value) ?? new Map(holder === undefined ? [] : [[fileOf(holder), holder]]);
-      files.set(subject.value, there.set(fileOf(origin), origin));
+        files.get(address) ?? new Map(holder === undefined ? [] : [[fileOf(holder), holder]]);
+      files.set(address, there.set(fileOf(origin), origin));
     }
   }
   return files;
 }
 
 /**
- * Refuse each address of an entry, a wait or the order of a list that another file has too, for one of its
+ * Refuse each address of an entry, a wait, the order of a list or a gain that another file has too, for one of its
  * own or for a plan or a part of one. All that is said of an address meets in the graph, so the two would be
  * read as one thing. Each file has its fault, in the words that the loader has for the id of two plans.
  *

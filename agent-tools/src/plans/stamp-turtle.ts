@@ -15,7 +15,7 @@ import { readTurtle } from './read-turtle.js';
 import { TO_BE_GIVEN, type Fault } from './stamp-edit.js';
 import { AGREES_TO, HAS_VERSION, NEW_VERSION, putInText, type Given } from './stamp-turtle-put.js';
 import { judge, type Due } from './stamp.js';
-import { joinEntries } from './turtle-entries.js';
+import { wholePlan } from './turtle-gains.js';
 import { pageAsRead } from './turtle-page.js';
 import { plansIn } from './turtle-subjects.js';
 import { versionOf, type Mint } from './uuid-v7.js';
@@ -111,8 +111,8 @@ export async function stampTurtle(
   if (!quads.ok) {
     return err([quads.error]);
   }
-  // Beside its entries, a plan whose type is not known would be one of several such things, and not be found.
-  const [address] = plansIn(joinEntries(quads.value, terms).quads, terms);
+  // Beside its entries and its gains, a plan whose type is not known would be one of several such things, and not be found.
+  const [address] = plansIn(wholePlan(quads.value, terms).quads, terms);
   if (page.value === undefined || address === undefined) {
     return ok(text);
   }

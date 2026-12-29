@@ -7,6 +7,7 @@
 
 import { posix } from 'node:path';
 
+import type { Quad } from '@oaknational/graph-core/term';
 import type { FrontMatterOptions } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
@@ -80,6 +81,7 @@ function plansThen(
 ): Result<PlansThen, CouldNotRunError> {
   const texts = new Map<string, string>();
   const untold = new Map<string, string>();
+  const gains: Quad[] = [];
   const isOut = (file: string): boolean => notRead.some((folder) => file.startsWith(folder));
   const files = [...past.files.keys()].filter((file) => mayHoldPlan(file) && !isOut(file));
   const held = textsThen(past, files);
@@ -92,16 +94,17 @@ function plansThen(
   if (!pages.ok) {
     return unreadable(today, past, pages.error);
   }
-  for (const [file, text] of pages.value) {
+  for (const [file, { text, gains: inFile }] of pages.value) {
     const told = isInFolder(file) ? 'plan' : tellPlan(text, words);
     if (told !== undefined) {
       texts.set(file, text);
+      gains.push(...inFile);
     }
     if (told !== undefined && told !== 'plan') {
       untold.set(file, noKnownType(told));
     }
   }
-  return ok({ texts, untold });
+  return ok({ texts, untold, gains });
 }
 
 /** Count the plans that main had in each folder that is left to another check today. */
