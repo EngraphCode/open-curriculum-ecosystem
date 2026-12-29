@@ -66,7 +66,7 @@ const IN_ENTRIES = planWith(String.raw`
   p:readAs p:asOrder ; p:tellsWait :wait .
 :i1 a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 1 ; p:text "They agree:" .
 :i2 a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 2 ;
-  p:layoutBefore "\n\n- " ; p:text "one *list*," .
+  p:layoutBefore "\n\n- " ; p:text "one *list*," ; p:orderUndecided true ; p:tellsNoWait :noWait .
 :c1 a p:Entry ; p:entryOf :${CRITERION} ; p:ofField p:text ; p:place 1 ; p:text "The terms load." .
 :c2 a p:Entry ; p:entryOf :${CRITERION} ; p:ofField p:text ; p:place 2 ;
   p:layoutBefore " " ; p:text "All of them." .
@@ -74,6 +74,7 @@ const IN_ENTRIES = planWith(String.raw`
 :s2 a p:Entry ; p:entryOf :${PROOF} ; p:ofField p:shows ; p:place 2 ;
   p:layoutBefore " " ; p:text "and stays so." .
 :wait a p:ToldWait ; p:firstThing :meeting ; p:thenThing :${WORK_PLAN} ; p:holdsBack p:toStart .
+:noWait a p:ToldNoWait ; p:firstThing :${DELIVERY_PLAN} ; p:thenThing :${WORK_PLAN} .
 :order a p:ListOrder ; p:orderIn :${WORK_PLAN} ; p:orderOf p:hasCriterion ; p:inOrder false .
 `);
 
@@ -100,11 +101,22 @@ rule:entry-whole a sh:NodeShape ;
   sh:targetClass plan:Entry ; sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:text plan:entryOf plan:ofField plan:place plan:layoutBefore plan:layoutAfter plan:readAs plan:tellsWait
+    plan:orderUndecided plan:tellsNoWait
   ) ;
-  sh:node [ sh:property [ sh:path plan:tellsWait ; sh:class plan:ToldWait ] ] ;
+  sh:node [ sh:property
+    [ sh:path plan:tellsWait ; sh:class plan:ToldWait ] ,
+    [ sh:path plan:tellsNoWait ; sh:class plan:ToldNoWait ] ] ;
   sh:message "an entry has another field" .
 `,
 );
+
+/** A query that finds each wait that an entry tells. */
+const EACH_WAIT = `
+PREFIX plan: <${PLAN}>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?subject (sh:Violation AS ?severity) ("it is a wait" AS ?message)
+WHERE { ?subject a plan:ToldWait }
+`;
 
 const answers = async (text: string, more: Readonly<Record<string, string>> = {}) =>
   runPlansCommand({
@@ -129,7 +141,7 @@ const answers = async (text: string, more: Readonly<Record<string, string>> = {}
 const PART = '01900000-0000-7000-8000-0000000000b1';
 const OTHER_PLAN = '01900000-0000-7000-8000-0000000000b2';
 
-/** Another work plan, with one entry, one wait and one order of a list, one of which has the given id. */
+/** Another work plan, with an entry, a wait, one that is none and an order of a list, one of which has the given id. */
 const otherPlan = (id: string): string => {
   const named = (one: string): string => (one === id ? id : `other-${one}`);
   return `
@@ -142,8 +154,10 @@ const otherPlan = (id: string): string => {
   p:agreedAt "2026-01-01T09:00:00Z"^^xsd:dateTime ;
   p:summary "It is written down." .
 :${named('i1')} a p:Entry ; p:entryOf :${OTHER_PLAN} ; p:ofField p:intent ; p:place 1 ;
-  p:text "They differ." ; p:tellsWait :${named('wait')} .
+  p:text "They differ." ; p:tellsWait :${named('wait')} ;
+  p:tellsNoWait :${named('noWait')} .
 :${named('wait')} a p:ToldWait ; p:firstThing :meeting ; p:thenThing :${OTHER_PLAN} ; p:holdsBack p:toStart .
+:${named('noWait')} a p:ToldNoWait ; p:firstThing :${DELIVERY_PLAN} ; p:thenThing :${OTHER_PLAN} .
 :${named('order')} a p:ListOrder ; p:orderIn :${OTHER_PLAN} ; p:orderOf p:hasCriterion ; p:inOrder false .
 `;
 };
@@ -201,6 +215,8 @@ describe('a plan whose prose stands in entries', () => {
   it.each([
     ['what an entry is read as', 'p:asOrder', 'p:asStep'],
     ['a wait', 'p:holdsBack p:toStart', 'p:holdsBack p:toLand'],
+    ['an order that nobody has decided', ' ; p:orderUndecided true', ''],
+    ['what does not wait', `p:firstThing :${DELIVERY_PLAN}`, 'p:firstThing :meeting'],
     ['the order of a list', 'p:inOrder false', 'p:inOrder true'],
   ])('keeps its marks where %s is another', async (_, from, to) => {
     expect(IN_ENTRIES).toContain(from);
@@ -212,7 +228,9 @@ describe('a plan whose prose stands in entries', () => {
 
     expect(new Set(setAside.map(({ subject }) => subject.value))).toStrictEqual(
       new Set(
-        ['i1', 'i2', 'i3', 'c1', 'c2', 's1', 's2', 'wait', 'order'].map((id) => PLAN_BASE + id),
+        ['i1', 'i2', 'i3', 'c1', 'c2', 's1', 's2', 'wait', 'noWait', 'order'].map(
+          (id) => PLAN_BASE + id,
+        ),
       ),
     );
     expect(setAside.map(({ object }) => object.value)).toContain(`${PLAN}asOrder`);
@@ -222,12 +240,28 @@ describe('a plan whose prose stands in entries', () => {
   it.each([
     ['a field that is misspelt', 'p:layoutBefore " "', 'p:layoutBefor " "', 'c2'],
     ['a wait that is none', 'p:tellsWait :wait', `p:tellsWait :wait, :${CRITERION}`, 'i3'],
+    [
+      'a wait where it says that there is none',
+      'p:tellsNoWait :noWait',
+      'p:tellsNoWait :noWait, :wait',
+      'i2',
+    ],
   ])('is refused by its file and the id of the entry with %s', async (_, from, to, id) => {
     expect(IN_ENTRIES).toContain(from);
     const { exitCode, output } = await answers(IN_ENTRIES.replace(from, to));
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(`work-plan.ttl) at ${id}: entry-whole: `);
+  });
+
+  it('has what does not wait in the graph, where a query for waits does not find it', async () => {
+    const { output } = await answers(IN_ENTRIES, {
+      [`/repo/${ONTOLOGY}/queries/rules/agreed-later.rq`]: EACH_WAIT,
+    });
+    const found = output.filter((line) => line.includes('it is a wait'));
+
+    expect(found).toHaveLength(1);
+    expect(found[0]).toContain(' at wait: ');
   });
 
   it('is refused by its file where an entry with no address has a field that is misspelt', async () => {
@@ -245,6 +279,7 @@ describe('a plan whose prose stands in entries', () => {
   it.each([
     ['an entry', 'i1'],
     ['a wait', 'wait'],
+    ['what does not wait', 'noWait'],
     ['the order of a list', 'order'],
   ])('is refused where %s has an address that another plan gives one too', async (_, id) => {
     const { exitCode, output } = await answers(IN_ENTRIES, {

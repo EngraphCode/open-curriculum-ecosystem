@@ -15,6 +15,14 @@ export type Said = ReadonlyMap<string, readonly Quad[]>;
 /** What is no plan, and may have a field of one. */
 const RECORDS: ReadonlySet<string> = new Set([`${PLAN}DecisionRecord`, `${PLAN}ThingInUse`]);
 
+/** Whether something of the file is said to be one of these. */
+export const isA = (own: readonly Quad[], ...types: readonly string[]): boolean =>
+  own.some(({ predicate, object }) => predicate.value === RDF_TYPE && types.includes(object.value));
+
+/** An address as a person is told it. A node with none has a name that no file shows. */
+export const shown = ({ termType, value }: Quad['subject']): string =>
+  termType === 'NamedNode' ? `<${value}>` : 'with no address';
+
 /** The statements of a file, by what each is about. */
 export function saidIn(quads: readonly Quad[]): Said {
   const said = new Map<string, Quad[]>();

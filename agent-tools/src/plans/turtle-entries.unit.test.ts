@@ -79,10 +79,11 @@ ${entry('a', '1')}
     );
   });
 
-  it('are set aside with all that they say, and with the waits and the orders of lists', () => {
+  it('are set aside with all that they say, and with the waits, what does not wait and the orders of lists', () => {
     const aside = `
-${entry('a', '1', '; a p:Reason ; p:readAs p:asWhy ; p:tellsWait :w ; p:inOrder true')}
+${entry('a', '1', '; a p:Reason ; p:readAs p:asWhy ; p:tellsWait :w ; p:orderUndecided true ; p:tellsNoWait :n ; p:inOrder true')}
 :w a p:ToldWait ; p:firstThing :two ; p:thenThing :three ; p:holdsBack true .
+:n a p:ToldNoWait ; p:firstThing :three ; p:thenThing :two .
 :o a p:ListOrder ; p:orderIn :one ; p:orderOf p:hasCriterion ; p:orderMeans p:noOrder ; p:inOrder false .
 `;
     const { quads, setAside, faults } = joined(`:one a p:WorkPlan . ${aside}`);
@@ -169,7 +170,22 @@ describe('the entries of a plan are refused, by what is wrong and what to do', (
       ':one a p:ListOrder ; p:title "One" .',
       'is a plan, and is also',
     ],
-    ['a wait that none tells', ':w a p:ToldWait ; p:firstThing :one .', 'told by no entry'],
+    ['a wait that none tells', ':w a p:ToldWait ; p:firstThing :one .', 'Name it by `tellsWait`'],
+    [
+      'a wait that one tells as none',
+      `${entry('a', '1', '; p:tellsNoWait :w')} :w a p:ToldWait .`,
+      'Name it by `tellsWait`',
+    ],
+    [
+      'what does not wait, where none tells it',
+      ':n a p:ToldNoWait ; p:firstThing :one .',
+      'Name it by `tellsNoWait`',
+    ],
+    [
+      'what does not wait, where one tells it as a wait',
+      `${entry('a', '1', '; p:tellsWait :n')} :n a p:ToldNoWait .`,
+      'Name it by `tellsNoWait`',
+    ],
   ])('with %s', (_, turtle, words) => {
     expect(faultsWith(turtle)).toContain(words);
   });
