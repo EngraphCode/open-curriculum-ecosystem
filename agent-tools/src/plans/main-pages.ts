@@ -7,25 +7,28 @@
 
 import { err, map, ok, type Result } from '@oaknational/result';
 
-import type { TextFile } from './file-system.js';
+import type { TextFile, WithEntries } from './file-system.js';
 import { isMarkdown, tellPlan } from './find-plans.js';
 import type { PlanWords } from './plan-words.js';
 import { isTurtle, pageFromTurtle, speaksOfPlans, typesFromTurtle } from './turtle-page.js';
+
+/** A file of main as a page, with the statements by which its plan has the gains of the file. */
+type PageThen = TextFile & Required<Pick<WithEntries, 'gains'>>;
 
 /** Whether a file of main may hold a plan, by its name. */
 export const mayHoldPlan = (file: string): boolean => isMarkdown(file) || isTurtle(file);
 
 /**
- * Give the text that a file of main is judged by: that of the page, where it is Turtle. Nothing where
+ * Give the page that a file of main is judged by: the file itself, or one that is made where it is Turtle. Nothing where
  * that holds no plan, but in the folder of plans, where each file is one, it is said to be a fault.
  */
 function pageThen(
   file: TextFile,
   isInFolder: boolean,
   { page: terms }: PlanWords,
-): Result<string | undefined, string> {
+): Result<PageThen | undefined, string> {
   if (!isTurtle(file.path)) {
-    return ok(file.text);
+    return ok({ ...file, gains: [] });
   }
   // Another ontology on main, with a fault in it or none, is no matter of the plans.
   if (!isInFolder && !speaksOfPlans(file.text)) {
@@ -37,15 +40,15 @@ function pageThen(
   }
   return page.value === undefined && isInFolder
     ? err(`${file.path}: It holds no plan, and lies in the folder of plans.`)
-    : ok(page.value?.text);
+    : ok(page.value);
 }
 
 /** Give what is read of each file that holds something, by its path, or name every file that cannot be read. */
-function eachThen(
+function eachThen<Read>(
   held: ReadonlyMap<string, string>,
-  read: (file: TextFile) => Result<string | undefined, string>,
-): Result<ReadonlyMap<string, string>, readonly string[]> {
-  const pages = new Map<string, string>();
+  read: (file: TextFile) => Result<Read | undefined, string>,
+): Result<ReadonlyMap<string, Read>, readonly string[]> {
+  const pages = new Map<string, Read>();
   const faults: string[] = [];
   for (const [path, text] of held) {
     const page = read({ path, text });
@@ -59,14 +62,14 @@ function eachThen(
 }
 
 /**
- * Give the text of each file as its page, by its path. Every file of Turtle that speaks of a plan and
+ * Give each file as its page, by its path. Every file of Turtle that speaks of a plan and
  * cannot be read as one is named, since its agreement would be gone with it.
  */
 export const pagesThen = (
   held: ReadonlyMap<string, string>,
   isInFolder: (file: string) => boolean,
   words: PlanWords,
-): Result<ReadonlyMap<string, string>, readonly string[]> =>
+): Result<ReadonlyMap<string, PageThen>, readonly string[]> =>
   eachThen(held, (file) => pageThen(file, isInFolder(file.path), words));
 
 /**

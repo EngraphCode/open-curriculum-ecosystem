@@ -14,20 +14,22 @@ import type { NamedNode, Quad } from '@oaknational/graph-core/term';
 
 import type { PageTerms } from './page-terms.js';
 import { PLACE } from './turtle-order.js';
-import { levelsIn, saidIn, type Said } from './turtle-subjects.js';
+import { isA, levelsIn, saidIn, shown } from './turtle-subjects.js';
+import { refuseUntold, TOLD_TYPES } from './turtle-told.js';
 import { wholeOf } from './turtle-values.js';
-import { PLAN, RDF_TYPE, XSD_INTEGER, XSD_STRING } from './vocabulary.js';
+import { PLAN, XSD_INTEGER, XSD_STRING } from './vocabulary.js';
 
 const ENTRY = `${PLAN}Entry`;
-const TOLD_WAIT = `${PLAN}ToldWait`;
 const LIST_ORDER = `${PLAN}ListOrder`;
-const TELLS_WAIT = `${PLAN}tellsWait`;
+
+/** The classes of what no page has. */
+const ASIDE = [ENTRY, ...TOLD_TYPES, LIST_ORDER];
 
 /** The statements of a file, with each field in one text. */
 export interface JoinedEntries {
   /** What the plan says, as it would be if no field were in entries. */
   readonly quads: readonly Quad[];
-  /** What is said of the entries, the waits that they tell and the orders of lists, as the file has it. */
+  /** What is said of the entries, of what they tell to wait or not to wait, and of the orders of lists, as the file has it. */
   readonly setAside: readonly Quad[];
   /** What would be misread, each with what to do. The statements are of use only where there is none. */
   readonly faults: readonly string[];
@@ -53,10 +55,12 @@ interface Property<Value> {
 const addressIn = (object: Quad['object']): NamedNode | undefined =>
   object.termType === 'NamedNode' ? object : undefined;
 
-const textIn = (object: Quad['object']): string | undefined =>
+/** A plain text, or nothing where it has a language or another type. */
+export const textIn = (object: Quad['object']): string | undefined =>
   object.termType === 'Literal' && object.datatype.value === XSD_STRING ? object.value : undefined;
 
-function placeIn(object: Quad['object']): number | undefined {
+/** A whole number, or nothing where it is none. */
+export function placeIn(object: Quad['object']): number | undefined {
   const isWhole = object.termType === 'Literal' && object.datatype.value === XSD_INTEGER;
   return isWhole ? wholeOf(object.value) : undefined;
 }
@@ -89,14 +93,6 @@ const AFTER: Property<string> = {
   valueOf: textIn,
   kind: `${PLAIN_TEXT}, or left out`,
 };
-
-/** Whether something of the file is said to be one of these. */
-const isA = (own: readonly Quad[], ...types: readonly string[]): boolean =>
-  own.some(({ predicate, object }) => predicate.value === RDF_TYPE && types.includes(object.value));
-
-/** An address as a person is told it. A node with none has a name that no file shows. */
-const shown = ({ termType, value }: Quad['subject']): string =>
-  termType === 'NamedNode' ? `<${value}>` : 'with no address';
 
 /** Read one entry, or tell all that is wrong with it. */
 function entryIn(own: readonly Quad[], faults: string[]): Entry | undefined {
@@ -190,27 +186,8 @@ function refusePlans(
 ): void {
   for (const { subject } of levelsIn(setAside, terms)) {
     faults.push(
-      `${shown(subject)} is a plan, and is also said to be an entry, a wait or the order of a list. Take out that other type, or give what it speaks of an address of its own.`,
+      `${shown(subject)} is a plan, and is also said to be an entry, a wait, what does not wait or the order of a list. Take out that other type, or give what it speaks of an address of its own.`,
     );
-  }
-}
-
-/** Name each wait that no entry tells. */
-function refuseUntold(said: Said, faults: string[]): void {
-  const subjects = [...said.values()];
-  const told = new Set(
-    subjects
-      .filter((own) => isA(own, ENTRY))
-      .flat()
-      .filter(({ predicate }) => predicate.value === TELLS_WAIT)
-      .map(({ object }) => object.value),
-  );
-  for (const [first] of subjects.filter((own) => isA(own, TOLD_WAIT))) {
-    if (first !== undefined && !told.has(first.subject.value)) {
-      faults.push(
-        `The wait ${shown(first.subject)} is told by no entry. Name it by \`tellsWait\` in the entry that tells it, or take it out.`,
-      );
-    }
   }
 }
 
@@ -225,18 +202,16 @@ export function joinEntries(
   terms: Pick<PageTerms, 'levels'>,
 ): JoinedEntries {
   const said = saidIn(quads);
-  const isAside = ({ subject }: Quad): boolean =>
-    isA(said.get(subject.value) ?? [], ENTRY, TOLD_WAIT, LIST_ORDER);
+  const isAside = ({ subject }: Quad): boolean => isA(said.get(subject.value) ?? [], ...ASIDE);
   const kept = quads.filter((one) => !isAside(one));
   const setAside = quads.filter(isAside);
   const faults: string[] = [];
-  const entries = [...said.values()]
-    .filter((own) => isA(own, ENTRY))
-    .flatMap((own) => entryIn(own, faults) ?? []);
+  const ofEntries = [...said.values()].filter((own) => isA(own, ENTRY));
+  const entries = ofEntries.flatMap((own) => entryIn(own, faults) ?? []);
   // An entry that cannot be read leaves a gap in its field, which would be told as a second fault.
   const fields = faults.length === 0 ? byField(entries).map((some) => fieldOf(some, faults)) : [];
   refusePlans(setAside, terms, faults);
   refuseMisplaced(fields, kept, faults);
-  refuseUntold(said, faults);
+  refuseUntold(said, ofEntries.flat(), faults);
   return { quads: [...kept, ...fields], setAside, faults };
 }

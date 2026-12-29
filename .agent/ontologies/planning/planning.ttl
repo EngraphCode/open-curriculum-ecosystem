@@ -1462,12 +1462,12 @@ plan:mayMean a owl:DatatypeProperty ;
 plan:Gain a owl:Class ;
   dcterms:identifier "01a2b83a-2797-7573-83da-c6c745b9219c" ;
   rdfs:label "Gain"@en ;
-  skos:definition "One entry under `Who gains`: somebody who gains, in what situation, and what they can then do. The program reads it from the page."@en .
+  skos:definition "One entry under `Who gains`: somebody who gains, in what situation, and what they can then do. The program reads it from the page. A plan in Turtle may hold it as data in its place, with an address of its own and a `place` among the plan's gains, counted from 1, by which the program orders them and which it does not pass on."@en .
 
 plan:hasGain a owl:ObjectProperty ;
   dcterms:identifier "01a2b83a-2797-7f63-8723-c3c4ba097eeb" ;
   rdfs:label "has gain"@en ;
-  skos:definition "An entry under `Who gains`. The program says it."@en ;
+  skos:definition "An entry under `Who gains`. The program says it, or the file of a plan in Turtle, which then has no `whoGains`."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range plan:Gain .
 
@@ -1481,7 +1481,7 @@ plan:gainNotRead a owl:DatatypeProperty ;
 plan:who a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-76dc-8c5b-8af8dda182a6" ;
   rdfs:label "who"@en ;
-  skos:definition "Somebody to whom the work gives its value, a person or an agent. It is the bold line that opens an entry."@en ;
+  skos:definition "Somebody to whom the work gives its value, a person or an agent. On a page it is the bold line that opens an entry."@en ;
   rdfs:domain plan:Gain ;
   rdfs:range xsd:string .
 
@@ -1561,6 +1561,20 @@ plan:tellsWait a owl:ObjectProperty ;
   skos:definition "A wait that the entry tells."@en ;
   rdfs:domain plan:Entry ;
   rdfs:range plan:ToldWait .
+
+plan:tellsNoWait a owl:ObjectProperty ;
+  dcterms:identifier "01a2c3b3-ee5e-7b8c-acd4-146940deb6c9" ;
+  rdfs:label "tells no wait"@en ;
+  skos:definition "What the entry tells of one thing that does not wait for another."@en ;
+  rdfs:domain plan:Entry ;
+  rdfs:range plan:ToldNoWait .
+
+plan:orderUndecided a owl:DatatypeProperty ;
+  dcterms:identifier "01a2c3b3-ee5e-7183-a0cc-76d4ed5a0c42" ;
+  rdfs:label "order undecided"@en ;
+  skos:definition "That the entry speaks of an order that nobody has decided yet. It is left out of every other entry."@en ;
+  rdfs:domain plan:Entry ;
+  rdfs:range xsd:boolean .
 
 # What an entry does in the plan.
 
@@ -1666,25 +1680,30 @@ plan:asSaysAgain a plan:EntryKind ;
   rdfs:label "as says again"@en ;
   skos:definition "It says nothing that the plan's own statements do not say already."@en .
 
-# The waits that entries tell.
+# The waits that entries tell, and what they tell not to wait.
 
 plan:ToldWait a owl:Class ;
   dcterms:identifier "01a2c318-5344-7d18-8c9b-d6f44eb58a0a" ;
   rdfs:label "Told wait"@en ;
   skos:definition "A wait that an entry tells: one thing comes first, and another after it."@en .
 
+plan:ToldNoWait a owl:Class ;
+  dcterms:identifier "01a2c3b3-ee5e-7d3c-96d9-38af3efa9b3f" ;
+  rdfs:label "Told no wait"@en ;
+  skos:definition "What an entry tells of two things where `thenThing` does not wait for `firstThing`. It is no `plan:ToldWait`, so a query for waits does not find it."@en .
+
 plan:firstThing a owl:ObjectProperty ;
   dcterms:identifier "01a2c318-5344-782f-8d40-b8e7df24f5b1" ;
   rdfs:label "first thing"@en ;
-  skos:definition "What comes first: a thing by its address, the plan itself among them, or an end of a wait that is no id."@en ;
-  rdfs:domain plan:ToldWait ;
+  skos:definition "What comes first in a wait or, in a `plan:ToldNoWait`, what the other thing does not wait for: a thing by its address, the plan itself among them, or a `plan:WaitEnd`."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:ToldWait plan:ToldNoWait ) ] ;
   rdfs:range owl:Thing .
 
 plan:thenThing a owl:ObjectProperty ;
   dcterms:identifier "01a2c318-5344-781f-88a9-fd763a1b10e7" ;
   rdfs:label "then thing"@en ;
-  skos:definition "What comes after: a thing by its address, the plan itself among them, or an end of a wait that is no id."@en ;
-  rdfs:domain plan:ToldWait ;
+  skos:definition "What comes after in a wait or, in a `plan:ToldNoWait`, what does not wait: a thing by its address, the plan itself among them, or a `plan:WaitEnd`."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:ToldWait plan:ToldNoWait ) ] ;
   rdfs:range owl:Thing .
 
 plan:holdsBack a owl:ObjectProperty ;
@@ -1728,7 +1747,7 @@ plan:byChoice a plan:HeldPart ;
 plan:WaitEnd a owl:Class ;
   dcterms:identifier "01a2c318-5344-7361-8cf9-c047a832bd52" ;
   rdfs:label "End of a wait"@en ;
-  skos:definition "What comes first or after in a wait, where it is no id."@en ;
+  skos:definition "One of the two things of a wait, or of a `plan:ToldNoWait`, where it is no id."@en ;
   rdfs:subClassOf plan:ListedValue .
 
 plan:ownersYes a plan:WaitEnd ;

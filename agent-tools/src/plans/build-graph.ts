@@ -173,13 +173,13 @@ export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly s
   );
 }
 
-/** Load the pages of a run, and refuse an address of an entry that another file has too. */
+/** Load the pages of a run, and refuse an address of an entry or a gain that another file has too. */
 async function loadRun(
   { plans, records }: RunSet,
   ontology: PlanningOntology,
 ): Promise<Result<FrontMatterGraph, readonly FrontMatterError[]>> {
   const loaded = await loadPlans([...plans, ...records], formsOf(ontology));
-  const twice = loaded.ok ? entriesTwice(plans, loaded.value.origins) : [];
+  const twice = loaded.ok ? entriesTwice(plans, loaded.value) : [];
   return twice.length > 0 ? err(twice) : loaded;
 }
 
@@ -188,8 +188,8 @@ async function loadRun(
  * ontology, what the program finds out about the run, and the relations that are derived from all of these.
  *
  * While any file cannot be read there is no graph: the error is every fault of
- * every file. Nor is there one where two files have one address for an entry, or where a relation cannot be derived, or where the ontology has no term
- * for something that the program found out.
+ * every file. Nor is there one where two files have one address for an entry or a gain, where a relation
+ * cannot be derived, or where the ontology has no term for something that the program found out.
  */
 export async function buildGraph(
   run: RunSet,
