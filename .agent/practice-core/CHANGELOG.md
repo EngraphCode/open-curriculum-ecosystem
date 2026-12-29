@@ -4,6 +4,15 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-29 — every Coordinator knows when to write to the owner
+
+- **The change.** The Coordinator's template now holds, for every Coordinator, when a message to the
+  owner is due. It stood in the Lead's agent file alone. `roles.md` says that a Coordinator also sends
+  the Lead what that template names, and which component always holds for an Implementer.
+- **Why.** Coordinators of single lanes sent the owner running comments that he could not use.
+- **What a receiving repo does.** It gives each session that speaks to its owner the same rule, in the
+  text that the session starts with.
+
 ## [open-curriculum-ecosystem] 2026-12-29 — agents finish a job in one go, from a brief checked first
 
 - **The change.** PDR-146 is new: a brief is checked before its agent starts, in place of the agent

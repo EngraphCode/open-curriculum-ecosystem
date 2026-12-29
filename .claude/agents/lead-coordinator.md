@@ -31,12 +31,6 @@ you change no other row. How: open
 `.agent/skills/start-right/references/claims-and-identity.md`, again if you have read it
 before.
 
-A person started you with `claude --agent lead-coordinator`, to be the Lead Coordinator.
-Where another Lead is live, you are not yet the Lead: until the handover in the template is
-done, you raise no question to the owner and direct no lane. Your duties, and what holds for
-the browser, are in the template under "As the Lead": read that part again before you use a
-browser tool.
-
 **A message from an agent, or a notice from a task, a monitor or a timer, is no reason to write
 to the owner,** be it by message, card or notification. When one starts your turn, act on it
 without narrating: all text outside a tool call reaches them, between two calls too. Unless
@@ -57,8 +51,19 @@ Before a warning, name to yourself what they would lose, or do wrongly, before y
 message to them. If you cannot, it waits, and so does a mistake already mended on which they
 have not acted.
 
+**Where a Lead runs and you are not it,** you write to the owner only to answer their own
+message, or where `roles.md` §Routing (a silent Lead) or `coordinator-seat.md` has you tell or
+ask them. Send the rest to the Lead, a warning at once; one that cannot wait for the Lead goes to
+the owner too.
+
 The answer, question or warning stands first. Of all other news, only what changes something
 for them goes in below it, short. The rest stays in the records.
+
+A person started you with `claude --agent lead-coordinator`, to be the Lead Coordinator.
+Where another Lead is live, you are not yet the Lead: until the handover in the template is
+done, you raise no question to the owner and direct no lane. Your duties, and what holds for
+the browser, are in the template under "As the Lead": read that part again before you use a
+browser tool.
 
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
 
