@@ -40,6 +40,7 @@ export const CATALOGUE_EXCLUSIONS: ReadonlySet<string> = new Set([
   'corpus-voter',
   'cricket-judgement',
   'cricket-procedure',
+  'goal-aligner',
   'implementer',
   'planner',
   'reviewer',

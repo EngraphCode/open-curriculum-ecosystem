@@ -6,13 +6,13 @@
 
 import path from 'node:path';
 
-import type { FrontMatterError, PlanText } from '@oaknational/graph-ingest/front-matter';
-import type { Result } from '@oaknational/result';
+import type { PlanOrigin, PlanText } from '@oaknational/graph-ingest/front-matter';
+import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlanningOntology } from './build-graph.js';
 import { couldNotRun, type CommandResult } from './command-result.js';
 import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
-import type { ReadError, TextFile } from './file-system.js';
+import { readOne, type ReadError, type TextFile } from './file-system.js';
 import { inOrder } from './in-order.js';
 import { foldersNotRead } from './plan-lists.js';
 import { fileOf } from './places.js';
@@ -22,9 +22,12 @@ import type { Sources } from './read-lists.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
 import { planIn, type Root } from './read-roots.js';
 import { stamp } from './stamp.js';
+import type { Fault } from './stamp-edit.js';
 import { stampedVersion } from './stamp-ontology.js';
+import { stampTurtle } from './stamp-turtle.js';
 import type { Mint } from './uuid-v7.js';
-import { writeOne, type PlanWriter, type WriteError } from './write-file.js';
+import { isTurtle } from './turtle-page.js';
+import { writeOne, type PlanWriter } from './write-file.js';
 
 const said = (output: readonly string[]): CommandResult => ({ exitCode: 0, output, errors: [] });
 
@@ -35,12 +38,21 @@ export interface Stamping extends Sources {
   readonly ontology: PlanningOntology;
 }
 
+/** The faults that are the disk's, and not the plan's. */
+const OF_THE_DISK: ReadonlySet<string> = new Set(['unwritable', 'unreadable', 'missing-file']);
+
 /** A file that was not stamped, with a line for each cause. */
 const notStamped = (
-  plan: PlanText,
-  faults: readonly (FrontMatterError | WriteError)[],
-): { readonly file: string; readonly lines: readonly string[] } => ({
+  plan: PlanOrigin,
+  faults: readonly Fault[],
+): {
+  readonly file: string;
+  readonly lines: readonly string[];
+  /** Whether the disk did not give it or take it. */
+  readonly isClosed: boolean;
+} => ({
   file: fileOf(plan),
+  isClosed: faults.some(({ name }) => OF_THE_DISK.has(name)),
   lines: faults.map(({ name, message }) => onOneLine(`- ${fileOf(plan)}: ${name}: ${message}`)),
 });
 
@@ -54,54 +66,72 @@ const listLines = (all: readonly Pick<PlansOfRepository, 'lists'>[]): readonly s
     })),
   );
 
+/** A plan that was found, and where its file is. What is judged of one in Turtle is its page. */
+interface Found {
+  readonly top: string;
+  readonly plan: PlanText;
+}
+
+/** Stamp the file of one plan, and say whether it had to be written. */
+async function stampFile(
+  { top, plan }: Found,
+  { fileSystem, mint, ontology }: Stamping,
+): Promise<Result<boolean, readonly Fault[]>> {
+  const held = isTurtle(plan.path) ? await readOne(fileSystem, top, plan.path) : ok(plan);
+  if (!held.ok) {
+    return err([held.error]);
+  }
+  const { text } = held.value;
+  const stamped = isTurtle(plan.path)
+    ? await stampTurtle({ ...plan, text }, mint, ontology)
+    : await stamp(plan, mint, ontology);
+  if (!stamped.ok || stamped.value === text) {
+    return stamped.ok ? ok(false) : stamped;
+  }
+  const put = await writeOne(fileSystem, path.join(top, plan.path), stamped.value);
+  return put.ok ? ok(true) : err([put.error]);
+}
+
 /**
- * Write an id for each `id: new`, and a new version into each plan whose text has changed, wherever
- * the plan lies. A plan that cannot be read or written is named with why, the others are stamped,
+ * Write an id for each `id: new` of a page, and a new version into each plan whose text has changed,
+ * wherever the plan lies. A plan that cannot be read or written is named with why, the others are stamped,
  * and the run ends as a failure.
  */
 export async function stampPlans(
   roots: readonly Root[],
   stamping: Stamping,
 ): Promise<CommandResult> {
-  const { fileSystem, mint, ontology } = stamping;
   const all = await findEveryPlan(roots, stamping);
   if (!all.ok) {
     return couldNotRun(all.error);
   }
   const found = all.value.flatMap(({ repository, checkout, plans }) =>
-    plans.map((file) => ({
-      file: path.join(checkout.top, file.path),
-      plan: planIn(repository, checkout, file),
-    })),
+    plans.map((file) => ({ top: checkout.top, plan: planIn(repository, checkout, file) })),
   );
   const written: string[] = [];
-  const left: ReturnType<typeof notStamped>[] = [];
-  let isClosed = false;
-  for (const { file, plan } of found) {
-    const stamped = await stamp(plan, mint, ontology);
-    if (!stamped.ok) {
-      left.push(notStamped(plan, stamped.error));
-    } else if (stamped.value !== plan.text) {
-      const put = await writeOne(fileSystem, file, stamped.value);
-      if (put.ok) {
-        written.push(fileOf(plan));
-      } else {
-        isClosed = true;
-        left.push(notStamped(plan, [put.error]));
-      }
+  const left = all.value.flatMap(({ repository, unread }) =>
+    unread.map(({ path: file, error }) => notStamped({ repository, path: file }, [error])),
+  );
+  const count = found.length + left.length;
+  for (const one of found) {
+    const isWritten = await stampFile(one, stamping);
+    if (!isWritten.ok) {
+      left.push(notStamped(one.plan, isWritten.error));
+    } else if (isWritten.value) {
+      written.push(fileOf(one.plan));
     }
   }
   const causes = left.toSorted((a, b) => inOrder(a.file, b.file)).flatMap((one) => one.lines);
   const output = [
     ...listLines(all.value),
-    `Stamped ${String(written.length)} of ${String(found.length)} plans`,
+    `Stamped ${String(written.length)} of ${String(count)} plans`,
     ...written.toSorted(inOrder).map((file) => onOneLine(`- ${file}`)),
   ];
   return left.length === 0
     ? said(output)
     : {
         // A plan is at fault with 1, and not where the disk is.
-        exitCode: isClosed ? 2 : 1,
+        exitCode: left.some(({ isClosed }) => isClosed) ? 2 : 1,
         output: [...output, '', ...section('Not stamped', causes, String(left.length))],
         errors: [],
       };

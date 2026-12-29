@@ -4,6 +4,7 @@ import {
   extractMarkdownLinks,
   isExcludedPath,
   resolveLinkTarget,
+  selectScanSources,
   suggestFix,
   type ScanFile,
 } from './validate-markdown-links-helpers.js';
@@ -32,6 +33,35 @@ describe('isExcludedPath', () => {
 
   it('does not treat a filename merely containing "archive" as archived', () => {
     expect(isExcludedPath('docs/archived-decisions-overview.md')).toBe(false);
+  });
+});
+
+describe('selectScanSources', () => {
+  it('leaves out a file that git ignores, wherever it lies', () => {
+    expect(
+      selectScanSources(['.logs/run/old.md', 'docs/a.md', 'docs/build/out.md'], ['docs/a.md']),
+    ).toEqual(['docs/a.md']);
+  });
+
+  it('keeps every found file that git lists, and adds none that was not found', () => {
+    expect(
+      selectScanSources(
+        ['docs/new.md', 'docs/tracked.md'],
+        ['docs/deleted.md', 'docs/new.md', 'docs/tracked.md', 'src/index.ts'],
+      ),
+    ).toEqual(['docs/new.md', 'docs/tracked.md']);
+  });
+
+  it('keeps an accented file whose name the disk and git spell in different Unicode forms', () => {
+    const decomposed = 'docs/cafe\u0301.md';
+    const composed = 'docs/caf\u00e9.md';
+    expect(selectScanSources([decomposed], [composed])).toEqual([decomposed]);
+    expect(selectScanSources([composed], [decomposed])).toEqual([composed]);
+  });
+
+  it('keeps a file whose name the disk and git spell in different letter case', () => {
+    expect(selectScanSources(['docs/Guide.md'], ['docs/guide.md'])).toEqual(['docs/Guide.md']);
+    expect(selectScanSources(['docs/guide.md'], ['docs/Guide.md'])).toEqual(['docs/guide.md']);
   });
 });
 

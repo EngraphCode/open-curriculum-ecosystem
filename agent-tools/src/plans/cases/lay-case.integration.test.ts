@@ -188,7 +188,7 @@ describe('a case', () => {
     ['is no file of the set', { move: 'alpha/z.md', to: 'alpha/b.md' }],
     ['is no file of the set', { remove: 'alpha/z.md' }],
     ['0 times', { in: A, from: 'nowhere', to: 'b' }],
-    ['2 times', { ontology: 'planning.ttl', from: 'rdfs:subPropertyOf', to: 'b' }],
+    ['2 times', { ontology: 'planning.ttl', from: 'rdfs:subClassOf', to: 'b' }],
     ['is no file of it', { ontology: 'odd.ttl', from: 'a', to: 'b' }],
   ])('cannot be laid where what it changes %s', async (said, change) => {
     const laid = await layCase(ground, [change], readOntology);

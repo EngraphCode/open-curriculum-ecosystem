@@ -12,6 +12,7 @@ const criterion = namedNode('https://example.org/oce/planning/c1');
 const theme = namedNode('https://example.org/oce/theme/soil');
 const onlyCarried = namedNode('https://example.org/oce/theme/gone');
 const part = blankNode('part');
+const listOrder = blankNode('list-order');
 const cell = blankNode('cell');
 const lastCell = blankNode('last-cell');
 const term = (name: string): ReturnType<typeof namedNode> => namedNode(`${PLAN}${name}`);
@@ -49,6 +50,7 @@ const graph = {
     [criterion.value, { repository: 'alpha', path: 'one.md' }],
     [part.value, { repository: 'alpha', path: 'one.md' }],
     [two.value, { repository: 'beta', path: 'two.md' }],
+    [listOrder.value, { repository: 'beta', path: 'two.md' }],
     [cell.value, { repository: 'beta', path: 'two.md' }],
     [lastCell.value, { repository: 'beta', path: 'two.md' }],
   ]),
@@ -79,6 +81,11 @@ describe('placesOf', () => {
       'a nameless part, by the field and the part with an address that hold it',
       part,
       [{ place: 'alpha/one.md', part: 'c1', title: 'One', heldBy: 'proofs' }],
+    ],
+    [
+      'a nameless thing that nothing holds, by the file that it stands in',
+      listOrder,
+      [{ place: 'beta/two.md', title: 'Two' }],
     ],
     ['a class, in all plans', term('WorkPlan'), [{ place: 'all plans' }]],
     ['the run as a whole, in all plans', namedNode(PLANNING), [{ place: 'all plans' }]],

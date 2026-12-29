@@ -6,16 +6,16 @@
  */
 
 import type { Quad } from '@oaknational/graph-core/term';
-import {
-  loadFrontMatter,
-  type FrontMatterError,
-  type FrontMatterGraph,
-  type FrontMatterOptions,
+import type {
+  FrontMatterError,
+  FrontMatterGraph,
+  FrontMatterOptions,
 } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import type { Untold } from './find-plans.js';
+import { loadPlans } from './load-plans.js';
 import type { Past } from './main-files.js';
 import { onOneLine } from './print.js';
 import { planIn, type Checkout } from './read-roots.js';
@@ -48,7 +48,7 @@ export function noKnownType({ field, types }: Untold): string {
 }
 
 /** Say that a file on main cannot be read, and what is wrong with it. */
-const unreadable = (
+export const unreadable = (
   { repository }: { readonly repository: string },
   { commit }: Past,
   why: readonly string[],
@@ -76,7 +76,7 @@ export async function graphThen(
   const { repository, checkout } = today;
   const { untold } = then;
   const files = [...then.texts].map(([path, text]) => planIn(repository, checkout, { path, text }));
-  const loaded = await loadFrontMatter(files, { ...forms, asFarAsItGoes: true });
+  const loaded = await loadPlans(files, { ...forms, asFarAsItGoes: true });
   if (!loaded.ok) {
     return unreadable(
       today,

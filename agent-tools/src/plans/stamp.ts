@@ -7,11 +7,7 @@
  * @packageDocumentation
  */
 
-import {
-  loadFrontMatter,
-  type FrontMatterError,
-  type PlanText,
-} from '@oaknational/graph-ingest/front-matter';
+import type { FrontMatterError, PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 import {
   isMap,
@@ -26,23 +22,10 @@ import {
 
 import type { PlanningOntology } from './build-graph.js';
 import { formsOf } from './forms.js';
+import { loadPlans } from './load-plans.js';
 import { marksOf, type Marks } from './marks.js';
+import { edited, TO_BE_GIVEN, type Edit } from './stamp-edit.js';
 import { markIn, newId, versionOf, type Mint } from './uuid-v7.js';
-
-/** What an author writes in the place of an id or a version that the program is to give. */
-const TO_BE_GIVEN = 'new';
-
-/** A place in a text, and what is to stand there. */
-interface Edit {
-  readonly from: number;
-  readonly to: number;
-  readonly text: string;
-}
-
-const edited = (text: string, edits: readonly Edit[]): string =>
-  edits
-    .toSorted((a, b) => b.from - a.from)
-    .reduce((now, { from, to, text: put }) => now.slice(0, from) + put + now.slice(to), text);
 
 /** The front matter of a file as YAML reads it, and where in the file it starts. */
 interface Head {
@@ -179,22 +162,34 @@ function headForVersion(text: string): Head | undefined {
     : head;
 }
 
+/** What a plan is to be given, by its text. */
+export interface Due {
+  readonly isCard: boolean;
+  /** The mark for a version of its own, where the one that it has is not of this text. */
+  readonly own: string | undefined;
+  /** The mark for the version of what is agreed, for an agreement that asks for it. */
+  readonly agreed: string;
+}
+
+function dueOf(head: Head, { text: ofText, agreement = ofText }: Marks): Due {
+  const typed = (name: string): string => textOf(pairOf(head.fields, name));
+  const own = typed('version');
+  const isCard = typed('type') === CARD;
+  const isOfThisText = markIn(own) === ofText && (!isCard || typed('id') === own);
+  return { isCard, own: isOfThisText ? undefined : ofText, agreed: agreement };
+}
+
 /**
  * Give a text the versions that it lacks: its own, where the one that it has is not of this text,
  * and that of what is agreed, where an agreement asks for it. A version that an agreement already
  * has says what was agreed to, and is left alone.
  */
-function withVersions(text: string, head: Head, marks: Marks, mint: Mint): string {
-  const field = (name: string): Pair | undefined => pairOf(head.fields, name);
-  const own = textOf(field('version'));
-  const isCard = textOf(field('type')) === CARD;
-  const { text: ofText, agreement = ofText } = marks;
-  const isOfThisText = markIn(own) === ofText && (!isCard || textOf(field('id')) === own);
-  const agreements = field('agreed')?.value;
+function withVersions(text: string, head: Head, { isCard, own, agreed }: Due, mint: Mint): string {
+  const agreements = pairOf(head.fields, 'agreed')?.value;
   const places = isNode(agreements) ? toBeGiven(agreements, 'version', head) : [];
   return edited(text, [
-    ...places.map((place) => ({ ...place, text: versionOf(agreement, mint) })),
-    ...(isOfThisText ? [] : ownEdits(head, versionOf(ofText, mint), isCard)),
+    ...places.map((place) => ({ ...place, text: versionOf(agreed, mint) })),
+    ...(own === undefined ? [] : ownEdits(head, versionOf(own, mint), isCard)),
   ]);
 }
 
@@ -206,6 +201,26 @@ const noPlaceForVersion = ({ repository, path }: PlanText): FrontMatterError => 
   key: 'version',
   message: 'The version of the plan is no single value. Write `version: new` in its place.',
 });
+
+/** Read the page of one plan, and say what it is to be given. That of one in Turtle is judged here too. */
+export async function judge(
+  plan: PlanText,
+  ontology: PlanningOntology,
+): Promise<Result<{ readonly head: Head; readonly due: Due }, readonly FrontMatterError[]>> {
+  const { repository, path, text } = plan;
+  const read = await loadPlans([{ repository, path, text }], {
+    ...formsOf(ontology),
+    isPartOfSet: true,
+  });
+  if (!read.ok) {
+    return read;
+  }
+  const [marks] = marksOf(read.value, ontology.markTerms).values();
+  const head = headForVersion(text);
+  return marks === undefined || head === undefined
+    ? err([noPlaceForVersion(plan)])
+    : ok({ head, due: dueOf(head, marks) });
+}
 
 /**
  * Put an id in the place of each `id: new`, and the version of what is agreed in the place of
@@ -220,18 +235,7 @@ export async function stamp(
   mint: Mint,
   ontology: PlanningOntology,
 ): Promise<Result<string, readonly FrontMatterError[]>> {
-  const { repository, path } = plan;
   const text = withIds(plan.text, mint);
-  const read = await loadFrontMatter([{ repository, path, text }], {
-    ...formsOf(ontology),
-    isPartOfSet: true,
-  });
-  if (!read.ok) {
-    return read;
-  }
-  const [marks] = marksOf(read.value, ontology.markTerms).values();
-  const head = headForVersion(text);
-  return marks === undefined || head === undefined
-    ? err([noPlaceForVersion(plan)])
-    : ok(withVersions(text, head, marks, mint));
+  const judged = await judge({ ...plan, text }, ontology);
+  return judged.ok ? ok(withVersions(text, judged.value.head, judged.value.due, mint)) : judged;
 }

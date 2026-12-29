@@ -4,6 +4,27 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-29 — the Goal Aligner also asks whether the work progresses
+
+- **The change.** The Goal Aligner answers two questions for each signed goal at each check: is the work
+  aligned with it, and has the work progressed towards it since the last check? Anything but a clear yes to
+  both goes to the Lead as a report. A yes to the second names a step that was not done then and is done now.
+- **Why.** The owner asked for it. Work can be aligned all day and finish nothing, and the first form of the
+  role would have said nothing about that.
+- **What a receiving repo does.** It has each goal signed with its steps, small enough that one is done between
+  one check and the next, and tells its Lead that more work which ends no step is no answer to a report.
+
+## [open-curriculum-ecosystem] 2026-12-29 — the Goal Aligner is a role, and so is the Lead Coordinator
+
+- **The change.** `roles.md` has two new entries, and PDR-144 names them. The Goal Aligner keeps the goals
+  that the owner has signed, checks at set times whether the work serves them, and sends the Lead one
+  report where it does not. The Lead Coordinator was a variant of the Coordinator and now has an entry of
+  its own, which says that it acts on every such report. The intake role is marked as deprecated.
+- **Why.** The owner asked for both, after a day on which the work left the priorities that they had set that
+  morning, and they were the one to notice. Whoever steers the work is badly placed to see that it drifts.
+- **What a receiving repo does.** It gives the signed goals a file that only its owner changes, starts one
+  Goal Aligner as a session, and adds the duty to act on its reports to its Lead's definition.
+
 ## [open-curriculum-ecosystem] 2026-12-29 — what really needs the owner reaches them while they are away
 
 - **The change.** `roles.md` no longer keeps a decision that only the owner can make on the lane's record
