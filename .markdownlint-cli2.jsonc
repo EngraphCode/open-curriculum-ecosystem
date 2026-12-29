@@ -48,8 +48,8 @@
     "**/node_modules/**",
     "packages/sdks/oak-curriculum-sdk/docs/api/**",
     // Design-system held-out studio material (ADR-213; workspace .gitignore
-    // classes 15-16): gitignored when re-obtained locally, but this tool does
-    // not read .gitignore — exclude explicitly so a local studio re-obtain
+    // classes 15-16): gitignored when re-obtained locally, and excluded here
+    // explicitly too, whatever `gitignore` finds, so a local studio re-obtain
     // cannot fail the root markdown gate. The import staging dir likewise.
     "packages/design/oak-design-system/uploads/**",
     "packages/design/oak-design-system/CLAUDE.md",
@@ -75,5 +75,15 @@
   // Lint scope = tracked repo files: gitignored content (untracked vendor
   // reference data, local state) is not repo documentation (owner-ratified
   // 2026-07-02).
-  "gitignore": true,
+  //
+  // This is a glob, not `true`: `true` reads every `.gitignore` below the root,
+  // those inside linked worktrees too, and `ignores` does not narrow that
+  // search. With many worktrees the run then dies out of memory. The glob enters
+  // neither folder that holds worktrees (`.claude/worktrees`,
+  // `.github/copilot-worktrees`). The search enters a folder whole or not at all,
+  // so it leaves out `.claude/` (all of it is in `ignores`) and `.github/`, but
+  // for `.github/.gitignore`: a `.gitignore` deeper in `.github/` does not count
+  // here. It also skips any root folder whose name begins with either. Do not
+  // start the glob with `!`.
+  "gitignore": "{.gitignore,!(.claude|.github)/**/.gitignore,.github/.gitignore}",
 }

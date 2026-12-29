@@ -7,10 +7,11 @@
 
 import { ok, type Result } from '@oaknational/result';
 
+import type { GitRunner } from '../coordination/git.js';
 import type { CouldNotRunError } from './command-result.js';
-import type { PlanFile } from './file-system.js';
+import type { PlanFile, PlanFileSystem } from './file-system.js';
 import { asGitSpells, filesOf, readTexts } from './find-plans.js';
-import type { Sources } from './read-lists.js';
+import type { PlanWords } from './plan-words.js';
 import { refuseLinks } from './refuse-links.js';
 import type { ReadFiles } from './unread.js';
 
@@ -32,7 +33,11 @@ export async function readFilesOf(
   top: string,
   inFolder: ReadFiles,
   notRead: readonly string[],
-  { fileSystem, runGit, words }: Sources,
+  {
+    fileSystem,
+    runGit,
+    words,
+  }: { readonly fileSystem: PlanFileSystem; readonly runGit: GitRunner; readonly words: PlanWords },
 ): Promise<Result<CheckoutFiles, CouldNotRunError>> {
   const names = filesOf(top, runGit);
   if (!names.ok) {
