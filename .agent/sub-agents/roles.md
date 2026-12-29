@@ -309,8 +309,8 @@ says.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to
   its Coordinator, which puts it to the owner by the same way; no other seat puts a decision to
   the owner. What only the owner can decide or do goes to them at once by the same way, on a card,
-  while they are away too; at night it waits until morning, and they are never given a list of
-  what waits for them (the owner, 2026-12-29). By our reading, a harm that grows does not wait for
+  while they are away too; at night it waits until morning, or for as long as they asked for
+  quiet, and they are never given a list of what waits for them (the owner, 2026-12-29). By our reading, a harm that grows does not wait for
   morning. How:
   `.agent/skills/start-right/references/putting-a-question.md`.
 - **Downward.** The owner may direct any seat. A seat the owner directs follows the direction and
@@ -349,7 +349,8 @@ says.
 A role that starts a seat briefs it, for one job. A brief names the seat's starter, the boundary,
 the authority, the evidence, and the expected size and kind of deliverable ("one pull request, no
 report"), never the path to it: the seat does its own grounding, and opens its report with its
-reading of the job (PDR-146). Each routing decision carries its reason, and what comes back is
+reading of the job (PDR-146). It names the skill that holds a rule and does not repeat the rule: "We
+will use the proper skills to convey the rules" (the owner, 2026-12-29). Each routing decision carries its reason, and what comes back is
 checked against the kind asked for.
 
 ## Handoff

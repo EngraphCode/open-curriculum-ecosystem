@@ -7,8 +7,9 @@ Practice Core package.
 ## [open-curriculum-ecosystem] 2026-12-29 — the owner has no list of what waits for them
 
 - **The change.** `roles.md` now says that what only the owner can decide or do goes to them at once, on a
-  card, and that they are never given a list. At night a card waits until morning, save for a harm that
-  grows. The Lead's duties take in the project's own instructions, settings and workspace files.
+  card, and that they are never given a list. At night a card waits until morning, or for as long as
+  they asked for quiet, save for a harm that grows. A brief names the skill that holds a rule, and does
+  not repeat the rule. The Lead's duties take in the project's own instructions, settings and workspace files.
 - **Why.** The owner: "If there are unknowns they immediately get run through the decision matrix, and if
   they survive you ask me", and "giving me a list is never permitted".
 - **What a receiving repo does.** It takes out each page and each step that keeps such a list for its owner,
