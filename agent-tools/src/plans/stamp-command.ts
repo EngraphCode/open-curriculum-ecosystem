@@ -10,7 +10,7 @@ import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlanningOntology } from './build-graph.js';
-import { couldNotRun, type CommandResult, type CouldNotRunError } from './command-result.js';
+import { couldNotRun, type CommandResult } from './command-result.js';
 import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
 import { readOne, type ReadError, type TextFile } from './file-system.js';
 import { inOrder } from './in-order.js';
@@ -22,6 +22,7 @@ import type { Sources } from './read-lists.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
 import { planIn, type Root } from './read-roots.js';
 import { stamp } from './stamp.js';
+import type { Fault } from './stamp-edit.js';
 import { stampedVersion } from './stamp-ontology.js';
 import { stampTurtle } from './stamp-turtle.js';
 import type { Mint } from './uuid-v7.js';
@@ -43,7 +44,7 @@ const OF_THE_DISK: ReadonlySet<string> = new Set(['unwritable', 'unreadable', 'm
 /** A file that was not stamped, with a line for each cause. */
 const notStamped = (
   plan: PlanText,
-  faults: readonly Pick<CouldNotRunError, 'name' | 'message'>[],
+  faults: readonly Fault[],
 ): {
   readonly file: string;
   readonly lines: readonly string[];
@@ -75,7 +76,7 @@ interface Found {
 async function stampFile(
   { top, plan }: Found,
   { fileSystem, mint, ontology }: Stamping,
-): Promise<Result<boolean, readonly Pick<CouldNotRunError, 'name' | 'message'>[]>> {
+): Promise<Result<boolean, readonly Fault[]>> {
   const held = isTurtle(plan.path) ? await readOne(fileSystem, top, plan.path) : ok(plan);
   if (!held.ok) {
     return err([held.error]);
@@ -92,8 +93,8 @@ async function stampFile(
 }
 
 /**
- * Write an id for each `id: new`, and a new version into each plan whose text has changed, wherever
- * the plan lies. A plan that cannot be read or written is named with why, the others are stamped,
+ * Write an id for each `id: new` of a page, and a new version into each plan whose text has changed,
+ * wherever the plan lies. A plan that cannot be read or written is named with why, the others are stamped,
  * and the run ends as a failure.
  */
 export async function stampPlans(

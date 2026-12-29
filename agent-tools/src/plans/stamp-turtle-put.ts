@@ -8,9 +8,8 @@
 import type { Quad, Term } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 
-import type { CouldNotRunError } from './command-result.js';
 import { readTurtle } from './read-turtle.js';
-import { edited, TO_BE_GIVEN, type Edit } from './stamp-edit.js';
+import { edited, TO_BE_GIVEN, type Edit, type Fault } from './stamp-edit.js';
 import { layoutOf, typedLike, type Address, type Layout } from './stamp-turtle-text.js';
 import { PLAN, PLAN_BASE, RDF_TYPE, VERSION_BASE } from './vocabulary.js';
 
@@ -20,9 +19,6 @@ export const HAS_VERSION = `${PLAN}hasVersion`;
 export const AGREES_TO = `${PLAN}agreesTo`;
 /** The version of an agreement that asks for one. */
 export const NEW_VERSION = VERSION_BASE + TO_BE_GIVEN;
-
-/** Why a text cannot be given it. */
-type Fault = Pick<CouldNotRunError, 'name' | 'message'>;
 
 /** What is written into a file. */
 export interface Given {
@@ -56,8 +52,11 @@ function afterType(
 }
 
 /** Where in the text each thing that is given goes. */
-function editsFor(text: string, { plan, own, isCard, agreed }: Given): readonly Edit[] {
-  const layout = layoutOf(text);
+function editsFor(
+  layout: Layout,
+  text: string,
+  { plan, own, isCard, agreed }: Given,
+): readonly Edit[] {
   const put = (at: Address, start: string, name: string): Edit => ({
     from: at.from,
     to: at.to,
@@ -143,11 +142,11 @@ function isSame(some: readonly Spelled[], others: readonly Spelled[]): boolean {
   return a.size === b.size && [...a].every((one) => b.has(one));
 }
 
-/** The parser takes any text of Turtle, and the search for a place in it only the usual spellings. */
+/** The parser takes some forms in which the search finds no place, or one that means something else. */
 const NO_PLACE: Fault = {
   name: 'no-place',
   message:
-    'The new version cannot be put into the text without a change to something else, so the file is as it was. Write `hasVersion` of the plan, and `agreesTo` of an agreement that asks for a version, by a prefix or by the whole address, with no escape in it.',
+    'The new version cannot be put into the text without a change to something else, so the file is as it was. Say what the plan is, its `hasVersion`, and the `agreesTo` of an agreement that asks for a version, each in a plain statement about the address of its subject, in no named graph and with no annotation. Where the file has a `@base`, write each address whole or by a prefix.',
 };
 
 /** Put what is given into the text, and see that the file then says that and no more. */
@@ -156,7 +155,11 @@ export function putInText(
   before: readonly Quad[],
   given: Given,
 ): Result<string, Fault> {
-  const after = edited(text, editsFor(text, given));
+  const layout = layoutOf(text);
+  if (!layout.ok) {
+    return err({ name: 'bad-turtle', message: layout.error.message });
+  }
+  const after = edited(text, editsFor(layout.value, text, given));
   const read = readTurtle([{ path: '', text: after }]);
   return read.ok && isSame(spelled(read.value), withGiven(spelled(before), given))
     ? ok(after)

@@ -8,13 +8,14 @@ import { gitOver } from './test-helpers/git.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
 import { ontologyFiles } from './test-helpers/samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
-import { PLAN, PLAN_BASE, VERSION_BASE } from './vocabulary.js';
+import { PLAN, PLAN_BASE, RDF_TYPE, VERSION_BASE } from './vocabulary.js';
 
 const FILE = '/plans/a.ttl';
 const PAGE = '/plans/a.md';
 const PLAN_ID = '01900000-0000-7000-8000-000000000002';
 const PART_ID = '01900000-0000-7000-8000-000000000003';
 const YES_ID = '01900000-0000-7000-8000-000000000005';
+const OTHER_YES_ID = '01900000-0000-7000-8000-000000000006';
 /** A version of some other text. */
 const OLD = '01900000-0000-7000-8000-00000000000a';
 
@@ -113,6 +114,9 @@ It is "mended".
 p:hasVersion v:${OLD} .
 `;
 
+/** An address with its first letter spelled with an escape. */
+const escaped = (address: string): string => address.replace('h', String.raw`\u0068`);
+
 const UUID = '[0-9a-f-]{36}';
 
 /** The versions in a text that are not the old one, by the field or the property that gives them. */
@@ -135,8 +139,8 @@ const stamped = async (text: string): Promise<string> => {
   return written[FILE] ?? '';
 };
 
-const agreement = (version: string): string =>
-  `:${YES_ID} p:yesAt "2026-01-01T09:00:00Z"^^xsd:dateTime ; p:agreesTo v:${version} .\n`;
+const agreement = (version: string, id = YES_ID): string =>
+  `:${id} p:yesAt "2026-01-01T09:00:00Z"^^xsd:dateTime ; p:agreesTo v:${version} .\n`;
 const agreed = (version: string): string =>
   TURTLE.replace('p:title', `p:hasAgreement :${YES_ID} ;\n  p:title`) + agreement(version);
 
@@ -189,6 +193,18 @@ describe('the stamp of a plan in Turtle', () => {
       `<version/${OLD}>`,
       `<${VERSION_BASE}`,
     ],
+    [
+      'addresses that are spelled with an escape',
+      `<${escaped(PLAN_BASE + PLAN_ID)}> <${escaped(RDF_TYPE)}> <${PLAN}WorkPlan> ; <${escaped(PLAN)}hasVersion> <${escaped(VERSION_BASE + OLD)}> .`,
+      `<${escaped(VERSION_BASE + OLD)}>`,
+      `<${VERSION_BASE}`,
+    ],
+    [
+      'a byte-order mark at its start',
+      `\uFEFF<${PLAN_BASE}${PLAN_ID}> a <${PLAN}WorkPlan> ; <${PLAN}hasVersion> <${VERSION_BASE}${OLD}> .`,
+      `<${VERSION_BASE}${OLD}>`,
+      `<${VERSION_BASE}`,
+    ],
   ])('finds the version in a file with %s', async (_, turtle, old, start) => {
     const [before = '', after = ''] = turtle.split(old);
     const text = await stamped(turtle);
@@ -196,7 +212,7 @@ describe('the stamp of a plan in Turtle', () => {
     expect(text.startsWith(`${before}${start}`)).toBe(true);
     expect(text.endsWith(after)).toBe(true);
     expect(text).not.toContain(OLD);
-    expect((await stamp(text)).written).toStrictEqual({});
+    expect(await stamp(text)).toMatchObject({ exitCode: 0, written: {} });
   });
 
   it.each([
@@ -210,7 +226,7 @@ describe('the stamp of a plan in Turtle', () => {
     const text = await stamped(none);
 
     expect(text).toBe(none.replace(type, `${before}p:hasVersion v:${newIn(text) ?? 'none'}`));
-    expect((await stamp(text)).written).toStrictEqual({});
+    expect(await stamp(text)).toMatchObject({ exitCode: 0, written: {} });
   });
 
   it('puts the version of what is agreed where the author asks, as on a page', async () => {
@@ -228,6 +244,29 @@ describe('the stamp of a plan in Turtle', () => {
     expect(await stamped(agreed(OLD))).toContain(agreement(OLD));
   });
 
+  it('puts it into a plan that already has its own version, and changes nothing else', async () => {
+    const current = await stamped(TURTLE);
+    const withYes =
+      current.replace('p:title', `p:hasAgreement :${YES_ID} ;\n  p:title`) + agreement('new');
+    const text = await stamped(withYes);
+
+    expect(text).toBe(
+      withYes.replace(agreement('new'), agreement(newIn(text, 'agreesTo v:') ?? 'none')),
+    );
+  });
+
+  it('fills the one of two agreements that asks for it, and leaves the one that has its version', async () => {
+    const both = agreed(OLD).replace(`:${YES_ID} ;`, `:${YES_ID}, :${OTHER_YES_ID} ;`);
+    const two = both + agreement('new', OTHER_YES_ID);
+    const text = await stamped(two);
+
+    expect(text).toBe(
+      two
+        .replace(`v:${OLD} ; # by`, `v:${newIn(text) ?? 'none'} ; # by`)
+        .replace('v:new', `v:${newIn(text, 'agreesTo v:') ?? 'none'}`),
+    );
+  });
+
   it('gives a job card its version for its address, wherever that stands', async () => {
     const card = `${TURTLE.replace('WorkPlan', 'JobCard')}:${PLAN_ID} p:intent "It works." .\n`;
     const text = await stamped(card);
@@ -235,7 +274,7 @@ describe('the stamp of a plan in Turtle', () => {
 
     expect(text).not.toContain(PLAN_ID);
     expect(text.split(`\n:${version}`)).toHaveLength(3);
-    expect((await stamp(text)).written).toStrictEqual({});
+    expect(await stamp(text)).toMatchObject({ exitCode: 0, written: {} });
   });
 
   it.each([
@@ -251,9 +290,21 @@ describe('the stamp of a plan in Turtle', () => {
     ],
     ['an id that is none', TURTLE.replaceAll(PART_ID, 'two'), /bad-id: (?!Line)/u],
     [
-      'a version by a name that is spelled with an escape',
-      TURTLE.replace('p:hasVersion v', `<${PLAN.replace('#', '\\u0023')}hasVersion> v`),
+      'an agreement to an old version and to a new one',
+      agreed(`${OLD}, v:new`),
+      /bad-value: .*2 versions.*`agreesTo`/u,
+    ],
+    [
+      'a version that stands in a named graph',
+      TURTLE.replace(`p:hasVersion v:${OLD} ; # by the stamp`, '').concat(
+        `:g { :${PLAN_ID} p:hasVersion v:${OLD} . }\n`,
+      ),
       /no-place: .*as it was.*`hasVersion`/u,
+    ],
+    [
+      'an address of something else that would be changed with that of the card',
+      `${TURTLE.replace('WorkPlan', 'JobCard')}@base <${PLAN_BASE.replace('example', 'EXAMPLE')}> .\n:${PLAN_ID} p:serves <${PLAN_ID}> .\n`,
+      /no-place: .*as it was.*`@base`/u,
     ],
   ])(
     'leaves the file as it was, and says by its path what to do, with %s',
@@ -266,4 +317,13 @@ describe('the stamp of a plan in Turtle', () => {
       expect(output.at(-1)).toMatch(why);
     },
   );
+
+  it('does no work, and says why, where a file is no Turtle', async () => {
+    const { exitCode, errors, written } = await stamp(
+      TURTLE.replace('a p:WorkPlan ;', 'a p:WorkPlan'),
+    );
+
+    expect({ exitCode, written }).toStrictEqual({ exitCode: 2, written: {} });
+    expect(errors.join('\n')).toMatch(/bad-turtle: .*a\.ttl/u);
+  });
 });

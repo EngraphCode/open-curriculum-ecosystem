@@ -1,11 +1,16 @@
 /**
- * What the stamp puts into a text, wherever a plan is held: a page or Turtle.
+ * What the stamp puts into a text, wherever a plan is held, and why it cannot: a page or Turtle.
  *
  * @packageDocumentation
  */
 
+import type { CouldNotRunError } from './command-result.js';
+
 /** What an author writes in the place of an id or a version that the program is to give. */
 export const TO_BE_GIVEN = 'new';
+
+/** Why a plan cannot be stamped. */
+export type Fault = Pick<CouldNotRunError, 'name' | 'message'>;
 
 /** A place in a text, and what is to stand there. */
 export interface Edit {

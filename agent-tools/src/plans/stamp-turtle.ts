@@ -10,10 +10,9 @@ import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlanningOntology } from './build-graph.js';
-import type { CouldNotRunError } from './command-result.js';
 import { planWordsOf } from './plan-words.js';
 import { readTurtle } from './read-turtle.js';
-import { TO_BE_GIVEN } from './stamp-edit.js';
+import { TO_BE_GIVEN, type Fault } from './stamp-edit.js';
 import { AGREES_TO, HAS_VERSION, NEW_VERSION, putInText, type Given } from './stamp-turtle-put.js';
 import { judge, type Due } from './stamp.js';
 import { pageFromTurtle } from './turtle-page.js';
@@ -21,8 +20,6 @@ import { versionOf, type Mint } from './uuid-v7.js';
 import { PLAN, PLAN_BASE, RDF_TYPE } from './vocabulary.js';
 
 const HAS_AGREEMENT = `${PLAN}hasAgreement`;
-
-type Fault = Pick<CouldNotRunError, 'name' | 'message'>;
 
 /** The addresses that a plan gives by one relationship. */
 const valuesOf = (quads: readonly Quad[], subject: string, property: string): readonly string[] =>
@@ -41,6 +38,16 @@ function faultIn(quads: readonly Quad[], plan: string): Fault | undefined {
     return {
       name: 'new-id',
       message: `In Turtle an id is an address, which the stamp does not give, so \`${TO_BE_GIVEN}\` cannot stand for one. Print an id with \`pnpm agent-tools:plans --ids 1\`, and put it in the place of \`${TO_BE_GIVEN}\` wherever that part is named.`,
+    };
+  }
+  // A page with several versions in an agreement keeps the `new` among them, since none is its one value.
+  const several = valuesOf(quads, plan, HAS_AGREEMENT)
+    .map((one) => valuesOf(quads, one, AGREES_TO))
+    .find((agreed) => agreed.length > 1 && agreed.includes(NEW_VERSION));
+  if (several !== undefined) {
+    return {
+      name: 'bad-value',
+      message: `An agreement has ${String(several.length)} versions, and asks for one with \`${TO_BE_GIVEN}\`. Leave one \`agreesTo\`, and stamp it again.`,
     };
   }
   const versions = valuesOf(quads, plan, HAS_VERSION);

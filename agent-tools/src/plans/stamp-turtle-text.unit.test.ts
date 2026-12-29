@@ -1,5 +1,6 @@
 /** Proves where the statements of a text of Turtle are found, and how an address is typed beside one. */
 
+import { unwrap } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { layoutOf, typedLike } from './stamp-turtle-text.js';
@@ -8,7 +9,7 @@ const START = '@prefix x: <https://example.org/x#> .\n';
 
 /** Each statement of a text, with its value as it is typed at the place that is given for it. */
 const foundIn = (text: string): readonly (readonly (string | undefined)[])[] =>
-  layoutOf(text).statements.map(({ subject, property, value }) => [
+  unwrap(layoutOf(text)).statements.map(({ subject, property, value }) => [
     subject,
     property.address,
     value === undefined ? undefined : text.slice(value.from, value.to),
@@ -27,17 +28,16 @@ describe('the statements of a text of Turtle', () => {
   });
 
   it.each([
-    ['a comment', '# ; x:n x:o .\n x:c'],
-    ['a name with a full stop and an escape in it', 'x:c.d\\,e'],
-  ])('are not ended by %s', (_, value) => {
-    expect(foundIn(`${START}x:a x:b ${value} .`)).toStrictEqual([
-      [`${X}a`, `${X}b`, value.split(' ').at(-1)],
-    ]);
+    ['a comment', '# ; x:n x:o .\n x:c', 'x:c'],
+    ['a name with a full stop and an escape in it', 'x:c.d\\,e', 'x:c.d\\,e'],
+  ])('are not ended by %s', (_, value, found) => {
+    expect(foundIn(`${START}x:a x:b ${value} .`)).toStrictEqual([[`${X}a`, `${X}b`, found]]);
   });
 
   it.each([
     ['a text', '"x:n \\" ; x:o ."'],
     ['a text of several lines', '"""x:n "" \\""" ;\nx:o ."""'],
+    ['a text of several lines in the other quotes', "'''x:n '' ;\nx:o .'''"],
     ['a text in the other quotes', "'x:n \" ; x:o .'"],
     ['a text with a type', '"1 ; ."^^x:t'],
     ['a text in a language', '"a . b"@en-GB'],
@@ -46,6 +46,12 @@ describe('the statements of a text of Turtle', () => {
     expect(foundIn(`${START}x:a x:b ${value} ; x:c x:d .`)).toStrictEqual([
       [`${X}a`, `${X}b`, undefined],
       [`${X}a`, `${X}c`, 'x:d'],
+    ]);
+  });
+
+  it('are found by addresses that are spelled with an escape', () => {
+    expect(foundIn(`<${X}\\u0061> <${X}\\U00000062> <${X}\\u0063> .`)).toStrictEqual([
+      [`${X}a`, `${X}b`, `<${X}\\u0063>`],
     ]);
   });
 
@@ -61,7 +67,9 @@ describe('the statements of a text of Turtle', () => {
 
 /** An address of this start, typed as the value of the first statement is. */
 const like = (text: string, start: string): string | undefined => {
-  const [one] = layoutOf(`${START}@prefix y: <https://example.org/y#> .\n${text}`).statements;
+  const [one] = unwrap(
+    layoutOf(`${START}@prefix y: <https://example.org/y#> .\n${text}`),
+  ).statements;
   return one?.value === undefined ? undefined : typedLike(one.value, start, 'new');
 };
 
