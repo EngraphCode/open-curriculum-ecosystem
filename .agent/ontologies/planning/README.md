@@ -297,7 +297,9 @@ cannot be forgotten. Three rules hold the plans to it:
 - `entry-holds-more` refuses an entry whose own text has a paragraph break, a heading beside a text, a list, a line that is a rule, two rows of a table, or its line of dashes, also inside a quotation.
   One row of a table is one entry, the head row too, since a cell alone says nothing. The line breaks between the rows and the line of
   dashes stand in the layout. An entry that is one block of code, and nothing else, is let pass.
-  A block of code inside a quotation is refused if it has an empty line in it. A heading alone is let pass. The same forms are refused in a name, which needs no entry:
+  A block of code inside a quotation is refused if it has an empty line in it. A heading alone is let pass, but not
+  where its text begins or ends with a line break, since the break belongs in the layout. A line that begins with `#` in a block of code beside a text,
+  or in a quoted block of code, is taken for a heading and refused. A heading marked by a line of signs under it (`X\n--`) is not seen. The same forms are refused in a name, which needs no entry:
   each field that `plan:isProse` says is no prose, such as `plan:title`, `plan:who` and `plan:question`. Its query lists those that are left out: paths, commands, scripts, and what the program works out.
 - `layout-holds-words` refuses a layout with more in it than space, line breaks, bars, lines of dashes, and the marks of a heading, a quotation, a task and a
   list, with its numbers.
