@@ -191,7 +191,11 @@ export const claimsOpenHelp =
   'location; solo sessions are exempt; no path override, by design; ' +
   '--direct-messaging, declaring you can message every live session directly, lifts the refusal)';
 
-export const claimsHeartbeatHelp = 'claims heartbeat --active <path> --claim-id <id> [--now <iso>]';
+export const claimsHeartbeatHelp =
+  'claims heartbeat --active <path> --claim-id <id> [--doing <a few words>] [--now <iso>] ' +
+  '(--doing says what you are doing now, in at most 60 characters, for your statusline; ' +
+  "the words are kept on this computer's disk and shown on the screen, so nothing private goes " +
+  'into them; only your own claim takes them; a subagent shares its parent session, and so its row)';
 
 export const claimsAdoptHelp =
   'claims adopt --active <path> --claim-id <id> --platform <platform> --model <model> ' +

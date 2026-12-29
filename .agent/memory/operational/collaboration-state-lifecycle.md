@@ -53,6 +53,17 @@ for long sessions where the original 4-hour budget would go stale
 mid-work. The refreshed window is `heartbeat_at + freshness_seconds`,
 not `claimed_at + freshness_seconds`.
 
+At each boundary of the work, say what you are doing now with
+`claims heartbeat --doing "<a few words>"` (at most 60 characters) on your own
+claim. The words and their time, read from the system clock, go to your
+session's file in your state home (`practice-statusline-doing/`), not onto the
+claim, and your statusline shows them with their age, dimmed after thirty
+minutes. The heartbeat is recorded even where the words are not written, and a
+line says why. `intent` still says which lane is held. The words are kept on
+this computer's disk and shown on the screen, so nothing private goes into them.
+A subagent shares its parent's session, and so its row: its words replace the
+parent's.
+
 ### Close at Session End
 
 Copy the active claim into `closed-claims.archive.json`, add

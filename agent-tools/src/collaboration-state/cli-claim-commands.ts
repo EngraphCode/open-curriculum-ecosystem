@@ -9,12 +9,13 @@ import {
   resolveOpenClaimWatcherGate,
   runLockedClaimOpen,
 } from './cli-claim-open-gate.js';
+import { assertClaimMatches } from './claim-match.js';
 import { fail } from './cli-fail.js';
 import { resolveIdentity } from './cli-identity.js';
 import { optional, required, valueOrDefault, type Options } from './cli-options.js';
 import { type CliRuntime } from './cli-runtime.js';
 import { readActiveClaimsFile } from './state-file-readers.js';
-import { updateActiveClaimsFile, updateClaimStateFiles } from './state-io.js';
+import { updateClaimStateFiles } from './state-io.js';
 import {
   type CollaborationAgentId,
   type CollaborationClaim,
@@ -93,26 +94,6 @@ export function formatOpenClaimResult(claim: CollaborationClaim): string {
   return `${JSON.stringify({ claim_id: claim.claim_id, claim }, null, 2)}\n`;
 }
 
-export async function heartbeatClaim(options: Options): Promise<string> {
-  const claimId = required(options, 'claim-id');
-  const now = required(options, 'now');
-  await updateActiveClaimsFile({
-    activePath: required(options, 'active'),
-    transform: (registry) => {
-      assertClaimMatches(registry.claims, claimId);
-
-      return {
-        ...registry,
-        claims: registry.claims.map((claim) =>
-          claim.claim_id === claimId ? { ...claim, heartbeat_at: now } : claim,
-        ),
-      };
-    },
-  });
-
-  return `recorded heartbeat on claim ${claimId}\n`;
-}
-
 export async function closeClaim(
   options: Options,
   env: CollaborationStateEnvironment,
@@ -179,24 +160,6 @@ export function closeSummaryFromOptions(options: Options): string {
   }
 
   return summary ?? required(options, 'closure-summary');
-}
-
-/**
- * Fail loudly when a write targets a claim id that matches nothing. A silent
- * no-op on an unmatched id (e.g. a short prefix passed instead of the full
- * UUID) leaves the registry diverged from the caller's belief; the loud
- * failure is the cure.
- *
- * Runs inside the transactional transform, so no write happens on a miss.
- * On the optimistic-retry path (`claims heartbeat`) the check re-runs per
- * attempt: a claim closed concurrently between attempts surfaces as this
- * no-match failure, which is the honest report of the registry's state at
- * write time.
- */
-export function assertClaimMatches(claims: readonly CollaborationClaim[], claimId: string): void {
-  if (!claims.some((claim) => claim.claim_id === claimId)) {
-    fail(`no active claim matches ${claimId}`);
-  }
 }
 
 function splitClosingClaims(

@@ -214,6 +214,12 @@ describe('the environment the executables hand the CLI', () => {
     expect(env).not.toHaveProperty('UNRELATED');
   });
 
+  it('carries the state home, which the words of claims heartbeat --doing go under', () => {
+    const env = agentToolsCliEnvironmentFromProcessEnv({ XDG_STATE_HOME: '/fixture/state' });
+
+    expect(env).toHaveProperty('XDG_STATE_HOME', '/fixture/state');
+  });
+
   it('names no Codex home where the process names none', () => {
     const env = agentToolsCliEnvironmentFromProcessEnv({ HOME: '/fixture/home-directory' });
 

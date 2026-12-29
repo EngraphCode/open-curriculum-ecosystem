@@ -50,6 +50,8 @@ const LOGO_SEPARATOR_GLYPH = '_';
 export interface StatuslineRenderOptions {
   /** The line naming the sessions that need the human engineer, drawn above the rest in any layout. */
   readonly needsYou?: string;
+  /** The line saying what this session is doing now, drawn below the rest in any layout. */
+  readonly doing?: string;
   /** The window's width as the `COLUMNS` variable gives it. Without one, nothing is cut short. */
   readonly columns?: string;
   /** The logo to draw in a column on the left, where it takes nothing from the text beside it. */
@@ -101,7 +103,7 @@ export function renderStatusline(
   const rows =
     renderWithLogo(buildSegments(parts, Number.POSITIVE_INFINITY), room, options) ??
     renderNoLogo(buildSegments(parts, room));
-  return options.needsYou === undefined ? rows : `${options.needsYou}\n${rows}`;
+  return [options.needsYou, rows, options.doing].filter((line) => line !== undefined).join('\n');
 }
 
 /**

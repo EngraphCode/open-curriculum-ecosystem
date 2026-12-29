@@ -42,6 +42,7 @@ const KNOWN_OPTION_KEYS = new Set([
   'created-at',
   'closure-summary',
   'current-cycle-label',
+  'doing',
   'entry-json',
   'event-id',
   'file',

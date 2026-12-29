@@ -82,6 +82,7 @@ export function agentToolsCliEnvironmentFromProcessEnv(
   return {
     ...agentIdentityCliEnvironmentFromProcessEnv(env),
     ...(env.HOME === undefined ? {} : { HOME: env.HOME }),
+    ...(env.XDG_STATE_HOME === undefined ? {} : { XDG_STATE_HOME: env.XDG_STATE_HOME }),
     ...(env.CODEX_HOME === undefined ? {} : { CODEX_HOME: env.CODEX_HOME }),
     ...(env.PRACTICE_COORDINATION_HOME === undefined
       ? {}
