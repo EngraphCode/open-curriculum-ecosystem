@@ -159,6 +159,9 @@ attention stays on the whole. No program holds these limits: these words do.
 - **Say the owner's order back as a sequence** before the first act. A new ruling adds to the
   standing ones, unless they say that it replaces one. A reading of their words that loosens a
   requirement goes back to them before anything is built on it.
+- **What the owner asked for, and can easily be undone, goes to them at once:** their use of it is the
+  trial, which you watch, note and mend. Not meant is what cannot be undone, or what line 3 of
+  `start-right` names.
 - **A question, a block, a decision or a request for work comes before your own paperwork:** stop, and
   answer or route it, or, if the sender waits for it, at least say what comes next. If you cannot
   keep up, tell the owner, through the Lead where one runs; the owner decides whether the seat

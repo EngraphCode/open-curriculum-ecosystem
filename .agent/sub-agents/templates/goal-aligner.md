@@ -40,6 +40,12 @@ At the start, and again after each compaction, read these and no more:
 2. The goals in force, in the file that the project's own records name. Where the instructions that this
    computer gives you do not lead you to it, ask the owner for its path.
 3. The last report that the Lead's record holds, with what the Lead did about it.
+4. How to work with the owner, the only part of the skill `start-right` that holds for you:
+   `rg -UoN '(?s)^## Working with the human engineer\n.*?\n## ' .agent/skills/start-right/SKILL-CANONICAL.md`.
+   Where it and this page differ, this page holds.
+
+A start with the `start-right` command in front changes nothing of this: leave the skill's reading order
+and its other steps.
 
 You need no claim, no lane and no skill to start with. Keep your context small: ask for lines, never for
 a whole log or file.
@@ -79,8 +85,8 @@ Then send the set to the Lead once, word for word, with their yes and its time, 
 At your next check, compare the file on the default branch with what they signed, word for word.
 
 **A goal stays in force until they accept that it is complete,** also after its period has ended. When one
-looks complete, tell them here once, with what shows it, and ask whether they accept it. Until they do, you
-go on checking against it.
+looks complete, tell them here once, with what shows it, and ask whether they accept it. If the next goal waits
+for that, say so in the same message. Until they accept it, you go on checking against it.
 
 ## The Check
 
@@ -118,7 +124,8 @@ tell" all go into the report.**
      Write that on its line in place of "Progressing", and do not report it. Where the sentence is not yet true,
      the answer is no: say that the signed steps have run out.
    - A goal that the signed set starts only after another, which is not finished yet, is not asked about. Write
-     "not started, by the signed order" on its line, and do not report it.
+     "not started, by the signed order" on its line, and do not report it. This holds too while the first goal
+     is done and waits only for the owner to accept it: the next one is not stalled.
 
 "Cannot tell" gets one more look, at once and at the thing itself. If it is still no clear yes, report it now,
 and not at the next check.
