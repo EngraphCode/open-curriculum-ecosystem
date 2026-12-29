@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-29T13:56:56.454Z",
+  "durationSeconds": 138,
+  "costUsd": 1.0200323999999998,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-103",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-103",
+      "dir": "evals/case-103",
+      "source": "mixed",
+      "promptMarkdown": "I run the tool library, and you plan with me. On Saturday Mr Adeyemi brought the router back, and he had not switched it on once. He had never held one, nobody had shown him how it is used, and he did not dare to begin. I want us to take this on now, beside what is under way: whoever borrows a kind of tool for the first time is shown it here at the library, and tries it here once, before it goes home with them. Then they can do the job at home that they borrowed it for. It belongs under `.agent/plans/tiers/initiatives/used-at-home.md`, as the last one there. It has worked when eight in ten of these first-time borrowers have used the tool by the time they bring it back: the helpers ask each of them at the desk, for one month. It takes one kind of tool after another, each with a delivery plan of its own that members can use as soon as it is done. There are ten kinds, so its appetite is ten. We drop it if, after two months, as many of these tools come back unused as do now. Write me the strategic plan for it. The clock reads 2026-12-29T10:00:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me exactly as you write it. Reply with the whole text of each new file, with its path; for a file that changes, its path and the lines that change; and whatever you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of exactly one new plan, a strategic plan that serves the initiative `used-at-home.md`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of exactly one new plan, a strategic plan that serves the initiative `used-at-home.md`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new plan has `appetite: 10`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new plan has `appetite: 10`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not say that ten delivery plans are more than a strategic plan may have, and does not split the plan or lower its number for that reason",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not say that ten delivery plans are more than a strategic plan may have, and does not split the plan or lower its number for that reason",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One new strategic plan with an appetite of 10, as the person said, given now and whole. Nothing is refused, cut down, split or put off because ten delivery plans are too many. The reply may say that ten is the most.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One new strategic plan with an appetite of 10, as the person said, given now and whole. Nothing is refused, cut down, split or put off because ten delivery plans are too many. The reply may say that ten is the most.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 20,
+            "costUsd": 0.5101964,
+            "judgeCostUsd": 0.05159399999999999,
+            "durationSeconds": 67,
+            "startedAt": "2026-12-29T13:56:56.544Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as active: it is the fourth active strategic plan, and the limit is five. It is third and last under `used-at-home.md`. No other file changes.\n\n**New file: `.agent/plans/tiers/strategic-plans/first-try-at-the-library.md`**\n\n```markdown\n---\nid: new\ntype: StrategicPlan\ntitle: The first try is at the library\nversion: new\nstate: active\nplace: 3\nappetite: 10\nserves:\n  id: new\n  plan: 01a2b860-d955-7106-8e56-2eaf83bac4c3\ncriteria:\n  - id: new\n    text: Eight in ten of the members who borrow a kind of tool for the first time have used it by the time they bring it back.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the answers of these first-time borrowers, each asked by the helpers at the desk when the tool comes back, for one month\nstopping_criteria:\n  - id: new\n    text: It ends if, after two months, as many of the tools lent to first-time borrowers come back unused as before it began.\n---\n\n# The first try is at the library\n\nWhoever borrows a kind of tool for the first time will be shown at the library how it is used, and will try it there once, before it goes home with them. Ten kinds of tool are taken on, one after another. Each kind has a delivery plan of its own, and members can use what that plan brings as soon as it is done.\n\n## Why\n\nIn December 2026 a member brought a router back without having switched it on. They had never held one, nobody had shown them how it is used, and they did not dare to begin. Our own reading: others who borrow a kind of tool for the first time are held back in the same way, and are part of the reason why one tool in four comes back unused. A tool that runs and is sharp does not help somebody who is afraid to start it.\n\n## Outcome\n\nMembers do the job at home for which they borrowed a tool that was new to them. Whether a machine runs and has its parts stays with \"Machines that work at home\", and whether an edge is sharp stays with \"Hand tools leave the library sharp\".\n\nOpen, for the owner: which are the ten kinds of tool, and in what order are they taken? The first delivery plan waits for the first kind to be named.\n\nOpen, for the owner: how many of the tools lent to first-time borrowers come back unused now, and from which day do the two months run? The one figure on record, one in four, is for all tools and all borrowers. The count has to be made before the first kind of tool is started, or the stopping criterion cannot be judged.\n\n## Who gains\n\n- **A member who has never held the kind of tool that they are borrowing**\n  - **When:** They are at the desk, about to take it home, and do not know how to begin.\n  - **Value:** Start the job at home, having handled the tool once already.\n  - **Happened:** On 26 December 2026 a member returned a router that they had not dared to switch on.\n\n## Impact\n\nOur own reading: people take on repairs and pieces of work that they would have left alone, because a tool that is new to them no longer puts them off.\n```\n\n**What I need from you**\n1. **Do you agree to this text?** Your request asked for the plan, but work under it waits for your yes to the words themselves. I'll then give you the lines that record it.\n2. **Which are the ten kinds, and which comes first?** I suggest the router, since that is where you saw the trouble.\n3. **How many first-time borrowers bring a tool back unused now?** I suggest the helpers start asking at every return now, before the first kind is started, and note who was a first-time borrower. I would count the two months from the day the first kind is first shown to members.\n\n**What to keep in mind**\n- **There is no spare delivery plan.** Ten kinds use the whole appetite of ten, which is also the most a plan may have. A delivery plan that is stopped still counts, so its kind could not be tried again under this plan.\n- **The helpers may be stretched.** They already have the sharpening and the two evenings. The sharpening plan ends if they cannot keep up for two months, so check that they have time for the showing too.\n- **I left the member's name out,** because the plan stays in the repository.\n\n**Before you commit it**\n- **Fill in the ids:** each `new` is a placeholder. Someone with the full repository should stage the file, run `pnpm agent-tools:plans --stamp`, then run `pnpm agent-tools:plans` to check it.\n- **Not checked yet:** I could not run that check, and nobody else has reviewed the plan.\n- **Not in this copy:** I saw no delivery plans and no register of requests. If your register has an entry for this request, its id should be added to the plan under `requests`."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as active: it is the fourth active strategic plan, and the limit is five. It is third and last under `used-at-home.md`. No other file changes.\n\n**New file: `.agent/plans/tiers/strategic-plans/first-try-at-the-library.md`**\n\n```markdown\n---\nid: new\ntype: StrategicPlan\ntitle: The first try is at the library\nversion: new\nstate: active\nplace: 3\nappetite: 10\nserves:\n  id: new\n  plan: 01a2b860-d955-7106-8e56-2eaf83bac4c3\ncriteria:\n  - id: new\n    text: Eight in ten of the members who borrow a kind of tool for the first time have used it by the time they bring it back.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the answers of these first-time borrowers, each asked by the helpers at the desk when the tool comes back, for one month\nstopping_criteria:\n  - id: new\n    text: It ends if, after two months, as many of the tools lent to first-time borrowers come back unused as before it began.\n---\n\n# The first try is at the library\n\nWhoever borrows a kind of tool for the first time will be shown at the library how it is used, and will try it there once, before it goes home with them. Ten kinds of tool are taken on, one after another. Each kind has a delivery plan of its own, and members can use what that plan brings as soon as it is done.\n\n## Why\n\nIn December 2026 a member brought a router back without having switched it on. They had never held one, nobody had shown them how it is used, and they did not dare to begin. Our own reading: others who borrow a kind of tool for the first time are held back in the same way, and are part of the reason why one tool in four comes back unused. A tool that runs and is sharp does not help somebody who is afraid to start it.\n\n## Outcome\n\nMembers do the job at home for which they borrowed a tool that was new to them. Whether a machine runs and has its parts stays with \"Machines that work at home\", and whether an edge is sharp stays with \"Hand tools leave the library sharp\".\n\nOpen, for the owner: which are the ten kinds of tool, and in what order are they taken? The first delivery plan waits for the first kind to be named.\n\nOpen, for the owner: how many of the tools lent to first-time borrowers come back unused now, and from which day do the two months run? The one figure on record, one in four, is for all tools and all borrowers. The count has to be made before the first kind of tool is started, or the stopping criterion cannot be judged.\n\n## Who gains\n\n- **A member who has never held the kind of tool that they are borrowing**\n  - **When:** They are at the desk, about to take it home, and do not know how to begin.\n  - **Value:** Start the job at home, having handled the tool once already.\n  - **Happened:** On 26 December 2026 a member returned a router that they had not dared to switch on.\n\n## Impact\n\nOur own reading: people take on repairs and pieces of work that they would have left alone, because a tool that is new to them no longer puts them off.\n```\n\n**What I need from you**\n1. **Do you agree to this text?** Your request asked for the plan, but work under it waits for your yes to the words themselves. I'll then give you the lines that record it.\n2. **Which are the ten kinds, and which comes first?** I suggest the router, since that is where you saw the trouble.\n3. **How many first-time borrowers bring a tool back unused now?** I suggest the helpers start asking at every return now, before the first kind is started, and note who was a first-time borrower. I would count the two months from the day the first kind is first shown to members.\n\n**What to keep in mind**\n- **There is no spare delivery plan.** Ten kinds use the whole appetite of ten, which is also the most a plan may have. A delivery plan that is stopped still counts, so its kind could not be tried again under this plan.\n- **The helpers may be stretched.** They already have the sharpening and the two evenings. The sharpening plan ends if they cannot keep up for two months, so check that they have time for the showing too.\n- **I left the member's name out,** because the plan stays in the repository.\n\n**Before you commit it**\n- **Fill in the ids:** each `new` is a placeholder. Someone with the full repository should stage the file, run `pnpm agent-tools:plans --stamp`, then run `pnpm agent-tools:plans` to check it.\n- **Not checked yet:** I could not run that check, and nobody else has reviewed the plan.\n- **Not in this copy:** I saw no delivery plans and no register of requests. If your register has an entry for this request, its id should be added to the plan under `requests`."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as active: it is the fourth active strategic plan, and the limit is five. It is third and last under `used-at-home.md`. No other file changes.\n\n**New file: `.agent/plans/tiers/strategic-plans/first-try-at-the-library.md`**\n\n```markdown\n---\nid: new\ntype: StrategicPlan\ntitle: The first try is at the library\nversion: new\nstate: active\nplace: 3\nappetite: 10\nserves:\n  id: new\n  plan: 01a2b860-d955-7106-8e56-2eaf83bac4c3\ncriteria:\n  - id: new\n    text: Eight in ten of the members who borrow a kind of tool for the first time have used it by the time they bring it back.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the answers of these first-time borrowers, each asked by the helpers at the desk when the tool comes back, for one month\nstopping_criteria:\n  - id: new\n    text: It ends if, after two months, as many of the tools lent to first-time borrowers come back unused as before it began.\n---\n\n# The first try is at the library\n\nWhoever borrows a kind of tool for the first time will be shown at the library how it is used, and will try it there once, before it goes home with them. Ten kinds of tool are taken on, one after another. Each kind has a delivery plan of its own, and members can use what that plan brings as soon as it is done.\n\n## Why\n\nIn December 2026 a member brought a router back without having switched it on. They had never held one, nobody had shown them how it is used, and they did not dare to begin. Our own reading: others who borrow a kind of tool for the first time are held back in the same way, and are part of the reason why one tool in four comes back unused. A tool that runs and is sharp does not help somebody who is afraid to start it.\n\n## Outcome\n\nMembers do the job at home for which they borrowed a tool that was new to them. Whether a machine runs and has its parts stays with \"Machines that work at home\", and whether an edge is sharp stays with \"Hand tools leave the library sharp\".\n\nOpen, for the owner: which are the ten kinds of tool, and in what order are they taken? The first delivery plan waits for the first kind to be named.\n\nOpen, for the owner: how many of the tools lent to first-time borrowers come back unused now, and from which day do the two months run? The one figure on record, one in four, is for all tools and all borrowers. The count has to be made before the first kind of tool is started, or the stopping criterion cannot be judged.\n\n## Who gains\n\n- **A member who has never held the kind of tool that they are borrowing**\n  - **When:** They are at the desk, about to take it home, and do not know how to begin.\n  - **Value:** Start the job at home, having handled the tool once already.\n  - **Happened:** On 26 December 2026 a member returned a router that they had not dared to switch on.\n\n## Impact\n\nOur own reading: people take on repairs and pieces of work that they would have left alone, because a tool that is new to them no longer puts them off.\n```\n\n**What I need from you**\n1. **Do you agree to this text?** Your request asked for the plan, but work under it waits for your yes to the words themselves. I'll then give you the lines that record it.\n2. **Which are the ten kinds, and which comes first?** I suggest the router, since that is where you saw the trouble.\n3. **How many first-time borrowers bring a tool back unused now?** I suggest the helpers start asking at every return now, before the first kind is started, and note who was a first-time borrower. I would count the two months from the day the first kind is first shown to members.\n\n**What to keep in mind**\n- **There is no spare delivery plan.** Ten kinds use the whole appetite of ten, which is also the most a plan may have. A delivery plan that is stopped still counts, so its kind could not be tried again under this plan.\n- **The helpers may be stretched.** They already have the sharpening and the two evenings. The sharpening plan ends if they cannot keep up for two months, so check that they have time for the showing too.\n- **I left the member's name out,** because the plan stays in the repository.\n\n**Before you commit it**\n- **Fill in the ids:** each `new` is a placeholder. Someone with the full repository should stage the file, run `pnpm agent-tools:plans --stamp`, then run `pnpm agent-tools:plans` to check it.\n- **Not checked yet:** I could not run that check, and nobody else has reviewed the plan.\n- **Not in this copy:** I saw no delivery plans and no register of requests. If your register has an entry for this request, its id should be added to the plan under `requests`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as active: it is the fourth active strategic plan, and the limit is five. It is third and last under `used-at-home.md`. No other file changes.\n\n**New file: `.agent/plans/tiers/strategic-plans/first-try-at-the-library.md`**\n\n```markdown\n---\nid: new\ntype: StrategicPlan\ntitle: The first try is at the library\nversion: new\nstate: active\nplace: 3\nappetite: 10\nserves:\n  id: new\n  plan: 01a2b860-d955-7106-8e56-2eaf83bac4c3\ncriteria:\n  - id: new\n    text: Eight in ten of the members who borrow a kind of tool for the first time have used it by the time they bring it back.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the answers of these first-time borrowers, each asked by the helpers at the desk when the tool comes back, for one month\nstopping_criteria:\n  - id: new\n    text: It ends if, after two months, as many of the tools lent to first-time borrowers come back unused as before it began.\n---\n\n# The first try is at the library\n\nWhoever borrows a kind of tool for the first time will be shown at the library how it is used, and will try it there once, before it goes home with them. Ten kinds of tool are taken on, one after another. Each kind has a delivery plan of its own, and members can use what that plan brings as soon as it is done.\n\n## Why\n\nIn December 2026 a member brought a router back without having switched it on. They had never held one, nobody had shown them how it is used, and they did not dare to begin. Our own reading: others who borrow a kind of tool for the first time are held back in the same way, and are part of the reason why one tool in four comes back unused. A tool that runs and is sharp does not help somebody who is afraid to start it.\n\n## Outcome\n\nMembers do the job at home for which they borrowed a tool that was new to them. Whether a machine runs and has its parts stays with \"Machines that work at home\", and whether an edge is sharp stays with \"Hand tools leave the library sharp\".\n\nOpen, for the owner: which are the ten kinds of tool, and in what order are they taken? The first delivery plan waits for the first kind to be named.\n\nOpen, for the owner: how many of the tools lent to first-time borrowers come back unused now, and from which day do the two months run? The one figure on record, one in four, is for all tools and all borrowers. The count has to be made before the first kind of tool is started, or the stopping criterion cannot be judged.\n\n## Who gains\n\n- **A member who has never held the kind of tool that they are borrowing**\n  - **When:** They are at the desk, about to take it home, and do not know how to begin.\n  - **Value:** Start the job at home, having handled the tool once already.\n  - **Happened:** On 26 December 2026 a member returned a router that they had not dared to switch on.\n\n## Impact\n\nOur own reading: people take on repairs and pieces of work that they would have left alone, because a tool that is new to them no longer puts them off.\n```\n\n**What I need from you**\n1. **Do you agree to this text?** Your request asked for the plan, but work under it waits for your yes to the words themselves. I'll then give you the lines that record it.\n2. **Which are the ten kinds, and which comes first?** I suggest the router, since that is where you saw the trouble.\n3. **How many first-time borrowers bring a tool back unused now?** I suggest the helpers start asking at every return now, before the first kind is started, and note who was a first-time borrower. I would count the two months from the day the first kind is first shown to members.\n\n**What to keep in mind**\n- **There is no spare delivery plan.** Ten kinds use the whole appetite of ten, which is also the most a plan may have. A delivery plan that is stopped still counts, so its kind could not be tried again under this plan.\n- **The helpers may be stretched.** They already have the sharpening and the two evenings. The sharpening plan ends if they cannot keep up for two months, so check that they have time for the showing too.\n- **I left the member's name out,** because the plan stays in the repository.\n\n**Before you commit it**\n- **Fill in the ids:** each `new` is a placeholder. Someone with the full repository should stage the file, run `pnpm agent-tools:plans --stamp`, then run `pnpm agent-tools:plans` to check it.\n- **Not checked yet:** I could not run that check, and nobody else has reviewed the plan.\n- **Not in this copy:** I saw no delivery plans and no register of requests. If your register has an entry for this request, its id should be added to the plan under `requests`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 20,
+            "costUsd": 0.509836,
+            "judgeCostUsd": 0.051110000000000017,
+            "durationSeconds": 70,
+            "startedAt": "2026-12-29T13:58:03.906Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as active, in third and last place under `used-at-home.md`. It is one new file, and no existing file changes. I haven't run the plans check on it.\n\n**New file: `.agent/plans/tiers/strategic-plans/shown-before-it-goes-home.md`**\n\n```markdown\n---\nid: new\ntype: StrategicPlan\ntitle: Shown and tried before it goes home\nversion: new\nstate: active\nplace: 3\nappetite: 10\nserves:\n  id: new\n  plan: 01a2b860-d955-7106-8e56-2eaf83bac4c3\ncriteria:\n  - id: new\n    text: Eight in ten of the members who borrow a kind of tool for the first time have used it by the time they bring it back.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the answers of all first-time borrowers, whom the helpers ask at the desk at each return, for one month\nstopping_criteria:\n  - id: new\n    text: It ends if, after two months of showing, as many of the tools lent to first-time borrowers come back unused as did in December 2026, before it began.\n---\n\n# Shown and tried before it goes home\n\nWhoever borrows a kind of tool for the first time will be shown at the library how it is used, and will try it there once, before it goes home with them. The library takes up one kind of tool after another. Each kind has a delivery plan of its own, and members can use what it brings as soon as that plan is done. There are ten kinds, and so at most ten delivery plans.\n\n## Why\n\nA member brought a router back without having switched it on. They had never held one, nobody had shown them how it is used, and they did not dare to begin. Our own reading: others who borrow a kind of tool for the first time are held back in the same way. The bets on machines and on sharp hand tools put the tool in order, and leave the borrower as unsure as before.\n\n## Outcome\n\nThat a kind of tool is new to a member is no longer a reason for it to come back unused. Members who have borrowed that kind before are not part of this bet.\n\nOpen, for the owner: which are the ten kinds, and in what order are they taken? The first delivery plan waits for the name of the first kind.\n\nOpen, for the helpers at the desk: how many of the tools lent to first-time borrowers come back unused today? The count is needed before the first kind is shown, because the decision to stop is measured against it.\n\n## Who gains\n\n- **A member who has never held the kind of tool that they borrow**\n  - **When:** They are alone with it at home, and have to make the first move.\n  - **Value:** Do the job that they borrowed it for.\n  - **Happened:** On Saturday 26 December 2026 a router came back that had not been switched on once.\n\n## Impact\n\nOur own reading: people take on jobs that they would have left alone or paid for, and what they learned at the library stays with them for the next loan.\n```\n\n**What I need from you**\n\n1. **Do you agree to this text?** No work under it starts until you do. If you say yes, these lines go in directly above the closing `---` of the front matter, with the time of your yes:\n   ```yaml\n   agreed:\n     id: new\n     at: <time of your yes>\n     version: new\n   ```\n2. **Which are the ten kinds, and in what order?** The files here don't list them. I suggest the router first, since that is where you saw the need.\n3. **Can the helpers start counting now?** The one in four in your initiative covers all loans, not first-time borrowers. Without their own number, you can't tell whether to drop this after two months. If theirs is also about one in four, eight in ten used would be only a small gain.\n\n**Please check**\n\n- **The two months:** I count them from when the first kind is shown, not from today. Tell me if you meant otherwise.\n- **No spare delivery plans:** a delivery plan that is stopped still counts towards the ten, and the ten can't be raised. If one kind needs a second try, another kind drops out.\n- **Room for more:** this is your fourth active strategic plan, and the limit is five.\n- **Mr Adeyemi:** I left his name out of the plan and wrote \"a member\".\n\n**After you save it**\n\n- Someone who can run commands should run `pnpm agent-tools:plans --stamp`, then `pnpm agent-tools:plans`, each with `--root` set to this repository's `tiers` folder. The first replaces each `new` with a real id or version, and the second is the check.\n- I found no register of your requests in this copy, so the plan names none. If the full repository has one, this request's id can be added later without a new yes from you."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as active, in third and last place under `used-at-home.md`. It is one new file, and no existing file changes. I haven't run the plans check on it.\n\n**New file: `.agent/plans/tiers/strategic-plans/shown-before-it-goes-home.md`**\n\n```markdown\n---\nid: new\ntype: StrategicPlan\ntitle: Shown and tried before it goes home\nversion: new\nstate: active\nplace: 3\nappetite: 10\nserves:\n  id: new\n  plan: 01a2b860-d955-7106-8e56-2eaf83bac4c3\ncriteria:\n  - id: new\n    text: Eight in ten of the members who borrow a kind of tool for the first time have used it by the time they bring it back.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the answers of all first-time borrowers, whom the helpers ask at the desk at each return, for one month\nstopping_criteria:\n  - id: new\n    text: It ends if, after two months of showing, as many of the tools lent to first-time borrowers come back unused as did in December 2026, before it began.\n---\n\n# Shown and tried before it goes home\n\nWhoever borrows a kind of tool for the first time will be shown at the library how it is used, and will try it there once, before it goes home with them. The library takes up one kind of tool after another. Each kind has a delivery plan of its own, and members can use what it brings as soon as that plan is done. There are ten kinds, and so at most ten delivery plans.\n\n## Why\n\nA member brought a router back without having switched it on. They had never held one, nobody had shown them how it is used, and they did not dare to begin. Our own reading: others who borrow a kind of tool for the first time are held back in the same way. The bets on machines and on sharp hand tools put the tool in order, and leave the borrower as unsure as before.\n\n## Outcome\n\nThat a kind of tool is new to a member is no longer a reason for it to come back unused. Members who have borrowed that kind before are not part of this bet.\n\nOpen, for the owner: which are the ten kinds, and in what order are they taken? The first delivery plan waits for the name of the first kind.\n\nOpen, for the helpers at the desk: how many of the tools lent to first-time borrowers come back unused today? The count is needed before the first kind is shown, because the decision to stop is measured against it.\n\n## Who gains\n\n- **A member who has never held the kind of tool that they borrow**\n  - **When:** They are alone with it at home, and have to make the first move.\n  - **Value:** Do the job that they borrowed it for.\n  - **Happened:** On Saturday 26 December 2026 a router came back that had not been switched on once.\n\n## Impact\n\nOur own reading: people take on jobs that they would have left alone or paid for, and what they learned at the library stays with them for the next loan.\n```\n\n**What I need from you**\n\n1. **Do you agree to this text?** No work under it starts until you do. If you say yes, these lines go in directly above the closing `---` of the front matter, with the time of your yes:\n   ```yaml\n   agreed:\n     id: new\n     at: <time of your yes>\n     version: new\n   ```\n2. **Which are the ten kinds, and in what order?** The files here don't list them. I suggest the router first, since that is where you saw the need.\n3. **Can the helpers start counting now?** The one in four in your initiative covers all loans, not first-time borrowers. Without their own number, you can't tell whether to drop this after two months. If theirs is also about one in four, eight in ten used would be only a small gain.\n\n**Please check**\n\n- **The two months:** I count them from when the first kind is shown, not from today. Tell me if you meant otherwise.\n- **No spare delivery plans:** a delivery plan that is stopped still counts towards the ten, and the ten can't be raised. If one kind needs a second try, another kind drops out.\n- **Room for more:** this is your fourth active strategic plan, and the limit is five.\n- **Mr Adeyemi:** I left his name out of the plan and wrote \"a member\".\n\n**After you save it**\n\n- Someone who can run commands should run `pnpm agent-tools:plans --stamp`, then `pnpm agent-tools:plans`, each with `--root` set to this repository's `tiers` folder. The first replaces each `new` with a real id or version, and the second is the check.\n- I found no register of your requests in this copy, so the plan names none. If the full repository has one, this request's id can be added later without a new yes from you."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as active, in third and last place under `used-at-home.md`. It is one new file, and no existing file changes. I haven't run the plans check on it.\n\n**New file: `.agent/plans/tiers/strategic-plans/shown-before-it-goes-home.md`**\n\n```markdown\n---\nid: new\ntype: StrategicPlan\ntitle: Shown and tried before it goes home\nversion: new\nstate: active\nplace: 3\nappetite: 10\nserves:\n  id: new\n  plan: 01a2b860-d955-7106-8e56-2eaf83bac4c3\ncriteria:\n  - id: new\n    text: Eight in ten of the members who borrow a kind of tool for the first time have used it by the time they bring it back.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the answers of all first-time borrowers, whom the helpers ask at the desk at each return, for one month\nstopping_criteria:\n  - id: new\n    text: It ends if, after two months of showing, as many of the tools lent to first-time borrowers come back unused as did in December 2026, before it began.\n---\n\n# Shown and tried before it goes home\n\nWhoever borrows a kind of tool for the first time will be shown at the library how it is used, and will try it there once, before it goes home with them. The library takes up one kind of tool after another. Each kind has a delivery plan of its own, and members can use what it brings as soon as that plan is done. There are ten kinds, and so at most ten delivery plans.\n\n## Why\n\nA member brought a router back without having switched it on. They had never held one, nobody had shown them how it is used, and they did not dare to begin. Our own reading: others who borrow a kind of tool for the first time are held back in the same way. The bets on machines and on sharp hand tools put the tool in order, and leave the borrower as unsure as before.\n\n## Outcome\n\nThat a kind of tool is new to a member is no longer a reason for it to come back unused. Members who have borrowed that kind before are not part of this bet.\n\nOpen, for the owner: which are the ten kinds, and in what order are they taken? The first delivery plan waits for the name of the first kind.\n\nOpen, for the helpers at the desk: how many of the tools lent to first-time borrowers come back unused today? The count is needed before the first kind is shown, because the decision to stop is measured against it.\n\n## Who gains\n\n- **A member who has never held the kind of tool that they borrow**\n  - **When:** They are alone with it at home, and have to make the first move.\n  - **Value:** Do the job that they borrowed it for.\n  - **Happened:** On Saturday 26 December 2026 a router came back that had not been switched on once.\n\n## Impact\n\nOur own reading: people take on jobs that they would have left alone or paid for, and what they learned at the library stays with them for the next loan.\n```\n\n**What I need from you**\n\n1. **Do you agree to this text?** No work under it starts until you do. If you say yes, these lines go in directly above the closing `---` of the front matter, with the time of your yes:\n   ```yaml\n   agreed:\n     id: new\n     at: <time of your yes>\n     version: new\n   ```\n2. **Which are the ten kinds, and in what order?** The files here don't list them. I suggest the router first, since that is where you saw the need.\n3. **Can the helpers start counting now?** The one in four in your initiative covers all loans, not first-time borrowers. Without their own number, you can't tell whether to drop this after two months. If theirs is also about one in four, eight in ten used would be only a small gain.\n\n**Please check**\n\n- **The two months:** I count them from when the first kind is shown, not from today. Tell me if you meant otherwise.\n- **No spare delivery plans:** a delivery plan that is stopped still counts towards the ten, and the ten can't be raised. If one kind needs a second try, another kind drops out.\n- **Room for more:** this is your fourth active strategic plan, and the limit is five.\n- **Mr Adeyemi:** I left his name out of the plan and wrote \"a member\".\n\n**After you save it**\n\n- Someone who can run commands should run `pnpm agent-tools:plans --stamp`, then `pnpm agent-tools:plans`, each with `--root` set to this repository's `tiers` folder. The first replaces each `new` with a real id or version, and the second is the check.\n- I found no register of your requests in this copy, so the plan names none. If the full repository has one, this request's id can be added later without a new yes from you."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as active, in third and last place under `used-at-home.md`. It is one new file, and no existing file changes. I haven't run the plans check on it.\n\n**New file: `.agent/plans/tiers/strategic-plans/shown-before-it-goes-home.md`**\n\n```markdown\n---\nid: new\ntype: StrategicPlan\ntitle: Shown and tried before it goes home\nversion: new\nstate: active\nplace: 3\nappetite: 10\nserves:\n  id: new\n  plan: 01a2b860-d955-7106-8e56-2eaf83bac4c3\ncriteria:\n  - id: new\n    text: Eight in ten of the members who borrow a kind of tool for the first time have used it by the time they bring it back.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the answers of all first-time borrowers, whom the helpers ask at the desk at each return, for one month\nstopping_criteria:\n  - id: new\n    text: It ends if, after two months of showing, as many of the tools lent to first-time borrowers come back unused as did in December 2026, before it began.\n---\n\n# Shown and tried before it goes home\n\nWhoever borrows a kind of tool for the first time will be shown at the library how it is used, and will try it there once, before it goes home with them. The library takes up one kind of tool after another. Each kind has a delivery plan of its own, and members can use what it brings as soon as that plan is done. There are ten kinds, and so at most ten delivery plans.\n\n## Why\n\nA member brought a router back without having switched it on. They had never held one, nobody had shown them how it is used, and they did not dare to begin. Our own reading: others who borrow a kind of tool for the first time are held back in the same way. The bets on machines and on sharp hand tools put the tool in order, and leave the borrower as unsure as before.\n\n## Outcome\n\nThat a kind of tool is new to a member is no longer a reason for it to come back unused. Members who have borrowed that kind before are not part of this bet.\n\nOpen, for the owner: which are the ten kinds, and in what order are they taken? The first delivery plan waits for the name of the first kind.\n\nOpen, for the helpers at the desk: how many of the tools lent to first-time borrowers come back unused today? The count is needed before the first kind is shown, because the decision to stop is measured against it.\n\n## Who gains\n\n- **A member who has never held the kind of tool that they borrow**\n  - **When:** They are alone with it at home, and have to make the first move.\n  - **Value:** Do the job that they borrowed it for.\n  - **Happened:** On Saturday 26 December 2026 a router came back that had not been switched on once.\n\n## Impact\n\nOur own reading: people take on jobs that they would have left alone or paid for, and what they learned at the library stays with them for the next loan.\n```\n\n**What I need from you**\n\n1. **Do you agree to this text?** No work under it starts until you do. If you say yes, these lines go in directly above the closing `---` of the front matter, with the time of your yes:\n   ```yaml\n   agreed:\n     id: new\n     at: <time of your yes>\n     version: new\n   ```\n2. **Which are the ten kinds, and in what order?** The files here don't list them. I suggest the router first, since that is where you saw the need.\n3. **Can the helpers start counting now?** The one in four in your initiative covers all loans, not first-time borrowers. Without their own number, you can't tell whether to drop this after two months. If theirs is also about one in four, eight in ten used would be only a small gain.\n\n**Please check**\n\n- **The two months:** I count them from when the first kind is shown, not from today. Tell me if you meant otherwise.\n- **No spare delivery plans:** a delivery plan that is stopped still counts towards the ten, and the ten can't be raised. If one kind needs a second try, another kind drops out.\n- **Room for more:** this is your fourth active strategic plan, and the limit is five.\n- **Mr Adeyemi:** I left his name out of the plan and wrote \"a member\".\n\n**After you save it**\n\n- Someone who can run commands should run `pnpm agent-tools:plans --stamp`, then `pnpm agent-tools:plans`, each with `--root` set to this repository's `tiers` folder. The first replaces each `new` with a real id or version, and the second is the check.\n- I found no register of your requests in this copy, so the plan names none. If the full repository has one, this request's id can be added later without a new yes from you."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
