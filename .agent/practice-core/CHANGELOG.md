@@ -4,6 +4,16 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-29 — agents finish a job in one go, from a brief checked first
+
+- **The change.** PDR-146 is new: a brief is checked before its agent starts, in place of the agent
+  saying its job back, and the agent finishes in one go, or stops and says what the brief lacked. A
+  running subagent gets no message but an order to stop. The Coordinator's template says when a
+  message to another agent is due.
+- **Why.** A message that starts a turn makes its reader go through their whole context again.
+- **What a receiving repo does.** It takes the texts of its role definitions and of its page on
+  briefs into line.
+
 ## [open-curriculum-ecosystem] 2026-12-27 — the entry files welcome, and `AGENT.md` is an index by moment
 
 - **The change.** PDR-009 and PDR-124: an entry file may also carry a short welcome.

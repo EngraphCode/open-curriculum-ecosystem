@@ -188,7 +188,7 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
   its computer, also the checks it wants (§Terms, Who starts an agent).
 - **Checks**: before a plan goes to the owner, a premise review, a work review and a direction
   review that sets the plan beside other shapes it could take, all in the challenge stance.
-- **Hands back**: the plan, with its checks' verdicts dispositioned, to its starter.
+- **Hands back**: the plan, with its checks' verdicts where it had them, to its starter.
 - **Handoff**: §Handoff.
 - **Held when unstaffed**: by the Implementer started for the work, never by the Coordinator.
 - **Craft**: `.agent/skills/planning/plan/SKILL-CANONICAL.md`, read whole before a tier is chosen,
@@ -203,13 +203,15 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
 - **Owns**: one job, proofs first, in its own git worktree on its own branch: own working tree,
   own index, own build output, own hook runs, from before its first edit.
 - **Does not**: choose its scope, or judge its own work. Finding its job overlapping a live
-  peer's, or itself editing in a shared checkout, it stops and asks its starter before a commit.
+  peer's, or itself editing in a shared checkout, it commits nothing, and ends with a report of
+  that.
 - **Started by**: a Coordinator; with none on its computer, any session (§Terms).
 - **Starts**: Cricket suites and runners for job cards; run as a session with no Coordinator on
   its computer, also the checks it wants (§Terms, Who starts an agent).
-- **Checks**: before it writes anything, a premise review of its reading of the work plan: the
-  cheapest place to correct a misconception (the owner, 2026-12-19). Where nobody can answer, the
-  components `nobody-can-answer` and `sweeps-when-unreviewed` hold (the owner, 2026-12-24).
+- **Checks**: a premise review of its brief, before it starts: the cheapest place to correct a
+  misconception (the owner, 2026-12-19; in place of a review of its reading, 2026-12-29,
+  PDR-146). Where that was not done, the components `nobody-can-answer` and
+  `sweeps-when-unreviewed` hold (the owner, 2026-12-24).
 - **Hands back**: compressed verdicts in the normal records (its thread record, its pull request),
   claiming only what a gate exercised. Repository-wide substance goes up to its starter, not into
   repository-wide surfaces from a feature branch.
@@ -343,8 +345,8 @@ says.
 
 A role that starts a seat briefs it, for one job. A brief names the seat's starter, the boundary,
 the authority, the evidence, and the expected size and kind of deliverable ("one pull request, no
-report"), never the path to it: the seat does its own grounding, and reads the boundary and the
-size back with its contract. Each routing decision carries its reason, and what comes back is
+report"), never the path to it: the seat does its own grounding, and opens its report with its
+reading of the job (PDR-146). Each routing decision carries its reason, and what comes back is
 checked against the kind asked for.
 
 ## Handoff
