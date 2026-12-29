@@ -167,9 +167,10 @@ Every role is written with the fields below, in this order, so that roles compar
   fact that favour the lane. It starts
   agents only for its own records, its foundational edits and those measurements; work on anything
   else goes to a lane. How a lane plans, builds and reviews stays with its Coordinator, and the
-  priorities stay the owner's. It keeps every repository of the project up to date on its computer
-  and, where its platform gives it the owner's browser, may use that for them: how, and within what
-  limits, is in `.agent/sub-agents/templates/coordinator.md`, "As the Lead".
+  priorities stay the owner's. It keeps every repository of the project up to date on its computer,
+  and there the project's own instructions, settings and workspace files too, without asking (the
+  owner, 2026-12-29). Where its platform gives it the owner's browser, it may use that for them. How,
+  and within what limits, is in `.agent/sub-agents/templates/coordinator.md`, "As the Lead".
 - **Craft**: `.agent/skills/start-right/references/director-craft.md`.
 - **Tier**: `strong`; the checks it starts run on the tiers §Reviewer gives them.
 
@@ -307,8 +308,10 @@ says.
   lenses refocus attention, they do not gate questions.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to
   its Coordinator, which puts it to the owner by the same way; no other seat puts a decision to
-  the owner. While the owner is away, what really needs them still goes to them by the same way, as
-  `.agent/skills/start-right/references/putting-a-question.md` says.
+  the owner. What only the owner can decide or do goes to them at once by the same way, on a card,
+  while they are away too; at night it waits until morning. They are never given a list of what
+  waits for them (the owner, 2026-12-29). How:
+  `.agent/skills/start-right/references/putting-a-question.md`.
 - **Downward.** The owner may direct any seat. A seat the owner directs follows the direction and
   records it in its thread record, where its Coordinator reads it, and messages the Coordinator
   only when the direction raises a question or a request. Owner word arriving in a seat's own
