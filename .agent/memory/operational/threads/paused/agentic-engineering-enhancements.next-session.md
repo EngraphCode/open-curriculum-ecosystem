@@ -519,6 +519,7 @@ Add a row, or update your own: never overwrite, rename or collapse the row of an
 | `Dolphin weaves Reef` | `claude-code` | `sonnet-5` | `ffedcf` | `dedicated consolidation (2026-07-08→14 arc, ten-seat planning-and-visibility team): PDR-127 (team-branch coordination protocol) + PDR-128 (review-conversations-are-first-class) authored from previously-untracked comms narrative; 4 rules amended + 1 new rule; 5 patterns graduated + 1 sharpened instance; napkin fully processed and rotated (archive/napkin-2026-07-14.md); both pending-graduations items drained; Practice Box light-passed (full design-adoption queued at repo-continuity §Agentic-Engineering Curation item 4, cross-linked to the strategy-and-plan-estate-holistic-review thread). Commit SHA:725749349 on team/planning_and_visibility. Session closed 2026-07-14, no claims retained` | 2026-07-14 | 2026-07-14 |
 | `Titan turns Ether` | `codex` | `GPT-5` | `01a0d8` | `Codex partner on the ratified queue-wake bridge todo 1; host-probe observations` | 2026-09-25 | 2026-09-25 |
 | `Herring rides Reef` | `claude-code` | `claude-opus-5-6` | `f21b01` | `Coordinator, upkeep and small tools: session titles, what a session is doing, the testing strategy, the cost of the checks` | 2026-12-28 | 2026-12-29 |
+| `Caracal lifts Curfew` | `claude-code` | `claude-opus-5-6` | `b46cc9` | `Coordinator, planning and delivery: our own plans become data that a program checks, and the limit of live delivery plans goes back to three` | 2026-12-29 | 2026-12-29 |
 
 ## Cross-Plan and Cross-Thread Links
 
