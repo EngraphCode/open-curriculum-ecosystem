@@ -26,6 +26,9 @@ const NUL = '\u0000';
 /** Room for the whole listing of a large repository in one read. */
 const MAX_GIT_OUTPUT_BYTES = 64 * 1024 * 1024;
 
+/** Never the developer's global excludes file, so that every machine reads the same rules. */
+export const NO_GLOBAL_EXCLUDES = ['-c', 'core.excludesFile=/dev/null'] as const;
+
 /** What one git run gave back. */
 export interface GitRunOutput {
   /** Exit status; `null` when git was killed, never started, or Node reported an error. */
@@ -113,7 +116,7 @@ export function listTrackedPathSet(repoRoot: string): Result<ReadonlySet<string>
  * developer's global excludes file, about NUL-terminated stdin, reading the
  * index, so git itself leaves out whatever it tracks.
  */
-const PROBE_ARGS = ['-c', 'core.excludesFile=/dev/null', 'check-ignore', '-z', '--stdin'] as const;
+const PROBE_ARGS = [...NO_GLOBAL_EXCLUDES, 'check-ignore', '-z', '--stdin'] as const;
 
 /** The stdin the ignore probe sends: each candidate exactly as written, NUL-terminated. */
 export function ignoreProbeInput(candidates: readonly string[]): string {

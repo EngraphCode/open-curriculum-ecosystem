@@ -5,19 +5,26 @@ import path from 'node:path';
 import { glob } from 'tinyglobby';
 
 import { resolveRepoRoot } from '../../core/repo-root.js';
-import { describeGitReadFailure, listTrackedPathSet } from '../../core/repository-paths.js';
+import {
+  describeGitReadFailure,
+  listTrackedPathSet,
+  type GitReadFailure,
+} from '../../core/repository-paths.js';
+import { listUnignoredFiles } from '../../core/unignored-files.js';
 import { readText } from '../portability/portability-fs.js';
 import { writeLine } from '../../core/terminal-output.js';
 
 import {
   isExcludedPath,
+  selectScanSources,
   type MarkdownLinkReport,
   type ScanFile,
 } from './validate-markdown-links-helpers.js';
 import { findBrokenLinks } from './validate-markdown-links-report.js';
 
 /**
- * Markdown internal-link validator. Scans the repo's doc surfaces, extracts
+ * Markdown internal-link validator. Scans the repo's doc surfaces (the Markdown
+ * that git tracks, and new files that it does not ignore), extracts
  * internal links (inline `](target)` and reference-def `[label]: target`,
  * ignoring URLs, mailto, pure `#anchors`, and backticked concept-names), and
  * reports any whose resolved file or directory does not exist. It also rejects
@@ -29,9 +36,9 @@ import { findBrokenLinks } from './validate-markdown-links-report.js';
  * NOT modify Markdown.
  *
  * Broken links fail the gate. The validator became blocking after the
- * repository-wide broken-link backlog was repaired. A tracked-path listing git
- * could not give fails it too: without the listing the untracked-target rule
- * cannot be judged.
+ * repository-wide broken-link backlog was repaired. A listing git could not
+ * give fails it too: without the tracked paths the untracked-target rule cannot
+ * be judged, and without the unignored files no source can be chosen.
  *
  * Cross-file fragment validation (does a `#section` exist in the *target* file)
  * is a documented future enhancement and is out of scope here — markdownlint
@@ -57,6 +64,9 @@ const INVENTORY_IGNORE_GLOBS = [
   // Agent worktrees nested in the checkout (gitignored, machine-local;
   // owner ruling 2026-09-30): whole sibling checkouts, never link targets.
   '.claude/worktrees/**',
+  // Copilot agent worktrees (owner ruling 2026-07-24: excluded from all
+  // tools).
+  '.github/copilot-worktrees/**',
 ] as const;
 
 /** Additional non-live or generated Markdown sources excluded from validation. */
@@ -75,9 +85,6 @@ const SOURCE_IGNORE_GLOBS = [
   // Machine-local scratch at the repo root (gitignored): agent working
   // trees and review workspaces land here and are never live sources.
   'tmp/**',
-  // Copilot agent worktrees (owner ruling 2026-07-24: excluded from all
-  // tools).
-  '.github/copilot-worktrees/**',
   // design-sync working surfaces (gitignored, regenerated per sync): the
   // staged converter scripts and the built upload bundle. The bundle's
   // generated Markdown resolves links against the UPLOADED project layout,
@@ -162,17 +169,30 @@ function reportBrokenLinks(report: MarkdownLinkReport): void {
   );
 }
 
+/** Fail the gate because git could not give a listing that the check rests on. */
+function refuseWithoutListing(what: string, failure: GitReadFailure): void {
+  writeLine(
+    `validate-markdown-links: git cannot list ${what} — ` +
+      `${describeGitReadFailure(failure)}. BLOCKING.`,
+  );
+  process.exitCode = 1;
+}
+
 async function main(): Promise<void> {
   const trackedPaths = listTrackedPathSet(repoRoot);
   if (!trackedPaths.ok) {
-    writeLine(
-      `validate-markdown-links: cannot list tracked paths — ` +
-        `${describeGitReadFailure(trackedPaths.error)}. BLOCKING.`,
-    );
-    process.exitCode = 1;
+    refuseWithoutListing('tracked paths', trackedPaths.error);
     return;
   }
-  const scanPaths = await collectMarkdownPaths(SCAN_GLOBS, SOURCE_IGNORE_GLOBS);
+  const unignoredFiles = listUnignoredFiles(repoRoot);
+  if (!unignoredFiles.ok) {
+    refuseWithoutListing('the files it does not ignore', unignoredFiles.error);
+    return;
+  }
+  const scanPaths = selectScanSources(
+    await collectMarkdownPaths(SCAN_GLOBS, SOURCE_IGNORE_GLOBS),
+    unignoredFiles.value,
+  );
   // The target inventory is broader than the Markdown source set: every
   // present internal file or directory can be a valid Markdown dependency.
   const repoPaths = await collectRepoPaths();

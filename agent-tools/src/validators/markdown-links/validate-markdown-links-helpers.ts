@@ -52,6 +52,27 @@ export function isExcludedPath(repoRelPath: string): boolean {
 }
 
 /**
+ * The Markdown sources to scan: the files found on disk that git does not
+ * ignore, tracked and new ones alike.
+ *
+ * Output that git ignores reaches no commit, so a broken link in it is no fault
+ * of the repository. A file inside a nested checkout is dropped too, since git
+ * lists none of its files. Names are compared in one Unicode form, because a Mac
+ * can hold an accented name on disk in another form than the one git lists.
+ *
+ * @param foundPaths - Repo-relative Markdown paths found on disk.
+ * @param unignoredFiles - Every file that git tracks or would let be added.
+ * @returns The found paths to scan, in order, spelled as they were found.
+ */
+export function selectScanSources(
+  foundPaths: readonly string[],
+  unignoredFiles: readonly string[],
+): string[] {
+  const unignored = new Set(unignoredFiles.map((file) => file.normalize('NFC')));
+  return foundPaths.filter((found) => unignored.has(found.normalize('NFC')));
+}
+
+/**
  * Extract internal markdown links from `content`. Resolves inline links
  * (`](target)`) and reference definitions (`[label]: target`). External URLs
  * (`http:`, `https:`, `mailto:`), pure `#fragment` anchors, and the empty
