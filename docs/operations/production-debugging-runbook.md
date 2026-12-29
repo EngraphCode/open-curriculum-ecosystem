@@ -160,9 +160,11 @@ curl -i https://your-server.com/mcp \
 # X-Correlation-ID: req_1699123456789_a3f2c9
 ```
 
-Or find slow requests in logs (fetch runtime logs via the project-scoped
-Vercel MCP — the Vercel CLI is forbidden; see
-[MCP servers for contributors](../engineering/mcp-servers-for-contributors.md)):
+Logs are read with the Vercel command-line tool: see
+[the rule for it](../engineering/mcp-servers-for-contributors.md#the-vercel-command-line-tool).
+Where the tool does not reach the project, ask the owner for an export of the logs.
+
+Find slow requests in the logs:
 
 ```bash
 # Downloaded/exported logs
@@ -521,13 +523,12 @@ concluding the request left no trace anywhere.
 
 ### Vercel Log Access
 
-Fetch runtime logs, deployment state, and build logs through the
-project-scoped Vercel MCP tools (runtime logs — including error-level
-filtering — and deployment build logs). The Vercel CLI is forbidden — see
-[MCP servers for contributors](../engineering/mcp-servers-for-contributors.md).
+Logs are read with the Vercel command-line tool: see
+[the rule for it](../engineering/mcp-servers-for-contributors.md#the-vercel-command-line-tool).
+Where the tool does not reach the project, ask the owner for an export of the logs.
 
 ```bash
-# Filter logs exported from the MCP or the Vercel dashboard
+# Filter logs exported with the command-line tool or from the Vercel dashboard
 grep '"SeverityText":"ERROR"' logs.txt | jq .
 grep '"correlationId":"req_123"' logs.txt | jq .
 ```

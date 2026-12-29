@@ -19,15 +19,20 @@ its own MCP server for end users — see the
 
 ## Sanctioned servers
 
-The tracked `.claude/settings.json` enables the project's plugins. Enabling a plugin does not
-install it: install each one you use once, with
-`claude plugin install <plugin>@claude-plugins-official --scope project`. The rows below name the
-plugin where one applies.
+The tracked `.claude/settings.json` switches on SonarQube's plugin alone, and switches off the
+other eight that it names, `sentry`, `mcp-server-dev`, `vercel` and `linear` among them. Enabling
+a plugin does not install it: for each one you use, run
+`claude plugin install <entry> --scope local` in the main checkout, which records the entry in your
+own `.claude/settings.local.json` and serves its worktrees too; check that `"<entry>": true` stands
+under `enabledPlugins` there, and if not, run `claude plugin enable <entry> --scope local`; then
+start a new session, or run `/reload-plugins` in an open terminal session, with `--force` if it asks.
+`<entry>` is the plugin's key in the tracked file. The rows below name the plugin where one
+applies.
 
 | Server                              | Purpose                                                                    | How to enable                                                                                                                                                                                                              |
 | ----------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **SonarQube**                       | Code quality and security scanning aligned with Oak's SonarQube project    | Install the plugin (`sonarqube@claude-plugins-official`), then `/sonarqube:sonar-integrate` (Claude Code) installs the CLI and integration; ask the team for the project access token                                      |
-| **Vercel**                          | Deployments, environment variables, build logs for Oak-hosted apps         | Project-scoped Vercel MCP plugin, signed in to the Oak Vercel team. **The Vercel CLI is forbidden** — the project-scoped MCP is the only sanctioned path                                                                   |
+| **Vercel**                          | Deployments, environment variables, build logs for hosted apps             | The plugin (`vercel@claude-plugins-official`) is off; agents use [the command-line tool](#the-vercel-command-line-tool)                                                                                                    |
 | **Sentry (Oak Open Curriculum)**    | Sentry issues, events, releases, and Seer for the Open Curriculum projects | Install the plugin (`sentry@claude-plugins-official`), authenticate it against the Oak Sentry organisation; ask the team for org access. MCP server development uses `mcp-server-dev@claude-plugins-official` the same way |
 | **GitHub**                          | PRs, issues, reviews, branches                                             | GitHub MCP plugin authenticated via `gh auth login`; works against the standard Oak GitHub access                                                                                                                          |
 | **Linear**                          | Issue tracking: issues, projects, cycles, comments in the Oak workspace    | Install the plugin (`linear@claude-plugins-official`), then authenticate via `/mcp`                                                                                                                                        |
@@ -50,19 +55,16 @@ contributor installs for themselves, so the vendor's updates reach it directly.
   repository's own standard is the skill `author-skills` and the template
   `.agent/skills/skill-canonical-template.md`.
 - **MCP server and app development**: `mcp-server-dev@claude-plugins-official`,
-  enabled by the tracked settings.
+  off in the tracked settings.
 - **MCP server inspection**: MCPJam, which `pnpm install` provides
   (`pnpm exec mcpjam <command>`). Its companion `mcp-inspector` skill has no
   official plugin, so each contributor who wants it installs it at the machine
   level; [Setup](setup.md) gives both commands.
 
-## Forbidden / out-of-scope tooling
+## The Vercel command-line tool
 
-- **Vercel CLI** — never use directly (`vercel`, `npx vercel`), for any
-  purpose. The CLI carries full project authority and can take destructive
-  actions across deployments and configuration; the project-scoped MCP
-  plugin is the only sanctioned surface. If a Vercel-shaped task cannot be
-  done via the MCP, surface that to the owner — never fall back to the CLI.
+Agents read with the Vercel command-line tool on Engraph's account, and change something at the
+owner's word.
 
 ## Verifying setup
 
