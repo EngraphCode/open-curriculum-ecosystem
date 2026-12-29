@@ -223,6 +223,24 @@ describe('a plan in Turtle', () => {
     expect(errors.join('\n')).toContain(words);
   });
 
+  it('is named with every other that cannot be read, wherever each lies', async () => {
+    const { exitCode, output, errors } = await run({
+      [`${PLANS}/work/a.ttl`]: 'a b',
+      [`${PLANS}/work/b.ttl`]: `<${PLAN_BASE}a> <${PLAN}title> "A" .`,
+      '/alpha/docs/c.ttl': workPlanTurtle().replace(
+        '"Write the terms"',
+        String.raw`"Write\nthe terms"`,
+      ),
+    });
+
+    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
+    expect(errors.join('\n').split('\n')).toStrictEqual([
+      expect.stringMatching(/^bad-turtle: .*\/work\/a\.ttl: /u),
+      expect.stringMatching(/^bad-plan: .*\/work\/b\.ttl: It holds no plan/u),
+      expect.stringMatching(/^bad-plan: .*\/docs\/c\.ttl: .* is to be one line/u),
+    ]);
+  });
+
   it.each(['Write `the` terms', 'Write *the* terms'])(
     'may have the title "%s", as a page may',
     async (title) => {
@@ -303,6 +321,8 @@ describe('a plan in Turtle', () => {
 
     expect([ofTurtle.exitCode, ofPage.exitCode]).toStrictEqual([1, 1]);
     expect(ofTurtle.output.join('\n')).toContain(words);
+    expect(ofTurtle.output.join('\n')).not.toMatch(/Line \d/u);
+    expect(ofPage.output.join('\n')).toMatch(/Line \d/u);
     expect(ofPage.output.join('\n')).toContain(words);
   });
 
@@ -338,6 +358,18 @@ describe('a plan in Turtle', () => {
 
     expect(exitCode).toBe(0);
     expect(output.join('\n')).toContain('not real, and passed over, 1 in docs/tries/');
+  });
+
+  it('is named where it cannot be read, though its folder is left out, and the folder is not called empty', async () => {
+    const { exitCode, output, errors } = await run({
+      [LISTS]: listsWith('docs/tries/'),
+      '/alpha/docs/tries/a.ttl': `<${PLAN_BASE}a> a <${PLAN}WorkPlan>`,
+    });
+
+    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
+    expect(errors.join('\n').split('\n')).toStrictEqual([
+      expect.stringMatching(/^bad-turtle: .*\/docs\/tries\/a\.ttl: .*on line 1/u),
+    ]);
   });
 
   it('is refused behind a symbolic link, as a page is', async () => {

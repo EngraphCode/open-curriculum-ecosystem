@@ -15,6 +15,7 @@ import { readTurtle } from './read-turtle.js';
 import { TO_BE_GIVEN, type Fault } from './stamp-edit.js';
 import { AGREES_TO, HAS_VERSION, NEW_VERSION, putInText, type Given } from './stamp-turtle-put.js';
 import { judge, type Due } from './stamp.js';
+import { joinEntries } from './turtle-entries.js';
 import { pageAsRead } from './turtle-page.js';
 import { plansIn } from './turtle-subjects.js';
 import { versionOf, type Mint } from './uuid-v7.js';
@@ -60,12 +61,6 @@ function faultIn(quads: readonly Quad[], plan: string): Fault | undefined {
     : undefined;
 }
 
-/** A fault of the page, without its line, which is none of the file. */
-const ofNoLine = ({ name, message }: Fault): Fault => ({
-  name,
-  message: message.replace(/^Line \d+: /u, ''),
-});
-
 /** Say what a plan is due by the text of its page, or what its statements ask for that cannot be given. */
 async function dueTo(
   page: PlanText,
@@ -78,7 +73,7 @@ async function dueTo(
     return err([fault]);
   }
   const judged = await judge(page, ontology);
-  return judged.ok ? ok(judged.value.due) : err(judged.error.map(ofNoLine));
+  return judged.ok ? ok(judged.value.due) : judged;
 }
 
 /** Each version that the plan is due, its own and that of each agreement that asks for one. */
@@ -116,7 +111,8 @@ export async function stampTurtle(
   if (!quads.ok) {
     return err([quads.error]);
   }
-  const [address] = plansIn(quads.value, terms);
+  // Beside its entries, a plan whose type is not known would be one of several such things, and not be found.
+  const [address] = plansIn(joinEntries(quads.value, terms).quads, terms);
   if (page.value === undefined || address === undefined) {
     return ok(text);
   }

@@ -30,7 +30,8 @@ both. A plan stands in one form: a page and a Turtle file with the same `id`, bo
 2. **Fill it in** as its comments say, and take the comments out. Each plan names the one above it by its `id`. Where
    you write plans that name each other, get their ids first: `pnpm agent-tools:plans --ids 5` prints five.
 3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the other ids and the version. Do this after each change.
-   In Turtle it writes the version alone: take every id from `--ids`.
+   In Turtle it writes the version and, for a job card, whose id is its version, the address of the card: take every other id
+   from `--ids`.
 4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
    prints which work is ready.
 
@@ -244,6 +245,29 @@ keeps its spelling: `` `- **When:** the situation in which they need it` ``, or 
 Its list of words and phrases is matched over the whole text: `TBD, TODO`, `Not known yet.` and `See the plan above.` are refused, and one word that is not on the list lets a text pass. A number is such a word.
 
 `five-say-five` compares the five with each other, and `five-say-other-text` compares each of them, and `Happened` and `Not yet`, with the title, with the paragraph under it, with the `text` and the `shows` of each criterion, and with `The vision`, `Outcome`, `Intent` or `Job`. All three leave out the words `Our own reading:` that open a text, and judge what follows. `five-not-answered` reads the `text` and the `shows` of each criterion too.
+
+## The entries of a plan's prose
+
+`planning.ttl` declares how the prose of a plan is held as data, one statement at a time. `context.jsonld` has no word
+for these terms, so they are for Turtle alone.
+
+| Class            | What it holds                                                                                            |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
+| `plan:Entry`     | One smallest statement, to the letter, in `plan:text`                                                     |
+| `plan:ToldWait`  | A wait that an entry tells: what comes first, what comes after, and what of it is held back               |
+| `plan:ListOrder` | What the order of a list of the plan's own parts says, such as that of its criteria                       |
+
+An entry says in which field of which plan or part it stands, by `plan:ofField` and `plan:entryOf`, and its
+`plan:place` among the entries of that field. `plan:layoutBefore` is the layout before it, and `plan:layoutAfter` what stands
+after the last entry of the field. `plan:readAs` says what it does in the plan, by a `plan:EntryKind`.
+
+An end of a wait is the address of a thing, which may be the plan itself, or a `plan:WaitEnd` where it is no id.
+`plan:orderMeans` and `plan:inOrder` say what the order of a list means, and whether its items stand in it. Of a list in
+the prose the entry says it that leads in to the list, or the first item where nothing does. Of a list of parts a
+`plan:ListOrder` says it.
+
+`shapes/entry.ttl` asks of an entry its text, its field, whose field it is and its place, and of all three classes
+that their values are of the right kind. Whatever else is missing is let pass.
 
 ## Which files a job card speaks of
 
