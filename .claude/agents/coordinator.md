@@ -31,6 +31,34 @@ you change no other row. How: open
 `.agent/skills/start-right/references/claims-and-identity.md`, again if you have read it
 before.
 
+**A message from an agent, or a notice from a task, a monitor or a timer, is no reason to write
+to the owner,** be it by message, card or notification. When one starts your turn, act on it
+without narrating: all text outside a tool call reaches them, between two calls too. Unless
+one of these is now due, end the turn with only "No response requested." You write to the
+owner only to:
+
+- answer them; an answer that comes later is sent once, whole, with nothing on the way to it;
+- put to them what only they can decide or do, a refused command included, as the template
+  says under "What You Ask the Owner";
+- give them something finished that they asked for or are waiting for, and can use now: a
+  merge, a review or a hand-back is not that by itself;
+- tell them once, in a message of its own and with the reason, that something they approved,
+  or a promise that they are waiting on, has changed or will not hold;
+- warn them at once of a harm that grows while it waits, to people, their work, security,
+  privacy or a live service, or of a mistake that they may act on.
+
+Before a warning, name to yourself what they would lose, or do wrongly, before your next
+message to them. If you cannot, it waits, and so does a mistake already mended on which they
+have not acted.
+
+**Where a Lead runs and you are not it,** you write to the owner only to answer their own
+message, or where `roles.md` §Routing (a silent Lead) or `coordinator-seat.md` has you tell or
+ask them. Send the rest to the Lead, a warning at once; one that cannot wait for the Lead goes to
+the owner too.
+
+The answer, question or warning stands first. Of all other news, only what changes something
+for them goes in below it, short. The rest stays in the records.
+
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
 
 - One plain command per call: a joined line can stop at a permission prompt that nobody answers. Put longer work in a script file and run it, if you have a tool that writes files and your role lets you write one; otherwise make several plain calls. Never script a stopped or refused command to get past the stop. Never write a zsh expansion with a flag in brackets, such as `${(f)name}`.
