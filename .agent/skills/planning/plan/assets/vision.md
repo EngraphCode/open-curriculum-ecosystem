@@ -6,6 +6,7 @@
 # Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.
 # The front matter has at most 1,000 characters, and the page below it at most 30 lines and 2,000 characters.
 # The file lies at `planning-vision.md` in the folder of its repository's plans. To check it, run `pnpm agent-tools:plans` with `--root <repository>=<that folder>` for its repository, and for each that its plans are read with.
+# The limit of 2,000 characters holds until plans become data, unless the human engineer's review of the limits changes it first.
 id: new
 type: Vision
 # The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
@@ -67,7 +68,7 @@ No plan stands above this one. Its five hold for the whole repository, for as lo
 ## Why
 
 <!--
-Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, the text begins with `Our own reading:`. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so.
+Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, put `Our own reading:` before the first sentence that is yours. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so.
 Under `## Why`, write why this repository is there. Say what people would have to live with, or go without, if nobody worked on it.
 -->
 
@@ -88,6 +89,6 @@ The page has the heading `## Who gains`, with an entry under it for each of the 
 ## Impact
 
 <!--
-What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round. Where nobody told you of a gain and you worked it out yourself, the text begins with `Our own reading:`.
+What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round. Where nobody told you of a gain and you worked it out yourself, put `Our own reading:` before the first sentence that is yours.
 Under `## Impact`, write what changes for people, or in the world, once those who gain can do what their `Value` says.
 -->
