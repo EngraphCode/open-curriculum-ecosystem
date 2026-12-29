@@ -13,7 +13,6 @@ import {
 } from '@oaknational/graph-core/term';
 import type { PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 
-import type { PlanningGraph } from './build-graph.js';
 import {
   OWL_CLASS,
   PLAN,
@@ -24,6 +23,17 @@ import {
   RDF_TYPE,
   RDFS_LABEL,
 } from './vocabulary.js';
+
+/** What of the graph of the plans a place is found by. */
+interface PlanningGraph {
+  readonly quads: readonly Quad[];
+  /** The file of every plan and of what stands in one, by its value. */
+  readonly origins: ReadonlyMap<string, PlanOrigin>;
+  /** The address of each file's own plan or record, and of none of its parts. */
+  readonly wholes: ReadonlySet<string>;
+  /** The word that a plan has for a property, by the property's address. */
+  readonly words: ReadonlyMap<string, string>;
+}
 
 /** What a rule can be broken by. A nameless part and a text have no address. */
 type Subject = NamedNode | BlankNode | Literal;

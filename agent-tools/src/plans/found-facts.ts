@@ -7,13 +7,14 @@
 import type { Quad } from '@oaknational/graph-core/term';
 import type { FrontMatterGraph, PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 
-import type { PlanningOntology, RunSet } from './build-graph.js';
 import { entryOrigins } from './entry-facts.js';
 import type { PlaceFinder } from './find-places.js';
 import { gainFacts, gainOrigins } from './gain-facts.js';
-import { listFacts } from './list-facts.js';
+import { listFacts, type RepositoryLists } from './list-facts.js';
+import type { MarkTerms } from './mark-terms.js';
 import { markFacts, marksOf } from './marks.js';
 import { placeFacts } from './place-facts.js';
+import type { PlanSet } from './read-roots.js';
 import { runFacts } from './run-facts.js';
 import { saidFacts } from './said-facts.js';
 import { wordsOf } from './words.js';
@@ -31,8 +32,8 @@ interface Found {
  */
 export async function findOut(
   { quads, origins, typed, pages }: FrontMatterGraph,
-  { plans, repositories, registers = [], lists }: RunSet,
-  { context, markTerms }: PlanningOntology,
+  { plans, repositories, registers = [], lists }: PlanSet & { readonly lists: RepositoryLists },
+  { context, markTerms }: { readonly context: string; readonly markTerms: MarkTerms },
   places: PlaceFinder,
 ): Promise<Found> {
   const gains = gainFacts(quads);
