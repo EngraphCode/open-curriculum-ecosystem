@@ -4,6 +4,16 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-29 — what really needs the owner reaches them while they are away
+
+- **The change.** `roles.md` no longer keeps a decision that only the owner can make on the lane's record
+  until their first message. It goes to them while they are away, by the same way as any other, as the page
+  of `start-right` on putting a question says.
+- **Why.** The owner asked for it: once a question has been through the decision lenses, they want it as a
+  question that reaches their phone.
+- **What a receiving repo does.** It checks that its question tool reaches an owner who is away. If it does
+  not, it keeps a notification beside the record.
+
 ## [open-curriculum-ecosystem] 2026-12-29 — every Coordinator knows when to write to the owner
 
 - **The change.** The Coordinator's template now holds, for every Coordinator, when a message to the
