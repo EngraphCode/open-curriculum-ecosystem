@@ -26,6 +26,8 @@ export interface ExtraPlace {
   readonly isReadAlone: boolean;
   /** How many of the ordinary places are taken in what was read. */
   readonly taken: number;
+  /** How many ordinary places there are. */
+  readonly places: number;
 }
 
 /** A live delivery plan, with the number of its work plans in each state. */
@@ -38,20 +40,31 @@ export interface LivePlan {
   readonly extraPlace: ExtraPlace | undefined;
 }
 
+/** The number in a column, or `NaN` where the row has none there. */
+const countIn = (row: Row, column: string): number => Number(textOf(row, column) ?? Number.NaN);
+
 /** The extra place of a row of `live-plans.rq`, or nothing where the plan has an ordinary one. */
 function readExtraPlace(row: Row): Result<ExtraPlace | undefined, AnswerError> {
   const because = textOf(row, 'because');
   const until = textOf(row, 'until');
   const alone = textOf(row, 'alone');
-  const taken = Number(textOf(row, 'taken') ?? Number.NaN);
+  const taken = countIn(row, 'taken');
+  const places = countIn(row, 'places');
   if (because === undefined && until === undefined) {
     return ok(undefined);
   }
-  return because === undefined || until === undefined || alone === undefined || Number.isNaN(taken)
-    ? badRow('live-plans.rq', 'an extra place with no ?because, no ?until, no ?alone or no ?taken')
-    : ok({ because, until, isReadAlone: alone === 'true', taken });
+  return because === undefined ||
+    until === undefined ||
+    alone === undefined ||
+    Number.isNaN(taken + places)
+    ? badRow(
+        'live-plans.rq',
+        'an extra place with no ?because, no ?until, no ?alone, no ?taken or no ?places',
+      )
+    : ok({ because, until, isReadAlone: alone === 'true', taken, places });
 }
 
+/** Read a live delivery plan from a row of `live-plans.rq`, with the extra place where it has that, or say what the row lacks. */
 export function readLivePlan(row: Row, origins: Origins): Result<LivePlan, AnswerError> {
   const plan = readName(row, origins, 'live-plans.rq');
   if (!plan.ok) {

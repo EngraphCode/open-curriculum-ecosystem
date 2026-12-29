@@ -29,6 +29,8 @@ const change = z.union([
   z.strictObject({ noPlace: z.string() }),
   z.strictObject({ unread: z.string() }),
   z.strictObject({ repository: z.string() }),
+  /** Say that a repository stands at main itself, so that what main held is what stood before its last merge. Without it, each is on a branch. */
+  z.strictObject({ standsAtMain: z.string() }),
   /** Say in which folder of its repository the plans lie, as `.agent/plans/tiers/`. Without it, they lie at its top. A fault then names a file by its path from there. */
   z.strictObject({ plansOf: z.string(), lieIn: z.string().endsWith('/') }),
   /** Say with which others the plans of a repository are read, and which folders are left to another check. Without it, they are read by themselves, and none is. */

@@ -146,7 +146,7 @@ plan:Agreement a owl:Class ;
 plan:ExtraPlace a owl:Class ;
   dcterms:identifier "01a2bce3-2474-7242-8862-9bc4f6205556" ;
   rdfs:label "Extra place"@en ;
-  skos:definition "The one live place beyond the ordinary ones, for upkeep that cannot wait while no other work can stop."@en ;
+  skos:definition "The one live place beyond the ordinary ones, lent to upkeep while no other work can make room."@en ;
   rdfs:subClassOf plan:Part .
 
 plan:Checkpoint a owl:Class ;
@@ -1345,6 +1345,13 @@ plan:readsRepository a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3ba0-7437-a485-812b9d407a2f" ;
   rdfs:label "reads repository"@en ;
   skos:definition "The name of a repository whose plans were read in this run."@en ;
+  rdfs:domain owl:Ontology ;
+  rdfs:range xsd:string .
+
+plan:readsAtMain a owl:DatatypeProperty ;
+  dcterms:identifier "01a2be93-7432-7bbe-b2d7-19ed66c4f144" ;
+  rdfs:label "reads at main"@en ;
+  skos:definition "The name of a repository that stands at its main branch in this run, or at a commit of it. What main held of it is then what stood before the last merge."@en ;
   rdfs:domain owl:Ontology ;
   rdfs:range xsd:string .
 

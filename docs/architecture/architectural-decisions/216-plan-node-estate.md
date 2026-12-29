@@ -57,6 +57,10 @@ validator:
   traceable pointer to where the owner's word lives). The `status` enum
   (`sketch | ratified | superseded | archived`) carries ratification
   state only; `superseded` requires a named successor.
+  **Dated note (2026-12-28):** a node for upkeep of a thing in use that is one job by itself stays a
+  `sketch`, and its work goes ahead without the stamp, since the owner is not asked for such upkeep.
+  That this holds for a node is the Practice's own reading
+  ([ADR-235](235-what-an-agreement-to-a-plan-covers.md)).
 - **Delivery state is a Linear projection, never a repo field**:
   milestones are named observable states of the product, held in Linear
   with tickets mapped; plans reach delivery state through their ticket

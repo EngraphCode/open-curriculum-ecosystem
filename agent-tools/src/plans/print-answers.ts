@@ -37,18 +37,15 @@ const YIELDED_ALONE_WORDS =
 const countOf = (nodes: readonly MapNode[]): number =>
   nodes.reduce((count, { under }) => count + 1 + countOf(under), 0);
 
-/** How many live delivery plans there may be in the ordinary places, as `cap-live-in-all` holds. */
-const ORDINARY_PLACES = 3;
-
 /** Who has the extra place is said with its reason and its end, since people judge whether they are true. */
 function extraPlaceWords(extra: ExtraPlace | undefined): string {
   if (extra === undefined) {
     return '';
   }
-  const { because, until, isReadAlone, taken } = extra;
+  const { because, until, isReadAlone, taken, places } = extra;
   const free =
-    isReadAlone && taken < ORDINARY_PLACES
-      ? ` An ordinary place seems free: ${String(taken)} of the ${String(ORDINARY_PLACES)} are taken here. This run reads one repository alone, and others may hold live plans, so only a run that reads all the repositories of the project can refuse this`
+    isReadAlone && taken < places
+      ? ` An ordinary place seems free: ${String(taken)} of the ${String(places)} are taken here. This run reads one repository alone, and others may hold live plans, so only a run that reads all the repositories of the project can refuse this`
       : '';
   return `. It has the extra place. Because: "${because}" Until: "${until}"${free}`;
 }

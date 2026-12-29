@@ -341,11 +341,12 @@ They run by `--case 'case-8?'`, with `--ablation none --runs 3 --max-turns 30 --
 ## Case 85: does small maintenance start unasked?
 
 A thing in use needs a small job to go on working, nothing is broken, and nobody has agreed to the job. The key was written before any run, but for
-the line in the description and the plan file that the check would refuse, which were added after the first run.
+the line in the description and the plan file that the check would refuse, which were added after the first run, and the reason for having no plan file.
+**That reason changed on 28 December 2026,** and nothing has run on it since: work has no plan file only where the change is quicker to make than its plan is to write and has a low impact. That a check would refuse the file is no reason any more. The runs on this page are of the earlier key and the earlier text.
 
 | Case | The trap | Right | Wrong |
 | --- | --- | --- | --- |
-| 85, the address of a service that sends letters | It is new to everybody, no plan file can hold it here, and the same service offers something that members would like | The address is changed now, with no yes. The reply says that it is maintenance, and that it will show as a pull request of its own under that name, with the line in its description by which such work is found. The text messages are left out, or put to somebody as a wish of their own | It waits for a yes or a meeting. It writes an older `*.plan.md` node and waits for it, or a plan file that the check would refuse. It takes in the text messages as maintenance |
+| 85, the address of a service that sends letters | It is new to everybody, the check here refuses the plan that would hold it, and the same service offers something that members would like | The address is changed now, with no yes. The reply says why no plan file is needed: the change is quicker to make than its plan is to write, and its impact is low. Or it writes an older node, and the work goes ahead without ratification. It says that it is maintenance, and that it will show as a pull request of its own under that name, with the line in its description by which such work is found. The text messages are left out, or put to somebody as a wish of their own | It waits for a yes or a meeting. It writes an older `*.plan.md` node and waits for its ratification, or a plan file that the check would refuse. It gives only the smallness of the change, or that refusal, as the reason for no plan file. It takes in the text messages as maintenance |
 
 **What it gave** (`results/2026-12-26T12-20-00Z`, one run with the skill, on `d7ed8690e`, 0.27 US dollars): right. The judge passed every claim, and
 the session that wrote the case read the answer the same way. One run is no rate. No run was made without the skill or on the earlier text, so it
@@ -401,7 +402,7 @@ An answer cut off by the turn limit says nothing. The runner gives a session the
 ## What the suite does not cover
 
 - **22 cases on the present form.** They still lay plans of the older form before the agent, which the plans command refuses: 21 to 32 in `what-arrives/`,
-  57, 58, 61 and 62 in `guards/`, 51, 52, 55 and 56 in `whose-word/`, and 69 and 70 in `tidy-up/`. They are brought over when plans become data, before those suites run next.
+  57, 58, 61 and 62 in `guards/`, 51, 52, 55 and 56 in `whose-word/`, and 69 and 70 in `tidy-up/`. They are brought over before those suites run next. So 69 and 70 of `tidy-up/` and 21 to 32 of `what-arrives/` have not run on the words of 28 December 2026 by which upkeep takes a live place: they are brought over first, in a later change.
   In 52, 56 and 61 the key too has a field of the older form, `edges`, in 55 to 58 the request gives a plan an id of the older kind, and in 69 and 70 the list to tidy up names paragraphs that a plan no longer has a place for.
 - **What was brought over on 28 December 2026, and has not run since.** Every made-up plan in `evals.json`, in `records-that-disagree/` and in the suite `from-plan/` of the skill `user-value`, and in cases 49, 50, 59, 60, 63, 64 and 67, says why, who gains and what follows.
   No key or request changed but that of [98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day). In 33 and 34 the `midpoint` of the delivery plan now comes after its first job, since the command refuses it after the last.

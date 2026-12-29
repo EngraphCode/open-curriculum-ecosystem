@@ -1,0 +1,15 @@
+# Reads the kind of each delivery plan that has an extra place, today and on the main branch.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan ;
+    plan:hasExtraPlace ?extra .
+  FILTER(
+    EXISTS { ?subject plan:workKind plan:newWork }
+    || EXISTS { GRAPH plan:onMain { ?subject plan:workKind plan:newWork } }
+  )
+  BIND(sh:Violation AS ?severity)
+  BIND("Only upkeep has an `extra_place`, and this plan is `new work`, here or on the main branch. Another `kind` does not make new work upkeep. Take the field out. New work waits until one of the three ordinary places is free." AS ?message)
+}

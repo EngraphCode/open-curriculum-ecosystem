@@ -183,7 +183,7 @@ export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly s
  * for something that the program found out.
  */
 export async function buildGraph(
-  { plans, records, repositories, registers = [], main, lists }: RunSet,
+  { plans, records, repositories, registers = [], atMain = [], main, lists }: RunSet,
   ontology: PlanningOntology,
   places: PlaceFinder,
 ): Promise<Result<PlanningGraph, readonly (FrontMatterError | RelationError | NoTermError)[]>> {
@@ -197,7 +197,7 @@ export async function buildGraph(
   const words = wordsOf(context);
   const gains = gainFacts(quads);
   const found = [
-    ...runFacts({ repositories, registers }, places),
+    ...runFacts({ repositories, atMain, registers }, places),
     ...listFacts(lists.today),
     ...(await placeFacts(quads, { places, typed, origins, words })),
     ...saidFacts(quads, origins),

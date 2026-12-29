@@ -159,7 +159,8 @@ Practice Core package.
   refuses that.
 - **What a receiving repo does.** Adopt the entry as it now stands, if it adopted the earlier one.
 - **Corrected on 2026-12-28.** The answer to a critical advisory no longer goes ahead at any size. A
-  repo that adopted this entry before that date adopts it again.
+  plan node for upkeep of a thing in use that is one job by itself needs no ratification. A repo that
+  adopted this entry before that date adopts it again.
 
 ## [open-curriculum-ecosystem] 2026-12-26 — letters and experience files are private
 

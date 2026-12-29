@@ -90,17 +90,6 @@ rule:delivery-plan-extra-place a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A delivery plan has one `extra_place` at most, with its `id`, a `because` and an `until`." .
 
-rule:delivery-plan-extra-place-kind a sh:NodeShape ;
-  dcterms:identifier "01a2bce3-2474-7aed-8f0e-5f5e319089a5" ;
-  rdfs:comment "Reads the kind of the work of each plan with an extra place." ;
-  sh:targetClass plan:DeliveryPlan ;
-  sh:or (
-    [ sh:property [ sh:path plan:hasExtraPlace ; sh:maxCount 0 ] ]
-    [ sh:property [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix plan:maintenance ) ] ]
-  ) ;
-  sh:severity sh:Violation ;
-  sh:message "Only upkeep has an `extra_place`, and this plan is `new work`. Take the field out. New work waits until one of the three ordinary places is free." .
-
 rule:delivery-plan-extra-place-state a sh:NodeShape ;
   dcterms:identifier "01a2bce3-2474-738f-82d7-0f1b9abce0a1" ;
   rdfs:comment "Reads the state of each plan with an extra place." ;

@@ -10,7 +10,7 @@ import { endedWith, gitOver, type GitTree } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
 import { deliveryPlanText, NOW, WORK_PLAN, workPlanText } from './test-helpers/samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
-import { RULE_BASE } from './vocabulary.js';
+import { PLAN, RULE_BASE } from './vocabulary.js';
 
 type Tree = Readonly<Record<string, string>>;
 
@@ -34,6 +34,14 @@ const TELLS_ID = `@prefix sh: <http://www.w3.org/ns/shacl#> .
 rule:had-id a sh:NodeShape ; sh:targetClass plan:WorkPlan ; sh:property rule:had-this-id .
 rule:had-this-id a sh:PropertyShape ; sh:path plan:idBefore ;
   sh:not [ sh:hasValue "${WORK_PLAN}" ] ; sh:message "it had this id" .
+`;
+
+/** A rule that refuses each repository that stands at main, to show what a rule can see. */
+const AT_MAIN_ASKED = `
+PREFIX plan: <${PLAN}>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?subject (sh:Violation AS ?severity) ?message
+WHERE { ?subject plan:readsAtMain ?message }
 `;
 
 const asOnMain: Tree = {
@@ -110,6 +118,18 @@ async function comparedWith(says: Setting['says'], against?: string): Promise<re
 const AT_MAIN = { 'merge-base': ok('head\n') };
 const ON_MAIN = { ...AT_MAIN, 'origin/main^{commit}': ok('head\n'), HEAD: ok('refs/heads/main\n') };
 const DETACHED = { ...ON_MAIN, HEAD: ok('HEAD\n') };
+
+describe('a repository that stands at main', () => {
+  it.each<[string, Setting['says'], readonly string[]]>([
+    ['is told to the rules', ON_MAIN, ['- all plans: at-main-asked: alpha']],
+    ['is not one on a branch', {}, []],
+    ['is not one on a branch with no commit yet', AT_MAIN, []],
+  ])('%s', async (_, says, said) => {
+    const { output } = await run({ says, rules: { 'at-main-asked.rq': AT_MAIN_ASKED } });
+
+    expect(output.filter((line) => line.includes('at-main-asked'))).toStrictEqual(said);
+  });
+});
 
 describe('the commit of main that plans are compared with', () => {
   it.each<[string, Setting['says'], string]>([

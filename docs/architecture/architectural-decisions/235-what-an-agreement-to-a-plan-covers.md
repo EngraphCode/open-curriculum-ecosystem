@@ -14,6 +14,11 @@ a place, with one extra place at most, for upkeep alone (27 December 2026). Ever
 **Changed on 2026-12-28**, after the human engineer said on 27 December that upkeep is ordinary work:
 
 - Upkeep takes one of the live places. One extra place exists, for a time, where no other work can make room.
+- The upkeep that has the extra place takes the first ordinary one that is free. An item too small for a delivery plan, and
+  an older node, may have the extra place too. Both are the Practice's own reading.
+- An older `*.plan.md` node for small upkeep of a thing in use needs no ratification, since the human engineer is not asked
+  for such upkeep. That it holds for a node, and that the repair does not wait where the plan it
+  would serve is missing, are the Practice's own reading. To the rule in ADR-216 it is an exception.
 - The `extra_place` field is not in the mark of an agreement (point 3). This is the Practice's own.
 - The answer to a critical advisory that is the size of a delivery plan needs an agreement (point 2). Until then it
   went ahead at any size. This stricter rule is the Practice's own too.

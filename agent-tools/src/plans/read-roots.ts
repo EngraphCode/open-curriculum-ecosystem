@@ -52,6 +52,8 @@ export interface PlanSet {
   readonly records: readonly PlanText[];
   /** The repositories whose register of requests was read. None where nothing is said of it. */
   readonly registers?: readonly string[];
+  /** The repositories that stand at main itself, so that what main held is what stood before its last merge. None where nothing is said of it. */
+  readonly atMain?: readonly string[];
   /** What the plans of main say, for each repository. */
   readonly main: readonly FrontMatterGraph[];
 }

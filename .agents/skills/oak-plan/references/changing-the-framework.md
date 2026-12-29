@@ -21,7 +21,7 @@ Green checks do not show that pages, messages and other repositories' plans stil
    some limits count across them. Ask the Coordinator which they are.
    - A rule lands only in the change in which every current plan passes it. No new rule compares with the main branch in
      order to let a plan pass. These still pass over what that branch already has: `conflicting-both-live`,
-     `ended-with-unmet`, `enters-with-nothing`, `new-work-while-yielded`, `place-not-found`, `proof-names-run`,
+     `ended-with-unmet`, `enters-with-nothing`, `new-work-while-yielded`, `place-taken-while-extra-place`, `place-not-found`, `proof-names-run`,
      `repair-of-paused`, `repository-not-read`, `restores-accepted` and `starts-too-early` a plan that is live, started or
      ended there, and `folder-left-out` a folder that it leaves to another check.
    - No rule lets a plan pass because it is old. A plan that no longer passes is brought into line, or taken out where it

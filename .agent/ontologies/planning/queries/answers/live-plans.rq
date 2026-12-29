@@ -1,11 +1,11 @@
 # Each live delivery plan, with the number of its work plans in each state, and one that is opened again among the open.
 # It names each state, since the print has a number for each by its name, and a line for each live place.
-# Of the extra place it gives the reason and the end, how many ordinary places are taken, and whether the run reads one repository alone.
+# Of the extra place it gives the reason and the end, how many ordinary places are taken, how many there are, and whether the run reads one repository alone.
 PREFIX plan: <https://example.org/oce/planning#>
 
 SELECT ?plan (SAMPLE(?oneTitle) AS ?title) (COUNT(DISTINCT ?isOpen) AS ?open)
   (COUNT(DISTINCT ?isDone) AS ?done) (COUNT(DISTINCT ?isStopped) AS ?stopped)
-  (SAMPLE(?oneBecause) AS ?because) (SAMPLE(?oneUntil) AS ?until) (SAMPLE(?isAlone) AS ?alone) (SAMPLE(?count) AS ?taken)
+  (SAMPLE(?oneBecause) AS ?because) (SAMPLE(?oneUntil) AS ?until) (SAMPLE(?isAlone) AS ?alone) (SAMPLE(?count) AS ?taken) (SAMPLE(?most) AS ?places)
 WHERE {
   ?plan a plan:DeliveryPlan ;
     plan:state plan:live ;
@@ -17,6 +17,7 @@ WHERE {
       FILTER NOT EXISTS { ?one plan:hasExtraPlace ?its }
     }
   }
+  BIND(3 AS ?most)
   BIND(NOT EXISTS { ?run plan:readsRepository ?read , ?another . FILTER(?read != ?another) } AS ?isAlone)
   OPTIONAL { ?plan plan:hasExtraPlace ?extra . ?extra plan:noOtherCanStop ?oneBecause ; plan:extraUntil ?oneUntil }
   OPTIONAL { ?isOpen a plan:WorkPlan ; plan:serves/plan:toPlan ?plan ; plan:state ?toDo . FILTER(?toDo IN (plan:open, plan:reopened)) }

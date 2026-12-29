@@ -49,6 +49,8 @@ export interface LaidCase {
   readonly repositories: readonly string[];
   /** Each repository with a request among the records. */
   readonly registers: readonly string[];
+  /** Each repository that stands at main itself. */
+  readonly atMain: readonly string[];
   readonly lists: RepositoryLists;
   readonly places: PlaceFinder;
   readonly ontology: OntologyFiles;
@@ -61,6 +63,7 @@ interface Laying extends RunOfCase {
   readonly records: Map<string, string>;
   /** The folder in which the plans of a repository lie, where that is not its top. */
   readonly folders: Map<string, string>;
+  readonly atMain: Set<string>;
   main: readonly PlanText[];
   listsOnMain: RepositoryLists['onMain'];
   ontology: OntologyFiles;
@@ -155,6 +158,10 @@ function makeWhole(laying: Laying, change: Change): Result<undefined, string> {
     laying.folders.set(change.plansOf, change.lieIn);
     return ok(undefined);
   }
+  if ('standsAtMain' in change) {
+    laying.atMain.add(change.standsAtMain);
+    return ok(undefined);
+  }
   aboutRun(laying, change);
   return ok(undefined);
 }
@@ -171,6 +178,7 @@ function layingOver({ plans, records, ontology, facts }: Ground, ended: number):
     kept: new Set(),
     lists: new Map(),
     folders: new Map(),
+    atMain: new Set(),
     main: [],
     listsOnMain: NO_LISTS.onMain,
     ontology,
@@ -226,6 +234,7 @@ export async function layCase(
     records: [...records].map(([file, text]) => ({ ...toPlanText(file, text), isRecord: true })),
     repositories: [...repositories],
     registers: registersIn(records),
+    atMain: [...laying.atMain],
     lists: { today: listsOf(laying), onMain: laying.listsOnMain },
     places: {
       repositories: [...repositories].filter((repository) => !unread.has(repository)),

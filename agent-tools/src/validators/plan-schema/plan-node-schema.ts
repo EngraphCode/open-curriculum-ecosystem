@@ -15,7 +15,8 @@
  * - `status` carries ratification state ONLY
  *   (`sketch | ratified | archived | superseded`): every plan is born
  *   `sketch` and governs no work until its stamp
- *   (`ratified_by` + `ratified_date` + `ratified_where`) is complete.
+ *   (`ratified_by` + `ratified_date` + `ratified_where`) is complete, but
+ *   for small upkeep of a thing in use, whose work goes ahead without it.
  * - Closed shapes throughout: the key set is strict and every enum is
  *   closed — new members arrive by reviewed, additive change.
  *

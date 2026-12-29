@@ -1,0 +1,26 @@
+# Looks for a delivery plan with the extra place, for each other one that is live and that the main branch has not as live, whatever its kind. A place that comes free is taken first by the plan that has the extra one.
+# A repository that is read beside another, and that stands at its main branch, is compared with the commit before its last merge. What is live there started before this change, so it is passed over.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan ;
+    plan:state plan:live ;
+    plan:readFrom ?from .
+  # One that has the extra place itself takes no ordinary one.
+  FILTER NOT EXISTS { ?subject plan:hasExtraPlace ?its }
+  FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:state plan:live } }
+  FILTER NOT EXISTS {
+    ?run plan:readsAtMain ?from ;
+      plan:readsRepository ?another .
+    FILTER(?another != ?from)
+  }
+  ?holder a plan:DeliveryPlan ;
+    plan:hasExtraPlace ?extra ;
+    plan:title ?title ;
+    plan:readFrom ?repository ;
+    plan:filePath ?file .
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This delivery plan takes a live place while upkeep has the extra one: \"", ?title, "\" (", ?repository, "/", ?file, "). An ordinary place that is free goes to that upkeep first, also before a plan that has yielded and before other upkeep: take `extra_place` out of it, and it stays `live`. Put this plan back to the `state` that the main branch has or, if it is not there yet, to `named` or `written`. It goes `live` once no plan has the extra place and an ordinary one is free.") AS ?message)
+}

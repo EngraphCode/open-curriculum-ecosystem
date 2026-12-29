@@ -56,7 +56,7 @@ plan or its strategic plan has `agreed`. The `*.plan.md` nodes under `plans/` �
 `runbooks/` — are governed by
 [`plans/plan-node-schema.md`](plans/plan-node-schema.md). Every such node is
 born `status: sketch` and governs no work until it carries an owner
-ratification stamp. The pre-schema plans are conserved as records, each with
+ratification stamp, but for [small upkeep](skills/planning/plan/references/upkeep.md#in-an-older-node). The pre-schema plans are conserved as records, each with
 its disposition, where §This host says.
 
 ### Knowledge: field notes → pending-graduations → permanent homes

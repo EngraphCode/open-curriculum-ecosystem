@@ -78,6 +78,10 @@ async function withMain(
 const leftOutOf = ({ repository, lists: { lists } }: Read): readonly string[] =>
   lists.left_to_another_check.map(({ folder }) => `${repository}/${folder}`);
 
+/** The repositories that stand at main itself. */
+const atMainIn = (all: readonly Read[]): readonly string[] =>
+  all.flatMap(({ repository, main: { isMainItself } }) => (isMainItself ? [repository] : []));
+
 /** Read all that is asked for. Nothing is judged while any of it is missing. */
 export async function gather(
   asked: Pick<Asked, 'files' | 'records'> & { readonly roots: readonly Root[] },
@@ -116,6 +120,7 @@ export async function gather(
       registers: all.flatMap(({ repository, lists: { lists } }) =>
         lists.register_of_requests === undefined ? [] : [repository],
       ),
+      atMain: atMainIn(all),
       main: onMain.value,
     },
     places: placesIn(checkouts, fileSystem),

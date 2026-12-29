@@ -148,12 +148,13 @@ describe('a case', () => {
     expect(records).toStrictEqual([]);
   });
 
-  it('says what is there, what is read, and which id a file had', async () => {
-    const { plans, places, repositories } = await lay(
+  it('says what is there, what is read, what stands at main, and which id a file had', async () => {
+    const { atMain, plans, places, repositories } = await lay(
       { place: 'alpha/new.ts' },
       { noPlace: 'alpha/src/' },
       { repository: 'beta' },
       { unread: 'alpha' },
+      { standsAtMain: 'beta' },
       { before: A, id: '{a}' },
     );
 
@@ -163,6 +164,7 @@ describe('a case', () => {
     ]);
     expect(repositories).toStrictEqual(['alpha', 'beta']);
     expect(places.repositories).toStrictEqual(['beta']);
+    expect(atMain).toStrictEqual(['beta']);
     expect(plans[0]?.idBefore).toBe('the-id');
   });
 

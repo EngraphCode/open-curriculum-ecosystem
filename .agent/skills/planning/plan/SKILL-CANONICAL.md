@@ -20,7 +20,7 @@ The plan is committed where it belongs, its check finds no error in it, and the 
 These hold while the work runs. "The owner" is the human engineer whom the work is for.
 
 - **Work under a plan in `tiers/` starts only when its delivery plan or its strategic plan has `agreed`.** An agreed vision or initiative is not enough. A new delivery plan also waits until the owner has [signed its list of objectives](references/running-a-plan.md#the-owners-own-words). Upkeep: see [when it needs a yes](references/upkeep.md#when-it-needs-a-yes).
-- **An older node, which is a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, or has ratified the strategic node that names it and leaves its writing to the Implementer, where that node or the design it serves fixes the mechanism.
+- **An older node, which is a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, [with two exceptions](references/older-plans.md#have-it-ratified), of which small upkeep is one.
 - **Only the owner loosens, drops or leaves unmet what the owner agreed,** and only the owner ends an initiative. Any other criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate, and the owner is told.
 - **Whoever takes up a work plan puts its checks in place first:** each `test`, `lint` and `tool` of its criteria, in the file that it `runs`.
 - **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met. Nor is the plan `done` before somebody who did not make it has [held it against the owner's own words](references/running-a-plan.md#the-owners-own-words).

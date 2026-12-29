@@ -122,14 +122,16 @@ describe('the graph', () => {
     expect(graph).toContain(`${PLAN_BASE}${WORK_PLAN} ${PLAN}filePath ${path}`);
   });
 
-  it('names each repository that was read, and each whose files are looked in', async () => {
-    const graph = await graphOf(SAMPLES, { ...NO_PLACES, repositories: ['alpha'] });
+  it('names each repository that was read, each that stands at main, and each whose files are looked in', async () => {
+    const set = { ...SAMPLES, atMain: ['empty'] };
+    const graph = await graphOf(set, { ...NO_PLACES, repositories: ['alpha'] });
 
     expect(
       graph.filter((statement) => statement.startsWith(`${PLANNING} ${PLAN}reads`)),
     ).toStrictEqual([
       `${PLANNING} ${PLAN}readsRepository alpha`,
       `${PLANNING} ${PLAN}readsRepository empty`,
+      `${PLANNING} ${PLAN}readsAtMain empty`,
       `${PLANNING} ${PLAN}readsFilesOf alpha`,
     ]);
   });

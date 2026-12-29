@@ -376,6 +376,61 @@
         "from": "title: Mend the second tool\n",
         "to": "title: Mend the second tool\nextra_place:\n  - id: {new8}\n    because: The other three are each half way through moving the tools, and none can stop there safely.\n    until: The lock of the shed closes again.\n"
       }
+    ],
+    "the first repair has the extra place": [
+      {
+        "in": "example/delivery-plans/mend-1.md",
+        "from": "title: Mend the first tool\n",
+        "to": "title: Mend the first tool\nextra_place:\n  - id: {new7}\n    because: The other three are each half way through moving the tools, and none can stop there safely.\n    until: The lock of the shed closes again.\n"
+      }
+    ],
+    "the first repair takes an ordinary place": [
+      {
+        "in": "example/delivery-plans/mend-1.md",
+        "from": "extra_place:\n  - id: {new7}\n    because: The other three are each half way through moving the tools, and none can stop there safely.\n    until: The lock of the shed closes again.\n",
+        "to": ""
+      }
+    ],
+    "the shelf has the extra place": [
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "title: The shelf and its list\n",
+        "to": "title: The shelf and its list\nextra_place:\n  - id: {new7}\n    because: The other three are each half way through moving the tools, and none can stop there safely.\n    until: The lock of the shed closes again.\n"
+      }
+    ],
+    "the shelf and its jobs are maintenance": [
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "kind: new work\n",
+        "to": "kind: maintenance\n"
+      },
+      {
+        "in": "example/work-plans/label.md",
+        "from": "kind: new work\n",
+        "to": "kind: maintenance\n"
+      },
+      {
+        "in": "example/work-plans/list.md",
+        "from": "kind: new work\n",
+        "to": "kind: maintenance\n"
+      },
+      {
+        "in": "example/work-plans/sign.md",
+        "from": "kind: new work\n",
+        "to": "kind: maintenance\n"
+      }
+    ],
+    "the shelf is written, and has not started": [
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "state: live\n",
+        "to": "state: written\n"
+      },
+      {
+        "in": "example/work-plans/label.md",
+        "from": "state: done",
+        "to": "state: open"
+      }
     ]
   },
   "cases": [
@@ -3080,6 +3135,37 @@
           {
             "do": "what is live is on main, and the first repair gets the extra place"
           }
+        ],
+        [
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the first repair is live"
+          },
+          {
+            "do": "the second repair is live"
+          },
+          {
+            "do": "what is live is on main, and the first repair gets the extra place"
+          },
+          {
+            "do": "the second repair has the extra place"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the garden tools have yielded"
+          },
+          {
+            "in": "example/delivery-plans/mend-2.md",
+            "from": "title: Mend the second tool\nextra_place:\n  - id: {new8}\n    because: The other three are each half way through moving the tools, and none can stop there safely.\n    until: The lock of the shed closes again.\n",
+            "to": "title: Mend the second tool\n"
+          }
         ]
       ]
     },
@@ -3138,7 +3224,7 @@
       ]
     },
     {
-      "rule": "new-work-while-extra-place",
+      "rule": "place-taken-while-extra-place",
       "refused": [
         {
           "at": [
@@ -3200,6 +3286,181 @@
               "do": "the same strategic plan has more new work that is live"
             }
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/upkeep.md"
+          ],
+          "changes": [
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "what is live is on main, and the first repair gets the extra place"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the shelf is done"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "do": "the same strategic plan has maintenance that is live"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/garden.md"
+          ],
+          "changes": [
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the second repair is live"
+            },
+            {
+              "do": "the garden tools have yielded"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "what is live is on main, and the first repair gets the extra place"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the shelf is done"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "in": "example/delivery-plans/garden.md",
+              "from": "state: yielded\n",
+              "to": "state: live\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "the shelf carries no agreement of its own"
+            },
+            {
+              "do": "the shelf is written, and has not started"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "what is live is on main, and the first repair gets the extra place"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: written\n",
+              "to": "state: live\n"
+            },
+            {
+              "do": "the shelf and its jobs are maintenance"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/garden.md"
+          ],
+          "changes": [
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "in": "example/delivery-plans/garden.md",
+              "from": "state: live\n",
+              "to": "state: written\n"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "what is live is on main, and the first repair gets the extra place"
+            },
+            {
+              "in": "example/delivery-plans/garden.md",
+              "from": "state: written\n",
+              "to": "state: live\n"
+            },
+            {
+              "standsAtMain": "example"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/garden.md"
+          ],
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "in": "example/delivery-plans/garden.md",
+              "from": "state: live\n",
+              "to": "state: written\n"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "what is live is on main, and the first repair gets the extra place"
+            },
+            {
+              "in": "example/delivery-plans/garden.md",
+              "from": "state: written\n",
+              "to": "state: live\n"
+            },
+            {
+              "standsAtMain": "another"
+            }
+          ]
         }
       ],
       "twins": [
@@ -3215,33 +3476,6 @@
           },
           {
             "do": "what is live is on main, and the first repair gets the extra place"
-          }
-        ],
-        [
-          {
-            "do": "the garden tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the kitchen tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the first repair is live"
-          },
-          {
-            "do": "what is live is on main, and the first repair gets the extra place"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the shelf is done"
-          },
-          {
-            "keep": "agreement",
-            "of": "example/delivery-plans/shelf.md"
-          },
-          {
-            "do": "the same strategic plan has maintenance that is live"
           }
         ],
         [
@@ -3274,9 +3508,117 @@
             "of": "example/delivery-plans/shelf.md"
           },
           {
+            "do": "the first repair takes an ordinary place"
+          }
+        ],
+        [
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the first repair is live"
+          },
+          {
+            "do": "the first repair has the extra place"
+          }
+        ],
+        [
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
             "in": "example/delivery-plans/garden.md",
-            "from": "state: yielded\n",
+            "from": "state: live\n",
+            "to": "state: written\n"
+          },
+          {
+            "do": "the first repair is live"
+          },
+          {
+            "do": "what is live is on main, and the first repair gets the extra place"
+          },
+          {
+            "in": "example/delivery-plans/garden.md",
+            "from": "state: written\n",
             "to": "state: live\n"
+          },
+          {
+            "standsAtMain": "example"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "extra-place-for-new-work",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "the shelf has the extra place"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "the shelf carries no agreement of its own"
+            },
+            {
+              "do": "the shelf is written, and has not started"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: written\n",
+              "to": "state: live\n"
+            },
+            {
+              "do": "the shelf and its jobs are maintenance"
+            },
+            {
+              "do": "the shelf has the extra place"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the shelf and its jobs are maintenance"
+          },
+          {
+            "do": "the shelf has the extra place"
+          }
+        ],
+        [
+          {
+            "do": "the shelf and its jobs are maintenance"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the shelf has the extra place"
           }
         ]
       ]

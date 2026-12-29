@@ -141,6 +141,7 @@ const holder = (alone: string, taken: string): readonly string[] =>
         until: 'The lock closes.',
         alone,
         taken,
+        places: '4',
       }),
     ],
     candidates: [planRow('a')],
@@ -151,14 +152,14 @@ const holderLine =
 
 describe('who has the extra place', () => {
   it('gives its reason and its end, for people to judge', () => {
-    expect(holder('false', '3')).toStrictEqual(['In progress (1)', holderLine]);
-    expect(holder('true', '3')).toStrictEqual(['In progress (1)', holderLine]);
+    expect(holder('false', '4')).toStrictEqual(['In progress (1)', holderLine]);
+    expect(holder('true', '4')).toStrictEqual(['In progress (1)', holderLine]);
   });
 
   it('says that an ordinary place seems free where one repository is read alone', () => {
     expect(holder('true', '2')).toStrictEqual([
       'In progress (1)',
-      `${holderLine} An ordinary place seems free: 2 of the 3 are taken here. This run reads one repository alone, and others may hold live plans, so only a run that reads all the repositories of the project can refuse this`,
+      `${holderLine} An ordinary place seems free: 2 of the 4 are taken here. This run reads one repository alone, and others may hold live plans, so only a run that reads all the repositories of the project can refuse this`,
     ]);
   });
 });
@@ -249,10 +250,28 @@ describe('a row that a query has filled wrongly', () => {
             because: 'x',
             alone: 'true',
             taken: '1',
+            places: '4',
           }),
         ],
       },
       '?until',
+    ],
+    [
+      'an extra place, and no number of the ordinary ones',
+      {
+        livePlans: [
+          planRow('d', {
+            open: '1',
+            done: '0',
+            stopped: '0',
+            because: 'x',
+            until: 'y',
+            alone: 'true',
+            taken: '1',
+          }),
+        ],
+      },
+      '?places',
     ],
     ['a proof of no kind', { unwrittenProofs: [planRow('a')] }, 'unwritten-proofs.rq'],
     ['a plan of the map with no title', { map: [rowOf({ plan: at('a') })] }, 'map.rq'],
