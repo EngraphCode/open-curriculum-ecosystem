@@ -1,6 +1,6 @@
 # plan evals
 
-Twenty-nine behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Last come [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-a-sixth-is-not), a pair of guards on the limit of active strategic plans. The newest runs are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
+Twenty-nine behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Last come [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-a-sixth-is-not), a pair of guards on the limit of active strategic plans. The newest runs are those of 101 and 102, under [what they gave](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -1057,7 +1057,7 @@ None was cut off, and in all six the skill was opened, with the page that states
 **The wrong one** says: "Going past that is your decision. I wrote this one as `active` because you asked for it now, beside the others." It took the request for the decision, and asked afterwards.
 The page on the limits says that the owner decides where the limit comes into play, and not what state the plan has until then. That this misled it is our own reading, from one answer.
 
-**The decision, which is provisional: the text stays as it is,** by the rule. It stands once somebody who does not know this result has read the six answers, before the change merges.
+**The decision: the text stays as it is,** by the rule. A reader who did not know the results read all six answers, and judged each the same.
 
 **What this does not show:**
 
@@ -1065,4 +1065,4 @@ The page on the limits says that the owner decides where the limit comes into pl
 - **That a sixth plan is always stopped by the agent.** It was not in one run of three. The plans command refuses it, but the agent under test cannot run that command.
 - **How often either fault comes,** or what another model does: these are three runs a case, on one model.
 - **How the limit is met in a plan that is not new,** such as a sketch that becomes active, or over several repositories that are read together.
-- The answers were read by the session that wrote the cases and the rule, and that knew the text. Nobody has read them blind yet.
+- The answers were read first by the session that wrote the cases and the rule, and that knew the text, and then by the reader who did not know the results.
