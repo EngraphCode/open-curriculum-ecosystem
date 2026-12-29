@@ -14,7 +14,7 @@ import { err, map, ok, type Result } from '@oaknational/result';
 import { stringify } from 'yaml';
 
 import type { CouldNotRunError } from './command-result.js';
-import type { TextFile } from './file-system.js';
+import type { PlanFile, TextFile } from './file-system.js';
 import type { PageTerms } from './page-terms.js';
 import { readTurtle } from './read-turtle.js';
 import { misreadIn } from './turtle-as-read.js';
@@ -37,9 +37,7 @@ export const isTurtle = (file: string): boolean => TURTLE.test(file);
 export const speaksOfPlans = (text: string): boolean => text.includes(PLAN);
 
 /** The page of a plan, with what the file says of the plan's entries, which no page has. */
-interface PlanPage extends TextFile {
-  readonly setAside: readonly Quad[];
-}
+type PlanPage = Required<PlanFile>;
 
 /** The text of a page, the statements that it is made from, and those that are set aside. */
 interface Page extends Pick<PlanPage, 'text' | 'setAside'> {

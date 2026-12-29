@@ -38,7 +38,7 @@ export async function findEveryPlan(
     }
     const inFolder = read.value.plans
       .filter(({ repository }) => repository === root.repository)
-      .map(({ path, text }) => ({ path: posix.join(checkout.value.plansFolder, path), text }));
+      .map((plan) => ({ ...plan, path: posix.join(checkout.value.plansFolder, plan.path) }));
     const found = await readCheckout(root, checkout.value, inFolder, sources);
     if (!found.ok) {
       return found;

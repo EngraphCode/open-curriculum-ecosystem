@@ -11,10 +11,12 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
 import type { CouldNotRunError } from './command-result.js';
+import type { PlanWithEntries } from './entry-facts.js';
 import {
   LEFT_BY_MACOS,
   readFolder,
   readTree,
+  type PlanFile,
   type PlanFileSystem,
   type ReadError,
   type TextFile,
@@ -37,8 +39,12 @@ export interface Checkout {
 export const planIn = (
   repository: string,
   { plansFolder }: Checkout,
-  { path, text }: TextFile,
-): PlanText => ({ repository, path, pathInGraph: posix.relative(plansFolder, path), text });
+  file: PlanFile,
+): PlanWithEntries => ({
+  ...file,
+  repository,
+  pathInGraph: posix.relative(plansFolder, file.path),
+});
 
 /** A repository's name, and the folder that holds its plans. */
 export interface Root {
@@ -51,7 +57,7 @@ export interface Root {
 /** Plans and decision records, and the name of every repository read, one that holds no plan among them. */
 export interface PlanSet {
   readonly repositories: readonly string[];
-  readonly plans: readonly PlanText[];
+  readonly plans: readonly PlanWithEntries[];
   readonly records: readonly PlanText[];
   /** The repositories whose register of requests was read. None where nothing is said of it. */
   readonly registers?: readonly string[];
@@ -113,8 +119,8 @@ async function asPages(
   folder: string,
   files: readonly TextFile[],
   terms: PageTerms,
-): Promise<Result<readonly TextFile[], CouldNotRunError>> {
-  const pages: TextFile[] = [];
+): Promise<Result<readonly PlanFile[], CouldNotRunError>> {
+  const pages: PlanFile[] = [];
   for (const file of files) {
     const place = path.join(folder, file.path);
     const page = isTurtle(file.path) ? await pageAsRead(file, terms, place) : ok(file);
@@ -136,7 +142,7 @@ async function readRoot(
   { repository, folder, inCheckout }: Root,
   fileSystem: PlanFileSystem,
   terms: PageTerms,
-): Promise<Result<readonly PlanText[], CouldNotRunError>> {
+): Promise<Result<readonly PlanWithEntries[], CouldNotRunError>> {
   const there = await readFolder(fileSystem, folder);
   if (!there.ok && there.error.name === 'missing-file' && inCheckout !== undefined) {
     return ok([]);
@@ -169,7 +175,7 @@ export async function readRoots(
   if (!names.ok) {
     return names;
   }
-  const plans: PlanText[] = [];
+  const plans: PlanWithEntries[] = [];
   for (const root of roots) {
     const read = await readRoot(root, fileSystem, terms);
     if (!read.ok) {

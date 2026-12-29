@@ -13,7 +13,7 @@ import { isAlias, isMap, isScalar, isSeq, parseAllDocuments } from 'yaml';
 
 import type { GitRunner } from '../coordination/git.js';
 import type { CouldNotRunError } from './command-result.js';
-import { readOne, type PlanFileSystem, type TextFile } from './file-system.js';
+import { readOne, type PlanFile, type PlanFileSystem, type TextFile } from './file-system.js';
 import type { PageTerms } from './page-terms.js';
 import type { PlanWords } from './plan-words.js';
 import { isTurtle, pageAsRead, speaksOfPlans, typesFromTurtle } from './turtle-page.js';
@@ -170,9 +170,9 @@ export function filesOf(
  * apart where git gives it with them joined, and the file would then be read twice, as its own copy.
  */
 export function asGitSpells(
-  read: readonly TextFile[],
+  read: readonly PlanFile[],
   files: readonly string[],
-): readonly TextFile[] {
+): readonly PlanFile[] {
   const inGit = new Set(files);
   const spelled = new Map(files.map((file) => [file.normalize('NFC'), file]));
   return read.map((file) =>
@@ -194,7 +194,7 @@ async function asPage(
   checkout: string,
   file: TextFile,
   { terms, isOut }: ReadingTurtle,
-): Promise<Result<TextFile | undefined, CouldNotRunError>> {
+): Promise<Result<PlanFile | undefined, CouldNotRunError>> {
   if (!isTurtle(file.path)) {
     return ok(file);
   }
@@ -215,8 +215,8 @@ export async function readTexts(
   files: readonly string[],
   fileSystem: PlanFileSystem,
   turtle: ReadingTurtle,
-): Promise<Result<readonly TextFile[], CouldNotRunError>> {
-  const texts: TextFile[] = [];
+): Promise<Result<readonly PlanFile[], CouldNotRunError>> {
+  const texts: PlanFile[] = [];
   for (const file of files.filter((one) => isMarkdown(one) || isTurtle(one))) {
     const read = await readOne(fileSystem, checkout, file);
     if (!read.ok && read.error.name === 'missing-file') {

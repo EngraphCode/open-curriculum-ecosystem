@@ -9,7 +9,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { GitRunner } from '../coordination/git.js';
 import type { CouldNotRunError } from './command-result.js';
-import type { PlanFileSystem, TextFile } from './file-system.js';
+import type { PlanFile, PlanFileSystem, TextFile } from './file-system.js';
 import {
   asGitSpells,
   filesOf,
@@ -65,7 +65,7 @@ function whyEmpty(folder: string, files: readonly string[]): string {
 /** What the files of a checkout are. */
 interface Survey {
   /** Every plan that is to be read and lies outside the folder of plans, or in a README there, by its path from the top. */
-  readonly elsewhere: readonly TextFile[];
+  readonly elsewhere: readonly PlanFile[];
   /** How many plans lie in each folder that is not read, by the folder. */
   readonly passedOver: ReadonlyMap<string, number>;
   /** Each file that is taken for a plan and has no type of one, in words. */
@@ -76,8 +76,8 @@ interface Survey {
 
 /** The same, with every file that it was made from. */
 interface Surveyed extends Survey {
-  readonly inFolder: readonly TextFile[];
-  readonly texts: readonly TextFile[];
+  readonly inFolder: readonly PlanFile[];
+  readonly texts: readonly PlanFile[];
 }
 
 const inQuotes = (types: readonly string[]): string => `"${types.join('", "')}"`;
@@ -93,8 +93,8 @@ const lateInWords = (file: string, { line, types }: Late): string =>
 
 /** The files of a checkout: those that were read from its folder of plans, and all others. */
 interface Files {
-  readonly inFolder: readonly TextFile[];
-  readonly others: readonly TextFile[];
+  readonly inFolder: readonly PlanFile[];
+  readonly others: readonly PlanFile[];
 }
 
 /** What a file that is read is refused for, in words, or whether it is a plan. */
@@ -122,7 +122,7 @@ function survey(
 ): Survey {
   const passedOver = new Map<string, number>();
   const isRead = new Set(inFolder);
-  const judged: (readonly [TextFile, Judged])[] = [];
+  const judged: (readonly [PlanFile, Judged])[] = [];
   for (const file of [...inFolder, ...others]) {
     const isHere = file.path.startsWith(plansFolder);
     const told = isHere
@@ -167,16 +167,16 @@ const lateFrontMatter = (repository: string, late: readonly string[]): CouldNotR
 export interface FromCheckout {
   readonly lists: Omit<ReadLists, 'onMain' | 'leftOnMain'>;
   /** Every plan, those of the folder of plans first. */
-  readonly plans: readonly TextFile[];
+  readonly plans: readonly PlanFile[];
   /** Every Markdown file, a plan or not, and the page of every plan that is Turtle. */
-  readonly texts: readonly TextFile[];
+  readonly texts: readonly PlanFile[];
 }
 
 /** Survey the files of a checkout, and refuse those of which it cannot be told whether they are plans. */
 async function surveyOf(
   { repository, lists }: Pick<ReadLists, 'repository' | 'lists'>,
   { top, plansFolder }: Checkout,
-  inFolder: readonly TextFile[],
+  inFolder: readonly PlanFile[],
   { fileSystem, runGit, words }: Sources,
 ): Promise<Result<Surveyed, CouldNotRunError>> {
   const files = filesOf(top, runGit);
@@ -225,7 +225,7 @@ async function surveyOf(
 export async function readCheckout(
   { repository }: Root,
   checkout: Checkout,
-  inFolder: readonly TextFile[],
+  inFolder: readonly PlanFile[],
   sources: Sources,
 ): Promise<Result<FromCheckout, CouldNotRunError>> {
   const whose = { repository, checkout: checkout.top, plansFolder: checkout.plansFolder };
