@@ -113,15 +113,9 @@ function foundIn(quads: readonly Quad[]): Found {
     ),
   );
   const others = quads.filter(({ subject }) => !gains.has(subject.value));
-  // One statement that is made twice is one.
-  const held = new Map(
-    others
-      .filter(({ predicate }) => predicate.value === HAS_GAIN)
-      .map((one) => [JSON.stringify([one.subject.value, one.object.value]), one]),
-  );
   return {
     gains,
-    held: [...held.values()],
+    held: others.filter(({ predicate }) => predicate.value === HAS_GAIN),
     others: others.filter(({ predicate }) => predicate.value !== HAS_GAIN),
   };
 }

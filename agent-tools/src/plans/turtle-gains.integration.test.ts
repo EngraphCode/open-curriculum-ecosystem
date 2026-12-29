@@ -1,7 +1,7 @@
 /** Proves that a plan whose gains are data is read as the same plan with a block: its page, its marks, its answers and its stamp. */
 
 import { loadFrontMatter } from '@oaknational/graph-ingest/front-matter';
-import { unwrap } from '@oaknational/result';
+import { unwrap, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { buildGraph, readOntology } from './build-graph.js';
@@ -13,6 +13,7 @@ import { stampTurtle } from './stamp-turtle.js';
 import { gitOver } from './test-helpers/git.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
 import {
+  CRITERION,
   DELIVERY_PLAN,
   deliveryPlanText,
   NO_PLACES,
@@ -227,6 +228,10 @@ describe.each(FORMS)('a plan whose gains are data, with their texts %s,', (_form
   });
 });
 
+/** The plan with its first gain at the address that the program makes for the first of the plan with this id. */
+const withFirstAt = (id: string): string =>
+  GAINS.replaceAll(/:g1(?= )/gu, `<${PLAN_BASE}${id}/gain/1>`);
+
 describe('a plan whose gains are data', () => {
   it('has the address of a gain that an entry of it names', async () => {
     expect(await gainsInGraph(IN_ENTRIES)).toContain('w1 entryOf g1');
@@ -269,9 +274,53 @@ describe('a plan whose gains are data', () => {
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain('duplicate-id: The id g1 is taken by');
   });
+
+  describe('beside a plan with a block, whose gains have addresses that are made', () => {
+    const others = {
+      [`${PLANS}/other-plan.ttl`]: planWith(
+        `:${OTHER_PLAN} p:whoGains "- **A**\\n  - **Value:** See." .`,
+        OTHER_PLAN,
+      ),
+    };
+
+    it('is refused where one of its gains has such an address, and so is the other', async () => {
+      const { exitCode, output } = await answers(withFirstAt(OTHER_PLAN), others);
+      const told = output.join('\n');
+      const taken = `duplicate-id: The id ${OTHER_PLAN}/gain/1 is taken by alpha/.agent/plans/tiers`;
+
+      expect(exitCode).toBe(1);
+      expect(told).toContain(`work-plan.ttl: ${taken}/other-plan.ttl as well.`);
+      expect(told).toContain(`other-plan.ttl: ${taken}/work-plan.ttl as well.`);
+    });
+
+    it('may have its own gains at addresses of that form', async () => {
+      expect(await answers(withFirstAt(WORK_PLAN), others)).toMatchObject({
+        exitCode: 0,
+        errors: [],
+      });
+    });
+  });
+
+  it('is refused by the rule where a gain has the address of its criterion, which loses its text', async () => {
+    const { exitCode, output } = await answers(
+      `${GAINS} :${WORK_PLAN} p:hasCriterion :g1 . :g1 p:text "The terms load" .`.replaceAll(
+        ':g1 ',
+        `:${CRITERION} `,
+      ),
+    );
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain(`at ${CRITERION}: gain-no-other: it has another field`);
+  });
 });
 
 describe('a plan whose gains are data on main', () => {
+  const onMain = {
+    '.agent/plans/repositories.json': LISTS,
+    '.agent/plans/tiers/delivery-plan.md': deliveryPlanText,
+    '.agent/plans/tiers/work-plan.ttl': GAINS,
+  };
+
   const RULE = {
     [`/repo/${ONTOLOGY}/queries/rules/gain-changed.rq`]: `PREFIX plan: <${PLAN}>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
@@ -284,12 +333,28 @@ WHERE {
 `,
   };
 
-  it('has each gain there under its own address, wherever it stood in the order', async () => {
-    const onMain = {
-      '.agent/plans/repositories.json': LISTS,
-      '.agent/plans/tiers/delivery-plan.md': deliveryPlanText,
-      '.agent/plans/tiers/work-plan.ttl': GAINS,
+  it('has the marks of today, until one letter of a gain is another', async () => {
+    const rule = {
+      [`/repo/${ONTOLOGY}/queries/rules/mark-changed.rq`]: `PREFIX plan: <${PLAN}>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?subject (sh:Violation AS ?severity) ("its mark was another" AS ?message)
+WHERE {
+  ?mark plan:markOf ?subject ; plan:textMark ?now .
+  GRAPH plan:onMain { ?mark plan:textMark ?was }
+  FILTER(?was != ?now)
+}
+`,
     };
+
+    expect(await answers(GAINS, rule, onMain)).toMatchObject({ exitCode: 0, errors: [] });
+
+    const { exitCode, output } = await answers(GAINS.replace('Go on.', 'Go in.'), rule, onMain);
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain('mark-changed: its mark was another');
+  });
+
+  it('has each gain there under its own address, wherever it stood in the order', async () => {
     const turned = GAINS.replace('p:place 1', 'p:place 0')
       .replace('p:place 2', 'p:place 1')
       .replace('p:place 0', 'p:place 2');
@@ -341,5 +406,17 @@ describe('the stamp of a plan whose gains are data', () => {
 
     expect(second).not.toBe(changed);
     expect(second.replace(VERSION, '')).toBe(changed.replace(VERSION, ''));
+  });
+
+  it('names what is wrong where the level of the plan is not known, and a field is not', async () => {
+    const text = GAINS.replace('a p:WorkPlan ;', 'a p:WorkPlam ; p:colour "red" ;');
+    const mint = { now: Date.parse(NOW), digits: (count: number) => '0'.repeat(count) };
+    const result = await stampTurtle({ repository: 'alpha', ...fileOf(text) }, mint, versioned);
+
+    expect(
+      unwrapErr(result)
+        .map(({ message }) => message)
+        .join('\n'),
+    ).toContain('colour is not a field here');
   });
 });

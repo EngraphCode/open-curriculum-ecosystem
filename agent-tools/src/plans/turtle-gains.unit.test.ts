@@ -61,15 +61,18 @@ ${gain('a', 'p:place 1')}
   it('may have their texts in entries', () => {
     const { quads, setAside, faults } = whole(`
 ${WITH_ONE}
-:a a p:Gain ; p:who "A" ; p:value "See." ; p:notYet "New." ; p:place 1 .
+:a a p:Gain ; p:value "See." ; p:notYet "New." ; p:place 1 .
+:w0 a p:Entry ; p:entryOf :a ; p:ofField p:who ; p:place 1 ; p:text "A member" .
 :w1 a p:Entry ; p:entryOf :a ; p:ofField p:when ; p:place 1 ; p:text "It rains," .
 :w2 a p:Entry ; p:entryOf :a ; p:ofField p:when ; p:place 2 ; p:layoutBefore " " ; p:text "and it is late." .
 `);
 
     expect(faults).toStrictEqual([]);
-    expect(quads.at(-1)?.object.value).toContain('\n  - **When:** It rains, and it is late.\n');
+    expect(quads.at(-1)?.object.value).toContain(
+      '- **A member**\n  - **When:** It rains, and it is late.\n',
+    );
     expect(new Set(setAside.map(({ subject }) => subject.value))).toStrictEqual(
-      new Set([`${PLAN_BASE}w1`, `${PLAN_BASE}w2`]),
+      new Set(['w0', 'w1', 'w2'].map((name) => PLAN_BASE + name)),
     );
   });
 

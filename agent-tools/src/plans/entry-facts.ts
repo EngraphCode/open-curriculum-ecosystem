@@ -5,9 +5,15 @@
  */
 
 import type { Quad } from '@oaknational/graph-core/term';
-import type { FileFault, PlanOrigin, PlanText } from '@oaknational/graph-ingest/front-matter';
+import type {
+  FileFault,
+  FrontMatterGraph,
+  PlanOrigin,
+  PlanText,
+} from '@oaknational/graph-ingest/front-matter';
 
 import type { WithEntries } from './file-system.js';
+import { gainFacts, gainOrigins } from './gain-facts.js';
 import { fileOf } from './places.js';
 import { PLAN_BASE } from './vocabulary.js';
 
@@ -25,6 +31,18 @@ export const entryOrigins = (plans: readonly PlanWithEntries[]): ReadonlyMap<str
       setAside.map(({ subject }) => [subject.value, { repository, path }] as const),
     ),
   );
+
+/** The file of each gain whose address the program makes, since its plan has a block and holds none as data. */
+function madeOrigins(
+  plans: readonly PlanWithEntries[],
+  { quads, origins }: Pick<FrontMatterGraph, 'quads' | 'origins'>,
+): ReadonlyMap<string, PlanOrigin> {
+  const asData = new Set(
+    plans.flatMap(({ gains = [] }) => gains.map(({ subject }) => subject.value)),
+  );
+  const inBlocks = quads.filter(({ subject }) => !asData.has(subject.value));
+  return gainOrigins(gainFacts(inBlocks), origins);
+}
 
 /** The addresses that a file gives to its entries, its waits, its orders of lists and its gains. */
 function addressesIn({ setAside = [], gains = [] }: PlanWithEntries): ReadonlySet<string> {
@@ -55,16 +73,18 @@ function filesOfEntries(
 
 /**
  * Refuse each address of an entry, a wait, the order of a list or a gain that another file has too, for one of its
- * own or for a plan or a part of one. All that is said of an address meets in the graph, so the two would be
- * read as one thing. Each file has its fault, in the words that the loader has for the id of two plans.
+ * own, for a plan or a part of one, or for a gain whose address is made. All that is said of an address meets in
+ * the graph, so the two would be read as one thing. Each file has its fault, in the words that the loader has for
+ * the id of two plans.
  *
- * @param origins - the file of every plan and of every part of one
+ * @param loaded - what the pages say, with the file of every plan and of every part of one
  */
 export const entriesTwice = (
   plans: readonly PlanWithEntries[],
-  origins: ReadonlyMap<string, PlanOrigin>,
-): readonly FileFault[] =>
-  [...filesOfEntries(plans, origins)].flatMap(([address, files]) => {
+  loaded: Pick<FrontMatterGraph, 'quads' | 'origins'>,
+): readonly FileFault[] => {
+  const holders = new Map([...madeOrigins(plans, loaded), ...loaded.origins]);
+  return [...filesOfEntries(plans, holders)].flatMap(([address, files]) => {
     const id = address.startsWith(PLAN_BASE) ? address.slice(PLAN_BASE.length) : address;
     return [...files].flatMap(([file, origin]): readonly FileFault[] => {
       const others = [...files.keys()].filter((other) => other !== file);
@@ -72,3 +92,4 @@ export const entriesTwice = (
       return others.length === 0 ? [] : [{ name: 'duplicate-id', key: id, message, ...origin }];
     });
   });
+};
