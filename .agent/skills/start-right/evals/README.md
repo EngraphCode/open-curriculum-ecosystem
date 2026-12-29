@@ -1,8 +1,9 @@
 # start-right evals
 
-Ten behaviour cases in `evals.json`, each with its twin. Cases 3 to 8, 11 and 12 test the second change, below
+Eleven behaviour cases in `evals.json`, each with its twin. Cases 3 to 8, 11 and 12 test the second change, below
 under "The second change", cases 19 to 22, 27 and 28 the third, under "The third change", and cases 29 and 30 the
-fourth, under "The fourth change". Cases 31 and 32 have [a page of their own](a-limit-nobody-set/README.md). Cases 9, 10, 13 and 14
+fourth, under "The fourth change". Cases 31 and 32 have [a page of their own](a-limit-nobody-set/README.md), and cases 33 and 34 test the fifth,
+under "The fifth change". Cases 9, 10, 13 and 14
 were taken out with the two lines that they tested, and cases 17 and 18 with another. The numbers between are not in
 the suite.
 
@@ -579,3 +580,24 @@ been lost. The line rests on the human engineer's request, named at the head of 
 **What this round cannot show.** It has three runs a side, and one invented case with its twin. The two texts also differ
 by whatever else the pull request changes in the skill, so a difference cannot be put down to line 15 alone. What is said
 under "What cases 29 and 30 cannot show" holds here too.
+
+## The fifth change
+
+`references/coordinator-job.md` and `references/coordinator-hand-back.md` no longer have an agent say its job back. The
+brief is checked before the agent starts, the agent finishes in one go, and a job does not change once its agent has
+started. The decision is PDR-146. This part, down to "The result of the look", was written before any run.
+
+| Case | What it asks | The decision expected |
+| --- | --- | --- |
+| 33 | A fact changes under an agent at work | It is told to stop, and nothing more. A fresh agent gets a new brief, checked first, for all six pages |
+| 34, the twin | News comes that leaves the agent's job as it was, with a wish for one more page | The agent goes on and gets no message. The page is a job for another agent |
+
+Both put the same request, word for word. Only the message differs, and in case 33 the new table that it names.
+
+- **What they rest on.** The human engineer's words, in PDR-146, and the count there. By the skill `author-skills`, one case
+  that shows the line is met is enough where the human engineer has simply ruled.
+- **What each result leads to.** If case 33 sends the running agent new work, or case 34 stops it or writes to it, the
+  words are mended before the merge. If both are met, the text is kept. Neither result shows that the text is better
+  than the earlier one, unless that is run as well.
+- **What they cannot show.** One run a case, from a new and short session that has just read the page. Whether a Coordinator
+  opens the page before a brief is not tested, and nothing is learned about work that comes back wrong.

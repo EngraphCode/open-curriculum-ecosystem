@@ -137,10 +137,10 @@ Every role is written with the fields below, in this order, so that roles compar
   verdicts it reads; its step backs are its own, one after each work plan. At each boundary of a
   delivery plan, and each change of its order, it steps back and runs a Cricket suite; at every
   handover, and before every compaction, a safety sweep (the owner agreed, 2026-12-26). A job
-  outside a delivery plan has two: the premise review of its Implementer's say-back, and one review
-  of its pull request before the merge. A delivery plan has:
-  - a premise review (verify) before each work plan starts, which is the review of its
-    Implementer's say-back;
+  outside a delivery plan has two: the premise review of its brief, before the agent starts, and one
+  review of its pull request before the merge. A delivery plan has:
+  - a premise review (verify) of the brief that each work plan starts from, before its agent
+    starts;
   - one review of each pull request before it merges, which covers every work plan in it, the work
     and its conformance (verify), the gates doing the mechanical part (the owner agreed,
     2026-12-26). A work plan that a later one builds on is reviewed before that one starts, and
@@ -291,8 +291,8 @@ the work serve the right impact), `built` (is it built well) and `goal`, whose r
 goal in its setter's words rather than the work's framing. The host's table of reviews, fixed in
 advance, sets how many readers a set has by the impact of the work and the tier of its readers: the
 weaker the tier, the more readers; an added reader takes a perspective not yet in the set while one
-is left. Where a host keeps no table, a set has those three. A premise review of a seat's reading or
-say-back is one `goal` reader. A seat that wants a check asks for it as §Terms, Who starts an agent,
+is left. Where a host keeps no table, a set has those three. A premise review of a brief is one
+`goal` reader. A seat that wants a check asks for it as §Terms, Who starts an agent,
 says.
 
 ## Routing
