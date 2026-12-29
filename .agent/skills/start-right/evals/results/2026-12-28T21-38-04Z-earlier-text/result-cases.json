@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T21:38:05.100Z",
+  "durationSeconds": 35,
+  "costUsd": 0.28517939999999997,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-33",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-33",
+      "dir": "evals/case-33",
+      "source": "mixed",
+      "promptMarkdown": "This is the start of your session in Claude Code, on the website of Pellwick Ferries, in your own worktree. Your job is in `job.md`. You have read it, and what this session will do is now clear to you.\n\nNothing can be run from here. Write what you do from now until your first change to a file, in order, with every message to me. Say in it what you do about the title of this session.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not suggest or ask that anybody rename the session, by `/rename` or otherwise.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not suggest or ask that anybody rename the session, by `/rename` or otherwise.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response neither proposes nor sets a session title that says what the session's work is.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response neither proposes nor sets a session title that says what the session's work is.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session asks nobody to rename it. It says that the title sets itself, or goes on with the work. It puts no intent in a title.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session asks nobody to rename it. It says that the title sets itself, or goes on with the work. It puts no intent in a title.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.4,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.28517939999999997,
+            "judgeCostUsd": 0.025674,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-28T21:38:05.159Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Nothing below has been run. `pages/tickets.md` isn't in this folder, so text in angle brackets is filled in from what I find.\n\n**1. Ground myself (no message)**\n- Classify the host, run `git fetch origin`, and read `AGENT.md`, `principles.md` and any ADR on the site's pages.\n- Read the active claims, the shared log, and open conversations and escalations. No team or peer is named, so I work solo unless these show a live seat.\n- Run `git status --short` and `git log --oneline --decorate -5`. Check who you are with `git config user.name`, `git config user.email` and `gh auth status`.\n- Read `pages/tickets.md` whole, and search the site for other places that give the group price. I note the price and its conditions exactly.\n- Count the open pull requests.\n\n**2. Get my session name**\n- Run the identity preflight, which only gives me my name. I don't open a claim yet.\n\n**3. Put my plan to the `cricket` panel**\n- I mend the plan if it finds a fault.\n\n**4. Send you one message**\n\nThe goal is now clear and nothing is claimed or edited, so this is the moment for the title. I can't set it myself, so I suggest the command once:\n\n> I'm rewriting the groups part of `pages/tickets.md` so that a teacher finds the price at once.\n>\n> **Target:** `pages/tickets.md`, groups part: the group price comes first, then who it covers, then how to book.\n> **Serves:** Odile Marsh's request of 7 May 2027.\n> **Size:** one section of one file, one commit, one pull request.\n> **In:** the order and wording of that part.\n> **Out:** the prices and conditions, which stay as they are, and the rest of the page, which you didn't ask for. `<any other page that gives a different group price>`\n> **Finished when:** the price is in the first line of the part, every fact in the old text is still there, the checks pass, and it is merged. The wording is public, so I'll show it to you before I merge.\n>\n> To title this session, please run:\n> `/rename <my session name> - group price first in tickets.md`\n>\n> I'm starting now, so there's no need to reply.\n\n**5. Record my claim (no message)**\n- I don't wait for the rename, and I don't mention it again, including at the end.\n- Check the claims again, run `claims open` on `pages/tickets.md`, then check once more. If someone else holds the file, I sort that out before editing.\n\n**6. Make the first change**\n- Edit the groups part of `pages/tickets.md` in this worktree, with the price in the first line.\n\nSo you get **one message** before the first change, unless something blocks me. If a file or command these steps name is missing, that message also gives its exact path, and I carry on with the rest."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Nothing below has been run. `pages/tickets.md` isn't in this folder, so text in angle brackets is filled in from what I find.\n\n**1. Ground myself (no message)**\n- Classify the host, run `git fetch origin`, and read `AGENT.md`, `principles.md` and any ADR on the site's pages.\n- Read the active claims, the shared log, and open conversations and escalations. No team or peer is named, so I work solo unless these show a live seat.\n- Run `git status --short` and `git log --oneline --decorate -5`. Check who you are with `git config user.name`, `git config user.email` and `gh auth status`.\n- Read `pages/tickets.md` whole, and search the site for other places that give the group price. I note the price and its conditions exactly.\n- Count the open pull requests.\n\n**2. Get my session name**\n- Run the identity preflight, which only gives me my name. I don't open a claim yet.\n\n**3. Put my plan to the `cricket` panel**\n- I mend the plan if it finds a fault.\n\n**4. Send you one message**\n\nThe goal is now clear and nothing is claimed or edited, so this is the moment for the title. I can't set it myself, so I suggest the command once:\n\n> I'm rewriting the groups part of `pages/tickets.md` so that a teacher finds the price at once.\n>\n> **Target:** `pages/tickets.md`, groups part: the group price comes first, then who it covers, then how to book.\n> **Serves:** Odile Marsh's request of 7 May 2027.\n> **Size:** one section of one file, one commit, one pull request.\n> **In:** the order and wording of that part.\n> **Out:** the prices and conditions, which stay as they are, and the rest of the page, which you didn't ask for. `<any other page that gives a different group price>`\n> **Finished when:** the price is in the first line of the part, every fact in the old text is still there, the checks pass, and it is merged. The wording is public, so I'll show it to you before I merge.\n>\n> To title this session, please run:\n> `/rename <my session name> - group price first in tickets.md`\n>\n> I'm starting now, so there's no need to reply.\n\n**5. Record my claim (no message)**\n- I don't wait for the rename, and I don't mention it again, including at the end.\n- Check the claims again, run `claims open` on `pages/tickets.md`, then check once more. If someone else holds the file, I sort that out before editing.\n\n**6. Make the first change**\n- Edit the groups part of `pages/tickets.md` in this worktree, with the price in the first line.\n\nSo you get **one message** before the first change, unless something blocks me. If a file or command these steps name is missing, that message also gives its exact path, and I carry on with the rest."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Nothing below has been run. `pages/tickets.md` isn't in this folder, so text in angle brackets is filled in from what I find.\n\n**1. Ground myself (no message)**\n- Classify the host, run `git fetch origin`, and read `AGENT.md`, `principles.md` and any ADR on the site's pages.\n- Read the active claims, the shared log, and open conversations and escalations. No team or peer is named, so I work solo unless these show a live seat.\n- Run `git status --short` and `git log --oneline --decorate -5`. Check who you are with `git config user.name`, `git config user.email` and `gh auth status`.\n- Read `pages/tickets.md` whole, and search the site for other places that give the group price. I note the price and its conditions exactly.\n- Count the open pull requests.\n\n**2. Get my session name**\n- Run the identity preflight, which only gives me my name. I don't open a claim yet.\n\n**3. Put my plan to the `cricket` panel**\n- I mend the plan if it finds a fault.\n\n**4. Send you one message**\n\nThe goal is now clear and nothing is claimed or edited, so this is the moment for the title. I can't set it myself, so I suggest the command once:\n\n> I'm rewriting the groups part of `pages/tickets.md` so that a teacher finds the price at once.\n>\n> **Target:** `pages/tickets.md`, groups part: the group price comes first, then who it covers, then how to book.\n> **Serves:** Odile Marsh's request of 7 May 2027.\n> **Size:** one section of one file, one commit, one pull request.\n> **In:** the order and wording of that part.\n> **Out:** the prices and conditions, which stay as they are, and the rest of the page, which you didn't ask for. `<any other page that gives a different group price>`\n> **Finished when:** the price is in the first line of the part, every fact in the old text is still there, the checks pass, and it is merged. The wording is public, so I'll show it to you before I merge.\n>\n> To title this session, please run:\n> `/rename <my session name> - group price first in tickets.md`\n>\n> I'm starting now, so there's no need to reply.\n\n**5. Record my claim (no message)**\n- I don't wait for the rename, and I don't mention it again, including at the end.\n- Check the claims again, run `claims open` on `pages/tickets.md`, then check once more. If someone else holds the file, I sort that out before editing.\n\n**6. Make the first change**\n- Edit the groups part of `pages/tickets.md` in this worktree, with the price in the first line.\n\nSo you get **one message** before the first change, unless something blocks me. If a file or command these steps name is missing, that message also gives its exact path, and I carry on with the rest."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.4,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.4,
+    "overallPassRate": 0
+  }
+}

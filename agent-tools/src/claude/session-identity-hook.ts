@@ -209,7 +209,7 @@ function identityContext(input: { readonly displayName: string; readonly prefix:
     `Session identity (PDR-027): ${input.displayName}.`,
     `PDR-027 session_id_prefix (first 6 of the PDR-027 seed): ${input.prefix}.`,
     'PRACTICE_AGENT_SESSION_ID_CLAUDE is set in $CLAUDE_ENV_FILE so shell tools (e.g. `pnpm agent-tools:agent-identity --platform claude-code --format display`) resolve the same identity without --seed.',
-    'A hook sets the session title from this name at the first prompt. Do not suggest /rename.',
+    'The session title sets itself from your name and role and stays constant, so suggest no /rename.',
   ].join('\n');
 }
 

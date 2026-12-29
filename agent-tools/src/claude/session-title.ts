@@ -16,18 +16,22 @@
  * @packageDocumentation
  */
 
-import { isPlainObject, nonBlankString } from '../core/json-narrowing.js';
+import { isPlainObject } from '../core/json-narrowing.js';
 import { type SessionTitleFailure, sessionTitleErrorLine } from './session-title-error-line.js';
 import {
   type ClaudeSessionIdentityHookEnvironment,
   resolveSessionIdentity,
 } from './session-identity-hook.js';
+import { printable } from './statusline-printable.js';
 
 /** Agent types whose role is not written as the type stands. */
 const ROLE_WORDS: ReadonlyMap<string, string> = new Map([
   ['coordinator', 'Coordinator'],
   ['lead-coordinator', 'Lead Coordinator'],
 ]);
+
+/** An agent type that may stand as a role in a title: a short run of plain characters. */
+const ROLE_TYPE = /^[A-Za-z0-9:_-]{1,64}$/u;
 
 /** What the hook reads and writes, passed in so that tests need only values. */
 export interface SessionTitleHookIo {
@@ -49,14 +53,14 @@ interface PromptFields {
  * logged and nothing is written, so the prompt goes on as it was.
  */
 export function runSessionTitleHook(io: SessionTitleHookIo): void {
-  const fail = (failure: SessionTitleFailure, error?: unknown) => {
-    io.logError(sessionTitleErrorLine(io.nowIso(), failure, error));
+  const fail = (failure: SessionTitleFailure) => {
+    io.logError(sessionTitleErrorLine(io.nowIso(), failure));
   };
   let stdinText: string;
   try {
     stdinText = io.readStdin();
-  } catch (error) {
-    fail('input not read', error);
+  } catch {
+    fail('input not read');
     return;
   }
   try {
@@ -71,14 +75,16 @@ export function runSessionTitleHook(io: SessionTitleHookIo): void {
       const hookSpecificOutput = { hookEventName: 'UserPromptSubmit', sessionTitle: title };
       io.write(`${JSON.stringify({ hookSpecificOutput })}\n`);
     }
-  } catch (error) {
-    fail('title not set', error);
+  } catch {
+    fail('title not set');
   }
 }
 
 function titleFor(name: string, agentType: unknown): string {
-  const type = nonBlankString(agentType);
-  return type === undefined ? name : `${name} - ${ROLE_WORDS.get(type) ?? type}`;
+  if (typeof agentType !== 'string' || !ROLE_TYPE.test(agentType)) {
+    return printable(name);
+  }
+  return printable(`${name} - ${ROLE_WORDS.get(agentType) ?? agentType}`);
 }
 
 function parseFields(stdinText: string): PromptFields | undefined {

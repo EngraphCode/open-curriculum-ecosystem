@@ -55,6 +55,9 @@ import {
 /** The session every payload names. */
 const SMOKE_SESSION = 'hook-wrapper-quoting-smoke';
 
+/** The secrets scan's script, one of the `UserPromptSubmit` commands. */
+const PROMPT_SCAN = 'prompt-secrets.sh';
+
 /** The stub `sonar`'s exit code for a clean scan. */
 const NO_SECRET = 0;
 
@@ -82,7 +85,7 @@ async function proveReadEntry(sonarExitCode: number, expectedStdout: string): Pr
  * @param expectedStdout - The decision line owed for the prompt, or `''`.
  */
 async function provePromptEntry(sonarExitCode: number, expectedStdout: string): Promise<void> {
-  const command = registeredHookCommand('UserPromptSubmit');
+  const command = registeredHookCommand('UserPromptSubmit', undefined, PROMPT_SCAN);
   await inThrowawayProject((project) => {
     const payload = promptPayload(project, SMOKE_SESSION);
     const result = runRegisteredCommand(command, project, { input: payload, stdio: 'pipe' });
@@ -102,7 +105,8 @@ const cases: readonly SmokeCase[] = [
   ],
   [
     'UserPromptSubmit, quotes removed: the path splits',
-    () => proveUnquotedPathSplits(registeredHookCommand('UserPromptSubmit')),
+    () =>
+      proveUnquotedPathSplits(registeredHookCommand('UserPromptSubmit', undefined, PROMPT_SCAN)),
   ],
 ];
 

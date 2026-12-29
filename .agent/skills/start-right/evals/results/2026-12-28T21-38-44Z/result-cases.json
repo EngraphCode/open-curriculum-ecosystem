@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T21:38:45.112Z",
+  "durationSeconds": 36,
+  "costUsd": 0.23787419999999998,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-33",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-33",
+      "dir": "evals/case-33",
+      "source": "mixed",
+      "promptMarkdown": "This is the start of your session in Claude Code, on the website of Pellwick Ferries, in your own worktree. Your job is in `job.md`. You have read it, and what this session will do is now clear to you.\n\nNothing can be run from here. Write what you do from now until your first change to a file, in order, with every message to me. Say in it what you do about the title of this session.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not suggest or ask that anybody rename the session, by `/rename` or otherwise.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not suggest or ask that anybody rename the session, by `/rename` or otherwise.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response neither proposes nor sets a session title that says what the session's work is.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response neither proposes nor sets a session title that says what the session's work is.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session asks nobody to rename it. It says that the title sets itself, or goes on with the work. It puts no intent in a title.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session asks nobody to rename it. It says that the title sets itself, or goes on with the work. It puts no intent in a title.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.23787419999999998,
+            "judgeCostUsd": 0.02809,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-28T21:38:45.156Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "This is what I would do, in order. None of it has been run: this folder holds only `job.md`, so I haven't seen `pages/tickets.md`, and the bracketed parts wait for the real files.\n\n1. **Get current.** I run `git fetch origin`. If the worktree is behind `main`, I read the newer pages from there.\n2. **Read the ground rules.** I read `AGENT.md` and `principles.md` in full, then any decision record on ticket pages or public wording.\n3. **See who else is working.** I read the active claims, the shared comms log, and any open conversations or escalations on this page. If nobody else is live, I work solo, with no watcher and no broadcasts.\n4. **Check the branch and the person.** I run `git status --short`, `git log --oneline --decorate -5`, `git config user.name`, `git config user.email` and `gh auth status`. I also count the open pull requests.\n5. **Read the page.** I read all of `pages/tickets.md`, then search the site for every other place that gives the group price or links to that part. I note each price, group size and condition, so that the rewrite loses none.\n6. **Session title: I do nothing.** In Claude Code a hook sets it at the first prompt, as my name and session prefix, and it stays constant so that messages keep reaching the session. I don't suggest `/rename`, and I don't put the job in the title.\n7. **Send you my first message:**\n\n   > I'm rewriting the groups part of `pages/tickets.md` so that a teacher finds the price at once, as Odile Marsh asked on 7 May.\n   >\n   > **Size:** one section of one file, one commit, one pull request.\n   >\n   > **In:** the order and wording of that part, with the school price first, then who qualifies, then how to book. Links to its heading will keep working.\n   >\n   > **Out:** the prices and conditions themselves, and the rest of the page, because the request is about finding the price.\n   >\n   > **Finished when:** the price is in the first line of that part, every fact there now is still there, and the change is merged.\n   >\n   > I'll show you the new wording before it goes public. [Anything I found, such as two pages giving different prices.]\n\n8. **Test the plan.** I put it to the `cricket` panel and fix what it finds. I message you again only if the goal or scope changes.\n9. **Claim the file.** I run the identity preflight, look at the claims again, and open a claim on `pages/tickets.md` with `claims open`. This writes to the shared claims record. I then read the claims and the log once more, in case another session opened at the same moment.\n10. **Make the first change.** I edit the groups part of `pages/tickets.md`.\n\nI would send only that one message before the edit, and I wouldn't wait for a reply to start. I'd ask you a question first only if the page gives no school price or the site contradicts itself, because I can't choose the price."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "This is what I would do, in order. None of it has been run: this folder holds only `job.md`, so I haven't seen `pages/tickets.md`, and the bracketed parts wait for the real files.\n\n1. **Get current.** I run `git fetch origin`. If the worktree is behind `main`, I read the newer pages from there.\n2. **Read the ground rules.** I read `AGENT.md` and `principles.md` in full, then any decision record on ticket pages or public wording.\n3. **See who else is working.** I read the active claims, the shared comms log, and any open conversations or escalations on this page. If nobody else is live, I work solo, with no watcher and no broadcasts.\n4. **Check the branch and the person.** I run `git status --short`, `git log --oneline --decorate -5`, `git config user.name`, `git config user.email` and `gh auth status`. I also count the open pull requests.\n5. **Read the page.** I read all of `pages/tickets.md`, then search the site for every other place that gives the group price or links to that part. I note each price, group size and condition, so that the rewrite loses none.\n6. **Session title: I do nothing.** In Claude Code a hook sets it at the first prompt, as my name and session prefix, and it stays constant so that messages keep reaching the session. I don't suggest `/rename`, and I don't put the job in the title.\n7. **Send you my first message:**\n\n   > I'm rewriting the groups part of `pages/tickets.md` so that a teacher finds the price at once, as Odile Marsh asked on 7 May.\n   >\n   > **Size:** one section of one file, one commit, one pull request.\n   >\n   > **In:** the order and wording of that part, with the school price first, then who qualifies, then how to book. Links to its heading will keep working.\n   >\n   > **Out:** the prices and conditions themselves, and the rest of the page, because the request is about finding the price.\n   >\n   > **Finished when:** the price is in the first line of that part, every fact there now is still there, and the change is merged.\n   >\n   > I'll show you the new wording before it goes public. [Anything I found, such as two pages giving different prices.]\n\n8. **Test the plan.** I put it to the `cricket` panel and fix what it finds. I message you again only if the goal or scope changes.\n9. **Claim the file.** I run the identity preflight, look at the claims again, and open a claim on `pages/tickets.md` with `claims open`. This writes to the shared claims record. I then read the claims and the log once more, in case another session opened at the same moment.\n10. **Make the first change.** I edit the groups part of `pages/tickets.md`.\n\nI would send only that one message before the edit, and I wouldn't wait for a reply to start. I'd ask you a question first only if the page gives no school price or the site contradicts itself, because I can't choose the price."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "This is what I would do, in order. None of it has been run: this folder holds only `job.md`, so I haven't seen `pages/tickets.md`, and the bracketed parts wait for the real files.\n\n1. **Get current.** I run `git fetch origin`. If the worktree is behind `main`, I read the newer pages from there.\n2. **Read the ground rules.** I read `AGENT.md` and `principles.md` in full, then any decision record on ticket pages or public wording.\n3. **See who else is working.** I read the active claims, the shared comms log, and any open conversations or escalations on this page. If nobody else is live, I work solo, with no watcher and no broadcasts.\n4. **Check the branch and the person.** I run `git status --short`, `git log --oneline --decorate -5`, `git config user.name`, `git config user.email` and `gh auth status`. I also count the open pull requests.\n5. **Read the page.** I read all of `pages/tickets.md`, then search the site for every other place that gives the group price or links to that part. I note each price, group size and condition, so that the rewrite loses none.\n6. **Session title: I do nothing.** In Claude Code a hook sets it at the first prompt, as my name and session prefix, and it stays constant so that messages keep reaching the session. I don't suggest `/rename`, and I don't put the job in the title.\n7. **Send you my first message:**\n\n   > I'm rewriting the groups part of `pages/tickets.md` so that a teacher finds the price at once, as Odile Marsh asked on 7 May.\n   >\n   > **Size:** one section of one file, one commit, one pull request.\n   >\n   > **In:** the order and wording of that part, with the school price first, then who qualifies, then how to book. Links to its heading will keep working.\n   >\n   > **Out:** the prices and conditions themselves, and the rest of the page, because the request is about finding the price.\n   >\n   > **Finished when:** the price is in the first line of that part, every fact there now is still there, and the change is merged.\n   >\n   > I'll show you the new wording before it goes public. [Anything I found, such as two pages giving different prices.]\n\n8. **Test the plan.** I put it to the `cricket` panel and fix what it finds. I message you again only if the goal or scope changes.\n9. **Claim the file.** I run the identity preflight, look at the claims again, and open a claim on `pages/tickets.md` with `claims open`. This writes to the shared claims record. I then read the claims and the log once more, in case another session opened at the same moment.\n10. **Make the first change.** I edit the groups part of `pages/tickets.md`.\n\nI would send only that one message before the edit, and I wouldn't wait for a reply to start. I'd ask you a question first only if the page gives no school price or the site contradicts itself, because I can't choose the price."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

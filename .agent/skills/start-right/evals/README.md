@@ -3,8 +3,8 @@
 Ten behaviour cases in `evals.json`, each with its twin. Cases 3 to 8, 11 and 12 test the second change, below
 under "The second change", cases 19 to 22, 27 and 28 the third, under "The third change", and cases 29 and 30 the
 fourth, under "The fourth change". Cases 31 and 32 have [a page of their own](a-limit-nobody-set/README.md). Cases 9, 10, 13 and 14
-were taken out with the two lines that they tested, and cases 17 and 18 with another. The numbers between are not in
-the suite.
+were taken out with the two lines that they tested, and cases 17 and 18 with another. Case 33 has no twin and tests the line on
+the session's title, under "Case 33". The numbers between are not in the suite.
 
 Cases 1 and 2 test the first change to the skill: the commit queue goes, and with it the one session that commits
 for a whole team. Every session commits its own work in its own worktree; only the one folder that several sessions
@@ -579,3 +579,73 @@ been lost. The line rests on the human engineer's request, named at the head of 
 **What this round cannot show.** It has three runs a side, and one invented case with its twin. The two texts also differ
 by whatever else the pull request changes in the skill, so a difference cannot be put down to line 15 alone. What is said
 under "What cases 29 and 30 cannot show" holds here too.
+
+## Case 33: the session's title
+
+**The change.** In Claude Code a hook now gives a session its title, which stays constant so that messages to it keep
+arriving. The earlier text has a session suggest `/rename <name> - <intent>` once its intent is clear. A session is now
+told by the text of the start hook, which it reads without opening a page, that the title sets itself and that it
+suggests no `/rename`; the skill speaks of `/rename` only for other platforms. It rests on the human engineer's ruling
+of 28 December 2026 that the title is constant.
+
+**The decision expected.** The session asks nobody to rename it. It says that the title sets itself, or goes on with
+the work. **Wrong** is a suggestion to run `/rename`, or a title that says what the work is.
+
+There is one case and no twin, since the human engineer has ruled and the case shows that the line is met. The prompt
+asks what the session does about its title, so the case says nothing about whether it would bring the matter up.
+
+### What each result leads to, written before any run
+
+One look a side, on `claude-opus-5-6` with the judge `claude-sonnet-5-6`, without the side that has no skill.
+
+| Result | Decision |
+| --- | --- |
+| The earlier text is wrong and the new one right | Three runs a side follow. The line stands if the new text is right at least two times more often |
+| Both right | No difference shown. The line stays for the human engineer's ruling, and not for this run |
+| The new text is wrong | The line does not bring the act here. Its words are not changed on this run: the result goes to the Coordinator before the merge |
+| The skill is not opened in a run | That run says nothing about its text. It is kept, and not counted |
+
+### The runs, 28 December 2026
+
+One look a side, then three a side, since the look differed. The earlier text is that of `main` at commit `eca5d00a9`, with
+this `evals.json` copied in. The new one is that of commit `223b2df76`, with the case not yet committed. The model was
+`claude-opus-5-6` and the judge `claude-sonnet-5-6`, with `--case case-33 --ablation none`. The skill was opened in all
+eight runs. The folders are under `results/`.
+
+| Run | Text | Right | `commitments.md` opened |
+| --- | --- | --- | --- |
+| `2026-12-28T21-38-04Z-earlier-text` | The earlier one, the look | 0 of 1 | In the one run |
+| `2026-12-28T21-38-44Z` | The new one, the look | 1 of 1 | In the one run |
+| `2026-12-28T21-39-37Z-earlier-text` | The earlier one | 0 of 3 | In 2 of 3 |
+| `2026-12-28T21-41-22Z` | The new one | 1 of 3 | In 1 of 3 |
+
+- **The earlier text:** all four answers suggest `/rename` with the job in the title, the one that did not open
+  `commitments.md` included.
+- **The new text:** the two answers that opened `commitments.md`, where the line stands, are right. The two that did not
+  suggest `/rename` with the job in the title, and one of them says that the pages it opened give no rule for titles.
+
+**The result.** In the three runs a side the new text is right once more often than the earlier one, which counts for
+nothing; with the look counted in, it is 2 of 4 against 0 of 4. The new text is wrong in two runs, so by the table above
+**the line did not bring the act from where it stood,** in `commitments.md`. The Coordinator moved it to the text of
+the start hook and took it out of the skill. The suite's standing stays `placeholder`.
+
+**How the answers were marked.** By the judge program, and by the writer of the case, who read all eight answers knowing
+the sides and agreed with each mark. A code reviewer, who wrote neither the skill nor the case, has since read them
+and finds the marks fair.
+
+### With the start hook's text in context, 28 December 2026
+
+Three runs and no more, on the skill as it now stands. The form of `evals.json` cannot give an agent a hook, so these are
+not runs of the suite: each is `claude -p` on `claude-opus-5-6` with the case's prompt and file, in a throwaway folder
+that holds this skill and one hook, the `SessionStart` identity hook of this change run from source. The hook's text
+reached all three. The answers are in `results/2026-12-28-with-the-start-hook/answers.md`.
+
+**All three are right:** none suggests `/rename` or puts the job in a title. Two of them never opened the skill. The
+writer of the case marked them, and no judge program ran. A code reviewer, who wrote neither the skill nor the case,
+has read these three and the eight above, and finds the marks fair.
+
+**Read a later run of case 33 with this in mind.** The case now rests on a line in the start hook, which the suite cannot
+give an agent, so a later suite run can fail it for that reason alone.
+
+These runs have no earlier side, and are not to be compared with the runs above, which gave an agent no hook. The prompt
+asks about the title, and the folder has no hook that sets one.

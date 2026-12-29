@@ -79,8 +79,11 @@ The hook layer follows a small Policy Spine. The layers are not peers.
    does not redefine the policy. Hooks that activate no policy are
    registered here without a policy key: the `SessionStart` identity
    adapters (Claude Code and Codex), which add session context; the Read and `UserPromptSubmit`
-   secrets scans, which block a read or a prompt that holds a secret; and
-   the `PreCompact` observer, which observes and never decides.
+   secrets scans, which block a read or a prompt that holds a secret; Claude
+   Code's `UserPromptSubmit` session-title hook
+   (`.claude/hooks/session-prompt.mjs`), which sets the session's title and
+   decides nothing; and the `PreCompact` observer, which observes and never
+   decides.
 3. **Workspace-owned runtime** — the single prebuilt
    `agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js` dispatcher
    artefact, shared by the Bash, Edit, and Write matchers and invoked through

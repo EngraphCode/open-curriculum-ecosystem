@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import { sessionIdPrefix } from '../../src/collaboration-state/identity';
 import { runSessionTitleHook, type SessionTitleHookIo } from '../../src/claude/session-title';
-import { sessionTitleErrorLine } from '../../src/claude/session-title-error-line';
 import { deriveIdentity } from '../../src/core/agent-identity';
 
 const SESSION_ID = '22e83599-a627-4427-b23c-fe6ce046e859';
 const NAME = `${deriveIdentity(SESSION_ID).displayName} (${sessionIdPrefix(SESSION_ID)})`;
-const SECRET = 'made-up-secret-7f3a9c';
+/** Short enough for the parser to quote it whole. */
+const SECRET = 'made-up-7f3a9c';
 const NOW = '2000-01-01T00:00:00.000Z';
 
 interface Run {
@@ -65,6 +65,30 @@ describe('the title a prompt sets', () => {
     ]);
   });
 
+  it.each([
+    ['holds a space', 'Lead Coordinator of Everything'],
+    ['holds control characters', 'implementer\u001b[31m\u202e'],
+    ['is long', 'a'.repeat(65)],
+  ])('drops an agent type that %s', (_case, agentType) => {
+    expect(run({ payload: prompt({ agent_type: agentType }) }).written).toStrictEqual([
+      titleOutput(NAME),
+    ]);
+  });
+
+  it('keeps an agent type of a plugin, which holds a colon', () => {
+    expect(run({ payload: prompt({ agent_type: 'vercel:ai-architect' }) }).written).toStrictEqual([
+      titleOutput(`${NAME} - vercel:ai-architect`),
+    ]);
+  });
+
+  it('takes control characters out of the whole title', () => {
+    const environment = { PRACTICE_AGENT_IDENTITY_OVERRIDE: 'Quiet\u001b\u202eLantern' };
+
+    expect(run({ payload: prompt(), environment }).written).toStrictEqual([
+      titleOutput(`QuietLantern (${sessionIdPrefix(SESSION_ID)})`),
+    ]);
+  });
+
   it('replaces a title that stands there', () => {
     expect(run({ payload: prompt({ session_title: 'typed by a person' }) }).written).toStrictEqual([
       titleOutput(NAME),
@@ -84,12 +108,23 @@ function thrower(): never {
 }
 
 describe('a message is never kept, logged or printed', () => {
-  const failures: readonly [string, Partial<SessionTitleHookIo>][] = [
-    ['input that is not JSON', { readStdin: () => `{ "prompt": "${SECRET}" ` }],
-    ['input with no session id', { readStdin: () => JSON.stringify({ prompt: SECRET }) }],
-    ['input that cannot be read', { readStdin: thrower }],
-    ['a title that cannot be written', { write: thrower }],
+  const failures: readonly [string, Partial<SessionTitleHookIo>, string][] = [
+    ['input that is not JSON', { readStdin: () => `{ "prompt": "${SECRET}" ` }, 'input not usable'],
+    ['input that the parser quotes', { readStdin: () => SECRET }, 'input not usable'],
+    [
+      'input with no session id',
+      { readStdin: () => JSON.stringify({ prompt: SECRET }) },
+      'input not usable',
+    ],
+    ['input that cannot be read', { readStdin: thrower }, 'input not read'],
+    ['a title that cannot be written', { write: thrower }, 'title not set'],
   ];
+
+  it('has a parser message that quotes the input, so the case for it can tell', () => {
+    expect(() => {
+      JSON.parse(SECRET);
+    }).toThrow(SECRET);
+  });
 
   it('not on the good path', () => {
     const { written, logged } = run({ payload: prompt() });
@@ -97,28 +132,10 @@ describe('a message is never kept, logged or printed', () => {
     expect([...written, ...logged].join('')).not.toContain(SECRET);
   });
 
-  it.each(failures)('not for %s, which is logged without it', (_case, io) => {
-    const { written, logged } = run({ payload: prompt(), ...io });
-
-    expect(logged).toHaveLength(1);
-    expect([...written, ...logged].join('')).not.toContain(SECRET);
-  });
-
-  it('not in an error line, whatever the error carries', () => {
-    const error = new Error(SECRET);
-    error.name = SECRET;
-    Object.assign(error, { code: SECRET });
-
-    expect(sessionTitleErrorLine(NOW, 'adapter not loaded', error)).toBe(
-      `[${NOW}] session-title: adapter not loaded (unknown)\n`,
-    );
-  });
-
-  it('names the kind of a known error', () => {
-    const error = Object.assign(new TypeError(SECRET), { code: 'ERR_MODULE_NOT_FOUND' });
-
-    expect(sessionTitleErrorLine(NOW, 'adapter not loaded', error)).toBe(
-      `[${NOW}] session-title: adapter not loaded (TypeError ERR_MODULE_NOT_FOUND)\n`,
-    );
+  it.each(failures)('not for %s, which logs one fixed line', (_case, io, failure) => {
+    expect(run({ payload: prompt(), ...io })).toStrictEqual({
+      written: [],
+      logged: [`[${NOW}] session-title: ${failure}\n`],
+    });
   });
 });

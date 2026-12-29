@@ -1,5 +1,5 @@
 /**
- * Text from a file, made safe for the statusline's lines.
+ * Text from outside, made safe for the statusline's lines and the session title.
  *
  * @packageDocumentation
  */

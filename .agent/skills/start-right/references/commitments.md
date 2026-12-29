@@ -47,12 +47,7 @@ investigation is incident-driven rather than menu-driven.
 
 ## Session Title
 
-In Claude Code a hook titles the session at its first prompt, and at any later
-prompt where the title differs: `<name> (<prefix>)`, or
-`<name> (<prefix>) - <role>` where the session was started as an agent. The title stays constant, so that a message to
-it keeps arriving. Suggest no `/rename` there, and put no intent in a title.
-
-On a platform with no such hook that has `/rename`, suggest the user run it
+On a platform other than Claude Code that has `/rename`, suggest the user run it
 once, with your name and role:
 
 > `/rename <name> - <role>`
