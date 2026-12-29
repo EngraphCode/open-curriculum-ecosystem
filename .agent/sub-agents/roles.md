@@ -137,10 +137,10 @@ Every role is written with the fields below, in this order, so that roles compar
   verdicts it reads; its step backs are its own, one after each work plan. At each boundary of a
   delivery plan, and each change of its order, it steps back and runs a Cricket suite; at every
   handover, and before every compaction, a safety sweep (the owner agreed, 2026-12-26). A job
-  outside a delivery plan has two: the premise review of its Implementer's say-back, and one review
-  of its pull request before the merge. A delivery plan has:
-  - a premise review (verify) before each work plan starts, which is the review of its
-    Implementer's say-back;
+  outside a delivery plan has two: the premise review of its brief, before the agent starts, and one
+  review of its pull request before the merge. A delivery plan has:
+  - a premise review (verify) of the brief that each work plan starts from, before its agent
+    starts;
   - one review of each pull request before it merges, which covers every work plan in it, the work
     and its conformance (verify), the gates doing the mechanical part (the owner agreed,
     2026-12-26). A work plan that a later one builds on is reviewed before that one starts, and
@@ -188,7 +188,7 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
   its computer, also the checks it wants (§Terms, Who starts an agent).
 - **Checks**: before a plan goes to the owner, a premise review, a work review and a direction
   review that sets the plan beside other shapes it could take, all in the challenge stance.
-- **Hands back**: the plan, with its checks' verdicts dispositioned, to its starter.
+- **Hands back**: the plan, with its checks' verdicts where it had them, to its starter.
 - **Handoff**: §Handoff.
 - **Held when unstaffed**: by the Implementer started for the work, never by the Coordinator.
 - **Craft**: `.agent/skills/planning/plan/SKILL-CANONICAL.md`, read whole before a tier is chosen,
@@ -203,13 +203,15 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
 - **Owns**: one job, proofs first, in its own git worktree on its own branch: own working tree,
   own index, own build output, own hook runs, from before its first edit.
 - **Does not**: choose its scope, or judge its own work. Finding its job overlapping a live
-  peer's, or itself editing in a shared checkout, it stops and asks its starter before a commit.
+  peer's, or itself editing in a shared checkout, it commits nothing, and ends with a report of
+  that.
 - **Started by**: a Coordinator; with none on its computer, any session (§Terms).
 - **Starts**: Cricket suites and runners for job cards; run as a session with no Coordinator on
   its computer, also the checks it wants (§Terms, Who starts an agent).
-- **Checks**: before it writes anything, a premise review of its reading of the work plan: the
-  cheapest place to correct a misconception (the owner, 2026-12-19). Where nobody can answer, the
-  components `nobody-can-answer` and `sweeps-when-unreviewed` hold (the owner, 2026-12-24).
+- **Checks**: a premise review of its brief, before it starts: the cheapest place to correct a
+  misconception (the owner, 2026-12-19; in place of a review of its reading, 2026-12-29,
+  PDR-146). The component `nobody-can-answer` always holds (PDR-146); where that review was
+  not done, `sweeps-when-unreviewed` holds too (the owner, 2026-12-24).
 - **Hands back**: compressed verdicts in the normal records (its thread record, its pull request),
   claiming only what a gate exercised. Repository-wide substance goes up to its starter, not into
   repository-wide surfaces from a feature branch.
@@ -291,8 +293,8 @@ the work serve the right impact), `built` (is it built well) and `goal`, whose r
 goal in its setter's words rather than the work's framing. The host's table of reviews, fixed in
 advance, sets how many readers a set has by the impact of the work and the tier of its readers: the
 weaker the tier, the more readers; an added reader takes a perspective not yet in the set while one
-is left. Where a host keeps no table, a set has those three. A premise review of a seat's reading or
-say-back is one `goal` reader. A seat that wants a check asks for it as §Terms, Who starts an agent,
+is left. Where a host keeps no table, a set has those three. A premise review of a brief is one
+`goal` reader. A seat that wants a check asks for it as §Terms, Who starts an agent,
 says.
 
 ## Routing
@@ -343,8 +345,8 @@ says.
 
 A role that starts a seat briefs it, for one job. A brief names the seat's starter, the boundary,
 the authority, the evidence, and the expected size and kind of deliverable ("one pull request, no
-report"), never the path to it: the seat does its own grounding, and reads the boundary and the
-size back with its contract. Each routing decision carries its reason, and what comes back is
+report"), never the path to it: the seat does its own grounding, and opens its report with its
+reading of the job (PDR-146). Each routing decision carries its reason, and what comes back is
 checked against the kind asked for.
 
 ## Handoff
@@ -424,7 +426,9 @@ records and its steps' plans.
   a block, or an acknowledgement a route asks for (the owner, 2026-09-23: "This applies to ALL
   agents, do not update the Director unless you have a question or other request, the normal
   records keep the record, we preserve the Director's context until we actually need them"). A
-  session with no startable work says that it is available, and offers to help move older pull
+  Coordinator also sends the Lead what its template names under "What You Ask the Owner". A
+  subagent sends nothing before its report but a warning of harm that grows while it waits, and
+  puts a question, a request or a block in the report (PDR-146). A session with no startable work says that it is available, and offers to help move older pull
   requests, draft or ready, towards merge; a subagent ends with its job.
 - **Blockers are constraints.** The owner, 2026-07-15: "nothing is 'mine' — the function of the
   team is to progress the work." A blocker is stated as what the work needs, the options and the

@@ -292,7 +292,7 @@ Quick reference (same controls, terser):
 Codex sessions receive
 the derived identity as injected context through their SessionStart
 hook; the Codex session title and statusline are user-owned host
-surfaces the repository tooling does not populate (a user can apply
+surfaces the repository tooling does not populate, unlike the Claude Code title (a user can apply
 the name with Codex's own `/rename`). The current per-platform state,
 including the Codex statusline item allowlist note, is tracked in
 [agent-tools docs/agent-identity.md](../../agent-tools/docs/agent-identity.md).

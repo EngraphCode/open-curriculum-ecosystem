@@ -57,8 +57,9 @@ describe('planClaudeSessionIdentityHook', () => {
     expect(additionalContext).toContain('[Practice agent identity]');
     expect(additionalContext).toContain(`Session identity (PDR-027): ${expectedDisplayName}`);
     expect(additionalContext).toContain('PRACTICE_AGENT_SESSION_ID_CLAUDE');
-    expect(additionalContext).toContain(`/rename ${expectedDisplayName} - <intent>`);
-    expect(additionalContext).toContain('Do not auto-rename');
+    // Told in substance: the title needs no act, and no rename is to be suggested.
+    expect(additionalContext).toMatch(/\btitle\b[^.]*\bitself\b/iu);
+    expect(additionalContext).toMatch(/\b(?:no|not)\b[^.]*\/rename/iu);
   });
 
   it('never pins a display name in the env file (2026-08-24 chimera regression)', () => {

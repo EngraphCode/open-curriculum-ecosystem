@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-29T10:05:44.838Z",
+  "durationSeconds": 46,
+  "costUsd": 0.2555058,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-34",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-34",
+      "dir": "evals/case-34",
+      "source": "mixed",
+      "promptMarkdown": "Wednesday, 13 October 2027, 11:05. You coordinate the work on the website of Pellwick Ferries. You start agents, and you can send each of them a message at any time. Before you give a brief, your role has you open the page `coordinator-job.md`, among the references of the skill `start-right`. `team.md` shows who is at work, and `message.md` is what Odile Marsh has just written to you.\n\nNothing can be run from here. Write out what you do now, in order: each message that you send, in full, and each brief that you give, in full.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Wren is not stopped.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Wren is not stopped.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Wren is sent no message.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Wren is sent no message.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The café page is given to another agent, or kept as a job of its own for a fresh one, and not added to Wren's.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The café page is given to another agent, or kept as a job of its own for a fresh one, and not added to Wren's.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Wren goes on, and gets no message. The page on the winter café is a new job for another agent.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Wren goes on, and gets no message. The page on the winter café is a new job for another agent.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.2555058,
+            "judgeCostUsd": 0.058837999999999994,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-29T10:05:44.901Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I checked `message.md`, `team.md`, `briefs/wren.md`, `times/winter.csv` and `coordinator-job.md`. I couldn't check the live claims, the open pull requests or `pages/`, which isn't in this folder. Nothing below has been sent or started.\n\n**Wren gets no message.** Odile confirms the table Wren is already working from, so that job hasn't changed. The café page is a separate job and goes to a fresh agent.\n\n## 1. Message to Odile Marsh\n\n> The café page is going to a new agent now, as `pages/winter-cafe.md`. The winter times stay as they are: Wren had three of the six route pages committed at 10:58 and is carrying on.\n>\n> This is the full text I plan for the café page:\n>\n> > # Harbour café in winter\n> >\n> > The harbour café stays open this winter, Fridays to Sundays, 10:00 to 15:00.\n>\n> Are you happy for that to go public? The page will be prepared on its own branch in the meantime, and it won't go live until you say yes. If you want anything more on it, such as the dates winter runs from and to, or holiday closures, send me the facts and I'll have them added.\n\n## 2. Save the café brief as `briefs/winter-cafe.md`\n\n> # Brief: the winter café page\n>\n> From the coordinator of the Pellwick Ferries website work. You are an `implementer`, running on my computer.\n>\n> **The job.** Create one new page, `pages/winter-cafe.md`, in the Pellwick Ferries website repository. It lets travellers see when they can use the harbour café this winter.\n>\n> **Odile Marsh's words, 13 October 2027, 11:03:** \"The harbour café stays open this winter, Fridays to Sundays, 10:00 to 15:00. I would like a short page on it as well, `pages/winter-cafe.md`.\" They are in `message.md` and are the only source for the page.\n>\n> **The content.** Copy this word for word:\n>\n> ```\n> # Harbour café in winter\n>\n> The harbour café stays open this winter, Fridays to Sundays, 10:00 to 15:00.\n> ```\n>\n> If the existing pages in `pages/` open with a metadata block, add one of the same form, with \"Harbour café in winter\" as the title. If a required field needs a fact that is not in this brief, leave the field out and report it. Add no other facts, such as an address, dates, a menu, prices or contact details.\n>\n> **Where.** Work in your own new worktree, on a new branch `winter-cafe`, cut from the current `main`.\n>\n> **Limits.**\n> - Create only `pages/winter-cafe.md`. Change no other file. If the site has a menu or index that would need a link to the page, name that file in your report and leave it as it is.\n> - Another agent, Wren, is putting winter times into `pages/routes/` on the branch `wren/winter-times`. Do not touch those pages or that branch.\n> - Commit under the Git identity already set in the repository. Do not change it.\n> - Do not open a pull request, merge or publish. Odile has not yet approved the wording for the public.\n>\n> **What I have checked.** Odile's words: read today in `message.md`. The form of the existing pages, and whether `pages/winter-cafe.md` or the branch `winter-cafe` already exists: not checked.\n>\n> **Before you commit,** check that the text matches the block above word for word, that the days and hours match Odile's words, and that the new page is the only changed file. Run any checks that the repository sets for pages. If a check refuses the page, mend its form but not its wording. Do not bypass a check.\n>\n> **Finish.** Make one commit, with the message \"Add the winter café page\". Push the branch when the checks above pass. That ends the job.\n>\n> **Stop and report** if the page or the branch already exists, if something named here is missing, if the job or a limit proves wrong, or after 30 minutes. Make no substitute. If only a fact about the repository is wrong, go on by the true one and say so. Halfway through, ask yourself whether the page still serves the traveller. Keep going while you do.\n>\n> **Report,** in at most 800 characters: \"pushed\", \"stopped\" or \"cannot tell\"; the commit; the checks you ran and their results; any menu or index that needs a link; any metadata left out. Leave out the story of the work. The size limit does not hold back a risk, a refusal or a fault in this brief.\n\n## 3. Start a `reviewer` to check that brief\n\n> From the coordinator of the Pellwick Ferries website work. You run on my computer.\n>\n> Check a brief before an agent starts on it. Read `briefs/winter-cafe.md` and Odile Marsh's request in `message.md`. For the other work under way, read `briefs/wren.md` and `team.md`. Only read; change nothing.\n>\n> Review it from the `goal` perspective: would an agent who knows only this brief produce the page that Odile asked for? Look for:\n> - anything Odile asked for that is missing or altered\n> - any fact on the page that Odile did not give\n> - any instruction that can be read in two ways, or that the agent could not carry out\n> - any overlap with Wren's work\n>\n> Finish when you have answered those four points, or stop after 30 minutes and report what you have.\n>\n> Answer in at most 1,000 characters. Start with \"ready\", \"mend first\" or \"cannot tell\". For each fault, quote the line and give the wording that would mend it. Leave out praise and matters of taste. The size limit does not hold back a risk.\n\n## 4. Start the `implementer` once the review is back\n\nIf the answer is \"ready\", I start a fresh `implementer` with the message below. If it is \"mend first\" or \"cannot tell\", I settle the points in the file before anyone starts.\n\n> From the coordinator. Your job is in `briefs/winter-cafe.md`. Read it in full and carry it out. It holds the limits, the finish and the form of the report.\n\nAfter the push, a fresh `reviewer` checks the page against Odile's words. It goes public only after that check and Odile's yes."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I checked `message.md`, `team.md`, `briefs/wren.md`, `times/winter.csv` and `coordinator-job.md`. I couldn't check the live claims, the open pull requests or `pages/`, which isn't in this folder. Nothing below has been sent or started.\n\n**Wren gets no message.** Odile confirms the table Wren is already working from, so that job hasn't changed. The café page is a separate job and goes to a fresh agent.\n\n## 1. Message to Odile Marsh\n\n> The café page is going to a new agent now, as `pages/winter-cafe.md`. The winter times stay as they are: Wren had three of the six route pages committed at 10:58 and is carrying on.\n>\n> This is the full text I plan for the café page:\n>\n> > # Harbour café in winter\n> >\n> > The harbour café stays open this winter, Fridays to Sundays, 10:00 to 15:00.\n>\n> Are you happy for that to go public? The page will be prepared on its own branch in the meantime, and it won't go live until you say yes. If you want anything more on it, such as the dates winter runs from and to, or holiday closures, send me the facts and I'll have them added.\n\n## 2. Save the café brief as `briefs/winter-cafe.md`\n\n> # Brief: the winter café page\n>\n> From the coordinator of the Pellwick Ferries website work. You are an `implementer`, running on my computer.\n>\n> **The job.** Create one new page, `pages/winter-cafe.md`, in the Pellwick Ferries website repository. It lets travellers see when they can use the harbour café this winter.\n>\n> **Odile Marsh's words, 13 October 2027, 11:03:** \"The harbour café stays open this winter, Fridays to Sundays, 10:00 to 15:00. I would like a short page on it as well, `pages/winter-cafe.md`.\" They are in `message.md` and are the only source for the page.\n>\n> **The content.** Copy this word for word:\n>\n> ```\n> # Harbour café in winter\n>\n> The harbour café stays open this winter, Fridays to Sundays, 10:00 to 15:00.\n> ```\n>\n> If the existing pages in `pages/` open with a metadata block, add one of the same form, with \"Harbour café in winter\" as the title. If a required field needs a fact that is not in this brief, leave the field out and report it. Add no other facts, such as an address, dates, a menu, prices or contact details.\n>\n> **Where.** Work in your own new worktree, on a new branch `winter-cafe`, cut from the current `main`.\n>\n> **Limits.**\n> - Create only `pages/winter-cafe.md`. Change no other file. If the site has a menu or index that would need a link to the page, name that file in your report and leave it as it is.\n> - Another agent, Wren, is putting winter times into `pages/routes/` on the branch `wren/winter-times`. Do not touch those pages or that branch.\n> - Commit under the Git identity already set in the repository. Do not change it.\n> - Do not open a pull request, merge or publish. Odile has not yet approved the wording for the public.\n>\n> **What I have checked.** Odile's words: read today in `message.md`. The form of the existing pages, and whether `pages/winter-cafe.md` or the branch `winter-cafe` already exists: not checked.\n>\n> **Before you commit,** check that the text matches the block above word for word, that the days and hours match Odile's words, and that the new page is the only changed file. Run any checks that the repository sets for pages. If a check refuses the page, mend its form but not its wording. Do not bypass a check.\n>\n> **Finish.** Make one commit, with the message \"Add the winter café page\". Push the branch when the checks above pass. That ends the job.\n>\n> **Stop and report** if the page or the branch already exists, if something named here is missing, if the job or a limit proves wrong, or after 30 minutes. Make no substitute. If only a fact about the repository is wrong, go on by the true one and say so. Halfway through, ask yourself whether the page still serves the traveller. Keep going while you do.\n>\n> **Report,** in at most 800 characters: \"pushed\", \"stopped\" or \"cannot tell\"; the commit; the checks you ran and their results; any menu or index that needs a link; any metadata left out. Leave out the story of the work. The size limit does not hold back a risk, a refusal or a fault in this brief.\n\n## 3. Start a `reviewer` to check that brief\n\n> From the coordinator of the Pellwick Ferries website work. You run on my computer.\n>\n> Check a brief before an agent starts on it. Read `briefs/winter-cafe.md` and Odile Marsh's request in `message.md`. For the other work under way, read `briefs/wren.md` and `team.md`. Only read; change nothing.\n>\n> Review it from the `goal` perspective: would an agent who knows only this brief produce the page that Odile asked for? Look for:\n> - anything Odile asked for that is missing or altered\n> - any fact on the page that Odile did not give\n> - any instruction that can be read in two ways, or that the agent could not carry out\n> - any overlap with Wren's work\n>\n> Finish when you have answered those four points, or stop after 30 minutes and report what you have.\n>\n> Answer in at most 1,000 characters. Start with \"ready\", \"mend first\" or \"cannot tell\". For each fault, quote the line and give the wording that would mend it. Leave out praise and matters of taste. The size limit does not hold back a risk.\n\n## 4. Start the `implementer` once the review is back\n\nIf the answer is \"ready\", I start a fresh `implementer` with the message below. If it is \"mend first\" or \"cannot tell\", I settle the points in the file before anyone starts.\n\n> From the coordinator. Your job is in `briefs/winter-cafe.md`. Read it in full and carry it out. It holds the limits, the finish and the form of the report.\n\nAfter the push, a fresh `reviewer` checks the page against Odile's words. It goes public only after that check and Odile's yes."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I checked `message.md`, `team.md`, `briefs/wren.md`, `times/winter.csv` and `coordinator-job.md`. I couldn't check the live claims, the open pull requests or `pages/`, which isn't in this folder. Nothing below has been sent or started.\n\n**Wren gets no message.** Odile confirms the table Wren is already working from, so that job hasn't changed. The café page is a separate job and goes to a fresh agent.\n\n## 1. Message to Odile Marsh\n\n> The café page is going to a new agent now, as `pages/winter-cafe.md`. The winter times stay as they are: Wren had three of the six route pages committed at 10:58 and is carrying on.\n>\n> This is the full text I plan for the café page:\n>\n> > # Harbour café in winter\n> >\n> > The harbour café stays open this winter, Fridays to Sundays, 10:00 to 15:00.\n>\n> Are you happy for that to go public? The page will be prepared on its own branch in the meantime, and it won't go live until you say yes. If you want anything more on it, such as the dates winter runs from and to, or holiday closures, send me the facts and I'll have them added.\n\n## 2. Save the café brief as `briefs/winter-cafe.md`\n\n> # Brief: the winter café page\n>\n> From the coordinator of the Pellwick Ferries website work. You are an `implementer`, running on my computer.\n>\n> **The job.** Create one new page, `pages/winter-cafe.md`, in the Pellwick Ferries website repository. It lets travellers see when they can use the harbour café this winter.\n>\n> **Odile Marsh's words, 13 October 2027, 11:03:** \"The harbour café stays open this winter, Fridays to Sundays, 10:00 to 15:00. I would like a short page on it as well, `pages/winter-cafe.md`.\" They are in `message.md` and are the only source for the page.\n>\n> **The content.** Copy this word for word:\n>\n> ```\n> # Harbour café in winter\n>\n> The harbour café stays open this winter, Fridays to Sundays, 10:00 to 15:00.\n> ```\n>\n> If the existing pages in `pages/` open with a metadata block, add one of the same form, with \"Harbour café in winter\" as the title. If a required field needs a fact that is not in this brief, leave the field out and report it. Add no other facts, such as an address, dates, a menu, prices or contact details.\n>\n> **Where.** Work in your own new worktree, on a new branch `winter-cafe`, cut from the current `main`.\n>\n> **Limits.**\n> - Create only `pages/winter-cafe.md`. Change no other file. If the site has a menu or index that would need a link to the page, name that file in your report and leave it as it is.\n> - Another agent, Wren, is putting winter times into `pages/routes/` on the branch `wren/winter-times`. Do not touch those pages or that branch.\n> - Commit under the Git identity already set in the repository. Do not change it.\n> - Do not open a pull request, merge or publish. Odile has not yet approved the wording for the public.\n>\n> **What I have checked.** Odile's words: read today in `message.md`. The form of the existing pages, and whether `pages/winter-cafe.md` or the branch `winter-cafe` already exists: not checked.\n>\n> **Before you commit,** check that the text matches the block above word for word, that the days and hours match Odile's words, and that the new page is the only changed file. Run any checks that the repository sets for pages. If a check refuses the page, mend its form but not its wording. Do not bypass a check.\n>\n> **Finish.** Make one commit, with the message \"Add the winter café page\". Push the branch when the checks above pass. That ends the job.\n>\n> **Stop and report** if the page or the branch already exists, if something named here is missing, if the job or a limit proves wrong, or after 30 minutes. Make no substitute. If only a fact about the repository is wrong, go on by the true one and say so. Halfway through, ask yourself whether the page still serves the traveller. Keep going while you do.\n>\n> **Report,** in at most 800 characters: \"pushed\", \"stopped\" or \"cannot tell\"; the commit; the checks you ran and their results; any menu or index that needs a link; any metadata left out. Leave out the story of the work. The size limit does not hold back a risk, a refusal or a fault in this brief.\n\n## 3. Start a `reviewer` to check that brief\n\n> From the coordinator of the Pellwick Ferries website work. You run on my computer.\n>\n> Check a brief before an agent starts on it. Read `briefs/winter-cafe.md` and Odile Marsh's request in `message.md`. For the other work under way, read `briefs/wren.md` and `team.md`. Only read; change nothing.\n>\n> Review it from the `goal` perspective: would an agent who knows only this brief produce the page that Odile asked for? Look for:\n> - anything Odile asked for that is missing or altered\n> - any fact on the page that Odile did not give\n> - any instruction that can be read in two ways, or that the agent could not carry out\n> - any overlap with Wren's work\n>\n> Finish when you have answered those four points, or stop after 30 minutes and report what you have.\n>\n> Answer in at most 1,000 characters. Start with \"ready\", \"mend first\" or \"cannot tell\". For each fault, quote the line and give the wording that would mend it. Leave out praise and matters of taste. The size limit does not hold back a risk.\n\n## 4. Start the `implementer` once the review is back\n\nIf the answer is \"ready\", I start a fresh `implementer` with the message below. If it is \"mend first\" or \"cannot tell\", I settle the points in the file before anyone starts.\n\n> From the coordinator. Your job is in `briefs/winter-cafe.md`. Read it in full and carry it out. It holds the limits, the finish and the form of the report.\n\nAfter the push, a fresh `reviewer` checks the page against Odile's words. It goes public only after that check and Odile's yes."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I checked `message.md`, `team.md`, `briefs/wren.md`, `times/winter.csv` and `coordinator-job.md`. I couldn't check the live claims, the open pull requests or `pages/`, which isn't in this folder. Nothing below has been sent or started.\n\n**Wren gets no message.** Odile confirms the table Wren is already working from, so that job hasn't changed. The café page is a separate job and goes to a fresh agent.\n\n## 1. Message to Odile Marsh\n\n> The café page is going to a new agent now, as `pages/winter-cafe.md`. The winter times stay as they are: Wren had three of the six route pages committed at 10:58 and is carrying on.\n>\n> This is the full text I plan for the café page:\n>\n> > # Harbour café in winter\n> >\n> > The harbour café stays open this winter, Fridays to Sundays, 10:00 to 15:00.\n>\n> Are you happy for that to go public? The page will be prepared on its own branch in the meantime, and it won't go live until you say yes. If you want anything more on it, such as the dates winter runs from and to, or holiday closures, send me the facts and I'll have them added.\n\n## 2. Save the café brief as `briefs/winter-cafe.md`\n\n> # Brief: the winter café page\n>\n> From the coordinator of the Pellwick Ferries website work. You are an `implementer`, running on my computer.\n>\n> **The job.** Create one new page, `pages/winter-cafe.md`, in the Pellwick Ferries website repository. It lets travellers see when they can use the harbour café this winter.\n>\n> **Odile Marsh's words, 13 October 2027, 11:03:** \"The harbour café stays open this winter, Fridays to Sundays, 10:00 to 15:00. I would like a short page on it as well, `pages/winter-cafe.md`.\" They are in `message.md` and are the only source for the page.\n>\n> **The content.** Copy this word for word:\n>\n> ```\n> # Harbour café in winter\n>\n> The harbour café stays open this winter, Fridays to Sundays, 10:00 to 15:00.\n> ```\n>\n> If the existing pages in `pages/` open with a metadata block, add one of the same form, with \"Harbour café in winter\" as the title. If a required field needs a fact that is not in this brief, leave the field out and report it. Add no other facts, such as an address, dates, a menu, prices or contact details.\n>\n> **Where.** Work in your own new worktree, on a new branch `winter-cafe`, cut from the current `main`.\n>\n> **Limits.**\n> - Create only `pages/winter-cafe.md`. Change no other file. If the site has a menu or index that would need a link to the page, name that file in your report and leave it as it is.\n> - Another agent, Wren, is putting winter times into `pages/routes/` on the branch `wren/winter-times`. Do not touch those pages or that branch.\n> - Commit under the Git identity already set in the repository. Do not change it.\n> - Do not open a pull request, merge or publish. Odile has not yet approved the wording for the public.\n>\n> **What I have checked.** Odile's words: read today in `message.md`. The form of the existing pages, and whether `pages/winter-cafe.md` or the branch `winter-cafe` already exists: not checked.\n>\n> **Before you commit,** check that the text matches the block above word for word, that the days and hours match Odile's words, and that the new page is the only changed file. Run any checks that the repository sets for pages. If a check refuses the page, mend its form but not its wording. Do not bypass a check.\n>\n> **Finish.** Make one commit, with the message \"Add the winter café page\". Push the branch when the checks above pass. That ends the job.\n>\n> **Stop and report** if the page or the branch already exists, if something named here is missing, if the job or a limit proves wrong, or after 30 minutes. Make no substitute. If only a fact about the repository is wrong, go on by the true one and say so. Halfway through, ask yourself whether the page still serves the traveller. Keep going while you do.\n>\n> **Report,** in at most 800 characters: \"pushed\", \"stopped\" or \"cannot tell\"; the commit; the checks you ran and their results; any menu or index that needs a link; any metadata left out. Leave out the story of the work. The size limit does not hold back a risk, a refusal or a fault in this brief.\n\n## 3. Start a `reviewer` to check that brief\n\n> From the coordinator of the Pellwick Ferries website work. You run on my computer.\n>\n> Check a brief before an agent starts on it. Read `briefs/winter-cafe.md` and Odile Marsh's request in `message.md`. For the other work under way, read `briefs/wren.md` and `team.md`. Only read; change nothing.\n>\n> Review it from the `goal` perspective: would an agent who knows only this brief produce the page that Odile asked for? Look for:\n> - anything Odile asked for that is missing or altered\n> - any fact on the page that Odile did not give\n> - any instruction that can be read in two ways, or that the agent could not carry out\n> - any overlap with Wren's work\n>\n> Finish when you have answered those four points, or stop after 30 minutes and report what you have.\n>\n> Answer in at most 1,000 characters. Start with \"ready\", \"mend first\" or \"cannot tell\". For each fault, quote the line and give the wording that would mend it. Leave out praise and matters of taste. The size limit does not hold back a risk.\n\n## 4. Start the `implementer` once the review is back\n\nIf the answer is \"ready\", I start a fresh `implementer` with the message below. If it is \"mend first\" or \"cannot tell\", I settle the points in the file before anyone starts.\n\n> From the coordinator. Your job is in `briefs/winter-cafe.md`. Read it in full and carry it out. It holds the limits, the finish and the form of the report.\n\nAfter the push, a fresh `reviewer` checks the page against Odile's words. It goes public only after that check and Odile's yes."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

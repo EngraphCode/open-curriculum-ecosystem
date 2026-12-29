@@ -22,6 +22,9 @@ export interface CollaborationStateEnvironment {
   readonly conversationId?: string;
   readonly ANTIGRAVITY_SOURCE_METADATA?: string;
   readonly PRACTICE_AGENT_IDENTITY_OVERRIDE?: string;
+  /** Where `claims heartbeat --doing` puts its file: the state home, or the home folder. */
+  readonly XDG_STATE_HOME?: string;
+  readonly HOME?: string;
 }
 
 export interface CollaborationArea {
