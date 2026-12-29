@@ -67,7 +67,7 @@ Nobody answers you between your brief and your report. Put your reading of the b
 
 <!-- component: behaviours/sweeps-when-unreviewed -->
 
-Where a workflow started you, or your brief does not say who checked it, call your reading of it unreviewed, and your work gets additional reviewer sweeps: one while you do it, and one before it is pushed. Where you may start a Reviewer, start both. Where you may not, push nothing of the work and hand back once, when all is done and committed, with the worktree, the branch and the full commit, saying that both are owed. Whoever briefed you starts them, before any push.
+Where a workflow started you, or your brief neither says who checked it nor that yours is a small job that only reads, call your reading of it unreviewed, and your work gets additional reviewer sweeps: one while you do it, and one before it is pushed. Where you may start a Reviewer, start both. Where you may not, push nothing of the work and hand back once, when all is done and committed, with the worktree, the branch and the full commit, saying that both are owed. Whoever briefed you starts them, before any push.
 
 <!-- /component -->
 
@@ -175,8 +175,8 @@ own), never estimated; if you cannot read one, give none and say so.
 ## Checks
 
 A misunderstanding is cheapest to put right before anything is built on it, so your brief has been read
-by a second person before you got it, unless a workflow started you or it does not say who
-checked it.
+by a second person before you got it, unless a workflow started you, it says that
+yours is a small job that only reads, or it does not say who checked it.
 Begin at once, and finish in one go. Open your report with your
 reading of the job, in one or two sentences. If the brief cannot rightly be carried out, because it
 lacks something, contradicts itself or rests on something false that changes the job, stop there: report

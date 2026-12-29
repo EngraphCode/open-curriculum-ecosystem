@@ -168,7 +168,7 @@ On Codex, root plus the three Cricket roles fills the four-seat concurrency limi
    `reasoning_effort`, because the role files own those pins.
 2. Keep working while the normal wave runs. Collect all three returns.
 3. Reuse the same three agents with `followup_task`, supplying the identical frame with only
-   `STANCE: adversarial` changed (an exception to PDR-146, since each leg answers one short question).
+   `STANCE: adversarial` changed.
 4. Collect all six returns. A missing return is `UNDELIVERED`; do not re-adjudicate the same
    frame through a generic fallback.
 

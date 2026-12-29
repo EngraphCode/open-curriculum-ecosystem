@@ -36,7 +36,7 @@ The owner's words, 2026-12-29:
    step back.
 4. **A job does not change once its agent has started.** Other work, a mend after a review and changed
    facts are new jobs for fresh agents, and a running agent gets no message but an order to stop. A large
-   job that rests on unchecked assumptions has a scout first.
+   job that rests on unchecked assumptions has a scout first. A Cricket suite's two stances are one job.
 5. **Each brief sets the form and the largest size of the report.**
 6. **Templates for briefs are improved as long as the work goes on,** from what is measured.
 
