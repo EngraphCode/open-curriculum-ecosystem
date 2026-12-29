@@ -83,6 +83,7 @@
   // `.github/copilot-worktrees`). The search enters a folder whole or not at all,
   // so it leaves out `.claude/` (all of it is in `ignores`) and `.github/`, but
   // for `.github/.gitignore`: a `.gitignore` deeper in `.github/` does not count
-  // here. Do not start the glob with `!`.
+  // here. It also skips any root folder whose name begins with either. Do not
+  // start the glob with `!`.
   "gitignore": "{.gitignore,!(.claude|.github)/**/.gitignore,.github/.gitignore}",
 }

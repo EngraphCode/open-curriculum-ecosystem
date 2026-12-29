@@ -3,7 +3,8 @@
 import { describe, expect, it } from 'vitest';
 
 import type { PlanFileSystem } from './file-system.js';
-import { readRoots } from './read-roots.js';
+import { pageTermsOf } from './page-terms.js';
+import { readRoots as readRootsWith, type Root } from './read-roots.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
 
 /** A file system in which the folder that is asked for is a file. */
@@ -13,6 +14,11 @@ const fileAsFolder: PlanFileSystem = {
     throw Object.assign(new Error('not a directory'), { code: 'ENOTDIR' });
   },
 };
+
+/** No file here is Turtle, so nothing asks for a word. */
+const NO_TERMS = pageTermsOf([], '{}');
+const readRoots = async (roots: readonly Root[], fileSystem: PlanFileSystem) =>
+  readRootsWith(roots, fileSystem, NO_TERMS);
 
 describe('readRoots', () => {
   it('reads each plan at any depth, under its root and by its path from it', async () => {

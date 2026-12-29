@@ -5,6 +5,8 @@
  * @packageDocumentation
  */
 
+import path from 'node:path';
+
 import { lateFrontMatters, splitFile } from '@oaknational/graph-ingest/front-matter';
 import { mapErr, ok, type Result } from '@oaknational/result';
 import { isAlias, isMap, isScalar, isSeq, parseAllDocuments } from 'yaml';
@@ -12,7 +14,9 @@ import { isAlias, isMap, isScalar, isSeq, parseAllDocuments } from 'yaml';
 import type { GitRunner } from '../coordination/git.js';
 import type { CouldNotRunError } from './command-result.js';
 import { readOne, type PlanFileSystem, type TextFile } from './file-system.js';
+import type { PageTerms } from './page-terms.js';
 import type { PlanWords } from './plan-words.js';
+import { isTurtle, pageAsRead, speaksOfPlans, typesFromTurtle } from './turtle-page.js';
 
 /** The types of what a plan links to by its id, and that is no plan. */
 const RECORDS: ReadonlySet<string> = new Set(['DecisionRecord', 'ThingInUse']);
@@ -178,20 +182,51 @@ export function asGitSpells(
   );
 }
 
-/** Read each Markdown file of these. One that git lists and that is gone is taken out by this change. */
-export async function readMarkdown(
+/** How a file of Turtle is read as a page. */
+interface ReadingTurtle {
+  readonly terms: PageTerms;
+  /** Whether a file lies in a folder that is left out, where a plan is counted and not judged. */
+  readonly isOut: (file: string) => boolean;
+}
+
+/** The text that is judged of a file: that of the page, where it is Turtle. Nothing where that holds no plan. */
+async function asPage(
+  checkout: string,
+  file: TextFile,
+  { terms, isOut }: ReadingTurtle,
+): Promise<Result<TextFile | undefined, CouldNotRunError>> {
+  if (!isTurtle(file.path)) {
+    return ok(file);
+  }
+  // Another ontology in the checkout, with a fault in it or none, is no matter of the plans.
+  if (!speaksOfPlans(file.text)) {
+    return ok(undefined);
+  }
+  const place = path.join(checkout, file.path);
+  return isOut(file.path) ? typesFromTurtle(file, terms, place) : pageAsRead(file, terms, place);
+}
+
+/**
+ * Read each Markdown file of these, and each file of Turtle that holds a plan, as the page of the
+ * plan. One that git lists and that is gone is taken out by this change.
+ */
+export async function readTexts(
   checkout: string,
   files: readonly string[],
   fileSystem: PlanFileSystem,
+  turtle: ReadingTurtle,
 ): Promise<Result<readonly TextFile[], CouldNotRunError>> {
   const texts: TextFile[] = [];
-  for (const file of files.filter(isMarkdown)) {
+  for (const file of files.filter((one) => isMarkdown(one) || isTurtle(one))) {
     const read = await readOne(fileSystem, checkout, file);
-    if (read.ok) {
-      texts.push(read.value);
-    } else if (read.error.name !== 'missing-file') {
-      return read;
+    if (!read.ok && read.error.name === 'missing-file') {
+      continue;
     }
+    const page = read.ok ? await asPage(checkout, read.value, turtle) : read;
+    if (!page.ok) {
+      return page;
+    }
+    texts.push(...(page.value === undefined ? [] : [page.value]));
   }
   return ok(texts);
 }

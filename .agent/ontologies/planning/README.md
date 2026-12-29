@@ -8,7 +8,10 @@ So where there is none, first ask the owner for a vision: it stands only once th
 wait for that goes in [an older node](../../skills/planning/plan/references/older-plans.md), which does not make the
 check pass.
 
-You need nothing else on this page to write a plan. A plan is a Markdown file, and a program checks it.
+You need nothing else on this page to write a plan. A plan is one file, and a program checks it.
+The file is a Markdown page, whose name ends in `.md`, or it is Turtle, whose name ends in `.ttl`. The same rules hold for
+both. A plan stands in one form: a page and a Turtle file with the same `id`, both there together, are refused as
+`duplicate-id`. The templates below are pages.
 
 1. **Choose the level, and copy its template** into the folder of that level, under a file name of your own. The
    folders lie in the folder of plans of your repository, which is `.agent/plans/tiers/` here.
@@ -22,9 +25,12 @@ You need nothing else on this page to write a plan. A plan is a Markdown file, a
    | Work plan      | One job of a few minutes for an agent         | [`work-plan.md`](../../skills/planning/plan/assets/work-plan.md)           | `work-plans/<name>.md`      |
    | Job card       | A small piece of a job that leaves no choices | [`job-card.md`](../../skills/planning/plan/assets/job-card.md)             | `job-cards/<name>.md`       |
 
+   In Turtle, the file has the same path but for its ending, `.ttl`.
+
 2. **Fill it in** as its comments say, and take the comments out. Each plan names the one above it by its `id`. Where
    you write plans that name each other, get their ids first: `pnpm agent-tools:plans --ids 5` prints five.
 3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the other ids and the version. Do this after each change.
+   In Turtle it writes the version alone: take every id from `--ids`.
 4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
    prints which work is ready.
 
@@ -305,6 +311,9 @@ else. A plan has the same address there as in the plans that are checked, so a r
 A query that names a graph which `planning.ttl` does not declare as an `sd:Graph` is refused. Inside `GRAPH` there are
 the plans of main, with the marks and the derived relations of them, and the lists of main, and not the ontology or the
 places: what is asked of those stands outside.
+
+A plan is read there as a page or as Turtle, as today's are. One that was the one and is now the other, at the same path but
+for the ending, counts as moved. A Turtle file there that cannot be read stops the run, by the name `unreadable-on-main`.
 
 A plan there may have a field or a heading that no plan has today. What of it cannot be read is left out, and is said of the plan:
 `GRAPH plan:onMain { ?plan plan:leftOut plan:hasAgreement }` finds a plan whose agreement was there and could not be read,

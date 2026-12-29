@@ -19,22 +19,11 @@ import {
 
 import { inOrder } from './in-order.js';
 import type { MarkTerms } from './mark-terms.js';
-import { PLAN, PLAN_BASE, PLANNING, RDF_TYPE } from './vocabulary.js';
+import { OF_THE_FILE, PLAN, PLAN_BASE, PLANNING, RDF_TYPE } from './vocabulary.js';
 
 const ofPlan = (...names: readonly string[]): ReadonlySet<string> =>
   new Set(names.map((name) => PLAN + name));
 
-/** What the loader says of a file and its text, and no author typed. */
-const OF_THE_FILE = ofPlan(
-  'readFrom',
-  'filePath',
-  'idBefore',
-  'lineCount',
-  'characterCount',
-  'frontMatterCount',
-  'frontMatterCommentCount',
-  'tickedBoxCount',
-);
 /** Which text this is, and who agreed to it. The plan's own id is left out too, as an address. */
 const OF_THE_TEXT = ofPlan('hasVersion', 'hasAgreement');
 /** What may change in a plan that is agreed: its state, and which requests it answers. */

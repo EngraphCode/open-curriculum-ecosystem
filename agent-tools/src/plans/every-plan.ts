@@ -26,7 +26,7 @@ export async function findEveryPlan(
   roots: readonly Root[],
   sources: Sources,
 ): Promise<Result<readonly PlansOfRepository[], CouldNotRunError>> {
-  const read = await readRoots(roots, sources.fileSystem);
+  const read = await readRoots(roots, sources.fileSystem, sources.words.page);
   if (!read.ok) {
     return read;
   }

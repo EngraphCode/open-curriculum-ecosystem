@@ -58,6 +58,7 @@ describe('the title a prompt sets', () => {
   it.each([
     ['coordinator', 'Coordinator'],
     ['lead-coordinator', 'Lead Coordinator'],
+    ['goal-aligner', 'Goal Aligner'],
     ['implementer', 'implementer'],
   ])('adds the role of agent type %s as %s', (agentType, role) => {
     expect(run({ payload: prompt({ agent_type: agentType }) }).written).toStrictEqual([
