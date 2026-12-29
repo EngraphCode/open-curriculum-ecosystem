@@ -46,6 +46,15 @@ describe('coverageOf', () => {
       'the ten words asked for, and then the words of another text',
       'Lock the back door at six, check that the oven: dear reader, welcome to our bakery',
     ],
+    [
+      'a heading from above its section, and then the section at length',
+      `Closing rules for evening staff. ${LONG_BODY}`,
+    ],
+    [
+      'a long heading from above its section, and then 25 words of the section',
+      'Closing rules for all the evening staff of the bakery. Lock the back door at six, check ' +
+        'that the oven is cold, and put out the lamps. Leave the front window open a little in summer',
+    ],
   ])('keeps the findings of a scan that copied %s', (_, copied) => {
     const { counted, notOpened } = coverageOf({
       pairs: ['s001 duty'],
@@ -59,7 +68,7 @@ describe('coverageOf', () => {
   it.each([
     [
       'another text after only five right words',
-      'Lock the back door at noon, dear reader, and welcome to our bakery',
+      'Lock the back door at noon, dear reader, welcome to our bakery',
     ],
     ['words from far down the section', 'Write in the book who closed the shop and at what time'],
   ])('refuses a scan that copied %s', (_, copied) => {
