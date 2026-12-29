@@ -170,17 +170,6 @@ describe('a plan in Turtle', () => {
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(/^link: .*\/alpha\/docs\/a\.ttl/u);
   });
-
-  it('is not written over with a page by the stamp, which says so', async () => {
-    const { exitCode, output, written } = await run(
-      { [`${PLANS}/work-plan.ttl`]: workPlanTurtle() },
-      ['--stamp'],
-    );
-
-    expect(exitCode).toBe(1);
-    expect(written.filter((file) => file.endsWith('.ttl'))).toStrictEqual([]);
-    expect(output.join('\n')).toContain('work-plan.ttl: not-a-page: ');
-  });
 });
 
 describe('Turtle that holds no plan', () => {

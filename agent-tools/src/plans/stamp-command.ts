@@ -7,12 +7,12 @@
 import path from 'node:path';
 
 import type { PlanText } from '@oaknational/graph-ingest/front-matter';
-import { err, type Result } from '@oaknational/result';
+import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlanningOntology } from './build-graph.js';
 import { couldNotRun, type CommandResult, type CouldNotRunError } from './command-result.js';
 import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
-import type { ReadError, TextFile } from './file-system.js';
+import { readOne, type ReadError, type TextFile } from './file-system.js';
 import { inOrder } from './in-order.js';
 import { foldersNotRead } from './plan-lists.js';
 import { fileOf } from './places.js';
@@ -23,9 +23,10 @@ import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
 import { planIn, type Root } from './read-roots.js';
 import { stamp } from './stamp.js';
 import { stampedVersion } from './stamp-ontology.js';
+import { stampTurtle } from './stamp-turtle.js';
 import type { Mint } from './uuid-v7.js';
 import { isTurtle } from './turtle-page.js';
-import { writeOne, type PlanWriter, type WriteError } from './write-file.js';
+import { writeOne, type PlanWriter } from './write-file.js';
 
 const said = (output: readonly string[]): CommandResult => ({ exitCode: 0, output, errors: [] });
 
@@ -36,12 +37,8 @@ export interface Stamping extends Sources {
   readonly ontology: PlanningOntology;
 }
 
-/** Why a plan in Turtle is not stamped: what is stamped here is the text of a page, which must not take the place of the Turtle. */
-const NO_PAGE = {
-  name: 'not-a-page',
-  message:
-    'It is Turtle, and the stamp writes into pages only, so the file is as it was. By its text it needs an id or a new version.',
-};
+/** The faults that are the disk's, and not the plan's. */
+const OF_THE_DISK: ReadonlySet<string> = new Set(['unwritable', 'unreadable', 'missing-file']);
 
 /** A file that was not stamped, with a line for each cause. */
 const notStamped = (
@@ -50,11 +47,11 @@ const notStamped = (
 ): {
   readonly file: string;
   readonly lines: readonly string[];
-  /** Whether the disk did not take it. */
+  /** Whether the disk did not give it or take it. */
   readonly isClosed: boolean;
 } => ({
   file: fileOf(plan),
-  isClosed: faults.some(({ name }) => name === 'unwritable'),
+  isClosed: faults.some(({ name }) => OF_THE_DISK.has(name)),
   lines: faults.map(({ name, message }) => onOneLine(`- ${fileOf(plan)}: ${name}: ${message}`)),
 });
 
@@ -68,13 +65,30 @@ const listLines = (all: readonly Pick<PlansOfRepository, 'lists'>[]): readonly s
     })),
   );
 
-/** Put the new text of a plan in its place, or say why it is not put there. */
-async function putText(
-  fileSystem: PlanWriter,
-  file: string,
-  text: string,
-): Promise<Result<void, WriteError | typeof NO_PAGE>> {
-  return isTurtle(file) ? err(NO_PAGE) : writeOne(fileSystem, file, text);
+/** A plan that was found, and where its file is. What is judged of one in Turtle is its page. */
+interface Found {
+  readonly top: string;
+  readonly plan: PlanText;
+}
+
+/** Stamp the file of one plan, and say whether it had to be written. */
+async function stampFile(
+  { top, plan }: Found,
+  { fileSystem, mint, ontology }: Stamping,
+): Promise<Result<boolean, readonly Pick<CouldNotRunError, 'name' | 'message'>[]>> {
+  const held = isTurtle(plan.path) ? await readOne(fileSystem, top, plan.path) : ok(plan);
+  if (!held.ok) {
+    return err([held.error]);
+  }
+  const { text } = held.value;
+  const stamped = isTurtle(plan.path)
+    ? await stampTurtle({ ...plan, text }, mint, ontology)
+    : await stamp(plan, mint, ontology);
+  if (!stamped.ok || stamped.value === text) {
+    return stamped.ok ? ok(false) : stamped;
+  }
+  const put = await writeOne(fileSystem, path.join(top, plan.path), stamped.value);
+  return put.ok ? ok(true) : err([put.error]);
 }
 
 /**
@@ -86,30 +100,21 @@ export async function stampPlans(
   roots: readonly Root[],
   stamping: Stamping,
 ): Promise<CommandResult> {
-  const { fileSystem, mint, ontology } = stamping;
   const all = await findEveryPlan(roots, stamping);
   if (!all.ok) {
     return couldNotRun(all.error);
   }
   const found = all.value.flatMap(({ repository, checkout, plans }) =>
-    plans.map((file) => ({
-      file: path.join(checkout.top, file.path),
-      plan: planIn(repository, checkout, file),
-    })),
+    plans.map((file) => ({ top: checkout.top, plan: planIn(repository, checkout, file) })),
   );
   const written: string[] = [];
   const left: ReturnType<typeof notStamped>[] = [];
-  for (const { file, plan } of found) {
-    const stamped = await stamp(plan, mint, ontology);
-    if (!stamped.ok) {
-      left.push(notStamped(plan, stamped.error));
-    } else if (stamped.value !== plan.text) {
-      const placed = await putText(fileSystem, file, stamped.value);
-      if (placed.ok) {
-        written.push(fileOf(plan));
-      } else {
-        left.push(notStamped(plan, [placed.error]));
-      }
+  for (const one of found) {
+    const isWritten = await stampFile(one, stamping);
+    if (!isWritten.ok) {
+      left.push(notStamped(one.plan, isWritten.error));
+    } else if (isWritten.value) {
+      written.push(fileOf(one.plan));
     }
   }
   const causes = left.toSorted((a, b) => inOrder(a.file, b.file)).flatMap((one) => one.lines);
