@@ -116,8 +116,8 @@ frame it differently.
   notification or output of yours shows that they are here.
 - **When they say that they are away or back, record it:** `pnpm agent-tools:presence away` or `back`. `away`
   outranks whatever is measured.
-- **Send a notification when something truly waits for them and when a long task has ended;** in doubt too, unless they are
-  asleep: one was held back, and the work waited for nobody.
+- **Send a notification when something truly waits for them and when a long task has ended;** in doubt too, but never while
+  they are asleep, save for a harm that grows: one was held back, and the work waited for nobody.
 - **Say beforehand what you are about to do** where it destroys, publishes or reaches somebody else.
 - **While they are away, card only what you really need them for now:** other work waits on it, or something is lost
   by waiting. The rest goes on the list of what waits, and on a card when they are back. A card holds your session:
