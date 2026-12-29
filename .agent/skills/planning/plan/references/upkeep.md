@@ -43,7 +43,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 | --- | --- |
 | Upkeep of a thing in use, of any class, that is one work plan, or one job card by itself | No yes. The Coordinator says first that it is upkeep, and of which class. Whoever must approve a change to the live thing still does |
 | A repair or maintenance of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
-| Upkeep of a thing in use that is the size of a delivery plan, the answer to a critical advisory too | `agreed` on itself, or on the strategic plan that it serves |
+| Upkeep of a thing in use that is the size of a delivery plan, the answer to a critical advisory too | `agreed` on itself, or on the strategic plan that it serves, and its [signed list of objectives](running-a-plan.md#the-owners-own-words) |
 
 Work that `main` has under another plan is no upkeep because its `kind` was changed: it still needs the agreement.
 

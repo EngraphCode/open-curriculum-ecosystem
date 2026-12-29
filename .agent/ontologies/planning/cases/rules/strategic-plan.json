@@ -1,4 +1,18 @@
 {
+  "steps": {
+    "the strategic plan has none of the five": [
+      {
+        "in": "example/strategic-plans/first-loans.md",
+        "from": "## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n",
+        "to": ""
+      },
+      {
+        "in": "example/strategic-plans/first-loans.md",
+        "from": "- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n",
+        "to": "- A household with no drill can hang a shelf.\n"
+      }
+    ]
+  },
   "cases": [
     {
       "rule": "strategic-plan-serves",
@@ -239,6 +253,171 @@
       ]
     },
     {
+      "rule": "strategic-plan-section-why",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "The library has tools and no loans yet, so nobody knows whether a street will share.",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "The library has tools and no loans yet, so nobody knows whether a street will share.",
+              "to": "<!-- to be written -->"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "The library has tools and no loans yet, so nobody knows whether a street will share.",
+              "to": "..."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "The library has tools and no loans yet, so nobody knows whether a street will share.",
+              "to": "1"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "The library has tools and no loans yet, so nobody knows whether a street will share.",
+              "to": ""
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-impact at example/strategic-plans/first-loans.md"
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{strat}> plan:why \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "do": "the strategic plan has none of the five"
+            }
+          ],
+          "also": [
+            "plan-impact at example/strategic-plans/first-loans.md",
+            "strategic-plan-section-who-gains at example/strategic-plans/first-loans.md"
+          ],
+          "says": {
+            "example/strategic-plans/first-loans.md": "Under `## Why`, write why this bet is made. Say what is wrong or missing, and what goes on, or gets worse, for as long as nothing is done."
+          }
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the strategic plan has none of the five"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/strategic-plans/first-loans.md",
+            "strategic-plan-section-who-gains at example/strategic-plans/first-loans.md"
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "do": "the strategic plan has none of the five"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ],
+          "also": [
+            "plan-impact at example/strategic-plans/first-loans.md",
+            "strategic-plan-section-who-gains at example/strategic-plans/first-loans.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "The library has tools and no loans yet, so nobody knows whether a street will share.",
+            "to": "Something else, in other words."
+          }
+        ]
+      ]
+    },
+    {
       "rule": "strategic-plan-section-outcome",
       "refused": [
         {
@@ -298,7 +477,7 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "## Who gains\n\n- A household with no drill can hang a shelf.\n",
+              "from": "## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n",
               "to": ""
             }
           ]
@@ -310,7 +489,7 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "## Who gains\n\n- A household with no drill can hang a shelf.\n",
+              "from": "## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n",
               "to": "## Who gains\n\n"
             }
           ]
@@ -322,8 +501,35 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "## Who gains\n\n- A household with no drill can hang a shelf.\n",
+              "from": "## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n",
               "to": "## Who gains\n\n<!-- to be written -->\n\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n",
+              "to": "- A household can borrow a tool.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009> plan:whoGains \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
             }
           ]
         }
@@ -332,8 +538,15 @@
         [
           {
             "in": "example/strategic-plans/first-loans.md",
-            "from": "- A household with no drill",
-            "to": "- Any household with no drill"
+            "from": "- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n",
+            "to": "- **Any household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n",
+            "to": "- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n- **A neighbour with two saws**\n  - **When:** They clear out their shed.\n  - **Value:** Lend one of them, and get it back.\n  - **Not yet:** The library is new.\n"
           }
         ]
       ]

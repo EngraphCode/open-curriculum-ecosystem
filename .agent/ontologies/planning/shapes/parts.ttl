@@ -22,9 +22,9 @@ rule:criterion-text a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5e-74ff-8bec-1d061d92340b" ;
   rdfs:comment "Reads `text` of each criterion." ;
   sh:targetClass plan:Criterion ;
-  sh:path plan:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:path plan:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
   sh:severity sh:Violation ;
-  sh:message "A criterion has one `text`: what is true once the plan is complete." .
+  sh:message "A criterion has one `text`: what is true once the plan is complete, in words." .
 
 rule:criterion-proofs a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5f-7df0-b5e0-19139522f833" ;
@@ -119,9 +119,9 @@ rule:proof-shows a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa60-7fea-8c4b-1ba549f6fbae" ;
   rdfs:comment "Reads `shows` of each proof." ;
   sh:targetClass plan:Proof ;
-  sh:path plan:shows ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:path plan:shows ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
   sh:severity sh:Violation ;
-  sh:message "A proof has one `shows`: what will be seen if the criterion is met." .
+  sh:message "A proof has one `shows`: what will be seen if the criterion is met, in words." .
 
 rule:proof-runs a sh:PropertyShape ;
   dcterms:identifier "01a2aea3-12ff-7e69-bea8-58e9c3b58a67" ;
@@ -145,7 +145,7 @@ rule:proof-command a sh:PropertyShape ;
   sh:targetClass plan:Proof ;
   sh:path plan:command ; sh:maxCount 1 ; sh:not [ sh:pattern "^(([^'\"]|'[^']*'|\"[^\"]*\")*[;&|({\\n])?\\s*cd(\\s|$)" ] ;
   sh:severity sh:Violation ;
-  sh:message "A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`. On a job card each proof has one, and needs no `runs`." .
+  sh:message "A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`." .
 
 rule:proof-no-other a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa60-709e-872a-e2410a2edab3" ;
@@ -355,7 +355,7 @@ rule:step-at-most a sh:NodeShape ;
       [ sh:path plan:atMost ; sh:maxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "The step with `recognises` has one `at_most`, a whole number from 1, without quotes: the greatest number of things that it goes through. No other step has it. Count the things before you choose it." .
+  sh:message "The step with `recognises` has one `at_most`, a whole number from 1, without quotes: the greatest number of things that it goes through. No other step has it. Count the things before you choose it. Choose a number well above the count, since it is there to stop a run that meets far more than was planned for, and not to test the count." .
 
 rule:step-script a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa64-7f23-af12-6f83a3ae509e" ;
@@ -375,7 +375,7 @@ rule:step-command a sh:NodeShape ;
     [ sh:property [ sh:path plan:command ; sh:minCount 1 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "A step has one `command` at most: the whole line, as it is typed at the root of the card's own repository, with no `cd`. A step with a `script` has one, which runs that script." .
+  sh:message "A step has one `command` at most: the whole line, as it is typed at the root of the card's own repository, with no `cd`. A step with a `script` has one, which runs that script. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named." .
 
 rule:step-expected a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa64-79a6-aa61-7c0f81dd33d4" ;

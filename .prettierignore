@@ -9,7 +9,7 @@ pnpm-lock.yaml
 .pnpm-store
 **/.pnpm-store
 CHANGELOG.md
-reference
+/reference/
 scratch
 
 # Generated files (DO NOT FORMAT)

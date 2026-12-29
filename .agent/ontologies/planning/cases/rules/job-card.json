@@ -695,9 +695,6 @@
               "from": "## Who gains\n\n- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n",
               "to": ""
             }
-          ],
-          "also": [
-            "plan-gain at example/job-cards/which-names.md"
           ]
         },
         {
@@ -710,9 +707,6 @@
               "from": "## Who gains\n\n- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n",
               "to": "## Who gains\n\n"
             }
-          ],
-          "also": [
-            "plan-gain at example/job-cards/which-names.md"
           ]
         },
         {
@@ -725,9 +719,33 @@
               "from": "## Who gains\n\n- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n",
               "to": "## Who gains\n\n<!-- to be written -->\n\n"
             }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
           ],
-          "also": [
-            "plan-gain at example/job-cards/which-names.md"
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n",
+              "to": "- The one who writes the list holds each tool once.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> plan:whoGains \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
           ]
         }
       ],
@@ -737,6 +755,13 @@
             "in": "example/job-cards/which-names.md",
             "from": "- **The one who writes the list**\n",
             "to": "- **Whoever comes**\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n",
+            "to": "- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n"
           }
         ]
       ]
