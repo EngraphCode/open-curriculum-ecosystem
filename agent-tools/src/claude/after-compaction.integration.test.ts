@@ -47,12 +47,12 @@ describe('the SessionStart context after a compaction', () => {
     ['a role whose template is gone', { agent_type: 'lost' }],
     ['a role that leads out of the agents folder', { agent_type: '../outside' }],
     ['a role that is not text', { agent_type: ['guide'] }],
-  ])('leads a session with %s to the regrounding page', (_case, fields) => {
-    const context = contextFor({ source: 'compact', ...fields });
+  ])('gives a session with %s the same text, without the path', (_case, fields) => {
+    const withPath = contextFor({ source: 'compact', agent_type: 'guide' });
 
-    expect(context.startsWith(`${IDENTITY_ONLY}\n`)).toBe(true);
-    expect(context).toContain(REGROUNDING);
-    expect(context).not.toContain('.agent/sub-agents/templates/');
+    expect(contextFor({ source: 'compact', ...fields })).toBe(
+      withPath.replace(`: \`${TEMPLATE}\``, ''),
+    );
   });
 
   it.each(['startup', 'resume', 'clear', 'fork', undefined])(

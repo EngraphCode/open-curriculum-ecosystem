@@ -9,8 +9,8 @@
  * agent file, which already names it, so there is no second list either.
  *
  * `agent_type` comes from outside: only a plain agent name is ever made part of
- * a path. Whatever cannot be read or used gives the words for a session with no
- * role, or none at all, and never a failure.
+ * a path. Whatever cannot be read or used gives the same words without the
+ * template's path, or none at all, and never a failure.
  *
  * @packageDocumentation
  */
@@ -57,9 +57,8 @@ export function afterCompactionContext(input: AfterCompactionInput): string | un
   }
   const regrounding = `${projectRoot}/${REGROUNDING_PATH}`;
   const template = templateFor(fields.agent_type, projectRoot, readTextFile);
-  return template === undefined
-    ? wordsWithNoRole(regrounding)
-    : wordsForRole(template, regrounding);
+  const definition = template === undefined ? '' : `: \`${template}\``;
+  return `[After a compaction] Identify your agent role, and read its definition again, whole, before anything else${definition}. Then take the four first steps in \`${regrounding}\`.`;
 }
 
 /** The path of the role's template, where its agent file names one that is there. */
@@ -78,21 +77,6 @@ function templateFor(
   }
   const template = `${projectRoot}/${named}`;
   return readTextFile(template) === undefined ? undefined : template;
-}
-
-function wordsForRole(template: string, regrounding: string): string {
-  return [
-    "[After a compaction] The compaction has just landed. The messages kept above are from before it, and your role's page is no longer in view.",
-    `Your next call, before any message or other work, is Read on \`${template}\`, whole: it holds the limits that the summary lost. What waits can wait for one call, unless the human engineer has said stop.`,
-    `Then take the four first steps in \`${regrounding}\`, beginning with the human engineer's own messages. Load again the skill that you were working by, and read your own record of the work, and the record behind each limit, before you rely on the summary.`,
-  ].join('\n');
-}
-
-function wordsWithNoRole(regrounding: string): string {
-  return [
-    '[After a compaction] The compaction has just landed. The messages kept above are from before it.',
-    `Your next call, before any other work, is Read on \`${regrounding}\`. Take its four first steps: the summary does not carry all of the human engineer's own words. Then load again the skill that you were working by.`,
-  ].join('\n');
 }
 
 function parseFields(stdinText: string): CompactionFields | undefined {

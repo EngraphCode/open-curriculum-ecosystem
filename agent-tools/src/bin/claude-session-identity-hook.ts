@@ -42,7 +42,7 @@ function emit(): void {
   process.stdout.write(`${JSON.stringify(plan.hookOutput)}\n`);
 }
 
-/** A file that cannot be read counts as none: the session then gets the text for no role. */
+/** A file that cannot be read counts as none: the text then names no template. */
 function readTextFile(absolutePath: string): string | undefined {
   try {
     return readFileSync(absolutePath, 'utf8');
