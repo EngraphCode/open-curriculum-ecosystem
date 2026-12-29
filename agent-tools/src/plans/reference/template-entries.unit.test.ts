@@ -12,6 +12,7 @@ import { PLAN, RULE_BASE } from '../vocabulary.js';
 import { templateEntries } from './template-entries.js';
 
 const PREFIXES = `
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix plan: <${PLAN}> .
 @prefix rule: <${RULE_BASE}> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -36,7 +37,9 @@ function ontologyOf(terms: string, shapes: string, words: object): PlanningOntol
 }
 
 const GARDEN_TERMS = `
-plan:GardenPlan rdfs:subClassOf plan:Plan ; skos:scopeNote "Keep it to one garden."@en .
+plan:GardenPlan rdfs:subClassOf plan:Plan ; skos:scopeNote "Keep it to one garden."@en ;
+  plan:filePattern "^garden-plans/[^/]+[.]md$" ; plan:ownAnswers "What this garden adds." ;
+  plan:maxLines 20 ; plan:maxCharacters 1200 ; plan:maxFrontMatter 900 .
 plan:waterBy skos:definition "Who waters it."@en ; rdfs:range plan:Person .
 plan:hasBed skos:definition "A bed of the garden."@en ;
   rdfs:subPropertyOf plan:holds ; rdfs:range plan:Bed .
@@ -224,6 +227,22 @@ const BLANK = [
   },
 ];
 
+/** The shapes of a tier that has one field, `jobs`. */
+const jobsOnly = (type: string, name: string): string => `
+      rule:${name}-no-other sh:targetClass plan:${type} ; sh:closed true ;
+        sh:ignoredProperties ( plan:jobs ) .
+      rule:${name}-jobs sh:path plan:jobs ; sh:message "One job at least." .`;
+
+/** The fields of that tier, with what is said of the `action` of a job. */
+const jobsWith = (message: string): object => ({
+  fields: [{ word: 'jobs', part: { fields: [{ word: 'action', message, many: false }] } }],
+});
+
+/** The fields of that tier, with the values that are offered for the `mood` of a job. */
+const moodsWith = (message: string, values: readonly object[]): object => ({
+  fields: [{ word: 'jobs', part: { fields: [{ word: 'mood', message, values }] } }],
+});
+
 describe('the entries of a template', () => {
   it('are the fields and the headings of a tier in the order of its closed list', () => {
     const garden = ontologyOf(GARDEN_TERMS, GARDEN_SHAPES, GARDEN_WORDS);
@@ -235,6 +254,9 @@ describe('the entries of a template', () => {
           type: 'GardenPlan',
           name: 'garden-plan',
           note: 'Keep it to one garden.',
+          file: 'garden-plans/<name>.md',
+          answers: 'What this garden adds.',
+          limits: { lines: 20, characters: 1200, frontMatter: 900 },
           fields: [
             {
               ...none,
@@ -319,6 +341,63 @@ describe('the entries of a template', () => {
         },
       ]),
     );
+  });
+
+  it('say of a part, in the tier that has a rule of its own for it, what that rule says', () => {
+    const ontology = ontologyOf(
+      `plan:ParkPlan rdfs:subClassOf plan:Plan . plan:YardPlan rdfs:subClassOf plan:Plan .
+       plan:jobs skos:definition "What is done."@en ;
+         rdfs:subPropertyOf plan:holds ; rdfs:range plan:Job .
+       plan:action skos:definition "What is done in one job."@en .`,
+      `${jobsOnly('ParkPlan', 'park-plan')}${jobsOnly('YardPlan', 'yard-plan')}
+       rule:job-no-other sh:targetClass plan:Job ; sh:closed true ;
+         sh:ignoredProperties ( plan:action ) .
+       rule:job-action sh:path plan:action ; sh:maxCount 1 ; sh:message "One action." .
+       rule:park-plan-job-action sh:path plan:jobs ; sh:message "One action, in the open." .`,
+      { ...GARDEN_WORDS, ParkPlan: `${PLAN}ParkPlan`, YardPlan: `${PLAN}YardPlan` },
+    );
+
+    expect(templateEntries(ontology)).toMatchObject({
+      value: [
+        { type: 'ParkPlan', ...jobsWith('One action, in the open.') },
+        { type: 'YardPlan', ...jobsWith('One action.') },
+      ],
+    });
+  });
+
+  it('offer in a part only the values that the rule of the tier itself allows', () => {
+    const ontology = ontologyOf(
+      `plan:ParkPlan rdfs:subClassOf plan:Plan . plan:YardPlan rdfs:subClassOf plan:Plan .
+       plan:jobs skos:definition "What is done."@en ;
+         rdfs:subPropertyOf plan:holds ; rdfs:range plan:Job .
+       plan:mood skos:definition "How it is done."@en .
+       ${CALM} plan:pleased a plan:Mood ; skos:definition "It pleases."@en .`,
+      `${jobsOnly('ParkPlan', 'park-plan')}${jobsOnly('YardPlan', 'yard-plan')}
+       rule:job-no-other sh:targetClass plan:Job ; sh:closed true ;
+         sh:ignoredProperties ( plan:mood ) .
+       rule:job-mood sh:path plan:mood ; sh:maxCount 1 ; sh:class plan:Mood ; sh:message "One mood." .
+       rule:park-plan-job-mood sh:path ( plan:jobs plan:mood ) ; sh:in ( plan:calm ) ;
+         sh:message "A calm one." .`,
+      {
+        ParkPlan: `${PLAN}ParkPlan`,
+        YardPlan: `${PLAN}YardPlan`,
+        jobs: {
+          '@id': `${PLAN}jobs`,
+          '@context': {
+            mood: { '@id': `${PLAN}mood`, '@type': '@vocab', '@context': MOOD_WORDS },
+          },
+        },
+      },
+    );
+    const calm = { word: 'calm', definition: 'It soothes.' };
+    const glad = { word: 'glad', definition: 'It pleases.' };
+
+    expect(templateEntries(ontology)).toMatchObject({
+      value: [
+        { type: 'ParkPlan', ...moodsWith('A calm one.', [calm]) },
+        { type: 'YardPlan', ...moodsWith('One mood.', [glad, calm]) },
+      ],
+    });
   });
 
   it('have the values of a closed list, in the order of their words in the context', () => {

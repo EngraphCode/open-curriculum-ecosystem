@@ -1,4 +1,18 @@
 {
+  "steps": {
+    "the vision has none of the five": [
+      {
+        "in": "example/planning-vision.md",
+        "from": "## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n",
+        "to": ""
+      },
+      {
+        "in": "example/planning-vision.md",
+        "from": "\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n",
+        "to": ""
+      }
+    ]
+  },
   "cases": [
     {
       "rule": "vision-repository",
@@ -48,7 +62,7 @@
           "changes": [
             {
               "in": "example/planning-vision.md",
-              "from": "agreed:\n  - id: {vision-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b279-c1e3-7349-8753-641b72cad47b\n",
+              "from": "agreed:\n  - id: {vision-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-7585-80f2-0bdd7d9760f2\n",
               "to": ""
             }
           ]
@@ -72,6 +86,171 @@
             "in": "example/planning-vision.md",
             "from": "    at: 2026-01-05T09:00:00Z\n",
             "to": "    at: 2026-01-04T09:00:00Z\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "vision-section-why",
+      "refused": [
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.",
+              "to": "<!-- to be written -->"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.",
+              "to": "..."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.",
+              "to": "1"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.",
+              "to": ""
+            },
+            {
+              "in": "example/planning-vision.md",
+              "from": "\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-impact at example/planning-vision.md"
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{vision}> plan:why \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "do": "the vision has none of the five"
+            }
+          ],
+          "also": [
+            "plan-impact at example/planning-vision.md",
+            "vision-section-who-gains at example/planning-vision.md"
+          ],
+          "says": {
+            "example/planning-vision.md": "Under `## Why`, write why this repository is there. Say what people would have to live with, or go without, if nobody worked on it."
+          }
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the vision has none of the five"
+            },
+            {
+              "in": "example/planning-vision.md",
+              "from": "  - id: {vision-agreed}\n    at: 2026-01-05T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/planning-vision.md",
+            "vision-section-who-gains at example/planning-vision.md"
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "do": "the vision has none of the five"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ],
+          "also": [
+            "plan-impact at example/planning-vision.md",
+            "vision-section-who-gains at example/planning-vision.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/planning-vision.md",
+            "from": "Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.",
+            "to": "Something else, in other words."
           }
         ]
       ]
@@ -127,6 +306,212 @@
       ]
     },
     {
+      "rule": "vision-section-who-gains",
+      "refused": [
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+              "to": "## Who gains\n\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+              "to": "## Who gains\n\n<!-- to be written -->\n\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/planning-vision.md",
+              "from": "## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "vision-section-why at example/planning-vision.md"
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n",
+              "to": ""
+            },
+            {
+              "in": "example/planning-vision.md",
+              "from": "## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-impact at example/planning-vision.md"
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{vision}> plan:whoGains \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "another/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "repository": "another"
+            },
+            {
+              "copy": "example/planning-vision.md",
+              "to": "another/planning-vision.md"
+            },
+            {
+              "listOf": "example",
+              "readWith": [
+                "example",
+                "another"
+              ]
+            },
+            {
+              "listOf": "another",
+              "readWith": [
+                "another",
+                "example"
+              ]
+            },
+            {
+              "in": "another/planning-vision.md",
+              "from": "## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+              "to": ""
+            },
+            {
+              "in": "example/planning-vision.md",
+              "from": "\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-impact at example/planning-vision.md"
+          ]
+        },
+        {
+          "at": [
+            "another/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "repository": "another"
+            },
+            {
+              "copy": "example/planning-vision.md",
+              "to": "another/planning-vision.md"
+            },
+            {
+              "listOf": "example",
+              "readWith": [
+                "example",
+                "another"
+              ]
+            },
+            {
+              "listOf": "another",
+              "readWith": [
+                "another",
+                "example"
+              ]
+            },
+            {
+              "in": "another/planning-vision.md",
+              "from": "## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+              "to": ""
+            },
+            {
+              "in": "example/planning-vision.md",
+              "from": "## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "vision-section-why at example/planning-vision.md"
+          ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+              "to": "- A household can borrow a tool.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/planning-vision.md",
+            "from": "- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+            "to": "- **Any household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/planning-vision.md",
+            "from": "- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+            "to": "- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n- **A neighbour with two saws**\n  - **When:** They clear out their shed.\n  - **Value:** Lend one of them, and get it back.\n  - **Not yet:** The library is new.\n"
+          }
+        ]
+      ]
+    },
+    {
       "rule": "vision-no-other",
       "refused": [
         {
@@ -173,7 +558,7 @@
             {
               "in": "example/planning-vision.md",
               "from": "## The vision",
-              "to": "## Who gains\n\nAll.\n\n## The vision"
+              "to": "## Intent\n\nAll.\n\n## The vision"
             }
           ]
         },

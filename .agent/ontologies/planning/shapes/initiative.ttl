@@ -49,29 +49,23 @@ rule:initiative-priority a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "`priority` is one whole number from 1, without quotes." .
 
-rule:initiative-section-the-change-wanted a sh:PropertyShape ;
-  dcterms:identifier "01a2ae9d-fa56-70af-8637-e798d84ccac6" ;
-  rdfs:comment "Reads the text under `## The change wanted`." ;
+rule:initiative-section-why a sh:PropertyShape ;
+  dcterms:identifier "01a2bc44-9066-7061-830e-20428968aa50" ;
+  rdfs:comment "Reads the text under `## Why`." ;
   sh:targetClass plan:Initiative ;
-  sh:path plan:theChangeWanted ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
   sh:severity sh:Violation ;
-  sh:message "The page has the heading `## The change wanted`, with the change under it." .
+  sh:message "Under `## Why`, write why this change is wanted. Say what is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes." .
 
-rule:initiative-section-for-whom a sh:PropertyShape ;
-  dcterms:identifier "01a2ae9d-fa56-7e6d-8faa-7f5a1658dd6d" ;
-  rdfs:comment "Reads the text under `## For whom`." ;
+rule:initiative-section-who-gains a sh:NodeShape ;
+  dcterms:identifier "01a2b940-de73-7cd3-8291-4b6eb5c26a95" ;
+  rdfs:comment "Counts the entries under `## Who gains`. A line in another form makes none." ;
   sh:targetClass plan:Initiative ;
-  sh:path plan:forWhom ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:node [ sh:property
+    [ sh:path plan:hasGain ; sh:minCount 1 ] ,
+    [ sh:path plan:whoGains ; sh:maxCount 1 ] ] ;
   sh:severity sh:Violation ;
-  sh:message "The page has the heading `## For whom`, with the people under it." .
-
-rule:initiative-section-how-it-would-be-seen a sh:PropertyShape ;
-  dcterms:identifier "01a2ae9d-fa56-7e08-a48f-b4bb2abe23d2" ;
-  rdfs:comment "Reads the text under `## How it would be seen`." ;
-  sh:targetClass plan:Initiative ;
-  sh:path plan:howSeen ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
-  sh:severity sh:Violation ;
-  sh:message "The page has the heading `## How it would be seen`, with what would be seen under it." .
+  sh:message "The page has the heading `## Who gains`, with an entry for each who gains under it. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here. A line in another form makes no entry." .
 
 rule:initiative-no-other a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa56-7774-b73f-36bd4afd52c6" ;
@@ -81,7 +75,7 @@ rule:initiative-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
     plan:hasTheme plan:state plan:whyDropped plan:reconsiderWhen plan:priority plan:serves plan:hasCriterion plan:hasStoppingCriterion plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
-    plan:theChangeWanted plan:forWhom plan:howSeen
+    plan:why plan:whoGains plan:impact plan:hasGain plan:gainNotRead
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath
   ) ;

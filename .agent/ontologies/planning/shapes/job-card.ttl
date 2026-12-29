@@ -42,7 +42,7 @@ rule:job-card-state a sh:PropertyShape ;
   sh:targetClass plan:JobCard ;
   sh:path plan:state ; sh:maxCount 1 ; sh:class plan:JobCardState ;
   sh:severity sh:Violation ;
-  sh:message "The `state` is one of: `open`, `done`. A card that is not wanted any more is taken out." .
+  sh:message "Only a card that `restores` something has a `state`, which is one of: `open`, `done`. A card that `serves` a work plan has none: take the field out. A card that is not wanted any more is taken out." .
 
 rule:job-card-kind a sh:PropertyShape ;
   dcterms:identifier "01a2b0fd-b000-7233-8739-823c3b085cdf" ;
@@ -50,7 +50,7 @@ rule:job-card-kind a sh:PropertyShape ;
   sh:targetClass plan:JobCard ;
   sh:path plan:workKind ; sh:maxCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix plan:maintenance ) ;
   sh:severity sh:Violation ;
-  sh:message "The `kind` of a job card is one of: `critical advisory`, `bug fix`, `maintenance`. New work is a work plan that `serves` a delivery plan." .
+  sh:message "Only a card that `restores` something has a `kind`, which is one of: `critical advisory`, `bug fix`, `maintenance`. A card that `serves` a work plan has none: take the field out. New work is a work plan that `serves` a delivery plan." .
 
 rule:job-card-restores a sh:NodeShape ;
   dcterms:identifier "01a2b0fd-b000-76c6-854f-a27e13e07fb8" ;
@@ -92,7 +92,7 @@ rule:job-card-writes a sh:NodeShape ;
     [ sh:path plan:leftEmpty ; sh:hasValue "writes" ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "A job card has `writes`: each file that it changes, as the repository, `/` and the path from there. A card that changes no file says `writes: []`." .
+  sh:message "A job card has `writes`: each file that it changes, as the repository, `/` and the path from there. A card that changes no file says `writes: []`. Where the card `serves` a work plan, each file lies within the `writes` of that plan, and no other card of the plan changes it." .
 
 rule:job-card-steps a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5d-78fb-b261-facd030b2842" ;
@@ -125,15 +125,17 @@ rule:job-card-proof-command a sh:PropertyShape ;
   sh:targetClass plan:JobCard ;
   sh:path ( plan:hasCriterion plan:hasProof ) ; sh:node [ sh:property [ sh:path plan:command ; sh:minCount 1 ] ] ;
   sh:severity sh:Violation ;
-  sh:message "Each proof of a job card has a `command`: the whole line that gives the proof, as it is typed at the root of the card's own repository." .
+  sh:message "Each proof of a job card has one `command`, and needs no `runs`. It is the whole line that gives the proof, as it is typed at the root of the card's own repository, with no `cd`. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named. Each file in `writes`, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes." .
 
-rule:job-card-section-who-gains a sh:PropertyShape ;
+rule:job-card-section-who-gains a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5e-75e3-be15-ad1e72f41f91" ;
-  rdfs:comment "Reads the text under `## Who gains`." ;
+  rdfs:comment "Counts the entries under `## Who gains`. A line in another form makes none." ;
   sh:targetClass plan:JobCard ;
-  sh:path plan:whoGains ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:node [ sh:property
+    [ sh:path plan:hasGain ; sh:minCount 1 ] ,
+    [ sh:path plan:whoGains ; sh:maxCount 1 ] ] ;
   sh:severity sh:Violation ;
-  sh:message "The page has the heading `## Who gains`, with an entry for each who gains under it. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here." .
+  sh:message "The page has the heading `## Who gains`, with an entry for each who gains under it. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here. A line in another form makes no entry." .
 
 rule:job-card-no-other a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5e-7fa0-bbbe-ee8b87cb990c" ;

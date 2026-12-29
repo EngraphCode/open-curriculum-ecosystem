@@ -429,6 +429,21 @@
           "also": [
             "ontology-version at all plans"
           ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  plan:maxFrontMatter 4000 ;\n  plan:ownAnswers \"What the five add here to the vision: why this one change is wanted before others, who gains from it, of all whom the vision speaks of, and what changes for them that would not without it. Repeat none of what stands above.\" .\n",
+              "to": "  plan:maxFrontMatter 4000 .\n"
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
         }
       ],
       "twins": [
@@ -437,6 +452,16 @@
             "ontology": "planning.ttl",
             "from": "  plan:maxLines 40 ;\n  plan:maxCharacters 2000 ;\n",
             "to": "  plan:maxLines 50 ;\n  plan:maxCharacters 2000 ;\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "  plan:ownAnswers \"What the five add here to the vision: why this one change is wanted before others, who gains from it, of all whom the vision speaks of, and what changes for them that would not without it. Repeat none of what stands above.\" .\n",
+            "to": "  plan:ownAnswers \"Why this change is wanted before others.\" .\n"
           },
           {
             "stampOntology": true

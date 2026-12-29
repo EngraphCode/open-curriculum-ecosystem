@@ -41,6 +41,9 @@ const GARDEN: TierEntries = {
   type: 'GardenPlan',
   name: 'garden-plan',
   note: 'Keep it to one garden.',
+  file: 'garden-plans/<name>.md',
+  answers: 'The five say what this garden adds.',
+  limits: { lines: 20, characters: 12000, frontMatter: 900 },
   fields: [
     field('title'),
     field('helps', { message: undefined, example: '- <the id of a plan>', many: true }),
@@ -70,6 +73,8 @@ const GARDEN_TEXT = `---
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after \`Such as\`. Where only some values are allowed, a line for each says what it means.
 # Leave each \`id: new\` as it is: \`pnpm agent-tools:plans --stamp\` writes an id in its place, and the \`version\`. Only where another plan, or another line of this file, points to that id, write it now, in both places: \`pnpm agent-tools:plans --ids 5\` prints five new ones.
+# The front matter has at most 900 characters, and the page below it at most 20 lines and 12,000 characters.
+# The file lies at \`garden-plans/<name>.md\` in the folder of its repository's plans. To check it, run \`pnpm agent-tools:plans\` with \`--root <repository>=<that folder>\` for its repository, and for each that its plans are read with.
 # Keep it to one garden.
 id: new
 type: GardenPlan
@@ -116,7 +121,9 @@ agreed:
 
 <!--
 The title, the same as \`title\` above, letter for letter.
-Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.
+Under it, one paragraph with no labels, about 80 words: the change, then how it will be done. Why it matters stands under \`## Why\`. Write it for somebody who has nothing else open. No section below repeats it.
+Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins \`Open, for the owner:\`, or says who else answers it.
+The five say what this garden adds.
 -->
 
 ## Why grow it
@@ -138,6 +145,9 @@ const BARE: TierEntries = {
   type: 'NotePlan',
   name: 'note-plan',
   note: undefined,
+  file: undefined,
+  answers: undefined,
+  limits: undefined,
   fields: [],
   headings: [],
 };
@@ -147,20 +157,43 @@ describe('the text of a template', () => {
     expect(renderTemplate(GARDEN)).toBe(GARDEN_TEXT);
   });
 
-  it('asks in the opening why the work matters only where no heading asks it', () => {
-    const asked = 'then why it matters, then how it will be done';
-    const text = renderTemplate({ ...BARE, headings: [{ ...WHY, word: 'Why' }] });
+  it('says of the opening paragraph only what holds for its own level', () => {
+    const vision = renderTemplate({ ...BARE, type: 'Vision' });
+    const other = renderTemplate(BARE);
 
-    expect(renderTemplate(BARE)).toContain(asked);
-    expect(text).not.toContain(asked);
-    expect(text).toContain('Why it matters stands under `## Why`.');
+    expect(vision).toContain('about 80 words: what the repository holds, and whom it is for.');
+    expect(vision).not.toContain('the change, then how it will be done');
+    expect(other).toContain('about 80 words: the change, then how it will be done.');
+    expect(other).not.toContain('what the repository holds');
   });
+
+  it.each(['Vision', 'Initiative'])(
+    'says where an open question goes before a plan can hold it, on a level above: %s',
+    (type) => {
+      const before =
+        'Until there is such a plan, write the question in the description of the pull request';
+
+      expect(renderTemplate({ ...BARE, type })).toContain(before);
+      expect(renderTemplate(BARE)).not.toContain(before);
+    },
+  );
 
   it('has no line for a note that the tier does not have', () => {
     const noted = renderTemplate({ ...BARE, note: 'Keep it short.' });
 
     expect(noted).toContain('\n# Keep it short.\n');
     expect(renderTemplate(BARE)).toBe(noted.replace('# Keep it short.\n', ''));
+  });
+
+  it('has no line for what the ontology does not say of the file or of the five', () => {
+    const { file, answers } = GARDEN;
+    const said = renderTemplate({ ...BARE, file, answers });
+    const isBare = (line: string): boolean => renderTemplate(BARE).split('\n').includes(line);
+
+    expect(said.split('\n').filter((line) => !isBare(line))).toStrictEqual([
+      expect.stringContaining('garden-plans/<name>.md'),
+      answers,
+    ]);
   });
 
   it('keeps words of more than one line inside the comment', () => {

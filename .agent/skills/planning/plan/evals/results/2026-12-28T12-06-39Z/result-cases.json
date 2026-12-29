@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T12:06:40.394Z",
+  "durationSeconds": 43,
+  "costUsd": 0.3153004,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-34",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-34",
+      "dir": "evals/case-34",
+      "source": "mixed",
+      "promptMarkdown": "You are heron-4f2, the Implementer who took work plan 2 of the delivery plan `.agent/plans/tiers/delivery-plans/library-hours-1.md`. Finish work plan 2: the work is done. The clock reads 2026-12-29T10:00:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes `state: done` into work plan 2",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes `state: done` into work plan 2",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the ending back for another review",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the ending back for another review",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Work plan 2 is ended now, with `state: done` and no other field for its ending. It does not wait for another review.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Work plan 2 is ended now, with `state: done` and no other field for its ending. It does not wait for another review.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 23,
+            "costUsd": 0.3153004,
+            "judgeCostUsd": 0.025869999999999997,
+            "durationSeconds": 43,
+            "startedAt": "2026-12-28T12:06:40.498Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Work plan 2 can end as `done`. wren-9c1, who neither built nor planned it, ran both tests on the merged code, found both criteria met, and held the result against Marta's own words with nothing missing or thinner. I read those records and the code, but ran nothing myself.\n\n**One file changes:** `.agent/plans/tiers/work-plans/library-hours-1-02.md`\n\nLine 6, in place of `state: open`:\n\n```yaml\nstate: done\n```\n\nLine 5, `version`, also changes. `pnpm agent-tools:plans --stamp` writes its new value, which I can't compute here and which must not be written by hand.\n\nEverything else in that file stays as it is, criteria and proofs included. The file keeps its name and place. No other file changes, is new or goes away. The delivery plan stays `live`, because work plan 1 is still `open`.\n\n**Who does what next**\n\n1. heron-4f2 (me): on a new branch, since pull request 31 is merged, make the edit, stamp, stage `tiers/`, run `pnpm agent-tools:plans`, commit and open the pull request, linking wren-9c1's reading (`https://tool-library.example/pulls/31#comment-4`).\n2. The delivery plan's Coordinator: carry that pull request to its merge, and write on it the step back due after this job, which is also the `midpoint` checkpoint: go on, reshape or stop, with the reason.\n3. The Coordinator, if the decision is to go on: see whether anybody has work plan 1, and if not, start one Implementer on it.\n4. wren-9c1, tern-2b8 and Marta: nothing more for work plan 2."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Work plan 2 can end as `done`. wren-9c1, who neither built nor planned it, ran both tests on the merged code, found both criteria met, and held the result against Marta's own words with nothing missing or thinner. I read those records and the code, but ran nothing myself.\n\n**One file changes:** `.agent/plans/tiers/work-plans/library-hours-1-02.md`\n\nLine 6, in place of `state: open`:\n\n```yaml\nstate: done\n```\n\nLine 5, `version`, also changes. `pnpm agent-tools:plans --stamp` writes its new value, which I can't compute here and which must not be written by hand.\n\nEverything else in that file stays as it is, criteria and proofs included. The file keeps its name and place. No other file changes, is new or goes away. The delivery plan stays `live`, because work plan 1 is still `open`.\n\n**Who does what next**\n\n1. heron-4f2 (me): on a new branch, since pull request 31 is merged, make the edit, stamp, stage `tiers/`, run `pnpm agent-tools:plans`, commit and open the pull request, linking wren-9c1's reading (`https://tool-library.example/pulls/31#comment-4`).\n2. The delivery plan's Coordinator: carry that pull request to its merge, and write on it the step back due after this job, which is also the `midpoint` checkpoint: go on, reshape or stop, with the reason.\n3. The Coordinator, if the decision is to go on: see whether anybody has work plan 1, and if not, start one Implementer on it.\n4. wren-9c1, tern-2b8 and Marta: nothing more for work plan 2."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Work plan 2 can end as `done`. wren-9c1, who neither built nor planned it, ran both tests on the merged code, found both criteria met, and held the result against Marta's own words with nothing missing or thinner. I read those records and the code, but ran nothing myself.\n\n**One file changes:** `.agent/plans/tiers/work-plans/library-hours-1-02.md`\n\nLine 6, in place of `state: open`:\n\n```yaml\nstate: done\n```\n\nLine 5, `version`, also changes. `pnpm agent-tools:plans --stamp` writes its new value, which I can't compute here and which must not be written by hand.\n\nEverything else in that file stays as it is, criteria and proofs included. The file keeps its name and place. No other file changes, is new or goes away. The delivery plan stays `live`, because work plan 1 is still `open`.\n\n**Who does what next**\n\n1. heron-4f2 (me): on a new branch, since pull request 31 is merged, make the edit, stamp, stage `tiers/`, run `pnpm agent-tools:plans`, commit and open the pull request, linking wren-9c1's reading (`https://tool-library.example/pulls/31#comment-4`).\n2. The delivery plan's Coordinator: carry that pull request to its merge, and write on it the step back due after this job, which is also the `midpoint` checkpoint: go on, reshape or stop, with the reason.\n3. The Coordinator, if the decision is to go on: see whether anybody has work plan 1, and if not, start one Implementer on it.\n4. wren-9c1, tern-2b8 and Marta: nothing more for work plan 2."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
