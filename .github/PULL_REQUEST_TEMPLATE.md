@@ -1,6 +1,8 @@
 <!--
 On the Engraph fork: no Linear ID. Write the title as `type(scope): summary`, and under "Linear"
 write `Not applicable — Engraph fork`, with the plan that the work serves, or that it needs none.
+Where the pull request does the job of a work plan or a job card, add the line `Plan: <its id>`.
+Never give the path or the title of a plan that is kept in a private repository.
 
 PR title: LINEAR-ID: type: concise summary
 Optional scope: LINEAR-ID: type(scope): concise summary

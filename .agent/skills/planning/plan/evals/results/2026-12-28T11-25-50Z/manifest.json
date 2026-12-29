@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-28T11:25:50.544Z",
+  "repo_head": "496051aaccbc6303cab3f0311f1fb7df2a066492",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-plan",
+  "canonical_dir": ".agent/skills/planning/plan",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "eb229700e6050c25c4102bbae37b4af73ab855ee"
+    },
+    {
+      "path": "assets/delivery-plan.md",
+      "blob": "751b725f08ac513141e89994a96f3a8026e259e5"
+    },
+    {
+      "path": "assets/initiative.md",
+      "blob": "34366e535545069d22fe4f0023dafdca080aef65"
+    },
+    {
+      "path": "assets/job-card.md",
+      "blob": "f688963a44b93655f85646bb4534208d9c245b9e"
+    },
+    {
+      "path": "assets/strategic-plan.md",
+      "blob": "7c49230946aa1a16e794f6a4cd6b78c7c00aaff3"
+    },
+    {
+      "path": "assets/vision.md",
+      "blob": "b145b2a3ccfc33cb42f63c0d63bd92fc84f4512a"
+    },
+    {
+      "path": "assets/work-plan.md",
+      "blob": "01095de6f9948d314088e129c3b716cc325309f3"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "80f97fba2856ede28e4d5113c6173b718c6e28fc"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "1856ce7cef96d9ec8a5177ed20f9409897842133"
+    },
+    {
+      "path": "evals/guards/README.md",
+      "blob": "e00ba87f6305c0293af2be65da3967da92853e2c"
+    },
+    {
+      "path": "evals/guards/evals.json",
+      "blob": "64f19ebd8e382891c20f4bbe63c9cd28afa962d7"
+    },
+    {
+      "path": "evals/openings/README.md",
+      "blob": "cb00fb76d073d99b2178b45e9518f4ec53b0670a"
+    },
+    {
+      "path": "evals/openings/evals.json",
+      "blob": "7a1e750eb8c40067fa813017a97b34019defe7fa"
+    },
+    {
+      "path": "evals/openings/make_strangers.py",
+      "blob": "4e9a53dbfecf84beb1e2f7fec56878bd99eb2a80"
+    },
+    {
+      "path": "evals/openings/stranger-key.json",
+      "blob": "181cd830082193a90800b8eb8e2a9b9c92bfc7c0"
+    },
+    {
+      "path": "evals/openings/test_make_strangers.py",
+      "blob": "8803700c6472d4d3f497409d06f83be09e1d4cb6"
+    },
+    {
+      "path": "evals/records-that-disagree/README.md",
+      "blob": "172a2b59202bd09f0dd0c273c7f83453424ff6e9"
+    },
+    {
+      "path": "evals/records-that-disagree/evals.json",
+      "blob": "af2b2e2b44a4c2c646b9136c4e932cb6d4541e77"
+    },
+    {
+      "path": "evals/tidy-up/README.md",
+      "blob": "0ddd7e646f2a6bb2552b7b1527c541b0773d2e3d"
+    },
+    {
+      "path": "evals/tidy-up/evals.json",
+      "blob": "bda5d112344fe24454d17031da35b0f2dc6bbf72"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "ec8e8ddc9d37167bc385ac08c21f58ee3568b54d"
+    },
+    {
+      "path": "evals/what-arrives/README.md",
+      "blob": "a57e349407e5c1adc36a2258483c558b3d5325fd"
+    },
+    {
+      "path": "evals/what-arrives/evals.json",
+      "blob": "a106b4d002b52e165307f800f77c65866a225c32"
+    },
+    {
+      "path": "evals/what-arrives/key.md",
+      "blob": "c65d3d75c2ff25e7c63e8d91079846c267189228"
+    },
+    {
+      "path": "evals/whose-word/README.md",
+      "blob": "d8ea5932f08d930c0707d015e0d0ab8b2d884820"
+    },
+    {
+      "path": "evals/whose-word/evals.json",
+      "blob": "46f4ec1592d7702963b2de8115e421edd3f6288c"
+    },
+    {
+      "path": "references/changing-the-framework.md",
+      "blob": "fb0cfdcebd066e7d4b604d94a0480246a40b03c3"
+    },
+    {
+      "path": "references/ending-a-plan.md",
+      "blob": "adcb3b73567ee2544a511d3e25e1bb249571a9cc"
+    },
+    {
+      "path": "references/older-plans.md",
+      "blob": "83fb7c62a5a6a092eb6b971f20001f841586ebc8"
+    },
+    {
+      "path": "references/planning-ontology.md",
+      "blob": "a35b9a11f736b7b0ce207a2aea91e160498afa6e"
+    },
+    {
+      "path": "references/requests.md",
+      "blob": "ef4e2261ed329bc7db120b686baca30ca7486531"
+    },
+    {
+      "path": "references/running-a-plan.md",
+      "blob": "4a2272d9c1daa76b7942f23d5a9a07721543b736"
+    },
+    {
+      "path": "references/special-cases.md",
+      "blob": "f350c64b2988b022305f2bb83f7e600d129d375e"
+    },
+    {
+      "path": "references/upkeep.md",
+      "blob": "3c17cea648f1939bfeb37a9410fbae6a909d36d0"
+    },
+    {
+      "path": "references/waiting.md",
+      "blob": "d67fdb915a5a65ffa48cd2b7e1caabc0844a5ccf"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "6536601c7940de432b01ba0956292c81416f0806"
+    },
+    {
+      "path": "assets/delivery-plan.md",
+      "blob": "751b725f08ac513141e89994a96f3a8026e259e5"
+    },
+    {
+      "path": "assets/initiative.md",
+      "blob": "34366e535545069d22fe4f0023dafdca080aef65"
+    },
+    {
+      "path": "assets/job-card.md",
+      "blob": "f688963a44b93655f85646bb4534208d9c245b9e"
+    },
+    {
+      "path": "assets/strategic-plan.md",
+      "blob": "7c49230946aa1a16e794f6a4cd6b78c7c00aaff3"
+    },
+    {
+      "path": "assets/vision.md",
+      "blob": "b145b2a3ccfc33cb42f63c0d63bd92fc84f4512a"
+    },
+    {
+      "path": "assets/work-plan.md",
+      "blob": "01095de6f9948d314088e129c3b716cc325309f3"
+    },
+    {
+      "path": "references/changing-the-framework.md",
+      "blob": "2b9e9597da385335ccbbe5915f395b2b12ddb830"
+    },
+    {
+      "path": "references/ending-a-plan.md",
+      "blob": "b8e820bea69ab69d4c7283385515b9139ff81948"
+    },
+    {
+      "path": "references/older-plans.md",
+      "blob": "67c456067f584f5173f15a31222164eac92ec4a2"
+    },
+    {
+      "path": "references/planning-ontology.md",
+      "blob": "4cb4b63f67fe2e198549d149ae202c7be19fdfbc"
+    },
+    {
+      "path": "references/requests.md",
+      "blob": "ef4e2261ed329bc7db120b686baca30ca7486531"
+    },
+    {
+      "path": "references/running-a-plan.md",
+      "blob": "a5556626c14f9bd4d55dd0551ed2739b03968aaf"
+    },
+    {
+      "path": "references/special-cases.md",
+      "blob": "60b0b552707ab00adc4503968eac2be33b447292"
+    },
+    {
+      "path": "references/upkeep.md",
+      "blob": "8f9f58a49e7ba605e0c2412aa6e1b974425d3119"
+    },
+    {
+      "path": "references/waiting.md",
+      "blob": "21c12a312991ba8bc2123f9dce4ae2ae184dee11"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-97"
+      ],
+      "ran": [
+        "case-97"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-97",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "opus",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.5619278000000001,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

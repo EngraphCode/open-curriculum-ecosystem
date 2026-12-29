@@ -25,6 +25,7 @@ import { madeBy } from '../derived-places.js';
 import { PLAN, RULE_BASE } from '../vocabulary.js';
 import { readListed, VALUES_QUESTION, type ListedValue } from './closed-lists.js';
 import { readContext, type ContextError } from './context-words.js';
+import { readTierFacts, TIERS_QUESTION, type TierFacts } from './tier-facts.js';
 
 const PREFIXES = `
 PREFIX plan: <${PLAN}>
@@ -35,16 +36,11 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 `;
 
 const QUESTIONS = {
-  /** Each tier, with its closed shape. */
-  tiers: `SELECT ?tier ?note ?shape {
-    ?tier rdfs:subClassOf plan:Plan .
-    OPTIONAL { ?tier skos:scopeNote ?note }
-    OPTIONAL { ?shape sh:targetClass ?tier ; sh:closed true }
-  } ORDER BY ?tier`,
+  tiers: TIERS_QUESTION,
   /** What each closed shape allows, in the order of its list: a cell has as many before it as its place. */
   members: `SELECT ?shape ?term (COUNT(?before) AS ?at) {
-    ?shape sh:closed true ; sh:ignoredProperties ?list .
-    ?list rdf:rest* ?before . ?before rdf:rest* ?cell . ?cell rdf:first ?term
+    ?shape sh:closed true ; sh:ignoredProperties ?list . ?list rdf:rest* ?before . ?before rdf:rest* ?cell .
+    ?cell rdf:first ?term .
   } GROUP BY ?shape ?cell ?term ORDER BY ?shape ?at`,
   /** What is said of each term that a closed shape allows. */
   terms: `SELECT DISTINCT ?term ?definition ?example ?isSection {
@@ -82,14 +78,6 @@ const QUESTIONS = {
 } as const;
 
 type Question = keyof typeof QUESTIONS;
-
-/** A tier, by its address. */
-export interface TierFacts {
-  readonly tier: string;
-  readonly note: string | undefined;
-  /** The address of its closed shape. */
-  readonly shape: string | undefined;
-}
 
 /** What the ontology says of a term. */
 interface TermFacts {
@@ -185,11 +173,7 @@ function readAnswers(
   const single = groupsOf(rowsOf('single'), 'rule', 'term');
   const listed = rowsOf('values').map(readListed);
   return {
-    tiers: rowsOf('tiers').map((row) => ({
-      tier: givenIn(row, 'tier'),
-      note: textOf(row, 'note'),
-      shape: textOf(row, 'shape'),
-    })),
+    tiers: rowsOf('tiers').map(readTierFacts),
     // No author writes what a relation makes.
     members: groupsOf(
       rowsOf('members').filter((row) => !made.has(givenIn(row, 'term'))),

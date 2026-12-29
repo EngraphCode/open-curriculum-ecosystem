@@ -1,6 +1,6 @@
 ---
 id: 01a2b0f0-7317-77f4-8bd9-28e205c89660
-version: 01a2b279-c1e3-76aa-8dbc-476721547ee8
+version: 01a2b941-3e96-7156-89c0-0cdec415a5b7
 type: StrategicPlan
 title: The ladder for everybody
 state: done
@@ -25,12 +25,16 @@ criteria:
 agreed:
   - id: 01a2b0f0-7317-7660-8100-b70100b7c1d4
     at: 2026-01-05T10:00:00Z
-    version: 01a2b279-c1e3-7ff6-8b09-75b63761cbe8
+    version: 01a2b941-3e96-77a2-87ee-c905adfd0d67
 ---
 
 # The ladder for everybody
 
 One ladder stood locked in a shed. Every household needs one twice a year. It now hangs in the yard, where all can reach it.
+
+## Why
+
+The one ladder stood locked in a shed, and its owner was often away.
 
 ## Outcome
 
@@ -38,4 +42,11 @@ A household takes the ladder and hangs it back.
 
 ## Who gains
 
-- A household with no ladder can clean its gutter.
+- **A household with no ladder**
+  - **When:** Leaves have blocked their gutter, and rain is coming.
+  - **Value:** Clean the gutter on the same day.
+  - **Happened:** Two households took the ladder in the first week.
+
+## Impact
+
+Fewer walls are damp after the winter.

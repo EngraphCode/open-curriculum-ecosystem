@@ -10,13 +10,13 @@ Read every return before you use any. If you are a Coordinator, a return is no r
 `.claude/agents/coordinator.md` says when you do.
 
 - **Name first each agent that died, returned a stub or says its safety check could not run,** and rerun
-  it or check its claims yourself. Message a dead agent by its id at once, to read its files again first;
-  after a long pause, give a fresh one what it had read.
-- **A finished agent gets all its follow-ups in one message,** soon after it ends, and a small later job
-  goes to a fresh agent. Your own guess about quota is no reason to start or wake none.
+  it or check its claims yourself. Start a fresh agent for what a dead one left, with what it had
+  written.
+- **A finished agent is not woken.** What is left to do is a new job, for a fresh one. Your own guess about
+  quota is no reason to start none.
 - **Then read for what was not done as briefed.** A small deviation you may accept: write it in your
   checkpoint records and in the brief of the `built` or `impact` review already due, which judges it. One
-  that changes an outcome, a proof or a ruling is sent back, or goes up by `roles.md` §Routing. None
+  that changes an outcome, a proof or a ruling is a new job for a fresh agent, or goes up by `roles.md` §Routing. None
   stands because it is declared.
 - **Read an agent's diff, and its sources, before you rely on it.** Nothing is called done until the
   thing itself is read back.

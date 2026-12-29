@@ -2,6 +2,22 @@
 
 Detailed operational documentation for the Oak Curriculum MCP HTTP server.
 
+## Before You Trust an Empty Answer
+
+Before you read an empty answer as "nothing happened", count the levels in the same file:
+
+```bash
+jq -r '.SeverityText' logs.txt | sort | uniq -c
+```
+
+It must list levels, with no parse error. `null` or a parse error means that the filters are not
+reading this file. jq stops at the first line that is no JSON; to skip such lines, read the file
+with `jq -R 'fromjson? | select(...)'`.
+
+These filters expect one logger JSON object per line. The form of a hosting provider's export has not
+been proved. A level that `LOG_LEVEL` drops is never written: at `LOG_LEVEL=ERROR` a search for slow
+requests finds nothing, even if requests are slow.
+
 ## Request Tracing with Correlation IDs
 
 The HTTP server automatically generates unique correlation IDs for each request to enable end-to-end request tracing and debugging.
@@ -41,7 +57,7 @@ curl -i -H "X-Correlation-ID: my-trace-123" http://localhost:3333/healthz
 # If logs are in stdout (Vercel):
 grep "req_1699123456789_a3f2c9" logs.txt
 
-# If using structured logging (JSON), filter by correlationId field
+# If using structured logging (JSON), filter by .Attributes.correlationId
 ```
 
 ### Benefits
@@ -68,14 +84,24 @@ All HTTP requests are automatically timed and logged with duration information. 
 
 ```json
 {
-  "level": "debug",
-  "message": "Request completed",
-  "correlationId": "req_1699123456789_a3f2c9",
-  "duration": "145ms",
-  "durationMs": 145.23,
-  "method": "POST",
-  "path": "/mcp",
-  "statusCode": 200
+  "Timestamp": "2024-11-06T12:34:56.789Z",
+  "ObservedTimestamp": "2024-11-06T12:34:56.789Z",
+  "SeverityNumber": 5,
+  "SeverityText": "DEBUG",
+  "Body": "Request completed",
+  "Attributes": {
+    "correlationId": "req_1699123456789_a3f2c9",
+    "duration": "145ms",
+    "durationMs": 145.23,
+    "method": "POST",
+    "path": "/mcp",
+    "statusCode": 200
+  },
+  "Resource": {
+    "service.name": "streamable-http",
+    "service.version": "1.0.0",
+    "deployment.environment": "production"
+  }
 }
 ```
 
@@ -83,15 +109,25 @@ All HTTP requests are automatically timed and logged with duration information. 
 
 ```json
 {
-  "level": "warn",
-  "message": "Request completed",
-  "correlationId": "req_1699123456790_b4e3d0",
-  "duration": "2.34s",
-  "durationMs": 2340.12,
-  "method": "POST",
-  "path": "/mcp",
-  "statusCode": 200,
-  "slowRequest": true
+  "Timestamp": "2024-11-06T12:34:56.789Z",
+  "ObservedTimestamp": "2024-11-06T12:34:56.789Z",
+  "SeverityNumber": 13,
+  "SeverityText": "WARN",
+  "Body": "Request completed",
+  "Attributes": {
+    "correlationId": "req_1699123456790_b4e3d0",
+    "duration": "2.34s",
+    "durationMs": 2340.12,
+    "method": "POST",
+    "path": "/mcp",
+    "statusCode": 200,
+    "slowRequest": true
+  },
+  "Resource": {
+    "service.name": "streamable-http",
+    "service.version": "1.0.0",
+    "deployment.environment": "production"
+  }
 }
 ```
 
@@ -110,19 +146,20 @@ grep '"slowRequest":true' logs/server.log | jq .
 **Find requests over 1 second:**
 
 ```bash
-jq 'select(.durationMs > 1000)' logs/server.log
+jq 'select(.Attributes.durationMs > 1000)' logs/server.log
 ```
 
 **Average request duration:**
 
 ```bash
-jq -s 'map(.durationMs) | add/length' logs/server.log
+# At LOG_LEVEL=INFO or WARN only slow request completions are written
+jq -s 'map(select(.Body == "Request completed") | .Attributes.durationMs) | add/length' logs/server.log
 ```
 
 **Find slowest requests:**
 
 ```bash
-jq -s 'sort_by(.durationMs) | reverse | .[0:10]' logs/server.log
+jq -s 'sort_by(.Attributes.durationMs) | reverse | .[0:10]' logs/server.log
 ```
 
 ## Runtime Bootstrap Diagnostics
@@ -132,26 +169,26 @@ The server emits structured diagnostics while building the Express app so you ca
 - `bootstrap.phase.start` / `bootstrap.phase.finish` – wraps key startup phases (`setupBaseMiddleware`, `createCorsMiddleware`, `createSecurityHeaders`, `initializeCoreEndpoints`, `setupAuthRoutes`)
 - `auth.bootstrap.step.start` / `auth.bootstrap.step.finish` / `auth.bootstrap.step.error` – instruments Clerk/OAuth setup (middleware creation, registration, unauthenticated fallback)
 
-> Tip: set `LOG_LEVEL=debug` locally or in staging to see the corresponding `*.start` entries. Finish/error logs are emitted at `info`/`error` regardless of log level so they remain visible in production.
+> Tip: set `LOG_LEVEL=debug` locally or in staging to see the corresponding `*.start` entries. Finish lines are written at `info` and error lines at `error`, so `LOG_LEVEL=WARN` or higher drops the finish lines; `*.start` lines need `debug`.
 
 ### Inspecting bootstrap performance
 
 ```bash
 # Most recent bootstrap phases with duration
-jq 'select(.message == "bootstrap.phase.finish") | {appId, phase, duration, durationMs}' vercel-logs.txt | tail -8
+jq -c 'select(.Body == "bootstrap.phase.finish") | .Attributes | {appId, phase, duration, durationMs}' vercel-logs.txt | tail -8
 
 # Total startup time per app instance
-jq 'select(.message == "bootstrap.complete") | {appId, duration, durationMs}' vercel-logs.txt | tail -5
+jq -c 'select(.Body == "bootstrap.complete") | .Attributes | {appId, duration, durationMs}' vercel-logs.txt | tail -5
 ```
 
 ### Inspecting authentication setup
 
 ```bash
 # Clerk middleware lifecycle
-jq 'select(.message == "auth.bootstrap.step.finish" and .step == "clerkMiddleware.create")' vercel-logs.txt | tail -5
+jq -c 'select(.Body == "auth.bootstrap.step.finish" and .Attributes.step == "clerkMiddleware.create")' vercel-logs.txt | tail -5
 
 # Detect auth setup failures
-jq 'select(.message == "auth.bootstrap.step.error")' vercel-logs.txt
+jq 'select(.Body == "auth.bootstrap.step.error")' vercel-logs.txt
 ```
 
 These diagnostics help distinguish between Express wiring issues and authentication configuration problems (e.g., missing Clerk keys).
@@ -169,19 +206,26 @@ The HTTP server enriches all errors with correlation IDs, timing information, an
 
 ```json
 {
-  "level": "error",
-  "message": "Request error",
-  "context": {
-    "message": "Database connection timeout",
-    "stack": "Error: Database connection timeout\n    at ...",
+  "Timestamp": "2024-11-06T12:34:56.789Z",
+  "ObservedTimestamp": "2024-11-06T12:34:56.789Z",
+  "SeverityNumber": 17,
+  "SeverityText": "ERROR",
+  "Body": "Request error",
+  "Attributes": {
     "correlationId": "req_1699123456789_a3f2c9",
     "duration": "2.34s",
     "durationMs": 2340.56,
     "method": "POST",
-    "path": "/mcp/v1/messages",
-    "statusCode": 500
+    "path": "/mcp",
+    "statusCode": 500,
+    "message": "Database connection timeout",
+    "stack": "Error: Database connection timeout\n    at ..."
   },
-  "timestamp": "2024-11-06T12:34:56.789Z"
+  "Resource": {
+    "service.name": "streamable-http",
+    "service.version": "1.0.0",
+    "deployment.environment": "production"
+  }
 }
 ```
 
@@ -197,13 +241,13 @@ grep 'req_1699123456789_a3f2c9' logs/server.log
 grep 'req_1699123456789_a3f2c9' logs/server.log | jq .
 
 # Find the error and surrounding context
-grep -C 5 'req_1699123456789_a3f2c9.*error' logs/server.log
+grep -C 5 '"SeverityText":"ERROR".*req_1699123456789_a3f2c9' logs/server.log
 ```
 
 ### Example curl request with error response
 
 ```bash
-curl -v https://your-server.com/mcp/v1/messages \
+curl -v https://your-server.com/mcp \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{"invalid": "request"}'
@@ -212,11 +256,7 @@ curl -v https://your-server.com/mcp/v1/messages \
 < HTTP/1.1 500 Internal Server Error
 < X-Correlation-ID: req_1699123456789_a3f2c9
 < Content-Type: application/json
-{
-  "error": "Internal Server Error",
-  "message": "Invalid request format",
-  "correlationId": "req_1699123456789_a3f2c9"
-}
+{ "error": "Internal Server Error" }
 ```
 
 ### Troubleshooting workflow for errors
@@ -233,19 +273,20 @@ curl -v https://your-server.com/mcp/v1/messages \
 **All errors in logs:**
 
 ```bash
-jq 'select(.level == "error")' logs/server.log
+jq 'select(.SeverityText == "ERROR")' logs/server.log
 ```
 
 **Errors with timing over 2 seconds (slow request timeouts):**
 
 ```bash
-jq 'select(.level == "error" and .context.durationMs > 2000)' logs/server.log
+jq 'select(.SeverityText == "ERROR" and .Attributes.durationMs > 2000)' logs/server.log
 ```
 
 **Group errors by path:**
 
 ```bash
-jq -s 'group_by(.context.path) | map({path: .[0].context.path, count: length})' logs/server.log
+jq 'select(.Body == "Request error")' logs/server.log | \
+  jq -s 'group_by(.Attributes.path) | map({path: .[0].Attributes.path, count: length})'
 ```
 
 ## Production Logging
@@ -254,20 +295,21 @@ The HTTP server uses structured JSON logging with comprehensive instrumentation 
 
 ### Log Structure
 
-All logs follow a consistent JSON structure with correlation IDs, timing data, and contextual information:
+All logs follow a consistent JSON structure. Correlation IDs, timing data and other context are under `Attributes`:
 
 ```json
 {
-  "level": "info|debug|warn|error",
-  "message": "Human-readable message",
-  "correlationId": "req_1699123456789_a3f2c9",
-  "duration": "145ms",
-  "durationMs": 145.23,
-  "method": "POST",
-  "path": "/mcp",
-  "statusCode": 200,
-  "timestamp": "2024-11-06T12:34:56.789Z",
-  "context": {}
+  "Timestamp": "2024-11-06T12:34:56.789Z",
+  "ObservedTimestamp": "2024-11-06T12:34:56.789Z",
+  "SeverityNumber": 9,
+  "SeverityText": "DEBUG|INFO|WARN|ERROR",
+  "Body": "Human-readable message",
+  "Attributes": { "correlationId": "req_1699123456789_a3f2c9" },
+  "Resource": {
+    "service.name": "streamable-http",
+    "service.version": "1.0.0",
+    "deployment.environment": "production"
+  }
 }
 ```
 
@@ -318,25 +360,25 @@ grep 'req_1699123456789_a3f2c9' logs.txt | jq .
 **By Timing** (find slow requests):
 
 ```bash
-jq 'select(.durationMs > 2000)' logs.txt
+jq 'select(.Attributes.durationMs > 2000)' logs.txt
 ```
 
 **By Error** (find all errors):
 
 ```bash
-jq 'select(.level == "error")' logs.txt
+jq 'select(.SeverityText == "ERROR")' logs.txt
 ```
 
 **By Path** (analyze specific endpoints):
 
 ```bash
-jq 'select(.path == "/mcp")' logs.txt
+jq 'select(.Attributes.path == "/mcp")' logs.txt
 ```
 
 **By Date Range** (using ISO timestamps):
 
 ```bash
-jq 'select(.timestamp >= "2024-11-06T00:00:00Z" and .timestamp < "2024-11-07T00:00:00Z")' logs.txt
+jq 'select(.Timestamp >= "2024-11-06T00:00:00" and .Timestamp < "2024-11-07T00:00:00")' logs.txt
 ```
 
 ### Vercel Logging Configuration
@@ -397,7 +439,7 @@ In the Vercel UI, verify/configure:
 
 **Steps:**
 
-1. **Get correlation ID** from client (response header or error response body)
+1. **Get correlation ID** from client (the `X-Correlation-ID` response header)
 2. **Find all logs** for that request:
 
    ```bash
@@ -413,9 +455,10 @@ In the Vercel UI, verify/configure:
 
    ```json
    {
-     "level": "error",
-     "correlationId": "req_1699123456789_a3f2c9",
-     "context": {
+     "SeverityText": "ERROR",
+     "Body": "Request error",
+     "Attributes": {
+       "correlationId": "req_1699123456789_a3f2c9",
        "message": "Database connection timeout",
        "stack": "...",
        "duration": "5.23s",
@@ -442,10 +485,10 @@ In the Vercel UI, verify/configure:
 
    ```bash
    # Fast requests
-   grep 'req_1699123456789_a3f2c9' logs.txt | jq '.durationMs'
+   grep 'req_1699123456789_a3f2c9' logs.txt | jq '.Attributes.durationMs // empty'
 
    # Slow requests
-   grep 'req_1699123456790_b4e3d0' logs.txt | jq '.durationMs'
+   grep 'req_1699123456790_b4e3d0' logs.txt | jq '.Attributes.durationMs // empty'
    ```
 
 3. **Analyze patterns**:
@@ -458,7 +501,7 @@ In the Vercel UI, verify/configure:
 
    ```bash
    # Find all slow requests
-   jq 'select(.slowRequest == true)' logs.txt | jq -s 'group_by(.path) | map({path: .[0].path, count: length})'
+   jq 'select(.Attributes.slowRequest == true)' logs.txt | jq -s 'group_by(.Attributes.path) | map({path: .[0].Attributes.path, count: length})'
    ```
 
 5. **Take action**:
@@ -474,7 +517,7 @@ In the Vercel UI, verify/configure:
 
 1. **Request correlation ID** from client:
    - Check response headers: `X-Correlation-ID`
-   - Check error response body: `correlationId` field
+   - The error response body carries no correlation ID
 
 2. **Search logs** with correlation ID:
 
@@ -486,10 +529,10 @@ In the Vercel UI, verify/configure:
 
    ```json
    // Request started
-   {"level":"debug","message":"Request started","correlationId":"req_...","method":"POST","path":"/mcp"}
+   {"SeverityText":"DEBUG","Body":"Request started","Attributes":{"correlationId":"req_...","method":"POST","path":"/mcp"}}
 
    // Request completed (or error)
-   {"level":"warn","message":"Request completed","correlationId":"req_...","duration":"2.34s","slowRequest":true}
+   {"SeverityText":"WARN","Body":"Request completed","Attributes":{"correlationId":"req_...","duration":"2.34s","slowRequest":true}}
    ```
 
 4. **Identify root cause**:
@@ -506,8 +549,8 @@ In the Vercel UI, verify/configure:
 
 Consider setting up alerts for:
 
-- **High error rate**: `level == "error"` count exceeds threshold
-- **Slow requests**: `slowRequest == true` frequency increases
+- **High error rate**: `SeverityText == "ERROR"` count exceeds threshold
+- **Slow requests**: `Attributes.slowRequest == true` frequency increases
 - **Request volume**: Total request count anomalies
 - **Failed authentications**: 401 responses spike
 
@@ -515,16 +558,16 @@ Use log drain integrations to send logs to monitoring platforms that support ale
 
 ## Production Diagnostics
 
-The built-server harness allows you to test the production build locally under multiple configuration scenarios to diagnose deployment issues and validate instrumentation before deploying to Vercel.
+The harness runs the server from source under multiple configuration scenarios, to diagnose startup issues and validate instrumentation before deploying to Vercel.
 
 ### Quick Start
 
-The harness executes the built production deploy bundle (`dist/server.js`) with
-configurable environment files, wrapping the deployed handler in a local
-`http.createServer(...)` so the request boundary matches Vercel's import shape:
+`scripts/server-harness.ts` starts the server from source with configurable
+environment files, on a local `http.createServer(...)`. It does not run the built
+bundle, so it proves neither the built bundle nor a host's import of it:
 
 ```bash
-# Step 1: Build the production bundle
+# Step 1: Build (the harness runs from source, not from this bundle)
 cd apps/oak-curriculum-mcp-streamable-http
 pnpm build
 
@@ -668,12 +711,13 @@ curl -i -X POST http://localhost:3001/mcp \
 
 ### Interpreting Harness Logs
 
-The harness emits structured JSON logs. Key log messages to look for:
+The harness emits structured JSON logs: its own lines with `level` and `message`, and the server's lines
+with `SeverityText` and `Body` (shortened below). Key log messages to look for:
 
 **Server startup:**
 
 ```json
-{"timestamp":"...","level":"INFO","message":"Server harness starting","harness":"production-build"}
+{"timestamp":"...","level":"INFO","message":"Server harness starting","harness":"source-di"}
 {"timestamp":"...","level":"INFO","message":"Environment loaded successfully","fileLoaded":true}
 {"timestamp":"...","level":"INFO","message":"Configuration snapshot","PORT":"3001","LOG_LEVEL":"debug"}
 ```
@@ -681,21 +725,21 @@ The harness emits structured JSON logs. Key log messages to look for:
 **Bootstrap phases (from Phase 1 instrumentation):**
 
 ```json
-{"timestamp":"...","level":"DEBUG","message":"bootstrap.phase.start","phase":"setupBaseMiddleware"}
-{"timestamp":"...","level":"INFO","message":"bootstrap.phase.finish","phase":"setupBaseMiddleware","durationMs":12.34}
+{"SeverityText":"DEBUG","Body":"bootstrap.phase.start","Attributes":{"phase":"setupBaseMiddleware"}}
+{"SeverityText":"INFO","Body":"bootstrap.phase.finish","Attributes":{"phase":"setupBaseMiddleware","durationMs":12.34}}
 ```
 
 **Authentication setup:**
 
 ```json
-{"timestamp":"...","level":"DEBUG","message":"auth.bootstrap.step.start","step":"clerkMiddleware.create"}
-{"timestamp":"...","level":"INFO","message":"auth.bootstrap.step.finish","step":"clerkMiddleware.create","durationMs":45.67}
+{"SeverityText":"DEBUG","Body":"auth.bootstrap.step.start","Attributes":{"step":"clerkMiddleware.create"}}
+{"SeverityText":"INFO","Body":"auth.bootstrap.step.finish","Attributes":{"step":"clerkMiddleware.create","durationMs":45.67}}
 ```
 
 **Server ready:**
 
 ```json
-{"timestamp":"...","level":"INFO","message":"Server listening","port":3001,"totalBootstrapMs":234}
+{"SeverityText":"INFO","Body":"Oak Curriculum MCP Server listening on port 3001"}
 {"timestamp":"...","level":"INFO","message":"Harness ready for requests","healthCheck":"http://localhost:3001/healthz"}
 ```
 
@@ -707,14 +751,14 @@ The harness emits structured JSON logs. Key log messages to look for:
 
 **Check:**
 
-1. **Build artifacts exist**: Verify `dist/server.js` exists (run `pnpm build`)
+1. **Workspace packages are built**: The harness imports their built output (run `pnpm build` from the repository root)
 2. **Environment file loaded**: Look for "Environment loaded successfully" in logs
 3. **Configuration issues**: Check "Configuration snapshot" log for missing/invalid values
 4. **Port already in use**: Change `PORT=3001` to another port in env file
 
 #### Server Hangs During Startup
 
-**Symptom**: Harness starts but never reaches "Server listening" message.
+**Symptom**: Harness starts but never reaches the "listening on port" message.
 
 **Check:**
 
@@ -775,15 +819,15 @@ curl -v -X POST http://localhost:3001/mcp \
 
 ### Comparing with Vercel Behavior
 
-The harness mirrors Vercel's invocation pattern:
+The harness does not mirror Vercel's invocation:
 
-| Aspect           | Vercel Serverless                      | Local Harness                                    |
-| ---------------- | -------------------------------------- | ------------------------------------------------ |
-| Entry point      | `dist/server.js` default export        | Same deployed handler wrapped in `createServer`  |
-| Node version     | Latest match of `engines.node` (26.x)  | Uses local Node version                          |
-| Environment      | Vercel env vars                        | Local `.env.harness.*` files                     |
-| Logging          | stdout captured by Vercel              | stdout to terminal                               |
-| Request handling | Per-request handler import + execution | Long-running local server calling the same entry |
+| Aspect           | Vercel Serverless                      | Local Harness                            |
+| ---------------- | -------------------------------------- | ---------------------------------------- |
+| Entry point      | `dist/server.js` default export        | `scripts/server-harness.ts`, from source |
+| Node version     | Latest match of `engines.node` (26.x)  | Uses local Node version                  |
+| Environment      | Vercel env vars                        | Local `.env.harness.*` files             |
+| Logging          | stdout captured by Vercel              | stdout to terminal                       |
+| Request handling | Per-request handler import + execution | Long-running local server                |
 
 **Key differences:**
 

@@ -2,22 +2,21 @@
 # Each pair is read once, with its names in the order of the alphabet, in which the impact comes first of the five and the why last.
 # Only letters and digits count, and a capital is the same as a small letter. Two entries may have the same who, when or value.
 # Where a text stands in an entry, the message names the who of that entry, since a plan may have several.
-# A plan of the older form, with neither `## Why` nor `## Impact`, is passed over.
+# The words "Our own reading:" that open a text are left out.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  VALUES ?level { plan:DeliveryPlan plan:WorkPlan plan:JobCard }
   ?subject a ?level .
-  FILTER EXISTS { ?subject plan:why|plan:impact ?said }
+  ?level rdfs:subClassOf plan:Plan .
   { ?subject plan:impact ?one . BIND(plan:impact AS ?first) }
   UNION { ?subject plan:hasGain ?gain . ?gain ?first ?one ; plan:who ?firstWho . FILTER(?first IN (plan:who, plan:when, plan:value)) }
   { ?subject plan:why ?other . BIND(plan:why AS ?second) }
   UNION { ?subject plan:hasGain ?another . ?another ?second ?other ; plan:who ?secondWho . FILTER(?second IN (plan:who, plan:when, plan:value)) }
   FILTER(STR(?first) < STR(?second))
-  FILTER(LCASE(REPLACE(?one, "[^\\p{L}\\p{N}]+", "")) = LCASE(REPLACE(?other, "[^\\p{L}\\p{N}]+", "")))
+  FILTER(LCASE(REPLACE(REPLACE(STR(?one), "^[^\\p{L}\\p{N}]*our own reading[^\\p{L}\\p{N}]*", "", "i"), "[^\\p{L}\\p{N}]+", "")) = LCASE(REPLACE(REPLACE(STR(?other), "^[^\\p{L}\\p{N}]*our own reading[^\\p{L}\\p{N}]*", "", "i"), "[^\\p{L}\\p{N}]+", "")))
   ?first rdfs:label ?firstName .
   ?second rdfs:label ?secondName .
   BIND(sh:Violation AS ?severity)
