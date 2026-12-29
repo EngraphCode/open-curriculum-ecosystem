@@ -74,8 +74,7 @@ recited from memory):
   derivation. Point, don't describe.)
 - **Impact and provenance** (education and product experts) draws on
   `docs/strategy/alignment-and-streams.md` for intended impact and the provenance and governance row of the document map
-  for the sources and their licensing. Make no compliance claims (see the Honesty Invariants); point a
-  direct compliance question to the official surface.
+  for the sources and their licensing.
 
 ## Headline Invariants (point to the single source — never restate them here)
 
