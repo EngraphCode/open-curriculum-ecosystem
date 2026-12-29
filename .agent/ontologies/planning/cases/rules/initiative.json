@@ -1,4 +1,13 @@
 {
+  "steps": {
+    "the initiative has none of the five": [
+      {
+        "in": "example/initiatives/borrowing.md",
+        "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n\n## Impact\n\nNeighbours look in the library before they look in a shop.\n",
+        "to": ""
+      }
+    ]
+  },
   "cases": [
     {
       "rule": "initiative-serves",
@@ -205,7 +214,7 @@
       ]
     },
     {
-      "rule": "initiative-section-the-change-wanted",
+      "rule": "initiative-section-why",
       "refused": [
         {
           "at": [
@@ -214,7 +223,7 @@
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
-              "from": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n",
+              "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n",
               "to": ""
             }
           ]
@@ -226,8 +235,8 @@
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
-              "from": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n",
-              "to": "## The change wanted\n\n"
+              "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+              "to": ""
             }
           ]
         },
@@ -238,9 +247,124 @@
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
-              "from": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n",
-              "to": "## The change wanted\n\n<!-- to be written -->\n\n"
+              "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+              "to": "<!-- to be written -->"
             }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+              "to": "..."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+              "to": "1"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Impact\n\nNeighbours look in the library before they look in a shop.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-impact at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{init}> plan:why \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "do": "the initiative has none of the five"
+            }
+          ],
+          "also": [
+            "plan-impact at example/initiatives/borrowing.md",
+            "initiative-section-who-gains at example/initiatives/borrowing.md"
+          ],
+          "says": {
+            "example/initiatives/borrowing.md": "Under `## Why`, write why this change is wanted. Say what is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes."
+          }
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the initiative has none of the five"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+            }
+          ],
+          "also": [
+            "plan-impact at example/initiatives/borrowing.md",
+            "initiative-section-who-gains at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "do": "the initiative has none of the five"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ],
+          "also": [
+            "plan-impact at example/initiatives/borrowing.md",
+            "initiative-section-who-gains at example/initiatives/borrowing.md"
           ]
         }
       ],
@@ -248,14 +372,34 @@
         [
           {
             "in": "example/initiatives/borrowing.md",
-            "from": "Neighbours look in the library",
-            "to": "Neighbours ask in the library"
+            "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n\n## Impact\n\nNeighbours look in the library before they look in a shop.\n",
+            "to": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n## For whom\n\nThe households of the street, those with no shed first.\n\n## How it would be seen\n\nThe loans book fills.\n\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n## For whom\n\nThe households of the street, those with no shed first.\n\n## How it would be seen\n\nThe loans book fills.\n\n",
+            "to": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n\n## Impact\n\nNeighbours look in the library before they look in a shop.\n"
+          },
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
           }
         ]
       ]
     },
     {
-      "rule": "initiative-section-for-whom",
+      "rule": "initiative-section-who-gains",
       "refused": [
         {
           "at": [
@@ -264,7 +408,7 @@
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
-              "from": "## For whom\n\nThe households of the street, those with no shed first.\n\n",
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
               "to": ""
             }
           ]
@@ -276,8 +420,8 @@
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
-              "from": "## For whom\n\nThe households of the street, those with no shed first.\n\n",
-              "to": "## For whom\n\n"
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": "## Who gains\n\n"
             }
           ]
         },
@@ -288,8 +432,135 @@
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
-              "from": "## For whom\n\nThe households of the street, those with no shed first.\n\n",
-              "to": "## For whom\n\n<!-- to be written -->\n\n"
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": "## Who gains\n\n<!-- to be written -->\n\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "initiative-section-why at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Impact\n\nNeighbours look in the library before they look in a shop.\n",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-impact at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{init}> plan:whoGains \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/lending.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/initiatives/borrowing.md",
+              "to": "example/initiatives/lending.md",
+              "title": "Neighbours lend what they own"
+            },
+            {
+              "in": "example/initiatives/lending.md",
+              "from": "priority: 1\n",
+              "to": "priority: 2\n"
+            },
+            {
+              "in": "example/initiatives/lending.md",
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Impact\n\nNeighbours look in the library before they look in a shop.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-impact at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/lending.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/initiatives/borrowing.md",
+              "to": "example/initiatives/lending.md",
+              "title": "Neighbours lend what they own"
+            },
+            {
+              "in": "example/initiatives/lending.md",
+              "from": "priority: 1\n",
+              "to": "priority: 2\n"
+            },
+            {
+              "in": "example/initiatives/lending.md",
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "initiative-section-why at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": "- A household can borrow a tool.\n"
             }
           ]
         }
@@ -298,58 +569,15 @@
         [
           {
             "in": "example/initiatives/borrowing.md",
-            "from": "The households of the street",
-            "to": "All households of the street"
+            "from": "- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+            "to": "- **Any household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n"
           }
-        ]
-      ]
-    },
-    {
-      "rule": "initiative-section-how-it-would-be-seen",
-      "refused": [
-        {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
-          "changes": [
-            {
-              "in": "example/initiatives/borrowing.md",
-              "from": "## How it would be seen\n\nThe loans book fills, and fewer new tools are bought.\n",
-              "to": ""
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
-          "changes": [
-            {
-              "in": "example/initiatives/borrowing.md",
-              "from": "## How it would be seen\n\nThe loans book fills, and fewer new tools are bought.\n",
-              "to": "## How it would be seen\n\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
-          "changes": [
-            {
-              "in": "example/initiatives/borrowing.md",
-              "from": "## How it would be seen\n\nThe loans book fills, and fewer new tools are bought.\n",
-              "to": "## How it would be seen\n\n<!-- to be written -->\n\n"
-            }
-          ]
-        }
-      ],
-      "twins": [
+        ],
         [
           {
             "in": "example/initiatives/borrowing.md",
-            "from": "The loans book fills",
-            "to": "The loans book is full"
+            "from": "- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+            "to": "- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n- **A neighbour with two saws**\n  - **When:** They clear out their shed.\n  - **Value:** Lend one of them, and get it back.\n  - **Not yet:** The library is new.\n"
           }
         ]
       ]
@@ -400,8 +628,8 @@
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
-              "from": "## For whom",
-              "to": "## Who gains\n\nAll.\n\n## For whom"
+              "from": "## Impact",
+              "to": "## Intent\n\nAll.\n\n## Impact"
             }
           ]
         }

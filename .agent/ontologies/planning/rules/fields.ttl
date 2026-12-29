@@ -19,17 +19,17 @@ rule:field-datatype a plan:Rule ;
 
 rule:five-not-answered a plan:Rule ;
   dcterms:identifier "01a2b855-eee2-7204-8d63-84f4c2f375d1" ;
-  rdfs:comment "Compares each of the five of a delivery plan, a work plan or a job card, and what is said of whether it happened, with a short list of words that answer nothing, and with the words that the messages and the template print of the form. By their letters and digits alone, and as whole texts. A text is refused too when each of its words is on the list." ;
+  rdfs:comment "Compares each of the five of a plan, what is said of whether it happened, and the `text` and the `shows` of each criterion, with a short list of words that answer nothing, and with the words that the messages and the template print of the form. By their letters and digits alone, and as whole texts. A text is refused too when each of its words is on the list." ;
   sh:severity sh:Violation .
 
 rule:five-say-five a plan:Rule ;
   dcterms:identifier "01a2b83a-2797-7766-834b-8e7eba377669" ;
-  rdfs:comment "Compares the texts of the why, the impact, and the who, the when and the value of each entry of a delivery plan, a work plan or a job card, by their letters and digits alone." ;
+  rdfs:comment "Compares the texts of the why, the impact, and the who, the when and the value of each entry of a plan, by their letters and digits alone." ;
   sh:severity sh:Violation .
 
 rule:five-say-other-text a plan:Rule ;
   dcterms:identifier "01a2b86d-4738-7c41-a846-39610e5580ad" ;
-  rdfs:comment "Compares the paragraph under the title of a delivery plan, a work plan or a job card, and the text under `Intent` or `Job`, with its why, its impact, and each part of an entry under `Who gains`, by their letters and digits alone." ;
+  rdfs:comment "Compares the paragraph under the title of a plan, the `text` and the `shows` of each criterion, and the text under `The vision`, `Outcome`, `Intent` or `Job`, with its why, its impact, and each part of an entry under `Who gains`, by their letters and digits alone." ;
   sh:severity sh:Violation .
 
 rule:human-proof-below a plan:Rule ;
@@ -42,14 +42,6 @@ rule:known-level a plan:Rule ;
   rdfs:comment "Counts the levels of each file, from its `type`, against the six levels of the ontology and the three other kinds of file: a decision record, a thing in use and a request." ;
   sh:severity sh:Violation .
 
-rule:new-plan-says-five a plan:Rule ;
-  dcterms:identifier "01a2b83a-2797-77bd-83ac-2574fa6d7d65" ;
-  rdfs:comment "Looks for a delivery plan, a work plan or a job card with neither `Why` nor `Impact` that the main branch does not have in that form. A delivery plan that the main branch has in it as not started is refused too, where it is now neither `named` nor dropped." ;
-  plan:meansState plan:named ;
-  sh:severity sh:Violation .
-[] a owl:Axiom ; owl:annotatedSource rule:new-plan-says-five ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;
-  plan:meansStateBecause "A delivery plan that is only named is not written out yet, so it takes the five when it is." .
-
 rule:page-title a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa72-7870-be7e-6e3802ed9520" ;
   rdfs:comment "Compares the heading at the top of the page with the title." ;
@@ -57,7 +49,7 @@ rule:page-title a plan:Rule ;
 
 rule:plan-gain-not-read a plan:Rule ;
   dcterms:identifier "01a2b83a-2797-7b4f-8d7a-e9754f6c033f" ;
-  rdfs:comment "Looks for each line under `Who gains` that belongs to no entry. A plan with neither `Why` nor `Impact` is of the older form, and is passed over." ;
+  rdfs:comment "Looks for each line under `Who gains` that belongs to no entry, beside one that is read. With no entry at all, the rule of the level on `Who gains` refuses the plan." ;
   sh:severity sh:Violation .
 
 rule:proof-names-run a plan:Rule ;

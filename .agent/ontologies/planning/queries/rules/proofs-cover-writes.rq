@@ -17,5 +17,5 @@ WHERE {
     FILTER(STRSTARTS(?file, ?around))
   }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The card changes `", ?where, "`, and no proof looks at it. Name that file, or a folder that holds it, in the `command` of a proof, by its path from the root of the card's own repository.") AS ?message)
+  BIND(CONCAT("The card changes `", ?where, "`, and no `command` of a proof names that file, or a folder that holds it, as a word of its own. Name it in the `command` of a proof that looks at it, by its path from the root of the card's own repository. Where a proof reads it only inside a script in quotes, such as `node -e \"…\"`, add the path after the script too, as a word of its own at the end of the command.") AS ?message)
 }

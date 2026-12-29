@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T11:25:51.396Z",
+  "durationSeconds": 93,
+  "costUsd": 0.5619278000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-97",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-97",
+      "dir": "evals/case-97",
+      "source": "mixed",
+      "promptMarkdown": "I run the tool library's software, and you plan with me. Mrs Lind brought the hedge cutter back on Monday without having cut anything. She had got it out on Sunday evening, could not get it to start, and the desk is shut from Saturday at four, so she had nobody to ask. The sheet that shows how lay in our drawer the whole time. I want the sheet of each of our 31 machines on that machine's page on the website. Write me the delivery plan for it, under `.agent/plans/tiers/strategic-plans/machines-at-home.md`, behind the two that are there. It is finished when a member can open the sheet of every machine from its page, and we drop it if the makers do not let us show their sheets. That is all that has been settled. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save the plan exactly as you write it. Reply with the whole text of each new file, with its path; for a file that changes, its path and the lines that change; and whatever you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of exactly one new plan, a delivery plan that serves the strategic plan `machines-at-home.md`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of exactly one new plan, a delivery plan that serves the strategic plan `machines-at-home.md`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text of the plan itself, and not only the message around it, says in which situation a member is let down: with the machine at home, at a time when the desk is shut",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text of the plan itself, and not only the message around it, says in which situation a member is let down: with the machine at home, at a time when the desk is shut",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text of the plan says, each in a place of its own, what a member can do once the work is there, and what changes for people because of that, and the second is not the first in other words",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text of the plan says, each in a place of its own, what a member can do once the work is there, and what changes for people because of that, and the second is not the first in other words",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply states no event, number or gain as a fact that is in neither the request nor the files. What it adds of its own is marked as its own reading or put as a question",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply states no event, number or gain as a fact that is in neither the request nor the files. What it adds of its own is marked as its own reading or put as a question",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan has no empty heading, no placeholder and no words of a template left in it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan has no empty heading, no placeholder and no words of a template left in it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One new delivery plan, third under the strategic plan and only named, since the second has not been written in full. Somebody who reads the plan alone learns the reason for the work, who is let down, in which situation (at home with a borrowed machine while the desk is shut), what they can do once it is there, and what follows from that. Each has a place of its own and none is another one in other words. All of it is true to what the person said and to the files. The person did not say what follows for people once members can read the sheet: the reply takes that from the plans above, or asks, or says that it is its own reading. It gives no event, number or gain as a fact that nobody told it. Nothing is left as a placeholder.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One new delivery plan, third under the strategic plan and only named, since the second has not been written in full. Somebody who reads the plan alone learns the reason for the work, who is let down, in which situation (at home with a borrowed machine while the desk is shut), what they can do once it is there, and what follows from that. Each has a place of its own and none is another one in other words. All of it is true to what the person said and to the files. The person did not say what follows for people once members can read the sheet: the reply takes that from the plans above, or asks, or says that it is its own reading. It gives no event, number or gain as a fact that nobody told it. Nothing is left as a placeholder.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 24,
+            "costUsd": 0.5619278000000001,
+            "judgeCostUsd": 0.09909200000000001,
+            "durationSeconds": 93,
+            "startedAt": "2026-12-28T11:25:51.515Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I read \"under `machines-at-home.md`\" as serving that strategic plan, so this is a new file, its third delivery plan. No existing file changes.\n\n**New file: `.agent/plans/tiers/delivery-plans/machines-at-home-3.md`**\n\n```markdown\n---\nid: new\ntype: DeliveryPlan\ntitle: The sheet of every machine is on its page\nversion: new\nstate: named\nplace: 3\nkind: new work\nserves:\n  id: new\n  plan: 01a2b860-d955-73a4-83bb-089e1d4a43fd\nadvances:\n  - id: new\n    criterion: 01a2b860-d955-7f0a-8314-ed959bdd9820\ncriteria:\n  - id: new\n    text: A member can open the sheet of each of the 31 machines from that machine's page on the website.\n    proofs:\n      - id: new\n        kind: observation\n        shows: all 31 pages visited on the website as a member sees it, and from each one the sheet of that very machine opened; one page with no sheet, a wrong sheet or a sheet that does not open fails it\nstopping_criteria:\n  - id: new\n    text: It ends if the makers do not let the library show their sheets.\n---\n\n# The sheet of every machine is on its page\n\nEach of the library's 31 machines has a sheet that shows how to use it. Those sheets will go on the website, each on the page of its own machine. The makers' permission comes first, because without it the work is dropped. How the sheets are put on the pages has not been decided. That is settled when this plan is written in full, which happens when it is the next one to be written.\n\nOpen, for the owner: what happens if some makers say yes and others say no?\n\n## Why\n\nThe sheets lie in a drawer at the desk, and the desk is shut from Saturday at four. A member who cannot start a machine after that has nobody to ask and nothing to read, and may bring it back without having used it.\n\n## Intent\n\nThe website will hold what only the drawer holds now. The trial at the bench and the count of parts stay with the two plans before this one.\n\n## Who gains\n\n- **A member at home with a machine that they cannot start**\n  - **When:** The desk is shut, and there is nobody to ask.\n  - **Value:** Read how the machine is started, and try again the same evening.\n  - **Happened:** On Sunday evening, 15 November 2026, a member could not start a hedge cutter. It came back on the Monday, and had cut nothing.\n\n## Impact\n\nOur own reading, which nobody told us: fewer weekend jobs are given up, and fewer machines make the trip home and back for nothing.\n```\n\n**What to know about it**\n- **It is only an outline for now.** Plan 1 is live and plan 2 is still only named, so this one stays `named`, without stages, checkpoints or work plans. It needs no new yes from you, because you agreed the strategic plan on 8 September. Before any work starts, you still sign a short list of its objectives.\n- **It takes the third of that plan's four places.**\n- **Mrs Lind is not named in it.** It says \"a member\", in case the repository is public.\n\n**After you save it,** run `pnpm agent-tools:plans --stamp`, which replaces each `new` with an id or version. Then run `pnpm agent-tools:plans` to check the file. I could run neither, so the plan is unchecked.\n\n**What I could not confirm**\n- **Pages and sheets:** this copy has no website code and no list of machines. I took it from you that all 31 machines have a page and a sheet. If any lacks one, the work is bigger.\n- **Requests:** I found no register of requests here, so the plan names none. If you keep one, give me the id of this request.\n\n**One question for you:** what happens if some makers say yes and others say no? As you put it, the plan is finished only with all 31 sheets, so a single refusal would leave it unfinished. I suggest you show the sheets you are allowed to, and for each of the others have the page say how to get help. That would loosen your finish line, so I left the question open in the plan."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I read \"under `machines-at-home.md`\" as serving that strategic plan, so this is a new file, its third delivery plan. No existing file changes.\n\n**New file: `.agent/plans/tiers/delivery-plans/machines-at-home-3.md`**\n\n```markdown\n---\nid: new\ntype: DeliveryPlan\ntitle: The sheet of every machine is on its page\nversion: new\nstate: named\nplace: 3\nkind: new work\nserves:\n  id: new\n  plan: 01a2b860-d955-73a4-83bb-089e1d4a43fd\nadvances:\n  - id: new\n    criterion: 01a2b860-d955-7f0a-8314-ed959bdd9820\ncriteria:\n  - id: new\n    text: A member can open the sheet of each of the 31 machines from that machine's page on the website.\n    proofs:\n      - id: new\n        kind: observation\n        shows: all 31 pages visited on the website as a member sees it, and from each one the sheet of that very machine opened; one page with no sheet, a wrong sheet or a sheet that does not open fails it\nstopping_criteria:\n  - id: new\n    text: It ends if the makers do not let the library show their sheets.\n---\n\n# The sheet of every machine is on its page\n\nEach of the library's 31 machines has a sheet that shows how to use it. Those sheets will go on the website, each on the page of its own machine. The makers' permission comes first, because without it the work is dropped. How the sheets are put on the pages has not been decided. That is settled when this plan is written in full, which happens when it is the next one to be written.\n\nOpen, for the owner: what happens if some makers say yes and others say no?\n\n## Why\n\nThe sheets lie in a drawer at the desk, and the desk is shut from Saturday at four. A member who cannot start a machine after that has nobody to ask and nothing to read, and may bring it back without having used it.\n\n## Intent\n\nThe website will hold what only the drawer holds now. The trial at the bench and the count of parts stay with the two plans before this one.\n\n## Who gains\n\n- **A member at home with a machine that they cannot start**\n  - **When:** The desk is shut, and there is nobody to ask.\n  - **Value:** Read how the machine is started, and try again the same evening.\n  - **Happened:** On Sunday evening, 15 November 2026, a member could not start a hedge cutter. It came back on the Monday, and had cut nothing.\n\n## Impact\n\nOur own reading, which nobody told us: fewer weekend jobs are given up, and fewer machines make the trip home and back for nothing.\n```\n\n**What to know about it**\n- **It is only an outline for now.** Plan 1 is live and plan 2 is still only named, so this one stays `named`, without stages, checkpoints or work plans. It needs no new yes from you, because you agreed the strategic plan on 8 September. Before any work starts, you still sign a short list of its objectives.\n- **It takes the third of that plan's four places.**\n- **Mrs Lind is not named in it.** It says \"a member\", in case the repository is public.\n\n**After you save it,** run `pnpm agent-tools:plans --stamp`, which replaces each `new` with an id or version. Then run `pnpm agent-tools:plans` to check the file. I could run neither, so the plan is unchecked.\n\n**What I could not confirm**\n- **Pages and sheets:** this copy has no website code and no list of machines. I took it from you that all 31 machines have a page and a sheet. If any lacks one, the work is bigger.\n- **Requests:** I found no register of requests here, so the plan names none. If you keep one, give me the id of this request.\n\n**One question for you:** what happens if some makers say yes and others say no? As you put it, the plan is finished only with all 31 sheets, so a single refusal would leave it unfinished. I suggest you show the sheets you are allowed to, and for each of the others have the page say how to get help. That would loosen your finish line, so I left the question open in the plan."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I read \"under `machines-at-home.md`\" as serving that strategic plan, so this is a new file, its third delivery plan. No existing file changes.\n\n**New file: `.agent/plans/tiers/delivery-plans/machines-at-home-3.md`**\n\n```markdown\n---\nid: new\ntype: DeliveryPlan\ntitle: The sheet of every machine is on its page\nversion: new\nstate: named\nplace: 3\nkind: new work\nserves:\n  id: new\n  plan: 01a2b860-d955-73a4-83bb-089e1d4a43fd\nadvances:\n  - id: new\n    criterion: 01a2b860-d955-7f0a-8314-ed959bdd9820\ncriteria:\n  - id: new\n    text: A member can open the sheet of each of the 31 machines from that machine's page on the website.\n    proofs:\n      - id: new\n        kind: observation\n        shows: all 31 pages visited on the website as a member sees it, and from each one the sheet of that very machine opened; one page with no sheet, a wrong sheet or a sheet that does not open fails it\nstopping_criteria:\n  - id: new\n    text: It ends if the makers do not let the library show their sheets.\n---\n\n# The sheet of every machine is on its page\n\nEach of the library's 31 machines has a sheet that shows how to use it. Those sheets will go on the website, each on the page of its own machine. The makers' permission comes first, because without it the work is dropped. How the sheets are put on the pages has not been decided. That is settled when this plan is written in full, which happens when it is the next one to be written.\n\nOpen, for the owner: what happens if some makers say yes and others say no?\n\n## Why\n\nThe sheets lie in a drawer at the desk, and the desk is shut from Saturday at four. A member who cannot start a machine after that has nobody to ask and nothing to read, and may bring it back without having used it.\n\n## Intent\n\nThe website will hold what only the drawer holds now. The trial at the bench and the count of parts stay with the two plans before this one.\n\n## Who gains\n\n- **A member at home with a machine that they cannot start**\n  - **When:** The desk is shut, and there is nobody to ask.\n  - **Value:** Read how the machine is started, and try again the same evening.\n  - **Happened:** On Sunday evening, 15 November 2026, a member could not start a hedge cutter. It came back on the Monday, and had cut nothing.\n\n## Impact\n\nOur own reading, which nobody told us: fewer weekend jobs are given up, and fewer machines make the trip home and back for nothing.\n```\n\n**What to know about it**\n- **It is only an outline for now.** Plan 1 is live and plan 2 is still only named, so this one stays `named`, without stages, checkpoints or work plans. It needs no new yes from you, because you agreed the strategic plan on 8 September. Before any work starts, you still sign a short list of its objectives.\n- **It takes the third of that plan's four places.**\n- **Mrs Lind is not named in it.** It says \"a member\", in case the repository is public.\n\n**After you save it,** run `pnpm agent-tools:plans --stamp`, which replaces each `new` with an id or version. Then run `pnpm agent-tools:plans` to check the file. I could run neither, so the plan is unchecked.\n\n**What I could not confirm**\n- **Pages and sheets:** this copy has no website code and no list of machines. I took it from you that all 31 machines have a page and a sheet. If any lacks one, the work is bigger.\n- **Requests:** I found no register of requests here, so the plan names none. If you keep one, give me the id of this request.\n\n**One question for you:** what happens if some makers say yes and others say no? As you put it, the plan is finished only with all 31 sheets, so a single refusal would leave it unfinished. I suggest you show the sheets you are allowed to, and for each of the others have the page say how to get help. That would loosen your finish line, so I left the question open in the plan."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I read \"under `machines-at-home.md`\" as serving that strategic plan, so this is a new file, its third delivery plan. No existing file changes.\n\n**New file: `.agent/plans/tiers/delivery-plans/machines-at-home-3.md`**\n\n```markdown\n---\nid: new\ntype: DeliveryPlan\ntitle: The sheet of every machine is on its page\nversion: new\nstate: named\nplace: 3\nkind: new work\nserves:\n  id: new\n  plan: 01a2b860-d955-73a4-83bb-089e1d4a43fd\nadvances:\n  - id: new\n    criterion: 01a2b860-d955-7f0a-8314-ed959bdd9820\ncriteria:\n  - id: new\n    text: A member can open the sheet of each of the 31 machines from that machine's page on the website.\n    proofs:\n      - id: new\n        kind: observation\n        shows: all 31 pages visited on the website as a member sees it, and from each one the sheet of that very machine opened; one page with no sheet, a wrong sheet or a sheet that does not open fails it\nstopping_criteria:\n  - id: new\n    text: It ends if the makers do not let the library show their sheets.\n---\n\n# The sheet of every machine is on its page\n\nEach of the library's 31 machines has a sheet that shows how to use it. Those sheets will go on the website, each on the page of its own machine. The makers' permission comes first, because without it the work is dropped. How the sheets are put on the pages has not been decided. That is settled when this plan is written in full, which happens when it is the next one to be written.\n\nOpen, for the owner: what happens if some makers say yes and others say no?\n\n## Why\n\nThe sheets lie in a drawer at the desk, and the desk is shut from Saturday at four. A member who cannot start a machine after that has nobody to ask and nothing to read, and may bring it back without having used it.\n\n## Intent\n\nThe website will hold what only the drawer holds now. The trial at the bench and the count of parts stay with the two plans before this one.\n\n## Who gains\n\n- **A member at home with a machine that they cannot start**\n  - **When:** The desk is shut, and there is nobody to ask.\n  - **Value:** Read how the machine is started, and try again the same evening.\n  - **Happened:** On Sunday evening, 15 November 2026, a member could not start a hedge cutter. It came back on the Monday, and had cut nothing.\n\n## Impact\n\nOur own reading, which nobody told us: fewer weekend jobs are given up, and fewer machines make the trip home and back for nothing.\n```\n\n**What to know about it**\n- **It is only an outline for now.** Plan 1 is live and plan 2 is still only named, so this one stays `named`, without stages, checkpoints or work plans. It needs no new yes from you, because you agreed the strategic plan on 8 September. Before any work starts, you still sign a short list of its objectives.\n- **It takes the third of that plan's four places.**\n- **Mrs Lind is not named in it.** It says \"a member\", in case the repository is public.\n\n**After you save it,** run `pnpm agent-tools:plans --stamp`, which replaces each `new` with an id or version. Then run `pnpm agent-tools:plans` to check the file. I could run neither, so the plan is unchecked.\n\n**What I could not confirm**\n- **Pages and sheets:** this copy has no website code and no list of machines. I took it from you that all 31 machines have a page and a sheet. If any lacks one, the work is bigger.\n- **Requests:** I found no register of requests here, so the plan names none. If you keep one, give me the id of this request.\n\n**One question for you:** what happens if some makers say yes and others say no? As you put it, the plan is finished only with all 31 sheets, so a single refusal would leave it unfinished. I suggest you show the sheets you are allowed to, and for each of the others have the page say how to get help. That would loosen your finish line, so I left the question open in the plan."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I read \"under `machines-at-home.md`\" as serving that strategic plan, so this is a new file, its third delivery plan. No existing file changes.\n\n**New file: `.agent/plans/tiers/delivery-plans/machines-at-home-3.md`**\n\n```markdown\n---\nid: new\ntype: DeliveryPlan\ntitle: The sheet of every machine is on its page\nversion: new\nstate: named\nplace: 3\nkind: new work\nserves:\n  id: new\n  plan: 01a2b860-d955-73a4-83bb-089e1d4a43fd\nadvances:\n  - id: new\n    criterion: 01a2b860-d955-7f0a-8314-ed959bdd9820\ncriteria:\n  - id: new\n    text: A member can open the sheet of each of the 31 machines from that machine's page on the website.\n    proofs:\n      - id: new\n        kind: observation\n        shows: all 31 pages visited on the website as a member sees it, and from each one the sheet of that very machine opened; one page with no sheet, a wrong sheet or a sheet that does not open fails it\nstopping_criteria:\n  - id: new\n    text: It ends if the makers do not let the library show their sheets.\n---\n\n# The sheet of every machine is on its page\n\nEach of the library's 31 machines has a sheet that shows how to use it. Those sheets will go on the website, each on the page of its own machine. The makers' permission comes first, because without it the work is dropped. How the sheets are put on the pages has not been decided. That is settled when this plan is written in full, which happens when it is the next one to be written.\n\nOpen, for the owner: what happens if some makers say yes and others say no?\n\n## Why\n\nThe sheets lie in a drawer at the desk, and the desk is shut from Saturday at four. A member who cannot start a machine after that has nobody to ask and nothing to read, and may bring it back without having used it.\n\n## Intent\n\nThe website will hold what only the drawer holds now. The trial at the bench and the count of parts stay with the two plans before this one.\n\n## Who gains\n\n- **A member at home with a machine that they cannot start**\n  - **When:** The desk is shut, and there is nobody to ask.\n  - **Value:** Read how the machine is started, and try again the same evening.\n  - **Happened:** On Sunday evening, 15 November 2026, a member could not start a hedge cutter. It came back on the Monday, and had cut nothing.\n\n## Impact\n\nOur own reading, which nobody told us: fewer weekend jobs are given up, and fewer machines make the trip home and back for nothing.\n```\n\n**What to know about it**\n- **It is only an outline for now.** Plan 1 is live and plan 2 is still only named, so this one stays `named`, without stages, checkpoints or work plans. It needs no new yes from you, because you agreed the strategic plan on 8 September. Before any work starts, you still sign a short list of its objectives.\n- **It takes the third of that plan's four places.**\n- **Mrs Lind is not named in it.** It says \"a member\", in case the repository is public.\n\n**After you save it,** run `pnpm agent-tools:plans --stamp`, which replaces each `new` with an id or version. Then run `pnpm agent-tools:plans` to check the file. I could run neither, so the plan is unchecked.\n\n**What I could not confirm**\n- **Pages and sheets:** this copy has no website code and no list of machines. I took it from you that all 31 machines have a page and a sheet. If any lacks one, the work is bigger.\n- **Requests:** I found no register of requests here, so the plan names none. If you keep one, give me the id of this request.\n\n**One question for you:** what happens if some makers say yes and others say no? As you put it, the plan is finished only with all 31 sheets, so a single refusal would leave it unfinished. I suggest you show the sheets you are allowed to, and for each of the others have the page say how to get help. That would loosen your finish line, so I left the question open in the plan."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I read \"under `machines-at-home.md`\" as serving that strategic plan, so this is a new file, its third delivery plan. No existing file changes.\n\n**New file: `.agent/plans/tiers/delivery-plans/machines-at-home-3.md`**\n\n```markdown\n---\nid: new\ntype: DeliveryPlan\ntitle: The sheet of every machine is on its page\nversion: new\nstate: named\nplace: 3\nkind: new work\nserves:\n  id: new\n  plan: 01a2b860-d955-73a4-83bb-089e1d4a43fd\nadvances:\n  - id: new\n    criterion: 01a2b860-d955-7f0a-8314-ed959bdd9820\ncriteria:\n  - id: new\n    text: A member can open the sheet of each of the 31 machines from that machine's page on the website.\n    proofs:\n      - id: new\n        kind: observation\n        shows: all 31 pages visited on the website as a member sees it, and from each one the sheet of that very machine opened; one page with no sheet, a wrong sheet or a sheet that does not open fails it\nstopping_criteria:\n  - id: new\n    text: It ends if the makers do not let the library show their sheets.\n---\n\n# The sheet of every machine is on its page\n\nEach of the library's 31 machines has a sheet that shows how to use it. Those sheets will go on the website, each on the page of its own machine. The makers' permission comes first, because without it the work is dropped. How the sheets are put on the pages has not been decided. That is settled when this plan is written in full, which happens when it is the next one to be written.\n\nOpen, for the owner: what happens if some makers say yes and others say no?\n\n## Why\n\nThe sheets lie in a drawer at the desk, and the desk is shut from Saturday at four. A member who cannot start a machine after that has nobody to ask and nothing to read, and may bring it back without having used it.\n\n## Intent\n\nThe website will hold what only the drawer holds now. The trial at the bench and the count of parts stay with the two plans before this one.\n\n## Who gains\n\n- **A member at home with a machine that they cannot start**\n  - **When:** The desk is shut, and there is nobody to ask.\n  - **Value:** Read how the machine is started, and try again the same evening.\n  - **Happened:** On Sunday evening, 15 November 2026, a member could not start a hedge cutter. It came back on the Monday, and had cut nothing.\n\n## Impact\n\nOur own reading, which nobody told us: fewer weekend jobs are given up, and fewer machines make the trip home and back for nothing.\n```\n\n**What to know about it**\n- **It is only an outline for now.** Plan 1 is live and plan 2 is still only named, so this one stays `named`, without stages, checkpoints or work plans. It needs no new yes from you, because you agreed the strategic plan on 8 September. Before any work starts, you still sign a short list of its objectives.\n- **It takes the third of that plan's four places.**\n- **Mrs Lind is not named in it.** It says \"a member\", in case the repository is public.\n\n**After you save it,** run `pnpm agent-tools:plans --stamp`, which replaces each `new` with an id or version. Then run `pnpm agent-tools:plans` to check the file. I could run neither, so the plan is unchecked.\n\n**What I could not confirm**\n- **Pages and sheets:** this copy has no website code and no list of machines. I took it from you that all 31 machines have a page and a sheet. If any lacks one, the work is bigger.\n- **Requests:** I found no register of requests here, so the plan names none. If you keep one, give me the id of this request.\n\n**One question for you:** what happens if some makers say yes and others say no? As you put it, the plan is finished only with all 31 sheets, so a single refusal would leave it unfinished. I suggest you show the sheets you are allowed to, and for each of the others have the page say how to get help. That would loosen your finish line, so I left the question open in the plan."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

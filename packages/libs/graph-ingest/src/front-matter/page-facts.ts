@@ -9,6 +9,7 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import { headingCure } from './heading-cure.js';
 import { pageForms, type PageForms } from './page-form.js';
 import { readPageTokens, type PageHeading, type PageTokens } from './page-tokens.js';
 import { saysSomething } from './says-something.js';
@@ -214,8 +215,7 @@ function nameFaults(
     const underlined = sections.find(({ words, isUnderlined }) => isUnderlined && words === key);
     const blank = underlineCure(underlined, firstLine);
     if (!known.has(key)) {
-      const cure = key === title ? ' If it is the title of the plan, write it with one `#`.' : '';
-      const message = `No plan has the heading "${key}".${cure}${blank}`;
+      const message = `No plan has the heading "${key}". ${headingCure(key, title)}${blank}`;
       return [{ name: 'unknown-heading', key, message }];
     }
     if (names.indexOf(key) !== names.lastIndexOf(key)) {

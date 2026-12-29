@@ -13,7 +13,7 @@
       },
       {
         "write": "another/planning-vision.md",
-        "text": "---\nid: {new1}\nversion: 01a2b279-c1e3-779b-8753-641b72cad47b\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b279-c1e3-7349-8753-641b72cad47b\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+        "text": "---\nid: {new1}\nversion: 01a2b941-3aee-7653-80f2-0bdd7d9760f2\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-7585-80f2-0bdd7d9760f2\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
       }
     ],
     "a repair by itself of the notice of opening hours": [
@@ -143,7 +143,7 @@
             }
           ],
           "says": {
-            "example/work-plans/list.md": "The theme `growing` is not on the list of themes of `example`. Use a name from that list, add this one to it, or take `themes` out of the plan. The lists are in `.agent/ontologies/planning/themes.ttl`, in the repository that the command is run in."
+            "example/work-plans/list.md": "The theme `growing` is not on the list of themes of `example`. Use a name from that list. Where the repository has no list, or no theme on it fits, take `themes` out of the plan. The lists are in `.agent/ontologies/planning/themes.ttl`, in the repository that the command is run in, and a new theme is added there."
           }
         }
       ],
