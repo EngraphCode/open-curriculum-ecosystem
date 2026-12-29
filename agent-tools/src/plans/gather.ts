@@ -9,7 +9,7 @@
 import { ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
-import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
+import { readEveryPlan, type PlansOfRepository } from './every-plan.js';
 import { placesIn, type PlaceFinder } from './find-places.js';
 import { readMain, type Reading } from './main-plans.js';
 import type { OnMain } from './on-main.js';
@@ -84,7 +84,7 @@ export async function gather(
   sources: Sources,
 ): Promise<Result<Gathered, CouldNotRunError>> {
   const { fileSystem } = sources;
-  const found = await findEveryPlan(asked.roots, sources);
+  const found = await readEveryPlan(asked.roots, sources);
   if (!found.ok) {
     return found;
   }

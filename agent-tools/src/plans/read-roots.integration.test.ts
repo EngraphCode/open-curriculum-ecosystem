@@ -47,6 +47,7 @@ describe('readRoots', () => {
           { repository: 'alpha', path: 'work/b.md', text: 'B' },
           { repository: 'beta', path: 'a.md', text: 'another A' },
         ],
+        unread: [],
       },
     });
   });

@@ -1,9 +1,12 @@
 /** Proves, over a tree in memory, what the stamp writes into a plan that is held as Turtle, and what it leaves. */
 
+import { unwrap, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
+import { readOntology } from './build-graph.js';
 import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
+import { stampTurtle } from './stamp-turtle.js';
 import { gitOver } from './test-helpers/git.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
 import { ontologyFiles } from './test-helpers/samples.js';
@@ -55,9 +58,13 @@ interface Run extends CommandResult {
   readonly written: Readonly<Record<string, string>>;
 }
 
-/** Stamp the plans of a tree that holds this file. */
-async function stamp(text: string, file = FILE): Promise<Run> {
-  const files = { ...tree, [file]: text };
+/** Stamp the plans of a tree that holds this file, and more. */
+async function stamp(
+  text: string,
+  file = FILE,
+  more: Readonly<Record<string, string>> = {},
+): Promise<Run> {
+  const files = { ...tree, [file]: text, ...more };
   const written: Record<string, string> = {};
   let given = 0;
   const result = await runPlansCommand({
@@ -318,12 +325,38 @@ describe('the stamp of a plan in Turtle', () => {
     },
   );
 
-  it('does no work, and says why, where a file is no Turtle', async () => {
-    const { exitCode, errors, written } = await stamp(
-      TURTLE.replace('a p:WorkPlan ;', 'a p:WorkPlan'),
+  it('names what is wrong with a plan in entries that has an unknown type and an unknown field', async () => {
+    const turtle = `${PREFIXES}
+:${PLAN_ID} a p:WorkPlam ; p:title "One" ; p:colour "red" .
+:i1 a p:Entry ; p:entryOf :${PLAN_ID} ; p:ofField p:summary ; p:place 1 ; p:text "It is so." .
+`;
+    const result = await stampTurtle(
+      { repository: 'alpha', path: 'a.ttl', text: turtle },
+      { now: 0, digits: (count) => '0'.repeat(count) },
+      unwrap(readOntology(ontologyFiles)),
     );
 
-    expect({ exitCode, written }).toStrictEqual({ exitCode: 2, written: {} });
-    expect(errors.join('\n')).toMatch(/bad-turtle: .*a\.ttl/u);
+    expect(
+      unwrapErr(result)
+        .map(({ message }) => message)
+        .join('\n'),
+    ).toContain('colour is not a field here');
+  });
+
+  it('names each file that cannot be read, and stamps the others', async () => {
+    const broken = TURTLE.replace('a p:WorkPlan ;', 'a p:WorkPlan');
+    const { exitCode, errors, output, written } = await stamp(TURTLE, FILE, {
+      '/plans/b.ttl': broken,
+      '/docs/c.ttl': broken,
+    });
+
+    expect({ exitCode, errors }).toStrictEqual({ exitCode: 1, errors: [] });
+    expect(Object.keys(written)).toStrictEqual([FILE]);
+    expect(output).toContain('Stamped 1 of 3 plans');
+    expect(output.slice(-3)).toStrictEqual([
+      'Not stamped (2)',
+      expect.stringMatching(/^- alpha\/docs\/c\.ttl: bad-turtle: /u),
+      expect.stringMatching(/^- alpha\/plans\/b\.ttl: bad-turtle: /u),
+    ]);
   });
 });
