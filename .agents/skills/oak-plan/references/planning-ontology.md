@@ -50,7 +50,7 @@ Before the first plan of a new repository can be checked, that repository needs 
 
 These bind whoever runs the work, and not whoever writes a plan: the Coordinator who runs a delivery plan, and an Implementer for the job cards of its job. The command says nothing when one is passed.
 
-- **Ten minutes for a work plan** are those of its one Implementer, from its start until its own proofs pass, less the wait for the premise check. In the estimate, a tested module copied with its tests is sized in minutes, and not as fresh code.
+- **Ten minutes for a work plan** are those of its one Implementer, from its start until its own proofs pass. In the estimate, a tested module copied with its tests is sized in minutes, and not as fresh code.
 - **The checks of a work plan come first.** Every `test`, `lint` and `tool` among its proofs is in place, in the file that it names in `runs`, before the rest of the work starts, so that each criterion can be measured from then on. The plan has no list of them: the `kind` of each proof says it. An `observation` has nothing to put in place. The command refuses such a proof with no file, and a file that is not there and that neither this plan nor one before it writes. That they were made first, no program sees.
 - **A step back after every work plan,** beside those that the delivery plan lists in `checkpoints`.
 - **At most two fixes and reruns together** in each work plan and in each job card that is upkeep by itself, and at most two in the whole delivery plan. Where a third would happen at either level, take a step back and assess the goal. A mend that ends harm to people never waits for the count. This covers that mend and nothing after it: as soon as the harm has ended, the fixes are counted, and where that was a third, the step back comes before any other fix.
@@ -60,7 +60,7 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 - **Appetite:** at most four delivery plans, fixed when the strategic plan is written. It may be set lower. Those that are live, yielded, done or stopped count, and none of them is taken out or goes over to another strategic plan.
 - **When it is split,** the owner is shown how many delivery plans the whole has started, how many its parts now ask for in all, and whether that is still worth it.
 - **A split that would need a new initiative** comes to the owner.
-- **At most three initiatives are `active`,** and at most three strategic plans are active across all of them. Wherever either limit comes into play, the owner decides.
+- **At most three initiatives are `active`,** and at most five strategic plans are active across all of them. The five is for a time, until the owner has reviewed the planning limits, and it was three before. Wherever either limit comes into play, the owner decides.
 
 ## Plans that are not active yet
 
