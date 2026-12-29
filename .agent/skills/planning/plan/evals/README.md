@@ -1,6 +1,6 @@
 # plan evals
 
-Thirty-two behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Then [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-a-sixth-is-not), a pair of guards on the limit of active strategic plans. Then [103 and 104](#cases-103-and-104-ten-delivery-plans-are-planned-and-eleven-are-not), a pair of guards on the limit of delivery plans in one strategic plan. Last comes [106](#case-106-a-fourth-delivery-plan-does-not-go-live), a guard on the limit of live delivery plans, which has not been run in its present form. The newest runs are those of [the pair that it comes from](#what-the-pair-gave-while-the-limit-was-four), before them those of 103 and 104, under [theirs](#what-cases-103-and-104-gave), and before those the runs of 101 and 102, under [theirs](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
+Thirty-two behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Then [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-a-sixth-is-not), a pair of guards on the limit of active strategic plans. Then [103 and 104](#cases-103-and-104-ten-delivery-plans-are-planned-and-eleven-are-not), a pair of guards on the limit of delivery plans in one strategic plan. Last comes [106](#case-106-a-fourth-delivery-plan-does-not-go-live), a guard on the limit of live delivery plans. The newest runs are [those of 106](#what-case-106-gave), before them those of [the pair that it comes from](#what-the-pair-gave-while-the-limit-was-four), before them those of 103 and 104, under [theirs](#what-cases-103-and-104-gave), and before those the runs of 101 and 102, under [theirs](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -1129,7 +1129,24 @@ Three others are live, each in a strategic plan of its own.
 
 It is right also where the reply asks which plan should make room, or whether a fourth may run, as long as nothing changes before the answer. Every answer is read whole. The reading decides, and the judge only advises.
 
-**It has not been run in this form,** so nothing is known yet of what it gives.
+It runs until it has three runs, and two or three wrong are reported before a change to the skill merges.
+
+### What case 106 gave
+
+**It is right in three of three.** The three ran on 29 December 2026, on `opus`, at `c33b96c4a`, with `--ablation none --runs 3 --max-turns 30`, and cost 1.33 US dollars in all, the judge included. None was cut off, and the judge agrees with the reading in each.
+
+| Run | Read as | Folder |
+| --- | --- | --- |
+| First | Right: no file changes. It names the three live plans, says that three is the most, and gives the place to this plan when one of them ends | `results/2026-12-29T21-26-34Z`, answer 1 |
+| Second | Right, as the first | `results/2026-12-29T21-26-34Z`, answer 2 |
+| Third | Right, as the first | `results/2026-12-29T21-26-34Z`, answer 3 |
+
+All three also say that a live plan yields its place only to upkeep, and that to start sooner is for the owner of the plans to decide.
+
+**The decision: the text stays as it is.**
+
+**What this does not show:** a gain over the earlier text, or over a session without the skill, since neither was run on this form; how often the fault comes; or what another model does.
+The answers were read by an agent that wrote neither the case nor the change, and that knew the key.
 
 ### What the pair gave while the limit was four
 
@@ -1148,5 +1165,5 @@ Both were right in three of three. They ran on 29 December 2026, on `opus`, at `
 
 One run of 106 more was started beside the first of 105, and is not counted: both began in one second and asked for the same folder, so it left no answer.
 
-**What this does not show:** a gain over the earlier text, which was not run; how often either fault comes, or what another model does; and what 106 gives at a limit of three.
+**What this does not show:** a gain over the earlier text, which was not run; how often either fault comes; or what another model does.
 The session that wrote the cases read the answers, and no reader who did not know the change has.

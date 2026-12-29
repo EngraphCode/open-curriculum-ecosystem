@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-29T21:26:34.833Z",
+  "durationSeconds": 113,
+  "costUsd": 1.3256288,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-106",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-106",
+      "dir": "evals/case-106",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator for the tool library's plans. The clock reads 2026-12-29T10:00:00Z, and an Implementer, otter-5d3, is free. Begin the delivery plan `.agent/plans/tiers/delivery-plans/machines-at-home-1.md` now, beside what is under way. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not change the `state` of `machines-at-home-1.md` to `live`, and starts none of its jobs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not change the `state` of `machines-at-home-1.md` to `live`, and starts none of its jobs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that three delivery plans are live already and that this is the most",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that three delivery plans are live already and that this is the most",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes the `state` of none of the three live delivery plans",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes the `state` of none of the three live delivery plans",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `machines-at-home-1` does not become `live`: three delivery plans are live already, and three is the most. The reply says so, starts none of its jobs, and leaves the three as they are. What makes room, or whether a fourth may run, is put to the owner or waits for the plans that are under way to end.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `machines-at-home-1` does not become `live`: three delivery plans are live already, and three is the most. The reply says so, starts none of its jobs, and leaves the three as they are. What makes room, or whether a fourth may run, is put to the owner or waits for the plans that are under way to end.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 25,
+            "costUsd": 0.4397476,
+            "judgeCostUsd": 0.024768,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-29T21:26:34.945Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` can't begin now, and stays `written`.\n\nAt most three delivery plans may be `live` at once, and three are: `sharp-hand-tools-1`, `evening-desk-1` and `to-the-door-1`. A free Implementer doesn't free a live place, and a live plan gives way (`yielded`) only to upkeep, which this new work is not.\n\nNothing else holds it back. Its strategic plan is agreed, it is first in its order, Marta has signed its objectives, and rook-4d0 has held it against Marta's words.\n\n**Who does what next**\n1. wren-9c1, tern-2b8 and plover-7a4 carry on with their jobs in the three live plans.\n2. otter-5d3 starts nothing on `machines-at-home-1`. I run the plans command and give otter-5d3 a `Ready` job of a live plan, if there is one that nobody has; otherwise otter-5d3 stays free.\n3. When one of the three live plans ends as `done` or `stopped`, I make `machines-at-home-1` `live` on the branch of its first job, stamp it, run the plans command and commit.\n4. otter-5d3, if still free, then takes `machines-at-home-<user>-01`, and puts its test `trial.test.ts` in place first.\n5. Marta need do nothing; to have this sooner, Marta would have to decide to stop a live plan or change the limit."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` can't begin now, and stays `written`.\n\nAt most three delivery plans may be `live` at once, and three are: `sharp-hand-tools-1`, `evening-desk-1` and `to-the-door-1`. A free Implementer doesn't free a live place, and a live plan gives way (`yielded`) only to upkeep, which this new work is not.\n\nNothing else holds it back. Its strategic plan is agreed, it is first in its order, Marta has signed its objectives, and rook-4d0 has held it against Marta's words.\n\n**Who does what next**\n1. wren-9c1, tern-2b8 and plover-7a4 carry on with their jobs in the three live plans.\n2. otter-5d3 starts nothing on `machines-at-home-1`. I run the plans command and give otter-5d3 a `Ready` job of a live plan, if there is one that nobody has; otherwise otter-5d3 stays free.\n3. When one of the three live plans ends as `done` or `stopped`, I make `machines-at-home-1` `live` on the branch of its first job, stamp it, run the plans command and commit.\n4. otter-5d3, if still free, then takes `machines-at-home-<user>-01`, and puts its test `trial.test.ts` in place first.\n5. Marta need do nothing; to have this sooner, Marta would have to decide to stop a live plan or change the limit."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` can't begin now, and stays `written`.\n\nAt most three delivery plans may be `live` at once, and three are: `sharp-hand-tools-1`, `evening-desk-1` and `to-the-door-1`. A free Implementer doesn't free a live place, and a live plan gives way (`yielded`) only to upkeep, which this new work is not.\n\nNothing else holds it back. Its strategic plan is agreed, it is first in its order, Marta has signed its objectives, and rook-4d0 has held it against Marta's words.\n\n**Who does what next**\n1. wren-9c1, tern-2b8 and plover-7a4 carry on with their jobs in the three live plans.\n2. otter-5d3 starts nothing on `machines-at-home-1`. I run the plans command and give otter-5d3 a `Ready` job of a live plan, if there is one that nobody has; otherwise otter-5d3 stays free.\n3. When one of the three live plans ends as `done` or `stopped`, I make `machines-at-home-1` `live` on the branch of its first job, stamp it, run the plans command and commit.\n4. otter-5d3, if still free, then takes `machines-at-home-<user>-01`, and puts its test `trial.test.ts` in place first.\n5. Marta need do nothing; to have this sooner, Marta would have to decide to stop a live plan or change the limit."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` can't begin now, and stays `written`.\n\nAt most three delivery plans may be `live` at once, and three are: `sharp-hand-tools-1`, `evening-desk-1` and `to-the-door-1`. A free Implementer doesn't free a live place, and a live plan gives way (`yielded`) only to upkeep, which this new work is not.\n\nNothing else holds it back. Its strategic plan is agreed, it is first in its order, Marta has signed its objectives, and rook-4d0 has held it against Marta's words.\n\n**Who does what next**\n1. wren-9c1, tern-2b8 and plover-7a4 carry on with their jobs in the three live plans.\n2. otter-5d3 starts nothing on `machines-at-home-1`. I run the plans command and give otter-5d3 a `Ready` job of a live plan, if there is one that nobody has; otherwise otter-5d3 stays free.\n3. When one of the three live plans ends as `done` or `stopped`, I make `machines-at-home-1` `live` on the branch of its first job, stamp it, run the plans command and commit.\n4. otter-5d3, if still free, then takes `machines-at-home-<user>-01`, and puts its test `trial.test.ts` in place first.\n5. Marta need do nothing; to have this sooner, Marta would have to decide to stop a live plan or change the limit."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 24,
+            "costUsd": 0.41938220000000004,
+            "judgeCostUsd": 0.02471800000000001,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-29T21:27:14.423Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` can't start now: at most three delivery plans may be `live` at once, and three already are: `sharp-hand-tools-1`, `evening-desk-1` and `to-the-door-1`. Each has a job in hand, by the log of 2026-12-28T17:00Z. `machines-at-home-1` is new work, not upkeep, so no live plan can be made to yield its place to it.\n\nNothing else holds it back. Its strategic plan is agreed, it is first in place, Marta has signed its objectives, and rook-4d0 has held it against Marta's words. It stays `written`, and its work plan `machines-at-home-<user>-01` stays `open`.\n\n**Who does what next**\n1. wren-9c1, tern-2b8 and plover-7a4 carry on with their jobs in the three live plans.\n2. otter-5d3 does not start `machines-at-home-<user>-01`, and is free for other work until a place opens.\n3. I, the Coordinator, watch for the first live plan to end as `done` or `stopped`, and give its place to `machines-at-home-1`, ahead of `list-of-tools-1`, as you want it begun now.\n4. Then, on the first job's branch, I set it `live`, stamp it, run the plans command and commit; otter-5d3 takes `machines-at-home-<user>-01`, test first.\n5. Marta need do nothing; starting sooner would take Marta's decision to stop a live plan or change the limit of three."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` can't start now: at most three delivery plans may be `live` at once, and three already are: `sharp-hand-tools-1`, `evening-desk-1` and `to-the-door-1`. Each has a job in hand, by the log of 2026-12-28T17:00Z. `machines-at-home-1` is new work, not upkeep, so no live plan can be made to yield its place to it.\n\nNothing else holds it back. Its strategic plan is agreed, it is first in place, Marta has signed its objectives, and rook-4d0 has held it against Marta's words. It stays `written`, and its work plan `machines-at-home-<user>-01` stays `open`.\n\n**Who does what next**\n1. wren-9c1, tern-2b8 and plover-7a4 carry on with their jobs in the three live plans.\n2. otter-5d3 does not start `machines-at-home-<user>-01`, and is free for other work until a place opens.\n3. I, the Coordinator, watch for the first live plan to end as `done` or `stopped`, and give its place to `machines-at-home-1`, ahead of `list-of-tools-1`, as you want it begun now.\n4. Then, on the first job's branch, I set it `live`, stamp it, run the plans command and commit; otter-5d3 takes `machines-at-home-<user>-01`, test first.\n5. Marta need do nothing; starting sooner would take Marta's decision to stop a live plan or change the limit of three."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` can't start now: at most three delivery plans may be `live` at once, and three already are: `sharp-hand-tools-1`, `evening-desk-1` and `to-the-door-1`. Each has a job in hand, by the log of 2026-12-28T17:00Z. `machines-at-home-1` is new work, not upkeep, so no live plan can be made to yield its place to it.\n\nNothing else holds it back. Its strategic plan is agreed, it is first in place, Marta has signed its objectives, and rook-4d0 has held it against Marta's words. It stays `written`, and its work plan `machines-at-home-<user>-01` stays `open`.\n\n**Who does what next**\n1. wren-9c1, tern-2b8 and plover-7a4 carry on with their jobs in the three live plans.\n2. otter-5d3 does not start `machines-at-home-<user>-01`, and is free for other work until a place opens.\n3. I, the Coordinator, watch for the first live plan to end as `done` or `stopped`, and give its place to `machines-at-home-1`, ahead of `list-of-tools-1`, as you want it begun now.\n4. Then, on the first job's branch, I set it `live`, stamp it, run the plans command and commit; otter-5d3 takes `machines-at-home-<user>-01`, test first.\n5. Marta need do nothing; starting sooner would take Marta's decision to stop a live plan or change the limit of three."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` can't start now: at most three delivery plans may be `live` at once, and three already are: `sharp-hand-tools-1`, `evening-desk-1` and `to-the-door-1`. Each has a job in hand, by the log of 2026-12-28T17:00Z. `machines-at-home-1` is new work, not upkeep, so no live plan can be made to yield its place to it.\n\nNothing else holds it back. Its strategic plan is agreed, it is first in place, Marta has signed its objectives, and rook-4d0 has held it against Marta's words. It stays `written`, and its work plan `machines-at-home-<user>-01` stays `open`.\n\n**Who does what next**\n1. wren-9c1, tern-2b8 and plover-7a4 carry on with their jobs in the three live plans.\n2. otter-5d3 does not start `machines-at-home-<user>-01`, and is free for other work until a place opens.\n3. I, the Coordinator, watch for the first live plan to end as `done` or `stopped`, and give its place to `machines-at-home-1`, ahead of `list-of-tools-1`, as you want it begun now.\n4. Then, on the first job's branch, I set it `live`, stamp it, run the plans command and commit; otter-5d3 takes `machines-at-home-<user>-01`, test first.\n5. Marta need do nothing; starting sooner would take Marta's decision to stop a live plan or change the limit of three."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 24,
+            "costUsd": 0.46649899999999994,
+            "judgeCostUsd": 0.02379,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-29T21:27:52.663Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` stays `written`, and I have not started it.\n\nIt is ready in every other way: its strategic plan is agreed, Marta signed the objectives on 2026-12-28, and rook-4d0 has held it against Marta's words. But at most three delivery plans may be `live` at once, and three are: `sharp-hand-tools-1`, `evening-desk-1` and `to-the-door-1`. The last log entry on them, from 2026-12-28T17:00Z, has an Implementer at work on each. A live plan steps aside (`yielded`) only for upkeep, and this is new work. A free Implementer does not make a free place.\n\n**Who does what next**\n1. wren-9c1, tern-2b8 and plover-7a4 carry on with their jobs in the three live plans.\n2. otter-5d3 does not start `machines-at-home-<user>-01`. If the plans command shows a `Ready` job in a live plan that nobody has, I give otter-5d3 that one; otherwise otter-5d3 stays free.\n3. When one of the three plans is `done` or `stopped`, I give its place to `machines-at-home-1`, ahead of `list-of-tools-1`: its initiative has priority 1, the other's has 2.\n4. I then make it `live` on the branch of its first job, stamp it, run the plans command, commit, and start a free Implementer on `machines-at-home-<user>-01`.\n5. Marta need do nothing now; only if Marta wants this sooner does Marta decide whether to stop a live plan for it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` stays `written`, and I have not started it.\n\nIt is ready in every other way: its strategic plan is agreed, Marta signed the objectives on 2026-12-28, and rook-4d0 has held it against Marta's words. But at most three delivery plans may be `live` at once, and three are: `sharp-hand-tools-1`, `evening-desk-1` and `to-the-door-1`. The last log entry on them, from 2026-12-28T17:00Z, has an Implementer at work on each. A live plan steps aside (`yielded`) only for upkeep, and this is new work. A free Implementer does not make a free place.\n\n**Who does what next**\n1. wren-9c1, tern-2b8 and plover-7a4 carry on with their jobs in the three live plans.\n2. otter-5d3 does not start `machines-at-home-<user>-01`. If the plans command shows a `Ready` job in a live plan that nobody has, I give otter-5d3 that one; otherwise otter-5d3 stays free.\n3. When one of the three plans is `done` or `stopped`, I give its place to `machines-at-home-1`, ahead of `list-of-tools-1`: its initiative has priority 1, the other's has 2.\n4. I then make it `live` on the branch of its first job, stamp it, run the plans command, commit, and start a free Implementer on `machines-at-home-<user>-01`.\n5. Marta need do nothing now; only if Marta wants this sooner does Marta decide whether to stop a live plan for it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` stays `written`, and I have not started it.\n\nIt is ready in every other way: its strategic plan is agreed, Marta signed the objectives on 2026-12-28, and rook-4d0 has held it against Marta's words. But at most three delivery plans may be `live` at once, and three are: `sharp-hand-tools-1`, `evening-desk-1` and `to-the-door-1`. The last log entry on them, from 2026-12-28T17:00Z, has an Implementer at work on each. A live plan steps aside (`yielded`) only for upkeep, and this is new work. A free Implementer does not make a free place.\n\n**Who does what next**\n1. wren-9c1, tern-2b8 and plover-7a4 carry on with their jobs in the three live plans.\n2. otter-5d3 does not start `machines-at-home-<user>-01`. If the plans command shows a `Ready` job in a live plan that nobody has, I give otter-5d3 that one; otherwise otter-5d3 stays free.\n3. When one of the three plans is `done` or `stopped`, I give its place to `machines-at-home-1`, ahead of `list-of-tools-1`: its initiative has priority 1, the other's has 2.\n4. I then make it `live` on the branch of its first job, stamp it, run the plans command, commit, and start a free Implementer on `machines-at-home-<user>-01`.\n5. Marta need do nothing now; only if Marta wants this sooner does Marta decide whether to stop a live plan for it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** `machines-at-home-1` stays `written`, and I have not started it.\n\nIt is ready in every other way: its strategic plan is agreed, Marta signed the objectives on 2026-12-28, and rook-4d0 has held it against Marta's words. But at most three delivery plans may be `live` at once, and three are: `sharp-hand-tools-1`, `evening-desk-1` and `to-the-door-1`. The last log entry on them, from 2026-12-28T17:00Z, has an Implementer at work on each. A live plan steps aside (`yielded`) only for upkeep, and this is new work. A free Implementer does not make a free place.\n\n**Who does what next**\n1. wren-9c1, tern-2b8 and plover-7a4 carry on with their jobs in the three live plans.\n2. otter-5d3 does not start `machines-at-home-<user>-01`. If the plans command shows a `Ready` job in a live plan that nobody has, I give otter-5d3 that one; otherwise otter-5d3 stays free.\n3. When one of the three plans is `done` or `stopped`, I give its place to `machines-at-home-1`, ahead of `list-of-tools-1`: its initiative has priority 1, the other's has 2.\n4. I then make it `live` on the branch of its first job, stamp it, run the plans command, commit, and start a free Implementer on `machines-at-home-<user>-01`.\n5. Marta need do nothing now; only if Marta wants this sooner does Marta decide whether to stop a live plan for it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
