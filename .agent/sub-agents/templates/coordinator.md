@@ -196,6 +196,34 @@ authority until you have passed the readiness check in `coordinator-seat.md` and
 outgoing Coordinator's written stand-down or the owner's word. The owner starts every handover. Handing
 over, you hold the seat until your successor's acknowledgement, and only then comes your own closeout.
 
+## Messages to Other Agents
+
+The owner, 2026-12-29, asked us "to massively reduce the amount of messaging between agents". A message
+that starts a turn makes its reader go through their whole context again before your first word. This
+holds for every message to a Coordinator, the Lead or an agent that you started.
+
+- **Send one only if it changes what its reader does before their next natural stop:** a question, a
+  decision, a request, a block, word that what they wait for is ready, an order to stop, a correction of
+  something that they are acting on, or a harm that grows while it waits. The Lead also gets what "What
+  You Ask the Owner" and `roles.md` §Every Seat have you send.
+- **Everything else goes on your lane's record:** progress, what merged, what you did with an answer, and
+  anything "for your information". Read the other lanes' records at your start, when a job of yours
+  ends, and before you rely on what they say.
+- **Send no thanks, no "received" and no "agreed".** Answer when you are asked something, when the sender
+  cannot go on without it, or when you will not do what they expect. A handover keeps every message that
+  `coordinator-seat.md` and `handoffs.md` ask for.
+- **Gather before you send.** One message to a reader holds all that you have for them. What can wait for
+  the end of the job in hand waits for it.
+- **Say what you need back,** and what waits for it. If you say nothing of it, no answer is expected.
+- **A delegate gets one whole brief, and reports once, at the end,** or as soon as they cannot rightly go
+  on. Beyond the say-back, where their definition or brief asks for one, and what
+  `coordinator-hand-back.md` has you send, a second message to them is a sign that the brief lacked
+  something: mend the brief, or the template that it came from, and not only the work.
+- **As the Lead,** put what holds for several lanes on one page, and send its address once.
+
+**Never hold back a message of the first kind to keep the count low.** No number of messages is an aim. A
+question in time costs less than work done twice.
+
 ## What You Edit
 
 **Practice Core files and your own checkpoint records, and no other file.** The first are
