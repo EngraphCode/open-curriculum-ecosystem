@@ -11,9 +11,13 @@ import type { TextFile } from './file-system.js';
 import { isMarkdown, tellPlan } from './find-plans.js';
 import type { PlanWords } from './plan-words.js';
 import { isTurtle, pageFromTurtle, typesFromTurtle } from './turtle-page.js';
+import { PLAN } from './vocabulary.js';
 
 /** Whether a file of main may hold a plan, by its name. */
 export const mayHoldPlan = (file: string): boolean => isMarkdown(file) || isTurtle(file);
+
+/** Whether a text of Turtle can speak of a plan at all, before it is parsed: every term of one starts with this. */
+const speaksOfPlans = (text: string): boolean => text.includes(PLAN);
 
 /**
  * Give the text that a file of main is judged by: that of the page, where it is Turtle. Nothing where
@@ -26,6 +30,10 @@ function pageThen(
 ): Result<string | undefined, string> {
   if (!isTurtle(file.path)) {
     return ok(file.text);
+  }
+  // Another ontology on main, with a fault in it or none, is no matter of the plans.
+  if (!isInFolder && !speaksOfPlans(file.text)) {
+    return ok(undefined);
   }
   const page = pageFromTurtle(file, terms, file.path);
   if (!page.ok) {

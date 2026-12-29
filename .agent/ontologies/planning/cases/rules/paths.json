@@ -66,6 +66,36 @@
             "move": "example/work-plans/list.md",
             "to": "example/work-plans/list.ttl"
           }
+        ],
+        [
+          {
+            "move": "example/planning-vision.md",
+            "to": "example/planning-vision.ttl"
+          }
+        ],
+        [
+          {
+            "move": "example/initiatives/borrowing.md",
+            "to": "example/initiatives/borrowing.ttl"
+          }
+        ],
+        [
+          {
+            "move": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/first-loans.ttl"
+          }
+        ],
+        [
+          {
+            "move": "example/delivery-plans/shelf.md",
+            "to": "example/delivery-plans/shelf.ttl"
+          }
+        ],
+        [
+          {
+            "move": "example/job-cards/which-names.md",
+            "to": "example/job-cards/which-names.ttl"
+          }
         ]
       ]
     },

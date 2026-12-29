@@ -21,6 +21,7 @@ const OTHER_ID = '01900000-0000-7000-8000-0000000000aa';
 const AGREEMENT = '01900000-0000-7000-8000-000000000006';
 const OTHER_AGREEMENT = '01900000-0000-7000-8000-000000000007';
 const STAGE = '01900000-0000-7000-8000-000000000008';
+const THIRD_ID = '01900000-0000-7000-8000-0000000000bb';
 
 /** The fields of an agreement and of a stage, beside those of the samples. */
 const FIELDS = JSON.stringify({
@@ -225,9 +226,38 @@ describe('a plan in Turtle on main', () => {
     expect(output.join('\n')).not.toContain('another-id');
   });
 
+  it('is no other form of a page that is still there', async () => {
+    const beside = inForm.ttl({ id: OTHER_ID }).replaceAll(AGREEMENT, OTHER_AGREEMENT);
+    const today = { ...planAt('md'), [`${TIERS}/plan.ttl`]: beside };
+    const { output, errors } = await run(planAt('md'), today);
+
+    expect(errors).toStrictEqual([]);
+    expect(output.join('\n')).not.toContain('another-id');
+  });
+
+  it('is not taken for the page that git says was moved elsewhere', async () => {
+    const beside = inForm.ttl({ id: THIRD_ID }).replaceAll(AGREEMENT, OTHER_AGREEMENT);
+    const today = {
+      ...planAt('md', { id: OTHER_ID }, `${TIERS}/other`),
+      [`${TIERS}/plan.ttl`]: beside,
+    };
+    const { output, errors } = await run(planAt('md'), today, {
+      [`${TIERS}/plan.md`]: `${TIERS}/other.md`,
+    });
+
+    expect(errors).toStrictEqual([]);
+    expect(output.filter((line) => line.includes('another-id'))).toStrictEqual([
+      expect.stringContaining('other.md'),
+    ]);
+  });
+
   it.each([
     ['is no Turtle', `${TIERS}/plan.ttl`, 'a b'],
-    ['is no Turtle, outside the folder of plans', 'docs/plan.ttl', 'a b'],
+    [
+      'names the ontology and is no Turtle, outside the folder of plans',
+      'docs/plan.ttl',
+      `@prefix p: <${PLAN}> . a b`,
+    ],
     ['holds no plan', `${TIERS}/plan.ttl`, `<${PLAN_BASE}a> <${PLAN}title> "A" .`],
     [
       'has a field of a plan and no level',
@@ -240,6 +270,21 @@ describe('a plan in Turtle on main', () => {
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(/^unreadable-on-main: alpha: main at base .*--against/u);
     expect(errors.join('\n')).toContain(`${file}: `);
+  });
+
+  it('is named beside each other file that cannot be read', async () => {
+    const bad = { [`${TIERS}/one.ttl`]: 'a b', [`${TIERS}/two.ttl`]: 'a b' };
+    const { errors } = await run(bad, {});
+
+    expect(errors.join('\n')).toContain(`${TIERS}/one.ttl: `);
+    expect(errors.join('\n')).toContain(`${TIERS}/two.ttl: `);
+  });
+
+  it('is passed over unparsed outside the folder of plans, where it does not name the ontology', async () => {
+    const other = { 'docs/a.ttl': 'a b' };
+    const { exitCode, errors } = await run({ ...planAt('ttl'), ...other }, planAt('ttl'));
+
+    expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
   });
 
   it('is not read where it speaks of no plan, outside the folder of plans', async () => {
@@ -258,7 +303,8 @@ describe('a plan in Turtle on main', () => {
       }),
     };
     const left = planAt('ttl', {}, 'docs/plan');
-    const { output, errors } = await run({ ...lists, ...left }, { ...lists, ...left });
+    const noPlan = { 'docs/a.ttl': `<${PLAN_BASE}a> <${PLAN}title> "A" .` };
+    const { output, errors } = await run({ ...lists, ...left, ...noPlan }, { ...lists, ...left });
 
     expect(errors).toStrictEqual([]);
     expect(output).toContain('alpha: left to another check, 1 in docs/ (1 on main): another');
