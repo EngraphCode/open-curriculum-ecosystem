@@ -210,8 +210,8 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
   its computer, also the checks it wants (§Terms, Who starts an agent).
 - **Checks**: a premise review of its brief, before it starts: the cheapest place to correct a
   misconception (the owner, 2026-12-19; in place of a review of its reading, 2026-12-29,
-  PDR-146). The component `nobody-can-answer` always holds; where that review was not done,
-  `sweeps-when-unreviewed` holds too (the owner, 2026-12-24).
+  PDR-146). The component `nobody-can-answer` always holds (PDR-146); where that review was
+  not done, `sweeps-when-unreviewed` holds too (the owner, 2026-12-24).
 - **Hands back**: compressed verdicts in the normal records (its thread record, its pull request),
   claiming only what a gate exercised. Repository-wide substance goes up to its starter, not into
   repository-wide surfaces from a feature branch.
@@ -426,6 +426,7 @@ records and its steps' plans.
   a block, or an acknowledgement a route asks for (the owner, 2026-09-23: "This applies to ALL
   agents, do not update the Director unless you have a question or other request, the normal
   records keep the record, we preserve the Director's context until we actually need them"). A
+  Coordinator also sends the Lead what its template names under "What You Ask the Owner". A
   subagent sends nothing before its report but a warning of harm that grows while it waits, and
   puts a question, a request or a block in the report (PDR-146). A session with no startable work says that it is available, and offers to help move older pull
   requests, draft or ready, towards merge; a subagent ends with its job.
