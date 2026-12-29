@@ -6,7 +6,8 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # What an entry of the prose of a plan holds, with what it tells to wait or not to wait, and what is said of the order of a list.
-# Only what a program needs to put the prose together again is asked for. Any other field may be missing.
+# Of an entry, only what a program needs to put the prose together again is asked for. A wait, and what is told not to wait,
+# name both their things, and a wait what it holds back. Any other field may be missing.
 
 rule:entry-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-7b46-8925-ec270af5dec0" ;
@@ -40,11 +41,11 @@ rule:told-wait-whole a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties ( rdf:type plan:firstThing plan:thenThing plan:holdsBack ) ;
   sh:node [ sh:property
-    [ sh:path plan:firstThing ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
-    [ sh:path plan:thenThing ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
-    [ sh:path plan:holdsBack ; sh:maxCount 1 ; sh:class plan:HeldPart ] ] ;
+    [ sh:path plan:firstThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path plan:thenThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path plan:holdsBack ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:HeldPart ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A wait that an entry tells may have one `plan:firstThing` and one `plan:thenThing` at most, each the address of a thing or a `plan:WaitEnd` such as `plan:unnamed`, and one `plan:holdsBack` at most, a `plan:HeldPart`. It has no other field." .
+  sh:message "A wait that an entry tells has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`, and one `plan:holdsBack`, a `plan:HeldPart`. Where the plan does not say, write `plan:unnamed` or `plan:cannotTell` for a thing, and `plan:cannotTell` for what is held back. It has no other field." .
 
 rule:told-no-wait-whole a sh:NodeShape ;
   dcterms:identifier "01a2c3b3-ee5e-7b19-88e5-cf670d58c82d" ;
@@ -53,10 +54,10 @@ rule:told-no-wait-whole a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties ( rdf:type plan:firstThing plan:thenThing ) ;
   sh:node [ sh:property
-    [ sh:path plan:firstThing ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
-    [ sh:path plan:thenThing ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] ;
+    [ sh:path plan:firstThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path plan:thenThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] ;
   sh:severity sh:Violation ;
-  sh:message "What an entry tells not to wait may have one `plan:firstThing` and one `plan:thenThing` at most, each the address of a thing or a `plan:WaitEnd` such as `plan:unnamed`. It has no `plan:holdsBack`, since nothing is held back, and no other field." .
+  sh:message "What an entry tells not to wait has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`. Where the plan does not say, write `plan:unnamed` or `plan:cannotTell`. It has no `plan:holdsBack`, since nothing is held back, and no other field." .
 
 rule:list-order-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-782b-8cb1-3daf3f803d6d" ;
