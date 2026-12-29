@@ -17,6 +17,13 @@ being built is **Practice↔IDE integration**, of which terminal-spawn is the
 deliberately minimal first instance. The terminal-spawn analysis is retained
 below as the first capability and as the security worked-example.
 
+**Corrected on 2026-12-29:** The "Terminal extension guide" [no longer exists](https://code.visualstudio.com/api/extension-guides/overview);
+the reading list and section 13 now point to the [VS Code API reference](https://code.visualstudio.com/api/references/vscode-api).
+That reference describes `shellPath` as "a custom shell executable" and does not promise that no shell is
+involved, so the no-shell launch of sections 1, 5.3 and 6.1 ("there is no shell to inject into") is to be tested before it is relied on.
+An extension that declares nothing about [Workspace Trust](https://code.visualstudio.com/api/extension-guides/workspace-trust)
+is disabled in Restricted Mode, which this report does not mention.
+
 ---
 
 ## 1. Bottom line (verdict)
@@ -85,7 +92,7 @@ understanding of them. The reading is a gate, not a reference appendix.
 - [Activation Events](https://code.visualstudio.com/api/references/activation-events) — activate narrowly (workspace-folder presence), not `*`
 - [Contribution Points](https://code.visualstudio.com/api/references/contribution-points) — what the plugin must and must not contribute
 - [VS Code API reference](https://code.visualstudio.com/api/references/vscode-api) — read `window.createTerminal` (incl. `shellPath`/`shellArgs`), `workspace.createFileSystemWatcher`, and `window.registerUriHandler` closely; these are the exact primitives the design turns on
-- [Terminal extension guide](https://code.visualstudio.com/api/extension-guides/terminal) — terminal creation, the no-shell launch, and `sendText` semantics (the §6.1 tension)
+- [VS Code API reference, `Terminal` and `TerminalOptions`](https://code.visualstudio.com/api/references/vscode-api) — terminal creation, the no-shell launch, and `sendText` semantics (the §6.1 tension)
 - [Publishing & packaging extensions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) — packaging to VSIX and local install without a marketplace
 - [`vsce` packaging tool](https://github.com/microsoft/vsce) — `vsce package` produces the local `.vsix`
 
@@ -519,8 +526,7 @@ The owner asked for several rounds before the update. The load-bearing moves:
   [Extension Manifest](https://code.visualstudio.com/api/references/extension-manifest),
   [Activation Events](https://code.visualstudio.com/api/references/activation-events),
   [Contribution Points](https://code.visualstudio.com/api/references/contribution-points),
-  [VS Code API reference](https://code.visualstudio.com/api/references/vscode-api),
-  [Terminal guide](https://code.visualstudio.com/api/extension-guides/terminal),
+  [VS Code API reference](https://code.visualstudio.com/api/references/vscode-api) (terminals included),
   [Publishing & packaging](https://code.visualstudio.com/api/working-with-extensions/publishing-extension),
   [`vsce`](https://github.com/microsoft/vsce); Cursor —
   [Extensions](https://cursor.com/help/customization/extensions) (Open VSX +
