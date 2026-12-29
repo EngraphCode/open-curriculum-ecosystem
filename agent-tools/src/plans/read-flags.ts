@@ -68,8 +68,9 @@ Options (none is required):
                                    names, and last those that are settled or hold for all work. Not
                                    for a print that others may read, since it holds what a person said.
   --map                            Print last what serves what, as a nested list of the plans.
-  --stamp                          Write into each plan, wherever it lies, an id for each \`id: new\`,
-                                   and a new \`version\` where the text has changed, and run no rule.
+  --stamp                          Write into each plan, wherever it lies, a new \`version\` where the
+                                   text has changed, and run no rule. A page is also given an id for
+                                   each \`id: new\`. A part in Turtle takes its id from --ids.
                                    Each plan that cannot be read is named, with the cause.
   --stamp-ontology                 Write the version of the ontology into it, and check nothing.
   --ids <number>                   Print as many new ids, and do nothing else.
