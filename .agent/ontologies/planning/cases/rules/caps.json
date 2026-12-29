@@ -1491,9 +1491,6 @@
               "move": "example/delivery-plans/more-3.md",
               "to": "another/delivery-plans/more-3.md"
             }
-          ],
-          "also": [
-            "cap-active-strategic-plans at all plans"
           ]
         }
       ],
@@ -1792,6 +1789,26 @@
             },
             {
               "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-3.md",
+              "title": "More loans 3"
+            },
+            {
+              "in": "example/strategic-plans/more-3.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: active\nplace: 3"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-4.md",
+              "title": "More loans 4"
+            },
+            {
+              "in": "example/strategic-plans/more-4.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: active\nplace: 4"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
               "to": "example/strategic-plans/more-9.md",
               "title": "More loans 9"
             },
@@ -1954,6 +1971,26 @@
           },
           {
             "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more-3.md",
+            "title": "More loans 3"
+          },
+          {
+            "in": "example/strategic-plans/more-3.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: active\nplace: 3"
+          },
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more-4.md",
+            "title": "More loans 4"
+          },
+          {
+            "in": "example/strategic-plans/more-4.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: active\nplace: 4"
+          },
+          {
+            "copy": "example/strategic-plans/first-loans.md",
             "to": "example/strategic-plans/more-9.md",
             "title": "More loans 9"
           },
@@ -1961,6 +1998,13 @@
             "in": "example/strategic-plans/more-9.md",
             "from": "state: active\nplace: 1",
             "to": "state: sketch\nplace: 9"
+          },
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "move": "example/strategic-plans/more-9.md",
+            "to": "another/strategic-plans/more-9.md"
           }
         ]
       ]
