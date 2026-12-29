@@ -62,8 +62,8 @@ describe('doingRow', () => {
 
 describe('resolveDoingStateDir', () => {
   it.each([undefined, ''])('uses the home folder where the state home is %j', (stateHome) => {
-    expect(posixPath(resolveDoingStateDir(stateHome, '/home/someone') ?? '')).toBe(
-      '/home/someone/.local/state/practice-statusline-doing',
+    expect(posixPath(resolveDoingStateDir(stateHome, '/fixture/home-directory') ?? '')).toBe(
+      '/fixture/home-directory/.local/state/practice-statusline-doing',
     );
   });
 

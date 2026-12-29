@@ -92,11 +92,11 @@ describe('claims heartbeat --doing', () => {
   it('writes under the home folder where no state home is set', async () => {
     const said = await heartbeat('testing', {
       PRACTICE_AGENT_SESSION_ID_CLAUDE: PREFIX,
-      HOME: '/home/someone',
+      HOME: '/fixture/home-directory',
     });
 
     expect([...said.files.keys()]).toStrictEqual([
-      `/home/someone/.local/state/practice-statusline-doing/${PREFIX}.json`,
+      `/fixture/home-directory/.local/state/practice-statusline-doing/${PREFIX}.json`,
     ]);
   });
 
