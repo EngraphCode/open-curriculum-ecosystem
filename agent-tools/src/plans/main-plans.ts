@@ -8,10 +8,10 @@
 import { posix } from 'node:path';
 
 import type { FrontMatterOptions } from '@oaknational/graph-ingest/front-matter';
-import { err, map, ok, type Result } from '@oaknational/result';
+import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
-import { isMarkdown, tellPlan } from './find-plans.js';
+import { tellPlan } from './find-plans.js';
 import { commitOfMain, type Compared } from './main-commit.js';
 import { pastOf, textsThen, type Past } from './main-files.js';
 import {
@@ -20,8 +20,10 @@ import {
   idsIn,
   NOTHING,
   noKnownType,
+  unreadable,
   type PlansThen,
 } from './main-graph.js';
+import { inAnotherForm, mayHoldPlan, pagesThen, plansThere } from './main-pages.js';
 import type { OnMain } from './on-main.js';
 import { foldersNotRead, LIST_PATH, readPlanLists, type PlanLists } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
@@ -33,7 +35,7 @@ interface Today {
   readonly repository: string;
   readonly checkout: Checkout;
   readonly lists: PlanLists;
-  /** The text of every Markdown file as it is now, by its path from the top. */
+  /** The text of every Markdown file as it is now, and of the page of every plan in Turtle, by its path from the top. */
   readonly texts: ReadonlyMap<string, string>;
 }
 
@@ -79,15 +81,19 @@ function plansThen(
   const texts = new Map<string, string>();
   const untold = new Map<string, string>();
   const isOut = (file: string): boolean => notRead.some((folder) => file.startsWith(folder));
-  const files = [...past.files.keys()].filter((file) => isMarkdown(file) && !isOut(file));
+  const files = [...past.files.keys()].filter((file) => mayHoldPlan(file) && !isOut(file));
   const held = textsThen(past, files);
   if (!held.ok) {
     return held;
   }
-  for (const [file, text] of held.value) {
-    const isInFolder =
-      file.startsWith(today.checkout.plansFolder) && isPlanFile(posix.basename(file));
-    const told = isInFolder ? 'plan' : tellPlan(text, words);
+  const isInFolder = (file: string): boolean =>
+    file.startsWith(today.checkout.plansFolder) && isPlanFile(posix.basename(file));
+  const pages = pagesThen(held.value, isInFolder, words);
+  if (!pages.ok) {
+    return unreadable(today, past, pages.error);
+  }
+  for (const [file, text] of pages.value) {
+    const told = isInFolder(file) ? 'plan' : tellPlan(text, words);
     if (told !== undefined) {
       texts.set(file, text);
     }
@@ -101,26 +107,33 @@ function plansThen(
 /** Count the plans that main had in each folder that is left to another check today. */
 function countLeft(
   past: Past,
-  { left_to_another_check }: PlanLists,
+  today: Today,
   words: PlanWords,
 ): Result<OnMain['leftToAnother'], CouldNotRunError> {
-  const folders = left_to_another_check.map(({ folder }) => folder);
+  const folders = today.lists.left_to_another_check.map(({ folder }) => folder);
   const files = [...past.files.keys()].filter(
-    (file) => isMarkdown(file) && folders.some((folder) => file.startsWith(folder)),
+    (file) => mayHoldPlan(file) && folders.some((folder) => file.startsWith(folder)),
   );
-  return map(textsThen(past, files), (texts) => {
-    const plans = [...texts]
-      .filter(([, text]) => tellPlan(text, words) !== undefined)
-      .map(([file]) => file);
-    return new Map(
-      folders.map((folder) => [folder, plans.filter((file) => file.startsWith(folder)).length]),
-    );
-  });
+  const held = textsThen(past, files);
+  if (!held.ok) {
+    return held;
+  }
+  const plans = plansThere(held.value, words);
+  return plans.ok
+    ? ok(
+        new Map(
+          folders.map((folder) => [
+            folder,
+            plans.value.filter((file) => file.startsWith(folder)).length,
+          ]),
+        ),
+      )
+    : unreadable(today, past, plans.error);
 }
 
 /** Refuse a plan of main that is still there, in a folder that is not read now: no rule would see that it went. */
 function refuseHidden(
-  { moved }: Past,
+  moved: Past['moved'],
   { repository, lists, texts }: Today,
   plans: Iterable<string>,
 ): Result<undefined, CouldNotRunError> {
@@ -152,11 +165,14 @@ async function readPast(
   if (!plans.ok) {
     return plans;
   }
-  const hidden = refuseHidden(past, today, plans.value.texts.keys());
+  const before = new Set(plans.value.texts.keys());
+  // Where git says that a file was moved, that stands.
+  const moved = new Map([...inAnotherForm(before, new Set(today.texts.keys())), ...past.moved]);
+  const hidden = refuseHidden(moved, today, before);
   if (!hidden.ok) {
     return hidden;
   }
-  const left = countLeft(past, today.lists, words);
+  const left = countLeft(past, today, words);
   if (!left.ok) {
     return left;
   }
@@ -165,8 +181,8 @@ async function readPast(
     return graph;
   }
   const ids = idsIn(graph.value, forms);
-  const moves = [...past.moved].flatMap(([before, now]) => {
-    const id = ids.get(before);
+  const moves = [...moved].flatMap(([then, now]) => {
+    const id = ids.get(then);
     return id === undefined ? [] : [[now, id] as const];
   });
   return ok({
