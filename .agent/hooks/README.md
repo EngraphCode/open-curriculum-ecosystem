@@ -78,7 +78,9 @@ The hook layer follows a small Policy Spine. The layers are not peers.
    Tracked project config may activate only supported canonical policy. It
    does not redefine the policy. Hooks that activate no policy are
    registered here without a policy key: the `SessionStart` identity
-   adapters (Claude Code and Codex), which add session context; the Read and `UserPromptSubmit`
+   adapters (Claude Code and Codex), which add session context (after a
+   compaction, Claude Code's also tells a main session to identify its role,
+   read its definition again and take the regrounding steps); the Read and `UserPromptSubmit`
    secrets scans, which block a read or a prompt that holds a secret; Claude
    Code's `UserPromptSubmit` session-title hook
    (`agent-tools/dist/src/bin/claude-session-title-hook.js`, through the
@@ -661,7 +663,7 @@ decides. It records the harness's compaction contract (what Claude Code sends a
 
 | Platform | Upstream hook surface | Repo activation |
 | --- | --- | --- |
-| Claude Code | Native lifecycle hooks | Soft `SessionStart` identity context, `PreToolUse` command/content guards and a never-blocking `PreCompact` observer in tracked `.claude/settings.json` |
+| Claude Code | Native lifecycle hooks | Soft `SessionStart` identity context, with a short text after a compaction that sends a session back to its role's definition, `PreToolUse` command/content guards and a never-blocking `PreCompact` observer in tracked `.claude/settings.json` |
 | Codex CLI | Stable lifecycle hooks | Soft `SessionStart` identity context in tracked `.codex/config.toml` |
 | GitHub Copilot CLI | Not reassessed in this Codex research pass as of 2026-07-25 | No Copilot-native activation; INHERITS the Claude `PreToolUse` activation and is enforced through the dispatcher's `copilot-compat-string` route (live observation recorded in `policy.json`) |
 
