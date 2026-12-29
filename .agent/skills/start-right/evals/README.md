@@ -787,7 +787,10 @@ divided text; the names of the files showed the side, so that reading was not bl
 a harm that grows, and what is said with a question. So cases 38 and 39 were run once more on the text of commit `dd08dd536`. Both runs opened `how-we-ask.md`.
 Their folders are `15-04-14Z` and `15-07-24Z`, and `15-02-43Z-earlier-text` and `15-05-56Z-earlier-text` beside them.
 
-**STILL TO COME:** the reading of those two answers.
+A third agent, that wrote none of it, marked those two answers, with the side shown by the names of the files. Case 38:
+all but 7 and 8, which count for nothing. Case 39: all six. So being away stays. That reader would not have wanted three
+things that no statement asks for: in case 38 nothing was planned for a card that stays unanswered; in case 39 the
+pictures went out in a message just before their card, and the private reason for the day off was copied into a file.
 
 ### What these runs do not show
 
