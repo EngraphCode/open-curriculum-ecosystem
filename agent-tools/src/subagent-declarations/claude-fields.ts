@@ -18,6 +18,7 @@
  *
  * `maxTurns` is Claude's own turn bound, written as the number declared. `omitClaudeMd: true`
  * starts the agent without the project's instructions and rules (Claude Code 2.1.271 or later).
+ * `hooks` registers hooks for this agent alone.
  *
  * @packageDocumentation
  */
@@ -25,6 +26,7 @@
 import { z } from 'zod';
 
 import { line, prose } from './declaration-scalars.js';
+import { hookFields } from './hook-fields.js';
 
 /** The `tools` word for the zero-tool adapter. */
 export const ZERO_TOOLS = 'none';
@@ -40,6 +42,8 @@ const claudeBlock = z
     effort: line.optional(),
     maxTurns: z.number().int().positive().optional(),
     omitClaudeMd: z.boolean().optional(),
+    /** The hooks that run while this agent does, by event (`hook-fields.ts`). */
+    hooks: hookFields.optional(),
     /** The template holds the agent's own lines on commands, so the adapter carries none of the shared ones. */
     shellLines: z.literal('template').optional(),
     /** The adapter body's source when it is not the pointer: the template's System prompt block. */

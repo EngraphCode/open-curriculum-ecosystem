@@ -1,6 +1,6 @@
 /**
  * A variant that extends another variant of its template: it takes the capability and the
- * platform fields of its base, and adds tools and closing prose, so that what the two share is
+ * platform fields of its base, and adds tools, hooks and closing prose, so that what the two share is
  * written once. Its name, description and platforms are its own.
  *
  * A base is written out in full: one step of extension, never a chain, so that a reader finds
@@ -11,6 +11,7 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import { joinedHooks } from './hook-fields.js';
 import type { DeclaredVariant, SubagentVariant } from './variant-schema.js';
 
 type Additions = NonNullable<DeclaredVariant['adds']>;
@@ -37,6 +38,13 @@ function platformIssue({ platforms }: DeclaredVariant, base: SubagentVariant): s
   return foreign === undefined
     ? undefined
     : `platforms: "${base.name}" has no ${foreign} adapter to extend`;
+}
+
+/** Hooks that would be added to no adapter, since only Claude's carries them. */
+function hooksIssue({ platforms, adds }: DeclaredVariant): string | undefined {
+  return adds?.hooks !== undefined && !platforms.includes('claude')
+    ? 'adds.hooks: only a Claude adapter carries hooks'
+    : undefined;
 }
 
 /** What a base lacks that an addition needs: with nothing to add to, the addition would replace a default. */
@@ -70,7 +78,7 @@ function joined(base: string | undefined, added: string | undefined, by: string)
 function extended(
   { name, platforms, description, title }: DeclaredVariant,
   { capability, claude, codex }: SubagentVariant,
-  { tools, note }: Additions,
+  { tools, hooks, note }: Additions,
 ): SubagentVariant {
   return {
     name,
@@ -82,6 +90,7 @@ function extended(
       ? {
           ...claude,
           tools: joined(claude?.tools, tools, ', '),
+          hooks: joinedHooks(claude?.hooks, hooks),
           note: joined(claude?.note, note, '\n\n'),
         }
       : undefined,
@@ -113,7 +122,10 @@ export function withExtensionsResolved(
       return err(`${at}${base.error}`);
     }
     const adds = variant.adds ?? {};
-    const issue = platformIssue(variant, base.value) ?? additionIssue(variant, base.value, adds);
+    const issue =
+      platformIssue(variant, base.value) ??
+      hooksIssue(variant) ??
+      additionIssue(variant, base.value, adds);
     if (issue !== undefined) {
       return err(`${at}${issue}`);
     }
