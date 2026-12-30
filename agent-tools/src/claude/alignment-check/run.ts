@@ -4,9 +4,9 @@
  * @remarks
  * Two things ask for it, in the same way: a hook of the session (`hook-event.ts`) and a watch for the
  * time when the session is idle (`watch.ts`). Most asks end here at once. When the minimum wait has
- * passed, a look over the project's repositories tells whether anything was pushed or changed. If so, an
- * agent that can only read makes the check. What it reports is returned, for the entry to hand to the
- * session.
+ * passed, a look over the project's repositories and their worktrees tells whether anything moved, pushed
+ * or not. If so, an agent that can only read makes the check. What it reports is returned, for the entry
+ * to hand to the session.
  *
  * @packageDocumentation
  */
@@ -25,9 +25,10 @@ import {
 } from './agent-command.js';
 import { findProject, type Project } from './clones.js';
 import { findGoalsFile } from './goals.js';
+import { hasMoved } from './has-moved.js';
 import type { LookContext } from './look.js';
 import type { CheckInput, CheckPorts } from './ports.js';
-import { lookAtPushedWork, type PushedLook } from './pushed-work.js';
+import { lookAtPushedWork } from './pushed-work.js';
 import {
   failureMessage,
   readReport,
@@ -62,7 +63,7 @@ import { lookAtWorktrees } from './worktrees.js';
 export type CheckOutcome =
   /** The minimum wait has not passed, or another check runs. */
   | { readonly kind: 'not-due' }
-  /** Nothing was pushed or changed since the last report. */
+  /** Nothing moved since the last report, on GitHub or in a worktree. */
   | { readonly kind: 'quiet' }
   /** A report, or the one line that says why there is none. */
   | { readonly kind: 'told'; readonly message: string };
@@ -123,8 +124,11 @@ async function check(
     environment,
     endsAt: new Date(beganAt.getTime() + LOOKS_LIMIT_MS),
   };
-  const pushed = await lookAtPushedWork(project, since, context);
-  if (!hasMoved(state, pushed)) {
+  const [pushed, worktrees] = await Promise.all([
+    lookAtPushedWork(project, since, context),
+    lookAtWorktrees(project, since, context),
+  ]);
+  if (!hasMoved(state, pushed, worktrees)) {
     writeState(checkout, afterNoCheck(state, beganAt, minimumWaitMs), ports);
     return ok({ kind: 'quiet' });
   }
@@ -132,28 +136,21 @@ async function check(
   if (!goalsFile.ok) {
     return goalsFile;
   }
-  const worktrees = await lookAtWorktrees(project, since, context);
-  const facts = { goalsFile: goalsFile.value, since, pushed: pushed.repositories, worktrees };
+  const facts = {
+    goalsFile: goalsFile.value,
+    since,
+    pushed: pushed.repositories,
+    worktrees: worktrees.repositories,
+  };
   const limitMs = beganAt.getTime() + CHECK_LIMIT_MS - ports.now().getTime();
   const report = await askAgent(input, project, facts, { ...ports, limitMs });
   if (!report.ok) {
     return report;
   }
   const keptIn = keepReport(checkout, beganAt, report.value, ports);
-  writeState(checkout, afterReport(beganAt, pushed.branches, minimumWaitMs), ports);
+  const digests = { branches: pushed.branches, worktrees: worktrees.digest };
+  writeState(checkout, afterReport(beganAt, digests, minimumWaitMs), ports);
   return ok(told(reportMessage(report.value, keptIn)));
-}
-
-/** Whether anything was pushed or changed since the last check, or this could not be told. */
-function hasMoved(state: CheckState, pushed: PushedLook): boolean {
-  return (
-    state.lastCheckAt === undefined ||
-    pushed.branches === undefined ||
-    pushed.branches !== state.branches ||
-    pushed.repositories.some(
-      (work) => work.pullRequestsChanged.length > 0 || work.notSeen.length > 0,
-    )
-  );
 }
 
 /** The state with this check marked in it, or `undefined` where none is due or another began first. */
@@ -178,6 +175,11 @@ function takeTurn(
   return taken;
 }
 
+/** The folders of the worktrees that moved, which the agent may read. */
+function movedFolders(worktrees: CheckFacts['worktrees']): readonly string[] {
+  return worktrees.flatMap((work) => work.worktrees.map((worktree) => worktree.folder));
+}
+
 async function askAgent(
   { checkout, environment }: CheckInput,
   project: Project,
@@ -190,7 +192,7 @@ async function askAgent(
   }
   const ran = await run({
     command: 'claude',
-    args: agentArguments(project, checkout, model.value),
+    args: agentArguments(project, checkout, model.value, movedFolders(facts.worktrees)),
     cwd: checkout,
     environment: agentEnvironment(environment),
     input: agentPrompt(project, facts),

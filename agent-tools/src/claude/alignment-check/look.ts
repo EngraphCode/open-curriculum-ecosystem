@@ -11,6 +11,9 @@ import type { CheckPorts, Environment } from './ports.js';
 /** The longest that one command may take. */
 const LOOK_LIMIT_MS = 30_000;
 
+/** How many commands of a long row run beside each other. */
+const AT_A_TIME = 8;
+
 /** What the looks run their commands with. */
 export interface LookContext extends Pick<CheckPorts, 'now' | 'run' | 'changedAt'> {
   readonly cwd: string;
@@ -27,6 +30,22 @@ export function whyNot(what: string, looked: Result<unknown, string>): readonly 
 /** The lines of a text that are not empty. */
 export function linesOf(text: string): readonly string[] {
   return text.split('\n').filter((line) => line !== '');
+}
+
+/** Do the same for each of many, a few beside each other; the answers stand in the order of the items. */
+export async function fewAtATime<Item, Answer>(
+  items: readonly Item[],
+  act: (item: Item) => Promise<Answer>,
+): Promise<readonly Answer[]> {
+  const answers: Answer[] = [];
+  const waiting = items.entries();
+  const workThrough = async (): Promise<void> => {
+    for (const [index, item] of waiting) {
+      answers[index] = await act(item);
+    }
+  };
+  await Promise.all(Array.from({ length: AT_A_TIME }, workThrough));
+  return answers;
 }
 
 /** What git printed for a folder, or why there is nothing. */

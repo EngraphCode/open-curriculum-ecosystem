@@ -26,8 +26,10 @@ export const INPUT: CheckInput = { environment: {}, checkout: CHECKOUT };
 /** What a test sets and reads. */
 export interface FakeComputer {
   readonly files: Map<string, string>;
-  /** What each command gives, by its name; `goals` is git's list of the goals files. */
+  /** What each command gives: by git's verb where it is set, as `status`, or else by its name. */
   readonly answers: Map<string, Result<string, string>>;
+  /** When files were last changed, by their paths. */
+  readonly changes: Map<string, Date>;
   /** Parts of the paths that cannot be written. */
   readonly unwritable: Set<string>;
   /** Its ports at a time of day. A sleep moves the clock on. */
@@ -63,7 +65,7 @@ const FILES: readonly (readonly [string, string])[] = [
 
 const ANSWERS: readonly (readonly [string, Result<string, string>])[] = [
   ['git', ok('2000-01-01T09:00:00Z 1111 origin/main\n')],
-  ['goals', ok('aims/2000-01-01.md\n')],
+  ['ls-tree', ok('aims/2000-01-01.md\n')],
   ['gh', ok('[]\n')],
   [
     'claude',
@@ -75,6 +77,7 @@ const ANSWERS: readonly (readonly [string, Result<string, string>])[] = [
 export function fakeComputer(): FakeComputer {
   const files = new Map(FILES);
   const answers = new Map<string, Result<string, string>>(ANSWERS);
+  const changes = new Map<string, Date>();
   const unwritable = new Set<string>();
   const at = (time: string): WatchPorts => {
     let now = Date.parse(`2000-01-01T${time}:00.000Z`);
@@ -94,7 +97,7 @@ export function fakeComputer(): FakeComputer {
             .map((path) => path.slice(folder.length + 1).split('/')[0]),
         ),
       ],
-      changedAt: () => undefined,
+      changedAt: (path) => changes.get(path),
       writeText: (path, text) => {
         if ([...unwritable].some((part) => path.includes(part))) {
           throw new Error('no space left');
@@ -107,11 +110,9 @@ export function fakeComputer(): FakeComputer {
       alone: (_lock, act) => {
         act();
       },
-      run: ({ command, args }) =>
-        Promise.resolve(
-          answers.get(args.includes('ls-tree') ? 'goals' : command) ?? err('unknown command'),
-        ),
+      run: ({ command, args: [, , verb = ''] }) =>
+        Promise.resolve(answers.get(verb) ?? answers.get(command) ?? err('unknown command')),
     };
   };
-  return { files, answers, unwritable, at };
+  return { files, answers, changes, unwritable, at };
 }

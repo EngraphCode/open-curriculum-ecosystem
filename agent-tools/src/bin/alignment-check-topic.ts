@@ -13,7 +13,8 @@ export const ALIGNMENT_CHECK_HELP_TEXT = [
   'due, as the hook does at an event, and at most one watch runs in a checkout.',
   '',
   'It ends with a line of its own where a check gave no report, and after two looks in a row,',
-  'a minimum wait apart, that found nothing pushed and no pull request changed.',
+  'a minimum wait apart, that found nothing moved: no push, no changed pull request, and no',
+  'commit or edit in a worktree.',
   '',
   `What it looks at stands in ${SETTINGS_FILE}, which git ignores.`,
 ].join('\n');

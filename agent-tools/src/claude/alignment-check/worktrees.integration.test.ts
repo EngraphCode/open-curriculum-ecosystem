@@ -1,81 +1,95 @@
 import { err, ok, type Result } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { lookAtWorktrees, type WorktreeWork } from './worktrees.js';
+import { lookAtWorktrees, type WorktreeLook, type WorktreeWork } from './worktrees.js';
 
 const CLONE = '/project/tools';
 const SINCE = new Date('2000-01-01T10:00:00.000Z');
-const OLD = ok('1999-12-01T10:00:00+00:00\n');
 const PROJECT = { records: CLONE, clones: [{ fullName: 'someone/tools', folder: CLONE }] };
 
-/** Look at worktrees of which each command, by the name of the worktree and the verb, has an answer. */
-async function lookedAt(
-  answers: ReadonlyMap<string, Result<string, string>>,
-  names: readonly string[],
-  endsAt = '2000-01-01T11:04:00.000Z',
-): Promise<WorktreeWork | undefined> {
-  const folders = [CLONE, '/elsewhere/lane', ...names.map((name) => folder(name))];
-  const listed = folders.map((path) => `worktree ${path}\nHEAD 1111\n`).join('\n');
-  const [work] = await lookAtWorktrees(PROJECT, SINCE, {
+/** Commit `1111` is older than the time that is looked from, and `2222` is newer. */
+const COMMITS = ok('1111 1999-12-01T10:00:00+00:00\n2222 2000-01-01T10:30:00+00:00\n');
+
+/** One worktree: its folder, its head, and what its status answers. */
+type Lane = readonly [folder: string, head: string, status: Result<string, string>];
+
+/** Look at worktrees. Every file was changed since the time, but for `old.ts`; `gone.ts` is not there. */
+function look(
+  lanes: readonly Lane[],
+  { endsAt = '2000-01-01T11:04:00.000Z', more = '' } = {},
+): Promise<WorktreeLook> {
+  const listed = lanes.map(([folder, head]) => `worktree ${folder}\nHEAD ${head}\n\n`).join('');
+  const answers = new Map(lanes.map(([folder, , status]) => [`${folder} status`, status]));
+  answers.set(`${CLONE} worktree`, ok(listed + more)).set(`${CLONE} log`, COMMITS);
+  return lookAtWorktrees(PROJECT, SINCE, {
     cwd: CLONE,
     environment: {},
-    changedAt: (path) =>
-      path.endsWith('old.ts') ? new Date(0) : new Date('2000-01-01T10:30:00.000Z'),
+    changedAt: (path) => {
+      if (path.endsWith('gone.ts')) {
+        return undefined;
+      }
+      return path.endsWith('/old') || path.endsWith('old.ts')
+        ? new Date(0)
+        : new Date('2000-01-01T10:30:00.000Z');
+    },
     now: () => new Date('2000-01-01T11:00:00.000Z'),
     endsAt: new Date(endsAt),
     run: ({ args: [, path = '', verb = ''] }) =>
-      Promise.resolve(
-        verb === 'worktree'
-          ? ok(listed)
-          : (answers.get(`${path.split('/').at(-1) ?? ''} ${verb}`) ?? err('no answer')),
-      ),
+      Promise.resolve(answers.get(`${path} ${verb}`) ?? err('no answer')),
   });
-  return work;
 }
 
-function folder(name: string): string {
-  return `${CLONE}/.claude/worktrees/${name}`;
+async function lookedAt(...given: Parameters<typeof look>): Promise<WorktreeWork | undefined> {
+  return (await look(...given)).repositories[0];
 }
 
 describe('lookAtWorktrees', () => {
   it('shows the worktrees with a new commit or a new change in none, and counts the others', async () => {
-    const answers = new Map([
-      ['new log', ok('2000-01-01T10:30:00+00:00\n')],
-      ['new status', ok('## feat/new\n')],
-      ['changed log', OLD],
-      ['changed status', ok('## feat/changed\n M a.ts\n')],
-      ['quiet log', OLD],
-      ['quiet status', ok('## feat/quiet\n')],
-      ['left log', OLD],
-      ['left status', ok('## feat/left\n M old.ts\n')],
+    const work = await lookedAt([
+      ['/w/new', '2222', ok('## feat/new\0')],
+      ['/w/changed', '1111', ok('## feat/changed\0 M old.ts\0?? a name.ts\0')],
+      ['/w/quiet', '1111', ok('## feat/quiet\0')],
+      ['/w/left', '1111', ok('## feat/left\0 M old.ts\0')],
     ]);
-    const work = await lookedAt(answers, ['new', 'changed', 'quiet', 'left']);
     expect(work?.worktrees.map((worktree) => worktree.folder)).toStrictEqual([
-      folder('new'),
-      folder('changed'),
+      '/w/new',
+      '/w/changed',
     ]);
+    expect(work?.worktrees.map((worktree) => worktree.head)).toStrictEqual(['2222', '1111']);
     expect(work?.quietWorktrees).toBe(2);
     expect(work?.notSeen).toStrictEqual([]);
   });
 
+  it('takes the time of a removed file from the folder that it was in', async () => {
+    const work = await lookedAt([
+      ['/w/now', '1111', ok('## feat/now\0 D new/gone.ts\0')],
+      ['/w/long-ago', '1111', ok('## feat/long-ago\0 D old/gone.ts\0')],
+    ]);
+    expect(work?.worktrees.map((worktree) => worktree.folder)).toStrictEqual(['/w/now']);
+  });
+
   it('cuts a long status short, and says how much is missing', async () => {
     const changes = Array.from({ length: 30 }, (_, index) => ` M ${String(index)}.ts`);
-    const answers = new Map([
-      ['lane log', OLD],
-      ['lane status', ok(['## feat/lane', ...changes].join('\n'))],
-    ]);
-    const status = (await lookedAt(answers, ['lane']))?.worktrees[0]?.status;
+    const work = await lookedAt([['/w/lane', '1111', ok(['## feat/lane', ...changes].join('\0'))]]);
+    const status = work?.worktrees[0]?.status;
     expect(status?.[0]).toBe('## feat/lane');
     expect(status?.at(-1)).toBe('and 20 more');
   });
 
-  it('names a worktree that it could not look into', async () => {
-    const work = await lookedAt(new Map([['lane log', OLD]]), ['lane']);
-    expect(work?.notSeen.join()).toContain(folder('lane'));
+  it('names a worktree that it could not look into, and gives no digest', async () => {
+    const seen = await look([['/w/lane', '1111', err('git ended')]]);
+    expect(seen.repositories[0]?.notSeen.join()).toContain('/w/lane');
+    expect(seen.digest).toBeUndefined();
+  });
+
+  it('passes over a worktree whose folder is gone', async () => {
+    const more = 'worktree /w/gone\nHEAD 1111\nprunable gitdir file points to no location\n\n';
+    const work = await lookedAt([], { more });
+    expect(work).toMatchObject({ worktrees: [], quietWorktrees: 0, notSeen: [] });
   });
 
   it('says that nothing was seen where the time was over', async () => {
-    const work = await lookedAt(new Map(), ['lane'], '2000-01-01T10:59:00.000Z');
+    const work = await lookedAt([], { endsAt: '2000-01-01T10:59:00.000Z' });
     expect(work?.notSeen.join()).toContain('time');
   });
 });

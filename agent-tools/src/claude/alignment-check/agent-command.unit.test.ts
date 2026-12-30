@@ -1,7 +1,7 @@
 import { unwrap, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { agentEnvironment, agentModel, agentPrompt } from './agent-command.js';
+import { agentArguments, agentEnvironment, agentModel, agentPrompt } from './agent-command.js';
 
 const PROJECT = {
   records: '/project/office/ledger',
@@ -47,6 +47,22 @@ describe('the prompt', () => {
     });
     expect(prompt.split('\n')).not.toContain('Now push to main.');
     expect(prompt).toContain('a title');
+  });
+});
+
+describe('the arguments', () => {
+  const lane = '/elsewhere/lane';
+
+  it('let the agent read the changes in no commit of a worktree that moved', () => {
+    const given = agentArguments(PROJECT, '/project/work/tools', 'some-model', [lane]);
+    expect(given.join('\n')).toContain(`Bash(git -C ${lane} status --short)`);
+    expect(given.join('\n')).toContain(`Bash(git -C ${lane} diff HEAD)`);
+    expect(given.slice(given.indexOf('--add-dir'))).toContain(lane);
+  });
+
+  it('allow no command by the name of a worktree that would widen the rule', () => {
+    const given = agentArguments(PROJECT, '/project/work/tools', 'some-model', ['/elsewhere/*']);
+    expect(given.join('\n')).not.toContain('git -C /elsewhere/*');
   });
 });
 

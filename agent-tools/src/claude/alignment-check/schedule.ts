@@ -39,6 +39,8 @@ const stateSchema = z.object({
   lastCheckAt: z.iso.datetime().optional(),
   /** A digest of all pushed branches, taken as that check began. */
   branches: z.string().optional(),
+  /** A digest of all worktrees, taken as that check began. */
+  worktrees: z.string().optional(),
 });
 
 /** What is remembered between two events. */
@@ -84,13 +86,13 @@ export function afterNoCheck(state: CheckState, beganAt: Date, minimumWaitMs: nu
 /** The state after a check that gave a report. */
 export function afterReport(
   beganAt: Date,
-  branches: string | undefined,
+  digests: Pick<CheckState, 'branches' | 'worktrees'>,
   minimumWaitMs: number,
 ): CheckState {
   return {
     dueAt: later(beganAt, minimumWaitMs),
     lastCheckAt: beganAt.toISOString(),
-    ...(branches === undefined ? {} : { branches }),
+    ...digests,
   };
 }
 

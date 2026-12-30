@@ -74,7 +74,7 @@ async function askUntilTold(input: CheckInput, ports: WatchPorts): Promise<strin
     }
     quietLooks += outcome.kind === 'quiet' ? 1 : 0;
     if (quietLooks >= QUIET_LOOKS_TO_THE_END) {
-      return 'The watch of the goal alignment check ends: in two looks in a row no branch was pushed and no pull request changed. Start it again when work goes on.\n';
+      return 'The watch of the goal alignment check ends: in two looks in a row nothing moved: no push, no changed pull request, and no commit or edit in a worktree. Start it again when work goes on.\n';
     }
     const settings = parseSettings(ports.readText(posix.join(input.checkout, SETTINGS_FILE)));
     await ports.sleep(Math.min(BETWEEN_ASKS_MS, minimumWaitOf(settings)));

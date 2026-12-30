@@ -12,6 +12,13 @@ import { checkAtEvent } from './hook-event.js';
 
 type Files = FakeComputer['files'];
 
+const FIRST = '/project/work/tools/.claude/worktrees/first';
+
+/** What git lists of worktrees at a commit each. */
+function listed(...worktrees: readonly (readonly [string, string])[]): string {
+  return worktrees.map(([folder, head]) => `worktree ${folder}\nHEAD ${head}\n\n`).join('');
+}
+
 const MAIN_SESSION = JSON.stringify({ hook_event_name: 'Stop', session_id: 'served' });
 
 function computer(): FakeComputer & {
@@ -69,6 +76,40 @@ describe('a check at an event of the session', () => {
     expect(await event('11:00')).toContain('Verdict: aligned');
   });
 
+  it.each<readonly [string, (fake: FakeComputer) => void]>([
+    [
+      'a commit was made and not pushed',
+      ({ answers }) => answers.set('worktree', ok(listed([FIRST, '2222']))),
+    ],
+    [
+      'a file that was changed already was changed again',
+      ({ changes }) => changes.set(`${FIRST}/a.ts`, new Date('2000-01-01T10:30:00.000Z')),
+    ],
+    [
+      'a file was removed',
+      ({ answers, changes }) => {
+        answers.set('status', ok('## feat/first\0 M a.ts\0 D lib/b.ts\0'));
+        changes.set(`${FIRST}/lib`, new Date('2000-01-01T10:30:00.000Z'));
+      },
+    ],
+    [
+      'a worktree was added',
+      ({ answers }) =>
+        answers.set('worktree', ok(listed([FIRST, '1111'], ['/elsewhere/second', '1111']))),
+    ],
+    ['a worktree went away', ({ answers }) => answers.set('worktree', ok(''))],
+    ['a worktree could not be read', ({ answers }) => answers.set('status', err('git ended'))],
+  ])('makes a check after a wait in which %s', async (_case, move) => {
+    const fake = computer();
+    fake.answers.set('worktree', ok(listed([FIRST, '1111'])));
+    fake.answers.set('status', ok('## feat/first\0 M a.ts\0'));
+    fake.changes.set(`${FIRST}/a.ts`, new Date('2000-01-01T09:00:00.000Z'));
+    await fake.event('10:00');
+    expect(await fake.event('11:00')).toBeUndefined();
+    move(fake);
+    expect(await fake.event('12:00')).toContain('Verdict: aligned');
+  });
+
   it('makes a check again where the look fails a second time', async () => {
     const { event, answers } = computer();
     answers.set('git', err('no network'));
@@ -96,7 +137,7 @@ describe('a check at an event of the session', () => {
 
   it('says why there is no report where there are no goals', async () => {
     const { event, answers } = computer();
-    answers.set('goals', ok(''));
+    answers.set('ls-tree', ok(''));
     expect(await event('10:00')).toContain('no dated file');
   });
 

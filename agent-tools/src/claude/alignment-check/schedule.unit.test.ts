@@ -14,6 +14,8 @@ const BEGAN = new Date('2000-01-01T10:00:00.000Z');
 
 const WAIT_MS = 90 * 60_000;
 
+const DIGESTS = { branches: 'pushed', worktrees: 'local' };
+
 function at(time: string): Date {
   return new Date(`2000-01-01T${time}.000Z`);
 }
@@ -24,7 +26,7 @@ describe('when a check is due', () => {
   });
 
   it.each([
-    ['one that gave a report', afterReport(BEGAN, 'digest', WAIT_MS)],
+    ['one that gave a report', afterReport(BEGAN, DIGESTS, WAIT_MS)],
     ['a look that found nothing', afterNoCheck(begun(undefined, BEGAN), BEGAN, WAIT_MS)],
   ])('is due one minimum wait after the beginning of %s, and not before', (_case, state) => {
     expect(isDue(state, at('11:29:59'), WAIT_MS)).toBe(false);
@@ -42,12 +44,12 @@ describe('when a check is due', () => {
   );
 
   it('is due where the time that is remembered lies further ahead than the minimum wait', () => {
-    const state = afterReport(at('13:00:00'), 'digest', WAIT_MS);
+    const state = afterReport(at('13:00:00'), DIGESTS, WAIT_MS);
     expect(isDue(state, BEGAN, WAIT_MS)).toBe(true);
   });
 
   it('is due ten minutes after one that failed, and still covers the time from the last report', () => {
-    const reported = afterReport(BEGAN, 'digest', WAIT_MS);
+    const reported = afterReport(BEGAN, DIGESTS, WAIT_MS);
     const state = afterFailure(begun(reported, at('11:30:00')), at('11:34:00'));
     expect(isDue(state, at('11:43:59'), WAIT_MS)).toBe(false);
     expect(isDue(state, at('11:44:00'), WAIT_MS)).toBe(true);
@@ -61,7 +63,7 @@ describe('when a check is due', () => {
 
 describe('the remembered state', () => {
   it('is read back as it was written', () => {
-    const state = afterReport(BEGAN, 'digest', WAIT_MS);
+    const state = afterReport(BEGAN, DIGESTS, WAIT_MS);
     expect(parseState(JSON.stringify(state))).toStrictEqual(state);
   });
 
