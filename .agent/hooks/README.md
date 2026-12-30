@@ -659,6 +659,83 @@ decides. It records the harness's compaction contract (what Claude Code sends a
   `agent-tools/src/claude/pre-compact-observe/payload.unit.test.ts`.
 - **Retirement.** It retires when a `PreCompact` gate replaces it.
 
+## Goal alignment check
+
+The Lead Coordinator is brought a goal alignment check from time to time, with nobody having to remember
+it. **Nothing registers this hook yet:** the entry below is what its registration will be. The hook belongs
+to that one role, so its place is the frontmatter of the Lead's agent definition, and not
+`.claude/settings.json`. It is an observer: it has no key in `policy.json`, and decides nothing.
+
+- **Runtime.** The built entry `agent-tools/dist/src/bin/claude-alignment-check-hook.js` (source in
+  `agent-tools/src/bin/` and `agent-tools/src/claude/alignment-check/`) runs in the background
+  (`asyncRewake: true`). Its exit code 2 shows the session a report, or one line that says why there
+  is none, and wakes the session. It ends in silence in an agent that the session started, while a
+  check runs, and within the minimum wait.
+- **When an agent runs.** After the minimum wait, where a branch was pushed or a pull request changed since
+  the last check. While neither happens, no agent runs. After a check that failed, the first event after ten
+  minutes tries again.
+- **While the Lead is idle,** no event of its session starts the hook. For that time the Lead starts the
+  watch in the background, in the same checkout:
+
+  ```bash
+  pnpm agent-tools alignment-check watch
+  ```
+
+  It asks every ten minutes, or as often as a shorter minimum wait says, for the same check as the hook,
+  with the same state and lock. It prints the report, or the line that says why there is none, and ends,
+  which wakes the Lead. After two looks in a row that found nothing, each a minimum wait after the last, it
+  prints one line and ends. One watch runs in a checkout: a second one says so and ends with 1.
+- **The settings.** Everything about the project stands in one file that git ignores,
+  `.claude/logs/alignment-check/settings.json` in the checkout that the session runs in:
+
+  ```json
+  {
+    "records": "<the whole path of the clone that holds the project's records>",
+    "repositories": "<the path in it of the list of the project's repositories>",
+    "goals": "<the path in it of the folder of dated goals files>",
+    "leaveOut": ["<owner/name>"],
+    "minimumWaitMinutes": 60
+  }
+  ```
+
+  Every entry is needed; `leaveOut` may be empty. Where the file is missing or wrong, the check looks at
+  nothing, and says so once in a wait, with how to write it. To try again at once after a mend, remove
+  `state.json` beside it. Write nothing that the file holds into a tracked file.
+- **Where it looks.** At the repositories that the list lets the project write to, and that are cloned here,
+  without those that `leaveOut` names. The list must hold the clone of the records too, since that tells
+  where the project's folder is. The goals in force are the newest dated file of the goals folder on
+  `origin/main`.
+- **What the program does.** It fetches each repository, and lists the pushed branches, the pull
+  requests that changed and the worktrees under each clone's `.claude/worktrees/`. The agent gets this as
+  data, so it needs no network.
+- **What the agent may do.** It reads commits and files, and nothing else, also where a text that it reads
+  tells it to act. It loads no settings but its own, each command that is not listed is refused, and the
+  sandbox stops the network and every write in the project's folders. It gets only the variables that are
+  listed. All of it is fixed in `agent-command.ts`; the model is the one that the role's template names.
+- **How it will be registered.** Under `adds` of the variant `lead-coordinator`, in
+  `.agent/sub-agents/templates/coordinator.md`, and the same entry again under `PostToolUse`:
+
+  ```yaml
+  hooks:
+    Stop:
+      - hooks:
+          - type: command
+            command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-alignment-check-hook.js"'
+            timeout: 960
+            asyncRewake: true
+  ```
+
+  The program ends each check within 900 seconds, so a slow one ends with a line of its own before the
+  harness stops it. Claude Code runs these hooks only in a folder whose trust dialog was accepted.
+- **What is kept.** The last twenty reports, in `.claude/logs/alignment-check/reports/`, which git
+  ignores. The wrapper logs that the hook ended with 2, and not the report, which goes out on stdout.
+- **When no report comes,** look in this order: whether the Lead was idle with no watch running; `dueAt` in
+  `.claude/logs/alignment-check/state.json`, since a quiet look says nothing; the reports beside it; the
+  last entries of `.claude/logs/hook-errors.log`, where exit code 1 is a missing build or a fault before the
+  check began; and `/hooks` in the Lead's session, which lists the hook if it is registered.
+- **Proof.** `agent-tools/smoke-tests/alignment-check.smoke.ts` runs both built entries with stand-ins for
+  the commands that they start.
+
 ## Platform Support
 
 | Platform | Upstream hook surface | Repo activation |
