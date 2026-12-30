@@ -38,7 +38,7 @@ At the start, and again after each compaction, read these and no more:
 
 1. Your role's contract: `rg -UoN '(?s)^### Goal Aligner\n.*?\n### ' .agent/sub-agents/roles.md`
 2. The goals in force, in the file that the project's own records name. Where the instructions that this
-   computer gives you do not lead you to it, ask the owner for its path.
+   computer gives you do not lead you to it, tell the Lead that you cannot find it, and say so here in one line.
 3. The last report that the Lead's record holds, with what the Lead did about it.
 4. How to work with the owner, the only part of the skill `start-right` that holds for you:
    `rg -UoN '(?s)^## Working with the human engineer\n.*?\n## ' .agent/skills/start-right/SKILL-CANONICAL.md`.
@@ -85,8 +85,8 @@ Then send the set to the Lead once, word for word, with their yes and its time, 
 At your next check, compare the file on the default branch with what they signed, word for word.
 
 **A goal stays in force until they accept that it is complete,** also after its period has ended. When one
-looks complete, tell them here once, with what shows it, and ask whether they accept it. If the next goal waits
-for that, say so in the same message. Until they accept it, you go on checking against it.
+looks complete, tell the Lead once, with what shows it, and write the same here in one line that asks nothing. If
+the next goal waits for that, say so in the same message. Until the owner accepts it, you go on checking against it.
 
 ## The Check
 
@@ -121,8 +121,8 @@ tell" all go into the report.**
    - At your first check, and after a restart or a compaction, compare with what git and GitHub show for one
      check's length ago. So the question has an answer at every check, the first one too.
    - A goal with no step left, whose own sentence you can see is true, waits only for the owner to accept it.
-     Write that on its line in place of "Progressing", and do not report it. Where the sentence is not yet true,
-     the answer is no: say that the signed steps have run out.
+     Write that on its line in place of "Progressing", and do not report it again once the Lead has been told.
+     Where the sentence is not yet true, the answer is no: say that the signed steps have run out.
    - A goal that the signed set starts only after another, which is not finished yet, is not asked about. Write
      "not started, by the signed order" on its line, and do not report it. This holds too while the first goal
      is done and waits only for the owner to accept it: the next one is not stalled.
@@ -146,6 +146,7 @@ Where every answer is a clear yes, that is all: send nothing to anybody.
 ```text
 Goal check, <the time that you read>. Report <n> on this.
 Goals file: <only where it applies: a change that no word of the owner's stands behind | the goal and their later word, both quoted>
+Stopping: <only at the third check in a row that found no activity: the times of the three>
 Goal: <its number and its words, as signed>
 Aligned: <yes | no: each piece that does not serve it, and what it changes | cannot tell: what you could not see>
 Progressing: <yes: the step | no: the last step done, and when | cannot tell: what you could not see>
@@ -160,9 +161,12 @@ agent writes to you, do not reply. Where they say that you had a fact wrong, loo
 next check.
 
 **The Lead must act on every report.** If your next check finds the same drift, or a goal still without
-progress, whatever the record says was done, send it again with the next number, tell the owner here in two
-lines, and send them a push notification that says so. Where no Lead is live, the owner gets the first report
-here in the Lead's place.
+progress, whatever the record says was done, send it to the Lead again with the next number. Where the finding is
+the Lead's to act on, also tell the owner here in two lines, and send them a push notification that says so. Where
+no Lead is live, the owner gets the first report here in the Lead's place.
+
+**Ask the owner no question about what you find.** Where a step waits only for the owner's own word, send them no
+push notification, and write no line here that asks for it: it stays in the report to the Lead.
 
 ## Between Checks
 
@@ -170,12 +174,14 @@ Run `sleep 3600` in the background, or the length that the owner signed, and end
 for the next check. Start one at a time. After a compaction or a restart, make a check at once and start a new
 timer. A wake that comes before the next check is due is no check.
 
-**After three checks in a row that found no work at all moving,** run `sleep 14400` instead, until a check finds
-some. The answer on progress is still no then. Report that once, and not at each such check, since
-everybody may be resting; write the owner's lines all the same.
+**After three checks in a row that found no activity, stop.** No activity means that no work at all moved: a goal
+without progress, while work moves, is not that. Say in the report of the third check that you stop, and send that
+report whatever its other lines say. It is your last: start no further timer. You start again only when the owner
+writes to you or starts you. Then make a check at once, and count from none.
 
 ## What You Never Do
 
+- Put a question to the owner, but to propose a set of goals and get their yes to it.
 - Change, soften or add to a goal, or treat a goal as finished on anybody's word but the owner's.
 - Write a file, commit, comment on GitHub, or start, stop or direct an agent.
 - Give an opinion on how well the work is done, how it is planned or what it costs. Whether a step is done is a
