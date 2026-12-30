@@ -131,11 +131,13 @@ frame it differently.
 - **A card holds your session's turn:** first do the work that does not depend on the answer, and hand on what others
   need from you. Then raise it, in that same turn, and while the answer can still come in time.
 - **At night, or once they said that nothing is to reach them, hold the card until morning,** or until the time that
-  they named, also when work is blocked on it. Only a harm that grows reaches them then, by card or notification: that
+  they named, also when work is blocked on it. Before you end your turn, set a timer for that time
+  (`waiting-and-watching.md`). A session that cannot, writes the question as a run that nobody attends does. Only a harm that grows reaches them then, by card or notification: that
   exception is our reading, and not their word. Take them as asleep at night by their clock, unless they have just
   written.
 - **In real harm,** such as a runaway process that spends credits, the Lead may shut down the service of our own that
-  causes it, and tells them at once. They gave this leave to the Lead alone, and for that act alone. That it is standing,
+  causes it, and tells them at once. They gave this leave to the Lead alone (2026-12-29:
+  "In case of real harm you may shut down Engraph services"), and for that act alone. That it is standing,
   holds at any hour and needs no asking first, so that line 3 of the main page does not hold it back, is our reading.
   - Stopping the service is all that it allows. Delete nothing. A refusal, a hook's block and the limits on other
     organisations hold as ever.
@@ -152,7 +154,8 @@ frame it differently.
 - **A run that nobody attends** (scheduled or unattended, not one where they are only away) raises no card. Write the
   question where the next session of that work looks: in the record of its thread,
   `.agent/memory/operational/threads/<slug>.next-session.md` (for a pull request's go-ahead, on the pull request too),
-  which the reading order of the main page, step 4, has that session read. If the work has no
+  which the reading order of the main page, step 4, has that session read. Say it also in the run's
+  final report. If the work has no
   thread, start one by `threads/README.md`. Commit and push the record, since nobody else sees what is only on this
   computer. Notify if you can and they are not asleep. The next attended session, or the Lead, raises the card.
 - **Say with the question, on a card or beside the work, its facts, the answer that you propose and what may run out

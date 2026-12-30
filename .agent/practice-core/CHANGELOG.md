@@ -8,9 +8,9 @@ Practice Core package.
 
 - **The change.** `roles.md` now says that what only the owner can decide or do goes to them at once, on a
   card, and that nobody keeps a list of what waits for them, a session in its own record included. At night
-  a card waits until morning, or for as long as they asked for quiet, save for a harm that grows. A brief
-  names the skill that holds a rule, and does not repeat the rule. The Lead's duties take in the project's
-  own instructions, settings and workspace files.
+  a card waits until morning, or for as long as they asked for quiet, save, by our reading, for a harm that
+  grows. A brief names the skill that holds a rule, and does not repeat the rule. The Lead's duties take in
+  the project's own instructions and, by our reading, its settings and workspace files.
 - **Why.** The owner: "If there are unknowns they immediately get run through the decision matrix, and if
   they survive you ask me", "giving me a list is never permitted", and, of a list of what waits for them,
   "it is a bucket of later that gets ignored".

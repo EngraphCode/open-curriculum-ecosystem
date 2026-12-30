@@ -407,7 +407,7 @@ Conserve four complementary layers, in this order of durability:
 3. **The distilled rules** — the few cross-session durable lessons,
    extracted to wherever the estate keeps standing guidance.
 4. **The continuity map** — where everything is, what is unresolved,
-   which questions on a card have no answer yet, and the cold pickup
+   each with any question that holds it back beside it, and the cold pickup
    path.
 
 The write-up cannot be delegated: the experience layer exists only in

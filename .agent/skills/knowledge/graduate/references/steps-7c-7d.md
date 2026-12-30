@@ -25,7 +25,7 @@ the records under [`threads/`](../../../../memory/operational/threads/).
 
 The audit changes nothing but that banner. Write every find in the session's own record, one line each:
 `[thread-slug-or-path]: <observed state> (<what the rule says it should be>)`. The owner is given no list of them. What
-only the owner can decide goes to them on a card, as `.agent/skills/start-right/references/putting-a-question.md` says.
+only the owner can decide goes to them on a card as it is found, and is not gathered there, as `.agent/skills/start-right/references/putting-a-question.md` says.
 
 **7d. Audit collaboration state.** <a id="stale-claim-audit"></a> Report the live state before you archive anything.
 Here too, to report a thing is to write it in the session's own record, and what only the owner can decide goes on a
