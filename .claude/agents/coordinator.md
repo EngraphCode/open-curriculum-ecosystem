@@ -5,6 +5,19 @@ tools: Read, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, Task
 disallowedTools: NotebookEdit
 permissionMode: default
 model: opus
+hooks:
+  PostToolUse:
+    - hooks:
+        - type: command
+          command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-subagent-limits-hook.js"'
+          timeout: 60
+          asyncRewake: true
+    - matcher: Agent|SendMessage
+      hooks:
+        - type: command
+          command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-subagent-limits-hook.js" --at-limit'
+          timeout: 1980
+          asyncRewake: true
 ---
 
 # Coordinator

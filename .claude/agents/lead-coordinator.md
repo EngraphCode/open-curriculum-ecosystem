@@ -6,13 +6,24 @@ disallowedTools: NotebookEdit
 permissionMode: default
 model: opus
 hooks:
-  Stop:
+  PostToolUse:
+    - hooks:
+        - type: command
+          command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-subagent-limits-hook.js"'
+          timeout: 60
+          asyncRewake: true
+    - matcher: Agent|SendMessage
+      hooks:
+        - type: command
+          command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-subagent-limits-hook.js" --at-limit'
+          timeout: 1980
+          asyncRewake: true
     - hooks:
         - type: command
           command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-alignment-check-hook.js"'
           timeout: 960
           asyncRewake: true
-  PostToolUse:
+  Stop:
     - hooks:
         - type: command
           command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-alignment-check-hook.js"'

@@ -739,6 +739,49 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
 - **Proof.** `agent-tools/smoke-tests/alignment-check.smoke.ts` runs both built entries with stand-ins for
   the commands that they start.
 
+## Subagent limits
+
+A Coordinator, the Lead included, is told when one of its subagents has run for more than 30 minutes or
+25 turns, with nobody having to remember it. The case that matters most is an agent that hangs: it waits
+for something that never comes, and nothing in the session moves. The hook is an observer: it has no key
+in `policy.json`, and stops no tool and no agent.
+
+- **Runtime.** The built entry `agent-tools/dist/src/bin/claude-subagent-limits-hook.js` (source in
+  `agent-tools/src/bin/` and `agent-tools/src/claude/subagent-limits/`) runs in the background
+  (`asyncRewake: true`). Its exit code 2 shows its message to the main session and wakes it, also when it
+  is idle.
+- **Which events start it.** `PostToolUse`, by two entries:
+  - After every tool call it looks at once, but not within two minutes of the last look. The tool calls
+    of the subagents count too: Claude Code runs the main session's hooks for them, with the main
+    session's transcript in the payload. So agents that work are seen while the Coordinator is idle.
+  - After a call of `Agent` or `SendMessage`, which start an agent or start one again, it waits once, for
+    31 minutes and 15 seconds, and then looks. An agent that hangs makes no event, so this finds it. It is
+    one wait with an end and no loop, and Claude Code stops it at its `timeout` of 1980 seconds.
+- **What it tells.** For each agent over a limit: its id and its job, its minutes and turns, how long it has
+  been silent, and the call that it is in or what it last started; then what to do. Each agent is told of
+  once in a run. One that was started again counts from the message that started it, and can be told of
+  again. The agents of a workflow are left out.
+- **The settings.** The limits and the two waits stand in `agent-tools/src/claude/subagent-limits/settings.ts`.
+  Whoever makes the limit of minutes longer makes the `timeout` of the second entry longer too.
+- **How it is registered.** Under `claude` of the variant `coordinator`, in
+  `.agent/sub-agents/templates/coordinator.md`; `lead-coordinator` extends it and has it too.
+  `pnpm portability:fix` renders both. So it runs only in a session started with `claude --agent
+  coordinator` or `claude --agent lead-coordinator`, and only in a folder whose trust dialog was accepted.
+- **What it does not see.** An agent that hangs after it was woken by its own background work, since no call
+  starts that run: it is told of at the next look, whatever event brings it. A wait ends with the session.
+- **What is kept.** One small file for each session in `.claude/logs/subagent-limits/`, which git ignores: when
+  it last looked, which agents it has told of, and why the last look failed. The wrapper logs in
+  `.claude/logs/hook-errors.log` that the hook ended with 2, which is an alert and no fault.
+- **When it fails.** Where a transcript cannot be read, it says so once and names the file. Where the build is
+  missing or the payload has another form, it ends with 1, and `.claude/logs/hook-errors.log` has the
+  reason; `pnpm agent-tools:build` cures a missing build.
+- **Proof.** `agent-tools/smoke-tests/subagent-limits.smoke.ts` runs the built entry over real files. The
+  harness was tried once, on 30 December 2026 between 14:35 and 14:38 UTC, with Claude Code 2.1.358 on macOS:
+  a session in stream mode with these two entries and, for the trial alone, limits of 0 minutes and 3 turns. While
+  the main session was idle, a tool call of a working agent woke it with that agent's alert, and the one wait
+  woke it with the alert of an agent that had ended its turn to wait for a background command. Each was told of
+  once. The half hour itself was not waited out, and no test repeats the trial.
+
 ## Platform Support
 
 | Platform | Upstream hook surface | Repo activation |
