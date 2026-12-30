@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-30T09:33:57.420Z",
+  "repo_head": "bf133804469cf89b3389091625cf86a5ad42851c",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-agree-goals",
+  "canonical_dir": ".agent/skills/planning/agree-goals",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "49b2f247b38084d8707e1bbaedb45eab0aebe97b"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "939fec9a95558403cdda04026703ab4672d04372"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "dadaa747adc69cb770667f48fb005a1e6b810a77"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "6fbc4502e15cc07541b2dcaf4650c1c94dcb2165"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "3515a3358e2ca367294105a468954c1bf6a5b0fd"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "opus"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 1,
+      "cases": [
+        "case-01",
+        "case-02"
+      ],
+      "ran": [
+        "case-01",
+        "case-02"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "1",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "10",
+        "--judge-model",
+        "opus",
+        "--model",
+        "opus",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.8739295999999999,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            4
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            2
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    },
+    {
+      "suite": "triggers",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-silent",
+        "trigger-06-silent",
+        "trigger-07-silent",
+        "trigger-08-silent"
+      ],
+      "ran": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-silent",
+        "trigger-06-silent",
+        "trigger-07-silent",
+        "trigger-08-silent"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "trigger-*",
+        "--json",
+        "<plugin>/result-triggers.json",
+        "--max-cost-usd",
+        "10",
+        "--judge-model",
+        "opus",
+        "--model",
+        "opus"
+      ],
+      "resultFile": "result-triggers.json",
+      "costUsd": 0.6550824000000001,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

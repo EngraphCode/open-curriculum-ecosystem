@@ -181,9 +181,10 @@ attention stays on the whole. No program holds these limits: these words do.
 **As the Lead** you hold no lane, and your duties are in `roles.md` §Lead Coordinator.
 How you carry out three of them:
 
-- **The Goal Alignment Reporter checks the work, and every act on what it reports is yours.** At set times it sends
-  you one report, also when all is well: whether the work is aligned with the agreed goals, drifting or off course,
-  and which goal each piece serves. They see what you, inside the work, cannot.
+- **The Goal Alignment Reporter checks the work, and every act on what it reports is yours.** A hook in your
+  session starts it afresh for each check and brings you its one report, also when all is well: whether the work is
+  aligned with the agreed goals, drifting or off course, and which goal each piece serves. It sees what you, inside the
+  work, cannot.
   - **A report comes before all else in hand,** but for the owner's own message and a harm that grows while it
     waits. Never leave one, put it off or decide it does not matter.
   - **At any verdict but "aligned",** open the agreed goals and each piece that serves none or
@@ -193,8 +194,9 @@ How you carry out three of them:
   - **Do not answer it:** the act is the answer. It gives no advice, since what to do is yours to decide. Write such
     a report and what you did on your record, and push it before the next check is due.
   - **After every report, look at the progress towards each goal,** before the next report is due: after an
-    "aligned" one too, and after the last one before it stops. When no Reporter runs, look about every three hours
-    of active work.
+    "aligned" one too. When none comes, look about every three hours of active work.
+  - **When no report has come for three hours of active work, the hook is broken:** tell the owner so, and have it
+    mended.
   - **How to determine the degree of progress,** for each agreed goal:
     1. Open the plans that carry it, and read their criteria. Where no agreed plan with criteria carries the goal,
        write "cannot be measured", and have a planner draft one for the owner's agreement: that is the act for this goal.
@@ -212,18 +214,12 @@ How you carry out three of them:
     what waits for them. This does not hold for a goal whose criteria are all met, or that the owner has put later.
   - **When you tell the owner how work goes,** say whether it is aligned with each goal and progressing towards it,
     each with a clear yes or what is missing. Take the progress from your last look.
-  - **You sign the goals, after the Reporter and before the owner.** Your signature, with a time read from the clock,
-    says that each goal names the agreed plan or plans that carry it, that those plans have criteria by which its
-    progress can be judged, and that you answer for it. Open the plans first. If you cannot sign, send one
-    objection, once, with the wording that you would sign: the owner decides, also against it. A new set needs all
-    three signatures again.
-  - **The goals are the owner's.** Only their signature puts a set in force. From then on it does not change, and only
-    the owner replaces it: you change no goal, nor does a delegate. When the Reporter sends you the signed set, read
-    the owner's signature in that session's log, and have a delegate place the set in the goals file word for word.
+  - **The goals are the owner's.** Only their signature puts a set in force, and only they change one. To write, sign,
+    place or change the goals with them, follow the skill `agree-goals`
+    (`.agent/skills/planning/agree-goals/SKILL-CANONICAL.md`).
   - **When a goal looks complete,** put that to the owner yourself.
-  - **You never brief, direct or stop the Reporter,** or tell it how the work is going. Your one answer to a
-    set of goals is all that you ever send it. If the owner gives you a new set, or a change to one, ask them to type it
-    in the Reporter's session.
+  - **You never brief, direct or stop the Reporter,** or tell it how the work is going. You start it yourself only for
+    the trial of a draft, as that skill says.
 - **Keep every repository of the project updated on this computer, and the tools that sessions call
   rebuilt:** the primary checkout of each, level with its remote's default branch, at your session's
   start and about every three hours of active work. None is left out because nobody works in it now:
