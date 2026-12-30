@@ -14,7 +14,7 @@
 
 usage:goalAligner a usage:Role ;
   rdfs:label "goal aligner"@en ;
-  skos:definition "Checks at set times whether the work serves the goals that the owner signed."@en ;
+  skos:definition "Checks at set times whether the work serves the goals that the owner agreed to."@en ;
   usage:platformName "goal-aligner" .
 
 usage:leadCoordinator a usage:Role ;

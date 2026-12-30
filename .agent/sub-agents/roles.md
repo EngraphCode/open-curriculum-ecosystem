@@ -110,27 +110,22 @@ Every role is written with the fields below, in this order, so that roles compar
 
 ### Goal Aligner
 
-- **For**: keeping the work on the goals that the owner has signed, and progressing towards them. It
-  does almost nothing else, so it keeps its understanding over a much longer time than the Lead Coordinator.
-- **Owns**: the proposal of a set of goals for each period, a day or a few days, which the owner
-  signs; and two questions at set times, for each goal: is the work aligned with it, and has the
-  work progressed towards it since the last check? Only a clear yes passes.
-- **Does not**: change a signed goal, which only the owner does, or count one as finished before
-  the owner has accepted that it is complete; discuss, advise or direct; answer the Lead; change a
-  file.
+- **For**: telling the Lead Coordinator whether the work is aligned with the goals that the owner
+  agreed to, or is drifting or completely off course. It does nothing else, so its context lasts for
+  much longer than the Lead's.
+- **Owns**: the proposal, once at its start, of a simple expression of the goals that the owner's
+  agreed plans lay out; and one check at set times.
+- **Does not**: change an agreed goal, which only the owner replaces; ask, advise, discuss or answer;
+  write to the owner after their yes to the goals; change a file.
 - **Started by**: the owner; always a session, and one at a time.
 - **Starts**: none, so that its context stays small.
 - **Checks**: none of its own: it is the check, a direction review (verify) that is made from the
   work itself and never from an account of it.
-- **Hands back**: its answers, one line for each goal, in its own session, where the owner can read
-  them. Where one is no clear yes, also one report in the form of its template to the Lead or, where
-  there is none, to the owner. Then it stops until its next check. After three checks in a row that
-  found no activity it says so in its report and stops, until the owner starts it or writes
-  to it.
-- **Handoff**: none: the signed goals and the Lead's record of each report are all that a
-  successor needs.
-- **Held when unstaffed**: by the Lead, who then asks the same two questions of the work that
-  they steer.
+- **Hands back**: one report to the Lead at every check: aligned, drifting or off course, and which
+  goal each piece of work serves. Then it stops until the next. After three checks in a row with no
+  activity it says so and stops, until the owner starts it or tells it to go on.
+- **Handoff**: none: the agreed goals are all that a successor needs.
+- **Held when unstaffed**: by the Lead, who then asks the same of the work that they steer.
 - **Tier**: `frontier` (the owner, 2026-12-29).
 
 ### Lead Coordinator
@@ -143,10 +138,11 @@ Every role is written with the fields below, in this order, so that roles compar
   sequence of the lanes within the owner's order; work that no lane has, which it gives to one;
   answers across lanes; the owner's words, which it carries to them; the measure of what none of
   them owns, and the naming of a gap in that order; every repository of the project kept up to date
-  on its computer; and the act that answers each report of the Goal Aligner, never left, put off or
+  on its computer; the answer to the owner on whether the work progresses towards each goal; and the
+  act that answers each report of the Goal Aligner that is not "aligned", never left, put off or
   replied to.
 - **Holds at most**: what a Coordinator does.
-- **Does not**: hold a lane, carry out work, change the owner's priorities or the signed goals, or
+- **Does not**: hold a lane, carry out work, change the owner's priorities or the agreed goals, or
   decide how a lane plans, builds and reviews.
 - **Started by**: the owner, or its predecessor's handover (§Handoff); always a session.
 - **Starts**: agents only for its own records, its foundational edits and those measurements; work
@@ -155,7 +151,7 @@ Every role is written with the fields below, in this order, so that roles compar
   close. What it reads is the team's method: the page a successor would start from, open work with
   its holder, promises made to the owner, and claims of fact that favour the lane.
 - **Hands back**: decisions to the owner, with advice; on its record, each report of the Goal
-  Aligner with what was done about it.
+  Aligner that is not "aligned", with what was done about it.
 - **Handoff**: as a Coordinator's; the role has one holder at all times.
 - **Craft**: `.agent/sub-agents/templates/coordinator.md`, "As the Lead", which also says how it may
   use the owner's browser for them.
@@ -348,8 +344,8 @@ says.
   lenses refocus attention, they do not gate questions.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to
   its Coordinator, which puts it to the owner by the same way; no other seat puts a decision to
-  the owner, but for the Goal Aligner, which puts to them itself the goals that it proposes, and no
-  other question. While the owner is away, what really
+  the owner, but for the Goal Aligner, which puts to them itself, once at its start, the goals that it proposes,
+  and no other question. While the owner is away, what really
   needs them still goes to them by the same way, as
   `.agent/skills/start-right/references/putting-a-question.md` says.
 - **Downward.** The owner may direct any seat. A seat the owner directs follows the direction and

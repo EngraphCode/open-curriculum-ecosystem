@@ -157,7 +157,7 @@ host's triggers and paths:
   (`agent-tools/src/concept-extraction/README.md`).
 - The coordination roles, the same in every instance: `goal-aligner` (the Goal Aligner, on Claude alone, a main
   session that only a person starts, with `claude --agent goal-aligner`: it checks whether the work is aligned with the
-  goals that the owner has signed and progressing towards them, reports to the Lead, and has no tool that edits a file or starts an agent), `coordinator` (the Coordinator of
+  goals that the owner agreed to, reports to the Lead at every check, and has no tool that edits a file or starts an agent), `coordinator` (the Coordinator of
   `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator`, its Edit and
   Write tools for Practice Core files and its own checkpoint records only, and Bash only for lookups, the agent-tools CLI and the clock, limits held in prose), `lead-coordinator` from the same template (the Lead Coordinator, on Claude alone, started by a person with
   `claude --agent lead-coordinator`: the same, with the browser's tools), and the delegates it starts, each only with a brief, for one
