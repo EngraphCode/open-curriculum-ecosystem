@@ -27,6 +27,16 @@ export function writeState(
   ports.writeText(stateFile(checkout), `${JSON.stringify(state)}\n`);
 }
 
+/** Do something with the state that no other process may do at the same time; nothing where one is at it. */
+export function aloneWithState(
+  checkout: string,
+  act: () => void,
+  ports: Pick<CheckPorts, 'alone'>,
+): void {
+  ports.alone(posix.join(checkout, FOLDER, 'lock'), act);
+}
+
+/** The path of the state file of a checkout. */
 function stateFile(checkout: string): string {
   return posix.join(checkout, FOLDER, 'state.json');
 }

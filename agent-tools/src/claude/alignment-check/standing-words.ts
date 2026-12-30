@@ -26,6 +26,8 @@ export interface StandingCount {
   readonly tallies: readonly Tally[];
   /** How many Coordinators there are; the limit of each kind is one for each. */
   readonly coordinators: number;
+  /** Over how many clones it was taken. */
+  readonly clones: number;
   /** For how long nothing happened in a worktree that counts as idle. */
   readonly idleForMs: number;
 }
@@ -69,7 +71,7 @@ export function countMessage(count: StandingCount, kept: Result<string, string>)
   const kinds = inWords(count);
   const notCounted = notCountedOf(kinds);
   const head = [
-    `What stands still, counted by the program. ${ARE_DATA}`,
+    `What stands still, counted by the program over ${coverOf(count)}. ${ARE_DATA}`,
     ...kinds.map(({ title, of, total }) => `- ${title} (${of}): ${total}`),
     ...kinds
       .filter(({ isOver }) => isOver)
@@ -88,11 +90,16 @@ export function countMessage(count: StandingCount, kept: Result<string, string>)
   return [...head, ...lines, foot].join('\n');
 }
 
+/** What stands in the place of a count that could not be made. */
+export function countFailed(reason: string): string {
+  return `What stands still was not counted: ${clean(reason).slice(0, REASON_CHARACTERS)}.`;
+}
+
 /** The file that holds every name of a count. */
 export function countFile(count: StandingCount, at: Date): string {
   const kinds = inWords(count);
   const parts = [
-    `# What stood still at ${at.toISOString()}\n\n${ARE_DATA}`,
+    `# What stood still at ${at.toISOString()}\n\nCounted over ${coverOf(count)}. ${ARE_DATA}`,
     ...kinds.map(({ title, of, total, names }) =>
       [`## ${title}: ${total}\n\nMeasured: ${of}.`, listOf(names)].join('\n\n'),
     ),
@@ -101,10 +108,17 @@ export function countFile(count: StandingCount, at: Date): string {
   return `${parts.join('\n\n')}\n`;
 }
 
+/** What a count was taken over, so that a nought claims no more than that. */
+function coverOf({ clones }: StandingCount): string {
+  return `${String(clones)} ${clones === 1 ? 'clone' : 'clones'}; a repository not cloned here is not in it`;
+}
+
+/** The lines as a Markdown list. */
 function listOf(lines: readonly string[]): string {
   return lines.length === 0 ? 'None.' : lines.map((line) => `- ${line}`).join('\n');
 }
 
+/** Each kind over all repositories, in the order in which they are shown. */
 function inWords({ tallies, coordinators, idleForMs }: StandingCount): readonly KindInWords[] {
   const over = kindsOverLimit(tallies, coordinators);
   const minutes = String(Math.round(idleForMs / 60_000));
@@ -132,12 +146,14 @@ function totalOf(total: number, whole: boolean): string {
   return total === 0 ? 'not known, since not all could be counted' : `at least ${String(total)}`;
 }
 
+/** What was not counted of every kind, each reason after the name of its kind. */
 function notCountedOf(kinds: readonly KindInWords[]): readonly string[] {
   return kinds.flatMap(({ title, notCounted }) =>
     notCounted.map((reason) => `${title}, ${reason}`),
   );
 }
 
+/** The name of one thing with what else is said of it, fit to be shown. */
 function nameOf({ name, note }: StandingItem): string {
   return clean(note === undefined ? name : `${name} ${note}`);
 }
@@ -165,6 +181,7 @@ function asManyAsFit(entries: readonly string[], room: number): string {
   return [...shown, andMore(entries.length - shown.length)].join('; ');
 }
 
+/** The words for the entries that are left out. */
 function andMore(count: number): string {
   return `and ${String(count)} more`;
 }

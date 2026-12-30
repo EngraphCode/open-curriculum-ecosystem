@@ -16,6 +16,7 @@ import { posix } from 'node:path';
 
 import { findProject, type Project } from './clones.js';
 import { type Count, takeCount } from './count.js';
+import { findGoalsFile } from './goals.js';
 import { hasMoved } from './has-moved.js';
 import { lookContext } from './look.js';
 import { makeReport, type Turn } from './make-report.js';
@@ -33,13 +34,12 @@ import {
 } from './schedule.js';
 import {
   type CheckSettings,
-  FOLDER,
   HOW_TO_WRITE,
   minimumWaitOf,
   parseSettings,
   SETTINGS_FILE,
 } from './settings.js';
-import { readState, writeState } from './state-file.js';
+import { aloneWithState, readState, writeState } from './state-file.js';
 import { lookAtWorktrees } from './worktrees.js';
 
 /** What came of one ask. */
@@ -97,6 +97,10 @@ async function check(turn: Turn, settings: CheckSettings, project: Project): Pro
     lookAtPushedWork(project, since, context),
     lookAtWorktrees(project, { since, marks: state.worktrees }, context),
   ]);
+  // Looked for before the count, which may take all the time that the looks have left.
+  const goalsFile = hasMoved(state, pushed, worktrees)
+    ? await findGoalsFile(project.records, settings.goals, context)
+    : undefined;
   const before = state.standing;
   const count = await takeCount(
     { checkout, settings, beganAt, before, project, worktrees },
@@ -105,8 +109,9 @@ async function check(turn: Turn, settings: CheckSettings, project: Project): Pro
   );
   const toldTurn = { ...turn, state: { ...state, standing: count.told } };
   try {
-    if (hasMoved(state, pushed, worktrees)) {
-      const report = await makeReport(toldTurn, settings, project, { pushed, worktrees, count });
+    if (goalsFile !== undefined) {
+      const looks = { goalsFile, pushed, worktrees, count };
+      const report = await makeReport(toldTurn, settings, project, looks);
       return told(report.ok ? report.value : `${fail(toldTurn, report.error)}\n${count.words}`);
     }
     const next = count.hasNews ? toldTurn.state : state;
@@ -128,14 +133,15 @@ function takeTurn(
     return undefined;
   }
   let taken: CheckState | undefined;
-  ports.alone(posix.join(checkout, FOLDER, 'lock'), () => {
+  const take = (): void => {
     const state = readState(checkout, ports);
     if (!isDue(state, now, minimumWaitMs)) {
       return;
     }
     taken = begun(state, now);
     writeState(checkout, taken, ports);
-  });
+  };
+  aloneWithState(checkout, take, ports);
   return taken;
 }
 

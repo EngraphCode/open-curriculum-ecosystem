@@ -64,6 +64,7 @@ export async function countStanding(
   return [...pushed.flat(), ...idle];
 }
 
+/** Count the branches and the open pull requests of one repository. */
 async function tallyClone(clone: ProjectClone, context: LookContext): Promise<readonly Tally[]> {
   const { fullName: repository } = clone;
   const [heads, requests] = await Promise.all([

@@ -12,7 +12,7 @@ function tally(kind: StandingKind, names: readonly string[], ...notCounted: stri
 }
 
 function counted(tallies: readonly Tally[], coordinators = 1): StandingCount {
-  return { tallies, coordinators, idleForMs: 120 * 60_000 };
+  return { tallies, coordinators, clones: 3, idleForMs: 120 * 60_000 };
 }
 
 function many(kind: StandingKind): Tally {
@@ -32,6 +32,11 @@ describe('the message of a count', () => {
     expect(message).toMatch(/^- Unpushed branches .*: 2$/mu);
     expect(message).toMatch(/^Over the limit of 1: Unpushed branches/mu);
     expect(message).not.toMatch(/^Over the limit of 1: Idle/mu);
+  });
+
+  it('says over how many clones it counted, and that a repository with none here is not in it', () => {
+    const message = countMessage(counted([]), KEPT);
+    expect(message).toMatch(/3 clones.*not cloned here is not in it/u);
   });
 
   it('sets the limit at one for each Coordinator', () => {

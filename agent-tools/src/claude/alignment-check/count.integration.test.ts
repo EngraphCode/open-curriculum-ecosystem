@@ -2,6 +2,7 @@ import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { countNow } from './count.js';
+import type { CheckPorts } from './ports.js';
 import { runAlignmentCheck } from './run.js';
 import {
   type FakeComputer,
@@ -23,9 +24,23 @@ function withExcess(): FakeComputer {
 }
 
 /** What an ask at a time of day tells; nothing where it says nothing. */
-async function tell({ at }: FakeComputer, time: string): Promise<string | undefined> {
-  const outcome = await runAlignmentCheck(INPUT, at(time));
+function tell({ at }: FakeComputer, time: string): Promise<string | undefined> {
+  return tellOn(at(time));
+}
+
+async function tellOn(ports: CheckPorts): Promise<string | undefined> {
+  const outcome = await runAlignmentCheck(INPUT, ports);
   return outcome.kind === 'told' ? outcome.message : undefined;
+}
+
+/** The ports at a time of day, on which the question for GitHub's branches throws. */
+function throwing({ at }: FakeComputer, time: string): CheckPorts {
+  const ports = at(time);
+  return {
+    ...ports,
+    run: (call) =>
+      call.args.includes('ls-remote') ? Promise.reject(new Error('it threw')) : ports.run(call),
+  };
 }
 
 describe('the count beside a check', () => {
@@ -48,6 +63,34 @@ describe('the count beside a check', () => {
     const fake = withExcess();
     fake.files.set(SETTINGS_PATH, '{}');
     expect(await tell(fake, '10:00')).toContain('nothing was counted');
+  });
+});
+
+describe('a count that fails', () => {
+  it('costs no report, which says so', async () => {
+    expect(await tellOn(throwing(withExcess(), '10:00'))).toMatch(
+      /not counted: it threw[\s\S]*Verdict: aligned/u,
+    );
+  });
+
+  it('is said once where nothing moved, and the names told before stay told', async () => {
+    const fake = withExcess();
+    await tell(fake, '10:00');
+    expect(await tellOn(throwing(fake, '11:00'))).toContain('it threw');
+    expect(await tellOn(throwing(fake, '12:00'))).toBeUndefined();
+    expect(await tell(fake, '13:00')).toBeUndefined();
+  });
+
+  it('costs no report where it took all the time of the looks', async () => {
+    const ports = fakeComputer().at('10:00');
+    const told = await tellOn({
+      ...ports,
+      run: async (call) => {
+        await ports.sleep(call.args.includes('ls-remote') ? 5 * 60_000 : 0);
+        return ports.run(call);
+      },
+    });
+    expect(told).toMatch(/time for the looks was over[\s\S]*Verdict: aligned/u);
   });
 });
 
@@ -75,6 +118,14 @@ describe('the count where nothing moved', () => {
     const fake = withExcess();
     await tell(fake, '10:00');
     expect(await tell(fake, '11:00')).toBeUndefined();
+  });
+
+  it('says again the names of a count whose file could not be kept', async () => {
+    const fake = withExcess();
+    fake.unwritable.add('standing.md');
+    await tell(fake, '10:00');
+    fake.unwritable.clear();
+    expect(await tell(fake, '11:00')).toMatch(TOTAL);
   });
 
   it('does not say again what went out with a failure', async () => {
@@ -106,6 +157,24 @@ describe('the count where nothing moved', () => {
     expect(fake.files.get(`${FOLDER}/state.json`)).toContain('feat/a');
   });
 
+  it('leaves the state to a check that holds it as a watch ends, and says so', async () => {
+    const fake = fakeComputer();
+    await tell(fake, '10:00');
+    fake.answers.set(LOCAL, ok('feat/a\n'));
+    const state = () => fake.files.get(`${FOLDER}/state.json`) ?? '';
+    const end = await watchAlignmentCheck(INPUT, {
+      ...fake.at('10:00'),
+      // Another check has the lock from the end of the second look, after which the next is due at 13:00.
+      alone: (_lock, act) => {
+        if (!state().includes('T13:00')) {
+          act();
+        }
+      },
+    });
+    expect(end.message).toContain('could not be remembered');
+    expect(state()).not.toContain('feat/a');
+  });
+
   it('goes out with the end of a watch also where this cannot be remembered', async () => {
     const fake = fakeComputer();
     await tell(fake, '10:00');
@@ -126,6 +195,27 @@ describe('the count where nothing moved', () => {
 });
 
 describe('the count that anybody asks for', () => {
+  it.each([
+    ['07:59', 1],
+    ['08:01', 0],
+  ])(
+    'finds at 10:00, with a wait of an hour, that of the worktrees made at %s there are %i idle',
+    async (made, idle) => {
+      const fake = fakeComputer();
+      fake.answers.set(
+        'worktree',
+        ok(`worktree ${INPUT.checkout}\nHEAD 1111\n\nworktree /w/lane\nHEAD 1111\n\n`),
+      );
+      fake.answers.set('log', ok('1111 1999-12-01T10:00:00+00:00\n'));
+      fake.answers.set('status', ok('## lane\0'));
+      fake.changes.set('/w/lane/.git', new Date(`2000-01-01T${made}:00.000Z`));
+      const counted = await countNow(INPUT, fake.at('10:00'));
+      expect(counted.ok && counted.value).toMatch(
+        new RegExp(`^- Idle worktrees .*: ${String(idle)}$`, 'mu'),
+      );
+    },
+  );
+
   it('gives the count and its file, and leaves the state as it was', async () => {
     const fake = withExcess();
     await tell(fake, '10:00');

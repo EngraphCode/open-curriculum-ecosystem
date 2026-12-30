@@ -16,8 +16,12 @@ const AFTER = new Date('2000-01-01T10:30:00.000Z');
 const HEADS =
   'ref: refs/heads/main\tHEAD\n1111\tHEAD\n1111\trefs/heads/main\n2222\trefs/heads/feat/pushed\n';
 
-/** What a test sets: the answers of commands by their verb, and the times of files. */
+/** The local branches, each with the commits of which git finds that they hold all of it. */
+type LocalBranches = Readonly<Record<string, readonly string[]>>;
+
+/** What a test sets: the answers of commands by their verb, the local branches, and the times of files. */
 interface Given {
+  readonly local?: LocalBranches;
   readonly answers?: Readonly<Record<string, Result<string, string>>>;
   readonly changes?: ReadonlyMap<string, Date>;
 }
@@ -32,12 +36,22 @@ function requests(...listed: readonly unknown[]): Result<string, string> {
   return ok(JSON.stringify(listed));
 }
 
+/**
+ * What `git for-each-ref` prints of the local branches. As git documents `--no-merged=<commit>`, given once
+ * or more, it lists only the branches that none of those commits holds all of.
+ */
+function forEachRef(local: LocalBranches, args: readonly string[]): Result<string, string> {
+  const names = Object.keys(local).filter(
+    (name) => !local[name]?.some((commit) => args.includes(`--no-merged=${commit}`)),
+  );
+  return ok(names.join('\n'));
+}
+
 /** Count one repository, whose list of worktrees begins with the clone's own folder. */
-async function count({ answers = {}, changes = new Map() }: Given) {
+async function count({ answers = {}, local = {}, changes = new Map() }: Given) {
   const given = new Map(
     Object.entries({
       'ls-remote': ok(HEADS),
-      'for-each-ref': ok(''),
       pr: requests(),
       worktree: ok(`worktree ${CLONE}\nHEAD 1111\n\nworktree /w/lane\nHEAD 1111\n\n`),
       log: ok('1111 1999-12-01T10:00:00+00:00\n'),
@@ -52,7 +66,7 @@ async function count({ answers = {}, changes = new Map() }: Given) {
     now: () => AFTER,
     endsAt: new Date('2000-01-01T11:00:00.000Z'),
     run: ({ command, args }) =>
-      Promise.resolve(given.get(args[command === 'gh' ? 0 : 2] ?? '') ?? err('no answer')),
+      Promise.resolve(given.get(args[command === 'gh' ? 0 : 2] ?? '') ?? forEachRef(local, args)),
   };
   const worktrees = await lookAtWorktrees(PROJECT, { since: AFTER, marks: undefined }, context);
   return countStanding({ project: PROJECT, worktrees, idleSince: IDLE_SINCE }, context);
@@ -67,9 +81,14 @@ async function names(kind: StandingKind, given: Given): Promise<readonly string[
 }
 
 describe('the branches that stand still', () => {
-  it('counts the local branches that git finds a commit in which no branch on GitHub has', async () => {
-    const answers = { 'for-each-ref': ok('feat/local\n') };
-    expect(await names('unpushed', { answers })).toStrictEqual(['someone/tools feat/local']);
+  it('counts the local branches with a commit that no branch on GitHub holds, and no other', async () => {
+    const local = { 'feat/local': [], 'feat/landed': ['1111', '2222'], 'feat/pushed': ['2222'] };
+    expect(await names('unpushed', { local })).toStrictEqual(['someone/tools feat/local']);
+  });
+
+  it('counts a branch that was pushed, and then deleted on GitHub before it landed', async () => {
+    const local = { 'feat/deleted': ['3333'], 'feat/pushed': ['2222'] };
+    expect(await names('unpushed', { local })).toStrictEqual(['someone/tools feat/deleted']);
   });
 
   it('counts a branch on GitHub with no open pull request, and not the default one', async () => {

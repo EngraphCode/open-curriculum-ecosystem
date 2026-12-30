@@ -11,6 +11,7 @@
 
 import { posix } from 'node:path';
 
+import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import { parseJsonLine } from '../../core/parse-json-line.js';
@@ -18,7 +19,7 @@ import { failureAsError } from '../../core/failure-as-error.js';
 import type { Count } from './count.js';
 import type { CheckInput, CheckPorts } from './ports.js';
 import { runAlignmentCheck } from './run.js';
-import { readState, writeState } from './state-file.js';
+import { aloneWithState, readState, writeState } from './state-file.js';
 import { FOLDER, minimumWaitOf, parseSettings, SETTINGS_FILE } from './settings.js';
 
 /** From one ask to the next. A shorter minimum wait makes it as short. */
@@ -89,16 +90,32 @@ async function askUntilTold(input: CheckInput, ports: WatchPorts): Promise<strin
 function quietEnd(checkout: string, { words, told }: Count, ports: WatchPorts): string {
   const end =
     'The watch of the goal alignment check ends: in two looks in a row nothing moved: no push, no changed pull request, and no commit or edit in a worktree. Start it again when work goes on.\n';
-  const state = readState(checkout, ports);
-  try {
+  const kept = rememberTold(checkout, told, ports);
+  return kept.ok
+    ? `${end}\n${words}`
+    : `${end}That the count was told could not be remembered: ${kept.error}\n\n${words}`;
+}
+
+/** Remember what the Lead was told, alone with the state: a check of the hook may begin at any moment. */
+function rememberTold(
+  checkout: string,
+  told: Count['told'],
+  ports: CheckPorts,
+): Result<undefined, string> {
+  let kept: Result<undefined, string> = err('a check begins at this very moment');
+  const remember = (): void => {
+    const state = readState(checkout, ports);
     if (state !== undefined) {
       writeState(checkout, { ...state, standing: told }, ports);
     }
+    kept = ok(undefined);
+  };
+  try {
+    aloneWithState(checkout, remember, ports);
   } catch (error) {
-    const reason = failureAsError(error, 'state').message;
-    return `${end}That the count was told could not be remembered: ${reason}\n\n${words}`;
+    return err(failureAsError(error, 'state').message);
   }
-  return `${end}\n${words}`;
+  return kept;
 }
 
 /** Take the one place of a watch in this checkout, unless another process that still runs holds it. */

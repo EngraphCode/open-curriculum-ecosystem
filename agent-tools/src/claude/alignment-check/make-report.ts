@@ -18,8 +18,6 @@ import {
 } from './agent-command.js';
 import type { Project } from './clones.js';
 import type { Count } from './count.js';
-import { findGoalsFile } from './goals.js';
-import { lookContext } from './look.js';
 import type { CheckInput, CheckPorts } from './ports.js';
 import type { PushedLook } from './pushed-work.js';
 import { readReport, reportMessage, reportName, reportsToRemove } from './report.js';
@@ -38,6 +36,8 @@ export interface Turn {
 
 /** What the looks of one check found. */
 export interface Looks {
+  /** The path of the goals file that is in force, or why there is none. */
+  readonly goalsFile: Result<string, string>;
   readonly pushed: PushedLook;
   readonly worktrees: WorktreeLook;
   readonly count: Count;
@@ -48,10 +48,8 @@ export async function makeReport(
   { input, state, beganAt, ports }: Turn,
   settings: CheckSettings,
   project: Project,
-  { pushed, worktrees, count }: Looks,
+  { goalsFile, pushed, worktrees, count }: Looks,
 ): Promise<Result<string, string>> {
-  const context = lookContext(input, beganAt, ports);
-  const goalsFile = await findGoalsFile(project.records, settings.goals, context);
   if (!goalsFile.ok) {
     return goalsFile;
   }
@@ -81,6 +79,7 @@ function movedFolders(worktrees: CheckFacts['worktrees']): readonly string[] {
   return worktrees.flatMap((work) => work.worktrees.map((worktree) => worktree.folder));
 }
 
+/** Start the agent, which can only read, and read the report from what it printed. */
 async function askAgent(
   { checkout, environment }: CheckInput,
   project: Project,

@@ -53,6 +53,7 @@ export async function runAlignmentCheckTopic(
   return action === 'count' ? count(check) : watch(check);
 }
 
+/** The action `count`: its words, or an exit of 1 where the settings cannot be used. */
 async function count(check: CheckInput): Promise<AgentToolsCliResult> {
   const counted = await countNow(check, nodeCheckPorts);
   return counted.ok
@@ -60,6 +61,7 @@ async function count(check: CheckInput): Promise<AgentToolsCliResult> {
     : { exitCode: 1, stdout: '', stderr: counted.error };
 }
 
+/** The action `watch`: what it ended with, or an exit of 1 where another watch runs. */
 async function watch(check: CheckInput): Promise<AgentToolsCliResult> {
   const end = await watchAlignmentCheck(check, nodeWatchPorts());
   return end.watched

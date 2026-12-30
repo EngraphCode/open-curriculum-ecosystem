@@ -57,6 +57,7 @@ export function toldAfter(
   });
 }
 
+/** What the Lead was told before of the same kind in the same repository. */
 function earlierOf(
   { repository, kind }: Tally,
   before: readonly ToldTally[],
