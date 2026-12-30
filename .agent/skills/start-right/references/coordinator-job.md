@@ -102,4 +102,6 @@ one whose assumptions you have checked yourself, needs none.
 ## The checks it owes
 
 A check is a second pair of eyes for the person who did the work. `roles.md` §Coordinator, **Checks**,
-lists what a job and a delivery plan owe: go down it at each of its moments.
+lists what a job and a delivery plan owe: go down it at each of its moments. A job that a later one
+builds on is reviewed before that one starts, and high-risk work keeps its specialist review, in a
+delivery plan or not.

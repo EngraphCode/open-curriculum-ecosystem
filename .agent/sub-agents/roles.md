@@ -201,7 +201,8 @@ Every role is written with the fields below, in this order, so that roles compar
   delivery plan, and each change of its order, it steps back and runs a Cricket suite; at every
   handover, and before every compaction, a safety sweep (the owner agreed, 2026-12-26). A job
   outside a delivery plan has two: the premise review of its brief, before the agent starts, and one
-  review of its pull request before the merge. A delivery plan has:
+  review of its pull request before the merge. If a later job builds on it, it is reviewed before that one
+  starts, and high-risk work keeps its specialist review. A delivery plan has:
   - a premise review (verify) of the brief that each work plan starts from, before its agent
     starts;
   - one review of each pull request before it merges, which covers every work plan in it, the work

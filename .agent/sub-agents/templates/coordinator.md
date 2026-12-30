@@ -343,6 +343,8 @@ Practice Core file goes to the owner, or to a solo session with their permission
 **Lookups:** the read-only commands that `tools` names at the top of this file, `git fetch origin` before
 you read a remote branch. Ask for a few lines, never a whole log or diff.
 
+**Put one act in a command, and read its result back.**
+
 **Nothing that writes,** but the merge below and, through the agent-tools CLI, your identity, claims
 and comms, the questions routed to you, and, for your checkpoint, `skill-use harvest` and
 `skill-use report`, each under `pnpm --silent agent-tools`, and, as the Lead, the watch of the alignment check. No other `git fetch`, no `gh api`, no
