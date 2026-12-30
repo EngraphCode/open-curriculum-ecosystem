@@ -87,6 +87,7 @@ are in §This host.
 | Directory  | Purpose                                                                                                                                         |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `plans/`   | Plans under `tiers/`, and plan nodes (`strategic/`, `delivery/`, `runbooks/`, `templates/`, `plan-node-schema.md`, `impact-areas.md`)           |
+| `ontologies/` | The vocabularies, shapes and rule queries for plans, agent files and usage events                                                              |
 | `skills/`  | Canonical skills — the user-and-model-invokable workflow surface. Each skill lives at `skills/<name>/SKILL-CANONICAL.md`; adapters are generated |
 
 ### Knowledge and learning
@@ -102,12 +103,12 @@ are in §This host.
 
 | Directory                                | Purpose                                                                                              |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `sub-agents/`                            | Expert sub-agent templates, components and standards                                                 |
-| `roles/`                                 | Named role definitions                                                                               |
-| `collaboration/`                         | Rapid-comms channels for multi-seat sessions                                                         |
+| `sub-agents/`                            | The Practice's roles ([`roles.md`](sub-agents/roles.md)), and the sub-agent templates and components |
+| `collaboration/`                         | Rapid-comms channels and handoffs                                                                    |
 | `state/`                                 | Machine-local coordination state (git-ignored) and tracked decision provenance; see its `.gitignore` |
 | `hooks/`                                 | Hook policy for platform harnesses                                                                   |
 | `family/`                                | The family layer: the tooling family's declared Practice operations (`typescript/practice-operations.json`, its hook copies) and `host.json`, the host's placeholder values |
+| `scratchpad/`                            | Scripts kept as they ran, in case they are useful again; the repository never runs them              |
 | `setup/`, `claude-harness-integrations/` | Cloud-session preflight and setup scripts                                                            |
 
 ### Reference
@@ -158,8 +159,8 @@ The facts above that bind to this repository (OCE).
   [editorial-tone.md](directives/editorial-tone.md) (the outward editorial
   voice); reading-order step 6 is `schema-first-execution.md`.
 - **Pre-schema plans.** Conserved as records in `plans-backlog-2026-07/` (the
-  lifecycle lanes and the roadmaps), `plans-old-archive/`,
-  `plans-v0-sketch-2026-07-21/` and `plans-refounding/`; completed nodes are
+  lifecycle lanes and the roadmaps), `plans-old-archive/` and
+  `plans-v0-sketch-2026-07-21/`; completed nodes are
   archived under `plans/archive/`.
 - **Directories only this repository carries.**
 
@@ -168,8 +169,10 @@ The facts above that bind to this repository (OCE).
 | `analysis/`                    | Technical analysis artefacts (API investigations, reranking assessments, and kin)         |
 | `archive/`                     | Historical prompts and context snapshots                                                  |
 | `milestones/`                  | Per-milestone summaries: audience, value delivered, and progression gates                 |
+| `practice-context/`            | A retired exchange surface: its one file says to put nothing there                        |
 | `proposals/`                   | Formal proposals for upstream API changes and architectural enhancements                  |
 | `plans/archive/`               | Completed plan nodes, read-only evidence                                                  |
 | `plans-backlog-2026-07/`       | The pre-schema plan collections, with their lifecycle lanes and roadmaps                  |
 | `plans-old-archive/`           | Completed pre-schema plans, read-only evidence                                            |
-| `plans-refounding/`, `plans-v0-sketch-2026-07-21/` | The plan-estate re-founding record and the first plan-node sketches  |
+| `plans-v0-sketch-2026-07-21/`  | The first plan-node sketches                                                              |
+| `skills-under-assessment/`     | Skills that no session loads, each waiting on the owner's decision                        |
