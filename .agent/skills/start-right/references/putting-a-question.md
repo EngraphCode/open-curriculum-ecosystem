@@ -5,6 +5,9 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
 
 ## Is it a question?
 
+- **Ask first whose job it is, by the records.** Open the plan, the page or the ruling that says who does this kind of
+  thing. If they keep it for the engineer, or line 3 of the main page does, it is theirs. If it is ours, do it, or
+  give it to the one of us who holds it, and do not ask. If they say nothing, the tests below decide.
 - **If you could rank the options yourself, it is not.** Commit to the answer, or do the analysis
   that is missing. This opens nothing that line 3, or a rule, keeps for their yes.
 - **Put it through the decision lenses first,** with at least the skills `metacognition` and `reason` in use. Send only
@@ -61,14 +64,16 @@ your message and your record, and notify if you can.
   your message says "your call", "shall I" or "say the word", or lays two paths before them.
 - **Each choice is an act, with what it costs.** Say which lens left it open, or why it is theirs, and
   what you checked. An agent's question that lacks this goes back to that agent.
+- **For an act that will come back, one of the choices is a standing yes,** and it says exactly which acts it covers:
+  they then say yes once, and not each time. Offer none for anything that line 3 of the main page names.
 - **A command that only they can run** stands there exactly, with two choices: they run it now, or
   leave it. Neither answer lets you run it.
 - **An open question** has likely answers, and room for their own. More questions than one card holds
   go on one card after another.
 - **Name once what only they can give**, and set no watch that only their act can end. Settle every other condition
   meanwhile.
-- **When a wait becomes theirs** (a review, their word for a merge, their yes to a plan or a design) and they are here,
-  put it on a card in that same turn, even when it holds up nothing, and again in any later turn that would only say
+- **When a wait becomes theirs** (a review, their word for a merge, their yes to a plan or a design), put it on a card
+  in that same turn, even when it holds up nothing, and while they are here again in any later turn that would only say
   that you stand by.
 
 ## When they have already decided
@@ -106,7 +111,7 @@ protection that they ratified could be broken by an order that did not have it i
 Talk in prose: the analysis, your leaning, your real doubts. Offer no list, and leave them room to
 frame it differently.
 
-## Whether they are away, and what you leave for them
+## When a card goes out, and whether they are away
 
 - **Their own word decides, then what `pnpm --silent agent-tools:presence` prints: `here` or `away`.**
   Run it at that moment, and read the word, not the exit code: only `here` means here. If it prints `unknown` or
@@ -119,13 +124,41 @@ frame it differently.
 - **Send a notification when something truly waits for them and when a long task has ended;** in doubt too, but never while
   they are asleep, save for a harm that grows: one was held back, and the work waited for nobody.
 - **Say beforehand what you are about to do** where it destroys, publishes or reaches somebody else.
-- **While they are away, card only what you really need them for now:** other work waits on it, or something is lost
-  by waiting. The rest goes on the list of what waits, and on a card when they are back. A card holds your session:
-  first hand on what others need from you, then raise it, once, with the question in your record: unanswered, it goes
-  on the list. If they are asleep, or said that nothing is to reach them, only a harm that grows does, by card or
-  notification. Take them as asleep at night by their clock, unless they have just written. Raise none on what they
-  have put off.
-- **A run that nobody attends** (scheduled or unattended, not one where they are only away) raises no card: write the
-  question in your record, put it on the list, and notify if you can and they are not asleep.
-- **Say with the question, on a card or in your record, its facts, the answer that you propose and what may run out
-  meanwhile**, and what you then do first. In public, say only that a question is open.
+- **An unknown goes through the decision lenses at once.** What does not survive them, you decide or do,
+  unless line 3 of the main page names it. What survives, or is blocked on something that only they can do, goes on a
+  card at once, through the Lead where one runs. It waits for no list and for no return: a card reaches their phone, so
+  this holds while they are away too.
+- **A card holds your session's turn:** first do the work that does not depend on the answer, and hand on what others
+  need from you. Then raise it, in that same turn, and while the answer can still come in time.
+- **At night, or once they said that nothing is to reach them, hold the card until morning,** or until the time that
+  they named, also when work is blocked on it. Before you end your turn, set a timer for that time
+  (`waiting-and-watching.md`). A session that cannot, writes the question as a run that nobody attends does. Only a harm that grows reaches them then, by card or notification: that
+  exception is our reading, and not their word. Take them as asleep at night by their clock, unless they have just
+  written.
+- **In real harm,** such as a runaway process that spends credits, the Lead may shut down the service of our own that
+  causes it, and tells them at once. They gave this leave to the Lead alone (2026-12-29:
+  "In case of real harm you may shut down Engraph services"), and for that act alone. That it is standing,
+  holds at any hour and needs no asking first, so that line 3 of the main page does not hold it back, is our reading.
+  - Stopping the service is all that it allows. Delete nothing. A refusal, a hook's block and the limits on other
+    organisations hold as ever.
+  - Any other session that sees such a harm does not shut the service down itself. It tells the Lead at once, or the
+    human engineer where no Lead runs or answers. A session may always stop a process that it started
+    itself.
+- **A card that ends without an answer** is raised again when they are next there. Raise none on what they have put off.
+- **Nobody keeps a list of what waits for them, and they are never given one.** That holds for your own record too.
+  Their word, 30 December 2026: such a list "is a bucket of later that gets ignored". No section, page or register
+  gathers these things, and no message to them is, holds or ends in a list of things for them to do.
+  - So that a compaction does not lose a question on its way, it stands in one sentence beside the very work that it holds
+    back, on that work's own record, and goes out in the step that settles it.
+  - What is neither settled by the lenses nor theirs is dropped with its reason, or goes into the work it belongs to.
+- **A run that nobody attends** (scheduled or unattended, not one where they are only away) raises no card. Write the
+  question where the next session of that work looks: in the record of its thread,
+  `.agent/memory/operational/threads/<slug>.next-session.md` (for a pull request's go-ahead, on the pull request too),
+  which the reading order of the main page, step 4, has that session read. Say it also in the run's
+  final report. If the work has no
+  thread, start one by `threads/README.md`. Commit and push the record, since nobody else sees what is only on this
+  computer. Notify if you can and they are not asleep. The next attended session, or the Lead, raises the card.
+- **Say with the question, on a card or beside the work, its facts, the answer that you propose and what may run out
+  meanwhile**, and what you then do first. In public, the pull request and the thread record included, leave out what
+  is private; if the question makes no sense without it, say there only that a question is open, and keep the rest in the
+  project's private record.

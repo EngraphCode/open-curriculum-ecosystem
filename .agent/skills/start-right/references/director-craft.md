@@ -44,8 +44,8 @@ and what the role owns and does not do in [`.agent/sub-agents/roles.md`](../../.
 - **Landing.** A delegate cuts the worktree, runs `pnpm portability:fix` over your edit, commits and pushes
   it and your checkpoint records, carries the pull request, and changes none of your words: a mend comes
   back to you.
-- **Afterwards** an edit that only records a ruling of the owner's, or corrects a fact, is listed to them
-  once it has merged, through the Lead where one runs.
+- **Afterwards** an edit that only records a ruling of the owner's, or corrects a fact, is reported to
+  the owner after it merges, through the Lead where one runs.
 - **Your handoff record,** which git does not track, stays on this computer's disk, in
   `.agent/state/collaboration/handoffs/`, where your successor reads it.
 
@@ -62,11 +62,6 @@ and what the role owns and does not do in [`.agent/sub-agents/roles.md`](../../.
 - **An estimate** gives the work's own cost and its ceremony's apart: a rate measured under ceremony is not
   the rate of the work.
 - **A report** is judged by its value against the ask, never by its craft.
-- **The list of what waits for the owner** holds what outlasts a card: a page they are to read, a pull
-  request held for them, an act only they can do, a question left while they are away, a card that ended
-  without an answer. A question on an open card does not go on it, and the list replaces no card. Their
-  status line may count it: an entry that stays rings for nothing, and one that is missing is never
-  seen.
 - **Choose by judgement from a long text that was not written to be cut.** Do not cut it by machine, and
   check the result against its source.
 - **Notice what the focused seats miss.** Watch for the failure modes the focused seats would miss, and

@@ -407,7 +407,8 @@ Conserve four complementary layers, in this order of durability:
 3. **The distilled rules** — the few cross-session durable lessons,
    extracted to wherever the estate keeps standing guidance.
 4. **The continuity map** — where everything is, what is unresolved,
-   what the owner's queued moments are, and the cold pickup path.
+   each with any question that holds it back beside it, and the cold pickup
+   path.
 
 The write-up cannot be delegated: the experience layer exists only in
 the orchestrator's context, and a subagent given a briefing about it
@@ -435,10 +436,11 @@ phase mapping starts:
    read-only before any new writing begins.
 3. **A living oracle exists.** The owner holds ground truth about
    intent that no document carries. Unlike web research, you can ASK —
-   so the design adds an owner-question queue as a first-class
-   evidence class: cheap, authoritative, batched at boundaries
-   (never one-at-a-time interruptions), with each answer recorded as
-   a dated evidence item.
+   so the design makes the owner's answers a first-class evidence
+   class: cheap and authoritative. What only the owner can decide
+   goes on a card at once, one decision each, and never as a list or
+   a batch (`.agent/skills/start-right/references/putting-a-question.md`).
+   Each answer is recorded as a dated evidence item.
 4. **The output supersedes the input.** The end is destructive
    (old plans retire). This demands: byte-frozen archive of the old
    corpus, the conservation ledger proving the mapping, and an
@@ -524,9 +526,11 @@ per-plan extraction files plus a corpus-wide concept index.
   real quotes and classifications honest; every load-bearing
   extraction (anything that will drive a merge decision) gets its
   anchor re-read against the frozen source.
-- Batch the owner-question queue: every INFERRED intent that matters,
-  every contradiction between plans, every ambiguous conservation
-  call — one card session, answers recorded as evidence.
+- Settle every INFERRED intent that matters, every contradiction
+  between plans and every ambiguous conservation call, from the
+  records and the decision lenses. The finds stay in the session's own
+  record. What only the owner can decide goes on a card as it is
+  found, one decision each, and the answer is recorded as evidence.
 - Refute the DRAFT STRUCTURE of the new plan set before writing it:
   propose the new shape (which plans exist, what each owns), then
   panel it — overlaps, gaps, concepts with no home, homes with no
