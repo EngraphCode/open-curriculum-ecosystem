@@ -12,6 +12,7 @@ import { err, map, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { tellPlan } from './find-plans.js';
+import { isGoalFile } from './goals/goal-files.js';
 import { goalsThen } from './goals/goals-on-main.js';
 import type { GoalFile } from './goals/read-goals.js';
 import { ANOTHER_COMMIT } from './main-commit.js';
@@ -115,13 +116,12 @@ export function filesThen(
   }
   const notRead = foldersNotRead(lists.value.used);
   const { plansFolder } = today.checkout;
-  const goals = goalsThen(past, { repository: today.repository, plansFolder, notRead });
+  const goals = goalsThen(past, today.repository, plansFolder);
   if (!goals.ok) {
     return goals;
   }
-  const ofGoals = new Set(goals.value.map(({ path }) => path));
   const isOut = (file: string): boolean =>
-    ofGoals.has(file) || notRead.some((folder) => file.startsWith(folder));
+    isGoalFile(file, plansFolder) || notRead.some((folder) => file.startsWith(folder));
   return map(plansThen(past, today, isOut, words), (plans) => ({
     lists: lists.value,
     goals: goals.value,

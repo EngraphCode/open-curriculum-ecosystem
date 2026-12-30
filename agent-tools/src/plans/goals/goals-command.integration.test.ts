@@ -92,32 +92,12 @@ describe('the plans command over a file of goals', () => {
     expect(changed.output.join('\n')).toContain('signed-anew: main has another mark');
   });
 
-  it('compares it with that of main where the folder of plans stood elsewhere', async () => {
-    const main = { 'plans/before/goals/2027-01-05.ttl': signed(GOALS) };
-    const same = await run(main, { [FILE]: signed(GOALS) });
-    const changed = await run(main, { [FILE]: signed(GOALS.replace('Nobody asks', 'All ask')) });
+  it('misses one of main that was moved out of the folder of goals', async () => {
+    const text = signed(GOALS);
+    const moved = await run({ [FILE]: text }, { 'plans/after/goals/2027-01-05.ttl': text });
 
-    expect(same).toMatchObject({ exitCode: 0, errors: [] });
-    expect(changed.exitCode).toBe(1);
-    expect(changed.output.join('\n')).toContain('signed-anew: main has another mark');
-  });
-
-  it('takes nothing else of main for goals: a sample in a folder that is left out, or another Turtle', async () => {
-    const lists = JSON.stringify({
-      read_with: ['alpha'],
-      left_to_another_check: [],
-      not_real: [{ folder: 'samples/', reason: 'These are samples.' }],
-    });
-    const { exitCode, errors } = await run(
-      {
-        '.agent/plans/repositories.json': lists,
-        'samples/goals/2027-01-04.ttl': signed(GOALS),
-        'football/goals/2027-01-04.ttl': '<https://example.org/a> a <https://example.org/b> .',
-      },
-      { [FILE]: signed(GOALS.replace('Nobody asks', 'All ask')) },
-    );
-
-    expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
+    expect(moved.exitCode).toBe(1);
+    expect(moved.output.join('\n')).toContain('signed-anew: main has another mark');
   });
 
   it('says of a fault in one of main that it is there', async () => {

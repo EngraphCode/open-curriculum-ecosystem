@@ -1,4 +1,4 @@
-# Compares the time of each acceptance with that of the human engineer's signature under the set. One that the main branch has already stays, also where the human engineer has signed the set again since.
+# Compares the time of each acceptance with that of the human engineer's signature under the set. One that the main branch has already stays, also where the human engineer has signed the set again since, as long as what was accepted has the same statements as there.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -15,7 +15,30 @@ WHERE {
   ?set plan:hasGoalSignature ?signature .
   ?signature plan:signedAs plan:humanEngineer ; plan:signedAt ?signed .
   FILTER(?at < ?signed)
-  FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:hasGoalAcceptance ?accepted } }
+  # A statement is its goal, its field, its place and its text, whatever its address. The path takes in the goals of a set.
+  FILTER(
+    NOT EXISTS { GRAPH plan:onMain { ?subject plan:hasGoalAcceptance ?accepted } }
+    || EXISTS {
+      VALUES ?field { plan:hasGoalStatement plan:metWhen }
+      ?subject plan:hasGoal? ?goal .
+      ?goal ?field [ plan:goalPlace ?place ; plan:goalText ?text ] .
+      FILTER NOT EXISTS { GRAPH plan:onMain {
+        ?subject plan:hasGoal? ?goal .
+        ?goal ?field [ plan:goalPlace ?place ; plan:goalText ?text ] .
+      } }
+    }
+    || EXISTS {
+      VALUES ?field { plan:hasGoalStatement plan:metWhen }
+      GRAPH plan:onMain {
+        ?subject plan:hasGoal? ?goal .
+        ?goal ?field [ plan:goalPlace ?place ; plan:goalText ?text ] .
+      }
+      FILTER NOT EXISTS {
+        ?subject plan:hasGoal? ?goal .
+        ?goal ?field [ plan:goalPlace ?place ; plan:goalText ?text ] .
+      }
+    }
+  )
   BIND(sh:Violation AS ?severity)
-  BIND("The acceptance of this goal, or of this set, is dated before the human engineer signed the set, and nothing is complete before it was agreed. Read both times from the record of their words. If the words came before the signature, they accept nothing here: take the acceptance out, and ask them. If they accepted it and then signed the set again, merge the acceptance before the new signature." AS ?message)
+  BIND("The acceptance of this goal, or of this set, is dated before the human engineer signed the set, and nothing is complete before it was agreed. If the main branch has this acceptance, the statements of what was accepted have changed since: put them and the signature back as the main branch has them. What the human engineer wants in their place is a goal of a new set, which they sign. If the main branch does not have it, read both times from the record of their words. If the words came before the signature, they accept nothing here: take the acceptance out, and ask them. If they accepted it and then signed the set again, merge the acceptance before the new signature." AS ?message)
 }
