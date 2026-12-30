@@ -4,6 +4,15 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-30 — the Goal Alignment Reporter, and three signatures on the goals
+
+- **The change.** The Goal Aligner is renamed the Goal Alignment Reporter. It, the Lead and the owner each sign the
+  goals, and only the owner's signature puts them in force. After every report the Lead determines the progress towards
+  each goal by the criteria of its plans, and acts where two looks in a row show nothing newly met.
+- **Why.** The owner asked for it. The name shows that all agency stays with the Lead, who answers for progress.
+- **What a receiving repo does.** It renames the role and its definition, and adds both duties to its Lead's
+  definition.
+
 ## [open-curriculum-ecosystem] 2026-12-30 — the Goal Aligner reports on alignment alone
 
 - **The change.** The Goal Aligner no longer asks whether the work progresses: the Lead answers for that when

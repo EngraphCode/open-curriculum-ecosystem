@@ -155,8 +155,8 @@ host's triggers and paths:
   `corpus-reducer`, `corpus-voter` and `corpus-meta`, and the concept-extraction stages
   `concept-scanner`, `concept-reader`, `concept-judge` and `concept-comparer`
   (`agent-tools/src/concept-extraction/README.md`).
-- The coordination roles, the same in every instance: `goal-aligner` (the Goal Aligner, on Claude alone, a main
-  session that only a person starts, with `claude --agent goal-aligner`: it checks whether the work is aligned with the
+- The coordination roles, the same in every instance: `goal-alignment-reporter` (the Goal Alignment Reporter, on Claude alone, a main
+  session that only a person starts, with `claude --agent goal-alignment-reporter`: it checks whether the work is aligned with the
   goals that the owner agreed to, reports to the Lead at every check, and has no tool that edits a file or starts an agent), `coordinator` (the Coordinator of
   `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator`, its Edit and
   Write tools for Practice Core files and its own checkpoint records only, and Bash only for lookups, the agent-tools CLI and the clock, limits held in prose), `lead-coordinator` from the same template (the Lead Coordinator, on Claude alone, started by a person with
@@ -165,7 +165,7 @@ host's triggers and paths:
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
   (a premise review, a direction review, or a review of work, its conformance included, in either stance). Each of these definitions names a
-  `capability` tier, but for `goal-aligner`, which names its model (§Roles): the adjudicator's is `frontier`, the others' `strong`, and a brief may start
+  `capability` tier, but for `goal-alignment-reporter`, which names its model (§Roles): the adjudicator's is `frontier`, the others' `strong`, and a brief may start
   a reviewer on `frontier`. Where no coordinator runs on the computer, a session starts what it
   wants (`roles.md` §Terms, Who starts an agent); a seat holding a delegate role as a session is
   started with its brief, not from the subagent definition. On Codex, whether a subagent may start
@@ -194,7 +194,7 @@ Each template is an agent definition, and instantiates exactly one role, `coordi
 [`roles.md`](roles.md) (§Roles and Agent Definitions says what a template adds). This list is
 this host's register of which role each instantiates:
 
-- **Goal Aligner**: `goal-aligner`.
+- **Goal Alignment Reporter**: `goal-alignment-reporter`.
 - **Coordinator**: `coordinator`. Its template also renders `lead-coordinator`, which is the definition of
   the role Lead Coordinator and stands in this item because the check gives a template one role.
 - **Planner**: `planner`.
@@ -216,9 +216,9 @@ this host's register of which role each instantiates:
 Twelve definitions take their model from somewhere other than their role's tier, by design, and are
 named here so that no model of theirs is read from the tier in `roles.md`:
 
-- `goal-aligner`, whose template names the platform `model` `fable`, at the owner's word of 2026-12-29
-  for this role alone. Its role's tier is `frontier`, which `capabilities.json` maps to another model on
-  Claude, and that map stays as it is for every other definition.
+- `goal-alignment-reporter`, whose template names the platform `model` `opus`, at the owner's word of 2026-12-30
+  for this role alone. `capabilities.json` maps its role's tier, `frontier`, to the same model on Claude today, and a
+  change of that map does not move this definition.
 - `cricket-judgement` and `cricket-procedure`, direction reviews whose variants each name a
   platform `model`: on Claude, `cricket-judgement-low` and `-medium` on `opus`, `-high` on
   `sonnet` and `cricket-procedure-xhigh` on `haiku`; on Codex, the models the cricket skill lists.
@@ -267,7 +267,7 @@ Before finalising changes to templates or their declarations:
 - [ ] Every repo sub-agent named in active guidance is a template under `templates/` or a variant a template declares.
 - [ ] Architecture persona descriptions (each binding one shared lens from `components/personas/`: a `variants` entry of `architecture-expert.md`'s declaration, or a lane template where the host binds the lens to a lane) are distinct and lens-specific.
 - [ ] Standard quality roster and specialist on-demand roster are clearly separated in coordination docs.
-- [ ] A coordination template (`goal-aligner`, `coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list grants Edit and Write, which its prompt limits to Practice Core files and its own checkpoint records because the platform cannot, and names in Bash patterns the lookups its prompt allows (searches, read-only git and GitHub commands, the agent-tools CLI and the clock), which do not confine Bash either, and no delegate role can start a workflow (`Workflow` disallowed) or any agent but a job-card runner or a Cricket suite, a limit its prompt states because the platform cannot narrow `Agent` inside a subagent (a list of agent types in the main session's `Agent` entry binds what its delegates start too, so the coordinator's names none); the goal aligner's grants no tool that edits a file or starts an agent.
+- [ ] A coordination template (`goal-alignment-reporter`, `coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list grants Edit and Write, which its prompt limits to Practice Core files and its own checkpoint records because the platform cannot, and names in Bash patterns the lookups its prompt allows (searches, read-only git and GitHub commands, the agent-tools CLI and the clock), which do not confine Bash either, and no delegate role can start a workflow (`Workflow` disallowed) or any agent but a job-card runner or a Cricket suite, a limit its prompt states because the platform cannot narrow `Agent` inside a subagent (a list of agent types in the main session's `Agent` entry binds what its delegates start too, so the coordinator's names none); the goal alignment reporter's grants no tool that edits a file or starts an agent.
 - [ ] A template whose Claude adapter must not read it declares `claude.body: system-prompt`; every other adapter loads the template first (both rendered by the generator).
 - [ ] Each text is within its limit in characters: a definition 16,000, a perspective 4,000, another component 1,000. Front matter is not counted; marker lines and copied texts are.
 - [ ] Each perspective under `components/perspectives/` states its Question, Standpoint, Given and Aimed at, and its README lists every one.
