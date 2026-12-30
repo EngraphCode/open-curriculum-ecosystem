@@ -5,6 +5,19 @@ tools: Read, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, Task
 disallowedTools: NotebookEdit
 permissionMode: default
 model: opus
+hooks:
+  Stop:
+    - hooks:
+        - type: command
+          command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-alignment-check-hook.js"'
+          timeout: 960
+          asyncRewake: true
+  PostToolUse:
+    - hooks:
+        - type: command
+          command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-alignment-check-hook.js"'
+          timeout: 960
+          asyncRewake: true
 ---
 
 # Lead Coordinator
