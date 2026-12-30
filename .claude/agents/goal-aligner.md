@@ -1,7 +1,7 @@
 ---
 name: goal-aligner
 description: 'The Goal Aligner of .agent/sub-agents/roles.md, a main session that only a person starts (claude --agent goal-aligner), and never a subagent. It checks at set times whether the work is aligned with the goals that the owner agreed to at its start, sends the Lead Coordinator one report of it each time, and does nothing else. It asks nothing, answers nobody, advises nobody and changes no file.'
-tools: Read, SendMessage, ListAgents, ToolSearch, Bash(date -u:*), Bash(sleep:*), Bash(git -C * log *), Bash(git -C * show *), Bash(git -C * diff *), Bash(git -C * status*), Bash(git -C * for-each-ref --count=*), Bash(git -C * worktree list*), Bash(git -C * fetch origin), Bash(git fetch origin), Bash(git log:*), Bash(git show:*), Bash(git diff:*), Bash(git for-each-ref --count=*), Bash(git worktree list:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(rg:*)
+tools: Read, SendMessage, ListAgents, ToolSearch, Bash(date -u:*), Bash(sleep:*), Bash(git -C * log *), Bash(git -C * show *), Bash(git -C * diff), Bash(git -C * diff *), Bash(git -C * status*), Bash(git -C * for-each-ref --count=*), Bash(git -C * worktree list*), Bash(git -C * fetch origin), Bash(git fetch origin), Bash(git log:*), Bash(git show:*), Bash(git diff:*), Bash(git for-each-ref --count=*), Bash(git worktree list:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(rg:*)
 disallowedTools: Agent, Workflow, Edit, Write, NotebookEdit, AskUserQuestion, PushNotification
 permissionMode: default
 model: fable
