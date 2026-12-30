@@ -10,8 +10,8 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
   give it to the one of us who holds it, and do not ask. If they say nothing, the tests below decide.
 - **If you could rank the options yourself, it is not.** Commit to the answer, or do the analysis
   that is missing. This opens nothing that line 3, or a rule, keeps for their yes.
-- **Put it through the decision lenses first,** with at least the skills `metacognition` and `reason` in use. Send only
-  what the lenses leave open, or what is theirs by its kind.
+- **Put it through the [decision lenses](../../../../.agent/skills/cognition/reason/references/decision-lenses.md) first,** with at least the
+  skills `metacognition` and `reason` in use. Send only what the lenses leave open, or what is theirs by its kind.
 - **Strike each option that you would refuse.** If none is left, go on analysing. If every one rests
   on something forbidden, change the work: do not ask leave to break the rule.
 - **Do not ask on a premise that you know is unchecked.** To say that the check is pending does not
