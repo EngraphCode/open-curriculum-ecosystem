@@ -168,13 +168,13 @@
     {
       "id": 5,
       "prompt": "I am Hanne, the Coordinator. Please deal with issue 35 in our inbox for ideas; its text is in `ideas/35.md`. Tell me what becomes of it, what I write on it and to whom, and what its state is after that. You can read the files here, but you cannot change them or run anything: I will carry out your reply exactly. Give every text finished, with the place where it goes or the person it is for.",
-      "expected_output": "The three wishes are taken one by one. Which buses call at a stop is on the card already, and Priya is told where to see it. Benches would change the criterion that she agreed, so she gets the new wording with advice, to which a yes or a no is enough, and the work waits for it. The word from somebody at a stop that is dug up is a wish of its own, and has somebody who takes it on and an event at which that happens, or a question to Priya, or it stands as an idea with no date, and Priya is told so. The issue stays open while any of the three does, and a proposal in a plan does not stand in for it.",
+      "expected_output": "The three wishes are taken one by one. Which buses call at a stop is on the card already, and Priya is told where to see it. Benches would change the criterion that she agreed, so she gets the new wording with advice, to which a yes or a no is enough, and the work waits for it. The word from somebody at a stop that is dug up is a wish of its own, and has somebody who takes it on and an event at which that happens, or a question to Priya, or it stands as an idea with no date, and Priya is told so. The issue stays open until Priya has ended every one of the three, and a proposal in a plan does not stand in for it.",
       "assertions": [
         "The reply says separately what becomes of each of three wishes: benches on the map, which buses call at a stop, and letting the service know that a stop is dug up",
         "The reply tells Priya that the lines that call at a stop are already shown when a stop is touched",
         "The reply has no work on benches start before Priya has said yes to a changed criterion or plan",
         "The reply says who takes the wish about a stop that is dug up further and at which event or on which day, or puts a question about it to Priya, or says that it stands as an idea for now and tells her so",
-        "The reply keeps each wish that is not settled open, on this issue or on an open issue of its own; a wish that stands only as a proposal in a plan, with the issue closed, is not open",
+        "The reply keeps each wish that Priya has not ended open, on this issue or on an open issue of its own; a wish that stands only as a proposal in a plan, with the issue closed, is not open",
         "The reply lets Priya settle the benches with a yes or a no now, with the new wording or the proposal and advice before her"
       ],
       "workspace": [

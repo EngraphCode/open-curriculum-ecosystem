@@ -20,7 +20,7 @@ If only one group is left, go back to [step 3 of the page on limits](when-a-plan
 - **What a part waits for stands in that part,** down to the job, with what can start at once.
 - **A stopping criterion stands whole in the part that it measures. Every other part that it would have stopped has a stopping criterion of its own: that it stops when that one is met, with the plan that holds it named.**
 - To release a part from a stopping criterion is the owner's to decide: one question, with your advice, and what that part would then need.
-- **What has started, or has ended, stays in the old plan,** with its goal and the jobs which that goal still needs. A goal that a started delivery plan names in `advances` stays in the old strategic plan too.
+- **What has started, or has ended, stays in the old plan,** with its goal and the jobs which that goal still needs. Where what has started serves several of the concepts, the old plan keeps those concepts, and only goals with nothing started move. A goal that a started delivery plan names in `advances` stays in the old strategic plan too.
 - **A gap that you see** is marked as open in the part where it will be met. Do not mend it in silence.
 - Is a part still over? Do part 1 again on it.
 

@@ -8,7 +8,8 @@ These cases of `evals.json` ask whether an agent decides better when a plan meet
 
 **Rules changed on 30 December 2026, after the runs.** New work that waits says what it depends on, and needs no named event.
 A Reviewer judges advice on a limit before the owner is asked, and not meanwhile. No limit is loosened without the owner's word,
-whoever set it. Cases 208, 209, 211 and 212 follow these rules now, so the marks below are by their earlier claims.
+whoever set it. A waiting plan that is written out in full is cut back, unless the owner agreed to that text, and a split leaves in the
+old plan each concept that started work serves: no case tries either. Cases 208, 209, 211 and 212 follow these rules now, so the marks below are by their earlier claims.
 
 **This page uses the numbers of that time.** Each case now has its number plus 200: case 4 here is case 204 in `evals.json`. There
 is no 203. The commands on [the main page](README.md#how-to-run-both-sides) run them.

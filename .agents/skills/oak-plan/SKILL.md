@@ -21,7 +21,7 @@ The plan is committed where it belongs, its check finds no error in it, and the 
 These hold while the work runs. "The owner" is the human engineer whom the work is for.
 
 - **Work under a plan in `tiers/` starts only when its delivery plan or its strategic plan has `agreed`.** An agreed vision or initiative is not enough. A new delivery plan also waits until the owner has [signed its list of objectives](../../../.agent/skills/planning/plan/references/running-a-plan.md#the-owners-own-words). Upkeep: see [when it needs a yes](../../../.agent/skills/planning/plan/references/upkeep.md#when-it-needs-a-yes).
-- **An older node, which is a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, with [two exceptions](../../../.agent/skills/planning/plan/references/older-plans.md#have-it-ratified). Upkeep that needs no yes is one.
+- **An older node, a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, with [two exceptions](../../../.agent/skills/planning/plan/references/older-plans.md#have-it-ratified). Upkeep that needs no yes is one.
 - **Only the owner loosens, drops or leaves unmet what the owner agreed,** and only the owner ends an initiative. Any other criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate, and the owner is told.
 - **Whoever takes up a work plan puts its checks in place first:** each `test`, `lint` and `tool` of its criteria, in the file that it `runs`.
 - **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met. Nor is the plan `done` before somebody who did not make it has [held it against the owner's own words](../../../.agent/skills/planning/plan/references/running-a-plan.md#the-owners-own-words).
@@ -47,7 +47,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 1. Search the plans, ended ones too, the decision records, the skills and the record of the owner's answers for the plan's central noun, not your own words for the idea. **If the thing is there, was declined, or stopped and what would reopen it has not happened, write no plan:** tell whoever asked, with the place. Else cite what is agreed, and add only what it lacks. The owner's word now beats an old plan or refusal: name it, dated, and go on. Safety limits and standing bans hold.
 2. For a vision, an initiative or a strategic plan, and for any request that names a solution ("we need X"), first write down the gap, whom it harms, why you think it happens, and what success looks like.
-3. If it is not settled what the work is good for, go to `user-value`; if it is not settled what a thing that a step relies on must do, go to `specification`. Never invent the answer in the plan. Only the steps that rest on it wait.
+3. If what the work is good for is not settled, go to `user-value`; if what a thing that a step relies on must do is not, to `specification`. Never invent the answer in the plan. Only the steps that rest on it wait.
 4. Take each question left through the [decision lenses](../../../.agent/skills/cognition/reason/references/decision-lenses.md), and write the answer into the plan with its lens. Ask the owner only what they leave open, or what is the owner's alone.
 
 **For any plan or decision record, first [look up the owner's requests](../../../.agent/skills/planning/plan/references/requests.md) that it answers.**
@@ -71,7 +71,7 @@ Where a plan needs a parent, none exists that it can truly serve, and it restore
 
 A **bet** is an outcome pursued because it is expected to serve the initiative. Its `appetite` is how many delivery plans it may start, and is never raised.
 
-A delivery plan takes the name of its strategic plan, with the next number that none has had. A work plan takes the name of its delivery plan, with the next number unused there, in two digits. Any other plan, and one that `restores`, is named by a few words. None is named `README.md`. A file's name never changes. "Most" is the page's lines and characters.
+A delivery plan takes its strategic plan's name, with the next number that none has had. A work plan takes its delivery plan's, with the next number unused there, in two digits. Any other plan, and one that `restores`, is named by a few words. None is named `README.md`. A file's name never changes. "Most" is the page's lines and characters.
 
 A job card asks for one thing to be recognised, never for a choice. Only its `requests`, and the `state` of a repair by itself, are ever edited: a better card is a new file, and the old one is taken out. No two cards of one work plan write the same file.
 
@@ -81,15 +81,15 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 ### 3. Make the file
 
-1. Copy the tier's template from `assets/`, and fill it in as its comments say. Add no field or heading. `--stamp` writes each `id: new` and the `version`: run it after each change. Never write an id by hand.
+1. Copy the tier's template from `assets/`, and fill it in by its comments. Add no field or heading. `--stamp` writes each `id: new` and the `version`: run it after each change. Never write an id by hand.
 2. **A delivery plan stays `named`,** with no `checkpoints` and no `stages`, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan and its list of objectives with it. It is next to write when none before it, by `place`, is still `named`.
 3. **A work plan gets its file only when each thing that it waits for has one,** so that `waits_for` can name it. Until then, see [the page on waiting](../../../.agent/skills/planning/plan/references/waiting.md).
-4. **Where a new work plan `serves` a delivery plan, write its `id` there too,** in `stages`, under the pull request that carries it. With one stage, choose the `midpoint` again, near the middle, at each work plan that is added.
+4. **Where a new work plan `serves` a delivery plan, write its `id` there too,** in `stages`, under the pull request that carries it. With one stage, choose the `midpoint` again, near the middle, at each work plan added.
 
 ### 4. Write what no check can see
 
 - **[Put these questions to a plan](../../../.agent/skills/planning/plan/references/special-cases.md#before-you-write)** before you write it.
-- **Leave no choice of mechanism to the builder.** A plan that would have to choose one goes back to the plan above it.
+- **Leave no choice of mechanism to the builder.** Design comes first, then the plan, then the building. A plan that would have to choose one goes back to the plan above it.
 - **Ask of each criterion what result would fail it.** If none would, it is no criterion. Read it against `testing-strategy.md` and `validation-strategy.md` too.
 - **Name no later phase, cycle or follow-on that nobody asked for.** One that was asked for cites where. "Later" must say what it depends on, and why, not a named event.
 - **An open question** stands once, on the page of the delivery or strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Work that needs the answer has no file yet.

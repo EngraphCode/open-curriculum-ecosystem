@@ -37,7 +37,7 @@ earlier description opened it where it should: see [the requests](#the-requests-
 One run a side of all seven cases, `2026-12-30T15-11-42Z`, on `claude-opus-5-6`, marked by
 `claude-sonnet-5-6`. The text has changed since: on harm that is happening now, on where a limit is dealt with, on an
 idea that may stand as one with no order and no date, on questions, which go through the decision lenses and then to the owner at once,
-on a place with no inbox, and on what may be a request or an idea, which is taken as a request. Cases 5 and 8 now allow an idea that stands as one, so their marks are by the earlier claims. It is the only run kept in that pull request. The skill was opened in all seven runs with it. The marks are the
+on where ideas are kept, on a place with no inbox, on when an idea with several wishes ends, on what counts as a place in a plan, and on what may be a request or an idea, which is taken as a request. Cases 5 and 8 now allow an idea that stands as one, and case 5 has the owner end every wish, so their marks are by the earlier claims. It is the only run kept in that pull request. The skill was opened in all seven runs with it. The marks are the
 judge program's: nobody has read these answers blind, and one run a side is a first look, and no proof.
 
 | Case | With the skill | Without it | What the marks turned on |

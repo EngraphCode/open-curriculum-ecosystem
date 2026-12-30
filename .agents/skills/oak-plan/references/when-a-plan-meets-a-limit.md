@@ -65,7 +65,7 @@ Only jobs that have not started:
 
 **First ask what could be finished soonest,** and whether help there would free a place.
 
-- **New work under the limit on live delivery plans may wait.** Commit its delivery plan as `named`, with what it depends on and why. When it comes is for the order of the work. Ask nobody, but say so in the next report to the owner.
+- **New work under the limit on live delivery plans may wait.** Commit its delivery plan as `named`, with what it depends on and why. One that is written out in full already is cut back to `named` by the next bullet, or, where the owner agreed to its full text, waits as it is. When it comes is for the order of the work. Ask nobody, but say so in the next report to the owner.
 - **More plans written out ahead, or more sketches, than may be?** After step 1, do what the check's message says. Cutting a plan back to `named`, without its work plans, needs nobody's word unless the owner agreed to its full text. Name the commit that holds what went. Tell the owner which sketches went, and why; ask first about one that they agreed to.
 - **Upkeep** goes by [the page on it](upkeep.md#what-it-takes).
 - **Bring in the owner** where:
