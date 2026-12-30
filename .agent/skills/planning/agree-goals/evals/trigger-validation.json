@@ -16,6 +16,10 @@
     "should_trigger": true
   },
   {
+    "query": "Goal 1 says that we never take money. I only meant from members: a grant is fine.",
+    "should_trigger": true
+  },
+  {
     "query": "Write a plan for the new search page, with its steps and how we will know that it is done.",
     "should_trigger": false
   },
