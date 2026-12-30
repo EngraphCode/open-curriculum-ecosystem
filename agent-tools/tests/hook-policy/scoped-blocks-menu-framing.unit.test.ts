@@ -6,8 +6,8 @@ import type { ScopedContentBlockGroup } from '../../src/hook-policy/types.js';
 /**
  * B1 enforcement: menu-framing trip-list for architectural decisions.
  *
- * The cure is to reach the verdict: `principles.md`, §Decision Lenses, and the page
- * of the skill `start-right` on putting a question.
+ * The cure is to reach the verdict: the decision lenses of the skill `reason`, and the
+ * page of the skill `start-right` on putting a question.
  * Surfacing (a)/(b)/(c) as a peer-option menu "for owner verdict" presupposes that the
  * owner is the right resolver — that framing is itself the failure.
  *

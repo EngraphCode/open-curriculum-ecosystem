@@ -158,7 +158,9 @@ not a box to tick.
    the finding (a motion rule whose trigger is unattended motion does not fire on self-limiting
    script-driven motion; a single-source-of-truth rule whose trigger is a living surface does not
    fire on a frozen snapshot).
-4. **Decide proportionately to reversibility and stakes.** One-way door or two-way? Reversible →
+4. **Decide proportionately to reversibility and stakes.** With two or more options open, or before
+   you ask the human engineer, open [`decision-lenses`](../../../.agent/skills/cognition/reason/references/decision-lenses.md).
+   One-way door or two-way? Reversible →
    move and learn; irreversible → preserve options and reason harder. Apply the Investigation Stop
    Gate before opening a scan or fan-out. What is the cheapest probe that resolves the key
    uncertainty? What is the cost of waiting versus acting, and who bears the downside? For a

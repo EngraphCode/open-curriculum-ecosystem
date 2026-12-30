@@ -12,12 +12,12 @@ import { noConditionalTestsRule } from './rules/no-conditional-tests.js';
 import { noDynamicImportRule } from './rules/no-dynamic-import.js';
 import { noEnvFilesInTestsRule } from './rules/no-env-files-in-tests.js';
 import { noEslintDisableRule } from './rules/no-eslint-disable.js';
-import { noFakeClockInTestsRule } from './rules/no-fake-clock-in-tests.js';
 import { noExportTrivialTypeAliasesRule } from './rules/no-export-trivial-type-aliases.js';
 import { noPostHogVendorImportsRule } from './rules/no-posthog-vendor-imports.js';
 import { noRealIoInTestsRule } from './rules/no-real-io-in-tests.js';
 import { noShellFormProcessLaunchRule } from './rules/no-shell-form-process-launch.js';
 import { noVercelFunctionsImportsRule } from './rules/no-vercel-functions-imports.js';
+import { noSystemTimeWithoutFakeTimersRule } from './rules/no-system-time-without-fake-timers.js';
 import { noThrowStatementRule } from './rules/no-throw-statement.js';
 import { requireObservabilityEmissionRule } from './rules/require-observability-emission.js';
 
@@ -33,13 +33,13 @@ export const oakRuleModules = {
   'no-conditional-tests': noConditionalTestsRule,
   'no-dynamic-import': noDynamicImportRule,
   'no-env-files-in-tests': noEnvFilesInTestsRule,
-  'no-fake-clock-in-tests': noFakeClockInTestsRule,
   'no-eslint-disable': noEslintDisableRule,
   'no-export-trivial-type-aliases': noExportTrivialTypeAliasesRule,
   'no-posthog-vendor-imports': noPostHogVendorImportsRule,
   'no-real-io-in-tests': noRealIoInTestsRule,
   'no-shell-form-process-launch': noShellFormProcessLaunchRule,
   'no-vercel-functions-imports': noVercelFunctionsImportsRule,
+  'no-system-time-without-fake-timers': noSystemTimeWithoutFakeTimersRule,
   'no-throw-statement': noThrowStatementRule,
   'require-observability-emission': requireObservabilityEmissionRule,
 } satisfies NonNullable<TSESLint.FlatConfig.Plugin['rules']>;

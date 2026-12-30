@@ -133,7 +133,7 @@ doctrine intake:
 
 When adding tests to existing green code would make them audit-shaped, check
 whether the untestability is itself the defect: a test that is merely
-audit-shaped is rewritten, or deleted where no behaviour loses its only proof
+audit-shaped is rewritten or goes, as `testing-strategy` §Which Tests Exist, and Which Go decides
 (`tdd-as-design` §Describe vs. Audit),
 while a seam testable only through prohibited mechanisms, or a test that seems
 to need real IO, IS the defect. In both of those shapes the product code lacks
@@ -267,10 +267,15 @@ environment-coupled assertion gets its **assertion fixed to prove visible
 behaviour** (e.g. strip ANSI and assert the visible text — a colour-support
 split once made the same source green in a no-colour run and red in a colour
 one); a genuinely bad test (proves types, mirrors implementation, tests the
-mock) gets **deleted**. Never skip, retry-wrap, or loosen a flake — the
+mock) goes where the testing strategy says so. Never skip, retry-wrap, or loosen a flake — the
 wrapper silences the signal without curing the coupling; the only
-dispositions are fix-the-assertion or delete (see
-[`testing-strategy`](../../.agent/directives/testing-strategy.md) §Rules).
+dispositions are mend-the-product, fix-the-assertion, or what
+[`testing-strategy`](../../.agent/directives/testing-strategy.md) §Which Tests Exist, and Which Go
+decides.
+
+**Can the product itself give both results,** as in a race? Then the test
+did its work. Mend the product, and keep the test. Then make the test bring the race
+about every time, in an order that the test sets.
 
 ## Acceptance Value-Proxies
 

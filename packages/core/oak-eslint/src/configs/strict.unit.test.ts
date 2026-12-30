@@ -379,15 +379,17 @@ describe('@oaknational/eslint-plugin-standards strict config: no-env-files-in-te
   });
 });
 
-describe('@oaknational/eslint-plugin-standards strict config: no-fake-clock-in-tests', () => {
-  const code = 'vi.useFakeTimers();';
-
-  it('refuses, as an error, the fake clock in a test', () => {
-    const { messages } = lintFixture(strict, code, 'packages/x/src/loader.unit.test.ts');
+describe('@oaknational/eslint-plugin-standards strict config: no-system-time-without-fake-timers', () => {
+  it('refuses, as an error, a test that sets the time and never uses fake timers', () => {
+    const { messages } = lintFixture(
+      strict,
+      'vi.setSystemTime(0);',
+      'packages/x/src/loader.unit.test.ts',
+    );
 
     expect(
       messages
-        .filter((message) => message.ruleId === '@oaknational/no-fake-clock-in-tests')
+        .filter((message) => message.ruleId === '@oaknational/no-system-time-without-fake-timers')
         .map((message) => message.severity),
     ).toStrictEqual([2]);
   });

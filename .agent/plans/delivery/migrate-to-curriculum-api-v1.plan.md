@@ -14,7 +14,7 @@ impact_areas:
   - served-surface
 tickets: []
 depends_on: []
-last_updated: 2026-11-20
+last_updated: 2026-12-29
 ---
 
 # Migrate to the Oak Curriculum API v1
@@ -45,23 +45,39 @@ Read from `https://open-api.thenational.academy` and the cached schema; re-read 
   0.7.0, refreshed on 2026-08-03. Against v0 at 0.11.2 it differs in 221 places: 62 removals
   (the named response schemas under `components/schemas` are gone, and `/changelog` and
   `/changelog/latest` are no longer listed), 104 additions, 53 changed values and two wording changes.
-- The v0 address is written in four source files: `codegen.ts` in `oak-sdk-codegen` (the schema
+- Read again on 2026-12-29, from the two published `swagger.json` files: v1 is at 1.4.1 and v0 is
+  still at 0.11.2. They list the same 32 paths, and no longer the same schemas. The cache is still
+  at 0.7.0. Between the cache and v1 the kinds of difference are:
+  - **In v1 and not in v0:** `lessonGuide` among the asset types; `equipment` as a required field
+    of the lesson summary; a `detailed` parameter and a second, detailed form of the answer on the
+    two check-restricted operations; and a pattern on the `unit` parameter of two operations.
+  - **In v1 and v0 alike:** `/changelog` and `/changelog/latest` are gone, and so are 30 named
+    schemas, whose content now stands in each operation; `limit` and `offset` are new on the
+    key-stage and subject lists of units and of assets; the asset download declares a 302 in place
+    of a 200; nullable fields and the quizzes' ordering answers are written in another form; and
+    all 32 `operationId` values have lost their hyphen (`getLessons-getLesson` is now
+    `getLessonsGetLesson`).
+  - **Text:** 8 of the 32 operations that both hold have another description, many parameters and some
+    fields do too, and examples differ.
+- The v0 address is written in six source files: `codegen.ts` in `oak-sdk-codegen` (the schema
   address), `config/index.ts` in `oak-curriculum-sdk` (base and schema addresses, under a key
-  named `v0`), `core-endpoints.ts` in the MCP app (the default for `OAK_API_BASE_URL`) and
-  `api-helpers.ts` in the search CLI's evaluation code. Tests, READMEs and UAT reports name it
-  too.
+  named `v0`), `core-endpoints.ts` in the MCP app (the default for `OAK_API_BASE_URL`),
+  `api-helpers.ts` in the search CLI's evaluation code,
+  `apps/oak-search-cli/scripts/probe-lesson-availability.ts` (its default base address) and
+  `agent-tools/src/ci/ci-schema-drift-check.ts` (the schema address). Tests, READMEs, UAT reports
+  and the MCP app's `.env.example` name it too.
 
 So the change has two parts of unequal risk. Almost all the risk is in the schema differences,
-which this repository owes on either major. The address change is small because v1 equals
-current v0.
+which this repository owes on either major. On 2026-12-29 v1 no longer equals v0, so the address
+change also brings in the differences listed above as in v1 and not in v0.
 
 ## Mechanism
 
 One pull request, straight to v1 (the owner, 2026-11-20: "Go straight to v1"). Its commits keep
 the two parts apart so each can be read alone.
 
-1. **Move to v1.** Change the four source addresses and the SDK's configuration key, and true the
-   tests and documents that name v0.
+1. **Move to v1.** Change the v0 address in the six source files named above and the SDK's
+   configuration key, and true the tests and documents that name v0.
 2. **Refresh the cache to the published v1 schema.** Follow the `update-upstream-api-spec` skill
    and its runbooks: characterise the drift first-hand, refresh, regenerate, treat each failing
    correction-layer test as a signal about that correction's life, re-attest the MCP content
