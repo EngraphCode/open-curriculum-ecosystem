@@ -19,6 +19,11 @@ WHERE {
   UNION { ?subject plan:hasCriterion/plan:text ?text . BIND(plan:text AS ?part) }
   UNION { ?subject plan:hasCriterion/plan:hasProof/plan:shows ?text . BIND(plan:shows AS ?part) }
   ?part rdfs:label ?name .
+  BIND(REPLACE(STR(?text), "^[^\\p{L}\\p{N}]*our own reading[^\\p{L}\\p{N}]*", "", "i") AS ?said)
+  # A field of the front matter is as it was typed, where the program gives a text of the page that shows nothing as empty.
+  BIND(IF(?part IN (plan:text, plan:shows), REPLACE(?said, "&#?\\w+;", " "), ?said) AS ?answer)
+  BIND(REGEX(STR(?text), "\\p{L}") && !REGEX(?answer, "\\p{L}") AS ?isEmpty)
+  BIND(LCASE(REPLACE(?answer, "[^\\p{L}\\p{N}]+", "")) AS ?plain)
   {
     SELECT (CONCAT("^((", REPLACE(GROUP_CONCAT(?letters), " ", "|"), ")(-|$))+$") AS ?pattern)
     WHERE {
@@ -30,49 +35,66 @@ WHERE {
       # Between two letters of one word a sign may stand, as in `T.B.A.`.
       BIND(REPLACE(LCASE(REPLACE(?listed, "[^\\p{L}]+", "")), "(.)", "-?$1") AS ?letters)
     }
-  } UNION {
-    ?shape sh:message ?form .
-    ?asked rdfs:domain plan:Gain ; rdfs:label ?label .
-    BIND(CONCAT("^.*`- \\*\\*", STR(?label), ":\\*\\* (\\p{L}[^`]*)`.*$") AS ?entry)
-    BIND(REPLACE(?form, ?entry, "$1") AS ?words)
-  } UNION {
-    ?shape sh:message ?form .
-    BIND(REPLACE(?form, "^.*`- \\*\\*(\\p{L}[^*:]*)\\*\\*`.*$", "$1") AS ?words)
-  } UNION {
-    ?shape sh:message ?form .
-    BIND(REPLACE(?form, "^Under `## [^`]+`, write ([^.]+)\\..*$", "$1") AS ?words)
-  } UNION {
-    ?shape sh:message ?form .
-    BIND(REPLACE(?form, "^Under `## [^`]+`, (write [^.]+)\\..*$", "$1") AS ?words)
-  } UNION {
-    ?shape sh:message ?form .
-    BIND(REPLACE(?form, "^Under `## [^`]+`, write [^.]+\\. Say ([^.]+)\\..*$", "$1") AS ?words)
-  } UNION {
-    ?shape sh:message ?form .
-    BIND(REPLACE(?form, "^Under `## [^`]+`, write [^.]+\\. (Say [^.]+)\\..*$", "$1") AS ?words)
-  } UNION {
-    ?shape sh:message ?form .
-    BIND(REPLACE(?form, "^Under `## [^`]+`, write (.+)$", "$1") AS ?words)
-  } UNION {
-    ?shape sh:message ?form .
-    BIND(REPLACE(?form, "^Under `## [^`]+`, (write .+)$", "$1") AS ?words)
-  } UNION {
-    ?part skos:definition ?words .
-  } UNION {
-    ?part skos:definition ?whole .
-    BIND(STRBEFORE(STR(?whole), ".") AS ?words)
-  } UNION {
-    ?part skos:definition ?whole .
-    BIND(REPLACE(STR(?whole), " Where nobody told you .*$", "") AS ?words)
   }
-  BIND(REPLACE(STR(?text), "^[^\\p{L}\\p{N}]*our own reading[^\\p{L}\\p{N}]*", "", "i") AS ?said)
-  # A field of the front matter is as it was typed, where the program gives a text of the page that shows nothing as empty.
-  BIND(IF(?part IN (plan:text, plan:shows), REPLACE(?said, "&#?\\w+;", " "), ?said) AS ?answer)
-  BIND(REGEX(STR(?text), "\\p{L}") && !REGEX(?answer, "\\p{L}") AS ?isEmpty)
-  BIND(?isEmpty || IF(BOUND(?pattern),
-    REGEX(LCASE(REPLACE(?answer, "[^\\p{L}\\p{N}]+", "-")), ?pattern),
-    LCASE(REPLACE(?answer, "[^\\p{L}\\p{N}]+", "")) = LCASE(REPLACE(STR(?words), "[^\\p{L}\\p{N}]+", ""))) AS ?same)
-  FILTER(?same)
+  # The words of the form are made plain once, whatever the number of texts, and then joined with them.
+  # A form that gives no words must be dropped here: with `?plain` unbound it would join with every text.
+  OPTIONAL {
+    SELECT DISTINCT ?plain (true AS ?isMessageWords)
+    WHERE {
+      {
+        ?shape sh:message ?form .
+        ?asked rdfs:domain plan:Gain ; rdfs:label ?label .
+        BIND(CONCAT("^.*`- \\*\\*", STR(?label), ":\\*\\* (\\p{L}[^`]*)`.*$") AS ?entry)
+        BIND(REPLACE(?form, ?entry, "$1") AS ?words)
+      } UNION {
+        ?shape sh:message ?form .
+        BIND(REPLACE(?form, "^.*`- \\*\\*(\\p{L}[^*:]*)\\*\\*`.*$", "$1") AS ?words)
+      } UNION {
+        ?shape sh:message ?form .
+        BIND(REPLACE(?form, "^Under `## [^`]+`, write ([^.]+)\\..*$", "$1") AS ?words)
+      } UNION {
+        ?shape sh:message ?form .
+        BIND(REPLACE(?form, "^Under `## [^`]+`, (write [^.]+)\\..*$", "$1") AS ?words)
+      } UNION {
+        ?shape sh:message ?form .
+        BIND(REPLACE(?form, "^Under `## [^`]+`, write [^.]+\\. Say ([^.]+)\\..*$", "$1") AS ?words)
+      } UNION {
+        ?shape sh:message ?form .
+        BIND(REPLACE(?form, "^Under `## [^`]+`, write [^.]+\\. (Say [^.]+)\\..*$", "$1") AS ?words)
+      } UNION {
+        ?shape sh:message ?form .
+        BIND(REPLACE(?form, "^Under `## [^`]+`, write (.+)$", "$1") AS ?words)
+      } UNION {
+        ?shape sh:message ?form .
+        BIND(REPLACE(?form, "^Under `## [^`]+`, (write .+)$", "$1") AS ?words)
+      }
+      BIND(LCASE(REPLACE(STR(?words), "[^\\p{L}\\p{N}]+", "")) AS ?plain)
+      FILTER(BOUND(?plain))
+    }
+  }
+  # A definition is held only against a text of its own part.
+  OPTIONAL {
+    SELECT DISTINCT ?part ?plain (true AS ?isDefinition)
+    WHERE {
+      {
+        ?part skos:definition ?words .
+      } UNION {
+        ?part skos:definition ?whole .
+        BIND(STRBEFORE(STR(?whole), ".") AS ?words)
+      } UNION {
+        ?part skos:definition ?whole .
+        BIND(REPLACE(STR(?whole), " Where nobody told you .*$", "") AS ?words)
+      }
+      BIND(LCASE(REPLACE(STR(?words), "[^\\p{L}\\p{N}]+", "")) AS ?plain)
+      FILTER(BOUND(?plain))
+    }
+  }
+  FILTER(
+    ?isEmpty
+    || REGEX(LCASE(REPLACE(?answer, "[^\\p{L}\\p{N}]+", "-")), ?pattern)
+    || BOUND(?isMessageWords)
+    || BOUND(?isDefinition)
+  )
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("`", ?name, "` says \"", ?text, "\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing.", IF(?part IN (plan:why, plan:impact), " Where nobody wrote it down, work it out from the plan and, where it has them, its commits, and begin with `Our own reading:`.", IF(?part = plan:notYet, " Say what makes you expect that it will happen.", ""))) AS ?message)
 }
