@@ -140,7 +140,7 @@ Every role is written with the fields below, in this order, so that roles compar
   work itself and never from an account of it.
 - **Hands back**: one report to the Lead, as its last message: aligned, drifting or off course, which
   goal each piece of work serves, and what it did not look at. Then it ends.
-- **Handoff**: none: the agreed goals are all that the next one needs.
+- **Handoff**: none: the next one reads the agreed goals, the owner's newest words and the last report.
 - **Tier**: `frontier`; its definition names `opus` (the owner, 2026-12-30).
 
 ### Lead Coordinator

@@ -25,7 +25,7 @@ export const ALIGNMENT_CHECK_HELP_TEXT = [
   'commit or edit in a worktree, and no start of an agent.',
   '',
   'count: count now what stands still (unpushed branches, pushed branches with no open pull',
-  'request, idle worktrees and open pull requests), print it and end. It starts no agent, and',
+  'request, idle worktrees and open pull requests), print it, and end. It starts no agent, and',
   'changes nothing that the check remembers.',
   '',
   'goal set: set the one goal that this session works towards. <file> is the whole path of the',

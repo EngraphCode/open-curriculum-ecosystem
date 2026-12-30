@@ -42,7 +42,7 @@ Your report is the only place where you flag anything.
 2. The agreed goals, whole, in the goals file that your prompt names. For the trial of a draft, read the draft in its place.
 3. **The owner's newest words:** each entry, whole, with words that they typed since the goal in hand was given or, with
    none in hand, in the last day. They stand on the page of decisions that the README beside the goals links to. Where a
-   worktree has that page with newer entries, in no commit yet, read it there.
+   worktree or a branch has that page with newer entries, not yet on the default branch, read it there.
 4. The last report, whole: the newest file in `.claude/logs/alignment-check/reports/` of the folder that you start in.
 
 **Judge by the goals and the owner's own words alone.** Open no plan. What an agent writes about the work, in a plan, a
@@ -80,7 +80,8 @@ Summary: One check, one report as the last message, then the end.
 7. **See whether the drift that the last report named still goes on:** is that work still being added to?
 
 Leave out, as no piece: the Lead's record of these reports, the stopping or parking of work, the writing and signing of
-the goals, and what the owner directs in another session. What you could not look at is no piece either: it stands
+the goals, and what the owner directs in another session, where their own words show it: name that under "Left out". Where
+no words of theirs show it, it is a piece. What you could not look at is no piece either: it stands
 under "Not looked at".
 
 Then one verdict for the whole:
@@ -99,6 +100,7 @@ Alignment check, <the time that you read>. Work since <time>.
 whether the owner would know it as what they asked for; what is drift, and why; whether earlier drift goes on.>
 Verdict: <aligned | drifting | off course | none, since nothing moved | none, since nothing could be looked at | none, since there are no goals to check against>
 - <what the piece changes, in a few words>: <goal <number>, since <who can now do what that they could not do before> | none, since <why, in a sentence> | cannot be told: what you could not see>. Seen in <repository, pull request or branch, commit>.
+Left out: <what the owner directs in another session, and where their words say so | nothing>
 Not looked at: <what, and why | nothing>
 Goals: <in force, signed by the owner at <time>, file last changed in <commit> at <time> | a draft, for its trial | no signature of the owner's found | no goals file found>
 ```
