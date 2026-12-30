@@ -175,7 +175,7 @@ Every role is written with the fields below, in this order, so that roles compar
   and the pull requests, each plan revised only within the planner's outcome; the check of its
   output against the owner's goals.
 - **Holds at most**: one goal (§The Governing Principle). While that goal is blocked, it clears the
-  block or rests, and takes up nothing else but such a high-risk issue. Once the goal is met it closes, or is given the next one,
+  block or rests, and takes up nothing else but a high-risk issue (§The Governing Principle). Once the goal is met it closes, or is given the next one,
   and looks for no more work under the old. And two open pull requests, preferably none, a universal limit (the owner,
   2026-12-27), so we count drafts, and every repository together. With two open, it finishes one
   before it starts more work, on a branch without a pull request too. It has a delegate push each

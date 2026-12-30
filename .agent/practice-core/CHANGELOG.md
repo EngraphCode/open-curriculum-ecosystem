@@ -18,7 +18,7 @@ Practice Core package.
 
 - **The change.** The Lead and the owner write, sign and change the goals by the skill `agree-goals`, with two
   signatures. The owner's own edit of the file is a signature. The Goal Alignment Reporter is started afresh by a
-  hook in the Lead's session, makes one check, reports and ends. What the entry below on three signatures says of
+  hook in the Lead's session, or its watch, makes one check, reports and ends. What the entry below on three signatures says of
   the Reporter's signature, and what older entries say of its session and its proposal, no longer holds.
 - **Why.** The owner asked for the split: it keeps the role narrow, and its start does not hang on the Lead's
   memory.

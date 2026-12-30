@@ -214,8 +214,7 @@ How you carry out three of them, and a leave that you alone have:
   - **At any verdict but "aligned",** open the agreed goals and each piece that serves none or
     cannot be told, and do what fits before that turn ends: pause or stop work that serves no goal, with a page to
     resume from; or, where the owner's later words order that work, put both to them, quoted. Routine upkeep, and work
-    between goals whose note, naming the two goals, you wrote before it started, or that the owner asked for in their
-    own words, are not such work: they go on. If a fact in the report is wrong, write on your record what shows it, and
+    between goals whose note, naming the two goals, you wrote before it started, are not such work: they go on. If a fact in the report is wrong, write on your record what shows it, and
     act on the rest.
   - **Do not answer it:** the act is the answer. It gives no advice, since what to do is yours to decide. Write such
     a report and what you did on your record, and push it before the next check is due.
