@@ -1,7 +1,16 @@
 # Set Up Worktree Lane: leaving a worktree
 
-Read this before you remove a worktree or delete a branch, here or on the remote, and when you take stock of either. Part of [the
-`set-up-worktree-lane` skill](../SKILL-CANONICAL.md).
+Read this before you remove a worktree or scratch files or delete a branch, here or on the remote, and when you take stock of them.
+Part of [the `set-up-worktree-lane` skill](../SKILL-CANONICAL.md).
+
+**A job is not done while its worktree, its branches or its scratch files are still there.** The human engineer, 30 December 2026:
+"worktrees must be deleted when their work is merged or deliberately abandoned. The same for branches, local and remote.  Scratch
+files must be deleted when they are no longer needed. This isn't something you need permission for, it's something I require that
+happens". So whoever merges or abandons the work clears up in the same step, and asks nobody. Work is abandoned only when somebody with
+the standing has said so in a place that can be cited, and no branch goes before what the human engineer asked for on it is on the
+default branch. The proofs on this page say when a thing may go. They are no reason to leave it. A thing that fails one is named in the
+hand-back, with the proof that it lacks. The Lead Coordinator or, where none runs, whoever started the job then has what is missing
+landed, or asks the human engineer.
 
 A pushed branch is no safe place for work. Work is safe once it is pushed and in a pull request, and complete once it is merged. So
 work in a worktree or a branch is made safe in that way or, where it is of no use, deleted by the proofs on this page. Only the
@@ -11,8 +20,9 @@ work and needs no pull request.
 **What is left to do stands in a tracked record before the lane closes,** the plan or the thread's record, and the closing message
 points there: a pointer that only the lane or a message held is lost with it.
 
-**Take stock at a close, and at the start of a drain.** List the worktrees and the branches, and report those that are idle, merged
-or named by no record. That a record names one makes it known, and not safe.
+**Take stock at a close, at the start of a drain and, as the Lead Coordinator, about every three hours of active work.** List the
+worktrees, the branches and the scratch folders. What is proven goes there and then, by a delegate where the role does not remove by its
+own hand. Report those that are idle or named by no record. That a record names one makes it known, and not safe.
 
 ## What is proven goes
 
@@ -28,7 +38,7 @@ Remove your own worktrees and local branches without asking, and do remove them,
 - Look for the rest by five-word windows, in that file and the wider tree, since a text may have been wrapped anew.
 - Read each line still missing against the decision that replaced it.
 - What is worth keeping and not there is landed first. What is not worth keeping goes only at the human engineer's word or, for a
-  remote branch, once it is explicitly abandoned.
+  branch, local or remote, once it is explicitly abandoned.
 
 **Name the ignored files, each time, in the same command as the removal,** with `git status --porcelain --ignored`: the removal
 deletes them and ends well. Say what becomes of each:
@@ -42,8 +52,11 @@ deletes them and ends well. Say what becomes of each:
 **Then** `git worktree remove <path>`, never with `--force`; `git worktree prune` for entries whose folder is gone; and the plain
 deletion of the local branch.
 
-**Never touch** what fails a proof, a lane that is active, or another agent's worktree, though it lies idle and its content is on the
-default branch. Whatever is outside these proofs goes only at the human engineer's word.
+**Where the session that made a worktree or a branch has ended,** it goes by the same proofs, and the Lead Coordinator sees to it. Where
+none runs, whoever takes stock does. Look first in the live sessions, the claims and the records for a holder: a paused piece has one.
+An ignored file there that you cannot show to be held elsewhere, or made again by a command, keeps the worktree.
+
+**Never touch** what fails a proof, a lane that is active, or what another live session holds. Whatever is outside these proofs and the cases on this page goes only at the human engineer's word.
 
 **Where he has decided not to merge something,** its worktree goes too, once its status is empty and its ignored files are named.
 Its branches stay until they may be deleted.
@@ -55,7 +68,7 @@ write the proof down first, and leave its deletion, here and on the remote, to a
 
 ## A dirty worktree, path by path
 
-A worktree of your own with changed files may go as well, once every path that its status lists is proven: the same on the freshly
+A worktree of your own, or of a session that has ended, with changed files may go as well, once every path that its status lists is proven: the same on the freshly
 fetched default branch, landed there and since revised, or kept in a tracked home. Show the proof for each path in a table. One path
 without proof keeps the whole worktree out: the one that nobody proved may be the only copy.
 
@@ -67,14 +80,14 @@ nothing is improvised. Then take both proofs above afresh, with the ignored file
 
 ## A remote branch goes in two cases
 
-Delete a remote branch only when its content is in the default branch already, or when somebody with the standing to abandon it has
+In each of the two it goes, and is not left lying. Delete a remote branch only when its content is in the default branch already, or when somebody with the standing to abandon it has
 said so in a place that can be cited. The human engineer, 22 December 2026: "Bots should be able to delete remote branches, but
 should only do so in two circumstances, their content is already in the default branch, or they are explicitly abandoned". Your own
 view that it is of no use is neither: then you leave it, and report it.
 
 - **First assess each one yourself,** at its freshly fetched tip and with the records of an earlier assessment: merged, wanted or
   not wanted. That it exists is no reason to merge it, and none to keep it. A wanted one gets its pull request before any new work.
-  Another agent's goes to its owner, with your assessment.
+  Another agent's goes to its owner or, if their session has ended, to the Lead Coordinator, with your assessment.
 - **Its tip is an ancestor of the default branch:** `pnpm agent-tools merge-bot retire --branch <name>`.
 - **Otherwise,** with a recorded comparison that proves the content, or with the citation: one delete through the API as the bot, for
   that branch alone, its tip recorded first and read again just before. A tip that has moved stops it. Read back that it is gone.
@@ -83,3 +96,24 @@ view that it is of no use is neither: then you leave it, and report it.
 - **To keep a history without landing it,** push an annotated tag that says why:
   `git tag -a preserve/<name> <tip> -m "<why it is kept>"`. The branch still goes only in one of the two cases.
 - **Never by a push.** A person may delete by a push, under their own sign-in.
+
+## Scratch files
+
+**What a job wrote into a scratch folder goes before the job ends:** copies of repositories, installed packages, build output, logs and
+drafts. Only the job that made them knows what they are, and nobody can tell later.
+
+1. **Keep first what somebody will need:** a finding goes into its record, a script that may be useful again into the repository's
+   scratchpad, and evidence that a record cites onto a branch.
+2. **Look into each copy of a repository** for commits, stashes and changed files that no other place holds. What is worth keeping
+   is landed. Commits and changes made only to try something, such as a planted fault, may go. Any other that is not landed keeps the copy.
+   Of a linked worktree, use `git worktree remove`.
+3. **See that nothing uses it:** no open file, no program that works in it, no running agent whose brief names it, and no hand-back that
+   points to it and has not been acted on. Such files go to whoever started the job, who removes them.
+4. **Remove exactly those paths,** each named in full, inside your own scratch folder or that of a session that has ended, plainly and never by force. Never remove by a
+   pattern, through a link, or a folder that holds every session's folders. What a guard or the settings refuse stays refused: name it
+   in the hand-back.
+
+The Lead Coordinator sees to the scratch files of a session that has ended, by these four steps. Where none runs, whoever takes stock
+does.
+
+A linked worktree is better than a copy: it costs less, and one command takes it away.
