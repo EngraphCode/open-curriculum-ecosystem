@@ -135,15 +135,13 @@ Thorough grounding is for high-risk, architectural, cross-workspace, or planning
 Before the first non-planning edit, leave an observable work-shape
 artefact:
 
-- trivial work uses the landing target or explicit no-landing reason;
-- bounded non-trivial work records a simple plan in chat or the touched
-  thread record, naming goal, scope, validation, and lifecycle touch
-  points;
-- anything larger than one job, or that needs a new yes, uses the `plan` skill, which
-  says where the plan goes and when work may start.
+- a change that is quicker to make than its plan is to write, and that also has a low
+  impact, uses the landing target or explicit no-landing reason: both halves hold, or
+  there is a plan;
+- all other work, small or agreed work too, uses the `plan` skill, which says where the
+  plan goes and when work may start.
 
-Do not force a repo plan file for every small edit. The requirement is
-that the work shape and validation path are visible before mutation.
+Harm to people that is happening now is ended first, before any plan.
 
 ## Practice Box
 

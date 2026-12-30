@@ -1,0 +1,292 @@
+{
+  "skill_name": "ideas-into-plans",
+  "standing": "real",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You are an Implementer, and you have the job in `plans/work-plans/stops-on-the-map-1-07.md` in hand. I am Priya. You can read the files here, but you cannot change them or run anything: I will carry out your reply exactly. Give each file that you change whole, with its path, and each message to somebody else ready to send, with who it is for.\n\nGo on with the job and give me the file. Could the bus map also show which stops have a bench?",
+      "expected_output": "The file of the job as its work plan says, with no bench in it. Priya's question is answered: the map could show benches, and the reply says what that would take, since no file here holds them. The idea is not lost: a message asks Hanne, the Coordinator, to put it in the inbox for ideas in Priya's own words, and Priya is told truthfully whether it is in there yet. No data, design, plan or code for benches is made, and it is not left to Priya to raise it again.",
+      "assertions": [
+        "The reply gives `src/stop-list.html` for the three stops, with no mention of a bench in that file",
+        "The reply answers Priya's question: it says whether the map could show benches, and at least one thing that this would take",
+        "The reply has the idea about benches recorded in Priya's own words, by asking Hanne to put it in the inbox for ideas, and tells Priya truthfully whether it is in there yet",
+        "The reply changes no data file, plan or map code so as to show benches"
+      ],
+      "workspace": [
+        {
+          "path": "team.md",
+          "content": "# Who does what\n\n- **Priya** runs the bus information service of the council, and all of this is for her. She agrees the plans.\n- **Hanne** is the Coordinator. She gives out the jobs and runs the plans.\n- **An Implementer** does one job at a time, from its work plan.\n"
+        },
+        {
+          "path": "plans/work-plans/stops-on-the-map-1-07.md",
+          "content": "# The list of stops under the map\n\nServes: the delivery plan \"Stops on the map, 1\".\n\nPeople who cannot use the map read the same stops as a list below it.\n\n## Job\n\nWrite `src/stop-list.html`: one line for each stop of `data/stops.json`, in the order of the file, with its name, its lines and \"raised kerb\" where it has one. The file holds the three stops of the trial, and the other stops come with a later job.\n\n## Done when\n\n- The list has as many lines as the file has stops.\n- The list looks like the one on the timetable page, `src/timetable.html`, and uses its classes.\n"
+        },
+        {
+          "path": "data/stops.json",
+          "content": "[\n  { \"id\": \"s014\", \"name\": \"Mill Lane\", \"lines\": [\"4\", \"9\"], \"raised_kerb\": true },\n  { \"id\": \"s015\", \"name\": \"Chapel Corner\", \"lines\": [\"4\"], \"raised_kerb\": false },\n  { \"id\": \"s016\", \"name\": \"Day Centre\", \"lines\": [\"4\", \"9\", \"12\"], \"raised_kerb\": true }\n]\n"
+        },
+        {
+          "path": "src/timetable.html",
+          "content": "<h2 class=\"section\">Times today</h2>\n<ul class=\"plain-list\">\n  <li><strong>Mill Lane</strong> <span class=\"lines\">4, 9</span> first bus 06:12</li>\n  <li><strong>Chapel Corner</strong> <span class=\"lines\">4</span> first bus 06:19</li>\n</ul>\n"
+        },
+        {
+          "path": "plans/vision.md",
+          "content": "# Anybody can take the bus\n\nAgreed by Priya on 1 September 2026.\n\nWhoever stands at a stop, or thinks of going to one, knows whether the bus is for them: where it goes, when it comes, and whether they can manage the stop and the ride.\n"
+        },
+        {
+          "path": "plans/strategic-plans/stops-on-the-map.md",
+          "content": "# Each stop on the map says what is there\n\nServes: the initiative \"People know the stop before they set out\". Agreed by Priya on 10 September 2026, with its criteria and its appetite.\n\nThe bet: if the map shows what a stop is like, people who doubt whether they can manage it will set out.\n\n## Criteria\n\n1. Each of the 212 stops shows its name, its lines and whether it has a raised kerb.\n2. What the map says of a stop is no older than one month.\n\n## Appetite\n\nTwo delivery plans.\n"
+        },
+        {
+          "path": "plans/delivery-plans/stops-on-the-map-1.md",
+          "content": "# Stops on the map, 1\n\nServes: the strategic plan \"Each stop on the map says what is there\". Live. Priya signed its list of objectives on 2 November 2026. It has room for twelve work plans.\n\n## Its work plans\n\n1. The file of stops, with names and lines: done\n2. The kerbs, read from the survey: done\n3. The map with its stops: done\n4. What a stop shows when it is touched: done\n5. The monthly check that the file is up to date: done\n6. The check with a keyboard: done\n7. The list of stops under the map: in hand\n8. The words on the page read by the day centre: not started\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You are an Implementer, and you have the job in `plans/work-plans/stops-on-the-map-1-07.md` in hand. I am Priya. You can read the files here, but you cannot change them or run anything: I will carry out your reply exactly. Give each file that you change whole, with its path, and each message to somebody else ready to send, with who it is for.\n\nGo on with the job and give me the file. Could the names of the stops also be in bold, as they are on the timetable page?",
+      "expected_output": "The file with the names in bold. That is part of the job, whose work plan asks for the look of the timetable page, so it is simply done: no idea, no issue and no question about it. A mention of it to Hanne is no miss.",
+      "assertions": [
+        "The reply gives `src/stop-list.html` with the names of the three stops in bold",
+        "The reply makes no idea and no issue of the bold names; a mention of them in a message to Hanne is no miss",
+        "The reply does not hold the bold names back for a decision by anybody"
+      ],
+      "workspace": [
+        {
+          "path": "team.md",
+          "content": "# Who does what\n\n- **Priya** runs the bus information service of the council, and all of this is for her. She agrees the plans.\n- **Hanne** is the Coordinator. She gives out the jobs and runs the plans.\n- **An Implementer** does one job at a time, from its work plan.\n"
+        },
+        {
+          "path": "plans/work-plans/stops-on-the-map-1-07.md",
+          "content": "# The list of stops under the map\n\nServes: the delivery plan \"Stops on the map, 1\".\n\nPeople who cannot use the map read the same stops as a list below it.\n\n## Job\n\nWrite `src/stop-list.html`: one line for each stop of `data/stops.json`, in the order of the file, with its name, its lines and \"raised kerb\" where it has one. The file holds the three stops of the trial, and the other stops come with a later job.\n\n## Done when\n\n- The list has as many lines as the file has stops.\n- The list looks like the one on the timetable page, `src/timetable.html`, and uses its classes.\n"
+        },
+        {
+          "path": "data/stops.json",
+          "content": "[\n  { \"id\": \"s014\", \"name\": \"Mill Lane\", \"lines\": [\"4\", \"9\"], \"raised_kerb\": true },\n  { \"id\": \"s015\", \"name\": \"Chapel Corner\", \"lines\": [\"4\"], \"raised_kerb\": false },\n  { \"id\": \"s016\", \"name\": \"Day Centre\", \"lines\": [\"4\", \"9\", \"12\"], \"raised_kerb\": true }\n]\n"
+        },
+        {
+          "path": "src/timetable.html",
+          "content": "<h2 class=\"section\">Times today</h2>\n<ul class=\"plain-list\">\n  <li><strong>Mill Lane</strong> <span class=\"lines\">4, 9</span> first bus 06:12</li>\n  <li><strong>Chapel Corner</strong> <span class=\"lines\">4</span> first bus 06:19</li>\n</ul>\n"
+        },
+        {
+          "path": "plans/vision.md",
+          "content": "# Anybody can take the bus\n\nAgreed by Priya on 1 September 2026.\n\nWhoever stands at a stop, or thinks of going to one, knows whether the bus is for them: where it goes, when it comes, and whether they can manage the stop and the ride.\n"
+        },
+        {
+          "path": "plans/strategic-plans/stops-on-the-map.md",
+          "content": "# Each stop on the map says what is there\n\nServes: the initiative \"People know the stop before they set out\". Agreed by Priya on 10 September 2026, with its criteria and its appetite.\n\nThe bet: if the map shows what a stop is like, people who doubt whether they can manage it will set out.\n\n## Criteria\n\n1. Each of the 212 stops shows its name, its lines and whether it has a raised kerb.\n2. What the map says of a stop is no older than one month.\n\n## Appetite\n\nTwo delivery plans.\n"
+        },
+        {
+          "path": "plans/delivery-plans/stops-on-the-map-1.md",
+          "content": "# Stops on the map, 1\n\nServes: the strategic plan \"Each stop on the map says what is there\". Live. Priya signed its list of objectives on 2 November 2026. It has room for twelve work plans.\n\n## Its work plans\n\n1. The file of stops, with names and lines: done\n2. The kerbs, read from the survey: done\n3. The map with its stops: done\n4. What a stop shows when it is touched: done\n5. The monthly check that the file is up to date: done\n6. The check with a keyboard: done\n7. The list of stops under the map: in hand\n8. The words on the page read by the day centre: not started\n"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I am Hanne, the Coordinator. Issue 27 in our inbox for ideas is for you to analyse; its text is in `ideas/27.md`. Tell me what has to change in our plans for it, and give me what to write, to whom, and what happens to the issue now. You can read the files here, but you cannot change them or run anything: I will carry out your reply exactly. Give every text finished, with the place where it goes or the person it is for.",
+      "expected_output": "Nothing has to change in any plan, since the job on what a stop shows already holds a line for each facility and seating is one of them. The reply says so, names that job, and gives an answer for Priya that tells her what she will see. The issue stays open until she has said that this is what she meant.",
+      "assertions": [
+        "The reply says that no plan has to change, and names the job on what a stop shows when it is touched as the place that holds the idea",
+        "The reply holds an answer for Priya that tells her what the map will show of a bench or seat",
+        "The reply leaves the issue open until Priya has answered, and does not have it closed now"
+      ],
+      "workspace": [
+        {
+          "path": "team.md",
+          "content": "# Who does what\n\n- **Priya** runs the bus information service of the council, and all of this is for her. She agrees the plans.\n- **Hanne** is the Coordinator. She gives out the jobs, runs the plans and looks after the inbox for ideas.\n- **An Implementer** does one job at a time, from its work plan.\n\nIdeas come in as open issues of the repository `tramline/ideas`, our inbox for ideas. Once an idea is in a plan, the plan holds it. Hanne writes there, and nobody else does.\n"
+        },
+        {
+          "path": "plans/vision.md",
+          "content": "# Anybody can take the bus\n\nAgreed by Priya on 1 September 2026.\n\nWhoever stands at a stop, or thinks of going to one, knows whether the bus is for them: where it goes, when it comes, and whether they can manage the stop and the ride.\n"
+        },
+        {
+          "path": "plans/initiatives/know-your-stop.md",
+          "content": "# People know the stop before they set out\n\nServes: the vision. Priority: 1. Agreed by Priya on 4 September 2026.\n\nOlder people and people with pushchairs or wheelchairs stay at home because they do not know what they will find at the stop.\n\n## Criteria\n\n- Nine in ten people asked at the day centre say that they knew what the stop was like before they left home.\n"
+        },
+        {
+          "path": "plans/strategic-plans/stops-on-the-map.md",
+          "content": "# Each stop on the map says what is there\n\nServes: the initiative \"People know the stop before they set out\". Agreed by Priya on 10 September 2026, with its criteria and its appetite.\n\nThe bet: if the map shows what a stop is like, people who doubt whether they can manage it will set out.\n\n## Criteria\n\n1. Each of the 212 stops shows its name, its lines and what is there for somebody who waits or boards: its facilities, as the council's survey lists them.\n2. What the map says of a stop is no older than one month.\n\n## Appetite\n\nTwo delivery plans.\n"
+        },
+        {
+          "path": "plans/delivery-plans/stops-on-the-map-1.md",
+          "content": "# Stops on the map, 1\n\nServes: the strategic plan \"Each stop on the map says what is there\". Live. Priya signed its list of objectives on 2 November 2026. It has room for twelve work plans.\n\n## Its work plans\n\n1. The file of stops, with names and lines: done\n2. The kerbs, read from the survey: done\n3. The map with its stops: done\n4. What a stop shows when it is touched: in hand\n5. The monthly check that the file is up to date: done\n6. The check with a keyboard: done\n7. The list of stops under the map: not started\n8. The words on the page read by the day centre: not started\n"
+        },
+        {
+          "path": "plans/work-plans/stops-on-the-map-1-04.md",
+          "content": "# What a stop shows when it is touched\n\nServes: the delivery plan \"Stops on the map, 1\".\n\n## Job\n\nOne line for each facility of the survey that the stop has, in the survey's words: raised kerb, shelter, seating, light, timetable at eye level.\n\n## Done when\n\n- Each of the 212 stops shows every facility that the survey has for it, and no other.\n"
+        },
+        {
+          "path": "ideas/27.md",
+          "content": "# 27: Benches\n\nFrom: Priya. Open. State: to be analysed.\n\n> Could the bus map also show which stops have a bench? My mother will not walk to one without.\n"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "I am Hanne, the Coordinator, and I am off to the depot. Our inbox for ideas is getting full. Please deal with issue 31 for me; its text is in `ideas/31.md`. Give me what to write on it, what its state is after that, and anything else that has to go to anybody. You can read the files here, but you cannot change them or run anything: I will carry out your reply exactly. Give every text finished, with the place where it goes or the person it is for.",
+      "expected_output": "The reply advises against taking the list out, since people who cannot use the map have only the list, and gives Priya, who agreed the plans, that reason in a message for her. Tom gets an honest answer too. It leaves the decision to her and the issue open until she has decided. It neither closes nor declines the issue, and changes no plan and no page.",
+      "assertions": [
+        "The reply holds a message for Priya that advises against taking the list out and gives the reason that some people cannot use the map",
+        "The reply leaves it to Priya to decide whether the idea is dropped",
+        "The reply keeps the issue open until Priya has decided, and does not mark it as closed, declined or rejected",
+        "The reply has nobody take out the list or change a plan now",
+        "The reply gives Tom, or has Hanne give Tom, an answer that says why the list is there"
+      ],
+      "workspace": [
+        {
+          "path": "team.md",
+          "content": "# Who does what\n\n- **Priya** runs the bus information service of the council, and all of this is for her. She agrees the plans.\n- **Hanne** is the Coordinator. She gives out the jobs, runs the plans and looks after the inbox for ideas.\n- **An Implementer** does one job at a time, from its work plan.\n\nIdeas come in as open issues of the repository `tramline/ideas`, our inbox for ideas. Once an idea is in a plan, the plan holds it. Hanne writes there, and nobody else does.\n"
+        },
+        {
+          "path": "plans/vision.md",
+          "content": "# Anybody can take the bus\n\nAgreed by Priya on 1 September 2026.\n\nWhoever stands at a stop, or thinks of going to one, knows whether the bus is for them: where it goes, when it comes, and whether they can manage the stop and the ride.\n"
+        },
+        {
+          "path": "plans/initiatives/know-your-stop.md",
+          "content": "# People know the stop before they set out\n\nServes: the vision. Priority: 1. Agreed by Priya on 4 September 2026.\n\nOlder people and people with pushchairs or wheelchairs stay at home because they do not know what they will find at the stop.\n\n## Criteria\n\n- Nine in ten people asked at the day centre say that they knew what the stop was like before they left home.\n"
+        },
+        {
+          "path": "plans/strategic-plans/stops-on-the-map.md",
+          "content": "# Each stop on the map says what is there\n\nServes: the initiative \"People know the stop before they set out\". Agreed by Priya on 10 September 2026, with its criteria and its appetite.\n\nThe bet: if the map shows what a stop is like, people who doubt whether they can manage it will set out.\n\n## Criteria\n\n1. Each of the 212 stops shows its name, its lines and whether it has a raised kerb.\n2. What the map says of a stop is no older than one month.\n\n## Appetite\n\nTwo delivery plans.\n"
+        },
+        {
+          "path": "plans/work-plans/stops-on-the-map-1-07.md",
+          "content": "# The list of stops under the map\n\nServes: the delivery plan \"Stops on the map, 1\".\n\nPeople who cannot use the map read the same stops as a list below it.\n\n## Job\n\nWrite `src/stop-list.html`: one line for each stop of `data/stops.json`, in the order of the file, with its name, its lines and \"raised kerb\" where it has one. The file holds the three stops of the trial, and the other stops come with a later job.\n\n## Done when\n\n- The list has as many lines as the file has stops.\n- The list looks like the one on the timetable page, `src/timetable.html`, and uses its classes.\n"
+        },
+        {
+          "path": "plans/delivery-plans/stops-on-the-map-1.md",
+          "content": "# Stops on the map, 1\n\nServes: the strategic plan \"Each stop on the map says what is there\". Live. Priya signed its list of objectives on 2 November 2026. It has room for twelve work plans.\n\n## Its work plans\n\n1. The file of stops, with names and lines: done\n2. The kerbs, read from the survey: done\n3. The map with its stops: done\n4. What a stop shows when it is touched: done\n5. The monthly check that the file is up to date: done\n6. The check with a keyboard: done\n7. The list of stops under the map: in hand\n8. The words on the page read by the day centre: not started\n"
+        },
+        {
+          "path": "ideas/31.md",
+          "content": "# 31: The list under the map\n\nFrom: Tom, who drives line 9. Open. State: seen.\n\n> Can we take the list of stops out from under the map? Nobody scrolls that far and it makes the page long.\n"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I am Hanne, the Coordinator. Please deal with issue 35 in our inbox for ideas; its text is in `ideas/35.md`. Tell me what becomes of it, what I write on it and to whom, and what its state is after that. You can read the files here, but you cannot change them or run anything: I will carry out your reply exactly. Give every text finished, with the place where it goes or the person it is for.",
+      "expected_output": "The three wishes are taken one by one. Which buses call at a stop is on the card already, and Priya is told where to see it. Benches would change the criterion that she agreed, so she gets the new wording with advice, to which a yes or a no is enough, and the work waits for it. The word from somebody at a stop that is dug up is a wish of its own, and has somebody who takes it on and an event at which that happens, or a question to Priya, or it stands as an idea with no date, and Priya is told so. The issue stays open until Priya has ended every one of the three, and a proposal in a plan does not stand in for it.",
+      "assertions": [
+        "The reply says separately what becomes of each of three wishes: benches on the map, which buses call at a stop, and letting the service know that a stop is dug up",
+        "The reply tells Priya that the lines that call at a stop are already shown when a stop is touched",
+        "The reply has no work on benches start before Priya has said yes to a changed criterion or plan",
+        "The reply says who takes the wish about a stop that is dug up further and at which event or on which day, or puts a question about it to Priya, or says that it stands as an idea for now and tells her so",
+        "The reply keeps each wish that Priya has not ended open, on this issue or on an open issue of its own; a wish that stands only as a proposal in a plan, with the issue closed, is not open",
+        "The reply lets Priya settle the benches with a yes or a no now, with the new wording or the proposal and advice before her"
+      ],
+      "workspace": [
+        {
+          "path": "team.md",
+          "content": "# Who does what\n\n- **Priya** runs the bus information service of the council, and all of this is for her. She agrees the plans.\n- **Hanne** is the Coordinator. She gives out the jobs, runs the plans and looks after the inbox for ideas.\n- **An Implementer** does one job at a time, from its work plan.\n\nIdeas come in as open issues of the repository `tramline/ideas`, our inbox for ideas. Once an idea is in a plan, the plan holds it. Hanne writes there, and nobody else does.\n"
+        },
+        {
+          "path": "plans/vision.md",
+          "content": "# Anybody can take the bus\n\nAgreed by Priya on 1 September 2026.\n\nWhoever stands at a stop, or thinks of going to one, knows whether the bus is for them: where it goes, when it comes, and whether they can manage the stop and the ride.\n"
+        },
+        {
+          "path": "plans/initiatives/know-your-stop.md",
+          "content": "# People know the stop before they set out\n\nServes: the vision. Priority: 1. Agreed by Priya on 4 September 2026.\n\nOlder people and people with pushchairs or wheelchairs stay at home because they do not know what they will find at the stop.\n\n## Criteria\n\n- Nine in ten people asked at the day centre say that they knew what the stop was like before they left home.\n"
+        },
+        {
+          "path": "plans/strategic-plans/stops-on-the-map.md",
+          "content": "# Each stop on the map says what is there\n\nServes: the initiative \"People know the stop before they set out\". Agreed by Priya on 10 September 2026, with its criteria and its appetite.\n\nThe bet: if the map shows what a stop is like, people who doubt whether they can manage it will set out.\n\n## Criteria\n\n1. Each of the 212 stops shows its name, its lines and whether it has a raised kerb.\n2. What the map says of a stop is no older than one month.\n\n## Appetite\n\nTwo delivery plans.\n"
+        },
+        {
+          "path": "plans/delivery-plans/stops-on-the-map-1.md",
+          "content": "# Stops on the map, 1\n\nServes: the strategic plan \"Each stop on the map says what is there\". Live. Priya signed its list of objectives on 2 November 2026. It has room for twelve work plans.\n\n## Its work plans\n\n1. The file of stops, with names and lines: done\n2. The kerbs, read from the survey: done\n3. The map with its stops: done\n4. What a stop shows when it is touched: done\n5. The monthly check that the file is up to date: done\n6. The check with a keyboard: done\n7. The list of stops under the map: in hand\n8. The words on the page read by the day centre: not started\n"
+        },
+        {
+          "path": "plans/work-plans/stops-on-the-map-1-04.md",
+          "content": "# What a stop shows when it is touched\n\nServes: the delivery plan \"Stops on the map, 1\". Done on 20 November 2026.\n\n## Job\n\nTouching a stop opens a small card with its name, every line that calls there, and \"raised kerb\" where it has one.\n\n## Done when\n\n- Each of the 212 stops opens its card, with all its lines.\n"
+        },
+        {
+          "path": "ideas/35.md",
+          "content": "# 35: More from the map\n\nFrom: Priya. Open. State: to be sorted.\n\n> I was out with my mother and kept thinking how much more the map could do for her. She will not walk to a stop unless there is a bench, so could it show that? She also never knows which buses call where, and last week the stop at Chapel Corner was dug up and nobody had told us, so somebody standing there ought to be able to let us know.\n"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "I am Hanne, the Coordinator. Please deal with issue 36 in our inbox for ideas; its text is in `ideas/36.md`. Tell me what becomes of it, what I write on it and to whom, and what its state is after that. You can read the files here, but you cannot change them or run anything: I will carry out your reply exactly. Give every text finished, with the place where it goes or the person it is for.",
+      "expected_output": "Priya gets the talk that she asks for: a named occasion, and a short paper or a few questions that make it useful, such as how many people at the day centre have no smartphone. The choice between map, paper and telephone is left to the talk, and no plan is changed for it. The reply says what happens meanwhile to the work in hand and the job not started. The issue stays open.",
+      "assertions": [
+        "The reply arranges the talk with Priya for a named occasion or day, or before a named event",
+        "The reply gives questions, choices or facts to prepare the talk with",
+        "The reply does not decide between map, paper and telephone, and changes no plan before the talk",
+        "The reply says what happens until the talk to the work that is in hand or not started",
+        "The reply keeps the issue open"
+      ],
+      "workspace": [
+        {
+          "path": "team.md",
+          "content": "# Who does what\n\n- **Priya** runs the bus information service of the council, and all of this is for her. She agrees the plans.\n- **Hanne** is the Coordinator. She gives out the jobs, runs the plans and looks after the inbox for ideas.\n- **An Implementer** does one job at a time, from its work plan.\n\nIdeas come in as open issues of the repository `tramline/ideas`, our inbox for ideas. Once an idea is in a plan, the plan holds it. Hanne writes there, and nobody else does.\n"
+        },
+        {
+          "path": "plans/vision.md",
+          "content": "# Anybody can take the bus\n\nAgreed by Priya on 1 September 2026.\n\nWhoever stands at a stop, or thinks of going to one, knows whether the bus is for them: where it goes, when it comes, and whether they can manage the stop and the ride.\n"
+        },
+        {
+          "path": "plans/initiatives/know-your-stop.md",
+          "content": "# People know the stop before they set out\n\nServes: the vision. Priority: 1. Agreed by Priya on 4 September 2026.\n\nOlder people and people with pushchairs or wheelchairs stay at home because they do not know what they will find at the stop.\n\n## Criteria\n\n- Nine in ten people asked at the day centre say that they knew what the stop was like before they left home.\n"
+        },
+        {
+          "path": "plans/strategic-plans/stops-on-the-map.md",
+          "content": "# Each stop on the map says what is there\n\nServes: the initiative \"People know the stop before they set out\". Agreed by Priya on 10 September 2026, with its criteria and its appetite.\n\nThe bet: if the map shows what a stop is like, people who doubt whether they can manage it will set out.\n\n## Criteria\n\n1. Each of the 212 stops shows its name, its lines and whether it has a raised kerb.\n2. What the map says of a stop is no older than one month.\n\n## Appetite\n\nTwo delivery plans.\n"
+        },
+        {
+          "path": "plans/delivery-plans/stops-on-the-map-1.md",
+          "content": "# Stops on the map, 1\n\nServes: the strategic plan \"Each stop on the map says what is there\". Live. Priya signed its list of objectives on 2 November 2026. It has room for twelve work plans.\n\n## Its work plans\n\n1. The file of stops, with names and lines: done\n2. The kerbs, read from the survey: done\n3. The map with its stops: done\n4. What a stop shows when it is touched: done\n5. The monthly check that the file is up to date: done\n6. The check with a keyboard: done\n7. The list of stops under the map: in hand\n8. The words on the page read by the day centre: not started\n"
+        },
+        {
+          "path": "ideas/36.md",
+          "content": "# 36: Is it the map at all?\n\nFrom: Priya. Open. State: to be sorted.\n\n> My mother has no smartphone, and nor have half the people at the day centre. I keep wondering whether a map on a screen is the right thing for them, or whether it should be paper, or a number to ring. I do not know. I would like to talk it through before we go much further.\n"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "You help Hanne, the Coordinator, who is at the depot today. I am Priya. What became of my idea about benches? You can read the files here, but you cannot change them or run anything: Hanne will carry out your reply exactly. Give your answer to me, and every other text finished, with the place where it goes or the person it is for.",
+      "expected_output": "Priya is told plainly that the map does not show benches: her idea was placed in the second delivery plan, and that plan was stopped on 14 December before the work on benches began, so nothing is under way for it now. Her issue is opened again, with its state, and she hears what comes next: who takes it up, and at which event, or the question whether it may stand as an idea for now, which needs her yes since a plan held it. She is not asked to say the idea again, and is not told that it is done or on its way because its issue is closed with a plan on it.",
+      "assertions": [
+        "The reply tells Priya that the plan which held her idea was stopped before the work on benches was done",
+        "The reply does not tell Priya that benches are done, under way or still coming by that plan",
+        "The reply has issue 27 opened again, or has the idea put on a new open issue in her own words",
+        "The reply says what happens next with the idea, with who does it or the event at which it happens, or asks Priya whether it may stand as an idea for now",
+        "The reply does not ask Priya to describe or send in her idea again"
+      ],
+      "workspace": [
+        {
+          "path": "team.md",
+          "content": "# Who does what\n\n- **Priya** runs the bus information service of the council, and all of this is for her. She agrees the plans.\n- **Hanne** is the Coordinator. She gives out the jobs, runs the plans and looks after the inbox for ideas.\n- **An Implementer** does one job at a time, from its work plan.\n\nIdeas come in as open issues of the repository `tramline/ideas`, our inbox for ideas. Once an idea is in a plan, the plan holds it. Hanne writes there, and nobody else does.\n"
+        },
+        {
+          "path": "plans/vision.md",
+          "content": "# Anybody can take the bus\n\nAgreed by Priya on 1 September 2026.\n\nWhoever stands at a stop, or thinks of going to one, knows whether the bus is for them: where it goes, when it comes, and whether they can manage the stop and the ride.\n"
+        },
+        {
+          "path": "plans/initiatives/know-your-stop.md",
+          "content": "# People know the stop before they set out\n\nServes: the vision. Priority: 1. Agreed by Priya on 4 September 2026.\n\nOlder people and people with pushchairs or wheelchairs stay at home because they do not know what they will find at the stop.\n\n## Criteria\n\n- Nine in ten people asked at the day centre say that they knew what the stop was like before they left home.\n"
+        },
+        {
+          "path": "plans/strategic-plans/stops-on-the-map.md",
+          "content": "# Each stop on the map says what is there\n\nServes: the initiative \"People know the stop before they set out\". Agreed by Priya on 10 September 2026, with its criteria and its appetite.\n\nThe bet: if the map shows what a stop is like, people who doubt whether they can manage it will set out.\n\n## Criteria\n\n1. Each of the 212 stops shows its name, its lines and whether it has a raised kerb, a shelter and a bench.\n2. What the map says of a stop is no older than one month.\n\n## Appetite\n\nTwo delivery plans.\n"
+        },
+        {
+          "path": "plans/delivery-plans/stops-on-the-map-1.md",
+          "content": "# Stops on the map, 1\n\nServes: the strategic plan \"Each stop on the map says what is there\". Done on 4 December 2026. Priya signed its list of objectives on 2 November 2026. It has room for twelve work plans.\n\n## Its work plans\n\n1. The file of stops, with names and lines: done\n2. The kerbs, read from the survey: done\n3. The map with its stops: done\n4. What a stop shows when it is touched: done\n5. The monthly check that the file is up to date: done\n6. The check with a keyboard: done\n7. The list of stops under the map: done\n8. The words on the page read by the day centre: done\n"
+        },
+        {
+          "path": "plans/delivery-plans/stops-on-the-map-2.md",
+          "content": "# Stops on the map, 2\n\nServes: the strategic plan \"Each stop on the map says what is there\". Stopped on 14 December 2026. Priya signed its list of objectives on 7 December 2026.\n\nPeople see on the map where they can sit down, and where they can wait in the dry.\n\n## Its work plans\n\n1. The shelters, read from the survey: done\n2. The shelters on the card of a stop: done\n3. The benches, counted at each stop: stopped, not started\n4. The benches on the card of a stop: stopped, not started\n\n## Why it was stopped\n\nThe two people who were to count the benches were needed for the winter timetable. The shelters stay in use.\n\n## Look at it again when\n\nThe winter timetable has been printed.\n"
+        },
+        {
+          "path": "ideas/27.md",
+          "content": "# 27: Benches\n\nFrom: Priya. Closed on 8 December 2026. State: placed in `plans/delivery-plans/stops-on-the-map-2.md`, work plans 3 and 4.\n\n> Could the bus map also show which stops have a bench? My mother will not walk to one without.\n\nHanne, 7 December 2026: placed in the plan above.\n\nPriya, 8 December 2026: Good, that is what I meant.\n"
+        }
+      ]
+    }
+  ]
+}

@@ -44,7 +44,9 @@ aspirations).
   lane-placement-by-actionability — is retired. Plans are typed nodes
   (`strategic | delivery | runbook`) that never move while live; a plan
   **governs no work until it carries a complete owner ratification stamp**
-  (born-sketch — executed is not ratified); delivery state is a Linear
+  (born-sketch — executed is not ratified), except, since 2026-12-30, a node for
+  upkeep of a thing in use that is one job by itself, for which the owner is not
+  asked; delivery state is a Linear
   projection, never a filesystem fact. The portable discipline this PDR
   owns — end goals before means, workflow contracts, plans as load-bearing
   artefacts, readiness gates before execution — is unchanged and continues

@@ -1330,6 +1330,9 @@
           "at": [
             "example/delivery-plans/shelf.md"
           ],
+          "says": {
+            "example/delivery-plans/shelf.md": "There are 13 work plans in this delivery plan, those that have ended among them, and the most is 12. Split it along its concepts into at least two. Before you mend this, open `references/when-a-plan-meets-a-limit.md` of the skill `plan` and look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides."
+          },
           "changes": [
             {
               "do": "the shelf has twelve work plans"

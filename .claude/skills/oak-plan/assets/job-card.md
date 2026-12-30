@@ -48,7 +48,7 @@ restores:
 # Such as `https://github.com/advisories/GHSA-c2qf-rxjj-qqgw`.
 advisory:
 # How long the work is expected to take, from the agent's start until its own proofs pass.
-# `estimate_minutes` is one whole number from 1 to 2, without quotes. A longer job is split into more cards.
+# `estimate_minutes` is one whole number from 1 to 2, without quotes. A longer job is split into more cards, as `references/when-a-plan-meets-a-limit.md` of the skill `plan` says.
 estimate_minutes:
 # A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed. A job card names files only, and says `writes: []` where it changes none.
 # A job card has `writes`: each file that it changes, as the repository, `/` and the path from there. A card that changes no file says `writes: []`. Where the card `serves` a work plan, each file lies within the `writes` of that plan, and no other card of the plan changes it.
