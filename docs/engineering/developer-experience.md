@@ -110,12 +110,6 @@ state support, and deliberately drops what is absent.
   worktree row in the three-row layout.
   Location facts fail LOUD: an unexpected git error renders a visible
   token, never a silent fallback.
-- **The bell** — on the identity row, and only if you switch it on with
-  `PRACTICE_STATUSLINE_ENABLE_BELL`. It says how many things wait for you:
-  `🔔3` in bold yellow, or nothing at all when none does. `🔔3 (2h)`, dim, is the
-  last number known and its age, when nothing has checked for more than an hour.
-  `🔔?` means that it cannot be told how many wait. The bell links to the list.
-  See [Where the bell comes from](#where-the-bell-comes-from).
 - **The logo column** — absent unless you ask for it in your own settings: one
   organisation's logo, and a Christmas tree from 1 December to 6 January (see
   the controls below). A logo with several frames moves one frame at each
@@ -201,33 +195,6 @@ the Lead is, and never decides it. Apart from spaces at either end, a line of an
 other form shows nothing, and so does one with a control character in it, or one
 that changes the direction of writing or breaks the line.
 
-#### Where the bell comes from
-
-A program that is not part of the statusline counts what waits for you, and
-writes `.agent/state/collaboration/owner-jobs.md` in the primary checkout of the
-repository that the session was started in. Git ignores the file, so it belongs
-to one computer:
-
-```text
-<!-- Written by a program. Do not edit: the next run writes it again. -->
-
-link: https://example.com/list
-checked: 2026-03-04T11:59:00Z
-tried: 2026-03-04T11:59:00Z
-waiting: 3
-```
-
-`checked` is the time of the last check that worked, and `tried` the time of the
-last one made. Where no check has ever worked, the file has `link` and `tried`
-alone. The bell shows `?` when:
-
-- the last check that worked is more than an hour old, or there was none, though
-  something has tried within the hour;
-- no check has ever worked, however old the last try is;
-- a time in the file is still to come;
-- the file is missing or in any other form, or the primary checkout cannot be
-  found. Only then is the `?` no link.
-
 #### Why a segment may be absent
 
 The adapter drops absent fields rather than rendering stale
@@ -259,9 +226,6 @@ the Oak National Academy logo, and holiday logos in their season:
 }
 ```
 
-- `PRACTICE_STATUSLINE_ENABLE_BELL` — `true`, in lower case, switches on
-  [the bell](#where-the-bell-comes-from). With any other value, or none, its file
-  is not read and nothing of it shows.
 - `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`
   (Oak National Academy), `jcdotnet`, `engraph` or `practice` (the Practice).
   Unset or blank, there is no logo. A name that matches none shows no logo

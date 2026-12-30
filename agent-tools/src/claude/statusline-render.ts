@@ -123,7 +123,7 @@ function logoFits(frame: LogoFrame, rowTexts: readonly string[], room: number): 
  * lines (all their segments absent) are dropped so no blank row renders.
  */
 function renderNoLogo(seg: Segments): string {
-  const summaryLine = joinPresent([seg.identity, seg.marks, seg.indicators, seg.attention]);
+  const summaryLine = joinPresent([seg.identity, seg.marks, seg.indicators]);
   return [seg.error, summaryLine, modelRowWithUsage(seg), ...seg.locationRows]
     .filter((line): line is string => line !== undefined && line.length > 0)
     .join('\n');
@@ -158,7 +158,7 @@ function renderWithLogo(
     return undefined;
   }
   const rowTexts = [
-    joinPresent([seg.identity, seg.marks, seg.indicators, seg.attention]),
+    joinPresent([seg.identity, seg.marks, seg.indicators]),
     modelRowWithUsage(seg),
     ...seg.locationRows,
   ];

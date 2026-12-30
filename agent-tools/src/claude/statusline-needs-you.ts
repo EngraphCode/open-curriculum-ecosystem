@@ -10,8 +10,7 @@
  * Claude Code cuts off what is too long for the window, so what must not be lost
  * comes first: the `?`, then the names that fit, then a count of the others.
  *
- * It has the yellow of the owner-attention bell, which also asks for the human
- * engineer. Red stays for faults.
+ * It is yellow, since it asks for the human engineer. Red stays for faults.
  *
  * @packageDocumentation
  */

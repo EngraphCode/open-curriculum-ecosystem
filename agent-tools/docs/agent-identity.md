@@ -237,7 +237,7 @@ see step 3). The wiring is:
    `needs you:` line when a session waits for the human engineer, the identity
    row (with the `Lead` and `finished:` marks, the ArcAngel wing and the
    here-or-away icon), the model and
-   usage-gauge row, the git location rows, the owner-jobs segment, and the
+   usage-gauge row, the git location rows, and the
    logo column where the window has room for it — which Claude Code renders in the statusline. Each segment
    and each row drop cleanly when absent; the full current-behaviour
    description lives in
