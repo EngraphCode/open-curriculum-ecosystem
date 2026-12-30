@@ -16,7 +16,11 @@ export type WorktreeMarks = NonNullable<CheckState['worktrees']>;
 
 /** What a comparison of the marks tells. */
 export interface MarksCompared {
-  /** Whether any worktree moved, was added or is gone, or this could not be told. */
+  /**
+   * Whether any worktree moved or was added, or this could not be told. One that is gone does not count:
+   * each is removed once its branch has merged, and nothing in it is left to read. What was committed there
+   * shows when it is pushed.
+   */
   readonly moved: boolean;
   /** What the next check compares with. Where a repository could not be listed, its earlier marks stay. */
   readonly marks: WorktreeMarks;
@@ -37,7 +41,7 @@ export function compareMarks(
   const earlier = new Map(typeSafeEntries(before));
   const differs = (folder: string): boolean => now.get(folder) !== earlier.get(folder);
   return {
-    moved: !allListed || [...now.keys(), ...earlier.keys()].some(differs),
+    moved: !allListed || [...now.keys()].some(differs),
     marks: Object.fromEntries([...(allListed ? [] : earlier), ...now]),
     differs,
   };

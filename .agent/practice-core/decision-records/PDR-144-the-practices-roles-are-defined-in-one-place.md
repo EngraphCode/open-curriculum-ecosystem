@@ -18,7 +18,8 @@ Aligner also asks whether the work progresses towards each goal, and only a clea
 amended 2026-12-30 (owner-directed): the Goal Aligner reports on alignment alone, and the Lead
 answers for progress; amended 2026-12-30 (owner-directed): the Goal Aligner is renamed the Goal
 Alignment Reporter, the goals have three signatures, and the Lead looks at the progress after each
-report
+report; amended 2026-12-30 (owner-directed): the Lead and the owner write and sign the goals, with two
+signatures, and the Reporter only checks and reports, started afresh by a hook for each check
 **Date**: 2026-12-20
 **Supersedes**: [PDR-071](PDR-071-coordinator-allocates-without-gating.md),
 [PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md),

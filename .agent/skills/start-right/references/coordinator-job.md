@@ -5,6 +5,9 @@ your first brief. It holds for any session that starts an agent.
 
 ## Who gets it
 
+Before you start an agent, ask whether the job can join another that has not started, or need not be done
+at all. Records go in batches, but for the owner's own decisions, which are written down at once.
+
 First check the live claims and the open pull requests. Each job goes to a fresh agent, and never to one
 that is at work or has finished.
 

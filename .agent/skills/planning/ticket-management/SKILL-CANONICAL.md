@@ -145,7 +145,7 @@ authored in both, so neither project's board hides the other half.
 The graph decays without tending: blockers discharge silently, scopes drift, deferred chains
 lose their carriers. Curation is a periodic, deliberate pass. The
 Lead Coordinator or, where there is none, the one Coordinator that the others have agreed on,
-says when it is due and gives it to a lane:
+says when it is due and gives it to one of its own agents, as routine upkeep:
 
 1. **Discharged blockers**: tickets whose blockedBy resolved — unblock explicitly and route or
    backlog deliberately.
