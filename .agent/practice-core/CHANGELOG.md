@@ -18,6 +18,15 @@ Practice Core package.
   own record too. A question on its way to its owner stands in one sentence beside the work that it holds
   back, and goes out in the step that settles it.
 
+## [open-curriculum-ecosystem] 2026-12-30 — the Goal Alignment Reporter, and three signatures on the goals
+
+- **The change.** The Goal Aligner is renamed the Goal Alignment Reporter. It, the Lead and the owner each sign the
+  goals, and only the owner's signature puts them in force. After every report the Lead determines the progress towards
+  each goal by the criteria of its plans, and acts where two looks in a row show nothing newly met.
+- **Why.** The owner asked for it. The name shows that all agency stays with the Lead, who answers for progress.
+- **What a receiving repo does.** It renames the role and its definition, and adds both duties to its Lead's
+  definition.
+
 ## [open-curriculum-ecosystem] 2026-12-30 — the Goal Aligner reports on alignment alone
 
 - **The change.** The Goal Aligner no longer asks whether the work progresses: the Lead answers for that when
@@ -57,7 +66,7 @@ Practice Core package.
 - **The change.** `roles.md` no longer keeps a decision that only the owner can make on the lane's record
   until their first message. What really needs them now goes on a card while they are away, as the page of
   `start-right` on putting a question says. (The list that the rest waited on went the day after:
-  the entry of 2026-12-30.)
+  the entry "nobody keeps a list of what waits for the owner".)
 - **Why.** The owner asked for it: if they are really needed, and the question has been through the decision
   lenses, they want it as a question that reaches their phone.
 - **What a receiving repo does.** It checks that its question tool reaches an owner who is away. If it does

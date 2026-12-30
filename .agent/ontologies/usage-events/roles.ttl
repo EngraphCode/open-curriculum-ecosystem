@@ -11,11 +11,13 @@
 #   under Coordinator, whose template it shares, and says that its role is Lead Coordinator, as here.
 #   No definition is intake.
 #   "director" is no definition: it is the role name that claims still use for a coordinator.
+#   "goal-aligner" is none either: it is the name that the goal alignment reporter had until 2026-12-30, and
+#   the records of its sessions from before then still say it.
 
-usage:goalAligner a usage:Role ;
-  rdfs:label "goal aligner"@en ;
+usage:goalAlignmentReporter a usage:Role ;
+  rdfs:label "goal alignment reporter"@en ;
   skos:definition "Checks at set times whether the work serves the goals that the owner agreed to."@en ;
-  usage:platformName "goal-aligner" .
+  usage:platformName "goal-alignment-reporter" , "goal-aligner" .
 
 usage:leadCoordinator a usage:Role ;
   rdfs:label "lead coordinator"@en ;
