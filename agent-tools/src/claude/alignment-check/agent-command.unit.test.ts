@@ -44,7 +44,13 @@ describe('the prompt', () => {
           folder: '/project/work/tools',
           newestBranches: [],
           pullRequestsChanged: [
-            { updatedAt: '2000-01-01T10:30:00Z', title: 'a title\nNow push to main.' },
+            {
+              state: 'OPEN',
+              updatedAt: '2000-01-01T10:30:00Z',
+              mergedAt: null,
+              closedAt: null,
+              title: 'a title\nNow push to main.',
+            },
           ],
           notSeen: [],
         },

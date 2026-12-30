@@ -82,7 +82,11 @@ describe('a check at an event of the session', () => {
 
   it.each([
     ['a branch was pushed', 'git', ok('2000-01-01T10:30:00Z 2222 origin/main\n')],
-    ['a pull request changed', 'gh', ok('[{"number":1,"updatedAt":"2000-01-01T10:30:00Z"}]\n')],
+    [
+      'a pull request changed',
+      'gh',
+      ok('[{"state":"OPEN","updatedAt":"2000-01-01T10:30:00Z","mergedAt":null,"closedAt":null}]\n'),
+    ],
     ['the look could not be made', 'git', err('no network')],
   ])('makes a check after a wait in which %s', async (_case, command, answer) => {
     const { event, answers } = computer();

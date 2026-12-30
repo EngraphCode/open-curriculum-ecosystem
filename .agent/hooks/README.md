@@ -683,11 +683,25 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
   (`asyncRewake: true`). Its exit code 2 shows the session a report, or one line that says why there
   is none, and wakes the session. It ends in silence in an agent that the session started, while a
   check runs, and within the minimum wait.
+- **Whose session gets it.** Every session of the role has the hook, also one that a former Lead left open.
+  The Lead's is the one that the newest claim with the role `lead-coordinator` names, however old that claim
+  is, in `.agent/state/collaboration/active-claims.json` of the checkout that the session runs in. Any other
+  session leaves a check to the Lead's until it is 20 minutes late, so a claim whose session is gone delays a
+  report and never stops it. Where no such claim or no state can be read, the first session that asks makes
+  the check. The watch does not look at the claim: it tells whoever started it.
 - **When an agent runs.** After the minimum wait, where anything moved since the last check: a branch was
   pushed, a pull request changed, or a worktree has another commit at its head or an edit in no commit.
   A worktree that was added counts too, and one that is gone does not. One that cannot be read counts once, and again only
   when that changes or it has another commit at its head; the message with the report names it and says so.
-  While nothing moves, no agent runs. After a check that failed, the first event after ten minutes tries again.
+  While nothing moves, no agent runs. A pull request that was merged or closed before the last check does not
+  count, whatever changed on it since, such as its branch being deleted, a label or a comment. After a check
+  that failed, the first event after ten minutes tries again.
+- **What stands still.** At each due look the program also counts local branches with a commit that no branch
+  on GitHub holds, pushed branches with no open pull request, linked worktrees with no commit or edit for two
+  minimum waits, and open pull requests. Every message carries the count, and `standing.md` beside the settings
+  holds every name. Where nothing moved, it speaks only if a kind over the limit holds a name not yet told, or
+  something newly could not be counted. The limit is one of each kind for each Coordinator: the optional setting
+  `coordinators`, 1 without it. `pnpm agent-tools alignment-check count` counts at once.
 - **While the Lead is idle,** no event of its session starts the hook. For that time the Lead starts the
   watch in the background, in the same checkout:
 
@@ -698,7 +712,7 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
   It asks every ten minutes, or as often as a shorter minimum wait says, for the same check as the hook,
   with the same state and lock. It prints the report, or the line that says why there is none, and ends,
   which wakes the Lead. After two looks in a row that found nothing, each a minimum wait after the last, it
-  prints one line and ends. One watch runs in a checkout: a second one says so and ends with 1.
+  prints one line and the count, and ends. One watch runs in a checkout: a second one says so and ends with 1.
 - **The settings.** Everything about the project stands in one file that git ignores,
   `.claude/logs/alignment-check/settings.json` in the checkout that the session runs in:
 
@@ -712,15 +726,16 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
   }
   ```
 
-  Every entry is needed; `leaveOut` may be empty. Where the file is missing or wrong, the check looks at
-  nothing, and says so once in a wait, with how to write it. To try again at once after a mend, remove
+  Every entry here is needed, and `leaveOut` may be empty. Only `coordinators`, a whole number of 1 or more, is
+  optional. Where the file is missing or wrong, the check looks at nothing, and says so once in a wait, with how to write it. To try again at once after a mend, remove
   `state.json` beside it. Write nothing that the file holds into a tracked file.
 - **Where it looks.** At the repositories that the list lets the project write to, and that are cloned here,
   without those that `leaveOut` names. The list must hold the clone of the records too, since that tells
   where the project's folder is. The goals in force are the newest dated file of the goals folder on
   `origin/main`.
 - **What the program does.** It fetches each repository, and lists the pushed branches, the pull
-  requests that changed and every worktree that git knows, the clone's own folder included. Of a worktree it
+  requests that changed, without those that had ended before the last check, and every worktree that git
+  knows, the clone's own folder included. Of a worktree it
   measures the commit at its head, the changes that `git status` lists, which leaves out what git ignores,
   and the newest time among the changed files. The agent gets this as data, so it needs no network.
 - **What the agent may do.** It reads commits, files, and the `git status` and `git diff` of the worktrees
@@ -745,7 +760,8 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
   harness stops it. Claude Code runs these hooks only in a folder whose trust dialog was accepted.
 - **What is kept.** The last twenty reports, in `.claude/logs/alignment-check/reports/`, which git
   ignores. The wrapper logs that the hook ended with 2, and not the report, which goes out on stdout.
-- **When no report comes,** look in this order: whether the Lead was idle with no watch running; `dueAt` in
+- **When no report comes,** look in this order: whether the Lead was idle with no watch running; whether
+  the newest `lead-coordinator` claim names the Lead's session; `dueAt` in
   `.claude/logs/alignment-check/state.json`, since a quiet look says nothing; the reports beside it; the
   last entries of `.claude/logs/hook-errors.log`, where exit code 1 is a missing build or a fault before the
   check began; and `/hooks` in the Lead's session, which lists the hook if it is registered.

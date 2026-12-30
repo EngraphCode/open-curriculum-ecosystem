@@ -51,15 +51,22 @@ export type CheckOutcome =
   /** A report, the line that says why there is none, or the count alone; each with the count. */
   | { readonly kind: 'told'; readonly message: string };
 
-/** Make the check if one is due. */
+/**
+ * Make the check if one is due.
+ *
+ * @param lateByMs - How long the check must have been due already for this ask to make it.
+ */
 export async function runAlignmentCheck(
   input: CheckInput,
   ports: CheckPorts,
+  lateByMs = 0,
 ): Promise<CheckOutcome> {
   const settings = parseSettings(ports.readText(posix.join(input.checkout, SETTINGS_FILE)));
   const minimumWaitMs = minimumWaitOf(settings);
   const beganAt = ports.now();
-  const state = takeTurn(input.checkout, beganAt, minimumWaitMs, ports);
+  const mayBegin = (found: CheckState | undefined): boolean =>
+    isDue(found, beganAt, minimumWaitMs, lateByMs);
+  const state = takeTurn(input.checkout, beganAt, mayBegin, ports);
   if (state === undefined) {
     return { kind: 'not-due' };
   }
@@ -126,16 +133,16 @@ async function check(turn: Turn, settings: CheckSettings, project: Project): Pro
 function takeTurn(
   checkout: string,
   now: Date,
-  minimumWaitMs: number,
+  mayBegin: (state: CheckState | undefined) => boolean,
   ports: CheckPorts,
 ): CheckState | undefined {
-  if (!isDue(readState(checkout, ports), now, minimumWaitMs)) {
+  if (!mayBegin(readState(checkout, ports))) {
     return undefined;
   }
   let taken: CheckState | undefined;
   const take = (): void => {
     const state = readState(checkout, ports);
-    if (!isDue(state, now, minimumWaitMs)) {
+    if (!mayBegin(state)) {
       return;
     }
     taken = begun(state, now);

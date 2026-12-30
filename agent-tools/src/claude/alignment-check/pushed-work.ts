@@ -22,9 +22,16 @@ import { fetchOrigin, git, linesOf, look, type LookContext, whyNot } from './loo
 /** How many pull requests and branches of one repository are shown, the newest first. */
 const SHOWN = 50;
 
-const pullRequestsSchema = z.array(z.looseObject({ updatedAt: z.iso.datetime() }));
+const pullRequestsSchema = z.array(
+  z.looseObject({
+    state: z.string(),
+    updatedAt: z.iso.datetime(),
+    mergedAt: z.iso.datetime().nullable(),
+    closedAt: z.iso.datetime().nullable(),
+  }),
+);
 
-/** A pull request as `gh` gives it, of which only the time of its last change is read here. */
+/** A pull request as `gh` gives it, of which only its state and these times are read here. */
 type PullRequest = z.infer<typeof pullRequestsSchema>[number];
 
 const PULL_REQUEST_FIELDS =
@@ -36,7 +43,7 @@ export interface PushedWork {
   readonly folder: string;
   /** Its pushed branches, the newest commit first: time, commit and name. */
   readonly newestBranches: readonly string[];
-  /** Its pull requests that changed since the given time. */
+  /** Its pull requests that changed since the given time, without those that had ended before it. */
   readonly pullRequestsChanged: readonly PullRequest[];
   /** What could not be seen, or not whole. */
   readonly notSeen: readonly string[];
@@ -93,7 +100,7 @@ async function lookAtRepository(
       repository: clone.fullName,
       folder: clone.folder,
       newestBranches: heads.ok ? linesOf(heads.value).slice(0, SHOWN) : [],
-      pullRequestsChanged: changed,
+      pullRequestsChanged: changed.filter((request) => !endedBefore(request, since)),
       notSeen: [
         ...whyNot('the newest branches', fetched),
         ...whyNot('the branches', heads),
@@ -102,6 +109,15 @@ async function lookAtRepository(
       ],
     },
   };
+}
+
+/**
+ * Whether a pull request was merged or closed before a time. What changes on it later is small, such as
+ * its branch being deleted, a label or a comment.
+ */
+function endedBefore({ state, mergedAt, closedAt }: PullRequest, time: Date): boolean {
+  const endedAt = mergedAt ?? closedAt;
+  return state !== 'OPEN' && endedAt !== null && Date.parse(endedAt) < time.getTime();
 }
 
 async function pullRequests(
