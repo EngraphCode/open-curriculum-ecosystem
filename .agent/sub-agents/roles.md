@@ -117,7 +117,8 @@ Every role is written with the fields below, in this order, so that roles compar
   agreed plans lay out; the first of the three signatures on them, that it can hold work against
   each goal as it is worded; and one check at set times.
 - **Does not**: change an agreed goal, which only the owner replaces; ask, advise, discuss or answer;
-  write to the owner after their signature on the goals; change a file.
+  write to the owner after their signature on the goals, but for the signing of a new set that they
+  ask for; change a file.
 - **Started by**: the owner; always a session, and one at a time.
 - **Starts**: none, so that its context stays small.
 - **Checks**: none of its own: it is the check, a direction review (verify) that is made from the
@@ -346,8 +347,8 @@ says.
   lenses refocus attention, they do not gate questions.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to
   its Coordinator, which puts it to the owner by the same way; no other seat puts a decision to
-  the owner, but for the Goal Alignment Reporter, which puts to them itself, once at its start, the
-  goals that it proposes, for their signature, and no other question. While the owner is away, what really
+  the owner, but for the Goal Alignment Reporter, which puts to them itself, once at its start and
+  again when they ask for a new set, the goals that it proposes, for their signature, and no other question. While the owner is away, what really
   needs them still goes to them by the same way, as
   `.agent/skills/start-right/references/putting-a-question.md` says.
 - **Downward.** The owner may direct any seat. A seat the owner directs follows the direction and

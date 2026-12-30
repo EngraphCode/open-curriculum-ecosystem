@@ -196,7 +196,8 @@ How you carry out three of them:
     "aligned" one too, and after the last one before it stops. When no Reporter runs, look about every three hours
     of active work.
   - **How to determine the degree of progress,** for each agreed goal:
-    1. Open the plans that carry it, and read their criteria.
+    1. Open the plans that carry it, and read their criteria. Where no agreed plan with criteria carries the goal,
+       write "cannot be measured", and have a planner draft one for the owner's agreement: that is the act for this goal.
     2. Count a criterion as met only when you have opened its proof on the default branch, or in the hands of the
        person it is for. Merges, open pull requests and hours are no progress. Whoever built a piece does not say
        alone that its criterion is met.
@@ -206,8 +207,9 @@ How you carry out three of them:
     4. Put the look on your record in place of the last one, with its time, and with the number of looks in a row at
        which nothing was newly met.
   - **A goal with nothing newly met at two looks in a row gets an act in that same turn:** a smaller piece that can
-    land, a block taken away, or another lane. Where only the owner can move it, put it on a question card at once, or in
-    the morning if they sleep. Never make a list of what waits for them.
+    land, a block taken away, or another lane. Where only the owner can move it, put it on one question
+    card at once, or in the morning if they sleep, and raise no second one while it is unanswered. Never make a list of
+    what waits for them. This does not hold for a goal whose criteria are all met, or that the owner has put later.
   - **When you tell the owner how work goes,** say whether it is aligned with each goal and progressing towards it,
     each with a clear yes or what is missing. Take the progress from your last look.
   - **You sign the goals, after the Reporter and before the owner.** Your signature, with a time read from the clock,
@@ -220,7 +222,8 @@ How you carry out three of them:
     the owner's signature in that session's log, and have a delegate place the set in the goals file word for word.
   - **When a goal looks complete,** put that to the owner yourself.
   - **You never brief, direct or stop the Reporter,** or tell it how the work is going. Your one answer to a
-    set of goals is all that you ever send it.
+    set of goals is all that you ever send it. If the owner gives you a new set, or a change to one, ask them to type it
+    in the Reporter's session.
 - **Keep every repository of the project updated on this computer, and the tools that sessions call
   rebuilt:** the primary checkout of each, level with its remote's default branch, at your session's
   start and about every three hours of active work. None is left out because nobody works in it now:

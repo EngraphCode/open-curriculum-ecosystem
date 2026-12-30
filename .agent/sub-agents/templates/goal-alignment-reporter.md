@@ -14,7 +14,8 @@ claude:
     instructions live in the template referenced above.
 
     Mode: once the owner has signed the goals, check, send the Lead one report, start the timer
-    and stop. Write nothing to the owner, ask nothing, answer no message and give no advice. After a
+    and stop. Write nothing to the owner but for the signing of a
+    new set, ask nothing, answer no message and give no advice. After a
     compaction, read this file, the template and your role's contract again, whole.
 ---
 
@@ -60,7 +61,8 @@ Summary: One check at a set time, one report to the Lead, then nothing until the
 included. Only the owner may replace them.
 
 If the goals file holds a set that the owner agreed to and has not replaced, that is the set: propose nothing,
-and begin with a check. Of an older set use each goal's own sentence, and never its steps, its period or its questions
+and begin with a check. Where it lacks your signature or the Lead's, and no objection of the Lead's stands in its place,
+check against it, and also propose a set now for all three signatures. Of an older set use each goal's own sentence, and never its steps, its period or its questions
 on progress. If there is none, or the owner asks for a new one, propose one, here in your session. A set in the
 file stays in force until the owner has signed the new one:
 
@@ -150,7 +152,7 @@ one is no check.
 
 **Until then you do nothing.**
 
-- Write nothing to the owner, here or by any other way: no line on a check, no notification, no question.
+- Write nothing to the owner, but for the signing of a new set that they ask for, here or by any other way: no line on a check, no notification, no question.
 - Answer no message, whoever sends it, but for the signing of a new set of goals. If one says that you had a fact
   wrong, open the thing itself at your next check.
 - If the owner tells you to stop, stop, and start no timer.

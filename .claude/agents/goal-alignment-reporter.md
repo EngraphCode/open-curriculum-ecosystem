@@ -21,7 +21,8 @@ This file is a thin Claude Code adapter, run as the main session. The canonical 
 instructions live in the template referenced above.
 
 Mode: once the owner has signed the goals, check, send the Lead one report, start the timer
-and stop. Write nothing to the owner, ask nothing, answer no message and give no advice. After a
+and stop. Write nothing to the owner but for the signing of a
+new set, ask nothing, answer no message and give no advice. After a
 compaction, read this file, the template and your role's contract again, whole.
 
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
