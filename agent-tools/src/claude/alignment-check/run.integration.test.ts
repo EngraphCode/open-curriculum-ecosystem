@@ -125,6 +125,31 @@ describe('a check at an event of the session', () => {
     expect(await fake.event('12:00')).toContain('Verdict: aligned');
   });
 
+  it.each([
+    ['an older change was undone', ok('## feat/first\0 M a.ts\0')],
+    ['every change was undone', ok('## feat/first\0')],
+    ['a file of an old date was added', ok('## feat/first\0 M a.ts\0 M b.ts\0?? old.ts\0')],
+  ])('shows its agent the worktree in which %s', async (_case, status) => {
+    const fake = fakeComputer();
+    fake.answers.set('worktree', ok(listed([FIRST, '1111'])));
+    fake.answers.set('status', ok('## feat/first\0 M a.ts\0 M b.ts\0'));
+    for (const name of ['a.ts', 'b.ts', 'old.ts']) {
+      fake.changes.set(`${FIRST}/${name}`, new Date('2000-01-01T08:00:00.000Z'));
+    }
+    await runAlignmentCheck(INPUT, fake.at('10:00'));
+    fake.answers.set('status', status);
+    const ports = fake.at('11:00');
+    const prompts: string[] = [];
+    await runAlignmentCheck(INPUT, {
+      ...ports,
+      run: (call) => {
+        prompts.push(...(call.command === 'claude' ? [call.input] : []));
+        return ports.run(call);
+      },
+    });
+    expect(prompts.join()).toContain(`"folder":"${FIRST}"`);
+  });
+
   it('makes one check for a worktree that stays unreadable, says so, and one when it can be read', async () => {
     const { event, answers } = computer();
     answers.set('worktree', ok(listed([FIRST, '1111'])));

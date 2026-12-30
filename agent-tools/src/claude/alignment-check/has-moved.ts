@@ -14,8 +14,7 @@ export function hasMoved(state: CheckState, pushed: PushedLook, worktrees: Workt
     state.lastCheckAt === undefined ||
     pushed.branches === undefined ||
     pushed.branches !== state.branches ||
-    worktrees.digest === undefined ||
-    worktrees.digest !== state.worktrees ||
+    worktrees.moved ||
     pushed.repositories.some(
       (work) => work.pullRequestsChanged.length > 0 || work.notSeen.length > 0,
     )

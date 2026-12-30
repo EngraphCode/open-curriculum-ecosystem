@@ -14,7 +14,7 @@ const BEGAN = new Date('2000-01-01T10:00:00.000Z');
 
 const WAIT_MS = 90 * 60_000;
 
-const DIGESTS = { branches: 'pushed', worktrees: 'local' };
+const DIGESTS = { branches: 'pushed', worktrees: { '/w/lane': 'local' } };
 
 function at(time: string): Date {
   return new Date(`2000-01-01T${time}.000Z`);

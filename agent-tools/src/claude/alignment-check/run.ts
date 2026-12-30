@@ -126,7 +126,7 @@ async function check(
   };
   const [pushed, worktrees] = await Promise.all([
     lookAtPushedWork(project, since, context),
-    lookAtWorktrees(project, since, context),
+    lookAtWorktrees(project, { since, marks: state.worktrees }, context),
   ]);
   if (!hasMoved(state, pushed, worktrees)) {
     writeState(checkout, afterNoCheck(state, beganAt, minimumWaitMs), ports);
@@ -148,8 +148,8 @@ async function check(
     return report;
   }
   const keptIn = keepReport(checkout, beganAt, report.value, ports);
-  const digests = { branches: pushed.branches, worktrees: worktrees.digest };
-  writeState(checkout, afterReport(beganAt, digests, minimumWaitMs), ports);
+  const seen = { branches: pushed.branches, worktrees: worktrees.marks };
+  writeState(checkout, afterReport(beganAt, seen, minimumWaitMs), ports);
   return ok(told(reportMessage(report.value, keptIn, worktrees.unreadable)));
 }
 

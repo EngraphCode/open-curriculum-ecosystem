@@ -4,7 +4,7 @@
  * @remarks
  * Every worktree that git lists is looked at, the clone's own folder included, wherever it stands. Two
  * things are measured of each: the commit at its head, and its changes in no commit, with the time when the
- * newest was made. A digest of both tells the next look whether anything moved.
+ * newest was made. A digest of both is its mark, which tells the next look whether it moved.
  *
  * @packageDocumentation
  */
@@ -16,11 +16,12 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { Project, ProjectClone } from './clones.js';
 import { fewAtATime, git, linesOf, type LookContext, whyNot } from './look.js';
+import { compareMarks, type MarksCompared, type WorktreeMarks } from './worktree-marks.js';
 
 /** How many lines of one worktree's status are shown. */
 const STATUS_LINES = 10;
 
-/** One worktree with a commit, or a change that is in no commit, since the given time. */
+/** One worktree that moved since the last check. */
 export interface MovedWorktree {
   readonly folder: string;
   /** The commit at its head, which can be read in the clone's own folder too. */
@@ -35,20 +36,21 @@ export interface MovedWorktree {
 export interface WorktreeWork {
   readonly repository: string;
   readonly worktrees: readonly MovedWorktree[];
-  /** How many more worktrees there are, with neither. */
+  /** How many more worktrees there are, which did not move. */
   readonly quietWorktrees: number;
   readonly notSeen: readonly string[];
 }
 
+/** The last check, which a look compares with. */
+export interface Before {
+  readonly since: Date;
+  /** The marks that it left; absent where there are none, and then the times tell what moved. */
+  readonly marks: WorktreeMarks | undefined;
+}
+
 /** What lies in the worktrees, over every repository. */
-export interface WorktreeLook {
+export interface WorktreeLook extends Pick<MarksCompared, 'moved' | 'marks'> {
   readonly repositories: readonly WorktreeWork[];
-  /**
-   * A digest of every worktree: its head, its changes in no commit and the time of the newest. That one
-   * cannot be read is part of it, so this counts as moved once, and again only when it changes. Absent
-   * where the worktrees of a repository could not be listed.
-   */
-  readonly digest: string | undefined;
   /** The worktrees that could not be read, each with the reason. */
   readonly unreadable: readonly string[];
 }
@@ -79,7 +81,7 @@ interface ListedRepository {
 /** See what lies in every worktree of each clone. */
 export async function lookAtWorktrees(
   project: Project,
-  since: Date,
+  before: Before,
   context: LookContext,
 ): Promise<WorktreeLook> {
   const repositories = await Promise.all(project.clones.map((clone) => listOf(clone, context)));
@@ -87,21 +89,33 @@ export async function lookAtWorktrees(
   const measured = new Map(
     await fewAtATime(all, async (worktree) => [worktree.folder, await measure(worktree, context)]),
   );
-  const marks = all.map(({ folder, head }) => [folder, head, markOf(measured.get(folder))]);
+  const now = new Map(all.map((one) => [one.folder, markOf(one, measured.get(one.folder))]));
+  const allListed = repositories.every(({ listed }) => listed !== undefined);
+  const { moved, marks, differs } = compareMarks(now, before.marks ?? {}, allListed);
+  const hasMoved = (worktree: MeasuredWorktree): boolean =>
+    before.marks === undefined
+      ? lastMoved(worktree) >= before.since.getTime()
+      : differs(worktree.folder);
   return {
-    repositories: repositories.map((repository) => workOf(repository, measured, since)),
-    digest: repositories.some(({ listed }) => listed === undefined)
-      ? undefined
-      : createHash('sha256').update(JSON.stringify(marks)).digest('hex'),
+    repositories: repositories.map((repository) => workOf(repository, measured, hasMoved)),
+    moved,
+    marks,
     unreadable: [...measured].flatMap(([folder, one]) => whyNot(folder, one)),
   };
 }
 
-/** What the digest holds of a worktree beside its head. Its branch line is left out: a fetch changes that. */
-function markOf(one: Result<MeasuredWorktree, string> | undefined): unknown {
-  return one?.ok === true
-    ? [one.value.changedAt?.getTime(), ...one.value.status.slice(1)]
-    : 'cannot be read';
+/** The mark of a worktree. Its branch line is left out: a fetch changes that. */
+function markOf(
+  { head }: ListedWorktree,
+  one: Result<MeasuredWorktree, string> | undefined,
+): string {
+  const changes =
+    one?.ok === true
+      ? [one.value.changedAt?.getTime(), ...one.value.status.slice(1)]
+      : 'cannot be read';
+  return createHash('sha256')
+    .update(JSON.stringify([head, changes]))
+    .digest('hex');
 }
 
 /** List the worktrees of a clone, with the times of their commits, in two commands. */
@@ -188,14 +202,14 @@ function lastTouched(
 function workOf(
   { repository, listed, notSeen }: ListedRepository,
   measured: ReadonlyMap<string, Result<MeasuredWorktree, string>>,
-  since: Date,
+  hasMoved: (worktree: MeasuredWorktree) => boolean,
 ): WorktreeWork {
   const seen = (listed ?? []).map(({ folder }) => ({
     folder,
     one: measured.get(folder) ?? err('it was not looked at'),
   }));
   const read = seen.flatMap(({ one }) => (one.ok ? [one.value] : []));
-  const moved = read.filter((worktree) => lastMoved(worktree) >= since.getTime());
+  const moved = read.filter(hasMoved);
   return {
     repository,
     worktrees: moved.map(({ folder, head, lastCommit, status }) => ({
