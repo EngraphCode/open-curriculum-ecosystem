@@ -164,7 +164,7 @@ above; name the rule or ADR you read for the code you flag.
 - [ ] Tests do NOT verify types or data shape (that's the compiler's job)
 - [ ] Edge cases covered
 - [ ] Mocks are simple (complex mocks = code smell)
-- [ ] No global state reads or manipulation (`process.env`, `vi.stubGlobal`, `vi.mock`, `vi.doMock`, `vi.useFakeTimers`, `vi.setSystemTime`); no skipped or conditional test; no in-process test that starts a process or does any IO but stdio; no test of any kind reads `.agent/`; no assertion that pins configuration, copy or which calls were made
+- [ ] No global state reads or manipulation (`process.env`, `vi.stubGlobal`, `vi.mock`, `vi.doMock`); a test that relies on timers uses the framework's fake timers; no skipped or conditional test; no in-process test that starts a process or does any IO but stdio; no test of any kind reads `.agent/`; no assertion that pins configuration, copy or which calls were made
 
 ### Architecture
 

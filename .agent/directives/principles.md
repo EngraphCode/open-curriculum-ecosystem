@@ -897,10 +897,11 @@ Universal testing principles:
   as scripts reachable from a CI-gated task; every built binary carries at least
   one — new ones at landing, the pre-existing gap as recorded debt;
 - tests must never read or mutate `process.env`, global objects, module cache,
-  ambient env files, or `process.cwd()`; a validation check's composition root
-  may read ambient env and inject it;
+  ambient env files, or `process.cwd()`, and a test that relies on timers uses the test
+  framework's fake timers, putting the real ones back; a validation check's
+  composition root may read ambient env and inject it;
 - do not test types — tests are for runtime logic; a test that only proves a
-  type is deleted;
+  type goes, as [testing-strategy.md](testing-strategy.md) §Which Tests Exist, and Which Go says;
 - no useless tests — each test proves something about product code, never
   about test code;
 - no skipped tests, no conditional tests, no complex mocks, no complex test

@@ -51,7 +51,7 @@ may be leaked processes from an earlier session.
 
 - **Take the reading fresh,** by the instrument, and let it end before the work starts or a message states it. Never use a number
   from a note. Before heavy work beside others', take two low readings half a minute apart, and read again after it.
-- **Do not load the computer to provoke a fault:** provoke it inside the process, with an injected clock, scheduler or delay. Load that
+- **Do not load the computer to provoke a fault:** provoke it inside the process, with the test framework's fake timers, or an injected clock or delay. Load that
   is truly needed is short, of low priority, leaves cores free, and is announced with its purpose and its end. Endless
   loops can hold every core for hours, and every session on the computer with them.
 

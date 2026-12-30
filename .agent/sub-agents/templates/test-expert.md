@@ -131,7 +131,7 @@ it is called. In the test, its helpers and the product code it runs, it uses no 
 - no file read or write, committed fixtures included; no network call; no socket, loopback included,
   so `request(app)` on an imported app is a hit: call the handler directly;
 - no child process, fork or worker, nor a tool that starts one;
-- no clock read (`Date.now()`, `new Date()`, `performance.now()`), no timer, and no SDK
+- no read of the real clock (`Date.now()`, `new Date()`, `performance.now()`), no real timer, and no SDK
   initialisation with side effects.
 
 Read the helpers and the product code for these, not the test file alone. An E2E check may use IO
@@ -141,8 +141,7 @@ their IO and processes, a smoke check and a validator script are held to Step 2.
 binds a check too.
 
 **Global state.** No read or write of `process.env`, no `process.cwd()`, no `.env` or other runtime
-environment file. No `vi.mock`, `vi.doMock`, `vi.stubGlobal`, `vi.useFakeTimers` or
-`vi.setSystemTime`: configuration, a clock and a scheduler are injected. Only the composition root of
+environment file. No `vi.mock`, `vi.doMock` or `vi.stubGlobal`: configuration is injected. A test that relies on timers uses the framework's fake timers, and puts the real ones back. Only the composition root of
 an E2E or smoke check (runner config, global setup, entry script) may read the environment, validate
 it and inject the result. No test reads `.agent/`.
 
@@ -202,15 +201,16 @@ Ask of each test that passes the screen: does it **describe** an interface, or *
 Two cues: its name mirrors the function's (`calls fetchUsers`, where `returns the active users in the
 current organisation` describes), or it asserts on intermediate state or private fields.
 
-**Audit-shaped tests have zero design value.** Recommend rewriting as a description, or deletion where
-no behaviour loses its only proof, and never soften this finding.
+**Audit-shaped tests have zero design value.** Rewrite it or remove it as `testing-strategy.md`
+§Which Tests Exist, and Which Go decides, and never soften this finding.
 
 ### Step 5: Does It Bite?
 
 For each test under review, name the wrong product behaviour that would turn it red. If there is
-none, the test proves nothing: delete it. Look for an asserted value that never enters the run, an
-input that a likely wrong implementation passes too, a wait on an absence that is true before the
-event, and a failure for the wrong reason.
+none, the test proves nothing: it goes, or, where the testing strategy calls it a guard, it is a gap,
+and one that bites takes its place. Look for an asserted value that never enters the run, an input
+that a likely wrong implementation passes too, a wait on an absence that is true before the event,
+and a failure for the wrong reason.
 
 For a test added to close a gap in proof, look in the brief, the commit body and the pull request for
 the mutant that was tried and its result. If none has it, that is a finding. Do not run mutants
@@ -232,9 +232,8 @@ findings:
 - an existing test whose expectation was changed only to make it pass, where neither the brief nor the
   pull request says that the behaviour was meant to change;
 - a test deleted, an assertion loosened, a time limit raised or a retry added to get a pass. Deletion is
-  right only where the behaviour is gone, the test proved nothing, or another test at the same scale or
-  a lower one, which you name, proves it; an audit-shaped test goes only where no behaviour loses its
-  only proof.
+  right only where `testing-strategy.md` §Which Tests Exist, and Which Go removes the test, by its
+  steps; name the question.
 
 A test added alone for behaviour the base already has closes a gap, and is no landing fault. The test
 is still written first, but one commit holds both, so history cannot show it: ask for no evidence of

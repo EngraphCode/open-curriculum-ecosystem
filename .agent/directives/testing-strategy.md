@@ -30,9 +30,103 @@ describes it). The instrument, where one is adopted, is the host's (P10;
 would falsify the guard, prove the test bites) is in
 [`validation-strategy.md` §Prove the guard bites](validation-strategy.md).
 
+## Which Tests Exist, and Which Go
+
+"Tests prove behaviour by kind, not by instance", and "tests prove behaviour, only behaviour". Words
+in quotation marks in this section are the owner's, 2026-12-28; the rest is our reading.
+
+Take one test, or one case of it, through the questions from top to bottom. It ends as one of four:
+
+- **It stays:** no question gives another answer.
+- **It is rewritten:** the old one stays until the new one has landed. Read on all the same: where a
+  later question says that it goes, it goes.
+- **It goes,** by the steps under the questions.
+- **It is a question about the product:** ask it, and remove nothing until it is answered.
+
+**First: is it a guard?** Name the fault that it looks for as something that somebody would meet, and
+not as an edit to the code. It is a guard when that fault could harm people or lose what cannot be got
+back: privacy, sign-in, security, lost data, evidence or advice shown to teachers or pupils,
+accessibility, or a check that stops a destructive act. If you cannot rule that out, it is a guard.
+**No question below removes a guard, or one case of it, until a named test has been seen to turn red on
+the same fault. Until then it stays, or is rewritten**, also when it looks like configuration, a
+duplicate or a test of another system, and also where a rule elsewhere, on this page or any other,
+says to delete it. A guard that no fault turns red is a gap: write the one that does.
+
+1. **Does it assert something that our product does, as a user or a program meets it?** Tests that prove
+   "config rather than behaviour", "implementation rather than behaviour" or "test code rather than
+   product code", or that "test mocks rather than product code", "remove zero risk". So one that only
+   repeats our configuration or the code's own steps, or that runs only code written in the test, goes,
+   even though an edit would turn it red. One that does show behaviour that matters, but by way of the
+   code's own steps, is rewritten. Where configuration is the product, such as a lint rule or a policy
+   that a guard reads, "we still test the behaviour of that product, not how we configure that product":
+   what is bad is refused, and what is good passes. Of a message, the behaviour is "does the message we
+   pass end up in the right place", never its wording; a code or a line that a program reads is a value.
+2. **Is a test the right tool?** "We use the right tools for each type of proof": the type checker for
+   types, the lint system for syntax, the dependency checker for which part may import which, the
+   unused-code checker, the formatters for layout. It goes, once that tool is seen to refuse the fault
+   in that file, in a gate that runs before every merge. What our code does with bad input at run time,
+   and which values it sends, is behaviour, which no type proves.
+3. **Does it stop at the edge of our own code?** Tests of "external systems, such as installed packages,
+   network services, OS services, remove zero controllable risk, and cost in complexity and fragility,
+   they must be removed. We test our systems, not other systems. The only exception is running UAT
+   tests against a live service, which by definition must exercise external systems". One that asserts
+   only the other system's own rules goes. A library that our result is made of may run in the test,
+   which asserts our result. A client that hands something on to another system may not: that test is
+   rewritten to prove that what we hand over "satisfies the contract required", and where that is hard,
+   "we have a problematic coupling", which is mended in the product first. That our built program starts
+   and answers, and that our own rules, taken together, still refuse a fault, are ours to prove. UAT
+   (user acceptance testing) is never in the in-process run.
+4. **What risk does it remove?** Say who would be harmed, how badly and how likely. "Tests that remove
+   zero or negligible risk must be removed": it goes where the fault could hardly happen. Where it
+   could, but would harm nobody, "That is a product design concern, and it prompts a discussion": it is
+   a question about the product. By our reading, a developer's lost time is harm.
+5. **Does it prove a kind, or one more instance?** One case for each kind stays, and the others go. A kind
+   is one way in which our product could go wrong alone: a condition, a boundary value, a part of a
+   pattern, a way of getting a match wrong, or, while the product holds a list of what it refuses, hides
+   or lets through, each entry whose loss would do harm. A rule that refuses everything outside a short
+   allowed list is proven by one made-up name: change the product first, and then the cases.
+6. **Would another test turn red on the same fault?** "redundant tests must be removed". Judge twins
+   together, so that one stays. A unit test and the one proof of how parts are joined are not twins
+   ([`tdd-as-design.md` §Why Scales Are Complementary](tdd-as-design.md#why-scales-are-complementary)).
+   "in each case it is worth asking, can we step back and test a more general behaviour somewhere else
+   that would cover all of these cases". If so, they are rewritten as that one, but a higher proof never
+   stands in for the unit test.
+7. **Is it built as a test must be?** If not, it is rewritten:
+   - It is at "the lowest level where their proof is valid". Tests that need the entire system "should
+     only ever be a few"; by our reading, what §Smoke Checks and §Browser Proof Surfaces require is among
+     them. A test that is slow because of what it loads shows a coupling in the product.
+   - It meets §Philosophy and §Rules: in process no IO other than stdio, simple fakes passed in, no
+     skipped or conditional case, no wall-clock ceiling.
+   - "any test that relies on timers, they must all, always, use the fake timers that the testing
+     framework provides". A test that can await the event itself needs no timer. By our reading, a time or
+     a clock that the product takes as a parameter is a value, and no timer; and a wait that it takes as
+     one may be a fake that settles at once. A fake that holds waits and fires them later is a home-made
+     timer, and a poll on the real clock relies on timers too: both use the framework's.
+   - Isolation is "an invariant requirement for all tests regardless", and "means that no state is
+     shared", in one file as across files. A process for each file hides shared state, and cures nothing.
+
+**Before a test or a case goes, the old form of a rewritten one included:**
+
+- Judge all the removals of one change as a set: no test on the list is the one that stays for another.
+- Where question 1, 2, 3 or 4 removes it, and it is no guard, no other test need stay. Say why the fault
+  is not ours or could hardly happen, or which tool refuses it.
+- In every other case, name each fault that it would catch, make it in the product, and see an assertion
+  of the test that stays turn red (§Prove the guard bites). Make it on the line that a user's call
+  passes: a test that calls a function directly proves nothing about how that call reaches it. Look
+  also for a second run, a second event, or state that an earlier run left.
+- A new test lands first, or in the same commit. For a guard it also shows that what is good passes,
+  so that a guard which refuses everything fails it.
+- The pull request names, for each, the question that removed it, and the test or the reason above.
+
+In a review, ask the other way too: which behaviour would do real harm if it broke, and has no test?
+
+**The category `fixme` holds a test too slow for the local hooks, until its mend.** "everything labelled fixme counts
+as a bug, and bugs are almost always highest priority, so that category should never linger". It still
+runs before every merge, so it is no skip; Playwright's `test.fixme`, which does skip, stays forbidden.
+No test goes into it until a runner and a CI task run it; how a test is marked is settled with them.
+
 ## Philosophy
 
-- ALWAYS test behaviour, NEVER test implementation
 - **Tests are held to the same standard as every other line of code, if
   anything a higher one.** A good test is the living description of intent
   and correctness; product code may change freely and be accepted while it
@@ -50,11 +144,8 @@ would falsify the guard, prove the test bites) is in
   a configuration value and never asserts an implementation shape.
   Configuration is guaranteed by construction or by a validator.
 - **Tests are forbidden real IO and child processes; validators start the
-  minimum and alter nothing** (owner, 2026-09-29, as two seats relayed it: "tests are
-  FORBIDDEN to create real IO and child processes. I don't want excuses or
-  carve outs, we have these rules for a reason", and "validation scripts can
-  start real processes, but they are to be kept to a MINIMUM, and they are
-  FORBIDDEN from altering the code or triggering builds"; the same day: "There
+  minimum and alter nothing** (owner, 2026-09-29, as two seats relayed it: his words are in
+  [validation-strategy.md](validation-strategy.md) §Validators; the same day: "There
   are consistent, strict test rules in all Practice repos. There are
   validation scripts for checks that do not belong in tests. The validation
   scripts have been abused in order to avoid the strictures of the tests, this
@@ -65,24 +156,19 @@ would falsify the guard, prove the test bites) is in
   of the individual tasks. ALL CI tasks should be run through Turbo."). A check that
   asserts behaviour is a test: in-process, no IO, dependencies injected, never
   an inspection of which calls were made, a pinned literal or a count of work
-  done. A validation script exists only for a check that cannot be a test; it
-  runs the built artefact, alters no code (no repair mode, formatter write,
-  install or build) and is counted; a smoke that alters code is misfiled and
-  comes out. The IO and process bans bind tests run by the test runner; a
-  smoke check is a test of broad user behaviour, bounded as a script by
-  [validation-strategy.md](validation-strategy.md) §Validators. Every CI task must run through Turbo with declared inputs, and each
+  done. A validation script is bounded by [validation-strategy.md](validation-strategy.md)
+  §Validators and is counted; a smoke that alters code is misfiled and comes
+  out. Every CI task must run through Turbo with declared inputs, and each
   gate run records its total and per-task time before a cure is chosen.
 - Prefer pure functions and unit tests
 - Always use TDD at ALL levels (unit and integration tests; an E2E check is
   written first in the same way)
-- Prefer unit tests over integration tests
-- Prefer integration tests over E2E checks
 - **In-process tests never, under any circumstances, use or create IO other
   than stdio.** Every unit and integration test, every helper such a test
   imports, and the product code it runs: no filesystem, no network, no
-  socket (loopback included), no process spawn, no clock, no environment
+  socket (loopback included), no process spawn, no real clock or timer, no environment
   read. This is an absolute invariant, not a matter of degree (owner,
-  2026-09-14 and 2026-09-15); a test that uses or creates IO is an error
+  2026-09-14 and 2026-09-15; fake timers: owner, 2026-12-28); a test that uses or creates IO is an error
   (owner, 2026-09-06). There is no allowlist, no exemption and no carve-out,
   and a reviewer's precedent never licenses one
   ([PDR-091](../practice-core/decision-records/PDR-091-precedence-is-not-approval.md)):
@@ -126,17 +212,11 @@ would falsify the guard, prove the test bites) is in
   BRANCH in the fake belong to a higher test scale, not a cleverer
   fake. Pre-flagging a parametric-fake deviation with its rationale in
   the review request is what makes the admission cheap.
-- NEVER test external functionality, that is not under our control
-- NEVER add complex logic to tests - it risks testing the test code rather than the code under test
-- Always ask what a test is proving - it should prove something useful about the code under test
-- Each proof should happen ONCE - repeated proofs are fragile and waste resources.
-  This never leaves out the unit test: see
-  [`tdd-as-design.md` §Why Scales Are Complementary](tdd-as-design.md#why-scales-are-complementary)
-- NEVER manipulate global state in tests - no `process.env` reads
-  or mutations, no `vi.stubGlobal`, no `vi.mock`, no `vi.doMock`, no
-  `vi.useFakeTimers` or `vi.setSystemTime`.
-  Product code must accept configuration, and a clock or scheduler, as
-  parameters. For React components that fetch or derive async
+- NEVER manipulate global state in tests: no `process.env` reads or mutations, no
+  `vi.stubGlobal`, no `vi.mock`, no `vi.doMock`. A test that relies on timers uses the
+  framework's fake timers, and puts the real ones back.
+  Product code must accept configuration as a parameter, and may accept a time or a clock
+  as one. For React components that fetch or derive async
   state, the DI seam that makes this holdable is the view-binder
   split — views take state as props, a two-line binder owns the
   hook, tests render the view with literal states, zero mocks
@@ -144,21 +224,10 @@ would falsify the guard, prove the test bites) is in
 
 ## Rules
 
-- **TDD = test + product code as PAIRS, in one landing** - ALWAYS
-  use TDD, prefer pure functions and unit tests. Each cycle is a
-  single landing unit (one commit): write the failing test first
-  (Red), then the product code that makes it pass (Green), then
-  refactor with the test as the safety net (Refactor). Test and
-  product code travel together, never separated across commits.
-  If a test cannot be greened in a single landing, the slice is
-  too big — break it into smaller test+code pairs and land each
-  as its own cycle. Every commit ends with all tests passing.
-- **Test real behaviour, not implementation details** - We should
-  be able to change _how_ something works without breaking the test
-  that proves _that_ it works.
-- **Test to interfaces, not internals** - Tests should be written
-  to the interfaces, not the internals. Closely related to test
-  behaviour not implementation.
+- **TDD = test + product code as PAIRS, in one landing** - ALWAYS use TDD: the failing test first
+  (Red), then the product code that makes it pass (Green), then refactor with the test as the
+  safety net (Refactor). The rule is in
+  [`tdd-as-design.md` §The Atomic Landing Invariant](tdd-as-design.md#the-atomic-landing-invariant).
 - **Assert effects, not constants** - Test observable product
   behaviour through the interface, not the value of internal
   constants or configuration collections.
@@ -238,29 +307,19 @@ would falsify the guard, prove the test bites) is in
   One that changes a value of our own configuration and leaves every
   required result as it was (in the instances, a directory prefix and
   flags handed to git) survives because this rule is working; one that
-  alters a required result (a status code, a retry limit) is a gap,
+  alters a required result (a status code, what a caller gets when the retries run out) is a gap,
   however the value is written. Hold an assertion against this rule
   before adding it because a mutant survives.
-- **No useless tests** - Each test must prove something useful
-  about the product code. If a test is only testing the test or
-  mocks, delete it.
-- **Do not test types** - Tests are for logic, types are explored
-  through creating tests, but types cannot be tested. If test only
-  tests types, delete it.
 - **KISS: No complex logic in tests** - Complexity in tests is a
   signal that we need to step back and simplify, the code and the
   test.
-- **KISS: No complex mocks** - Mocks should be simple and focused,
-  no complex logic in mocks, or we risk testing the mocks rather
-  than the code. Complex mocks are a signal that we need to step
-  back and simplify the code or our approach.
 - **KISS: a large fixture, an allowlist or a helper definition inside a
   test is a design smell** - logic a test carries as a fixture, an
   allowlist or a helper belongs in product code as the source of truth;
   relocate it there and let the test read it (owner preference,
   2026-03-08; graduated 2026-10-01 at the owner's card).
-- **No skipped tests** - Fix it or delete it. Skipping mechanisms
-  (`it.skip`, `describe.skip`, `test.todo`, `it.todo`, `xit`,
+- **No skipped tests** - Fix it, or delete it where §Which Tests Exist says so. Skipping mechanisms
+  (`it.skip`, `describe.skip`, `test.fixme`, `test.todo`, `it.todo`, `xit`,
   `xdescribe`) are forbidden outright. A check that needs an external
   resource fails fast with a helpful error, never silently skips. Validation
   scripts requiring external resources are standalone scripts, not
@@ -282,14 +341,13 @@ would falsify the guard, prove the test bites) is in
   gated in-process test is the conditional-test defect class expressed
   through an assertion value: it is nondeterministic pass/fail across
   environments, and ANY finite ceiling fails under sufficient host
-  contention. The cure is DELETE — no deterministic assertion is
-  recoverable from wall-clock. A genuinely-owned cost budget belongs in
+  contention. The cure is to delete that assertion, since no deterministic one is
+  recoverable from wall-clock; §Which Tests Exist decides what becomes of the test. A genuinely-owned cost budget belongs in
   a benchmark instrument (an on-demand script, reporting not gating),
   never in the test suite. Must-nots: raising the ceiling, retry-wraps,
   tolerance bands, relative bounds, or slicing the corpus out of
-  behavioural tests (test-expert ruling, 2026-07-06: three wall-clock
-  suites deleted; the real-corpus import design itself ruled conformant
-  and retained). The benchmark instrument's method is growth, never
+  behavioural tests (test-expert ruling, 2026-07-06). The benchmark
+  instrument's method is growth, never
   absolute time: time the same operation at two input sizes and compare
   the ratio (about two for a doubling when linear). A fast machine hides
   a quadratic behind a small constant: a 200 KB word took 1.4 s locally
@@ -297,11 +355,7 @@ would falsify the guard, prove the test bites) is in
   the Bash-guard matcher), and the two-size ratio would have shown it in ten
   seconds.
 
-- **No ambient global state access** - Tests MUST NOT read or mutate
-  `process.env`, use `vi.stubGlobal`, `vi.mock` or `vi.doMock`, or
-  replace the clock with `vi.useFakeTimers` or `vi.setSystemTime`. If a
-  function needs configuration or the time, refactor it to accept the
-  configuration, or a clock or scheduler, as a parameter.
+- **No ambient global state access** - §Philosophy has the ban, and says what a test that relies on timers uses.
   A validation check's composition root (a smoke or E2E check's runner
   config, global setup or entry script) may read ambient env, validate
   it, and inject the result. Test files and other setup files must not read
@@ -316,9 +370,7 @@ would falsify the guard, prove the test bites) is in
   excludes vitest's own configured pool — the restriction is on
   what _test code_ does, not the runner. Process spawning creates
   handles that prevent clean worker exit, causes CI hangs, and
-  violates the principle of using the right tool for the job. Use
-  the right tool: ESLint for boundary enforcement, Playwright for
-  browser testing, vitest for runtime logic.
+  violates the principle of using the right tool for the job (§Which Tests Exist, question 2).
   A child's stdio topology or exit and signal fidelity is real process
   IO; where no injection seam below it can carry the proof (a fake would
   model libuv engine semantics, the "double models the engine" trap), the
@@ -378,8 +430,8 @@ cure arms reverted because `once` had already cleared the fired listeners
 A fake that models a vendor SDK's INTERNALS is wrong twice over: it encodes
 guesses about the engine (wrong twice in two rounds on PR #618), and its
 green proves conformance to the guess, not the behaviour. Fakes assert only
-the handler's own observable behaviour at its boundary; composition with
-the real engine is proven by a validation check against the real SDK. Related trap: an
+the handler's own observable behaviour at its boundary, where it is also proven that what we
+hand over meets the vendor's contract (§Which Tests Exist, question 3). Related trap: an
 `isError`-shaped assertion is unfalsifiable as a liveness check when
 unmatched anchors return well-formed empty envelopes — assert on content,
 not on error-shape absence.
@@ -470,10 +522,7 @@ wider net. The scope words stay, because the questions they name stay:
   broad user-interface interactions — the built artefact, invoked
   exactly as production invokes it (plain `node dist/...`, the
   installed binary, the deployed URL), never source through a
-  test-runner loader. Broad user-interface behaviour, maximum
-  execution-surface fidelity. A smoke check is a test of broad user
-  behaviour, run as a CI-run script under plain `node`, never by the
-  test runner. Full definition, the per-artefact-class minimum
+  test-runner loader. It is a script that CI runs under plain `node`. Full definition, the per-artefact-class minimum
   truth-sets, and the new-binary requirement:
   [§Smoke Checks — Artefact Viability](#smoke-checks--artefact-viability).
 
@@ -511,11 +560,6 @@ describe("UserService Integration Test", () => {
   });
 });
 ```
-
-The key distinction: Integration tests import and test code
-directly. They never spawn processes, open sockets, test deployed
-systems, or exchange with any running system; no network-shaped
-exchange is permitted, loopback included (§Test Types).
 
 ### Stubs vs Fakes
 
@@ -640,9 +684,6 @@ Constraints:
 
 ### Design Approaches
 
-- Test Driven Development (TDD): Write tests before writing code
-  at ALL levels. Tests PROVE correctness and specify desired
-  behaviour.
 - Behaviour Driven Development (BDD): Write integration tests and
   E2E checks before writing code. They PROVE we are creating the
   **desired behaviour and impact** at the integration point and
@@ -654,7 +695,8 @@ TDD applies to unit tests, integration tests and E2E checks. An E2E
 check is an out-of-process test (§Out-of-process checks) and the cycle
 discipline applies to it unchanged. Each level describes its own
 scope of behaviour. All product code that has behaviour must have a unit
-test, and where a user's result rests on how parts are joined, one proof
+test (where its failure would harm nobody, ask first whether the product needs it: §Which Tests
+Exist, question 4), and where a user's result rests on how parts are joined, one proof
 above the unit level is added ([`tdd-as-design.md` §Why Scales Are Complementary](tdd-as-design.md#why-scales-are-complementary)):
 
 | Test Level      | What It Describes               | Scope of Behaviour              |
@@ -663,45 +705,18 @@ above the unit level is added ([`tdd-as-design.md` §Why Scales Are Complementar
 | **Integration** | How units compose at a boundary | Medium — wired pieces           |
 | **E2E**         | Running-system behaviour        | Broad — whole user-facing flow  |
 
-Higher-level tests describe broader swathes of behaviour. They
-take more product code to make pass because the behaviour they
-specify is composed from many smaller pieces. Lower-level tests
-give fast feedback and pinpoint failures; higher-level tests
-prove the system delivers value as a whole. Where a user's result rests
-on how parts are joined, both are required.
-
 A test file's opening comment names which surface each of its tests proves (the source, the
 configuration, the rendered adapter), so a reader knows what a green run certifies (2026-10-03).
 
-**The cycle is the same at every level**: write the failing test
-that specifies the next slice of behaviour, write the product
-code that makes it pass, refactor while keeping it green — all
-in one landing. Across multiple cycles you build up the system
-with tests describing it at each level it needs. Each commit ends with
-all tests passing at every level.
-
-**Parallel cycles across levels**: a single delivery often needs
-test+code pairs at multiple levels — a higher-level test may
-require several lower-level cycles before it can be greened.
-Order the cycles so each commit is internally complete (its own
-test passes) and the higher-level test goes green in the commit
-that adds the final piece it needs. The higher-level test is not
-written ahead and left failing for multiple commits; it is
-written in the commit where it can be made to pass.
-
-**Key Insight**: If tests lag behind code at ANY level, TDD was
-not followed at that level. If tests sit failing or skipped
-across multiple commits at any level, TDD was not followed —
-the slicing was wrong.
+**The cycle is the same at every level**, and each commit ends with all tests passing at every
+level. [`tdd-as-design.md` §The Atomic Landing Invariant](tdd-as-design.md#the-atomic-landing-invariant)
+has it, with the order of cycles for a delivery that needs pairs at several levels.
 
 ## Development Workflow
 
-- ALWAYS USE TDD at ALL levels
-- Use Vitest for all in-process tests (unit + integration)
 - HTTP E2E checks use the HTTP E2E driver the host declares (P9), only
   against a separately running system; an integration test calls the
   handler below the listener and opens no socket (see §Test Types)
-- Use Playwright for UI E2E checks
 - Protocol E2E checks use the protocol client the host declares (P9)
 - Tests live next to the code they test, not in a `test` directory
   - Unit tests live next to the pure function file containing the
@@ -758,9 +773,6 @@ FIRST, before changing implementation — within the same landing.
 - At every commit, all tests pass. No commit ends with a failing
   or skipped test.
 
-This ensures tests remain specifications and that every commit
-leaves the tree in a green state.
-
 ## When a Defect Is Found
 
 Every issue earns a check
@@ -768,7 +780,7 @@ Every issue earns a check
 product behaviour the check is a test: write the test that reproduces
 the defect (Red) BEFORE the fix, at the same level as the defective
 behaviour, then land test + fix in one commit (Green). Describe the
-class the defect generalises to — parametrise or add sibling cases —
+class the defect generalises to, with one case for each kind (§Which Tests Exist, question 5),
 not only the reported instance.
 
 When the issue is not product behaviour, the check is the appropriate
@@ -776,12 +788,9 @@ kind instead; the spectrum lives in principles.md §Code Quality.
 
 ## Refactoring TDD
 
-For refactoring that does not change public API (runtime behaviour
-unchanged), the RED phase is compiler errors from signature
-changes, not runtime test failures. Update test call sites first.
-Existing tests are the safety net: run them before and after the split.
-Where the behaviour you will move has no passing test, add that test
-first; add none of inner structure.
+For refactoring that does not change public API, the rule is in
+[`tdd-as-design.md` §The Atomic Landing Invariant](tdd-as-design.md#the-atomic-landing-invariant).
+Run the existing tests before and after the split.
 
 For type-derivation fixes, use `satisfies` as a compile-time
 anchor: `{ flat: 'value' } satisfies MyType` fails type-check if
@@ -891,7 +900,7 @@ The values the shared text above names by parameter, for this host (OCE).
   in the browser. Integration tests include MCP protocol compliance testing
   over in-process calls. An HTTP harness exercises the HTTP/JSON-RPC exchange
   but not SSE transport serialisation; keep MCP-client-SDK E2E checks
-  alongside it for transport fidelity.
+  alongside it to prove what our server sends over that transport, never to prove the SDK.
 - **P12, E2E and smoke locations**: each workspace's `e2e-tests/` directory
   with `*.e2e.test.ts` (Vitest, run by the workspace's `test:e2e`);
   Playwright `*.spec.ts` under the config's `testDir`; smoke files under
