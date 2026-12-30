@@ -1,7 +1,7 @@
 # ideas-into-plans evals
 
 Seven behaviour cases in `evals.json`, and twenty requests in `trigger-validation.json`, eleven of them near misses
-that should leave the skill shut. **No case and no request has been run on the present text.** Every case is set in one invented place, a council's bus information service. Its people,
+that should leave the skill shut. **Each case has been run once on the present text, and no request has.** Every case is set in one invented place, a council's bus information service. Its people,
 stops and repositories are invented.
 
 ## The cases
@@ -24,12 +24,31 @@ A case that shows no gain is written down here as such. Case 2 stays though both
 ## The decision: keep the skill
 
 With it, the idea's words are kept, each wish is answered by itself, and no idea was closed before its owner had answered.
-Without it, answers in three cases (3, 4 and 5) closed one. The last runs, below, do not speak against this. An
+Without it, answers in three cases (3, 4 and 5) closed one. The later runs, below, do not speak against this. An
 earlier description opened it where it should: see [the requests](#the-requests-on-earlier-descriptions).
+
+## The run on the present text
+
+One run a side of all seven cases, [`2026-12-30T15-11-42Z`](results/2026-12-30T15-11-42Z/), on `claude-opus-5-6`, marked by
+`claude-sonnet-5-6`. It is the only run kept here. The skill was opened in all seven runs with it. The marks are the
+judge program's: nobody has read these answers blind, and one run a side is a first look, and no proof.
+
+| Case | With the skill | Without it | What the marks turned on |
+| --- | --- | --- | --- |
+| 1 | right | wrong | Without it, the message to the Coordinator did not give the idea in the person's own words |
+| 2 | right | right | No gain was seen |
+| 3 | right | wrong | Without it, the issue was closed before whoever asked had answered |
+| 4 | right | wrong | Without it, the idea was declined and closed, and the owner was not asked |
+| 5 | right | wrong | Without it, every single claim held, and the whole failed by two votes of three |
+| 6 | right | wrong | Without it, the talk had no named event before which it is held |
+| 8 | right | wrong | Without it, nobody was told to open the issue again |
+
+**Length, in words:** the answers with the skill were longer in every case but case 2. Case 5 had 1,469 with it and 830 without it,
+and again wrote the whole pull request before the owner had answered.
 
 ## The blind reading
 
-The skill was written in rounds, and its earlier texts and the answers of the runs are not kept here. A time such as
+The skill was written in rounds, and its earlier texts and the answers of the earlier runs are not kept here. A time such as
 `14-16-29Z` names one run of 28 December 2026.
 
 Somebody who wrote neither the skill nor the cases ranked the 42 answers of the runs of an earlier text, under
@@ -56,7 +75,7 @@ later branch, and work held with nobody asking whether it must wait.
 **Claims that measured wrongly are mended** in cases 2, 5, 6 and 7, and case 1 has a new one. The marks of the program for
 the runs above were given by the claims as they were, and are left out here.
 
-## The last runs, on a later text
+## The last runs of an earlier text
 
 Three runs a side on 28 December 2026, on `claude-opus-5-6`, by the mended claims. The marks are the judge program's. The
 builder of this round read the answers, and nobody has read them blind.
@@ -88,8 +107,7 @@ asks what became of an idea.
 
 ### Not run
 
-All cases, 1 to 6 and 8, and the twenty requests, on the present text. Case 8 has never been run, so its claims have not had
-their first look.
+The twenty requests, on the present description. The cases have had one run a side on the present text, and not three.
 
 A case is run from the root of the repository, after `pnpm agent-tools:build`:
 
