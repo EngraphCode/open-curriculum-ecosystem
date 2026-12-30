@@ -62,8 +62,9 @@ is amended, or a skill is written or amended.
    - **PDRs, in a dedicated pass:** the seat that [step 8](step-8.md), item 3, names writes them on best effort. The
      close report lists what was written, for the owner to read, and is no approval gate (PDR-104).
    - **ADRs, and everything in any other pass:** the user decides whether each is promoted, sent elsewhere or left.
-     Ask on a card, one decision at a time and with your recommendation, as
-     `.agent/skills/start-right/references/putting-a-question.md` says, and never by a list.
+     Each candidate goes to them on a card of its own, as it is found: one decision, with your recommendation, as
+     `.agent/skills/start-right/references/putting-a-question.md` says. Never ask by a list, the session's own
+     record included.
 
    **7b. Decide each field note in the pass's scope,** whatever an earlier pass said of it. Is it stable (not contradicted
    by recent work)? Has it a home now?

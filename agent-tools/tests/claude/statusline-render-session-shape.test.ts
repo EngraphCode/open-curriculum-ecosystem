@@ -20,7 +20,6 @@ const markRow = (row: string): string => `${GREEN}${row}${RESET}`;
 function parts(sessionShape: SessionShape | undefined): StatuslineParts {
   return {
     identity: 'Monsoon guards Cirrus',
-    ownerAttention: undefined,
     effortLevel: undefined,
     identityPrefix: 'a1b2c3',
     sessionMarks: undefined,
@@ -94,13 +93,9 @@ describe('renderStatusline — whether the person is here', () => {
     expect(renderStatusline({ ...parts(NO_CHANNEL), presence })).toBe(
       `${IDENTITY}${SEP}${icon}\n${PLACE}`,
     );
-    const [row] = renderStatusline({
-      ...parts(CHANNEL_LIVE),
-      presence,
-      ownerAttention: { kind: 'number', waiting: 3, link: 'https://example.com/jobs' },
-    }).split('\n');
-    expect(row).toContain(`${IDENTITY}${SEP}${FEATHER} ${icon}${SEP}`);
-    expect(row).toContain('\u{1F514}3');
+    expect(renderStatusline({ ...parts(CHANNEL_LIVE), presence })).toBe(
+      `${IDENTITY}${SEP}${FEATHER} ${icon}\n${PLACE}`,
+    );
   });
 });
 
