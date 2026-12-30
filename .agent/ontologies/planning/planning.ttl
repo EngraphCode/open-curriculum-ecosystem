@@ -1818,12 +1818,12 @@ plan:ownersYes a plan:WaitEnd ;
 plan:withinPlan a plan:WaitEnd ;
   dcterms:identifier "01a2c437-6fe1-7ba3-81d3-a90efd0ea0f0" ;
   rdfs:label "within a plan"@en ;
-  skos:definition "A step, a part, a goal or a moment, such as \"goes live\", of a plan or a job card that has an id. That id stands beside it, by `firstWithin` or `thenWithin`. A whole plan is its own id, and not this."@en .
+  skos:definition "A step, a part, a goal or a moment, such as \"goes live\", of a plan or a job card that has an id, where the thing has no address of its own. That id stands beside it, by `firstWithin` or `thenWithin`. A whole plan, or a step or a part with an address of its own, is that address, and not this."@en .
 
 plan:outsideEvent a plan:WaitEnd ;
   dcterms:identifier "01a2c437-6fe1-7d06-8aa9-40f0917d5241" ;
   rdfs:label "outside event"@en ;
-  skos:definition "An event outside all plans, which somebody could see has happened."@en .
+  skos:definition "An event or a state outside all plans, which somebody could see has happened or holds. Among these is an act of the human engineer that is no yes, signature, answer or order, such as reading a page."@en .
 
 plan:unnamed a plan:WaitEnd ;
   dcterms:identifier "01a2c318-5344-7247-8381-ef4bf0322c78" ;

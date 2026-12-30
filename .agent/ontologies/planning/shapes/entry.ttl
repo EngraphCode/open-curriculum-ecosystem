@@ -7,8 +7,8 @@
 
 # What an entry of the prose of a plan holds, with what it tells to wait or not to wait, and what is said of the order of a list.
 # Of an entry, only what a program needs to put the prose together again is asked for. A wait, and what is told not to wait,
-# name both their things, and a wait what it holds back. A thing that is within a plan has the id of that plan beside it. Any
-# other field may be missing.
+# name both their things, and a wait what it holds back. A thing that is within a plan has the id of that plan beside it. A thing
+# that is a word of the ontology is a declared end of a wait. Any other field may be missing.
 
 rule:entry-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-7b46-8925-ec270af5dec0" ;
@@ -74,7 +74,17 @@ rule:told-within-plan a sh:NodeShape ;
       [ sh:not [ sh:path plan:thenThing ; sh:hasValue plan:withinPlan ] ; sh:property [ sh:path plan:thenWithin ; sh:maxCount 0 ] ]
     ) ] ;
   sh:severity sh:Violation ;
-  sh:message "A `plan:firstThing` that is `plan:withinPlan` has one `plan:firstWithin` beside it, and such a `plan:thenThing` has one `plan:thenWithin`: the id of the plan or the job card that the thing is a step, a part, a goal or a moment of. It is an id that this check reads, of a whole plan and never of a part of one, such as a criterion. Beside any other value stands no such address: take it out, or write `plan:withinPlan`. Where the thing is a whole plan, its id is the value itself." .
+  sh:message "A `plan:firstThing` that is `plan:withinPlan` has one `plan:firstWithin` beside it, and such a `plan:thenThing` has one `plan:thenWithin`: the id of the plan or the job card that the thing is a step, a part, a goal or a moment of. It is the id of a whole plan, never of a part of one, such as a criterion, and of one that this check reads: a plan of another repository is known only where the check is given that repository as a root, by `--root <repository>=<the folder of its plans>`. Beside any other value stands no such address: take it out, or write `plan:withinPlan`. Where the thing is a whole plan, or a step or a part with an address of its own, that address is the value itself, and `plan:withinPlan` is not used." .
+
+rule:told-end-declared a sh:NodeShape ;
+  dcterms:identifier "01a2c43d-f64c-7740-8dc4-980f93e773fe" ;
+  rdfs:comment "Reads, for each of the two things of a wait and of a `plan:ToldNoWait`, whether an address in the namespace of the ontology itself is a declared `plan:WaitEnd`." ;
+  sh:targetClass plan:ToldWait , plan:ToldNoWait ;
+  sh:node [ sh:property
+    [ sh:path plan:firstThing ; sh:or ( [ sh:class plan:WaitEnd ] [ sh:not [ sh:pattern "^https://example\\.org/oce/planning#" ] ] ) ] ,
+    [ sh:path plan:thenThing ; sh:or ( [ sh:class plan:WaitEnd ] [ sh:not [ sh:pattern "^https://example\\.org/oce/planning#" ] ] ) ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A `plan:firstThing` or a `plan:thenThing` that is written with `plan:` is one of the ends of a wait: `plan:withinPlan`, `plan:outsideEvent`, `plan:ownersYes`, `plan:unnamed` or `plan:cannotTell`. Look at the spelling, since no other word of the ontology may stand there. A thing with an id is named by its whole address, with no `#` in it." .
 
 rule:list-order-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-782b-8cb1-3daf3f803d6d" ;
