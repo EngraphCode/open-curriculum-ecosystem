@@ -224,7 +224,7 @@ Canonical skills live under [`skills/`](skills/), each at
 | Cognition                 | `cognition/metacognition`, `reason`, `concept-exploration`, `free-play`, `proportionality`, `retrospective`, `cricket`, `structured-inquiry`, `experiment`                                                                 |
 | Knowledge                 | `knowledge/field-notes`, `graduate`, `one-home`                                                                    |
 | Change custody            | `change-custody/commit-and-push`, `pr-lifecycle`, `semantic-merge`, `complex-merge`                                                                       |
-| Planning                  | `planning/plan`, `planning/agree-goals`, `planning/ticket-management`, `planning/user-value`                                                                                                                                                |
+| Planning                  | `planning/plan`, `planning/split-a-plan`, `planning/agree-goals`, `planning/ticket-management`, `planning/user-value`                                                                                                                                                |
 | Specification             | `specification` (modes: write, connect, assess)                                                                                                                   |
 | Collaboration             | `comms-channels`, `coordination-fold`, `set-up-worktree-lane`, `inter-practice-collaboration`                                          |
 | Lever authoring           | `lever-authoring/author-skills` |

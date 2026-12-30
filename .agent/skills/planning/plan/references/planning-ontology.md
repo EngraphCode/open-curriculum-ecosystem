@@ -1,6 +1,6 @@
 # Plan: the planning framework
 
-Part of [the `plan` skill](../SKILL-CANONICAL.md). Read the first part when the framework is new to you, and the rest before you run the work under a plan, or split one.
+Part of [the `plan` skill](../SKILL-CANONICAL.md). Read the first part when the framework is new to you, and the rest before you run the work under a plan.
 
 Plans form one graph. Its terms, its shapes and its rule queries, in `.agent/ontologies/planning/`, are the one source of what a program holds a plan to: where this page, or the table of tiers in the skill, differs from them, they are right. Every rule refuses. A plan, and each thing in it, such as a criterion, a step or a link, has an `id` of its own that never changes, and a plan has a new `version` whenever its text changes.
 
@@ -56,11 +56,9 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 - **A step back after every work plan,** beside those that the delivery plan lists in `checkpoints`.
 - **At most two fixes and reruns together** in each work plan and in each job card that is upkeep by itself, and at most two in the whole delivery plan. Where a third would happen at either level, take a step back and assess the goal. A mend that ends harm to people never waits for the count. This covers that mend and nothing after it: as soon as the harm has ended, the fixes are counted, and where that was a third, the step back comes before any other fix.
 
-## A strategic plan, its limits and its split
+## A strategic plan and its limits
 
 - **Appetite:** at most ten delivery plans, fixed when the strategic plan is written. It may be set lower, and is never raised. The ten is for a time, until the owner has reviewed the planning limits, and it was four before. Those that are live, yielded, done or stopped count, and none of them is taken out or goes over to another strategic plan.
-- **When it is split,** the owner is shown how many delivery plans the whole has started, how many its parts now ask for in all, and whether that is still worth it.
-- **A split that would need a new initiative** comes to the owner.
 - **At most three initiatives are `active`,** and at most five strategic plans are active across all of them. The five is for a time, until the owner has reviewed the planning limits, and it was three before. Wherever either limit comes into play, the owner decides. Until then a new strategic plan stays a `sketch`, and a new initiative `inactive`, within the limit of two.
 - **At most four delivery plans are `live`** over all the repositories that are read together, and at most one in each strategic plan. The four is for a time, and it was three before. It is three again when the first of the four has ended: whoever ends that plan [puts three back](ending-a-plan.md#the-limit-of-four-live-plans-goes-back-to-three), in the same piece of work. No program tells them. Upkeep for which another plan yielded is none of the four: when it ends, that plan takes its place back, and the four goes on.
 
@@ -70,14 +68,8 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 - **An active initiative may hold any number of sketches,** its next bets in order. When it is next planned, each that nobody now means to carry out and that the owner never agreed is taken out, and the owner is told. One that the owner agreed stays, and the owner is asked whether to stop it: only that yes makes it `stopped`.
 - **At most two initiatives are `inactive`.** Such a one holds only sketches. No initiative that is not active holds more than two.
 
-## A delivery plan over its limit
+## A plan over its limit
 
-Twelve work plans is a ceiling and not a target. Every committed version is held to it, changes during a run included.
+Twelve work plans in a delivery plan is a ceiling and not a target. Every committed version is held to it, changes during a run included.
 
-1. Take out each job that is there twice, or that serves no criterion, when a Reviewer who wrote none of the plan agrees.
-2. If the plan is still over, step back: say what the whole plan is for, and what each work plan makes possible.
-3. Then split it by its concepts into at least two, and again until each fits. Lose no criterion.
-
-## When the plans cannot fit
-
-When the planning cannot fit these limits, the owner is brought in, to find the underlying tension that makes incomplete work proliferate.
+What to do when a plan at any tier is over a limit, when too much is under way, or when a limit itself seems wrong, is in the skill `split-a-plan`.

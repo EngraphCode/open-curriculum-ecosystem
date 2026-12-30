@@ -5,7 +5,7 @@
   {"query": "Write a fixed list of steps for renaming these forty headings that a small, cheap agent can follow without having to choose anything.", "should_trigger": true},
   {"query": "Here is our delivery plan, with four jobs ready to go. Give the next one out to an agent.", "should_trigger": true},
   {"query": "The last pull request of `.agent/plans/tiers/work-plans/reminders-2-04.md` is merged and its proof passes. Close it off.", "should_trigger": true},
-  {"query": "This delivery plan already has twelve jobs in it and we have just agreed on another. What do we do with it?", "should_trigger": true},
+  {"query": "This delivery plan already has twelve jobs in it and we have just agreed on another. What do we do with it?", "should_trigger": false},
   {"query": "The council has changed its mind about the second criterion of our delivery plan. Take it out, and put right whatever hangs on it.", "should_trigger": true},
   {"query": "We wrote down how we would build this back in October. Can we still build from it?", "should_trigger": true},
   {"query": "Who could use this feature and is its value claim justified?", "should_trigger": false},

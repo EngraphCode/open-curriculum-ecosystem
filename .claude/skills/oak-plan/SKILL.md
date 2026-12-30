@@ -1,6 +1,6 @@
 ---
 name: oak-plan
-description: "Write or run a plan: vision, initiative, strategic, delivery or work plan, job card, or older *.plan.md node or runbook. Use when work needs a plan, or a plan or planning rule is run, revised, split or closed. Not for usefulness (user-value)."
+description: "Write or run a plan: vision, initiative, strategic, delivery or work plan, job card, older *.plan.md node or runbook. Use when work needs one, or a plan or planning rule is run, revised, closed. Not for full ones (split-a-plan) or value (user-value)."
 ---
 
 <!-- Generated from `.agent/skills/planning/plan/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -9,8 +9,8 @@ description: "Write or run a plan: vision, initiative, strategic, delivery or wo
 
 ## Applicability
 
-- **Use when**: work, a repair included, needs a plan first; or a plan is run, changed, made live, full or ended.
-- **Not for**: what a thing is good for, and to whom (`user-value`); what a thing must do or can promise (`specification`); tickets (`ticket-management`).
+- **Use when**: work, a repair included, needs a plan first; or a plan is run, changed, made live or ended.
+- **Not for**: a plan at a limit (`split-a-plan`); what a thing is good for (`user-value`); what it must do or promise (`specification`); tickets (`ticket-management`).
 - **Right looks like**: a new file that truly serves its parent or restores something, and from which a stranger to it can start; a changed plan that nowhere says the old thing; an ended plan that says how; or no file, and the reason told.
 - **Wrong looks like**: an initiative invented so that a job can have a file; a choice of design left to whoever builds.
 
@@ -76,11 +76,11 @@ A job card asks for one thing to be recognised, never for a choice. Only its `re
 
 Where a request could mean two tiers, say which you take, and why: never the higher by default.
 
-**Is there room?** Where the delivery plan has twelve work plans, ended ones too, add none: stop, and tell its Coordinator. A fix or rerun in a work plan is not counted.
+**Is there room?** Where the delivery plan has twelve work plans, ended ones too, add none: stop, and tell its Coordinator, who uses `split-a-plan`. A fix or rerun in a work plan is not counted.
 
 ### 3. Make the file
 
-1. Copy the tier's template from `assets/`, and fill it in as its comments say. Add no field or heading: the command refuses them. `--stamp` writes each `id: new` and the `version`: run it after each change. Never write an id by hand.
+1. Copy the tier's template from `assets/`, and fill it in as its comments say. Add no field or heading. `--stamp` writes each `id: new` and the `version`: run it after each change. Never write an id by hand.
 2. **A delivery plan stays `named`,** with no `checkpoints` and no `stages`, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan and its list of objectives with it. It is next to write when none before it, by `place`, is still `named`.
 3. **A work plan gets its file only when each thing that it waits for has one,** so that `waits_for` can name it. Until then, see [the page on waiting](../../../.agent/skills/planning/plan/references/waiting.md).
 4. **Where a new work plan `serves` a delivery plan, write its `id` there too,** in `stages`, under the pull request that carries it. With one stage, choose the `midpoint` again, near the middle, at each work plan that is added.
@@ -89,10 +89,10 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 - **[Put these questions to a plan](../../../.agent/skills/planning/plan/references/special-cases.md#before-you-write)** before you write it.
 - **Leave no choice of mechanism to the builder.** Design comes first, then the plan, then the building. A plan that would have to choose one goes back to the plan above it.
-- **Ask of each criterion what result would fail it.** If none would, it is a record and not a criterion. Read it against `testing-strategy.md` and `validation-strategy.md` too.
+- **Ask of each criterion what result would fail it.** If none would, it is no criterion. Read it against `testing-strategy.md` and `validation-strategy.md` too.
 - **Name no later phase, cycle or follow-on that nobody asked for.** One that was asked for cites where. "Later" stands only with a named event that somebody can observe.
 - **An open question** stands once, on the page of the delivery or strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Work that needs the answer has no file yet.
-- **Once the plan exists, it is the source.** The page it was written from links to it, and keeps only what the plan has no place for.
+- **Once the plan exists, it is the source.** The page it was written from links to it, and keeps only what the plan cannot hold.
 
 **Some work needs [one thing more in its plan](../../../.agent/skills/planning/plan/references/special-cases.md):** a job card, and work that gives anybody a command to run, builds something, joins with a vendor, delivers data, applies "all of" a list, or changes a live setting or shared state.
 
@@ -100,13 +100,13 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 - **Base it on the working time of like work, waits left out.** With no like work to go by, say so.
 - Count first the pull requests, and the files that use what is to change.
-- A work plan whose estimate is over ten minutes is split before it starts. A run that passes ten finishes what is in hand. Then comes a **step back**: its Coordinator asks whether it still serves its purpose, and decides: go on, reshape or stop.
-- The owner's guide to the time is a yardstick, never a deadline. Estimate what is left as you go: past twice the guide, stop and reshape the work: its shape is wrong, not its speed.
+- A work plan whose estimate is over ten minutes goes by `split-a-plan` before it starts. A run that passes ten finishes what is in hand. Then comes a **step back**: its Coordinator asks whether it still serves its purpose, and decides: go on, reshape or stop.
+- The owner's guide to the time is a yardstick, never a deadline. Estimate what is left as you go: past twice the guide, stop and reshape the work.
 - Where a decision widens agreed work, tell the owner what it adds and lets somebody do. It all waits for the answer. Record it in the plan, with its bound.
 
 ### 6. Check it
 
-Before each commit that changes a plan, stage every change under that repository's `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error.
+Before each commit that changes a plan, stage every change under that repository's `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error: one about a limit goes by `split-a-plan`.
 
 ### 7. Have it agreed
 
@@ -114,9 +114,9 @@ Before each commit that changes a plan, stage every change under that repository
 
 ### 8. Change it, and end it
 
-When a decision changes a plan, change the plan in the pull request that carries the decision, never in a later one. Search the whole plan for what rested on the old one, and tell whoever asked what else moved. Before you rewrite a plan that no longer matches what it describes, read the thing itself: the plan may be wrong.
+When a decision changes a plan, change the plan in the pull request that carries the decision, never in a later one. Search the whole plan for what rested on the old one, and tell whoever asked what else moved. Before you rewrite a plan that no longer matches what it describes, read the thing itself.
 
-**To end a plan, or loosen a criterion, follow [the page on ending](../../../.agent/skills/planning/plan/references/ending-a-plan.md).** Put any design that other work will rest on in a decision record that the plan cites.
+**To end a plan, or loosen a criterion, follow [the page on ending](../../../.agent/skills/planning/plan/references/ending-a-plan.md).** Put a design that other work rests on in a decision record that the plan cites.
 
 ## Invariants
 
@@ -131,7 +131,7 @@ When a decision changes a plan, change the plan in the pull request that carries
 - **Written or changed:** it is committed, and its check names no error in it: the plans command, or for an older node the estate validator.
 - **Made live:** its `state` says so, and the Goal lets its work start.
 - **Ended:** its `state` says how.
-- **No file:** whoever asked has the place where it is settled, the Coordinator knows that the plan is full, or the owner has the question of its place.
+- **No file:** whoever asked knows where it is settled, the Coordinator knows the plan is full, or the owner has the question of its place.
 
 ## Only in this repository
 

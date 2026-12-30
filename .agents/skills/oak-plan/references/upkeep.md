@@ -77,7 +77,7 @@ Ending harm waits for none of these.
 
 ## What it takes
 
-Upkeep is real work, however often it comes back. **Every item takes one of the four live places, a small one too,** until it ends. The four is [for a time](planning-ontology.md#a-strategic-plan-its-limits-and-its-split), and it was three before.
+Upkeep is real work, however often it comes back. **Every item takes one of the four live places, a small one too,** until it ends. The four is [for a time](planning-ontology.md#a-strategic-plan-and-its-limits), and it was three before.
 
 - **An item the size of a delivery plan** takes its place by being `live`.
 - **A work plan or a job card that is upkeep by itself** takes a place that the command does not count, so the Coordinator counts it. It has two fixes and reruns of its own. Maintenance that a live plan needs is no item by itself: it is one of that plan's twelve.
@@ -116,7 +116,7 @@ Two things are not yet work:
 
 ## Judgement, not machinery
 
-Upkeep is never split, merged, relabelled or reclassified to fit a tier, a cap or the order. The reviewer of upkeep asks:
+Upkeep that is over a limit goes by `split-a-plan`, as any plan does. The parts still need the agreement that the whole needed. It is never merged, relabelled or reclassified to fit a tier, a cap or the order. The reviewer of upkeep asks:
 
 - What behaviour that worked before does it restore, or what does it keep working while nothing is broken? A bug fix adds its proof first.
 - Can any user now do something that they could not before?
