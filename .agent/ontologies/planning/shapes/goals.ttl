@@ -1,0 +1,212 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# What one set of goals holds. What two sets say of each other, and what the main branch has, is no part of this file.
+
+rule:goal-set-goals a sh:PropertyShape ;
+  dcterms:identifier "01a2c6ce-de6f-7a3b-8a2e-4cf02785f974" ;
+  rdfs:comment "Counts the goals of the set, and reads the class of each." ;
+  sh:targetClass plan:GoalSet ;
+  sh:path plan:hasGoal ; sh:minCount 1 ; sh:class plan:Goal ;
+  sh:severity sh:Violation ;
+  sh:message "A set of goals names one goal at least in `plan:hasGoal`, and each stands in the file as a `plan:Goal`." .
+
+rule:goal-set-size a sh:NodeShape ;
+  dcterms:identifier "01a2c6ce-de6f-7c34-878f-070e51c08ed0" ;
+  rdfs:comment "Counts the goals of a set that the human engineer signed after 2026-12-30T10:36:42Z, or has not signed." ;
+  sh:targetClass plan:GoalSet ;
+  sh:or (
+    [ sh:property [ sh:path plan:hasGoal ; sh:maxCount 3 ] ]
+    [ sh:property [ sh:path plan:hasGoalSignature ; sh:qualifiedMinCount 1 ; sh:qualifiedValueShape [ sh:property
+      [ sh:path plan:signedAs ; sh:hasValue plan:humanEngineer ] ,
+      [ sh:path plan:signedAt ; sh:minCount 1 ; sh:maxInclusive "2026-12-30T10:36:42Z"^^xsd:dateTime ] ] ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A set has one, two or three goals. Ask the human engineer which goal goes out, and whether it goes into a plan or into the ideas. Only a set that they signed by 2026-12-30T10:36:42Z may have more." .
+
+rule:goal-set-signatures a sh:NodeShape ;
+  dcterms:identifier "01a2c6ce-de6f-7e5f-8370-c2762730598a" ;
+  rdfs:comment "Counts the signatures of the human engineer and those of the Lead Coordinator under the set, and reads the class of each." ;
+  sh:targetClass plan:GoalSet ;
+  sh:node [ sh:property
+    [ sh:path plan:hasGoalSignature ; sh:class plan:GoalSignature ] ,
+    [ sh:path plan:hasGoalSignature ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+      sh:qualifiedValueShape [ sh:property [ sh:path plan:signedAs ; sh:hasValue plan:humanEngineer ] ] ] ,
+    [ sh:path plan:hasGoalSignature ; sh:qualifiedMaxCount 1 ;
+      sh:qualifiedValueShape [ sh:property [ sh:path plan:signedAs ; sh:hasValue plan:leadCoordinator ] ] ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A set of goals has one signature of the human engineer, which alone puts it in force, and one of the Lead Coordinator at most, each a `plan:GoalSignature`. Where the human engineer has not signed, the set is a draft: ask them, and keep it out of the goals until they have." .
+
+rule:goal-set-replaces a sh:PropertyShape ;
+  dcterms:identifier "01a2c6ce-de6f-7c66-8050-583793570407" ;
+  rdfs:comment "Counts the sets that this one replaces." ;
+  sh:targetClass plan:GoalSet ;
+  sh:path plan:replacesGoalSet ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+  sh:severity sh:Violation ;
+  sh:message "A set of goals has one `plan:replacesGoalSet` at most: the address of the set that was in force before it." .
+
+rule:goal-set-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2c6ce-de6f-7822-8541-0dca00858565" ;
+  rdfs:comment "Compares each field of the set with the ones that it may have." ;
+  sh:targetClass plan:GoalSet ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:hasGoal plan:hasGoalSignature plan:replacesGoalSet plan:hasGoalAcceptance ) ;
+  sh:severity sh:Violation ;
+  sh:message "A set of goals has `plan:hasGoal`, `plan:hasGoalSignature`, `plan:replacesGoalSet`, `plan:hasGoalAcceptance` and no other field. What the goals say stands in the goals." .
+
+rule:goal-says a sh:PropertyShape ;
+  dcterms:identifier "01a2c6ce-de6f-774c-82d5-5c69b0bd87e9" ;
+  rdfs:comment "Counts the statements of what the goal wants, and reads the class of each." ;
+  sh:targetClass plan:Goal ;
+  sh:path plan:hasGoalStatement ; sh:minCount 1 ; sh:class plan:GoalStatement ;
+  sh:severity sh:Violation ;
+  sh:message "A goal says what it wants in one `plan:hasGoalStatement` at least, and each stands in the file as a `plan:GoalStatement`." .
+
+rule:goal-met-when a sh:PropertyShape ;
+  dcterms:identifier "01a2c6ce-de6f-7749-85c1-12297dcb67fd" ;
+  rdfs:comment "Counts the statements of what shows that the goal is met, and reads the class of each." ;
+  sh:targetClass plan:Goal ;
+  sh:path plan:metWhen ; sh:minCount 1 ; sh:class plan:GoalStatement ;
+  sh:severity sh:Violation ;
+  sh:message "Nothing says how it is seen that this goal is met. Give it one `plan:metWhen` at least, and let each stand in the file as a `plan:GoalStatement`. Where the human engineer has signed the goal, the words are theirs to give." .
+
+rule:goal-carried-by a sh:PropertyShape ;
+  dcterms:identifier "01a2c6ce-de6f-7ba7-8c7f-a5c97ec698f3" ;
+  rdfs:comment "Reads the class of what carries the goal. A goal that no plan carries passes." ;
+  sh:targetClass plan:Goal ;
+  sh:path plan:carriedBy ; sh:class plan:GoalCarrier ;
+  sh:severity sh:Violation ;
+  sh:message "Each `plan:carriedBy` leads to a `plan:GoalCarrier` in the file, which names the plan in `plan:carryingPlan`. Where no plan carries the goal yet, leave the field out." .
+
+rule:goal-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2c6ce-de6f-7bb7-8eec-889dc27aeb88" ;
+  rdfs:comment "Compares each field of the goal with the ones that it may have." ;
+  sh:targetClass plan:Goal ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:goalPlace plan:hasGoalStatement plan:metWhen plan:carriedBy plan:hasGoalAcceptance ) ;
+  sh:severity sh:Violation ;
+  sh:message "A goal has `plan:goalPlace`, `plan:hasGoalStatement`, `plan:metWhen`, `plan:carriedBy`, `plan:hasGoalAcceptance` and no other field. How the work is done stands in the plans." .
+
+rule:goal-statement-text a sh:PropertyShape ;
+  dcterms:identifier "01a2c6ce-de6f-75db-8f2a-4aa5eb01aaf8" ;
+  rdfs:comment "Counts the texts of the statement, and looks for a letter or a digit." ;
+  sh:targetClass plan:GoalStatement ;
+  sh:path plan:goalText ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "[\\p{L}\\p{N}]" ;
+  sh:severity sh:Violation ;
+  sh:message "A statement of a goal has one `plan:goalText`: its words, to the letter." .
+
+rule:goal-statement-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2c6ce-de6f-7e28-890b-2eaf520e966d" ;
+  rdfs:comment "Compares each field of the statement with the ones that it may have." ;
+  sh:targetClass plan:GoalStatement ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:goalPlace plan:goalText ) ;
+  sh:severity sh:Violation ;
+  sh:message "A statement of a goal has `plan:goalPlace`, `plan:goalText` and no other field." .
+
+rule:goal-carrier-plan a sh:PropertyShape ;
+  dcterms:identifier "01a2c6ce-de6f-7835-88ae-a95f22eacd76" ;
+  rdfs:comment "Counts the plans that the carrier names, and looks for each among the plans that were read." ;
+  sh:targetClass plan:GoalCarrier ;
+  sh:path plan:carryingPlan ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:Plan ;
+  sh:severity sh:Violation ;
+  sh:message "What carries a goal is one plan that is there: give the address of the plan, by its `id`, in `plan:carryingPlan`, and read the plans of its repository in the same run. For two plans, write two carriers. Where the plan is still to be written, leave the carrier out." .
+
+rule:goal-carrier-in-part a sh:PropertyShape ;
+  dcterms:identifier "01a2c6ce-de6f-7321-80a9-8b9af8be3606" ;
+  rdfs:comment "Counts what is said of whether the plan carries only a part of the goal." ;
+  sh:targetClass plan:GoalCarrier ;
+  sh:path plan:carriesInPart ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "Say once in `plan:carriesInPart` whether the plan carries only a part of the goal: `true`, or `false` where it carries all of it." .
+
+rule:goal-carrier-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2c6ce-de6f-77fe-8fa5-5baf0acf7bc9" ;
+  rdfs:comment "Compares each field of the carrier with the ones that it may have." ;
+  sh:targetClass plan:GoalCarrier ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:carryingPlan plan:carriesInPart ) ;
+  sh:severity sh:Violation ;
+  sh:message "What carries a goal has `plan:carryingPlan`, `plan:carriesInPart` and no other field. What the plan says stands in the plan." .
+
+rule:goal-signature-whole a sh:NodeShape ;
+  dcterms:identifier "01a2c6ce-de6f-7a08-8f9a-cd7f5e3bddc6" ;
+  rdfs:comment "Counts as whom, by whom and when the signature was given, and reads the first against its closed list." ;
+  sh:targetClass plan:GoalSignature ;
+  sh:node [ sh:property
+    [ sh:path plan:signedAs ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:GoalSigner ] ,
+    [ sh:path plan:signedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ,
+    [ sh:path plan:signedAt ; sh:minCount 1 ; sh:maxCount 1 ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A signature has one `plan:signedAs`, which is `plan:humanEngineer` or `plan:leadCoordinator`, one name in `plan:signedBy`, and one `plan:signedAt`, its time with its zone." .
+
+rule:goal-signature-words a sh:NodeShape ;
+  dcterms:identifier "01a2c6ce-de6f-7268-8b50-bad9bf6f7c28" ;
+  rdfs:comment "Compares as whom the signature is given with its words and its objections." ;
+  sh:targetClass plan:GoalSignature ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:signedAs ; sh:hasValue plan:humanEngineer ] ,
+      [ sh:path plan:signedWords ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ,
+      [ sh:path plan:hasObjection ; sh:maxCount 0 ] ]
+    [ sh:property
+      [ sh:path plan:signedAs ; sh:hasValue plan:leadCoordinator ] ,
+      [ sh:path plan:signedWords ; sh:maxCount 0 ] ,
+      [ sh:path plan:hasObjection ; sh:pattern "\\S" ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "The human engineer's signature has their own words, once, in `plan:signedWords`, and no `plan:hasObjection`. The Lead Coordinator's has no words, and a `plan:hasObjection` for each thing for which the Lead cannot sign." .
+
+rule:goal-signature-mark a sh:PropertyShape ;
+  dcterms:identifier "01a2c6ce-de6f-7172-8071-22a8889cc8a4" ;
+  rdfs:comment "Counts the marks of the signed text, and reads the form of each." ;
+  sh:targetClass plan:GoalSignature ;
+  sh:path plan:signedMark ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{15}$" ;
+  sh:severity sh:Violation ;
+  sh:message "A signature has one `plan:signedMark`, fifteen hexadecimal digits, which stands for the text that was signed. A program writes it." .
+
+rule:goal-signature-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2c6ce-de6f-7a7d-84d8-686031df00e8" ;
+  rdfs:comment "Compares each field of the signature with the ones that it may have." ;
+  sh:targetClass plan:GoalSignature ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:signedAs plan:signedBy plan:signedAt plan:signedWords plan:signedMark plan:coversGoal plan:hasObjection
+    plan:presentGoalMark
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A signature has `plan:signedAs`, `plan:signedBy`, `plan:signedAt`, `plan:signedWords`, `plan:signedMark`, `plan:coversGoal`, `plan:hasObjection` and no other field." .
+
+rule:goal-ended-by a sh:PropertyShape ;
+  dcterms:identifier "01a2c6ce-de6f-722b-8785-54bc580bc4e4" ;
+  rdfs:comment "Counts the acceptances by which a goal or a set has ended, and reads the class of each." ;
+  sh:targetClass plan:Goal , plan:GoalSet ;
+  sh:path plan:hasGoalAcceptance ; sh:maxCount 1 ; sh:class plan:GoalAcceptance ;
+  sh:severity sh:Violation ;
+  sh:message "A goal or a set ends by one acceptance, which stands in the file as a `plan:GoalAcceptance`. Where the human engineer has not accepted that the work is complete, leave `plan:hasGoalAcceptance` out: it has not ended." .
+
+rule:goal-accepted-by a sh:NodeShape ;
+  dcterms:identifier "01a2c6ce-de6f-779c-8f2b-0e07f899db3b" ;
+  rdfs:comment "Reads whether the acceptance is the human engineer's, and counts its name, its time and its words." ;
+  sh:targetClass plan:GoalAcceptance ;
+  sh:node [ sh:property
+    [ sh:path plan:signedAs ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue plan:humanEngineer ] ,
+    [ sh:path plan:signedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ,
+    [ sh:path plan:signedAt ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:signedWords ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "Only the human engineer accepts that a goal or a set is complete. The acceptance has `plan:signedAs plan:humanEngineer`, their name in `plan:signedBy`, the time in `plan:signedAt` and their own words in `plan:signedWords`, each once. Without all of these, take the acceptance out: the goal has not ended." .
+
+rule:goal-acceptance-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2c6ce-de6f-72da-84a6-23a32fa1e7df" ;
+  rdfs:comment "Compares each field of the acceptance with the ones that it may have." ;
+  sh:targetClass plan:GoalAcceptance ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:signedAs plan:signedBy plan:signedAt plan:signedWords ) ;
+  sh:severity sh:Violation ;
+  sh:message "An acceptance has `plan:signedAs`, `plan:signedBy`, `plan:signedAt`, `plan:signedWords` and no other field." .

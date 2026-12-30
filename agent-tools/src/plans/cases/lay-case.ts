@@ -9,10 +9,12 @@ import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlaceFinder } from '../find-places.js';
+import type { GoalFile } from '../goals/read-goals.js';
 import { NO_LISTS, type RepositoryLists } from '../list-facts.js';
 import type { OntologyFiles } from '../read-ontology.js';
 import { aboutRun, type RunOfCase } from './about-run.js';
 import { withIds, type Change, type GroundFacts } from './case-form.js';
+import { filesFor, filesWith, goalFiles } from './case-files.js';
 import { listsOf, registersIn } from './case-lists.js';
 import { copyOf, replaceOnce, retitled } from './case-text.js';
 import { ontologyStamped, ontologyWith } from './change-ontology.js';
@@ -46,6 +48,8 @@ export interface LaidCase {
   /** The plans that main held. */
   readonly main: readonly PlanText[];
   readonly records: readonly PlanText[];
+  /** The files of goals that the case writes, each mark that waits written. The base set has none. */
+  readonly goals: readonly GoalFile[];
   readonly repositories: readonly string[];
   /** Each repository with a request among the records. */
   readonly registers: readonly string[];
@@ -59,6 +63,7 @@ interface Laying extends RunOfCase {
   /** How many of the plans ended before the case. The ids of a copy are the same with them and without. */
   readonly ended: number;
   readonly records: Map<string, string>;
+  readonly goals: Map<string, string>;
   /** The folder in which the plans of a repository lie, where that is not its top. */
   readonly folders: Map<string, string>;
   main: readonly PlanText[];
@@ -72,7 +77,7 @@ function inFile(
   file: string,
   change: (text: string) => Result<string, string>,
 ): Result<undefined, string> {
-  const files = laying.plans.has(file) ? laying.plans : laying.records;
+  const files = filesWith(laying, file);
   const text = files.get(file);
   const changed = text === undefined ? err('is no file of the set') : change(text);
   if (!changed.ok) {
@@ -107,7 +112,7 @@ function copy(
 }
 
 function move(laying: Laying, file: string, to: string): Result<undefined, string> {
-  const files = laying.plans.has(file) ? laying.plans : laying.records;
+  const files = filesWith(laying, file);
   const text = files.get(file);
   if (text === undefined) {
     return err(`${file} is no file of the set`);
@@ -136,9 +141,6 @@ function make(laying: Laying, change: Change): Result<undefined, string> {
   return makeWhole(laying, change);
 }
 
-/** What a request says that it is. It comes from a register, and is no plan. */
-const REQUEST = /^type: Request$/mu;
-
 /** Make a change to a file as a whole, or to the run. */
 function makeWhole(laying: Laying, change: Change): Result<undefined, string> {
   if ('remove' in change) {
@@ -147,8 +149,7 @@ function makeWhole(laying: Laying, change: Change): Result<undefined, string> {
       : err(`${change.remove} is no file of the set`);
   }
   if ('write' in change) {
-    const files = REQUEST.test(change.text) ? laying.records : laying.plans;
-    files.set(change.write, change.text);
+    filesFor(laying, change.text).set(change.write, change.text);
     return ok(undefined);
   }
   if ('plansOf' in change) {
@@ -164,6 +165,7 @@ function layingOver({ plans, records, ontology, facts }: Ground, ended: number):
     plans: new Map(plans),
     ended,
     records: new Map(records),
+    goals: new Map(),
     before: new Map(),
     places: new Set(facts.places),
     unread: new Set(),
@@ -224,6 +226,7 @@ export async function layCase(
     main: inFolders(main, folders),
     plans: inFolders(withIdsBefore(now.value, before), folders),
     records: [...records].map(([file, text]) => ({ ...toPlanText(file, text), isRecord: true })),
+    goals: goalFiles(laying.goals),
     repositories: [...repositories],
     registers: registersIn(records),
     lists: { today: listsOf(laying), onMain: laying.listsOnMain },

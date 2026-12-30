@@ -1,0 +1,1669 @@
+{
+  "steps": {
+    "goals": [
+      {
+        "write": "example/goals.ttl",
+        "text": "@prefix g: <https://example.org/oce/planning/01a2d000-0000-7000-8000-0000000000> .\n@prefix : <https://example.org/oce/planning/> .\n@prefix plan: <https://example.org/oce/planning#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\ng:00 a plan:GoalSet ;\n  plan:replacesGoalSet g:ff ;\n  plan:hasGoal g:01 , g:02 ;\n  plan:hasGoalSignature g:51 , g:52 .\n\ng:01 a plan:Goal ; plan:goalPlace 1 ;\n  plan:hasGoalStatement g:11 , g:12 ;\n  plan:metWhen g:13 ;\n  plan:carriedBy g:14 .\ng:11 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Anybody finds a tool by its name.\" .\ng:12 a plan:GoalStatement ; plan:goalPlace 2 ; plan:goalText \"Nobody has to ask.\" .\ng:13 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"A new visitor finds three tools alone.\" .\ng:14 a plan:GoalCarrier ; plan:carryingPlan :{strat} ; plan:carriesInPart true .\n\ng:02 a plan:Goal ; plan:goalPlace 2 ;\n  plan:hasGoalStatement g:21 ;\n  plan:metWhen g:23 .\ng:21 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Every tool comes back.\" .\ng:23 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"No tool is missing for a month.\" .\n\ng:51 a plan:GoalSignature ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-01-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"Yes, to both.\" ;\n  plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" .\ng:52 a plan:GoalSignature ; plan:signedAs plan:leadCoordinator ; plan:signedBy \"Bo\" ;\n  plan:signedAt \"2027-01-05T10:01:00Z\"^^xsd:dateTime ;\n  plan:hasObjection \"No plan carries the second goal.\" ;\n  plan:coversGoal g:01 ; plan:signedMark \"new\" .\n"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "rule": "goal-set-goals",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "write": "example/goals.ttl",
+              "text": "@prefix g: <https://example.org/oce/planning/01a2d000-0000-7000-8000-0000000000> .\n@prefix : <https://example.org/oce/planning/> .\n@prefix plan: <https://example.org/oce/planning#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\ng:00 a plan:GoalSet ;\n  plan:replacesGoalSet g:ff ;\n  plan:hasGoalSignature g:51 , g:52 .\n\ng:51 a plan:GoalSignature ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-01-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"Yes, to both.\" ;\n   plan:signedMark \"new\" .\ng:52 a plan:GoalSignature ; plan:signedAs plan:leadCoordinator ; plan:signedBy \"Bo\" ;\n  plan:signedAt \"2027-01-05T10:01:00Z\"^^xsd:dateTime ;\n  plan:hasObjection \"No plan carries the second goal.\" ;\n   plan:signedMark \"new\" .\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:hasGoal g:01 , g:02 ;\n",
+              "to": "  plan:hasGoal g:01 , g:02 , g:23 ;\n"
+            }
+          ],
+          "also": [
+            "goal-places at example/goals.ttl",
+            "goal-signature-covers at example/goals.ttl"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:hasGoal g:01 , g:02 ;\n",
+            "to": "  plan:hasGoal g:01 ;\n  plan:hasGoal g:02 ;\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-set-size",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:hasGoal g:01 , g:02 ;\n",
+              "to": "  plan:hasGoal g:01 , g:02 , g:03 , g:04 ;\n"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:coversGoal g:01 , g:02 ;",
+              "to": "plan:coversGoal g:01 , g:02 , g:03 , g:04 ;"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "\"2027-01-05T10:00:00Z\"^^xsd:dateTime ;",
+              "to": "\"2026-12-30T10:36:43Z\"^^xsd:dateTime ;"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:51 a plan:GoalSignature ;",
+              "to": "g:03 a plan:Goal ; plan:goalPlace 3 ; plan:hasGoalStatement g:31 ; plan:metWhen g:33 .\ng:31 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 3.\" .\ng:33 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 3 times.\" .\ng:04 a plan:Goal ; plan:goalPlace 4 ; plan:hasGoalStatement g:41 ; plan:metWhen g:43 .\ng:41 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 4.\" .\ng:43 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 4 times.\" .\ng:51 a plan:GoalSignature ;"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:hasGoal g:01 , g:02 ;\n",
+            "to": "  plan:hasGoal g:01 , g:02 , g:03 ;\n"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "plan:coversGoal g:01 , g:02 ;",
+            "to": "plan:coversGoal g:01 , g:02 , g:03 ;"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "\"2027-01-05T10:00:00Z\"^^xsd:dateTime ;",
+            "to": "\"2026-12-30T10:36:43Z\"^^xsd:dateTime ;"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:51 a plan:GoalSignature ;",
+            "to": "g:03 a plan:Goal ; plan:goalPlace 3 ; plan:hasGoalStatement g:31 ; plan:metWhen g:33 .\ng:31 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 3.\" .\ng:33 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 3 times.\" .\ng:51 a plan:GoalSignature ;"
+          }
+        ],
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:hasGoal g:01 , g:02 ;\n",
+            "to": "  plan:hasGoal g:01 , g:02 , g:03 , g:04 ;\n"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "plan:coversGoal g:01 , g:02 ;",
+            "to": "plan:coversGoal g:01 , g:02 , g:03 , g:04 ;"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "\"2027-01-05T10:00:00Z\"^^xsd:dateTime ;",
+            "to": "\"2026-12-30T10:36:42Z\"^^xsd:dateTime ;"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:51 a plan:GoalSignature ;",
+            "to": "g:03 a plan:Goal ; plan:goalPlace 3 ; plan:hasGoalStatement g:31 ; plan:metWhen g:33 .\ng:31 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 3.\" .\ng:33 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 3 times.\" .\ng:04 a plan:Goal ; plan:goalPlace 4 ; plan:hasGoalStatement g:41 ; plan:metWhen g:43 .\ng:41 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 4.\" .\ng:43 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 4 times.\" .\ng:51 a plan:GoalSignature ;"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-set-signatures",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:hasGoalSignature g:51 , g:52 .",
+              "to": "  plan:hasGoalSignature g:52 ."
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:51 a plan:GoalSignature ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-01-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"Yes, to both.\" ;\n  plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" .\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:hasGoalSignature g:51 , g:52 .",
+              "to": "  plan:hasGoalSignature g:51 , g:52 , g:53 ."
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:51 a plan:GoalSignature ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-01-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"Yes, to both.\" ;\n  plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" .\n",
+              "to": "g:51 a plan:GoalSignature ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-01-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"Yes, to both.\" ;\n  plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" .\ng:53 a plan:GoalSignature ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-01-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"Yes, to both.\" ;\n  plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" .\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:hasGoalSignature g:51 , g:52 .",
+              "to": "  plan:hasGoalSignature g:51 , g:52 , g:53 ."
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:52 a plan:GoalSignature ; plan:signedAs plan:leadCoordinator ; plan:signedBy \"Bo\" ;\n  plan:signedAt \"2027-01-05T10:01:00Z\"^^xsd:dateTime ;\n  plan:hasObjection \"No plan carries the second goal.\" ;\n  plan:coversGoal g:01 ; plan:signedMark \"new\" .\n",
+              "to": "g:52 a plan:GoalSignature ; plan:signedAs plan:leadCoordinator ; plan:signedBy \"Bo\" ;\n  plan:signedAt \"2027-01-05T10:01:00Z\"^^xsd:dateTime ;\n  plan:hasObjection \"No plan carries the second goal.\" ;\n  plan:coversGoal g:01 ; plan:signedMark \"new\" .\ng:53 a plan:GoalSignature ; plan:signedAs plan:leadCoordinator ; plan:signedBy \"Bo\" ;\n  plan:signedAt \"2027-01-05T10:01:00Z\"^^xsd:dateTime ;\n  plan:hasObjection \"No plan carries the second goal.\" ;\n  plan:coversGoal g:01 ; plan:signedMark \"new\" .\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:hasGoalSignature g:51 , g:52 .",
+              "to": "  plan:hasGoalSignature g:51 , g:52 , g:23 ."
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:hasGoalSignature g:51 , g:52 .",
+            "to": "  plan:hasGoalSignature g:51 ."
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:52 a plan:GoalSignature ; plan:signedAs plan:leadCoordinator ; plan:signedBy \"Bo\" ;\n  plan:signedAt \"2027-01-05T10:01:00Z\"^^xsd:dateTime ;\n  plan:hasObjection \"No plan carries the second goal.\" ;\n  plan:coversGoal g:01 ; plan:signedMark \"new\" .\n",
+            "to": ""
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-set-replaces",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:replacesGoalSet g:ff ;\n",
+              "to": "  plan:replacesGoalSet g:ff , g:fe ;\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:replacesGoalSet g:ff ;\n",
+              "to": "  plan:replacesGoalSet \"the set before\" ;\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:replacesGoalSet g:ff ;\n",
+            "to": ""
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-set-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:replacesGoalSet g:ff ;\n",
+              "to": "  plan:replacesGoalSet g:ff ;\n  plan:goalText \"Two goals for the shed.\" ;\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:replacesGoalSet g:ff ;\n",
+              "to": "  plan:replacesGoalSet g:ff ;\n  plan:inForceSince \"2027-01-05T10:00:00Z\"^^xsd:dateTime ;\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-says",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:hasGoalStatement g:21 ;\n",
+              "to": ""
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:21 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Every tool comes back.\" .\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:hasGoalStatement g:21 ;\n",
+              "to": "  plan:hasGoalStatement g:21 , \"Soon.\" ;\n"
+            }
+          ],
+          "also": [
+            "goal-places at example/goals.ttl"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:11 , g:12 ;",
+            "to": "g:11 ;"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:12 a plan:GoalStatement ; plan:goalPlace 2 ; plan:goalText \"Nobody has to ask.\" .\n",
+            "to": ""
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-met-when",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:hasGoalStatement g:21 ;\n  plan:metWhen g:23 .\n",
+              "to": "  plan:hasGoalStatement g:21 .\n"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:23 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"No tool is missing for a month.\" .\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:metWhen g:23 .\n",
+              "to": "  plan:metWhen g:52 .\n"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:23 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"No tool is missing for a month.\" .\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "goal-places at example/goals.ttl"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:metWhen g:23 .\n",
+            "to": "  plan:metWhen g:23 , g:24 .\n"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:23 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"No tool is missing for a month.\" .\n",
+            "to": "g:23 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"No tool is missing for a month.\" .\ng:24 a plan:GoalStatement ; plan:goalPlace 2 ; plan:goalText \"No key is missing for a month.\" .\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-carried-by",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:carriedBy g:14 .",
+              "to": "  plan:carriedBy :{strat} ."
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:14 a plan:GoalCarrier ; plan:carryingPlan :{strat} ; plan:carriesInPart true .\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:metWhen g:13 ;\n  plan:carriedBy g:14 .",
+            "to": "  plan:metWhen g:13 ."
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:14 a plan:GoalCarrier ; plan:carryingPlan :{strat} ; plan:carriesInPart true .\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:carriedBy g:14 .",
+            "to": "  plan:carriedBy g:14 , g:15 ."
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:14 a plan:GoalCarrier ; plan:carryingPlan :{strat} ; plan:carriesInPart true .\n",
+            "to": "g:14 a plan:GoalCarrier ; plan:carryingPlan :{strat} ; plan:carriesInPart true .\ng:15 a plan:GoalCarrier ; plan:carryingPlan :{shelf} ; plan:carriesInPart true .\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:02 a plan:Goal ; plan:goalPlace 2 ;\n",
+              "to": "g:02 a plan:Goal ; plan:goalPlace 2 ;\n  plan:state plan:open ;\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:02 a plan:Goal ; plan:goalPlace 2 ;\n",
+              "to": "g:02 a plan:Goal ; plan:goalPlace 2 ;\n  plan:goalOwner \"Ada\" ;\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-statement-text",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": " ; plan:goalText \"Every tool comes back.\" .",
+              "to": " ."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:goalText \"Every tool comes back.\" .",
+              "to": "plan:goalText \"...\" ."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:goalText \"Every tool comes back.\" .",
+              "to": "plan:goalText \"Every tool comes back.\" , \"Each one does.\" ."
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "plan:goalText \"Every tool comes back.\" .",
+            "to": "plan:goalText \"Tools come back.\" ."
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-statement-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:goalText \"Every tool comes back.\" .",
+              "to": "plan:goalText \"Every tool comes back.\" ; plan:text \"Every tool.\" ."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:goalText \"Every tool comes back.\" .",
+              "to": "plan:goalText \"Every tool comes back.\" ; plan:statementNote \"Ada said this.\" ."
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-carrier-plan",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:carryingPlan :{strat} ;",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": ":{strat} ;",
+              "to": ":01a2d000-0000-7000-8000-00000000abcd ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": ":{strat} ;",
+              "to": ":{strat} , :{shelf} ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": ":{strat} ;",
+              "to": ":{strat-c} ;"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": ":{strat} ;",
+            "to": ":{list} ;"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-carrier-in-part",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "; plan:carriesInPart true .",
+              "to": "."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "; plan:carriesInPart true .",
+              "to": "; plan:carriesInPart true , false ."
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "; plan:carriesInPart true .",
+            "to": "; plan:carriesInPart false ."
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-carrier-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "; plan:carriesInPart true .",
+              "to": "; plan:carriesInPart true ; plan:carriedShare \"Half\" ."
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-signature-whole",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:signedBy \"Ada\" ;",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:signedBy \"Bo\" ;",
+              "to": "plan:signedBy \"Bo\" , \"Cy\" ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:signedAt \"2027-01-05T10:00:00Z\"^^xsd:dateTime ; ",
+              "to": "  "
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:signedAs plan:leadCoordinator ;",
+              "to": ""
+            }
+          ],
+          "also": [
+            "goal-signature-words at example/goals.ttl"
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:signedAs plan:leadCoordinator ;",
+              "to": "plan:signedAs plan:leadCoordinator , plan:builder ;"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "\"Bo\"",
+            "to": "\"Bo of the shed\""
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-signature-words",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": " plan:signedWords \"Yes, to both.\" ;",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:signedWords \"Yes, to both.\" ;",
+              "to": "plan:signedWords \"Yes, to both.\" ; plan:hasObjection \"None.\" ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:signedBy \"Bo\" ;",
+              "to": "plan:signedBy \"Bo\" ; plan:signedWords \"I sign.\" ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "\"No plan carries the second goal.\"",
+              "to": "\" \""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:hasObjection \"No plan carries the second goal.\" ;\n",
+            "to": ""
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-signature-mark",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:coversGoal g:01 ; plan:signedMark \"new\" .",
+              "to": "plan:coversGoal g:01 ."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:coversGoal g:01 ; plan:signedMark \"new\" .",
+              "to": "plan:coversGoal g:01 ; plan:signedMark \"0123\" ."
+            }
+          ],
+          "also": [
+            "goal-signed-text at example/goals.ttl"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-signature-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:signedBy \"Bo\" ;",
+              "to": "plan:signedBy \"Bo\" ; plan:signedFor \"The shed\" ;"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-ended-by",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:metWhen g:23 .\n",
+              "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance \"2027-02-05\" .\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:metWhen g:23 .\n",
+              "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance g:61 , g:62 .\n"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:51 a plan:GoalSignature ;",
+              "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-02-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" .\ng:62 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-02-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" .\ng:51 a plan:GoalSignature ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:replacesGoalSet g:ff ;\n",
+              "to": "  plan:replacesGoalSet g:ff ;\n  plan:hasGoalAcceptance g:51 ;\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:metWhen g:23 .\n",
+            "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance g:61 .\n"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:51 a plan:GoalSignature ;",
+            "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-02-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" .\ng:51 a plan:GoalSignature ;"
+          }
+        ],
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:replacesGoalSet g:ff ;\n",
+            "to": "  plan:replacesGoalSet g:ff ;\n  plan:hasGoalAcceptance g:61 ;\n"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:51 a plan:GoalSignature ;",
+            "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-02-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" .\ng:51 a plan:GoalSignature ;"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-accepted-by",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:metWhen g:23 .\n",
+              "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance g:61 .\n"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:51 a plan:GoalSignature ;",
+              "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:leadCoordinator ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-02-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" .\ng:51 a plan:GoalSignature ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:metWhen g:23 .\n",
+              "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance g:61 .\n"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:51 a plan:GoalSignature ;",
+              "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-02-05T10:00:00Z\"^^xsd:dateTime .\ng:51 a plan:GoalSignature ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:metWhen g:23 .\n",
+              "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance g:61 .\n"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:51 a plan:GoalSignature ;",
+              "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ;\n  plan:signedAt \"2027-02-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" .\ng:51 a plan:GoalSignature ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:metWhen g:23 .\n",
+              "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance g:61 .\n"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:51 a plan:GoalSignature ;",
+              "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedWords \"This one is done.\" .\ng:51 a plan:GoalSignature ;"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:metWhen g:23 .\n",
+            "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance g:61 .\n"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:51 a plan:GoalSignature ;",
+            "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-02-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" .\ng:51 a plan:GoalSignature ;"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-acceptance-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:metWhen g:23 .\n",
+              "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance g:61 .\n"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:51 a plan:GoalSignature ;",
+              "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-02-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" ; plan:coversGoal g:02 .\ng:51 a plan:GoalSignature ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:metWhen g:23 .\n",
+              "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance g:61 .\n"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:51 a plan:GoalSignature ;",
+              "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-02-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" ; plan:acceptedNote \"At last.\" .\ng:51 a plan:GoalSignature ;"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:metWhen g:23 .\n",
+            "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance g:61 .\n"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:51 a plan:GoalSignature ;",
+            "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-02-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" .\ng:51 a plan:GoalSignature ;"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-places",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:02 a plan:Goal ; plan:goalPlace 2 ;",
+              "to": "g:02 a plan:Goal ; plan:goalPlace 3 ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:12 a plan:GoalStatement ; plan:goalPlace 2 ;",
+              "to": "g:12 a plan:GoalStatement ; plan:goalPlace 1 ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:23 a plan:GoalStatement ; plan:goalPlace 1 ;",
+              "to": "g:23 a plan:GoalStatement ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:23 a plan:GoalStatement ; plan:goalPlace 1 ;",
+              "to": "g:23 a plan:GoalStatement ; plan:goalPlace 0 ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:23 a plan:GoalStatement ; plan:goalPlace 1 ;",
+              "to": "g:23 a plan:GoalStatement ; plan:goalPlace 1 , 2 ;"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:01 a plan:Goal ; plan:goalPlace 1 ;",
+            "to": "g:01 a plan:Goal ; plan:goalPlace 2 ;"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:02 a plan:Goal ; plan:goalPlace 2 ;",
+            "to": "g:02 a plan:Goal ; plan:goalPlace 1 ;"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-signature-covers",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:coversGoal g:01 , g:02 ;",
+              "to": "plan:coversGoal g:01 ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:coversGoal g:01 ; plan:signedMark \"new\" .",
+              "to": "plan:coversGoal g:01 , :01a2d000-0000-7000-8000-00000000abcd ; plan:signedMark \"new\" ."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:hasObjection \"No plan carries the second goal.\" ;\n  plan:coversGoal g:01 ; plan:signedMark \"new\" .",
+              "to": "  plan:signedMark \"new\" ."
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "plan:coversGoal g:01 ; plan:signedMark \"new\" .",
+            "to": "plan:signedMark \"new\" ."
+          }
+        ],
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "plan:coversGoal g:01 ; plan:signedMark \"new\" .",
+            "to": "plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" ."
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-signed-text",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" .",
+              "to": "plan:coversGoal g:01 , g:02 ; plan:signedMark \"b82544267bc22d3\" ."
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:coversGoal g:01 ; plan:signedMark \"new\" .",
+              "to": "plan:coversGoal g:01 ; plan:signedMark \"381c6131b7efc22\" ."
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "\"Every tool comes back.\"",
+              "to": "\"Every tool comes back soon.\""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" .",
+              "to": "plan:coversGoal g:01 , g:02 ; plan:signedMark \"b82544267bc22d3\" ."
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:coversGoal g:01 ; plan:signedMark \"new\" .",
+              "to": "plan:coversGoal g:01 ; plan:signedMark \"381c6131b7efc22\" ."
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "\"No tool is missing for a month.\"",
+              "to": "\"No tool is missing for a year.\""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" .",
+              "to": "plan:coversGoal g:01 , g:02 ; plan:signedMark \"b82544267bc22d3\" ."
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "plan:coversGoal g:01 ; plan:signedMark \"new\" .",
+              "to": "plan:coversGoal g:01 ; plan:signedMark \"381c6131b7efc22\" ."
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:21 ;\n  plan:metWhen g:23 .",
+              "to": "g:23 ;\n  plan:metWhen g:21 ."
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" .",
+            "to": "plan:coversGoal g:01 , g:02 ; plan:signedMark \"b82544267bc22d3\" ."
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "plan:coversGoal g:01 ; plan:signedMark \"new\" .",
+            "to": "plan:coversGoal g:01 ; plan:signedMark \"381c6131b7efc22\" ."
+          }
+        ],
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" .",
+            "to": "plan:coversGoal g:01 , g:02 ; plan:signedMark \"b82544267bc22d3\" ."
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "plan:coversGoal g:01 ; plan:signedMark \"new\" .",
+            "to": "plan:coversGoal g:01 ; plan:signedMark \"381c6131b7efc22\" ."
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "; plan:carriesInPart true .",
+            "to": "; plan:carriesInPart false ."
+          }
+        ],
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" .",
+            "to": "plan:coversGoal g:01 , g:02 ; plan:signedMark \"b82544267bc22d3\" ."
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "plan:coversGoal g:01 ; plan:signedMark \"new\" .",
+            "to": "plan:coversGoal g:01 ; plan:signedMark \"381c6131b7efc22\" ."
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "  plan:metWhen g:23 .\n",
+            "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance g:61 .\n"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "g:51 a plan:GoalSignature ;",
+            "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-02-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" .\ng:51 a plan:GoalSignature ;"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "goal-signed-ahead",
+      "refused": [
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "\"2027-01-05T10:00:00Z\"^^xsd:dateTime ;",
+              "to": "\"9999-01-01T00:00:01Z\"^^xsd:dateTime ;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/goals.ttl"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "  plan:metWhen g:23 .\n",
+              "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance g:61 .\n"
+            },
+            {
+              "in": "example/goals.ttl",
+              "from": "g:51 a plan:GoalSignature ;",
+              "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"9999-01-01T00:00:01Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" .\ng:51 a plan:GoalSignature ;"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "goals"
+          },
+          {
+            "in": "example/goals.ttl",
+            "from": "\"2027-01-05T10:00:00Z\"^^xsd:dateTime ;",
+            "to": "\"9999-01-01T00:00:00Z\"^^xsd:dateTime ;"
+          }
+        ]
+      ]
+    }
+  ]
+}

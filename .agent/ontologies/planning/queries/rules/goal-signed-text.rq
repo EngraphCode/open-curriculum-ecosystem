@@ -1,0 +1,11 @@
+# Compares the mark of the text that each signature was given to with that of the goals that it covers, as they now stand.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:signedMark ?signed ; plan:presentGoalMark ?present .
+  FILTER(?signed != ?present)
+  BIND(sh:Violation AS ?severity)
+  BIND("The goals do not say what was signed here: a word, a place or a statement has changed since. Put back the text that was signed. Only the human engineer changes a goal. Where they have agreed to other words, that is a new signature, with its own time, words and `plan:signedMark`." AS ?message)
+}

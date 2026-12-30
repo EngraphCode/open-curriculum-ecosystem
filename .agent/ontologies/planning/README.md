@@ -48,8 +48,8 @@ with that list in it, since the check compares the plans with those of main. Whi
 
 ## What the ontology holds
 
-The six levels of plan, what each holds, how they relate, and every rule that a program holds them to. To change
-anything here, follow
+The six levels of plan, the goals that stand above them, what each holds, how they relate, and every rule that a
+program holds them to. To change anything here, follow
 [changing the framework](../../skills/planning/plan/references/changing-the-framework.md).
 
 | File or folder       | What it holds                                                                                       |
@@ -88,6 +88,7 @@ The families of the rules that are queries:
 | `delivery`     | The stages, the pull requests and the checkpoints of a delivery plan |
 | `ends`         | What holds of a plan when it ends, and from then on                  |
 | `fields`       | What one plan says: its level, its values, its proofs and its page   |
+| `goals`        | What one set of goals says as a whole                                |
 | `ids`          | Ids and versions                                                     |
 | `links`        | What a plan serves, up to the vision, and what it belongs to         |
 | `ontology`     | The ontology itself                                                  |
@@ -162,6 +163,25 @@ Three things are no matter of one property and one moment, and have a rule of th
 the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to work that is
 called the answer to an advisory, a bug fix or maintenance, and that the main branch has as work which needs it, also before it starts.
 `started-left-main` keeps the plan itself.
+
+## The goals above the plans
+
+A `plan:GoalSet` holds the goals that work is checked against. It is no level of plan, and no plan has a field of its
+terms: a goal names the plan that carries it, and the plan says nothing of the goal. A file of goals is Turtle, holds one
+set, and gives each part an address of its own and its class.
+
+- **What a goal says** stands in statements, each with its place: `plan:hasGoalStatement` for what it wants, and
+  `plan:metWhen` for what shows that it is met. Joined in their order with one space between them, they are the text
+  that was agreed, to the letter.
+- **A signature** says as whom it is given, by whom, when, and which goals it covers. The human engineer's covers them
+  all, and alone puts the set in force, from its own time. The Lead Coordinator's may cover some, with an objection.
+- **The mark of the signed text,** `plan:signedMark`, is of the goals that the signature covers. The program works out that
+  of the present text, and `goal-signed-text` compares the two. Which plans carry a goal, and its acceptance, are in no
+  mark, so they change with no new signature.
+- **A goal that no plan carries** has no `plan:carriedBy`. A plan that carries only a part says so in `plan:carriesInPart`.
+- **A goal, or a whole set, ends** by a `plan:GoalAcceptance` of the human engineer, or when a later set replaces it.
+
+The rules here judge one set by itself. The plans command does not read a file of goals yet, so only the cases run them.
 
 ## Comparing two texts of a plan
 

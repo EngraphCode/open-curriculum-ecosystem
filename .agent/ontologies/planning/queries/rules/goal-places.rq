@@ -1,0 +1,24 @@
+# Compares the places of the goals of a set, and of the statements in each field of a goal, with their number: each has one place, from 1 to that number, and no two have the same.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT ?holder ?field (COUNT(DISTINCT ?one) AS ?number)
+    WHERE {
+      VALUES ?field { plan:hasGoal plan:hasGoalStatement plan:metWhen }
+      ?holder ?field ?one .
+    }
+    GROUP BY ?holder ?field
+  }
+  ?holder ?field ?subject .
+  FILTER(
+    NOT EXISTS { ?subject plan:goalPlace ?any }
+    || EXISTS { ?subject plan:goalPlace ?place . FILTER(?place < 1 || ?place > ?number) }
+    || EXISTS { ?subject plan:goalPlace ?place , ?second . FILTER(?place != ?second) }
+    || EXISTS { ?subject plan:goalPlace ?place . ?holder ?field ?other . ?other plan:goalPlace ?place . FILTER(?other != ?subject) }
+  )
+  BIND(sh:Violation AS ?severity)
+  BIND("Give each goal of the set, and each statement in one field of a goal, one `plan:goalPlace`: 1, 2 and so on, with none left out and none twice." AS ?message)
+}
