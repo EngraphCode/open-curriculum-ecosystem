@@ -63,7 +63,8 @@ function compileRegexPattern(pattern: string): RegExp | null {
  * (`match: 'environment-print'`), change where git finds its hooks
  * (`match: 'hooks-path-change'`), push a source that may be empty
  * (`match: 'push-empty-source'`) or a variable that holds a deletion
- * (`match: 'push-variable-deletion'`), make a `gh` write that carries no token
+ * (`match: 'push-variable-deletion'`), wait with no end
+ * (`match: 'unbounded-wait'`), make a `gh` write that carries no token
  * (`match: 'gh-owner-write'`), write to a repository that the clone closes
  * (`match: 'gh-closed-write'`), switch the branch of the clone's primary
  * checkout (`match: 'primary-branch-switch'`), or commit or push where the hooks
@@ -182,6 +183,7 @@ const CURED_BY_ANOTHER_ROUTE: ReadonlySet<BlockedPatternEntry['match']> = new Se
   'primary-branch-switch',
   'push-empty-source',
   'push-variable-deletion',
+  'unbounded-wait',
 ]);
 
 /**

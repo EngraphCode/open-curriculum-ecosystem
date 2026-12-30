@@ -1,0 +1,24 @@
+# Compares the goals that each signature covers with those of its set.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?set plan:hasGoalSignature ?subject .
+  {
+    ?subject plan:signedAs plan:humanEngineer .
+    ?set plan:hasGoal ?goal .
+    FILTER NOT EXISTS { ?subject plan:coversGoal ?goal }
+    BIND("The human engineer's signature covers every goal of the set. Name each in `plan:coversGoal`. If they did not agree to one of them, it is not in this set: ask them." AS ?message)
+  } UNION {
+    ?subject plan:coversGoal ?goal .
+    FILTER NOT EXISTS { ?set plan:hasGoal ?goal }
+    BIND("This signature covers a goal that is not in its set. Name in `plan:coversGoal` only goals that the set has in `plan:hasGoal`." AS ?message)
+  } UNION {
+    ?subject plan:signedAs plan:leadCoordinator .
+    FILTER NOT EXISTS { ?subject plan:coversGoal ?goal }
+    FILTER NOT EXISTS { ?subject plan:hasObjection ?objection }
+    BIND("This signature of the Lead Coordinator covers no goal and gives no reason. Name the goals that it is for in `plan:coversGoal`, or say in `plan:hasObjection` why the Lead cannot sign." AS ?message)
+  }
+  BIND(sh:Violation AS ?severity)
+}

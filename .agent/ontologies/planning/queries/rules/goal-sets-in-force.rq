@@ -1,0 +1,16 @@
+# Compares the sets of goals that are in force: the human engineer signed each, no signed set replaces it, and it is not accepted as complete. The answer goals-in-force.rq finds the set in the same way.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:GoalSet ; plan:hasGoalSignature/plan:signedAs plan:humanEngineer .
+  FILTER NOT EXISTS { ?subject plan:hasGoalAcceptance ?laterAccepted }
+  FILTER NOT EXISTS { ?later plan:replacesGoalSet ?subject ; plan:hasGoalSignature/plan:signedAs plan:humanEngineer }
+  ?other a plan:GoalSet ; plan:hasGoalSignature/plan:signedAs plan:humanEngineer .
+  FILTER NOT EXISTS { ?other plan:hasGoalAcceptance ?newerAccepted }
+  FILTER NOT EXISTS { ?newer plan:replacesGoalSet ?other ; plan:hasGoalSignature/plan:signedAs plan:humanEngineer }
+  FILTER(?other != ?subject)
+  BIND(sh:Violation AS ?severity)
+  BIND("Two sets of goals are in force at once, this one and another, and only one can be. Where the human engineer signed the later one in place of the earlier, name the earlier in `plan:replacesGoalSet` of the later. Where they accepted that the work of one is complete, write that acceptance in it. If they did neither, ask them which of the two holds." AS ?message)
+}

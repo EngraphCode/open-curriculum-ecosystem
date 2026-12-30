@@ -17,7 +17,7 @@ import type { PlanWords } from './plan-words.js';
 import type { ReadLists } from './print-lists.js';
 import { onOneLine } from './print.js';
 import type { Checkout, Root } from './read-roots.js';
-import type { ReadFiles } from './unread.js';
+import type { FolderRead, ReadFiles } from './unread.js';
 
 /** What the files of a repository are read from, and the words that make a file a plan. */
 export interface Sources {
@@ -168,7 +168,7 @@ export interface FromCheckout extends Pick<ReadFiles, 'unread'> {
 async function surveyOf(
   { repository, lists }: Pick<ReadLists, 'repository' | 'lists'>,
   { top, plansFolder }: Checkout,
-  inFolder: ReadFiles,
+  inFolder: FolderRead,
   sources: Sources,
 ): Promise<Result<Surveyed, CouldNotRunError>> {
   const notRead = foldersNotRead(lists);
@@ -202,7 +202,7 @@ async function surveyOf(
 export async function readCheckout(
   { repository }: Root,
   checkout: Checkout,
-  inFolder: ReadFiles,
+  inFolder: FolderRead,
   sources: Sources,
 ): Promise<Result<FromCheckout, CouldNotRunError>> {
   const whose = { repository, checkout: checkout.top, plansFolder: checkout.plansFolder };

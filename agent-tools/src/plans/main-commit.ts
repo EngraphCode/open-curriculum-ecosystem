@@ -9,6 +9,10 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { GitRunner } from '../coordination/git.js';
 import type { CouldNotRunError } from './command-result.js';
 
+/** What to do where a fault stands on main itself, which no change of today mends. */
+export const ANOTHER_COMMIT =
+  'To run the change that mends it, give with `--against` the last commit of main that has no such fault.';
+
 /** A checkout, and main as it is asked for. */
 export interface Compared {
   /** The top folder of the checkout. */

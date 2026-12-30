@@ -72,6 +72,7 @@ Options (none is required):
                                    text has changed, and run no rule. A page is also given an id for
                                    each \`id: new\`. A part in Turtle takes its id from --ids.
                                    Each plan that cannot be read is named, with the cause.
+                                   In a file of goals, it writes each plan:signedMark that is "new".
   --stamp-ontology                 Write the version of the ontology into it, and check nothing.
   --ids <number>                   Print as many new ids, and do nothing else.
   --help                           Print this.

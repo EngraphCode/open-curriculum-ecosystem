@@ -6,6 +6,7 @@
 
 import type { FrontMatterGraph } from '@oaknational/graph-ingest/front-matter';
 
+import type { GoalFile } from './goals/read-goals.js';
 import type { PlanLists } from './plan-lists.js';
 
 /** What main held of one repository. */
@@ -23,4 +24,6 @@ export interface OnMain {
   readonly ids: ReadonlyMap<string, string>;
   /** What its plans say, as far as today's form can hold it. */
   readonly graph: FrontMatterGraph;
+  /** Its files of goals. */
+  readonly goals: readonly GoalFile[];
 }

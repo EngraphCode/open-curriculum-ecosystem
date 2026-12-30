@@ -7,18 +7,18 @@
 
 import { literal, namedNode } from '@oaknational/graph-core/data-factory';
 import type { Literal } from '@oaknational/graph-core/term';
-import type { FrontMatterError } from '@oaknational/graph-ingest/front-matter';
 import { check, type Finding, type GraphError } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
 import {
   buildGraph,
   ruleName,
+  type GraphFault,
   type PlanningGraph,
   type PlanningOntology,
   type RunSet,
 } from './build-graph.js';
-import { dataOf, type RelationError } from './main-facts.js';
+import { dataOf } from './main-facts.js';
 import type { PlaceFinder } from './find-places.js';
 import { inWords } from './in-words.js';
 import { fileOf, placesOf, type Place } from './places.js';
@@ -59,9 +59,7 @@ const HOW_TO_WRITE_AN_ID =
   'Write `id: new` there and run `pnpm agent-tools:plans --stamp` with the same roots, which writes one. If the stamp refuses the file, mend first what it names, such as an `at` that is a date and has no time.';
 
 /** The faults of files that could not be read, or the one that belongs to no file. */
-function toLoaderFaults(
-  errors: readonly (FrontMatterError | RelationError | NoTermError)[],
-): Result<readonly PlanFault[], RulesError> {
+function toLoaderFaults(errors: readonly GraphFault[]): Result<readonly PlanFault[], RulesError> {
   const faults: PlanFault[] = [];
   for (const error of errors) {
     if (

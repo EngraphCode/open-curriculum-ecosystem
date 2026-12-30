@@ -2369,3 +2369,197 @@ plan:filePathStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-713d-a983-
   plan:staysBecause "A plan may move to another file, and keeps its `id`." .
 plan:mustEndBeforeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-747e-89f7-c3f469582d2f" ; plan:ofProperty plan:mustEndBefore ; plan:staysFrom plan:never ;
   plan:staysBecause "No plan states it. It follows from the waits and the stages." .
+
+# ---------------- the goals, which stand above the plans and are no level of them
+#
+# These terms stand by themselves. No term above is changed for them, and no plan has a field of theirs: a plan is only
+# named by a goal. The rules on them are in shapes/goals.ttl and rules/goals.ttl.
+
+plan:GoalSet a owl:Class ;
+  dcterms:identifier "01a2c6cd-f142-7505-82f4-023cb4274824" ;
+  rdfs:label "Set of goals"@en ;
+  skos:definition "The goals that the human engineer agreed to at one time, in their order. It is in force from the time of the human engineer's signature, until the human engineer signs a set that replaces it or accepts that its work is complete."@en .
+
+plan:GoalPart a owl:Class ;
+  dcterms:identifier "01a2c6cd-f142-7c73-8db8-2dd493b4ea80" ;
+  rdfs:label "Part of a set of goals"@en ;
+  skos:definition "Anything that a set of goals holds and that has facts of its own."@en .
+
+plan:Goal a owl:Class ;
+  dcterms:identifier "01a2c6cd-f142-74b0-8afa-dcade6eb77f8" ;
+  rdfs:label "Goal"@en ;
+  skos:definition "One thing that the human engineer wants to be true, and that work is checked against. It stands above the plans, and is no level of plan."@en ;
+  rdfs:subClassOf plan:GoalPart .
+
+plan:GoalStatement a owl:Class ;
+  dcterms:identifier "01a2c6cd-f142-72b0-86c6-3aec14d6156a" ;
+  rdfs:label "Statement of a goal"@en ;
+  skos:definition "One statement of what a goal wants, or of what shows that it is met."@en ;
+  rdfs:subClassOf plan:GoalPart .
+
+plan:GoalCarrier a owl:Class ;
+  dcterms:identifier "01a2c6cd-f142-77c5-87eb-c61f88d331ef" ;
+  rdfs:label "Plan that carries a goal"@en ;
+  skos:definition "One plan by which a goal is pursued, and whether it carries the whole goal."@en ;
+  rdfs:subClassOf plan:GoalPart .
+
+plan:GoalSignature a owl:Class ;
+  dcterms:identifier "01a2c6cd-f142-70db-881a-441d47d6d902" ;
+  rdfs:label "Signature under a set of goals"@en ;
+  skos:definition "One person's or one agent's signature under a set of goals: whose it is, when it was given, which goals it covers and to which text. Only that of the human engineer puts the set in force."@en ;
+  rdfs:subClassOf plan:GoalPart .
+
+plan:GoalAcceptance a owl:Class ;
+  dcterms:identifier "01a2c6cd-f142-77cf-8fcb-1339b1fc432d" ;
+  rdfs:label "Acceptance that a goal is complete"@en ;
+  skos:definition "The human engineer's acceptance that the work of a goal, or of a whole set, is complete. Nothing else ends a goal or a set, but a set that replaces it."@en ;
+  rdfs:subClassOf plan:GoalPart .
+
+plan:GoalSigner a owl:Class ;
+  dcterms:identifier "01a2c6cd-f142-7c8c-8a3a-53ab9c8c6dc3" ;
+  rdfs:label "Signer of goals"@en ;
+  skos:definition "As whom somebody signs a set of goals."@en ;
+  rdfs:subClassOf plan:ListedValue .
+
+plan:humanEngineer a plan:GoalSigner ;
+  dcterms:identifier "01a2c6cd-f142-7757-8df7-aa5f63508eb5" ;
+  rdfs:label "human engineer"@en ;
+  skos:definition "The person who leads the work, whose signature alone puts goals in force."@en .
+
+plan:leadCoordinator a plan:GoalSigner ;
+  dcterms:identifier "01a2c6cd-f142-710f-8559-8c839a8be75e" ;
+  rdfs:label "Lead Coordinator"@en ;
+  skos:definition "The agent that answers for the work on the goals."@en .
+
+plan:hasGoal a owl:ObjectProperty ;
+  dcterms:identifier "01a2c6cd-f142-73da-877a-05b899ff35f3" ;
+  rdfs:label "goals"@en ;
+  skos:definition "Each goal of the set."@en ;
+  rdfs:domain plan:GoalSet ;
+  rdfs:range plan:Goal .
+
+plan:hasGoalSignature a owl:ObjectProperty ;
+  dcterms:identifier "01a2c6cd-f142-704d-8681-19085efae3cb" ;
+  rdfs:label "signatures"@en ;
+  skos:definition "Each signature under the set."@en ;
+  rdfs:domain plan:GoalSet ;
+  rdfs:range plan:GoalSignature .
+
+plan:replacesGoalSet a owl:ObjectProperty ;
+  dcterms:identifier "01a2c6cd-f142-7843-8a79-566db4c58776" ;
+  rdfs:label "replaces"@en ;
+  skos:definition "The set of goals that was in force until the human engineer signed this one."@en ;
+  rdfs:domain plan:GoalSet ;
+  rdfs:range plan:GoalSet .
+
+plan:hasGoalAcceptance a owl:ObjectProperty ;
+  dcterms:identifier "01a2c6cd-f142-7517-86d4-1fc993c14af3" ;
+  rdfs:label "accepted as complete"@en ;
+  skos:definition "The acceptance by which the goal, or the whole set, has ended. Without one it has not ended, however much of it is met."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:GoalSet plan:Goal ) ] ;
+  rdfs:range plan:GoalAcceptance .
+
+plan:hasGoalStatement a owl:ObjectProperty ;
+  dcterms:identifier "01a2c6cd-f142-7e08-8b40-3329228b00d7" ;
+  rdfs:label "says"@en ;
+  skos:definition "Each statement of what the goal wants. The first says it in short."@en ;
+  rdfs:domain plan:Goal ;
+  rdfs:range plan:GoalStatement .
+
+plan:metWhen a owl:ObjectProperty ;
+  dcterms:identifier "01a2c6cd-f142-7066-8c34-2bd1e7025c05" ;
+  rdfs:label "met when"@en ;
+  skos:definition "Each thing that is true once the goal is met. All of them together show it, and the human engineer's acceptance ends the goal."@en ;
+  rdfs:domain plan:Goal ;
+  rdfs:range plan:GoalStatement .
+
+plan:carriedBy a owl:ObjectProperty ;
+  dcterms:identifier "01a2c6cd-f142-7249-82c1-48ebc00beda3" ;
+  rdfs:label "carried by"@en ;
+  skos:definition "Each plan that carries the goal. A goal without one is carried by no plan yet."@en ;
+  rdfs:domain plan:Goal ;
+  rdfs:range plan:GoalCarrier .
+
+plan:carryingPlan a owl:ObjectProperty ;
+  dcterms:identifier "01a2c6cd-f142-7a58-8f57-5445e4962912" ;
+  rdfs:label "plan"@en ;
+  skos:definition "The plan that carries the goal, of any level."@en ;
+  rdfs:domain plan:GoalCarrier ;
+  rdfs:range plan:Plan .
+
+plan:coversGoal a owl:ObjectProperty ;
+  dcterms:identifier "01a2c6cd-f142-7fa4-89b7-9ce96a28da68" ;
+  rdfs:label "covers"@en ;
+  skos:definition "Each goal of the set that the signature is for. That of the human engineer is for all of them."@en ;
+  rdfs:domain plan:GoalSignature ;
+  rdfs:range plan:Goal .
+
+plan:signedAs a owl:ObjectProperty ;
+  dcterms:identifier "01a2c6cd-f142-7686-80b6-f658dd935a87" ;
+  rdfs:label "as"@en ;
+  skos:definition "As whom the signature or the acceptance is given."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:GoalSignature plan:GoalAcceptance ) ] ;
+  rdfs:range plan:GoalSigner .
+
+plan:signedBy a owl:DatatypeProperty ;
+  dcterms:identifier "01a2c6cd-f142-7de2-859d-7408898250d3" ;
+  rdfs:label "by"@en ;
+  skos:definition "The name of whoever signs."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:GoalSignature plan:GoalAcceptance ) ] ;
+  rdfs:range xsd:string .
+
+plan:signedAt a owl:DatatypeProperty ;
+  dcterms:identifier "01a2c6cd-f143-70bd-818f-60c4572adbb0" ;
+  rdfs:label "at"@en ;
+  skos:definition "The time of the signature or of the acceptance. That of the human engineer is read from the record of their words."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:GoalSignature plan:GoalAcceptance ) ] ;
+  rdfs:range xsd:dateTime .
+
+plan:signedWords a owl:DatatypeProperty ;
+  dcterms:identifier "01a2c6cd-f143-7f7d-8e76-53e16607595f" ;
+  rdfs:label "words"@en ;
+  skos:definition "The words by which the human engineer signed or accepted, to the letter."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:GoalSignature plan:GoalAcceptance ) ] ;
+  rdfs:range xsd:string .
+
+plan:signedMark a owl:DatatypeProperty ;
+  dcterms:identifier "01a2c6cd-f143-76f2-864a-9397aff78e4b" ;
+  rdfs:label "mark of the signed text"@en ;
+  skos:definition "The text mark of the goals that the signature covers, as they stood when it was given: the place and the words of each of their statements, and of each thing that shows them met. Which plans carry a goal, and its acceptance, are not in it, so they change with no new signature."@en ;
+  rdfs:domain plan:GoalSignature ;
+  rdfs:range xsd:string .
+
+plan:hasObjection a owl:DatatypeProperty ;
+  dcterms:identifier "01a2c6cd-f143-7a6f-8acf-295e9b2f7498" ;
+  rdfs:label "objection"@en ;
+  skos:definition "Each thing for which the Lead Coordinator cannot sign, in one sentence. It keeps no set out of force."@en ;
+  rdfs:domain plan:GoalSignature ;
+  rdfs:range xsd:string .
+
+plan:goalPlace a owl:DatatypeProperty ;
+  dcterms:identifier "01a2c6cd-f143-7fc7-8a23-145ed08d3d94" ;
+  rdfs:label "place"@en ;
+  skos:definition "The place of a goal in its set, or of a statement among those beside it, counted from 1."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Goal plan:GoalStatement ) ] ;
+  rdfs:range xsd:integer .
+
+plan:goalText a owl:DatatypeProperty ;
+  dcterms:identifier "01a2c6cd-f143-7409-838f-b411f59c04e2" ;
+  rdfs:label "text"@en ;
+  skos:definition "The words of the statement, to the letter. The statements of one field, in their order and with one space between them, are the whole text."@en ;
+  rdfs:domain plan:GoalStatement ;
+  rdfs:range xsd:string .
+
+plan:carriesInPart a owl:DatatypeProperty ;
+  dcterms:identifier "01a2c6cd-f143-7e59-8cfb-a3d837f3e634" ;
+  rdfs:label "in part"@en ;
+  skos:definition "Whether the plan carries only a part of the goal."@en ;
+  rdfs:domain plan:GoalCarrier ;
+  rdfs:range xsd:boolean .
+
+plan:presentGoalMark a owl:DatatypeProperty ;
+  dcterms:identifier "01a2c6ce-de54-7f54-8b68-49ebbd952cc4" ;
+  rdfs:label "mark of the present text"@en ;
+  skos:definition "The mark of the goals that the signature covers, as they stand now. The program works it out, and no file gives it."@en ;
+  rdfs:domain plan:GoalSignature ;
+  rdfs:range xsd:string .

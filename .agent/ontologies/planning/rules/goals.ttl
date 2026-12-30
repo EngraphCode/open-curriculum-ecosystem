@@ -1,0 +1,53 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What a set of goals says as a whole, and what sets say of each other and beside those of the main branch. What each part
+# of a set holds is in shapes/goals.ttl.
+
+rule:goal-places a plan:Rule ;
+  dcterms:identifier "01a2c6ce-de8b-7223-8eaa-e8af4b6eab92" ;
+  rdfs:comment "Compares the places of the goals of a set, and of the statements in each field of a goal, with their number." ;
+  sh:severity sh:Violation .
+
+rule:goal-signature-covers a plan:Rule ;
+  dcterms:identifier "01a2c6ce-de8b-735b-84f6-8829c69c86b3" ;
+  rdfs:comment "Compares the goals that each signature covers with those of its set. A signature of the Lead Coordinator that covers none has an objection." ;
+  sh:severity sh:Violation .
+
+rule:goal-signed-text a plan:Rule ;
+  dcterms:identifier "01a2c6ce-de8b-7e23-8fb0-d5db8cf79381" ;
+  rdfs:comment "Compares the mark of the text that each signature was given to with the mark of the goals that it covers, as they now stand." ;
+  sh:severity sh:Violation .
+
+rule:goal-signed-ahead a plan:Rule ;
+  dcterms:identifier "01a2c6ce-de8b-7b7f-85c6-376b49407eb4" ;
+  rdfs:comment "Compares the time of each signature and of each acceptance with the present." ;
+  sh:severity sh:Violation .
+
+rule:goal-set-replaces-earlier a plan:Rule ;
+  dcterms:identifier "01a2c6f9-2fc2-7f91-85b1-2db6aefa3e9e" ;
+  rdfs:comment "Compares the set that this one replaces with the sets that are there, and the times at which the human engineer signed the two." ;
+  sh:severity sh:Violation .
+
+rule:goal-sets-in-force a plan:Rule ;
+  dcterms:identifier "01a2c6f9-2fc3-7d90-8e8f-077e01d20323" ;
+  rdfs:comment "Counts the sets that the human engineer signed, that no later set replaces and that are not accepted as complete. There is one at most." ;
+  sh:severity sh:Violation .
+
+rule:goal-agreement-stays a plan:Rule ;
+  dcterms:identifier "01a2c6f9-2fc3-7152-88f0-8760b9024f9f" ;
+  rdfs:comment "Compares the signature of the human engineer under each set that the main branch has, and each acceptance there, with what the same set and the same goal have now." ;
+  sh:severity sh:Violation .
+
+rule:goal-part-held-once a plan:Rule ;
+  dcterms:identifier "01a2c72a-bdef-7bcd-8a41-05a4bc89de85" ;
+  rdfs:comment "Counts what holds each goal, statement, carrier, signature and acceptance, in every file of goals." ;
+  sh:severity sh:Violation .
+
+rule:goal-accepted-after-signed a plan:Rule ;
+  dcterms:identifier "01a2c72a-bdef-7883-86c6-d6aa74295100" ;
+  rdfs:comment "Compares the time of each acceptance with that of the human engineer's signature under the set, but for one that the main branch has, where what was accepted has the same statements as there." ;
+  sh:severity sh:Violation .

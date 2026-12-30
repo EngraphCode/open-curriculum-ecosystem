@@ -22,6 +22,8 @@ SELECT ?id ?standing ?at ?words WHERE {
 SELECT ?plan ?title ?event ?count ?done WHERE { ?plan plan:happened ?event ; plan:title ?title BIND(3 AS ?count) BIND(3 AS ?done) }`,
   'not-advanced.rq': `${PREFIX}
 SELECT ?plan ?title ?text WHERE { ?plan plan:notAdvanced ?text ; plan:title ?title }`,
+  'goals-in-force.rq': `${PREFIX}
+SELECT ?set ?since ?goal ?place ?text WHERE { ?set plan:inForceSince ?since }`,
   'candidates.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:WorkPlan ; plan:title ?title }`,
   'blocked.rq': `${PREFIX}

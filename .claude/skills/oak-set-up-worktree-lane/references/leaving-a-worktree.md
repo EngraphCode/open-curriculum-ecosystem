@@ -23,7 +23,7 @@ worktree or not. Worktrees must be deleted once they are no longer being used. A
 - **The aim is always no unpushed branch and no open pull request,** "with tripwires when that exceeds one unpushed branch or one open
   PR per Coordinator". Past that, start nothing: clear first.
 - **Count branches, and not worktrees.** `git worktree list` does not show a branch that has none. In each clone, list every local
-  branch with `git for-each-ref refs/heads`, and for each run `git rev-list --count <branch> --not --remotes=origin`. Any
+  branch with `git for-each-ref refs/heads`, the default branch left out by its name, and for each run `git rev-list --count <branch> --not --remotes=origin`. Any
   number but 0 is work to look at: not pushed, or landed by a squash, which the comparison below settles. At 0, `git ls-remote origin
   refs/heads/<branch>` must still show the branch, and `gh pr list --head <branch> --state open` its pull request; else it goes by the
   proofs below.

@@ -9,6 +9,7 @@ import { posix } from 'node:path';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
+import type { GoalFile } from './goals/read-goals.js';
 import { checkoutOf, readCheckout, type FromCheckout, type Sources } from './read-lists.js';
 import { readRoots, type Checkout, type Root } from './read-roots.js';
 import { allUnread } from './unread.js';
@@ -17,6 +18,8 @@ import { allUnread } from './unread.js';
 export interface PlansOfRepository extends FromCheckout {
   readonly repository: string;
   readonly checkout: Checkout;
+  /** Its files of goals, each by its path from the top. */
+  readonly goals: readonly GoalFile[];
 }
 
 /**
@@ -43,12 +46,21 @@ export async function findEveryPlan(
       some
         .filter(({ repository }) => repository === root.repository)
         .map((one) => ({ ...one, path: posix.join(checkout.value.plansFolder, one.path) }));
-    const inFolder = { files: fromTop(read.value.plans), unread: fromTop(read.value.unread) };
+    const inFolder = {
+      files: fromTop(read.value.plans),
+      unread: fromTop(read.value.unread),
+      goals: fromTop(read.value.goals),
+    };
     const found = await readCheckout(root, checkout.value, inFolder, sources);
     if (!found.ok) {
       return found;
     }
-    all.push({ ...found.value, repository: root.repository, checkout: checkout.value });
+    all.push({
+      ...found.value,
+      repository: root.repository,
+      checkout: checkout.value,
+      goals: inFolder.goals,
+    });
   }
   return ok(all);
 }
