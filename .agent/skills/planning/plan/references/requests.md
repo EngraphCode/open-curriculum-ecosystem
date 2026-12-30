@@ -2,6 +2,9 @@
 
 Read this before you write any plan or decision record. "The owner" is the human engineer whom the work is for.
 
+**An idea or a new request goes by the skill `ideas-into-plans` first.** Before you plan work on a subject, look up the open
+ideas on it too, as step 2 of that skill says.
+
 1. **Find the register.** `register_of_requests` in `.agent/plans/repositories.json` names its file. Where the
    repository names none, ask whoever gave you the work for the ids of the requests that it answers.
 2. **Search it for each request that the plan would answer,** and read every wording of it. A later wording often says

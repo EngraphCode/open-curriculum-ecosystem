@@ -110,7 +110,7 @@ A work plan leaves nothing to decide, so a mend cannot be planned before its cau
 Two things are not yet work:
 
 - **An issue** is something that may be wrong and that nobody has judged. Note what was seen, the evidence, and the role that will judge it. It stands on the page that it is about, or on the pull request of the work, and in no plan. When it is judged, it becomes work or is dropped.
-- **An idea** never lapses. Write it at once where the project keeps its ideas or, where it has no such place, as a line on the page of its subject that begins `Idea for`. In a public repository use your own words and none of the owner's; if it answers a request of theirs, give the `id` of the request. Tell whoever raised it where it is. Before you plan work on a subject, look for its open ideas in those places, and answer each. Leave an idea open until it is in a plan that will do it, until the owner has acknowledged an answer to it, or until the owner drops it, and link on its line the plan or the owner's answer. If that plan is removed, or ends without doing it, the idea is open again. Calling an idea work or an issue does not close it.
+- **An idea** never lapses, and goes by the skill `ideas-into-plans`. Calling an idea work or an issue does not close it.
 
 **The same thing repaired a third time is a step back.** The repair itself goes ahead now. Look for its cause while the work is in hand: the command names it under "What has happened". Count bug fixes and answers to critical advisories, and neither maintenance nor a repair that was stopped. This is for upkeep. A third fix inside a running plan goes by [that plan's limits](planning-ontology.md#limits-that-no-program-checks). Removing the cause is a bet, and is put to the owner.
 

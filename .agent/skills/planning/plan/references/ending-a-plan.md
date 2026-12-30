@@ -12,6 +12,8 @@ A Reviewer who did none of the work reads each criterion, with its proof run as 
 
 A plan does not end while one that serves it is open: the command refuses it. An issue that was noted on the way is judged first: it becomes work, done or placed in a plan, or it is dropped. It never moves unjudged to another plan.
 
+**Before a plan ends, find each idea whose issue names it,** closed ones too. Open again each that it did not do, and tell the owner.
+
 ## What the file says at its end
 
 - **Every criterion is met:** `state: done`, and for an initiative `met`. An initiative, a strategic plan or a delivery plan also has at least one plan under it that is `done`: a delivery plan whose jobs were all stopped is `stopped`. An initiative whose finished plans have all left main ends by the owner's agreement alone.
