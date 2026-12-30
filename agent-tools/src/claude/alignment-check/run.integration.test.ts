@@ -112,7 +112,6 @@ describe('a check at an event of the session', () => {
       ({ answers }) =>
         answers.set('worktree', ok(listed([FIRST, '1111'], ['/elsewhere/second', '1111']))),
     ],
-    ['a worktree went away', ({ answers }) => answers.set('worktree', ok(''))],
     ['a worktree could not be read', ({ answers }) => answers.set('status', err('git ended'))],
   ])('makes a check after a wait in which %s', async (_case, move) => {
     const fake = computer();
@@ -123,6 +122,14 @@ describe('a check at an event of the session', () => {
     expect(await fake.event('11:00')).toBeUndefined();
     move(fake);
     expect(await fake.event('12:00')).toContain('Verdict: aligned');
+  });
+
+  it('says nothing after a wait in which only a worktree was removed', async () => {
+    const { event, answers } = computer();
+    answers.set('worktree', ok(listed([FIRST, '1111'], ['/elsewhere/second', '1111'])));
+    await event('10:00');
+    answers.set('worktree', ok(listed([FIRST, '1111'])));
+    expect(await event('11:00')).toBeUndefined();
   });
 
   it.each([

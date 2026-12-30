@@ -9,7 +9,8 @@ describe('compareMarks', () => {
     ['nothing changed', { '/w/b': '2', '/w/a': '1' }, false],
     ['one has another mark', { '/w/a': '1', '/w/b': '3' }, true],
     ['one was added', { ...BEFORE, '/w/c': '1' }, true],
-    ['one is gone', { '/w/a': '1' }, true],
+    ['one is gone', { '/w/a': '1' }, false],
+    ['one is gone and another has another mark', { '/w/a': '3' }, true],
     ['one took the place of another', { '/w/a': '1', '/w/c': '2' }, true],
   ])('tells whether anything moved where %s', (_case, now, moved) => {
     expect(compareMarks(new Map(Object.entries(now)), BEFORE, true).moved).toBe(moved);

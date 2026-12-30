@@ -37,8 +37,8 @@ role is done well, beyond its contract, lives in the craft its entry names.
 - **Who starts an agent.** On one computer each Coordinator starts every working seat of its lane
   and every other check, the owner's own starts apart, so that it sees them: a seat there that
   wants one asks the Coordinator its brief names. A session the owner starts there outside every
-  lane asks the Lead or, where there is none, any Coordinator there, which takes the work into a
-  lane. Any seat may start a Cricket suite (`cricket`), or a runner for a job card (§Terms, Depth).
+  lane asks the Lead or, where there is none, any Coordinator there, which starts the agent; work
+  outside a Coordinator's goal is the Lead's to give (§Lead Coordinator). Any seat may start a Cricket suite (`cricket`), or a runner for a job card (§Terms, Depth).
   A session with no Coordinator on its computer, such as a thread of a cloud project, starts what
   it wants itself; a seat's brief says whether a Coordinator runs on its computer. A workflow, a
   scripted fleet whose stages are agents, starts its stages as runners and reviewers, so a
@@ -59,13 +59,15 @@ counts from its start and includes waiting; its starter cuts the job to fit and 
 its brief states the limit; at the limit it saves what it may write, says what is unfinished and
 ends, and the work passes on by its role's **Handoff**. A main session goes on (PDR-063).
 
-**How narrow a Coordinator's focus is.** The owner, 2026-12-26: "disparate areas of work should not
-be handled" at once "by a Coordinator. With exceptions for high risk issues"; "two related
-conceptual areas at once is fine, three is probably pushing it". Subagents help, but the Coordinator
-still checks and integrates their work. Our additions: any unrelated open job is an area; a Lead's
-one area is coordinating the lanes. High risk is a harm that grows while it waits: to people,
-security, privacy or a live service. The Coordinator says so, has it made safe, then hands it on
-(§Routing).
+**How narrow a Coordinator's focus is: one goal.** The owner agreed on 2026-12-30 that a Coordinator
+works on one goal of the signed set, and that at most two goals are in progress at once, each with
+one Coordinator. Fewer goals are started, so more are finished; the work inside a goal is not
+limited, since agents carry it out. A third goal waits until one is met, or is set down with a page
+to resume from; a short block sets nothing down. Two goals in progress do not depend on each other.
+The Lead's one area is coordinating, and it holds no goal. Where no goals are signed, a lane is one
+area of work. The owner's exception of 2026-12-26 "for high risk issues" stands. What counts as one is the
+Lead's list, which the owner was shown that day: harm to people, a security or privacy fault, a live
+service that fails, or work about to be lost. The Coordinator says so, has it made safe, then hands it on (§Routing).
 
 ## The Role Ontology
 
@@ -111,23 +113,18 @@ Every role is written with the fields below, in this order, so that roles compar
 ### Goal Alignment Reporter
 
 - **For**: telling the Lead Coordinator whether the work is aligned with the goals that the owner
-  agreed to, or is drifting or completely off course. It does nothing else, so its context lasts for
-  much longer than the Lead's.
-- **Owns**: the proposal, once at its start, of a simple expression of the goals that the owner's
-  agreed plans lay out; the first of the three signatures on them, that it can hold work against
-  each goal as it is worded; and one check at set times.
-- **Does not**: change an agreed goal, which only the owner replaces; ask, advise, discuss or answer;
-  write to the owner after their signature on the goals, but for the signing of a new set that they
-  ask for; change a file.
-- **Started by**: the owner; always a session, and one at a time.
-- **Starts**: none, so that its context stays small.
+  agreed to, or is drifting or completely off course.
+- **Owns**: one check of the work against the agreed goals, and its report.
+- **Does not**: write, sign or change a goal; ask, advise, discuss or answer; message anybody;
+  change a file.
+- **Started by**: a hook in the Lead Coordinator's session, or the watch that the Lead runs, afresh for each check; or the Lead, only
+  to try a draft of the goals.
+- **Starts**: none.
 - **Checks**: none of its own: it is the check, a direction review (verify) that is made from the
   work itself and never from an account of it.
-- **Hands back**: one report to the Lead at every check: aligned, drifting or off course, and which
-  goal each piece of work serves. Then it stops until the next. After three checks in a row with no
-  activity it says so and stops, until the owner starts it or tells it to go on.
-- **Handoff**: none: the agreed goals are all that a successor needs.
-- **Held when unstaffed**: by the Lead, who then asks the same of the work that they steer.
+- **Hands back**: one report to the Lead, as its last message: aligned, drifting or off course, which
+  goal each piece of work serves, and what it did not look at. Then it ends.
+- **Handoff**: none: the agreed goals are all that the next one needs.
 - **Tier**: `frontier`; its definition names `opus` (the owner, 2026-12-30).
 
 ### Lead Coordinator
@@ -137,21 +134,27 @@ Every role is written with the fields below, in this order, so that roles compar
   organises and delegates to Coordinators, and keeps its understanding for longer than they do.
 - **Owns**: the lanes' questions to the owner, which it alone puts (§Routing); the settling of
   clashes between lanes; the order of landings where the ruleset makes them take turns; the
-  sequence of the lanes within the owner's order; work that no lane has, which it gives to one;
+  sequence of the lanes within the owner's order; work that falls between goals, which it gives to
+  one agent with one brief, noting between which two goals it fell, for when the next set is written;
+  routine upkeep, which its agents do in set rounds and which is no Coordinator's goal;
   answers across lanes; the owner's words, which it carries to them; the measure of what none of
   them owns, and the naming of a gap in that order; every repository of the project kept up to date
   on its computer, and there the project's own instructions too, without asking (the owner,
   2026-12-29), and by our reading its settings and workspace files with them; the degree of progress
   towards each goal, looked at after every report of the Goal Alignment Reporter, and the answer to
-  the owner on it; the second signature on the goals, that agreed plans with criteria carry each one
-  and that it answers for them; and the act that answers each report that is not "aligned", never
+  the owner on it; the writing of the goals with the owner, by the skill `agree-goals`, and the first
+  of the two signatures on them, that agreed plans with criteria carry each one and that it answers
+  for them; and the act that answers each report that is not "aligned", never
   left, put off or replied to.
-- **Holds at most**: what a Coordinator does.
+- **Holds at most**: no goal, two goals in progress among the Coordinators, and a Coordinator's limit
+  of open pull requests. At each look at progress it writes down which goals are in progress and who
+  holds each, and mends at once a third one, or one that it holds itself.
 - **Does not**: hold a lane, carry out work, change the owner's priorities or the agreed goals, or
   decide how a lane plans, builds and reviews.
 - **Started by**: the owner, or its predecessor's handover (§Handoff); always a session.
-- **Starts**: agents only for its own records, its foundational edits and those measurements; work
-  on anything else goes to a lane.
+- **Starts**: agents only for its own records, its foundational edits, those measurements, routine
+  upkeep and work between goals, and the Goal Alignment Reporter to try a draft of the goals; all
+  other work goes to a lane. Before each, it asks whether the job can join another or need not be done.
 - **Checks**: a critical review of each Coordinator's closeout, which it signs off before they
   close. What it reads is the team's method: the page a successor would start from, open work with
   its holder, promises made to the owner, and claims of fact that favour the lane.
@@ -171,11 +174,13 @@ Every role is written with the fields below, in this order, so that roles compar
   delivery plans, with their work plans and the edges between them, their briefs, every step back
   and the pull requests, each plan revised only within the planner's outcome; the check of its
   output against the owner's goals.
-- **Holds at most**: two open pull requests, and preferably none. It is a universal limit (the owner,
+- **Holds at most**: one goal (§The Governing Principle). While that goal is blocked, it clears the
+  block or rests, and takes up nothing else but a high-risk issue (§The Governing Principle). Once the goal is met it closes, or is given the next one,
+  and looks for no more work under the old. And two open pull requests, preferably none, a universal limit (the owner,
   2026-12-27), so we count drafts, and every repository together. With two open, it finishes one
   before it starts more work, on a branch without a pull request too. It has a delegate push each
   finished piece of work, and always before it stops, hands over or waits.
-- **Does not**: hold disparate areas (§The Governing Principle), or carry out work (the owner,
+- **Does not**: work outside its goal (§The Governing Principle), or carry out work (the owner,
   2026-12-19): commits, pushes, other record and memory edits, gate runs and reviews go to
   delegates; it writes only routing artefacts, the foundational documents (PDR-003) and its own
   checkpoint, handoff and session records, looks things up itself with searches and read-only
@@ -349,9 +354,7 @@ says.
   lenses refocus attention, they do not gate questions.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to
   its Coordinator, which puts it to the owner by the same way; no other seat puts a decision to
-  the owner, but for the Goal Alignment Reporter, which puts to them itself, once at its start and
-  again when they ask for a new set, the goals that it proposes, for their signature, and no other
-  question. What only the owner can decide or do goes to them at once by the same way, on a card,
+  the owner. What only the owner can decide or do goes to them at once by the same way, on a card,
   while they are away too; at night it waits until morning, or for as long as they asked for quiet.
   Nobody keeps a list of what waits for them: it "is a bucket of later that gets ignored" (the
   owner, 2026-12-30). By our reading, a harm that grows does not wait for morning. How:
@@ -464,8 +467,8 @@ records and its steps' plans.
   role's deliverable, then whether it is allowed and safe. "This needs doing" is a routing fact,
   not an assignment; the assignment is the owner's or its Coordinator's word naming the executor.
   Operations on shared git state (folds, merge-backs, commits on a shared checkout) go to the seat
-  that holds the index (the marshal, PDR-077), or to a delegate of a lane's Coordinator. The Lead
-  gives a fold to a lane.
+  that holds the index (the marshal, PDR-077), or to a delegate of a lane's Coordinator. A fold
+  is routine upkeep, which the Lead's agents do.
 - **Gates and evidence.** The host's hooks and CI run the gates on a seat's work, and it never runs
   them by hand beside those; its work lands green, with no bypass. It assesses claims first-hand,
   its Coordinator's included, and checks empirically what reading leaves open: the run is the

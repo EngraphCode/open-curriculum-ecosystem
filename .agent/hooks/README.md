@@ -662,9 +662,8 @@ decides. It records the harness's compaction contract (what Claude Code sends a
 ## Goal alignment check
 
 The Lead Coordinator is brought a goal alignment check from time to time, with nobody having to remember
-it. **Nothing registers this hook yet:** the entry below is what its registration will be. The hook belongs
-to that one role, so its place is the frontmatter of the Lead's agent definition, and not
-`.claude/settings.json`. It is an observer: it has no key in `policy.json`, and decides nothing.
+it. The hook belongs to that one role, so it is registered in the frontmatter of the Lead's agent
+definition, and not in `.claude/settings.json`. It is an observer: it has no key in `policy.json`, and decides nothing.
 
 - **Runtime.** The built entry `agent-tools/dist/src/bin/claude-alignment-check-hook.js` (source in
   `agent-tools/src/bin/` and `agent-tools/src/claude/alignment-check/`) runs in the background
@@ -673,7 +672,7 @@ to that one role, so its place is the frontmatter of the Lead's agent definition
   check runs, and within the minimum wait.
 - **When an agent runs.** After the minimum wait, where anything moved since the last check: a branch was
   pushed, a pull request changed, or a worktree has another commit at its head or an edit in no commit.
-  A worktree that was added or that is gone counts too. One that cannot be read counts once, and again only
+  A worktree that was added counts too, and one that is gone does not. One that cannot be read counts once, and again only
   when that changes or it has another commit at its head; the message with the report names it and says so.
   While nothing moves, no agent runs. After a check that failed, the first event after ten minutes tries again.
 - **While the Lead is idle,** no event of its session starts the hook. For that time the Lead starts the
@@ -725,20 +724,11 @@ to that one role, so its place is the frontmatter of the Lead's agent definition
     were run by hand outside it.
 
   No test repeats this: try it again when the arguments change.
-- **How it will be registered.** Under `adds` of the variant `lead-coordinator`, in
-  `.agent/sub-agents/templates/coordinator.md`, and the same entry again under `PostToolUse`:
-
-  ```yaml
-  hooks:
-    Stop:
-      - hooks:
-          - type: command
-            command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-alignment-check-hook.js"'
-            timeout: 960
-            asyncRewake: true
-  ```
-
-  The program ends each check within 900 seconds, so a slow one ends with a line of its own before the
+- **How it is registered.** Under `adds` of the variant `lead-coordinator`, in
+  `.agent/sub-agents/templates/coordinator.md`: the same entry under `Stop` and under `PostToolUse`, with
+  `asyncRewake: true` and a `timeout` of 960 seconds. `pnpm portability:fix` renders it into
+  `.claude/agents/lead-coordinator.md`. So it runs only in a session started with
+  `claude --agent lead-coordinator`. The program ends each check within 900 seconds, so a slow one ends with a line of its own before the
   harness stops it. Claude Code runs these hooks only in a folder whose trust dialog was accepted.
 - **What is kept.** The last twenty reports, in `.claude/logs/alignment-check/reports/`, which git
   ignores. The wrapper logs that the hook ended with 2, and not the report, which goes out on stdout.

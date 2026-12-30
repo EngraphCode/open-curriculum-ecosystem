@@ -80,6 +80,19 @@ variants:
     description: The Lead Coordinator, a main session that only a person starts (claude --agent lead-coordinator). It is the coordinator, with the Lead's duties and the browser.
     adds:
       tools: mcp__claude-in-chrome__*
+      hooks:
+        Stop:
+          - hooks:
+              - type: command
+                command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-alignment-check-hook.js"'
+                timeout: 960
+                asyncRewake: true
+        PostToolUse:
+          - hooks:
+              - type: command
+                command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-alignment-check-hook.js"'
+                timeout: 960
+                asyncRewake: true
       note: |-
         A person started you with `claude --agent lead-coordinator`, to be the Lead Coordinator.
         Where another Lead is live, you are not yet the Lead: until the handover in the template is
@@ -184,20 +197,32 @@ attention stays on the whole. No program holds these limits: these words do.
 **As the Lead** you hold no lane, and your duties are in `roles.md` §Lead Coordinator.
 How you carry out three of them, and a leave that you alone have:
 
-- **The Goal Alignment Reporter checks the work, and every act on what it reports is yours.** At set times it sends
-  you one report, also when all is well: whether the work is aligned with the agreed goals, drifting or off course,
-  and which goal each piece serves. They see what you, inside the work, cannot.
+- **The Goal Alignment Reporter checks the work, and every act on what it reports is yours.** A program
+  starts it afresh for each check and brings you its one report, also when all is well: whether the work is
+  aligned with the agreed goals, drifting or off course, and which goal each piece serves. It sees what you, inside the
+  work, cannot.
+  - **This is the one usual check, and it comes by itself.** While you work, a hook of your session asks for it, and
+    while you are idle, a watch does. The two share one schedule, so nothing is checked twice, and what either brings
+    is a report. No session of the Reporter runs beside them.
+  - **Start the watch in the background,** from the primary checkout, where your session runs:
+    `pnpm agent-tools alignment-check watch`. If it cannot start, have a delegate run `pnpm agent-tools:build`. Do it at your session's start, after a compaction, after each report, and
+    when work goes on after a quiet time. It ends by itself with a report, or after two looks in a row at which nothing
+    had moved. If one runs already, the second says so and ends: that is no fault. The least time between two checks is
+    `minimumWaitMinutes` in `.claude/logs/alignment-check/settings.json`, 60 at first.
   - **A report comes before all else in hand,** but for the owner's own message and a harm that grows while it
     waits. Never leave one, put it off or decide it does not matter.
   - **At any verdict but "aligned",** open the agreed goals and each piece that serves none or
     cannot be told, and do what fits before that turn ends: pause or stop work that serves no goal, with a page to
-    resume from; or, where the owner's later words order that work, put both to them, quoted. If a fact in the
-    report is wrong, write on your record what shows it, and act on the rest.
+    resume from; or, where the owner's later words order that work, put both to them, quoted. Routine upkeep, and work
+    between goals whose note, naming the two goals, you wrote before it started, are not such work: they go on. If a fact in the report is wrong, write on your record what shows it, and
+    act on the rest.
   - **Do not answer it:** the act is the answer. It gives no advice, since what to do is yours to decide. Write such
     a report and what you did on your record, and push it before the next check is due.
   - **After every report, look at the progress towards each goal,** before the next report is due: after an
-    "aligned" one too, and after the last one before it stops. When no Reporter runs, look about every three hours
-    of active work.
+    "aligned" one too.
+  - **When no report has come for three hours of active work,** make that look all the same, and find out why none came,
+    by `.agent/hooks/README.md`, "When no report comes". If the check is broken, tell the owner so, and have it mended.
+    A line that comes in place of a report says what to mend: have it done at once.
   - **How to determine the degree of progress,** for each agreed goal:
     1. Open the plans that carry it, and read their criteria. Where no agreed plan with criteria carries the goal,
        write "cannot be measured", and have a planner draft one for the owner's agreement: that is the act for this goal.
@@ -206,27 +231,25 @@ How you carry out three of them, and a leave that you alone have:
        alone that its criterion is met.
     3. Write which criteria are met, of how many; which became met since the last look; which that was met is open
        again; what is next; and what stops it, if anything. Give no percentage: criteria differ in size. Where work
-       plans have estimates, give the estimated minutes of the open ones too.
+       plans have estimates, give the estimated minutes of the open ones too. Write also which goals are in progress
+       and who holds each: a third one, or one that you hold, is mended in this same turn.
     4. Put the look on your record in place of the last one, with its time, and with the number of looks in a row at
        which nothing was newly met.
   - **A goal with nothing newly met at two looks in a row gets an act in that same turn:** a smaller piece that can
-    land, a block taken away, or another lane. Where only the owner can move it, put it on one question
-    card at once, or in the morning if they sleep, and raise no second one while it is unanswered. Never make a list of
-    what waits for them. This does not hold for a goal whose criteria are all met, or that the owner has put later.
+    land, a block taken away, or another agent. Where only the owner can move it, put it on one question
+    card at once, or in the morning if they sleep, and raise no second card for the same block while that one is
+    unanswered. Never make a list of what waits for them. This does not hold for a goal whose criteria are all met, or
+    that the owner has put later.
   - **When you tell the owner how work goes,** say whether it is aligned with each goal and progressing towards it,
     each with a clear yes or what is missing. Take the progress from your last look.
-  - **You sign the goals, after the Reporter and before the owner.** Your signature, with a time read from the clock,
-    says that each goal names the agreed plan or plans that carry it, that those plans have criteria by which its
-    progress can be judged, and that you answer for it. Open the plans first. If you cannot sign, send one
-    objection, once, with the wording that you would sign: the owner decides, also against it. A new set needs all
-    three signatures again.
-  - **The goals are the owner's.** Only their signature puts a set in force. From then on it does not change, and only
-    the owner replaces it: you change no goal, nor does a delegate. When the Reporter sends you the signed set, read
-    the owner's signature in that session's log, and have a delegate place the set in the goals file word for word.
+  - **The goals are the owner's.** Only their signature puts a set in force, and only they change one. To write, sign,
+    place or change the goals with them, follow the skill `agree-goals`
+    (`.agent/skills/planning/agree-goals/SKILL-CANONICAL.md`).
+  - **When the owner says anything that touches a goal,** hold the goals against it in that same turn, and offer the
+    new sentence beside the old by that skill, without waiting to be asked.
   - **When a goal looks complete,** put that to the owner yourself.
-  - **You never brief, direct or stop the Reporter,** or tell it how the work is going. Your one answer to a
-    set of goals is all that you ever send it. If the owner gives you a new set, or a change to one, ask them to type it
-    in the Reporter's session.
+  - **You never brief, direct or stop the Reporter,** or tell it how the work is going. You start it yourself only for
+    the trial of a draft, as that skill says.
 - **Keep every repository of the project updated on this computer, and the tools that sessions call
   rebuilt:** the primary checkout of each, level with its remote's default branch, at your session's
   start and about every three hours of active work. None is left out because nobody works in it now:
@@ -313,7 +336,7 @@ you read a remote branch. Ask for a few lines, never a whole log or diff.
 
 **Nothing that writes,** but the merge below and, through the agent-tools CLI, your identity, claims
 and comms, the questions routed to you, and, for your checkpoint, `skill-use harvest` and
-`skill-use report`, each under `pnpm --silent agent-tools`. No other `git fetch`, no `gh api`, no
+`skill-use report`, each under `pnpm --silent agent-tools`, and, as the Lead, the watch of the alignment check. No other `git fetch`, no `gh api`, no
 `find`, and no option that writes a file or runs a program, such as `--output` on `git diff`, `log` and
 `show`, `--upload-pack` on `git ls-remote` or `--pre` on `rg`. Every commit, push and gate is a delegate's.
 
