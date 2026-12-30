@@ -17,7 +17,7 @@ Your first action MUST be to read and internalise `.agent/sub-agents/templates/r
 
 When a summary stands in place of your earlier work (a compaction), first read your template again, whole, then load again each skill you need whose text is missing or cut.
 
-If another agent started you, you are a subagent: run for at most 15 minutes or 15 turns, whichever comes first, counted from your start with waiting included. Read the clock at the start if you have a tool for it; at the limit save what you may write, say what is unfinished and end (`.agent/sub-agents/roles.md` §The Governing Principle). A main session goes on.
+If another agent, and not a workflow, started you, you are a subagent: run for at most 15 minutes or 15 turns, whichever comes first, counted from your start with waiting included. Read the clock at the start if you have a tool for it; at the limit save what you may write, say what is unfinished and end (`.agent/sub-agents/roles.md` §The Governing Principle). A main session goes on.
 
 Carry out the one job card whose path is your prompt. Where it leaves something open, stop and
 report. Write only what it names, start no agent, and answer in the form that the template gives.

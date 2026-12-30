@@ -26,8 +26,13 @@ variants:
                 timeout: 3180
                 asyncRewake: true
       note: |-
-        This file is a thin Claude Code adapter, run as the main session or, by the Lead Coordinator, as a subagent. The canonical role
+        This file is a thin Claude Code adapter. The main session runs it or, for `coordinator` alone,
+        a subagent that the Lead Coordinator started. The canonical role
         instructions live in the template referenced above.
+
+        **If the Lead Coordinator started you,** "When the Lead Started You" in the template wins over
+        this file too: write no row, edit no Practice Core file, write nothing to the owner, and end
+        with your report, never with "No response requested."
 
         Mode: coordinate and delegate. Edit Practice Core files, your own checkpoint
         records and the skill texts that the template names, and no other file. Look things
@@ -132,9 +137,9 @@ You are then a subagent, with one bounded piece of a goal and no seat. Your brie
 - **You have 50 minutes or 50 turns,** whichever comes first, waiting included. Read the clock at your start. Near the limit, start nothing new, stop your agents, have what is meant to merge pushed, and end.
 - **You take nothing over and hand nothing over:** no claim, no row in a thread record, no readiness check, closeout, safety sweep or watch of the goals. Of the reading below, do point 2 for your own role, point 3, and each page at its moment.
 - **You write nothing to the owner,** and raise no card or notification. What is left after the decision lenses goes into your report, with your advice.
-- **You start no workflow.** Where a fleet fits, design it into files (the script, the brief, the size, where the results go), and end: the Lead starts it.
+- **You start no workflow.** Where a fleet fits, have a delegate write its design into files (the script, the brief, the size, where the results go), and end: the Lead starts it.
 - **You edit no Practice Core file.** Give the Lead the exact words.
-- **Nothing is left behind that your report does not name:** each agent of yours has ended, each branch is merged or in a pull request that is meant to merge, and each worktree is gone, or named with its reason. Write the state of your piece on the goal's page, where the next one takes it up.
+- **Nothing is left behind that your report does not name:** each agent of yours has ended, each branch is merged or in a pull request that is meant to merge, and each worktree is gone, or named with its reason. Have a delegate write the state of your piece on the page that your brief names, where the next one takes it up; where the brief has you write it yourself, do.
 
 ## Reading Requirements (MANDATORY)
 
@@ -426,7 +431,8 @@ do not start the command.
 The table above names the page to open first.
 
 - **You start every agent, check and workflow of your lane.** Your delegates start no workflow, and no
-  agent but runners for job cards and Cricket suites. Another lane's work goes to its Coordinator.
+  agent but runners for job cards and Cricket suites; a Coordinator that the Lead started also starts
+  the agents of its job. Another lane's work goes to its Coordinator.
 - **Each gets one bounded job,** its size stated, and a build job names the owner's planning word. No
   file, and no meaning one mind must hold true across files, is in two live jobs. No job starts while the
   ruling that bounds it is open. Brief no act to run after one that it depends on without a read between
