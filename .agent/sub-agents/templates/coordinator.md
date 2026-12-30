@@ -205,7 +205,7 @@ How you carry out three of them, and a leave that you alone have:
     while you are idle, a watch does. The two share one schedule, so nothing is checked twice, and what either brings
     is a report. No session of the Reporter runs beside them.
   - **Start the watch in the background,** from the primary checkout, where your session runs:
-    `pnpm agent-tools alignment-check watch`. Do it at your session's start, after a compaction, after each report, and
+    `pnpm agent-tools alignment-check watch`. If it cannot start, have a delegate run `pnpm agent-tools:build`. Do it at your session's start, after a compaction, after each report, and
     when work goes on after a quiet time. It ends by itself with a report, or after two looks in a row at which nothing
     had moved. If one runs already, the second says so and ends: that is no fault. The least time between two checks is
     `minimumWaitMinutes` in `.claude/logs/alignment-check/settings.json`, 60 at first.
@@ -214,8 +214,9 @@ How you carry out three of them, and a leave that you alone have:
   - **At any verdict but "aligned",** open the agreed goals and each piece that serves none or
     cannot be told, and do what fits before that turn ends: pause or stop work that serves no goal, with a page to
     resume from; or, where the owner's later words order that work, put both to them, quoted. Routine upkeep, and work
-    between goals that you have noted, are not such work: they go on. If a fact in the report is wrong, write on your
-    record what shows it, and act on the rest.
+    between goals whose note, naming the two goals, you wrote before it started, or that the owner asked for in their
+    own words, are not such work: they go on. If a fact in the report is wrong, write on your record what shows it, and
+    act on the rest.
   - **Do not answer it:** the act is the answer. It gives no advice, since what to do is yours to decide. Write such
     a report and what you did on your record, and push it before the next check is due.
   - **After every report, look at the progress towards each goal,** before the next report is due: after an

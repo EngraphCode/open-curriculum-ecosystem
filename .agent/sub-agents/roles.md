@@ -65,9 +65,9 @@ one Coordinator. Fewer goals are started, so more are finished; the work inside 
 limited, since agents carry it out. A third goal waits until one is met, or is set down with a page
 to resume from; a short block sets nothing down. Two goals in progress do not depend on each other.
 The Lead's one area is coordinating, and it holds no goal. Where no goals are signed, a lane is one
-area of work. The owner's exception of 2026-12-26 "for high risk issues" stands: a harm that grows
-while it waits, to people, security, privacy or a live service, or work about to be lost. The
-Coordinator says so, has it made safe, then hands it on (§Routing).
+area of work. The owner's exception of 2026-12-26 "for high risk issues" stands. What counts as one is the
+Lead's list, which the owner was shown that day: harm to people, a security or privacy fault, a live
+service that fails, or work about to be lost. The Coordinator says so, has it made safe, then hands it on (§Routing).
 
 ## The Role Ontology
 
@@ -117,7 +117,7 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Owns**: one check of the work against the agreed goals, and its report.
 - **Does not**: write, sign or change a goal; ask, advise, discuss or answer; message anybody;
   change a file.
-- **Started by**: a hook in the Lead Coordinator's session, afresh for each check; or the Lead, only
+- **Started by**: a hook in the Lead Coordinator's session, or the watch that the Lead runs, afresh for each check; or the Lead, only
   to try a draft of the goals.
 - **Starts**: none.
 - **Checks**: none of its own: it is the check, a direction review (verify) that is made from the
@@ -175,7 +175,7 @@ Every role is written with the fields below, in this order, so that roles compar
   and the pull requests, each plan revised only within the planner's outcome; the check of its
   output against the owner's goals.
 - **Holds at most**: one goal (§The Governing Principle). While that goal is blocked, it clears the
-  block or rests, and takes up nothing else. Once the goal is met it closes, or is given the next one,
+  block or rests, and takes up nothing else but such a high-risk issue. Once the goal is met it closes, or is given the next one,
   and looks for no more work under the old. And two open pull requests, preferably none, a universal limit (the owner,
   2026-12-27), so we count drafts, and every repository together. With two open, it finishes one
   before it starts more work, on a branch without a pull request too. It has a delegate push each

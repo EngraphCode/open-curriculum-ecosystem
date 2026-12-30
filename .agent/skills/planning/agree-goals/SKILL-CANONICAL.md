@@ -24,7 +24,7 @@ The Lead does these steps, with the human engineer. Where your role lets you edi
 1. **Take the goals from the human engineer's own messages and from the plans that they agreed to,** and from nothing else. Open each one that you use, and see their yes in the plan.
    - **Ask first what several of their requests have in common.** A request names one thing, and the goal is what they are all for.
    - **Read the notes of work that fell between goals.** They give you no goal, but much of it between the same two shows that those were divided badly.
-   - **A set has one, two or three goals, and never more, each about one thing:** several subjects packed into one goal do not meet the limit. Start from one. Add another only when you can say what would be lost if it waited until the first is met.
+   - **A set has one, two or three goals, and never more, each about one thing:** several subjects packed into one goal do not meet the limit. If one part could be met while another is not, and each is wanted for itself, they are two goals: choose which waits. Start from one. Add another only when you can say what would be lost if it waited until the first is met.
    - **At most two are in progress at once,** since fewer started means more delivered, and they do not depend on each other: where one needs the other's result, they are one goal, or one waits.
    - What does not fit, or only comes after the others, goes into an upcoming plan, or, only with their yes, into the ideas. Tell them where each went.
    - Give each goal a number, one to three plain sentences, the plan or plans that carry it, and a **"Met when"**: what an agent that did not do the work can open and see, or the one thing that only the human engineer can say.
@@ -70,6 +70,6 @@ Either way, then sign the changed set as in step 4, or say once what you cannot 
 
 ## Only in this repository
 
-- **The Reporter** is the agent `goal-alignment-reporter` (`.agent/sub-agents/templates/goal-alignment-reporter.md`). For the trial, start it with the Agent tool, in the background. Every other check is started by a hook in the Lead's session, and not by you.
+- **The Reporter** is the agent `goal-alignment-reporter` (`.agent/sub-agents/templates/goal-alignment-reporter.md`). For the trial, start it with the Agent tool, in the background. Every other check is started by a hook in the Lead Coordinator's session, or its watch, and not by you.
 - **The Lead's own duties on its reports and on progress** are in `.agent/sub-agents/templates/coordinator.md`, "As the Lead".
 - **This repository is public.** Where a project keeps its goals in a private one, no goal, signature or draft is written here.

@@ -156,7 +156,7 @@ host's triggers and paths:
   `concept-scanner`, `concept-reader`, `concept-judge` and `concept-comparer`
   (`agent-tools/src/concept-extraction/README.md`).
 - The coordination roles, the same in every instance: `goal-alignment-reporter` (the Goal Alignment Reporter, on Claude alone, started
-  afresh for each check by a hook in the Lead Coordinator's session, and by the Lead only to try a draft of the goals: it checks once
+  afresh for each check by a hook in the Lead Coordinator's session, or its watch, and by the Lead only to try a draft of the goals: it checks once
   whether the work is aligned with the goals that the owner agreed to, gives one report as its last message and ends, and has no tool
   that edits a file, sends a message or starts an agent), `coordinator` (the Coordinator of
   `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator`, its Edit and
