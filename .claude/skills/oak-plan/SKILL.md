@@ -40,7 +40,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 ### 1. Look for what is settled already
 
-**A repair, an advisory or maintenance goes by [the page on upkeep](../../../.agent/skills/planning/plan/references/upkeep.md) first.**
+**A repair, an advisory or maintenance goes by [the page on upkeep](../../../.agent/skills/planning/plan/references/upkeep.md) first,** and an idea or a new request by `ideas-into-plans`.
 
 **For a work plan under a given delivery plan, or a job card under a given work plan,** read only what that plan links to and the register of requests. If a fact you need is not there, look for it as below, the record of the owner's answers first, before you ask. Then go to step 2. For all other work:
 
@@ -49,7 +49,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 3. If it is not settled what the work is good for, go to `user-value`; if it is not settled what a thing that a step relies on must do, go to `specification`. Never invent the answer in the plan. Only the steps that rest on it wait.
 4. Take each question that is left through the decision lenses of `principles.md`, and write the answer into the plan with the lens that gave it. Ask the owner only what they leave open, or what is the owner's alone.
 
-**For any plan or decision record, first [look up the owner's requests](../../../.agent/skills/planning/plan/references/requests.md) that it answers.**
+**For any plan or decision record, first [look up the owner's requests](../../../.agent/skills/planning/plan/references/requests.md) that it answers, and the open ideas on it (`ideas-into-plans`).**
 
 ### 2. Find where the work belongs
 
