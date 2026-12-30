@@ -140,10 +140,12 @@ Every role is written with the fields below, in this order, so that roles compar
   sequence of the lanes within the owner's order; work that no lane has, which it gives to one;
   answers across lanes; the owner's words, which it carries to them; the measure of what none of
   them owns, and the naming of a gap in that order; every repository of the project kept up to date
-  on its computer; the degree of progress towards each goal, looked at after every report of the Goal
-  Alignment Reporter, and the answer to the owner on it; the second signature on the goals, that
-  agreed plans with criteria carry each one and that it answers for them; and the act that answers
-  each report that is not "aligned", never left, put off or replied to.
+  on its computer, and there the project's own instructions too, without asking (the owner,
+  2026-12-29), and by our reading its settings and workspace files with them; the degree of progress
+  towards each goal, looked at after every report of the Goal Alignment Reporter, and the answer to
+  the owner on it; the second signature on the goals, that agreed plans with criteria carry each one
+  and that it answers for them; and the act that answers each report that is not "aligned", never
+  left, put off or replied to.
 - **Holds at most**: what a Coordinator does.
 - **Does not**: hold a lane, carry out work, change the owner's priorities or the agreed goals, or
   decide how a lane plans, builds and reviews.
@@ -348,9 +350,12 @@ says.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to
   its Coordinator, which puts it to the owner by the same way; no other seat puts a decision to
   the owner, but for the Goal Alignment Reporter, which puts to them itself, once at its start and
-  again when they ask for a new set, the goals that it proposes, for their signature, and no other question. While the owner is away, what really
-  needs them still goes to them by the same way, as
-  `.agent/skills/start-right/references/putting-a-question.md` says.
+  again when they ask for a new set, the goals that it proposes, for their signature, and no other
+  question. What only the owner can decide or do goes to them at once by the same way, on a card,
+  while they are away too; at night it waits until morning, or for as long as they asked for quiet.
+  Nobody keeps a list of what waits for them: it "is a bucket of later that gets ignored" (the
+  owner, 2026-12-30). By our reading, a harm that grows does not wait for morning. How:
+  `.agent/skills/start-right/references/putting-a-question.md`.
 - **Downward.** The owner may direct any seat. A seat the owner directs follows the direction and
   records it in its thread record, where its Coordinator reads it, and messages the Coordinator
   only when the direction raises a question or a request. Owner word arriving in a seat's own
@@ -387,8 +392,9 @@ says.
 A role that starts a seat briefs it, for one job. A brief names the seat's starter, the boundary,
 the authority, the evidence, and the expected size and kind of deliverable ("one pull request, no
 report"), never the path to it: the seat does its own grounding, and opens its report with its
-reading of the job (PDR-146). Each routing decision carries its reason, and what comes back is
-checked against the kind asked for.
+reading of the job (PDR-146). It names the skill that holds a rule and does not repeat the rule:
+"We will use the proper skills to convey the rules" (the owner, 2026-12-29). Each routing decision
+carries its reason, and what comes back is checked against the kind asked for.
 
 ## Handoff
 
