@@ -63,11 +63,18 @@ text and these cases also read every answer to the two cases, knowing the sides,
 - **Requests, `results/2026-12-30T10-59-37Z`.** The five that should open the skill did so in 15 of 15 runs. Two near misses
   opened it too, in 2 of 3 runs and 1 of 3: the description said "says anything that touches one". It was narrowed, and
   only those two and the new request were run again (`T11-05-39Z`, `T11-06-12Z`, `T11-06-48Z`): 9 of 9 right. The other six
-  requests, and the two cases, have not been run with the narrowed description. The body did not change.
+  requests, and case 2, have not been run with the narrowed description.
 - **`results/2026-12-30T10-01-13Z`** is of an earlier text and an earlier case 1, whose prompt gave the trial away.
-- **Not tested:** three things were written into step 1 after these runs, and no run has seen them: the notes of work between
-  goals, that a goal is about one thing, and that at most two goals are in progress and do not depend on each other. The first
-  bullet under "Failure Handling" was shortened then too.
+- **Case 1 again, `results/2026-12-30T12-40-40Z`,** three runs a side, after step 1 was given the sentence on two goals in one,
+  and the case an assertion that each goal is about one thing. By the judge program, with the skill 3 of 3 met every
+  assertion, and without it 0 of 3: the ban on emails, the number and the trial, as before.
+  - **The new assertion shows no gain:** both sides met it in 3 of 3.
+  - **Its marks are doubtful.** In the second run with the skill, goal 1 joins the catalogue, the sheds and borrowing at any
+    hour, and one of the judge's three votes was a fail. The implementer who ran it, no independent reader, would fail that
+    run, and doubts the first, whose goal 1 joins finding a tool with its being safe. The third keeps each apart.
+  - **What changed in the answers:** three goals each time, where the earlier text gave two, and two of them in progress.
+- **Not tested:** no assertion looks at the notes of work between goals, or at the two goals in progress that do not depend on
+  each other. The first bullet under "Failure Handling" was shortened after the first runs. Case 2 has not been run with this text.
 
 **Decision:** keep the text. The suite stays `placeholder` until these answers have been read by somebody who wrote neither
 the skill nor the cases.
