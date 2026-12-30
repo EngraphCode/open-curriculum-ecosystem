@@ -25,7 +25,7 @@ export interface HeadPullRequest {
 }
 
 /** An open pull request in the parent repository, with the branch's name as its head. */
-export type ParentPullRequest = Pick<HeadPullRequest, 'number' | 'headRepository'>;
+type ParentPullRequest = Pick<HeadPullRequest, 'number' | 'headRepository'>;
 
 /** What GitHub says of the pull requests of one branch: every one of them, never a first page. */
 export interface PullRequestReadings {
