@@ -144,6 +144,12 @@ plan:Agreement a owl:Class ;
   skos:definition "The human engineer's agreement to a plan."@en ;
   rdfs:subClassOf plan:Part .
 
+plan:Pause a owl:Class ;
+  dcterms:identifier "01a2c467-720e-7b1f-83c8-05bc42dc5353" ;
+  rdfs:label "Pause"@en ;
+  skos:definition "The present pause of the work under a plan."@en ;
+  rdfs:subClassOf plan:Part .
+
 plan:Checkpoint a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7dc0-9c05-4e2a4414bf1a" ;
   rdfs:label "Checkpoint"@en ;
@@ -560,6 +566,14 @@ plan:hasAgreement a owl:ObjectProperty ;
   rdfs:range plan:Agreement ;
   rdfs:subPropertyOf plan:holds .
 
+plan:hasPause a owl:ObjectProperty ;
+  dcterms:identifier "01a2c467-7213-70be-95e4-b0617d5de250" ;
+  rdfs:label "paused"@en ;
+  skos:definition "Where the work under this plan is paused: since when, and by which record. It stands beside the `state` and is none: the `state` stays as it is, and every limit counts the plan as before. It is not said of an initiative, which is `inactive` where it is not pursued, nor in place of `yielded`, which a delivery plan is while upkeep has its live place. Where the plan is not paused, leave the field out, and take it out when the work goes on."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan ) ] ;
+  rdfs:range plan:Pause ;
+  rdfs:subPropertyOf plan:holds .
+
 plan:hasDecisionRecord a owl:ObjectProperty ;
   dcterms:identifier "01a2aea2-f82b-7fe8-a139-27b690f7e859" ;
   rdfs:label "decision records"@en ;
@@ -799,7 +813,7 @@ plan:toRequest a owl:ObjectProperty ;
 plan:agreesTo a owl:ObjectProperty ;
   dcterms:identifier "01a2aea2-f82e-717a-a09b-dc0b30f883d0" ;
   rdfs:label "version"@en ;
-  skos:definition "The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version."@en ;
+  skos:definition "The version of what was agreed to: the plan as it stood, without its `state`, its `requests` and, where it is paused, its `paused`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version."@en ;
   rdfs:domain plan:Agreement ;
   rdfs:range plan:Version ;
   rdfs:subPropertyOf plan:holds .
@@ -967,7 +981,7 @@ plan:path a owl:DatatypeProperty ;
   dcterms:identifier "01a2aea2-f82f-7c55-8339-4c4c2802e6ee" ;
   rdfs:label "path"@en ;
   skos:definition "A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:FileLink plan:ThingInUse ) ] ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:FileLink plan:ThingInUse plan:Pause ) ] ;
   rdfs:range xsd:string .
 
 plan:agreedAt a owl:DatatypeProperty ;
@@ -975,6 +989,13 @@ plan:agreedAt a owl:DatatypeProperty ;
   rdfs:label "at"@en ;
   skos:definition "The time of the agreement, read from the record of the human engineer's words."@en ;
   rdfs:domain plan:Agreement ;
+  rdfs:range xsd:dateTime .
+
+plan:pausedAt a owl:DatatypeProperty ;
+  dcterms:identifier "01a2c467-7216-77ca-9231-a41424061320" ;
+  rdfs:label "at"@en ;
+  skos:definition "The time from which the work is paused, read from the record that paused it."@en ;
+  rdfs:domain plan:Pause ;
   rdfs:range xsd:dateTime .
 
 plan:saidAt a owl:DatatypeProperty ;
@@ -1248,6 +1269,7 @@ plan:onlyInPlans a owl:DatatypeProperty ;
 plan:hasCriterion plan:onlyInPlans true .
 plan:hasStoppingCriterion plan:onlyInPlans true .
 plan:hasAgreement plan:onlyInPlans true .
+plan:hasPause plan:onlyInPlans true .
 plan:hasDecisionRecord plan:onlyInPlans true .
 plan:hasDocument plan:onlyInPlans true .
 plan:findsFirst plan:onlyInPlans true .
@@ -2230,6 +2252,8 @@ plan:hasStoppingCriterionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f5
   plan:staysBecause "What would show that the work is not worth finishing is learnt as the work goes. Where the human engineer agreed to the plan, the agreement covers it." .
 plan:hasAgreementStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-77f9-9bcb-ee7a17202f5a" ; plan:ofProperty plan:hasAgreement ; plan:staysFrom plan:never ;
   plan:staysBecause "A later agreement takes the place of an earlier one. `agreement-replaced` refuses one that is changed, moved or only taken out." .
+plan:hasPauseStays a plan:Staying ; dcterms:identifier "01a2c467-721e-7a20-bdde-32a7dc904b4b" ; plan:ofProperty plan:hasPause ; plan:staysFrom plan:never ;
+  plan:staysBecause "It is taken out when the work goes on, and that is how a plan resumes." .
 plan:hasDecisionRecordStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-75c5-a2aa-2c95363aa055" ; plan:ofProperty plan:hasDecisionRecord ; plan:staysFrom plan:never ;
   plan:staysBecause "A record may be written while the work goes on, or after it." .
 plan:answersRequestStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-75f7-a5d3-1a59b71aa214" ; plan:ofProperty plan:answersRequest ; plan:staysFrom plan:never ;

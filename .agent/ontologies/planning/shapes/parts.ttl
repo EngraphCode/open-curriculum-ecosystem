@@ -185,6 +185,27 @@ rule:agreement-no-other a sh:NodeShape ;
   sh:severity sh:Violation ;
   sh:message "This agreement has a field that belongs elsewhere. It has `id`, `at`, `version` and no other." .
 
+rule:pause-one a sh:NodeShape ;
+  dcterms:identifier "01a2c467-722e-7f27-8715-a90ffaa80903" ;
+  rdfs:comment "Counts the times and the records of the pause." ;
+  sh:targetClass plan:Pause ;
+  sh:node [ sh:property
+    [ sh:path plan:pausedAt ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:path ; sh:minCount 1 ; sh:maxCount 1 ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "`paused` has two parts, each once: `at`, the time from which the work is paused, with its zone, such as 2001-02-03T04:05:06Z, and `path`, the record that paused it, as the repository, `/` and the path from there. Read both from that record. Where no record pauses the plan, take `paused` out." .
+
+rule:pause-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2c467-7232-7615-9840-a00c429f689a" ;
+  rdfs:comment "Compares each field and heading of the pause with the ones that it may have." ;
+  sh:targetClass plan:Pause ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:pausedAt plan:path
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This pause has a field that belongs elsewhere. It has `id`, `at`, `path` and no other." .
+
 rule:checkpoint-moment a sh:NodeShape ;
   dcterms:identifier "01a2aea3-12ff-7506-be8f-5edf31fd0575" ;
   rdfs:comment "Compares the moment of the checkpoint with what it links to." ;

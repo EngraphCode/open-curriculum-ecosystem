@@ -23,6 +23,7 @@ const OTHER_CRITERION = '01900000-0000-7000-8000-000000000005';
 const AGREEMENT = '01900000-0000-7000-8000-000000000006';
 const LINK = '01900000-0000-7000-8000-000000000007';
 const REQUEST_LINK = '01900000-0000-7000-8000-000000000009';
+const PAUSE = '01900000-0000-7000-8000-00000000000a';
 
 /** The fields of the samples, and those that the marks treat in a way of their own. */
 const FIELDS = JSON.stringify({
@@ -31,6 +32,7 @@ const FIELDS = JSON.stringify({
   agreed: { '@id': `${PLAN}hasAgreement`, '@context': { at: `${PLAN}at` } },
   restores: { '@id': `${PLAN}restores`, '@context': { of: `${PLAN}toCriterion` } },
   requests: { '@id': `${PLAN}answersRequest`, '@context': { request: `${PLAN}toRequest` } },
+  paused: { '@id': `${PLAN}hasPause`, '@context': { at: `${PLAN}at` } },
   place: `${PLAN}place`,
   checkpoints: { '@id': `${PLAN}hasCheckpoint`, '@context': { when: `${PLAN}when` } },
   stages: { '@id': `${PLAN}hasStage` },
@@ -52,6 +54,7 @@ plan:hasProof rdfs:subPropertyOf plan:holds .
 plan:hasAgreement rdfs:subPropertyOf plan:holds .
 plan:restores rdfs:subPropertyOf plan:holds .
 plan:answersRequest rdfs:subPropertyOf plan:holds .
+plan:hasPause rdfs:subPropertyOf plan:holds .
 plan:hasCheckpoint rdfs:subPropertyOf plan:holds .
 plan:hasStage rdfs:subPropertyOf plan:holds .
 plan:whoGains rdfs:label "Who gains"@en ; rdfs:subPropertyOf plan:section .
@@ -244,6 +247,11 @@ describe('what the marks of a plan leave out', () => {
       'a request that it answers',
       'state: open',
       `state: open\nrequests:\n  - id: ${REQUEST_LINK}\n    request: a list`,
+    ],
+    [
+      'the pause of its work',
+      'state: open',
+      `state: open\npaused:\n  - id: ${PAUSE}\n    at: this evening`,
     ],
   ])('is %s too, for an agreement alone', async (_what, from, to) => {
     const [before, after] = [await markOf(PLAN_TEXT), await markOf(changed(from, to))];

@@ -2027,6 +2027,125 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "pause-one",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: live\npaused:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: live\npaused:\n  - id: {new1}\n    at: 2026-01-09T09:00:00Z\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: active\npaused:\n  - id: {new1}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: live\npaused:\n  - id: {new1}\n    at:\n      - 2026-01-09T09:00:00Z\n      - 2026-01-10T09:00:00Z\n    path: example/docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: active\npaused:\n  - id: {new1}\n    at: 2026-01-09T09:00:00Z\n    path:\n      - example/docs/guide.md\n      - example/shelf/labels.md\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: live\npaused:\n  - id: {new1}\n    at: 2026-01-09T09:00:00Z\n    path: example/docs/guide.md\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: active\npaused:\n  - id: {new1}\n    at: 2026-01-09T09:00:00Z\n    path: example/docs/guide.md\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/strategic-plans/first-loans.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "pause-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: live\npaused:\n  - id: {new1}\n    at: 2026-01-09T09:00:00Z\n    path: example/docs/guide.md\n    title: Paused.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: live\npaused:\n  - id: {new1}\n    at: 2026-01-09T09:00:00Z\n    path: example/docs/guide.md\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          }
+        ]
+      ]
     }
   ]
 }

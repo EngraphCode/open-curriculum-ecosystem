@@ -42,6 +42,7 @@ Before the first plan of a new repository can be checked, that repository needs 
 - **The review rounds of a pull request** are PDR-132's, and bind when the plan is written. Its size is cut then too: [small by design](special-cases.md#small-by-design).
 - **A theme is no tier.** It is a label for finding plans, and nothing serves it.
 - **The front matter has a size limit of its own,** beside the lines and characters of the page in the skill's table. The command says when it is passed.
+- **`paused` says that the work of a strategic plan or a delivery plan is paused,** with the time in `at` and the record that paused it in `path`. The `state` stays, and the plan counts against every limit as before. It is taken out when the work goes on.
 - **`--root`** gives the plans command another repository's plans, such as `--root seed-library=/work/seed-library/.agent/plans/tiers`.
 - **`--files` and `--records`** give the plans command another repository's checkout, and the folders of decision records and things in use: see `--help`.
 - **A plan holds the present intent alone.** Who takes the work, who reviews it, how it went and what it said before stand on the pull request and in git.

@@ -17,7 +17,7 @@ WHERE {
     }
   }
   ?subject plan:readFrom ?from ;
-    (plan:hasDocument|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
+    (plan:hasDocument|plan:hasPause|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
   ?holder (plan:path|plan:runs|plan:script) ?where .
   # A job card that is a step of a work plan has ended as that work plan has. One by itself has a state of its own.
   OPTIONAL { ?subject a plan:JobCard ; plan:serves/plan:toPlan ?job }

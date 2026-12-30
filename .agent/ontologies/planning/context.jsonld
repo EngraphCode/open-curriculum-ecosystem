@@ -49,6 +49,16 @@
         "stopped": "https://example.org/oce/planning#stopped"
       }
     },
+    "paused": {
+      "@id": "https://example.org/oce/planning#hasPause",
+      "@context": {
+        "at": {
+          "@id": "https://example.org/oce/planning#pausedAt",
+          "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
+        "path": "https://example.org/oce/planning#path"
+      }
+    },
     "why_dropped": "https://example.org/oce/planning#whyDropped",
     "reconsider_when": "https://example.org/oce/planning#reconsiderWhen",
     "priority": "https://example.org/oce/planning#priority",
