@@ -104,12 +104,9 @@ view that it is of no use is neither: then you leave it, and report it.
 - **First assess each one yourself,** at its freshly fetched tip and with the records of an earlier assessment: merged, wanted or
   not wanted. That it exists is no reason to merge it, and none to keep it. A wanted one gets its pull request before any new work.
   Another agent's goes to its owner or, if their session has ended, to the Lead Coordinator, with your assessment.
-- **Its tip is on the default branch, or is exactly the head of a merged or closed pull request:**
-  `pnpm agent-tools merge-bot retire --branch <name>`. If that pull request was not merged into the default branch, add
-  `--abandoned-by "<where it was said>"`. First look whether the branch holds something the human engineer asked for: no program can.
-- **The command refuses for want of a proof:** with a recorded comparison that proves the content, or with the citation, one delete
-  through the API as the bot, for that branch alone, its tip recorded first and read again just before. A tip that has moved stops it.
-  Read back that it is gone. Any other refusal stands.
+- **Its tip is an ancestor of the default branch:** `pnpm agent-tools merge-bot retire --branch <name>`.
+- **Otherwise,** with a recorded comparison that proves the content, or with the citation: one delete through the API as the bot, for
+  that branch alone, its tip recorded first and read again just before. A tip that has moved stops it. Read back that it is gone.
 - **A branch that never had a pull request** takes its commits from the remote with it. First prove that the content is held
   elsewhere, or record that the loss is accepted.
 - **No tag or other branch keeps what will not merge.** What is worth keeping is landed, and the rest goes.
