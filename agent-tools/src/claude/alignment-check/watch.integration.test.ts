@@ -29,7 +29,7 @@ describe('watchAlignmentCheck', () => {
     const ports = at('10:00');
     const end = await watchAlignmentCheck(INPUT, ports);
     expect(end.message).toContain('two looks in a row');
-    expect(end.message.trimEnd()).not.toContain('\n');
+    expect(end.message).toContain('Unpushed branches');
     expect(ports.now()).toStrictEqual(new Date('2000-01-01T12:00:00.000Z'));
   });
 

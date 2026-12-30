@@ -67,6 +67,11 @@ describe('the remembered state', () => {
     expect(parseState(JSON.stringify(state))).toStrictEqual(state);
   });
 
+  it('is read as it was written before anything was told of what stands still', () => {
+    const state = { dueAt: '2000-01-01T11:00:00.000Z', branches: 'pushed' };
+    expect(parseState(JSON.stringify(state))).toStrictEqual(state);
+  });
+
   it.each([undefined, '', 'no json', '{"dueAt":"soon"}'])(
     'counts as none where it cannot be read: %s',
     (text) => {

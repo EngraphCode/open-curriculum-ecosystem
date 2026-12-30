@@ -49,6 +49,7 @@ const settingsSchema = z.strictObject({
   goals: pathInside,
   leaveOut: z.array(z.string()),
   minimumWaitMinutes: z.number().int().positive(),
+  coordinators: z.number().int().positive().default(1),
 });
 
 /** What the check knows about the project. */
@@ -63,6 +64,8 @@ export interface CheckSettings {
   readonly leaveOut: readonly string[];
   /** The least time from the beginning of one check, or of one quiet look, to the next. */
   readonly minimumWaitMs: number;
+  /** How many Coordinators there are. Of each kind of thing that stands still, one for each is no excess. */
+  readonly coordinators: number;
 }
 
 /**
@@ -96,5 +99,6 @@ export const HOW_TO_WRITE = [
   '"repositories", the path in it of the list of repositories;',
   '"goals", the path in it of the folder of dated goals files;',
   '"leaveOut", a list of the repositories not to look at (owner/name), which may be empty;',
-  '"minimumWaitMinutes", a whole number',
+  '"minimumWaitMinutes", a whole number.',
+  'A sixth may be added: "coordinators", how many there are, a whole number of 1 or more (1 without it)',
 ].join(' ');

@@ -26,7 +26,10 @@ export const INPUT: CheckInput = { environment: {}, checkout: CHECKOUT };
 /** What a test sets and reads. */
 export interface FakeComputer {
   readonly files: Map<string, string>;
-  /** What each command gives: by git's verb where it is set, as `status`, or else by its name. */
+  /**
+   * What each command gives: by git's verb and last word where that is set, as `for-each-ref refs/heads`, by
+   * `gh open` for the list of open pull requests, by git's verb, as `status`, or else by its name.
+   */
   readonly answers: Map<string, Result<string, string>>;
   /** When files were last changed, by their paths. */
   readonly changes: Map<string, Date>;
@@ -67,6 +70,8 @@ const ANSWERS: readonly (readonly [string, Result<string, string>])[] = [
   ['git', ok('2000-01-01T09:00:00Z 1111 origin/main\n')],
   ['ls-tree', ok('aims/2000-01-01.md\n')],
   ['gh', ok('[]\n')],
+  ['ls-remote', ok('ref: refs/heads/main\tHEAD\n1111\tHEAD\n1111\trefs/heads/main\n')],
+  ['for-each-ref refs/heads', ok('')],
   [
     'claude',
     ok(JSON.stringify({ is_error: false, subtype: 'success', result: 'Verdict: aligned' })),
@@ -110,8 +115,12 @@ export function fakeComputer(): FakeComputer {
       alone: (_lock, act) => {
         act();
       },
-      run: ({ command, args: [, , verb = ''] }) =>
-        Promise.resolve(answers.get(verb) ?? answers.get(command) ?? err('unknown command')),
+      run: ({ command, args }) => {
+        const [, , verb = ''] = args;
+        const keys = [`${verb} ${args.at(-1) ?? ''}`, verb, `${command} ${args[5] ?? ''}`, command];
+        const key = keys.find((one) => answers.has(one)) ?? '';
+        return Promise.resolve(answers.get(key) ?? err('unknown command'));
+      },
     };
   };
   return { files, answers, changes, unwritable, at };
