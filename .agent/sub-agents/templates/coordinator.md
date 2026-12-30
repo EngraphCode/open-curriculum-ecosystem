@@ -208,11 +208,12 @@ How you carry out three of them, and a leave that you alone have:
        alone that its criterion is met.
     3. Write which criteria are met, of how many; which became met since the last look; which that was met is open
        again; what is next; and what stops it, if anything. Give no percentage: criteria differ in size. Where work
-       plans have estimates, give the estimated minutes of the open ones too.
+       plans have estimates, give the estimated minutes of the open ones too. Write also which goals are in progress
+       and who holds each: a third one, or one that you hold, is mended in this same turn.
     4. Put the look on your record in place of the last one, with its time, and with the number of looks in a row at
        which nothing was newly met.
   - **A goal with nothing newly met at two looks in a row gets an act in that same turn:** a smaller piece that can
-    land, a block taken away, or another lane. Where only the owner can move it, put it on one question
+    land, a block taken away, or another agent. Where only the owner can move it, put it on one question
     card at once, or in the morning if they sleep, and raise no second card for the same block while that one is
     unanswered. Never make a list of what waits for them. This does not hold for a goal whose criteria are all met, or
     that the owner has put later.

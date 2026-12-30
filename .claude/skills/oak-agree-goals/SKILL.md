@@ -24,7 +24,9 @@ The Lead does these steps, with the human engineer. Where your role lets you edi
 
 1. **Take the goals from the human engineer's own messages and from the plans that they agreed to,** and from nothing else. Open each one that you use, and see their yes in the plan.
    - **Ask first what several of their requests have in common.** A request names one thing, and the goal is what they are all for.
-   - **A set has one, two or three goals, and never more:** fewer started, more delivered. Start from one. Add a second or a third only when you can say what would be lost if it waited until the first is met.
+   - **Read the notes of work that fell between goals.** They give you no goal, but much of it between the same two shows that those were divided badly.
+   - **A set has one, two or three goals, and never more, each about one thing:** several subjects packed into one goal do not meet the limit. Start from one. Add another only when you can say what would be lost if it waited until the first is met.
+   - **At most two are in progress at once,** since fewer started means more delivered, and they do not depend on each other: where one needs the other's result, they are one goal, or one waits.
    - What does not fit, or only comes after the others, goes into an upcoming plan, or, only with their yes, into the ideas. Tell them where each went.
    - Give each goal a number, one to three plain sentences, the plan or plans that carry it, and a **"Met when"**: what an agent that did not do the work can open and see, or the one thing that only the human engineer can say.
    - Add nothing of your own. Steps, numbers of times and ways of working stay out. Where no agreed plan carries a goal that they ask for, write that beside it.
@@ -64,7 +66,7 @@ Either way, then sign the changed set as in step 4, or say once what you cannot 
 
 ## Failure Handling
 
-- **No agreed plan carries what they want.** The goal can still be signed by them, with that said beside it. You cannot sign for that goal: have a plan drafted for their agreement.
+- **No agreed plan carries what they want.** They can still sign the goal, but you cannot: have a plan drafted for their agreement.
 - **The trial gives no report.** Say so, and mend its start. Do not make the check yourself in its place: you stand inside the work.
 
 ## Only in this repository

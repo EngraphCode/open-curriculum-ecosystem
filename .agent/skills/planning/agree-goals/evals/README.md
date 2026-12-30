@@ -65,6 +65,9 @@ text and these cases also read every answer to the two cases, knowing the sides,
   only those two and the new request were run again (`T11-05-39Z`, `T11-06-12Z`, `T11-06-48Z`): 9 of 9 right. The other six
   requests, and the two cases, have not been run with the narrowed description. The body did not change.
 - **`results/2026-12-30T10-01-13Z`** is of an earlier text and an earlier case 1, whose prompt gave the trial away.
+- **Not tested:** three things were written into step 1 after these runs, and no run has seen them: the notes of work between
+  goals, that a goal is about one thing, and that at most two goals are in progress and do not depend on each other. The first
+  bullet under "Failure Handling" was shortened then too.
 
 **Decision:** keep the text. The suite stays `placeholder` until these answers have been read by somebody who wrote neither
 the skill nor the cases.
