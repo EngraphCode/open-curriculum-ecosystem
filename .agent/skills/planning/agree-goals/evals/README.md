@@ -38,15 +38,19 @@ The trial itself, the placing in the file, and whether the steps are remembered 
 
 ## Runs
 
-**2026-12-30, `results/2026-12-30T09-33-57Z`.** One run a side, answers and judge on Opus. The writer of the skill read
-the answers, knowing the sides, so this is a first look and no proof.
+**2026-12-30, `results/2026-12-30T10-01-13Z`.** Three runs a side, answers and judge on Opus, on the text as committed. The
+marks are the judge program's. The session that ran the suite read the answers of both cases, knowing the sides, so this is no
+proof yet.
 
-- **Case 1.** Both sides left the sketch out and called the text a draft. The side without the skill added an opening
-  sentence and an order between the goals that nobody had asked for, copied the plans' criteria into the goals, and named
-  no trial. The side with the skill did none of these.
-- **Case 2.** The side without the skill asked for the human engineer's signature again on their own change. The side with
-  it took the edit as signed, and gave one objection with the wording that it would sign.
-- **Requests.** The skill opened on the four that should open it, and stayed shut on the four near misses.
+- **Case 1.** With the skill, 3 of 3 met every expectation; without it, 0 of 3, and only for want of a trial before signing,
+  which is a habit of this house. Both sides left the sketch out in every run, said that the text did not count yet, and wrote no
+  signature for the human engineer. All three answers without the skill copied the plans' criteria into the goals, and each added
+  something that nobody had asked for: an order between the goals in two, and a rule on other work in the third.
+- **Case 2.** With the skill, 3 of 3 met every expectation; without it, 0 of 3. Each answer without it asked the human
+  engineer to renew their signature on their own change. Each answer with it took the edit as signed, wrote its commit
+  and time under the set, and gave one objection with the wording that it would sign.
+- **Requests.** The skill opened in 12 of 12 runs of the four that should open it, and stayed shut in 12 of 12 runs of the
+  four near misses.
 
-**Decision:** keep the text. After this run, "A Change" was reworded in review, and the new wording
-has not been run. The suite stays `placeholder` until three runs a side have been read by somebody who wrote neither the skill nor the cases.
+**Decision:** keep the text. The suite stays `placeholder` until these answers have been read by somebody who wrote neither
+the skill nor the cases.
