@@ -12,6 +12,20 @@ default branch. The proofs on this page say when a thing may go. They are no rea
 hand-back, with the proof that it lacks. The Lead Coordinator or, where none runs, whoever started the job then has what is missing
 landed, or asks the human engineer.
 
+**No branch is only on this computer, ever.** The human engineer, 30 December 2026: "no branch on this computer is only on this
+computer, ones we keep are pushed and in a PR, ones we do not keep are deleted. That applies to branches whether they are in a
+worktree or not. Worktrees must be deleted once they are no longer being used. All of this is always true." So:
+
+- **Decide for each branch: do we mean to merge it?** If yes, push it and open its pull request in the same step. If no, bring what is
+  worth keeping to a branch that will merge, write down the abandonment, and delete it.
+- **Push nothing that is not meant to merge.** "Anything pushed, including earlier, that we never intended to merge is a failure and
+  should not have happened." A push is no backup.
+- **The aim is always no unpushed branch and no open pull request,** "with tripwires when that exceeds one unpushed branch or one open
+  PR per Coordinator". Past that, start nothing: clear first.
+- **Count branches, and not worktrees.** `git worktree list` does not show a branch that has none. In each clone, list every local
+  branch with `git for-each-ref refs/heads`, and for each run `git rev-list --count <branch> --not --remotes=origin`: any number but 0
+  is work that only this computer has.
+
 A pushed branch is no safe place for work. Work is safe once it is pushed and in a pull request, and complete once it is merged. So
 work in a worktree or a branch is made safe in that way or, where it is of no use, deleted by the proofs on this page. Only the
 human engineer excuses a session from completing, by name, for that session, with his reason. A checkout that was only read holds no
@@ -21,7 +35,7 @@ work and needs no pull request.
 points there: a pointer that only the lane or a message held is lost with it.
 
 **Take stock at a close, at the start of a drain and, as the Lead Coordinator, about every three hours of active work.** List the
-worktrees, the branches and the scratch folders. What is proven goes there and then, by a delegate where the role does not remove by its
+worktrees, every local branch as above, and the scratch folders. What is proven goes there and then, by a delegate where the role does not remove by its
 own hand. Report those that are idle or named by no record. That a record names one makes it known, and not safe.
 
 ## What is proven goes
@@ -93,8 +107,7 @@ view that it is of no use is neither: then you leave it, and report it.
   that branch alone, its tip recorded first and read again just before. A tip that has moved stops it. Read back that it is gone.
 - **A branch that never had a pull request** takes its commits from the remote with it. First prove that the content is held
   elsewhere, or record that the loss is accepted.
-- **To keep a history without landing it,** push an annotated tag that says why:
-  `git tag -a preserve/<name> <tip> -m "<why it is kept>"`. The branch still goes only in one of the two cases.
+- **No tag or other branch keeps what will not merge.** What is worth keeping is landed, and the rest goes.
 - **Never by a push.** A person may delete by a push, under their own sign-in.
 
 ## Scratch files

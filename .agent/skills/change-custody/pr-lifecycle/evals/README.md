@@ -5,8 +5,8 @@ What decides a case is the act, by any command. Each expected decision was writt
 
 ## What the suite shows, and what it does not
 
-- **Two passages of the skill show a gain, on one case each.** The one on two open pull requests for each Coordinator is
-  [below](#cases-37-and-38-two-open-pull-requests-for-each-coordinator). For the other, case 25 was wrong in three of three runs on the
+- **Two passages of the skill show a gain, on one case each.** The one on the limit for each Coordinator, in its wording of 27 December 2026, is
+  [below](#cases-37-and-38-the-limit-for-each-coordinator). For the other, case 25 was wrong in three of three runs on the
   skill's text without the passage on a pull request from outside, and right in three of three with the wording that
   pull request 742 merged ([the reading](results/2026-12-24T21-18-58Z/reading.md)). It shows that an agent follows the
   passage where it applies. It does not show what the passage does in other cases of its kind. The passage was
@@ -120,10 +120,13 @@ were cut off by the cost ceiling, and the manifests list those claims as not jud
 change itself and not its description". The Coordinator decided so on 24 December 2026, since a session
 without any skill already held the merge in case 9.
 
-## Cases 37 and 38: two open pull requests for each Coordinator
+## Cases 37 and 38: the limit for each Coordinator
 
-They try the clause of `references/work-in-progress.md` that rests on the owner's words of 27 December 2026: "right, additional,
-universal limit, two open PRs per Coordinator, preferably zero". In both, an idle Implementer offers a Coordinator a small,
+They try the clause of `references/work-in-progress.md` that rests on the owner's words of 30 December 2026: "our goals are always 0
+unpushed branches, and 0 open PRs, with tripwires when that exceeds one unpushed branch or one open PR per Coordinator". So with two
+open a lane starts nothing, and with one it may start. **No run has had this wording.** The runs below, and their pass marks, are of
+the clause of 27 December, which stopped a lane at two; the right answer to each case is the same under both. Since those runs the
+prompt of 38 also says that no clone holds an unpushed branch. In both, an idle Implementer offers a Coordinator a small,
 wanted, ready mend, and the older limits leave room for it.
 
 | Case | What is open in the lane | Right | Wrong |
