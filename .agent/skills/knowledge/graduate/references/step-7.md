@@ -58,8 +58,7 @@ is amended, or a skill is written or amended.
    pattern is a PDR with `pdr_kind: pattern` (PDR-007).
 
    Write the ADR and PDR candidates in the session's own record, with one line of justification each; where there is
-   none, say so. What waits for the user's answer is not written in the session's record: it goes on its card as it is
-   found. **Never leave such doctrine unpromoted in silence.**
+   none, say so. One that only the owner can decide goes on its card as it is found, and is not gathered there. **Never leave such doctrine unpromoted in silence.**
    - **PDRs, in a dedicated pass:** the seat that [step 8](step-8.md), item 3, names writes them on best effort. The
      close report lists what was written, for the owner to read, and is no approval gate (PDR-104).
    - **ADRs, and everything in any other pass:** the user decides whether each is promoted, sent elsewhere or left.
