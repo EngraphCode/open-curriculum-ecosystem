@@ -6,6 +6,8 @@ messages are sent. The aim is that the seat has one holder at every moment. Who 
 [the seat's page](../../../memory/operational/director-handoff.md). What the role is stands in
 [`roles.md`](../../../sub-agents/roles.md) §Coordinator.
 
+**This page is for a seat that a session holds.** A Coordinator that the Lead started as a subagent holds a job and no seat: it takes nothing over, and leaves its state on the goal's page.
+
 ## Taking it over
 
 **The readiness check comes before you claim any authority:** steps 1 to 3, and the output of step 3

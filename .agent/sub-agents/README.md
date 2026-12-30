@@ -95,7 +95,9 @@ shared line is kept there or left out for a reason, as the `runner` variants do:
 carry none of the shared lines, on either platform.
 
 A template or a variant may name a `capability` in place of a platform `model`: one of
-`frontier`, `strong`, `medium` and `light`, most capable first. Each adapter's `model` field
+`frontier`, `strong`, `medium` and `light`, most capable first. `program`, the tier below them in
+`roles.md` §Terms, is for choosing who does a job, and never a `capability` of a definition, since no
+model carries it. Each adapter's `model` field
 then carries the model that `.agent/sub-agents/capabilities.json` gives that tier on its
 platform. The file maps every tier on every platform and nothing else; when a platform's
 model for a tier changes, that one entry changes and `pnpm portability:fix` re-renders every

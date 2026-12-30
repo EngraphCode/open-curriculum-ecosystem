@@ -27,13 +27,19 @@ role is done well, beyond its contract, lives in the craft its entry names.
 - **Capability tier**: what a role needs, named by tier, never by model, because models change
   and tiers do not. `frontier` is the most capable model the host uses; `strong` the mainstream
   capable model; `medium` a fast, efficient model; `light` the most efficient model, for
-  high-volume closed tasks. A host maps each tier to a model per platform.
-- **Depth.** A session may start subagents. A subagent may start runners for job cards and
-  Cricket suites, which start none, and no other agent, so no agent runs more than three layers
-  deep (the owner, 2026-12-20: "That way we only have two layers of agents and the coordinator can
-  see everything. Everyone is allowed to start job card agents"; "Cricket suites may also be started
-  by anyone"). A subagent does no work on the Practice's foundational files (PDR-003); that work is
-  a Coordinator's or, where none runs, a solo session's with the owner's permission.
+  high-volume closed tasks; and `program`, below them all, is a script and no model. The owner,
+  2026-12-30: "if a script can do it then give it to a script not an agent", and "we treat programs
+  as a layer frontier, high, medium, low, program" (`high` is our `strong`, `low` our `light`). So the
+  tier of a job is chosen from below: what a program can fetch, count, compare or prove goes to one
+  first, once for all agents, and only what it cannot decide goes to the lowest model that can. A
+  host maps each tier but `program` to a model per platform.
+- **Depth.** A session may start subagents. A Coordinator that the Lead started is itself a subagent
+  (the owner, 2026-12-30), and starts the agents of its job. Every other subagent may start runners
+  for job cards and Cricket suites, which start none, and no other agent (the owner, 2026-12-20:
+  "Everyone is allowed to start job card agents"; "Cricket suites may also be started by anyone"). So
+  no agent runs more than three layers below the session. No subagent, a Coordinator among them, works
+  on the Practice's foundational files (PDR-003): that is the Lead's, or a Coordinator's that is a
+  session or, where none runs, a solo session's with the owner's permission.
 - **Who starts an agent.** On one computer each Coordinator starts every working seat of its lane
   and every other check, the owner's own starts apart, so that it sees them: a seat there that
   wants one asks the Coordinator its brief names. A session the owner starts there outside every
@@ -49,21 +55,31 @@ role is done well, beyond its contract, lives in the craft its entry names.
 ## The Governing Principle
 
 All work is well defined and bounded, each job but a lane keeps to one area, and every session is
-short but a Coordinator's, which keeps its context low. A seat with several compactions or threads
+short but the Lead's and that of a Coordinator that is a session, which keep their context low. A seat with several compactions or threads
 of work drifts and loses focus (the owner, 2026-12-19); the roles are cut to avoid it, and work too
 much for one Coordinator is divided into lanes (§Lanes).
 
-**How long a subagent runs.** The owner, 2026-12-25: "let's set general guidance that subagents
-should not run for more than 30m or two compactions, whichever comes first". Our additions: the time
-counts from its start and includes waiting; its starter cuts the job to fit and watches the clock;
-its brief states the limit; at the limit it saves what it may write, says what is unfinished and
-ends, and the work passes on by its role's **Handoff**. A main session goes on (PDR-063).
+**How long a subagent runs, by its type:** at most 15 minutes or 15 turns by default, 30 minutes or 25
+turns for the types that build and push (by our reading the Implementer and its builder), and 50
+minutes or 50 turns for a Coordinator, whichever comes first. The owner, 2026-12-30: "we set time and
+turn limits per agent type, default 15 mins or 15 turns, Coordinators 50 mins or 50 turns, Lead
+coordinators no limit as yet, but with a tripwire at 3 hours to consider if we need a successor". An
+agent over its limit "is safely stopped, the work reflected on by the Coordinator, and a refined job
+passed to a new subagent". And: "wait loops are forbidden, subagents must never start infinite loops,
+use a monitor with a time limit". The agents of a workflow are not subject to these limits (the same day).
+Our additions: the time counts from its start and includes waiting; its starter cuts the job to fit;
+its brief states the limit; near the limit it saves what it may write, says what is unfinished and
+ends. **An agent that has fallen silent and has not handed back is looked at, and not taken for
+finished:** it may wait for something that never comes. A main session goes on (PDR-063).
 
 **How narrow a Coordinator's focus is: one goal.** The owner agreed on 2026-12-30 that a Coordinator
 works on one goal of the signed set, and that at most two goals are in progress at once, each with
 one Coordinator. Fewer goals are started, so more are finished; the work inside a goal is not
 limited, since agents carry it out. A third goal waits until one is met, or is set down with a page
 to resume from; a short block sets nothing down. Two goals in progress do not depend on each other.
+Where one goal alone is worked on, two Coordinators may share it, each with a part of its own and no
+file in common (the owner, the same day: "I want the new Lead to start two Coordinators, both working
+on" one goal).
 The Lead's one area is coordinating, and it holds no goal. Where no goals are signed, a lane is one
 area of work. The owner's exception of 2026-12-26 "for high risk issues" stands. What counts as one is the
 Lead's list, which the owner was shown that day: harm to people, a security or privacy fault, a live
@@ -154,15 +170,18 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Does not**: hold a lane, carry out work, change the owner's priorities or the agreed goals, or
   decide how a lane plans, builds and reviews.
 - **Started by**: the owner, or its predecessor's handover (§Handoff); always a session.
-- **Starts**: agents only for its own records, its foundational edits, those measurements, routine
-  upkeep and work between goals, and the Goal Alignment Reporter to try a draft of the goals; all
-  other work goes to a lane. Before each, it asks whether the job can join another or need not be done.
+- **Starts**: Coordinators, as subagents, each for one bounded piece of a goal, on trial (§Coordinator,
+  Started by); the workflows that they
+  ask for; other agents only for its own records, its foundational edits, those measurements, routine
+  upkeep and work between goals, and the Goal Alignment Reporter to try a draft of the goals. All
+  other work goes to a Coordinator. Before each, it asks whether the job can join another or need not be done.
 - **Checks**: a critical review of each Coordinator's closeout, which it signs off before they
   close. What it reads is the team's method: the page a successor would start from, open work with
   its holder, promises made to the owner, and claims of fact that favour the lane.
 - **Hands back**: decisions to the owner, with advice; on its record, each report of the Goal
   Alignment Reporter that is not "aligned", with what was done about it, and its last look at progress.
-- **Handoff**: as a Coordinator's; the role has one holder at all times.
+- **Handoff**: as a Coordinator's; the role has one holder at all times. After three hours it considers
+  whether a successor is needed (the owner, 2026-12-30), and tells the owner, who starts every handover.
 - **Craft**: `.agent/sub-agents/templates/coordinator.md`, "As the Lead", which also says how it may
   use the owner's browser for them.
 - **Tier**: `strong`.
@@ -191,11 +210,12 @@ Every role is written with the fields below, in this order, so that roles compar
   commands (the owner, 2026-12-22), and runs the host's own merge command, where it waits for the
   checks and refuses when one fails, once for a finished pull request (the owner, 2026-12-23). It is
   no gate: reviewers, hooks, gate runners and the marshal keep their own final authority.
-- **Started by**: the owner, or its predecessor's handover (§Handoff); always a session, and always
-  with the words "You are a Coordinator, you organise and delegate, you do not implement" (the
-  owner, 2026-12-26).
+- **Started by**: the Lead, as a subagent, for one bounded piece of a goal, on trial with the Lead of
+  2026-12-30 (the owner, that day: "Yes to trying it on the next Lead"); or the owner or its predecessor's handover (§Handoff), as a
+  session; and always with the words "You are a Coordinator, you organise and delegate, you do not
+  implement" (the owner, 2026-12-26).
 - **Starts**: every other working role, for its own lane only, each for one briefed job (§Briefs),
-  under the guard (§Routing).
+  under the guard (§Routing). As a subagent it starts no workflow, and asks the Lead for one.
 - **Checks**: the reviews below, each run for it by a seat that did none of the work, whose
   verdicts it reads; its step backs are its own, one after each work plan. At each boundary of a
   delivery plan, and each change of its order, it steps back and runs a Cricket suite; at every
@@ -220,6 +240,12 @@ Every role is written with the fields below, in this order, so that roles compar
   takes another role. It may close its own lane, where there is a Lead only once the Lead has
   reviewed its closeout critically and signed it off (the owner, 2026-12-24), and its session
   closes when the lane's records are merged (our reading of PDR-026, §Merged, not pushed).
+- **Variants**: one that **the Lead started as a subagent** holds a job and no seat, so the
+  handover, the closeout and the safety sweep above are not for it. It writes nothing to the owner:
+  what is the owner's to decide goes into its report. It ends inside its limit (§The Governing
+  Principle), with its agents ended and no branch, worktree or pull request left that its report does
+  not name. The state stands on the goal's page, where the next one takes it up, and the Lead checks
+  that page and the work itself before relying on them.
 - **Craft**: `.agent/skills/start-right/references/director-craft.md`.
 - **Tier**: `strong`; the checks it starts run on the tiers §Reviewer gives them.
 

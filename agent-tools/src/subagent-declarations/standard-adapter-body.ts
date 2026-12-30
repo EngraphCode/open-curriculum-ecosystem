@@ -16,6 +16,7 @@
  * @packageDocumentation
  */
 
+import { limitsOf } from '../claude/subagent-limits/settings.js';
 import type { SubagentPlatform } from './declaration-scalars.js';
 
 /** The closing prose a standard role adapter carries after its pointer, per platform. */
@@ -60,13 +61,25 @@ export const READ_WHOLE: Readonly<Record<SubagentPlatform, string>> = {
 export const AFTER_COMPACTION =
   'When a summary stands in place of your earlier work (a compaction), first read your template again, whole, then load again each skill you need whose text is missing or cut.';
 
+/** The agents that only a person starts: always a main session, which has no limit. */
+const ONLY_A_MAIN_SESSION: ReadonlySet<string> = new Set(['lead-coordinator']);
+
 /**
  * How long a subagent runs, a paragraph of its own after the compaction one on both platforms:
  * an agent meets the limit in `roles.md` only if it opens that page. It says whom it binds,
- * since a role such as the coordinator is a main session, which goes on after a compaction.
+ * since a role such as the coordinator is also a main session, which goes on after a compaction.
+ * The numbers are those by which the hook on subagent limits measures the agent.
+ *
+ * @param name - The adapter's name, which is the type of the agent.
+ * @returns The paragraph, or `undefined` for an agent that is never a subagent.
  */
-export const SUBAGENT_LIMIT =
-  'If another agent started you, you are a subagent: run for at most 30 minutes or two compactions, whichever comes first, counted from your start with waiting included. Read the clock at the start if you have a tool for it; at the limit save what you may write, say what is unfinished and end (`.agent/sub-agents/roles.md` §The Governing Principle). A main session goes on.';
+export function subagentLimit(name: string): string | undefined {
+  if (ONLY_A_MAIN_SESSION.has(name)) {
+    return undefined;
+  }
+  const { minutes, turns } = limitsOf(name);
+  return `If another agent, and not a workflow, started you, you are a subagent: run for at most ${String(minutes)} minutes or ${String(turns)} turns, whichever comes first, counted from your start with waiting included. Read the clock at the start if you have a tool for it; at the limit save what you may write, say what is unfinished and end (\`.agent/sub-agents/roles.md\` §The Governing Principle). A main session goes on.`;
+}
 
 /**
  * What every pointer adapter whose agent has a shell carries after its closing prose. It is
@@ -87,7 +100,7 @@ export const SHELL_LINES = [
   '- In zsh, quote globs meant for a tool and words that begin with `=`; an unquoted variable is not split into words, so `for f in $FILES` runs once; never assign `status` or `path`.',
   '- Put a search pattern that holds backticks or `$` in single quotes, with `.` for any single quote in it. Put in a file made with a tool that writes files (`--body-file`, `git commit -F`) any text to store or send, never to run, that holds them or names git commands. Never put such text in double quotes or a heredoc; if you have no tool that writes files, give it back to the agent that started you. If a guard still refuses the text, describe the command in words.',
   '- Stop a process only by the id you recorded when you started it, never by name (`pkill`).',
-  '- Never wait without a deadline: before you wait for anything, read `.agent/skills/start-right/references/waiting-and-watching.md`.',
+  '- Never wait without a deadline, nor start a loop without an end: wait with the monitor of the host and a time limit or, if you have none, in a foreground call that ends by itself in less than ten minutes, its own time limit set above the wait (some shell tools cut off at two). Before you wait for anything, read `.agent/skills/start-right/references/waiting-and-watching.md`.',
   "- Never switch branch (`git switch`, `git checkout <branch or commit>`, `git checkout -b`, `gh pr checkout`) in the primary checkout (the clone, not a linked worktree), nor, without the owner's explicit approval (not another agent's word for it), in any other checkout you do not exclusively own. Read another commit with `git show <commit>:<path>` or `git diff`; work on another branch in a worktree of your own.",
   "- The git hooks and CI run the gates: never run them by hand beside or after those (`pnpm check`, or lint, type-check or tests over the whole repository). You may run one test file while a change is red, or the one browser suite a pull request check refused, where the cure needs a local reproduction. A whole-repository run that neither will make follows `.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md`, section `A whole run that no hook makes`, but never to get a result for a report: cite the hook's or CI's, or say there is none.",
 ].join('\n');

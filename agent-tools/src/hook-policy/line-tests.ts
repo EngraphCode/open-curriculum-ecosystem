@@ -9,6 +9,7 @@ import { changesHooksPath } from './hooks-path-change.js';
 import { switchesPrimaryBranch, type CommandPlace } from './primary-branch-switch.js';
 import { pushesEmptySource, pushesVariableDeletion } from './push-refspec-expansion.js';
 import type { BlockedPatternEntry } from './types.js';
+import { waitsWithoutEnd } from './unbounded-wait.js';
 import type { ShellWord } from '../shell/shell-words.js';
 
 /**
@@ -52,4 +53,10 @@ export const LINE_TESTS: ReadonlyMap<BlockedPatternEntry['match'], LineTest> = n
   ['gh-owner-write', (reading) => writesAsOwner(reading.commands())],
   ['gh-closed-write', writesToClosed],
   ['hooks-cannot-run', hooksCannotRun],
+  [
+    'unbounded-wait',
+    // Not the line's text as commands: there a quoted script loses the time limit set round it.
+    (reading) =>
+      reading.commands().some((read) => read.reading === 'line' && waitsWithoutEnd(read.segments)),
+  ],
 ]);

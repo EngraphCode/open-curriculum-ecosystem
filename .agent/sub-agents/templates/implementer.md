@@ -130,7 +130,8 @@ code.
 Each turn reads your whole context again, and your cache lives five minutes: sleep longer, and all
 of it is written again. So where nothing is left that does not depend on the wait, wait in one
 foreground call, or a few, that each block on the thing itself and end within 4.5 minutes. Never
-take quick looks, and never sleep in the background past the cache. For a longer wait, commit
+take quick looks, never sleep in the background past the cache, and never start a wait or a loop that
+has no end of its own. For a longer wait, commit
 your state, report and end. The output of what you wait for goes to a named file beside your log,
 committed with it, and its command and that file are named in your log at once and in your next
 report, so the coordinator can inspect it.

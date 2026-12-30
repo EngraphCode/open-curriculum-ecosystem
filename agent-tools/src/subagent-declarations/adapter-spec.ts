@@ -18,7 +18,7 @@ import {
   READ_WHOLE,
   SHELL_LINES,
   STANDARD_CLOSINGS,
-  SUBAGENT_LIMIT,
+  subagentLimit,
 } from './standard-adapter-body.js';
 import { SUBAGENT_PLATFORMS, type SubagentPlatform } from './declaration-scalars.js';
 import type { SubagentDeclaration } from './subagent-declaration.js';
@@ -142,13 +142,16 @@ export function codexDescription(spec: AdapterSpec): string {
   return spec.codex?.description ?? spec.description;
 }
 
-/** The pointer sentence with its declared tail, or the plain stop, then how to read the template; then, a paragraph each, what to read again after a compaction and how long a subagent runs. */
+/** The pointer sentence with its declared tail, or the plain stop, then how to read the template; then, a paragraph each, what to read again after a compaction and, where it can be a subagent, how long it runs. */
 export function pointerParagraphs(
   platform: SubagentPlatform,
   spec: AdapterSpec,
   tail: string | undefined,
 ): string {
-  const pointed = `\`${TEMPLATES_DIR}/${spec.template}.md\`${tail ?? '.'} ${READ_WHOLE[platform]}\n\n${AFTER_COMPACTION}\n\n${SUBAGENT_LIMIT}`;
+  const pointer = `\`${TEMPLATES_DIR}/${spec.template}.md\`${tail ?? '.'} ${READ_WHOLE[platform]}`;
+  const pointed = [pointer, AFTER_COMPACTION, subagentLimit(spec.name)]
+    .filter((paragraph) => paragraph !== undefined)
+    .join('\n\n');
   return platform === 'codex'
     ? `Read and follow ${pointed}`
     : `Your first action MUST be to read and internalise ${pointed}`;
