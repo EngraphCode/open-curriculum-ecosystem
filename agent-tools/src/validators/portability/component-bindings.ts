@@ -63,7 +63,7 @@ export const COMPONENT_RULES: ComponentRules = {
     definitions: [
       'adjudicator',
       'coordinator',
-      'goal-aligner',
+      'goal-alignment-reporter',
       ...EDITING_SUBAGENTS,
       ...CLOSED_TASKS,
     ],

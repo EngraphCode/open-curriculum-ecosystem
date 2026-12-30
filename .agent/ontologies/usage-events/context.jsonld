@@ -30,7 +30,7 @@
       "@id": "https://example.org/oce/usage-events#role",
       "@type": "@vocab",
       "@context": {
-        "goal aligner": "https://example.org/oce/usage-events#goalAligner",
+        "goal alignment reporter": "https://example.org/oce/usage-events#goalAlignmentReporter",
         "lead coordinator": "https://example.org/oce/usage-events#leadCoordinator",
         "coordinator": "https://example.org/oce/usage-events#coordinator",
         "planner": "https://example.org/oce/usage-events#planner",
