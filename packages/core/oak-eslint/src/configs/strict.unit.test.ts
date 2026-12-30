@@ -378,3 +378,19 @@ describe('@oaknational/eslint-plugin-standards strict config: no-env-files-in-te
     expect(ruleIds).not.toContain('@oaknational/no-env-files-in-tests');
   });
 });
+
+describe('@oaknational/eslint-plugin-standards strict config: no-system-time-without-fake-timers', () => {
+  it('refuses, as an error, a test that sets the time and never uses fake timers', () => {
+    const { messages } = lintFixture(
+      strict,
+      'vi.setSystemTime(0);',
+      'packages/x/src/loader.unit.test.ts',
+    );
+
+    expect(
+      messages
+        .filter((message) => message.ruleId === '@oaknational/no-system-time-without-fake-timers')
+        .map((message) => message.severity),
+    ).toStrictEqual([2]);
+  });
+});

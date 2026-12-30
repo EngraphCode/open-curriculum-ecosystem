@@ -269,6 +269,10 @@ const oakRecommendedConfig: TSESLint.FlatConfig.Config = {
     // result that depends on whose computer that is. A rule of the plugin's own,
     // so that no workspace drops it by setting a built-in rule again.
     '@oaknational/no-env-files-in-tests': 'error',
+    // A test that relies on timers uses the framework's fake timers, and sets the
+    // time only together with them. A time alone is passed in, since the date is
+    // shared by everything that runs beside the test.
+    '@oaknational/no-system-time-without-fake-timers': 'error',
     // An element of the Capability Foundations is imported by its package and
     // its name alone, from any file of the repository, so dividing a package
     // of the foundations changes no importer (packages/foundations/README.md,

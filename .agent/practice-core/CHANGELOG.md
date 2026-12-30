@@ -127,8 +127,8 @@ Practice Core package.
 - **The change.** PDR-087 says which tests go: those that remove no risk, those of other systems, and
   redundant ones, once the test that stays has been seen to catch the same fault. Before, a test went
   only when no behaviour lost its only proof.
-- **Why.** The human engineer decided it on 2026-12-28. The rule for a test that guards people, or
-  what cannot be got back, is our reading.
+- **Why.** The human engineer decided it on 2026-12-28. The human engineer agreed to
+  the rule for a test that guards people, or what cannot be got back, on 2026-12-30.
 - **What a receiving repo does.** It puts the questions into its own testing strategy, and has its
   test reviewer use them.
 

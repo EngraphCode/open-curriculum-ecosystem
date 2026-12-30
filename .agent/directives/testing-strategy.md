@@ -51,10 +51,10 @@ accessibility, or a check that stops a destructive act. If you cannot rule that 
 the same fault. Until then it stays, or is rewritten**, also when it looks like configuration, a
 duplicate or a test of another system, and also where a rule elsewhere, on this page or any other,
 says to delete it. A guard that no fault turns red is a gap: write the one that does. The owner agreed
-to this for every test on 2026-12-30.
+to this on 2026-12-30 for every guard, and not only for the slow ones.
 
 When the behaviour itself is taken out of the product on purpose, its test goes in the same commit. For
-a guard, the pull request names who decided that the protection goes.
+a guard, the pull request quotes the owner's own dated words that the protection goes.
 
 1. **Does it assert something that our product does, as a user or a program meets it?** Tests that prove
    "config rather than behaviour", "implementation rather than behaviour" or "test code rather than

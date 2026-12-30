@@ -86,8 +86,9 @@ passing.
 systems, not other systems", and "redundant tests must be removed"). A
 test that removes no risk goes even where no other test proves the same
 thing. A redundant one goes once the test that stays has been seen to turn
-red on the same fault. By our reading, a test that guards people, or what
-cannot be got back, never goes before that has been seen. The host's
+red on the same fault. By the human engineer's agreement of 2026-12-30, a
+test that guards people, or what cannot be got back, never goes before that
+has been seen. The host's
 testing strategy holds the questions in full.
 
 ## Consequences

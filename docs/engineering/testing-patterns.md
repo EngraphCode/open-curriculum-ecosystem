@@ -274,7 +274,7 @@ dispositions are mend-the-product, fix-the-assertion, or what
 decides.
 
 **Can the product itself give both results,** as in a race? Then the test
-did its work. Mend the product, and keep the test. Then make it bring the race
+did its work. Mend the product, and keep the test. Then make the test bring the race
 about every time, in an order that the test sets.
 
 ## Acceptance Value-Proxies
