@@ -10,6 +10,7 @@ import { z } from 'zod';
 import { capability } from './capabilities.js';
 import { toolNames, variantClaudeFields, ZERO_TOOLS } from './claude-fields.js';
 import { line, platform, prose } from './declaration-scalars.js';
+import { hookFields } from './hook-fields.js';
 
 /**
  * Codex adapter fields; absent means the estate's default. A description here replaces the
@@ -38,6 +39,8 @@ const additions = z
         `names tools to add; ${ZERO_TOOLS} and inherit are words for a whole list`,
       )
       .optional(),
+    /** Claude hooks, beside those of the base. */
+    hooks: hookFields.optional(),
     /** Closing prose, a paragraph after the note of the base. */
     note: prose.note,
   })
