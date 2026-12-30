@@ -108,15 +108,16 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Handoff**: none.
 - **Tier**: none; a human.
 
-### Goal Aligner
+### Goal Alignment Reporter
 
 - **For**: telling the Lead Coordinator whether the work is aligned with the goals that the owner
   agreed to, or is drifting or completely off course. It does nothing else, so its context lasts for
   much longer than the Lead's.
 - **Owns**: the proposal, once at its start, of a simple expression of the goals that the owner's
-  agreed plans lay out; and one check at set times.
+  agreed plans lay out; the first of the three signatures on them, that it can hold work against
+  each goal as it is worded; and one check at set times.
 - **Does not**: change an agreed goal, which only the owner replaces; ask, advise, discuss or answer;
-  write to the owner after their yes to the goals; change a file.
+  write to the owner after their signature on the goals; change a file.
 - **Started by**: the owner; always a session, and one at a time.
 - **Starts**: none, so that its context stays small.
 - **Checks**: none of its own: it is the check, a direction review (verify) that is made from the
@@ -126,7 +127,7 @@ Every role is written with the fields below, in this order, so that roles compar
   activity it says so and stops, until the owner starts it or tells it to go on.
 - **Handoff**: none: the agreed goals are all that a successor needs.
 - **Held when unstaffed**: by the Lead, who then asks the same of the work that they steer.
-- **Tier**: `frontier` (the owner, 2026-12-29).
+- **Tier**: `frontier`; its definition names `opus` (the owner, 2026-12-30).
 
 ### Lead Coordinator
 
@@ -138,9 +139,10 @@ Every role is written with the fields below, in this order, so that roles compar
   sequence of the lanes within the owner's order; work that no lane has, which it gives to one;
   answers across lanes; the owner's words, which it carries to them; the measure of what none of
   them owns, and the naming of a gap in that order; every repository of the project kept up to date
-  on its computer; the answer to the owner on whether the work progresses towards each goal; and the
-  act that answers each report of the Goal Aligner that is not "aligned", never left, put off or
-  replied to.
+  on its computer; the degree of progress towards each goal, looked at after every report of the Goal
+  Alignment Reporter, and the answer to the owner on it; the second signature on the goals, that
+  agreed plans with criteria carry each one and that it answers for them; and the act that answers
+  each report that is not "aligned", never left, put off or replied to.
 - **Holds at most**: what a Coordinator does.
 - **Does not**: hold a lane, carry out work, change the owner's priorities or the agreed goals, or
   decide how a lane plans, builds and reviews.
@@ -151,7 +153,7 @@ Every role is written with the fields below, in this order, so that roles compar
   close. What it reads is the team's method: the page a successor would start from, open work with
   its holder, promises made to the owner, and claims of fact that favour the lane.
 - **Hands back**: decisions to the owner, with advice; on its record, each report of the Goal
-  Aligner that is not "aligned", with what was done about it.
+  Alignment Reporter that is not "aligned", with what was done about it, and its last look at progress.
 - **Handoff**: as a Coordinator's; the role has one holder at all times.
 - **Craft**: `.agent/sub-agents/templates/coordinator.md`, "As the Lead", which also says how it may
   use the owner's browser for them.
@@ -344,8 +346,8 @@ says.
   lenses refocus attention, they do not gate questions.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to
   its Coordinator, which puts it to the owner by the same way; no other seat puts a decision to
-  the owner, but for the Goal Aligner, which puts to them itself, once at its start, the goals that it proposes,
-  and no other question. While the owner is away, what really
+  the owner, but for the Goal Alignment Reporter, which puts to them itself, once at its start, the
+  goals that it proposes, for their signature, and no other question. While the owner is away, what really
   needs them still goes to them by the same way, as
   `.agent/skills/start-right/references/putting-a-question.md` says.
 - **Downward.** The owner may direct any seat. A seat the owner directs follows the direction and
