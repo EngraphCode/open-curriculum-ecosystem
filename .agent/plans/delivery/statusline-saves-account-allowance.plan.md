@@ -209,7 +209,7 @@ default budget of two review rounds.
 - **Shape.** Each test proves what this repository's adapter saves for a given payload. No
   test asserts that the harness sends `rate_limits`.
 - **Landing path.** New tests sit beside the code they test, as the testing directive asks
-  and as `agent-tools/src/claude/statusline-owner-jobs.unit.test.ts` does; the runner
+  and as `agent-tools/src/claude/statusline-session-marks.integration.test.ts` does; the runner
   includes test files under both `src/` and `tests/`. The status line runs the built
   adapter (`agent-tools/dist/src/claude/statusline-identity.js`), so the save fires in a
   checkout only after its build, which is why criterion 6 names a built checkout. With no

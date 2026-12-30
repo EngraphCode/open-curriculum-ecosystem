@@ -602,12 +602,6 @@ Environment controls:
   the holiday lasts, in place of the organisation's if there is one: a
   Christmas tree from 1 December to 6 January, by the computer's local date.
   Unset, blank or `false`, there are none; any other value is a loud warning.
-- `PRACTICE_STATUSLINE_ENABLE_BELL` — `true`, in lower case, shows how many
-  things wait for you: `🔔3`, or nothing when none does; `🔔3 (2h)`, the last
-  number and its age, when nothing has checked for more than an hour; and `🔔?`
-  when it cannot be told. With any other value, or none, there is no bell. Where
-  the number comes from is in
-  [Developer Experience](../docs/engineering/developer-experience.md#where-the-bell-comes-from).
 - `PRACTICE_STATUSLINE_MOTION` — set to `off`, `static`, `none`, or
   `reduce` (case-insensitive) to hold a logo on its first frame; other
   values leave motion on. A logo moves one frame at each redraw, and only

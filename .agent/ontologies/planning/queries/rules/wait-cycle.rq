@@ -20,17 +20,23 @@ WHERE {
     }
     GROUP BY ?subject
   } UNION {
-    ?other plan:mustEndBefore+ ?subject .
-    FILTER(EXISTS {
-      ?subject plan:serves/plan:toPlan ?above ; plan:place ?own .
-      ?other plan:serves/plan:toPlan ?above ; plan:place ?place .
-      FILTER(?place > ?own)
-    } || EXISTS {
-      ?stage plan:hasPullRequest ?change , ?later .
-      ?change plan:place ?first ; plan:carries/plan:toPlan ?subject .
-      ?later plan:place ?second ; plan:carries/plan:toPlan ?other .
-      FILTER(?second > ?first)
-    })
+    # Only a plan that the order of a parent or of a stage puts later is followed, since to follow every wait is slow.
+    {
+      SELECT DISTINCT ?subject ?other
+      WHERE {
+        {
+          ?subject plan:serves/plan:toPlan ?above ; plan:place ?own .
+          ?other plan:serves/plan:toPlan ?above ; plan:place ?place .
+          FILTER(?place > ?own)
+        } UNION {
+          ?stage plan:hasPullRequest ?change , ?later .
+          ?change plan:place ?first ; plan:carries/plan:toPlan ?subject .
+          ?later plan:place ?second ; plan:carries/plan:toPlan ?other .
+          FILTER(?second > ?first)
+        }
+      }
+    }
+    FILTER EXISTS { ?other plan:mustEndBefore+ ?subject }
   }
   BIND(sh:Violation AS ?severity)
   BIND(IF(BOUND(?ring),
