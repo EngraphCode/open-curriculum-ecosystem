@@ -95,6 +95,8 @@ green its checks — until it carries a complete ratification stamp:
 `ratified_by` + `ratified_date` + `ratified_where`. Executed is not
 ratified; the stamp records that the owner has seen and blessed the
 plan's shape, and `ratified_where` makes the word traceable.
+One kind of node governs its work while still a `sketch`:
+[upkeep that needs no yes](../skills/planning/plan/references/upkeep.md#in-an-older-node).
 
 Transitions:
 

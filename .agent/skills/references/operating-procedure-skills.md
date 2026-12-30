@@ -71,16 +71,16 @@ count.
 | `commit-and-push` | directive `AGENT`, `agent-collaboration`, `validation-strategy`; every commit and push, and a check that refuses; reference `cloud-environment-routing` |
 | `comms-channels` | a message to another live seat; workflow `graduate`, `start-right` |
 | `complex-merge` | a merge of two branches that have moved far apart |
-| `concept-exploration` | directive `principles` |
+| `concept-exploration` | directive `principles`, through the decision lenses of the skill `reason` |
 | `graduate` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; workflow `start-right`, `checkpoint` |
 | `coordination-fold` | a coordination branch 72 hours after its cut |
 | `cricket` | workflow `start-right` |
 | `inter-practice-collaboration` | a session whose worktree and coordination home are in different repositories |
-| `metacognition` | a practice, not a procedure; directive `AGENT`, `principles`; workflow `start-right`, `checkpoint` |
+| `metacognition` | a practice, not a procedure; directive `AGENT`; workflow `start-right`, `checkpoint` |
 | `field-notes` | the entry files `CLAUDE.md` and `AGENTS.md` |
 | `plan` | directive `AGENT` |
 | `pr-lifecycle` | directive `AGENT`; a pull request opened, reviewed or merged; workflow `start-right`, `checkpoint` |
-| `proportionality` | directive `principles` |
+| `proportionality` | directive `principles`, through the decision lenses of the skill `reason` |
 | `reason` | directive `principles`; workflow `start-right`, `checkpoint` |
 | `retrospective` | workflow `checkpoint` |
 | `semantic-merge` | directive `continuity-practice`; a merge that touches memory or state files |
@@ -103,6 +103,7 @@ A skill outside the register is one of three things.
 | Unused | Neither invoked nor read by anything a session loads | `.agent/skills-under-assessment/`, until the owner decides |
 
 On demand: `agree-goals` (the Lead Coordinator's definition also sends them to it), `author-skills`, `free-play`, `structured-inquiry`, `experiment`, `one-home`, `specification`, `user-value`,
+`ideas-into-plans`,
 `update-bulk-download-schema`,
 `update-upstream-api-spec` and `visual-verification`.
 

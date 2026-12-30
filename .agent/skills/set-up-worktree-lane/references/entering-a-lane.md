@@ -15,9 +15,9 @@ base. Part of [the `set-up-worktree-lane` skill](../SKILL-CANONICAL.md).
 - **Cut every branch with `--no-track`,** for `git switch --no-track -c <branch> origin/<base>` as for `git worktree add`: no branch
   but the default has the default branch as its upstream, since a plain push or pull on such a branch acts on the default. Mend
   one that has it with `git branch --unset-upstream <branch>`.
-- **A lane cut from the wrong base goes forward.** Rename its branch `scrap/<name>-mis-based` and leave that to the human
-  engineer, cut a new one from the right base, see that it is right with `git merge-base --is-ancestor`, and open a successor
-  to its pull request.
+- **A lane cut from the wrong base goes forward.** Cut a new branch from the right base, bring your commits across, check it with
+  `git merge-base --is-ancestor`, and open a successor to its pull request. The old branch then goes by
+  [leaving a worktree](leaving-a-worktree.md).
 
 ## Be in the worktree that you work in
 

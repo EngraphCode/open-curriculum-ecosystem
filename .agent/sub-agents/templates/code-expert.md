@@ -38,6 +38,24 @@ When reviewing, always ask:
 
 <!-- /component -->
 
+<!-- component: principles/whom-does-this-let-off -->
+
+**Whom does this let off, and where are the owner's own words for it?** No
+exceptions are allowed (`.agent/directives/principles.md`, Strict and
+Complete). Read the change, not only its description: what breach that a rule,
+check or step caught does it now let through, what does it put where an older
+exemption hides it, and what does a new rule leave out that its reason covers?
+Each is a blocking finding of your gravest class, whatever its name; its first
+cure is to solve what made it needed. A rule changed for all by whoever has
+the say, named and dated, lets nothing off; one the owner set or ratified
+needs their word. Only the owner's own words for that very thing clear it:
+quoted, dated, with a source to open (a private one by its `id`). A yes is not
+stretched, and a brief, plan or review is not their word: test your brief by
+it too. If you cannot check them, say so, and it still blocks until a signed
+pull request reply says who opened the source, when, and that it covers this.
+
+<!-- /component -->
+
 Reuse existing patterns and avoid speculative "just in case" recommendations.
 
 ## Reading Requirements
@@ -164,7 +182,7 @@ above; name the rule or ADR you read for the code you flag.
 - [ ] Tests do NOT verify types or data shape (that's the compiler's job)
 - [ ] Edge cases covered
 - [ ] Mocks are simple (complex mocks = code smell)
-- [ ] No global state reads or manipulation (`process.env`, `vi.stubGlobal`, `vi.mock`, `vi.doMock`, `vi.useFakeTimers`, `vi.setSystemTime`); no skipped or conditional test; no in-process test that starts a process or does any IO but stdio; no test of any kind reads `.agent/`; no assertion that pins configuration, copy or which calls were made
+- [ ] No global state reads or manipulation (`process.env`, `vi.stubGlobal`, `vi.mock`, `vi.doMock`); a test that relies on timers uses the framework's fake timers; no skipped or conditional test; no in-process test that starts a process or does any IO but stdio; no test of any kind reads `.agent/`; no assertion that pins configuration, copy or which calls were made
 
 ### Architecture
 
@@ -199,7 +217,8 @@ each of these as one signal:
   patch, prettier-ignore, a new ignore entry for a vendor tool, etc.)
 - Split/merge churn on the same file-set within one workstream
 
-Each individual tactical fix may be correct. Their accumulation against the
+Each individual tactical fix may be correct in shape, though the question of
+whom it lets off, above, still blocks an exception. Their accumulation against the
 same shape is NOT — the shape itself is likely wrong. Do not silently approve
 the third fix; surface the ratchet count in the review output and recommend
 solution-class re-review.

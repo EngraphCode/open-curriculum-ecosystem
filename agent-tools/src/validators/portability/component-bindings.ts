@@ -56,18 +56,19 @@ const CLOSED_TASKS = [
   'runner',
 ];
 
+/** The definitions that judge no change, and so carry neither of the reviewers' own texts. */
+const NOT_REVIEWERS = [
+  'adjudicator',
+  'coordinator',
+  'goal-alignment-reporter',
+  ...EDITING_SUBAGENTS,
+  ...CLOSED_TASKS,
+];
+
 /** This repository's bindings. */
 export const COMPONENT_RULES: ComponentRules = {
-  'principles/reviewer-mandate': {
-    carriedBy: 'all-but',
-    definitions: [
-      'adjudicator',
-      'coordinator',
-      'goal-alignment-reporter',
-      ...EDITING_SUBAGENTS,
-      ...CLOSED_TASKS,
-    ],
-  },
+  'principles/reviewer-mandate': { carriedBy: 'all-but', definitions: NOT_REVIEWERS },
+  'principles/whom-does-this-let-off': { carriedBy: 'all-but', definitions: NOT_REVIEWERS },
   'behaviours/flag-conflicts': { carriedBy: 'all-but', definitions: CLOSED_TASKS },
   'behaviours/read-first': {
     carriedBy: 'only',

@@ -560,10 +560,12 @@ Invoke each specialist as a read-only sub-agent, giving it specific context abou
 When the owner has fixed a direction, brief reviewers on **execution
 legitimacy given that direction**, never on re-validating the closed
 decision: enumerate the owner-fixed decisions (scope, direction, vendor
-choice, blocking relationships) as explicitly out of scope, and reframe
-"is X the right shape?" to "given X is the shape, is the execution
-legitimate?". When a reviewer nonetheless returns a reshape verdict on a
-closed decision, record it as a written disposition (per §Reporting
+choice, blocking relationships) as explicitly out of scope, each with the
+owner's own words, dated, and their source. What those words do not cover
+stays open to the reviewer. For each quoted one, reframe "is X the right
+shape?" to "given X is the shape, is the execution legitimate?". When a
+reviewer nonetheless returns a reshape verdict on a decision that those words
+cover, record it as a written disposition (per §Reporting
 Requirement — owner-visible, in case the decision re-opens) and proceed —
 never relay it to the owner as an open question (owner correction
 2026-05-06: "I have already decided we are going this route").
@@ -643,7 +645,9 @@ before relying on the review.
 - For any not invoked, explicitly state `N/A` with justification.
 - Do not claim "comprehensive review" if required specialists were skipped without rationale.
 - Every reviewer finding gets an explicit written disposition: acted on now,
-  placed in a named plan, or rejected with the reason.
+  placed in a named plan, or rejected with the reason. A finding under
+  [whom does this let off](../../sub-agents/components/principles/whom-does-this-let-off.md)
+  is only mended, shown to be false or cleared by the owner's own words.
 - Integrate reviewer dispositions before landing the artefact under review
   when the finding is blocking or when the finding affects live doctrine.
   Post-landing amendments need a fresh review loop and leave wrong doctrine

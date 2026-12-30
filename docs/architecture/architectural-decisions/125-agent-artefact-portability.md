@@ -547,8 +547,7 @@ generation prefix) are configurable parameters, not class boundaries:
   project-scope installs are committed with the repository. Our
   validation has no jurisdiction here: entries not recognisable as
   Practice projections are never adjudicated, deleted, or censused
-  (testing-strategy.md — never test external functionality that is not
-  under our control). Provenance, updates, and drift are the external
+  (testing-strategy.md §Which Tests Exist, and Which Go: we test our systems, not other systems). Provenance, updates, and drift are the external
   machinery's business; building our own oversight of them would
   recreate the jurisdiction error this section retires. Third-party
   skills are never canonicalised into `.agent/skills/` — the canonical

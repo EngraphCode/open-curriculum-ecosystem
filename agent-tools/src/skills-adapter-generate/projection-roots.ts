@@ -25,8 +25,8 @@
  * directory level (dirent-kind listing) AND at the stub level (the
  * classification read is lstat-gated, so a symlinked `SKILL.md` inside a
  * foreign directory cannot borrow a genuine stub's content). Our
- * validation governs our own system only (testing-strategy.md: never test
- * external functionality that is not under our control; the skill-class
+ * validation governs our own system only (testing-strategy.md §Which Tests
+ * Exist, and Which Go: we test our systems, not other systems; the skill-class
  * taxonomy lives in ADR-125).
  *
  * An absent surface root is fine (nothing to reconcile); any other listing

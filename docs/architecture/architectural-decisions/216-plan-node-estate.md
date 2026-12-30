@@ -143,6 +143,14 @@ because they state their own state and are replaced, not superseded. What
 this record decided of `*.plan.md` nodes is unchanged. This entry records a
 fact, and claims no ruling of the owner.
 
+## Upkeep that is one job (dated note, 2026-12-30)
+
+Since 2026-12-30, a node for upkeep of a thing in use that is one job by
+itself stays a `sketch`, and its work goes ahead without the ratification
+stamp: the owner is not asked for it.
+[PDR-018](../../../.agent/practice-core/decision-records/PDR-018-planning-discipline.md)
+says the same. Every other node still needs the stamp before it governs work.
+
 ## Consequences
 
 - Doctrine, skills, and templates that taught the lane model (the plan

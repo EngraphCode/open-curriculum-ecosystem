@@ -440,6 +440,7 @@ Add a row, or update your own: never overwrite, rename or collapse the row of an
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Sirocco rides Pinnacle` | `claude-code` | `claude-opus-5-6` | `8f7bef` | `coordinator, the Practice as skills` | 2026-12-29 | 2026-12-29 |
+| `Vesta mends Vacuum` | `claude-code` | `claude-opus-5-6` | `a006b3` | `coordinator, checks, their logs and small tools` | 2026-12-29 | 2026-12-30 |
 | `Kiln holds Slag` | `claude-code` | `claude-fable-5-1` | `1447f4` | `dedicated consolidation, napkin-only at owner scope (2026-09-02): the 2026-08-14 → 09-02 napkin window drained item by item into permanent homes (five new patterns; rule, skill, directive, runbook and README clauses; distilled appended; PDR-117 register row extended; F-164/F-165) and rotated cmp-proven; then the step-6a historical synthesis over the six napkins (report in the continuity-memory research lane). Worked n=1 on handoff/jim-september in the primary under a curator claim` | 2026-09-02 | 2026-09-02 |
 | `Nettle weaves Root` | `claude-code` | `fable-5` | `5cfa11` | `longitudinal-step-6a-synthesis (plan, run, conservation, archive)` | 2026-08-07 | 2026-08-08 |
 | `Magnetar guards Perigee` | `claude-code` | `fable-5` | `565521` | `dedicated-consolidation + PDR-094 v3/v4 owner-worded correction` | 2026-07-26 | 2026-07-26 |

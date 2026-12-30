@@ -21,11 +21,14 @@ sits below `principles.md` for any question about repository-wide rules.
 
 > A test does not verify code. A test **describes a system state**, and
 > product code is the path that **guides the system into that state**.
-> Test and product code are two halves of one act of design. Writing
-> them separately, in either order, is a category error.
+> "test driven development is a design methodology that forces proper
+> encapsulation and interface design" (the owner, 2026-12-26). A test and
+> its product code land in one commit. Writing them separately, in either
+> order, is a category error.
 
-This is the load-bearing definition. Every other rule in this directive,
-and every check the test-expert applies, derives from it.
+This is the load-bearing definition. The atomic landing is a rule of its
+own; every other rule in this directive, and every check the test-expert
+applies, derives from the definition.
 
 ## Three Corollaries
 
@@ -38,9 +41,9 @@ and every check the test-expert applies, derives from it.
 2. **Test and product code are co-defined.** You cannot cleanly write
    the test without already understanding the shape of the product
    code; you cannot cleanly write the product code without understanding
-   what observable behaviour is being instantiated. The atomic landing
-   is therefore a TDD *invariant*, not a process step — landing them
-   in separate commits treats one act as two outputs.
+   what observable behaviour is being instantiated. That the two land
+   in one commit is a rule of its own: a TDD *invariant*, not a process
+   step.
 3. **Where a user's result rests on how parts are joined, a unit test is
    not enough to show that value is delivered.** Scales (unit /
    integration / E2E / UI / a11y / visual) are complementary
@@ -82,9 +85,7 @@ slip):
   without a description; the description will arrive after the fact
   (an audit, not a design).
 - A batch of failing tests committed ahead of the product code that
-  greens them. This is the same shape as above, in reverse: the test
-  has been written without a path, and the path will be designed to
-  match.
+  greens them. Every commit ends green.
 
 **Refactoring TDD**: when refactoring does not change public API
 (runtime behaviour unchanged), the RED phase is compiler errors from
@@ -155,7 +156,7 @@ Our reading of the owner's words, and not the words themselves:
 - A higher proof never stands in for the unit test, and code that cannot
   be unit tested is redesigned until it can be.
 - "Everything" is product code that has behaviour. Configuration and
-  removed features still get no test.
+  removed features still get no test; where configuration is the product, its behaviour does.
 - No check that another text requires, such as the smoke check of each
   built binary or the browser proofs of a UI, is dropped because of "once".
 
@@ -189,8 +190,8 @@ A test that audits:
 - Constrains *how* the system does what it does.
 
 Audit-shaped tests have zero design value and produce friction during
-refactoring. Rewrite them as descriptions. Delete one only when no
-behaviour loses its only proof.
+refactoring. `testing-strategy.md` §Which Tests Exist, and Which Go decides which are
+rewritten as descriptions and which go.
 
 ## Cross-References
 
@@ -219,9 +220,8 @@ behaviour loses its only proof.
   parallel-cycle sequencing for multi-level deliveries, refactoring
   TDD edge cases) lives in the recipes file and grows over time.
 - **It is not a process checklist.** It is a description of what TDD
-  *is*. The atomic landing invariant has process consequences, but
-  the invariant exists because of the foundational definition, not
-  because process discipline is intrinsically valuable.
+  *is*. The atomic landing invariant is a rule of its own, with process
+  consequences; process discipline is not valuable in itself.
 - **It is not negotiable per session.** Foundational definitions do
   not bend under closure pressure, deadline pressure, or "this case
   is special" reasoning. The first question — *could it be simpler

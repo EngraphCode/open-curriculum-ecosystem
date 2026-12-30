@@ -1331,3 +1331,35 @@ One case, one session of a Lead Coordinator, as the Lead reported it.
 - **Work left uncommitted over a night of quiet met a hold in the morning,** given before its first commit (29 December). It
   stood on one computer until the hold was lifted. What it changes: before a night when no gate may run, finish or commit each
   piece while gates may still run, and start no new one that cannot be committed.
+
+## 2026-12-30: seven things seen in a lane of checks and small tools (Vesta mends Vacuum, a006b3)
+
+Each was seen once, but where a count is given. The first three were met by the lane's earlier Coordinator.
+
+- **`git -C ""` does not fail: it answers for the folder that the shell stands in.** A search for a clone's path found nothing
+  and left the variable empty, and the check for uncommitted work then gave a full and tidy answer about another repository.
+  What it changes: before you rely on a clean answer, read the name of the repository in it, and let a script stop when a path
+  is empty (`"${P:?}"`). What would show it wrong: a git that refuses an empty path.
+- **An agent rightly did not push, because its brief did not say who had checked the work.** Two reviews were owed. What it
+  changes: a brief for a push names who has read the change, which commit they read, and which reviews are still owed.
+- **A hook that is a built program fails in the primary checkout from the merge until the build.** It failed there eight times
+  in five minutes, and did no harm. What it changes: the update and the build of the primary checkout are ready to run before
+  such a merge, and follow it at once.
+- **"No failure found" came from the agent that had made the trial, and was passed on as a fact.** It covered ninety views in
+  three browsers, by keyboard and with an accessibility checker. A specialist who came to refute it then found two failures of
+  WCAG level A: text whose grey was its only sign, and labels that only looked like headings. Two more who had built nothing
+  found a third of the same kind in the next version. What it changes: a result of "none" is passed on only after somebody
+  else has tried to refute it, and it says what was not tried. What would show it wrong: several such second readings in a row
+  that find nothing.
+- **A pattern that opens with `.{0,40}` is tried at every character.** Four tests that searched one long line so, once for each
+  word, took one second here and nine on the check runner, where one ran out of time. Searching for the word alone, and
+  cutting the words around it only where it was found, took twenty milliseconds. What it changes: a test that shows what
+  stands around a find cuts it out afterwards.
+- **After a compaction, an agent was sure that it had worked on without reading its role's page, and the log said otherwise.**
+  The platform had written the summary early, and set the work of the minutes after it behind it. What it changes: what came
+  first after a compaction is read from the session's log, and not from the order in which it is shown.
+- **A brief for an independent check held the author's own exceptions.** The goal said that a page is "built only from the plan
+  data". The brief asked the checker to look for anything on the page that is not in the data, "but for" three sources that its
+  author knew of, so the check could not weigh them, and they were told to the human engineer only at the close. What it
+  changes: the brief of an independent check gives the goal's words and no exception; a known one is put to whoever set the
+  goal. What would show it wrong: a checker who weighs such an exception although the brief sets it aside.

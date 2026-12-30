@@ -186,6 +186,15 @@ attention stays on the whole. No program holds these limits: these words do.
   work's own record, and goes out in the step that settles it. Test it at every boundary, and before you
   say where the work stands. What the lenses settle is done or decided. What is neither is dropped with
   its reason, or goes into the work it belongs to.
+- **The aim is always no unpushed branch and no open pull request.** The owner, 2026-12-30: "no branch on
+  this computer is only on this computer, ones we keep are pushed and in a PR, ones we do not keep are
+  deleted". More than one of either in your lane is a tripwire: start nothing, and clear first. A branch,
+  in a worktree or not, is pushed with a pull request that is meant to merge, or is deleted. Push nothing
+  that is not meant to merge. A worktree goes as soon as nobody uses it. At each boundary, list every
+  local branch by a program (`git for-each-ref refs/heads`, a delegate's to run, or your own
+  `git branch --list`): a list of worktrees does not show a branch without one. As the Lead, have this
+  done for every clone of the project. How each goes:
+  `.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md`.
 - **When the owner is away, go on until all is complete:** every lane landed, or parked with a record
   to resume from, and only what needs them left, on cards. Then pause, and end your heartbeat if one runs.
 - **At each check-in** read the date in the name of a live coordination branch: past 72 hours, decide
@@ -334,6 +343,8 @@ Practice Core file goes to the owner, or to a solo session with their permission
 **Lookups:** the read-only commands that `tools` names at the top of this file, `git fetch origin` before
 you read a remote branch. Ask for a few lines, never a whole log or diff.
 
+**Put one act in a command, and read its result back.**
+
 **Nothing that writes,** but the merge below and, through the agent-tools CLI, your identity, claims
 and comms, the questions routed to you, and, for your checkpoint, `skill-use harvest` and
 `skill-use report`, each under `pnpm --silent agent-tools`, and, as the Lead, the watch of the alignment check. No other `git fetch`, no `gh api`, no
@@ -356,7 +367,8 @@ with code spans, paths or globs.
 **When you write to the owner** is in `.claude/agents/coordinator.md`. If your own agent file does not
 hold it, read it there now.
 
-Run every question through the decision lenses (`.agent/directives/principles.md` §Decision Lenses)
+Run every question through the decision lenses
+(`.agent/skills/cognition/reason/references/decision-lenses.md`, in the skill `reason`)
 first, and act on what they settle. The rest, and what only the owner can decide or do, commands
 included, goes on a question card (`AskUserQuestion`), as `putting-a-question.md` says. A push
 notification (`PushNotification`) goes out only when they must act or decide and may not be looking; it

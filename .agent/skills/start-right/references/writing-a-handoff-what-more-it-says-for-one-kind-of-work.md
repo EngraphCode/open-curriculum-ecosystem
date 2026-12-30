@@ -15,11 +15,11 @@ An item marked "once" rests on one source: weigh it as an observation.
 
 - Transferring custody passes on the duty to understand and decide. It neither asks for nor authorises deletion, merging, retention or a rewrite of history: say so. Name the exact branch, commit, evidence, remaining acceptance, receiving owner and pickup point. A closed session does not resume the work without explicit new ownership.
 - When you hand over a pull request, quote the owner's instruction, and say what the change is, why it has its shape, what was run and not run, its state and what is left. Say which reviews you have not read, promise not to touch it again, and ask for confirmation. (once)
-- A finished branch that waits on another pull request is pushed before you stand down. Record that it has no pull request only for that agreed interval, say what has not happened yet (base sync, CI, review), and claim no integration. (once)
+- A finished branch that waits on another pull request is pushed before you stand down, with its own pull request. Say what has not happened yet (base sync, CI, review), and claim no integration. (once)
 - If hooks were skipped on a push with the owner's authorisation, say so: CI is then the only gate that has checked the work. (once)
 - For a branch whose tests are not all green, state exactly how many fail and which, so that any other failure is new information. Record the exact artefact directory of the first real failing run.
 - Word a record that lands with or after a merge so that it is true once the merge has happened. Notes that say adoption is pending become false when it completes: name that correction as the successor's first documentation task.
-- When you leave parallel unpushed lanes, show that they touch no common file and merge clean in simulation, and measure the intended result on the simulated merge. They can then be pushed in either order. (once)
+- Leave no unpushed lane: push each one that is meant to merge, with its pull request. For parallel ones, show that they touch no common file and merge clean in simulation, and measure the intended result on the simulated merge. They can then land in either order. (once)
 
 ## Reviews
 
@@ -45,7 +45,7 @@ An item marked "once" rests on one source: weigh it as an observation.
 
 ## Another machine, or a cloud session
 
-- For another machine, another account or a cloud session, find a safe stopping point, stop locally, put all relevant state in the repository and push unfinished evidence to a named branch. List what the next session will lack, and tell it to check before its first write: the bot's private key (without which it cannot push, open or merge as the bot), untracked configuration, private memory, and skills or repositories it is not given, with what stands in for them. Quote in tracked files the owner's standing words and every ruling the work relies on. Give the state of each leftover branch, and each open question with a recommendation.
+- For another machine, another account or a cloud session, find a safe stopping point, stop locally, put all relevant state in the repository and push unfinished evidence to a named branch with a pull request that is meant to merge. List what the next session will lack, and tell it to check before its first write: the bot's private key (without which it cannot push, open or merge as the bot), untracked configuration, private memory, and skills or repositories it is not given, with what stands in for them. Quote in tracked files the owner's standing words and every ruling the work relies on. Give the state of each leftover branch, and each open question with a recommendation.
 - A cloud or fresh session starts on the main branch and takes an older handoff there for the newest. Before the handover is complete, fold the coordination branch, or put a pointer on main, or tell the owner to start the next session in the coordination worktree; then check what main's own continuity file points to. Work that is only on a branch is not yet preserved, so say which commits still have to land.
 
 ## A coordinating role

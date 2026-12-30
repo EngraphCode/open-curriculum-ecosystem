@@ -17,7 +17,7 @@ import { z } from 'zod';
 
 import { parseJsonLine } from '../../core/parse-json-line.js';
 import type { Project, ProjectClone } from './clones.js';
-import { git, linesOf, look, type LookContext, whyNot } from './look.js';
+import { fetchOrigin, git, linesOf, look, type LookContext, whyNot } from './look.js';
 
 /** How many pull requests and branches of one repository are shown, the newest first. */
 const SHOWN = 50;
@@ -72,7 +72,7 @@ async function lookAtRepository(
   since: Date,
   context: LookContext,
 ): Promise<{ readonly work: PushedWork; readonly heads: string | undefined }> {
-  const fetched = await git(clone.folder, ['fetch', '--quiet', 'origin'], context);
+  const fetched = await fetchOrigin(clone.folder, context);
   const heads = await git(
     clone.folder,
     [

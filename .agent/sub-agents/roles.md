@@ -146,8 +146,10 @@ Every role is written with the fields below, in this order, so that roles compar
   of the two signatures on them, that agreed plans with criteria carry each one and that it answers
   for them; and the act that answers each report that is not "aligned", never
   left, put off or replied to.
-- **Holds at most**: no goal, two goals in progress among the Coordinators, and a Coordinator's limit
-  of open pull requests. At each look at progress it writes down which goals are in progress and who
+- **Holds at most**: no goal, two goals in progress among the Coordinators, and a Coordinator's limits
+  on unpushed branches and open pull requests. It answers for them in every clone of the project on its
+  computer, for branches that no lane holds too, and counts them there by a program at each look at
+  progress. At each look at progress it writes down which goals are in progress and who
   holds each, and mends at once a third one, or one that it holds itself.
 - **Does not**: hold a lane, carry out work, change the owner's priorities or the agreed goals, or
   decide how a lane plans, builds and reviews.
@@ -176,9 +178,11 @@ Every role is written with the fields below, in this order, so that roles compar
   output against the owner's goals.
 - **Holds at most**: one goal (§The Governing Principle). While that goal is blocked, it clears the
   block or rests, and takes up nothing else but a high-risk issue (§The Governing Principle). Once the goal is met it closes, or is given the next one,
-  and looks for no more work under the old. And two open pull requests, preferably none, a universal limit (the owner,
-  2026-12-27), so we count drafts, and every repository together. With two open, it finishes one
-  before it starts more work, on a branch without a pull request too. It has a delegate push each
+  and looks for no more work under the old. And the aim is always no unpushed branch and no open pull request (the
+  owner, 2026-12-30). More than one of either is a tripwire: it starts nothing, and clears first. Drafts
+  count, and every repository together. A branch is pushed with a pull request that is meant to merge,
+  or is deleted, whether or not a worktree holds it; nothing else is pushed; and a worktree goes once
+  nobody uses it (`leaving-a-worktree.md` of the skill `set-up-worktree-lane`). It has a delegate push each
   finished piece of work, and always before it stops, hands over or waits.
 - **Does not**: work outside its goal (§The Governing Principle), or carry out work (the owner,
   2026-12-19): commits, pushes, other record and memory edits, gate runs and reviews go to
@@ -197,7 +201,8 @@ Every role is written with the fields below, in this order, so that roles compar
   delivery plan, and each change of its order, it steps back and runs a Cricket suite; at every
   handover, and before every compaction, a safety sweep (the owner agreed, 2026-12-26). A job
   outside a delivery plan has two: the premise review of its brief, before the agent starts, and one
-  review of its pull request before the merge. A delivery plan has:
+  review of its pull request before the merge. If a later job builds on it, it is reviewed before that one
+  starts, and high-risk work keeps its specialist review. A delivery plan has:
   - a premise review (verify) of the brief that each work plan starts from, before its agent
     starts;
   - one review of each pull request before it merges, which covers every work plan in it, the work
@@ -348,8 +353,8 @@ says.
 
 - **Upward.** Questions and decisions travel from a seat to its Coordinator to the owner, and
   through the Lead Coordinator where there is one (the owner, 2026-12-23). The Coordinator answers
-  what it can, runs what is ambiguous through the decision lenses (`principles.md` §Decision
-  Lenses), and sends up only what the lenses leave open or what is constitutively the owner's, with
+  what it can, runs what is ambiguous through the decision lenses (skill `reason`),
+  and sends up only what the lenses leave open or what is constitutively the owner's, with
   what was read, what it leaves open, and its advice. Asking the owner is always legitimate: the
   lenses refocus attention, they do not gate questions.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to

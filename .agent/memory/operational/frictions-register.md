@@ -4102,20 +4102,19 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Status**: open.
 - **Owner direction status**: standing
 
-### F-254 — test files set global fake timers against `no-global-state-in-tests` (2026-09-25)
+### F-254 — test files set global fake timers (2026-09-25)
 
 - **Source**: OCE events 20cc0c88 and 252fb4ce, 2026-09-25; counted on 2026-10-01.
 - **Surface**: `agent-tools/tests/collaboration-state/comms-watch-errors.unit.test.ts` and
   `comms-watch-loop-deadlines.unit.test.ts`; four `packages/libs/logger` tests and three
   `packages/sdks/oak-curriculum-sdk` tests.
-- **Observed**: these nine files call `vi.useFakeTimers` or `vi.setSystemTime`,
-  which `no-global-state-in-tests` and the testing strategy forbid; by the source's read no lint
-  rule refuses either call.
-- **Expected**: time enters a test through an injected clock or scheduler.
-- **Candidate cure**: inject a clock in each file; then a
-  `no-restricted-properties` entry at error in the test preset.
-- **Target surface**: agent-tools tests; OCE's logger and SDK tests; the lint test preset.
-- **Status**: open.
+- **Observed**: these nine files called `vi.useFakeTimers` or `vi.setSystemTime`.
+- **Expected**: a test that relies on timers uses the framework's fake timers (testing strategy,
+  owner, 2026-12-28).
+- **Candidate cure**: none.
+- **Target surface**: agent-tools tests; OCE's logger and SDK tests.
+- **Status**: closed 2026-12-28: no test file makes these calls, and the testing strategy now
+  allows them.
 - **Owner direction status**: standing
 
 ### F-255 — the merge-bot push credential helper is unscoped and admits ambient git config (2026-09-25)

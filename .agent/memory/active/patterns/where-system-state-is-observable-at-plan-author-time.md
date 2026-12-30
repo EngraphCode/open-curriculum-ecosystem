@@ -61,8 +61,7 @@ These tests are coupled to implementation choices. A future refactor
 that changes the internal seam without changing the system state
 breaks the scaffolding without removing user-observable behaviour.
 That is the precise failure mode the test-strategy doctrine names
-under §"NEVER create complex mocks" and §"Test real behaviour, not
-implementation details" — but the anti-pattern fires *at plan-author
+under §"NEVER create complex mocks" and §"Which Tests Exist, and Which Go" — but the anti-pattern fires *at plan-author
 time*, before any test is written. Asking the describing-surface
 question at plan-author time is the upstream cure.
 
@@ -119,8 +118,7 @@ are scaffolding. If yes, they describe state.
 - `.agent/directives/tdd-as-design.md` §"One state, one describing
   surface" — foundational definition refined to name the
   describing-surface boundary explicitly.
-- `.agent/directives/testing-strategy.md` §"Test real behaviour, not
-  implementation details" + §"NEVER create complex mocks" — the
+- `.agent/directives/testing-strategy.md` §"Which Tests Exist, and Which Go" + §"NEVER create complex mocks" — the
   downstream rules this pattern operationalises at plan-author time.
 - [`patterns/passive-guidance-loses-to-artefact-gravity.md`](passive-guidance-loses-to-artefact-gravity.md) —
   upstream framing: at plan-author time the cure is mechanical

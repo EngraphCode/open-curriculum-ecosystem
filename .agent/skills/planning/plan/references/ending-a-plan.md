@@ -12,6 +12,8 @@ A Reviewer who did none of the work reads each criterion, with its proof run as 
 
 A plan does not end while one that serves it is open: the command refuses it. An issue that was noted on the way is judged first: it becomes work, done or placed in a plan, or it is dropped. It never moves unjudged to another plan.
 
+**Before a plan ends, find each idea whose issue names it,** closed ones too. Open again each that it did not do, and tell the owner.
+
 ## What the file says at its end
 
 - **Every criterion is met:** `state: done`, and for an initiative `met`. An initiative, a strategic plan or a delivery plan also has at least one plan under it that is `done`: a delivery plan whose jobs were all stopped is `stopped`. An initiative whose finished plans have all left main ends by the owner's agreement alone.
@@ -38,7 +40,7 @@ The Coordinator who runs it makes it, whether the plan is done or stopped, and w
 1. **The reason: was there an advance?** Say who has now done what they could not do before, and did not build it, or what the work showed that changes what is done next. Either is an advance. A criterion that only came nearer is none: then say that there was none.
 2. **The decision on the bet: continue, reshape or stop.** If that changes what the owner agreed, the owner decides. The strategic plan and the next delivery plan are changed in the same pull request.
 
-**Two delivery plans in a row with no recorded advance** are a tripwire, as is an appetite used up with the outcome not met. First say what the whole bet is for, what it has taken, and whether it is still worth it. It is then ended, split by its concepts into strategic plans that each fit, or dropped and the initiative's intent looked at again. It is never extended.
+**Two delivery plans in a row with no recorded advance** are a tripwire, as is an appetite used up with the outcome not met. First say what the whole bet is for, what it has taken, and whether it is still worth it. It is then ended, split by [the page on limits](when-a-plan-meets-a-limit.md), or dropped and the initiative's intent looked at again. It is never extended.
 
 **The command tells of an appetite used up, and refuses nothing for it.** Under "What has happened" it names each strategic plan under way that has started as many delivery plans as its `appetite` allows. Whoever runs that plan makes the step back above, and the work in hand goes on. What is refused is one more delivery plan than the appetite, and an appetite that is raised.
 
@@ -46,7 +48,7 @@ A delivery plan that `restores` serves no bet. In place of 1 and 2 it answers th
 
 ## The limit of four live plans goes back to three
 
-The owner let four delivery plans be `live` for a time, until the first of the four has ended. [The page on the limits](planning-ontology.md#a-strategic-plan-its-limits-and-its-split) says which end counts. **If you end that plan, done or stopped, put three back in the same piece of work.** The owner has agreed to that already, and no program reminds you.
+The owner let four delivery plans be `live` for a time, until the first of the four has ended. [The page on the limits](planning-ontology.md#a-strategic-plan-and-its-limits) says which end counts. **If you end that plan, done or stopped, put three back in the same piece of work.** The owner has agreed to that already, and no program reminds you.
 
 Where the rules are in another repository than your plan, that is a pull request there, and it merges first. Then end your plan and move the commit that your CI names, in one pull request. In both repositories, go by [the page on changing the framework](changing-the-framework.md). The number stands in the rules `cap-live-in-all` and `yielded-with-a-place-free`, in their messages and cases, on the page on the limits, on [the page on upkeep](upkeep.md#what-it-takes) and in the skill's evals. This part of the page then goes.
 
