@@ -12,7 +12,14 @@ Coordinator, one for each lane, takes the Director's place in clauses 1 and 6 an
 with the Lead Coordinator as its variant, and the delivery lead goes, because several Coordinators
 now work side by side, which a contract for one Director did not allow for (the owner approved on
 2026-12-23 that no Director role is defined and that the delivery lead is dropped; the wording is
-agents')
+agents'); amended 2026-12-29 (owner-directed): the Goal Aligner is a new role, and the Lead
+Coordinator is a role of its own, no longer a variant of the Coordinator, in clause 1; the Goal
+Aligner also asks whether the work progresses towards each goal, and only a clear yes passes;
+amended 2026-12-30 (owner-directed): the Goal Aligner reports on alignment alone, and the Lead
+answers for progress; amended 2026-12-30 (owner-directed): the Goal Aligner is renamed the Goal
+Alignment Reporter, the goals have three signatures, and the Lead looks at the progress after each
+report; amended 2026-12-30 (owner-directed): the Lead and the owner write and sign the goals, with two
+signatures, and the Reporter only checks and reports, started afresh by a hook for each check
 **Date**: 2026-12-20
 **Supersedes**: [PDR-071](PDR-071-coordinator-allocates-without-gating.md),
 [PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md),
@@ -54,8 +61,8 @@ the Director as well.
 ## Decision
 
 1. **One file defines the roles.** `.agent/sub-agents/roles.md` is the single
-   definition of the Practice's roles: owner, Coordinator (with the Lead Coordinator as a kind of
-   Coordinator), planner, Implementer (with the builder as a kind of Implementer), runner, reviewer (with
+   definition of the Practice's roles: owner, Goal Alignment Reporter, Lead Coordinator, Coordinator,
+   planner, Implementer (with the builder as a kind of Implementer), runner, reviewer (with
    the adjudicator as a kind of reviewer) and intake. It sits with the agent definitions that
    instantiate the roles, under `.agent/sub-agents/`, and travels as a member of the Core package
    at that path (the owner, 2026-12-20).

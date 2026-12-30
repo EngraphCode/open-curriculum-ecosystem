@@ -5,7 +5,8 @@
 @prefix rule: <https://example.org/oce/planning-shapes#> .
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
-# What an entry under `## Who gains` holds. The program reads it from the page, so its address ends in its place there: `gain/2` is the second.
+# What an entry under `## Who gains` holds. The program reads it from the page, and its address then ends in its place there: `gain/2` is the second.
+# A gain that a file of Turtle holds as data keeps the address that it has there. The program makes the entry from it, so the same is asked of both.
 
 rule:gain-who a sh:PropertyShape ;
   dcterms:identifier "01a2b83a-2797-7f65-8ba0-e5fdf9284533" ;
@@ -51,4 +52,4 @@ rule:gain-no-other a sh:NodeShape ;
     rdf:type plan:who plan:when plan:value plan:happened plan:notYet
   ) ;
   sh:severity sh:Violation ;
-  sh:message "An entry under `## Who gains` has its who, `When`, `Value`, one of `Happened` and `Not yet`, and no other. The ontology or the program is at fault, and no plan." .
+  sh:message "An entry under `## Who gains` has its who, `When`, `Value`, one of `Happened` and `Not yet`, and no other. In a plan in Turtle, take out what else its file says of the gain. Of a page, the ontology or the program is at fault, and no plan." .

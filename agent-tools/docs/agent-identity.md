@@ -237,7 +237,7 @@ see step 3). The wiring is:
    `needs you:` line when a session waits for the human engineer, the identity
    row (with the `Lead` and `finished:` marks, the ArcAngel wing and the
    here-or-away icon), the model and
-   usage-gauge row, the git location rows, the owner-jobs segment, and the
+   usage-gauge row, the git location rows, and the
    logo column where the window has room for it — which Claude Code renders in the statusline. Each segment
    and each row drop cleanly when absent; the full current-behaviour
    description lives in
@@ -256,9 +256,9 @@ explicit owner/operator override.
 ### Claude Code `SessionStart` wiring
 
 The Claude Code `SessionStart` hook fires when the harness starts a new
-session or resumes one. The harness pipes a JSON object on stdin containing
-`session_id`, `transcript_path`, `cwd`, `hook_event_name`, `source`, and
-`model`. The wiring is:
+session, resumes one or has compacted one. The harness pipes a JSON object on stdin containing
+`session_id`, `transcript_path`, `cwd`, `hook_event_name`, `source`,
+sometimes `model` and, for a session started with an agent, `agent_type`. The wiring is:
 
 1. `.claude/settings.json` declares a `SessionStart` hook entry running
    `.claude/hooks/practice-session-identity.mjs`.
@@ -284,7 +284,12 @@ session or resumes one. The harness pipes a JSON object on stdin containing
    export line to the file path given in `$CLAUDE_ENV_FILE` (per the
    [Claude Code hooks docs](https://code.claude.com/docs/en/hooks)), and
    prints a `hookSpecificOutput` JSON object whose `additionalContext`
-   carries the agent identity row.
+   carries the agent identity row. Where `source` is `compact` and the payload
+   has no `agent_id`, it adds the words of
+   `agent-tools/src/claude/after-compaction.ts`: identify your agent role, read
+   its definition again, take the regrounding steps unless it says otherwise,
+   and stay stopped if the human engineer had stopped you. They name the role's
+   template where its agent file does.
 4. Subsequent Bash tool calls in the session see
    `$PRACTICE_AGENT_SESSION_ID_CLAUDE`, so any tool using CLI identity
    resolution (e.g. `pnpm agent-tools:agent-identity --platform <label> --format display`)

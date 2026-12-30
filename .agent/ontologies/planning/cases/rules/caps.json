@@ -436,6 +436,53 @@
         "from": "title: Garden tools, their list\n",
         "to": "title: Garden tools, their list\nconflicts_with:\n  - id: {new9}\n    plan: {shelf}\n"
       }
+    ],
+    "a second delivery plan of the strategic plan is live": [
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-1.md",
+        "title": "More of it 1"
+      },
+      {
+        "copy": "example/work-plans/label.md",
+        "to": "example/work-plans/more-1.md",
+        "title": "The job of more-1"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "state: named\nkind: new work\nplace: 2",
+        "to": "state: live\nkind: new work\nplace: 3"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "after two open mornings.\n",
+        "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "plan: {shelf}",
+        "to": "plan: b0000009-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+        "to": "  - example/shelf/more-1.md"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+        "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "state: done",
+        "to": "state: open"
+      },
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "place: 2\n",
+        "to": "place: 4\n"
+      }
     ]
   },
   "cases": [
@@ -480,49 +527,22 @@
           ],
           "changes": [
             {
-              "copy": "example/delivery-plans/book.md",
-              "to": "example/delivery-plans/more-1.md",
-              "title": "More of it 1"
+              "do": "a second delivery plan of the strategic plan is live"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "do": "a second delivery plan of the strategic plan is live"
             },
             {
-              "copy": "example/work-plans/label.md",
-              "to": "example/work-plans/more-1.md",
-              "title": "The job of more-1"
-            },
-            {
-              "in": "example/delivery-plans/more-1.md",
-              "from": "state: named\nkind: new work\nplace: 2",
-              "to": "state: live\nkind: new work\nplace: 3"
-            },
-            {
-              "in": "example/delivery-plans/more-1.md",
-              "from": "after two open mornings.\n",
-              "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
-            },
-            {
-              "in": "example/work-plans/more-1.md",
-              "from": "plan: {shelf}",
-              "to": "plan: b0000009-0000-7000-8000-00000000002a"
-            },
-            {
-              "in": "example/work-plans/more-1.md",
-              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
-              "to": "  - example/shelf/more-1.md"
-            },
-            {
-              "in": "example/work-plans/more-1.md",
-              "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
-              "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
-            },
-            {
-              "in": "example/work-plans/more-1.md",
-              "from": "state: done",
-              "to": "state: open"
-            },
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "place: 2\n",
-              "to": "place: 4\n"
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: live\npaused:\n  - id: {new1}\n    on: 2026-01-09\n    path: example/docs/guide.md\n"
             }
           ]
         }
@@ -2033,6 +2053,195 @@
             {
               "move": "example/strategic-plans/more-9.md",
               "to": "another/strategic-plans/more-9.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "copy": "example/initiatives/borrowing.md",
+              "to": "example/initiatives/more-1.md",
+              "title": "Neighbours lend 1"
+            },
+            {
+              "in": "example/initiatives/more-1.md",
+              "from": "state: active\npriority: 1",
+              "to": "state: active\npriority: 2"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-1.md",
+              "title": "More loans 1"
+            },
+            {
+              "in": "example/strategic-plans/more-1.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: active\nplace: 1"
+            },
+            {
+              "in": "example/strategic-plans/more-1.md",
+              "from": "plan: {init}",
+              "to": "plan: b0000009-0000-7000-8000-000000000004"
+            },
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more-1.md",
+              "title": "More of it 1"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more-1.md",
+              "title": "The job of more-1"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "state: named\nkind: new work\nplace: 2",
+              "to": "state: live\nkind: new work\nplace: 1"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "after two open mornings.\n",
+              "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000c-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b000000b-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000c-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "plan: {shelf}",
+              "to": "plan: b000000b-0000-7000-8000-00000000002a"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more-1.md"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "b000000c-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b000000c-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "state: done",
+              "to": "state: open"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "plan: {strat}",
+              "to": "plan: b000000a-0000-7000-8000-000000000009"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "criterion: {strat-c2}",
+              "to": "criterion: b000000a-0000-7000-8000-00000000000d"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-2.md",
+              "title": "More loans 2"
+            },
+            {
+              "in": "example/strategic-plans/more-2.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: active\nplace: 2"
+            },
+            {
+              "in": "example/strategic-plans/more-2.md",
+              "from": "plan: {init}",
+              "to": "plan: b0000009-0000-7000-8000-000000000004"
+            },
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more-2.md",
+              "title": "More of it 2"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more-2.md",
+              "title": "The job of more-2"
+            },
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "state: named\nkind: new work\nplace: 2",
+              "to": "state: live\nkind: new work\nplace: 1"
+            },
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "after two open mornings.\n",
+              "to": "after two open mornings.\ncheckpoints:\n  - id: c0000002-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000002-0000-7000-8000-000000000002\n      plan: b000000f-0000-7000-8000-000000000018\n  - id: c0000002-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000002-0000-7000-8000-000000000004\n      stopping_criterion: b000000e-0000-7000-8000-00000000002f\n  - id: c0000002-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000002-0000-7000-8000-000000000006\n      pull_request: c0000002-0000-7000-8000-000000000007\nstages:\n  - id: c0000002-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000002-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000002-0000-7000-8000-000000000009\n            plan: b000000f-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/more-2.md",
+              "from": "plan: {shelf}",
+              "to": "plan: b000000e-0000-7000-8000-00000000002a"
+            },
+            {
+              "in": "example/work-plans/more-2.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more-2.md"
+            },
+            {
+              "in": "example/work-plans/more-2.md",
+              "from": "b000000f-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b000000f-0000-7000-8000-000000000035\n    path: example/shelf/more-2.md"
+            },
+            {
+              "in": "example/work-plans/more-2.md",
+              "from": "state: done",
+              "to": "state: open"
+            },
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "plan: {strat}",
+              "to": "plan: b000000d-0000-7000-8000-000000000009"
+            },
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "criterion: {strat-c2}",
+              "to": "criterion: b000000d-0000-7000-8000-00000000000d"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-3.md",
+              "title": "More loans 3"
+            },
+            {
+              "in": "example/strategic-plans/more-3.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: active\nplace: 3"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-4.md",
+              "title": "More loans 4"
+            },
+            {
+              "in": "example/strategic-plans/more-4.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: active\nplace: 4"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-9.md",
+              "title": "More loans 9"
+            },
+            {
+              "in": "example/strategic-plans/more-9.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: active\nplace: 9"
+            },
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "move": "example/strategic-plans/more-9.md",
+              "to": "another/strategic-plans/more-9.md"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: active\npaused:\n  - id: {new9}\n    on: 2026-01-09\n    path: example/docs/guide.md\n"
             }
           ]
         }

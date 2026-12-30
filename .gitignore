@@ -343,6 +343,8 @@ demos/oak-design-showcase/demo-evidence/
 # tracked system; re-obtain a fresh bundle from the studio project.
 packages/design/design-import/
 __pycache__/
+# Nothing writes or reads owner-jobs.md any more. One may still lie in an older
+# checkout, and this line keeps it out of a commit.
 .agent/state/collaboration/owner-jobs.md
 .agent/state/collaboration/lead.txt
 

@@ -4,11 +4,89 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-30 — one goal for each Coordinator, and two goals at a time
+
+- **The change.** A Coordinator works on one goal of the signed set, in place of two related areas. At most two
+  goals are in progress, each with one Coordinator, and the Lead holds none. Work between goals goes to one
+  agent, and the Lead notes where it fell. Routine upkeep is done in rounds by the Lead's agents.
+- **Why.** The owner, asking for it: a limit on the goals and not on the work means "that more resources are given to
+  finishing any one goal", and less change of subject for the Lead.
+- **What a receiving repo does.** It names who holds each goal in progress. Goals beyond two wait, or are set
+  down with a page to resume from; nothing is stopped only to meet the number if a goal is close to met.
+
+## [open-curriculum-ecosystem] 2026-12-30 — the goals are agreed by a skill, and the Reporter makes one check
+
+- **The change.** The Lead and the owner write, sign and change the goals by the skill `agree-goals`, with two
+  signatures. The owner's own edit of the file is a signature. The Goal Alignment Reporter is started afresh by a
+  hook in the Lead's session, or its watch, makes one check, reports and ends. What the entry below on three signatures says of
+  the Reporter's signature, and what older entries say of its session and its proposal, no longer holds.
+- **Why.** The owner asked for the split: it keeps the role narrow, and its start does not hang on the Lead's
+  memory.
+- **What a receiving repo does.** It takes the skill, the narrowed role and the hook together.
+
+## [open-curriculum-ecosystem] 2026-12-30 — nobody keeps a list of what waits for the owner
+
+- **The change.** `roles.md` now says that what only the owner can decide or do goes to them at once, on a
+  card, and that nobody keeps a list of what waits for them, a session in its own record included. At night
+  a card waits until morning, or for as long as they asked for quiet, save, by our reading, for a harm that
+  grows. A brief names the skill that holds a rule, and does not repeat the rule. The Lead's duties take in
+  the project's own instructions and, by our reading, its settings and workspace files.
+- **Why.** The owner: "If there are unknowns they immediately get run through the decision matrix, and if
+  they survive you ask me", "giving me a list is never permitted", and, of a list of what waits for them,
+  "it is a bucket of later that gets ignored".
+- **What a receiving repo does.** It takes out each page and each step that keeps such a list, in a session's
+  own record too. A question on its way to its owner stands in one sentence beside the work that it holds
+  back, and goes out in the step that settles it.
+
+## [open-curriculum-ecosystem] 2026-12-30 — the Goal Alignment Reporter, and three signatures on the goals
+
+- **The change.** The Goal Aligner is renamed the Goal Alignment Reporter. It, the Lead and the owner each sign the
+  goals, and only the owner's signature puts them in force. After every report the Lead determines the progress towards
+  each goal by the criteria of its plans, and acts where two looks in a row show nothing newly met.
+- **Why.** The owner asked for it. The name shows that all agency stays with the Lead, who answers for progress.
+- **What a receiving repo does.** It renames the role and its definition, and adds both duties to its Lead's
+  definition.
+
+## [open-curriculum-ecosystem] 2026-12-30 — the Goal Aligner reports on alignment alone
+
+- **The change.** The Goal Aligner no longer asks whether the work progresses: the Lead answers for that when
+  they tell the owner how work goes. It proposes the goals once, at its start, as a simple expression of what the
+  owner's agreed plans lay out, with no steps of its own, and once agreed only the owner replaces them. It sends
+  the Lead one report at every check, also when all is aligned, and has no other exchange with anybody. The entry
+  below, on progress, no longer holds.
+- **Why.** The owner defined the role anew after its first night, for the separation of concerns and a narrow remit
+  that keeps its context for a long time. In that night nearly all its noise came from the question on progress, and
+  while it counted steps it listed a piece of work without placing it against any goal.
+- **What a receiving repo does.** It takes the steps out of the goals that it proposes, and has the Lead act on each
+  report that is not "aligned".
+
+## [open-curriculum-ecosystem] 2026-12-29 — the Goal Aligner also asks whether the work progresses
+
+- **The change.** The Goal Aligner answers two questions for each signed goal at each check: is the work
+  aligned with it, and has the work progressed towards it since the last check? Anything but a clear yes to
+  both goes to the Lead as a report. A yes to the second names a step that was not done then and is done now.
+- **Why.** The owner asked for it. Work can be aligned all day and finish nothing, and the first form of the
+  role would have said nothing about that.
+- **What a receiving repo does.** It has each goal signed with its steps, small enough that one is done between
+  one check and the next, and tells its Lead that more work which ends no step is no answer to a report.
+
+## [open-curriculum-ecosystem] 2026-12-29 — the Goal Aligner is a role, and so is the Lead Coordinator
+
+- **The change.** `roles.md` has two new entries, and PDR-144 names them. The Goal Aligner keeps the goals
+  that the owner has signed, checks at set times whether the work serves them, and sends the Lead one
+  report where it does not. The Lead Coordinator was a variant of the Coordinator and now has an entry of
+  its own, which says that it acts on every such report. The intake role is marked as deprecated.
+- **Why.** The owner asked for both, after a day on which the work left the priorities that they had set that
+  morning, and they were the one to notice. Whoever steers the work is badly placed to see that it drifts.
+- **What a receiving repo does.** It gives the signed goals a file that only its owner changes, starts one
+  Goal Aligner as a session, and adds the duty to act on its reports to its Lead's definition.
+
 ## [open-curriculum-ecosystem] 2026-12-29 — what really needs the owner reaches them while they are away
 
 - **The change.** `roles.md` no longer keeps a decision that only the owner can make on the lane's record
   until their first message. What really needs them now goes on a card while they are away, as the page of
-  `start-right` on putting a question says. The rest waits on the list.
+  `start-right` on putting a question says. (The list that the rest waited on went the day after:
+  the entry "nobody keeps a list of what waits for the owner".)
 - **Why.** The owner asked for it: if they are really needed, and the question has been through the decision
   lenses, they want it as a question that reaches their phone.
 - **What a receiving repo does.** It checks that its question tool reaches an owner who is away. If it does

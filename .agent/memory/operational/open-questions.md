@@ -4,7 +4,8 @@ fitness_line_limit: 240
 fitness_char_limit: 14000
 fitness_line_length: 100
 drain_strategy: >-
-  Surface strategic open questions to the owner during graduate. Answer,
+  Go through every open question during graduate. What only the owner can decide goes to
+  them on a card at once, one decision each, never as a list or a batch. Answer,
   withdraw, or leave open. A resolved question is removed — its answer lives in the
   permanent home it produced (PDR/ADR/plan/decision), which is the record. Do not
   keep a resolved-question ledger. During a DEDICATED consolidation this register is
@@ -30,8 +31,9 @@ kind that name a fork in future direction, have no decisive answer yet (the
 [decision lenses](../../directives/principles.md#decision-lenses--order-of-resolution)
 do not resolve them), and are not blocking a current cycle. Each names the
 question, why it shapes future work, why it is not cheaply answerable now, its
-owning artefact, and a status with a resolution trigger. They are surfaced to the
-owner at each consolidation and either answered (then removed), withdrawn,
+owning artefact, and a status with a resolution trigger. Each consolidation goes
+through them; what only the owner can decide goes to them on a card at once, one decision each,
+and never as a list. Each is either answered (then removed), withdrawn,
 re-homed into their owning artefact, or kept open by a **live** user grant given
 in that pass — a grant note recorded by a prior session is a claim to re-verify,
 never standing authority.

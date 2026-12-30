@@ -4625,7 +4625,8 @@ assumptions-expert.md` declares Read, Grep, Glob, Bash, WebFetch and WebSearch).
 - **Candidate cure**: open the draft before the build, or remove the worktree on build failure and
   report it; the resume path opens the pull request when none exists.
 - **Target surface**: agent-tools spawn (a code lane).
-- **Status**: open.
+- **Status**: closed 2026-12-29: `agent spawn` no longer opens a draft pull request, so the
+  step that this was a fault of is gone.
 - **Owner direction status**: unsolicited
 
 ### F-288 — `baseBranchOf` strips the first path segment of a base branch name, right for `origin/<branch>` and wrong for a base with no remote prefix (2026-10-02)
@@ -4637,7 +4638,8 @@ assumptions-expert.md` declares Read, Grep, Glob, Bash, WebFetch and WebSearch).
 - **Expected**: a base given without a remote is used as given.
 - **Candidate cure**: strip the segment only when it names a configured remote.
 - **Target surface**: agent-tools spawn (a code lane).
-- **Status**: open.
+- **Status**: closed 2026-12-29: `agent spawn` no longer opens a draft pull request, so the
+  step that this was a fault of is gone.
 - **Owner direction status**: unsolicited
 
 ### F-289 — the 250-line `max-lines` error leaves a file at 249 lines one line of headroom, and nothing reports near-cap files (2026-10-02)

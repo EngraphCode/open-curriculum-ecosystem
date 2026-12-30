@@ -1,5 +1,6 @@
 /** Proves, from source and over a tree in memory, what is in the graph that the rules are run over. */
 
+import { namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
 import { unwrap, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
@@ -63,6 +64,26 @@ async function graphOf(
     [subject, predicate, object].map(({ value }) => value).join(' '),
   );
 }
+
+describe('the entries of a plan', () => {
+  it('are in the graph beside what the plan says, by the file that they stand in', async () => {
+    const entry = namedNode(`${PLAN_BASE}i1`);
+    const setAside = [quad(entry, namedNode(RDF_TYPE), namedNode(`${PLAN}Entry`))];
+    const plans = plansOf().map((plan) =>
+      plan.path === 'work/work-plan.md' ? { ...plan, setAside } : plan,
+    );
+    const ontology = unwrap(readOntology(ontologyFiles));
+    const { stated, origins } = unwrap(
+      await buildGraph({ ...SAMPLES, plans }, ontology, NO_PLACES),
+    );
+
+    expect(stated).toStrictEqual(expect.arrayContaining(setAside));
+    expect(origins.get(entry.value)).toStrictEqual({
+      repository: 'alpha',
+      path: 'work/work-plan.md',
+    });
+  });
+});
 
 describe('the ontology', () => {
   it('is refused where its context has two words for one address', () => {

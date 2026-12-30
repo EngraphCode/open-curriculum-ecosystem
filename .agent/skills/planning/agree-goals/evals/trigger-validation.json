@@ -1,0 +1,38 @@
+[
+  {
+    "query": "Look through the plans I have said yes to and boil them down to three or four sentences that we can hold all the work against.",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to change the second goal: it should say teachers, and not schools. Show me both versions first.",
+    "should_trigger": true
+  },
+  {
+    "query": "I edited the goals file myself this morning. What do you still have to do about it?",
+    "should_trigger": true
+  },
+  {
+    "query": "The goals have my name under them, but not yours. Sort that out.",
+    "should_trigger": true
+  },
+  {
+    "query": "Goal 1 says that we never take money. I only meant from members: a grant is fine.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a plan for the new search page, with its steps and how we will know that it is done.",
+    "should_trigger": false
+  },
+  {
+    "query": "Is what everybody did today in line with what I asked for?",
+    "should_trigger": false
+  },
+  {
+    "query": "Raise a ticket for the slow page and link it to the milestone.",
+    "should_trigger": false
+  },
+  {
+    "query": "Who will use this service, and what will they be able to do with it?",
+    "should_trigger": false
+  }
+]

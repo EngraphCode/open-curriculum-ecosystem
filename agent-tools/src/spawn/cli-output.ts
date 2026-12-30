@@ -6,16 +6,15 @@ import { type SpawnedWorktree } from './create.js';
  * @remarks
  * A resume re-runs build against an existing worktree, so it does not assert a
  * fresh creation from `base` (the branch was cut from its original base earlier,
- * not from the requested `base` on this invocation) and does not re-open a PR —
- * so the resume header omits the `(from <base>)` clause and the PR line.
+ * not from the requested `base` on this invocation) — so the resume header omits
+ * the `(from <base>)` clause.
  */
-export function formatSpawnResult(result: SpawnedWorktree, prUrl: string | undefined): string {
+export function formatSpawnResult(result: SpawnedWorktree): string {
   const header = result.resumed
     ? [`Resumed existing worktree ${result.worktreePath}`, `  branch:   ${result.branch}`]
     : [
         `Created worktree ${result.worktreePath}`,
         `  branch:   ${result.branch} (from ${result.base})`,
       ];
-  const prLine = prUrl === undefined ? [] : [`  draft PR: ${prUrl}`];
-  return [...header, ...prLine, ''].join('\n');
+  return [...header, ''].join('\n');
 }

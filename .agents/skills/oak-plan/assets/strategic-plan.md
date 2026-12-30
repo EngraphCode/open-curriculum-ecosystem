@@ -26,6 +26,16 @@ themes:
 # `done`: Ended with every criterion met.
 # `stopped`: Ended before every criterion was met.
 state:
+# Where the work under this plan is paused: since when, and by which record. It stands beside the `state` and is none: the `state` stays as it is, and every limit counts the plan as before. It is not said of an initiative, which is `inactive` where it is not pursued, nor in place of `yielded`, which a delivery plan is while upkeep has its live place. Where the plan is not paused, leave the field out. Take it out when the work goes on, and when the plan ends.
+# A plan has one `paused` at most: the pause that holds now. Keep that one, and take the others out.
+paused:
+  id: new
+  # The day from which the work is paused, as the record that paused it gives it.
+  # `paused` has two parts, each once: `on`, the day from which the work is paused, as the record gives it, with no time and no zone, such as 2001-02-03, and `path`, the record that paused it, as the repository, `/` and the path from there. Read both from that record. Where no record pauses the plan, take `paused` out.
+  on:
+  # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
+  # `paused` has two parts, each once: `on`, the day from which the work is paused, as the record gives it, with no time and no zone, such as 2001-02-03, and `path`, the record that paused it, as the repository, `/` and the path from there. Read both from that record. Where no record pauses the plan, take `paused` out.
+  path:
 # Why the plan was dropped.
 # A plan with `state: stopped` or `state: retired` has exactly one `why_dropped`, and any other plan has none.
 # Such as `The service that it was for has closed.`.
@@ -98,7 +108,7 @@ agreed:
   # The time of the agreement, read from the record of the human engineer's words.
   # `agreed` has one `at`, a time with its zone, such as 2001-02-03T04:05:06Z.
   at:
-  # The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+  # The version of what was agreed to: the plan as it stood, without its `state`, its `requests` and, where it is paused, its `paused`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
   # `agreed` has one `version`: that of what was agreed to.
   version:
 # Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.

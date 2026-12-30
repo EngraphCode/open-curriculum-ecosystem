@@ -106,7 +106,7 @@ were paused because their work is on Oak's surfaces.
 | [`estate-coordination`](threads/paused/estate-coordination.next-session.md) | The Director lane's journal, board and seat chain |
 | [`open-surface-zero`](threads/paused/open-surface-zero.next-session.md) | Disposing of the owner's open pull requests, oldest first (Oak's repository) |
 | [`design-system-integration`](threads/paused/design-system-integration.next-session.md) | The design system as an integrated system (ADR-213) |
-| [`agentic-engineering-enhancements`](threads/paused/agentic-engineering-enhancements.next-session.md) | Practice continuity and curation, many lanes; its record holds four design shapes for a session with the owner |
+| [`agentic-engineering-enhancements`](threads/paused/agentic-engineering-enhancements.next-session.md) | Practice continuity and curation, many lanes; its record holds four design shapes, and whether to adopt them is decided when that work opens |
 | [`oak-slack-assistants`](threads/paused/oak-slack-assistants.next-session.md) | Slack assistants over Oak's MCP servers; the plan is decision-complete |
 | [`codex-dialogues`](threads/paused/codex-dialogues.next-session.md) | Codex as an invocable second opinion |
 | [`agentic-mechanisms-discovery`](threads/paused/agentic-mechanisms-discovery.next-session.md) | Web-based agent discovery of Oak data and tools |
@@ -162,9 +162,10 @@ the skill `plan`. Each plan was written months ago: read it against the code fir
 - Architecture: [source-integration workspaces](../../plans-backlog-2026-07/architecture-and-infrastructure/current/oak-source-integration-workspaces.plan.md).
 - The Practice: [the fitness system](../../plans-backlog-2026-07/agentic-engineering-enhancements/current/fitness-system-closure-and-role-routing.findings.md),
   [the discovery hub](../../plans-backlog-2026-07/discovery/current/agent-readiness-discovery-hub.plan.md).
-- For the owner to decide: the reports on
+- Two reports that propose work, on
   [architectural fitness](../../reports/architectural-fitness-functions-concept-exploration-2026-07-15.md) and
   [mutation testing](../../reports/mutation-testing-incremental-rollout-concept-exploration-2026-07-15.md).
+  Whoever would take one up asks the owner about that one, on a card.
 
 What this page held until 2026-12-22, whole, is in `archive/repo-continuity-2026-12-22.md`. Beside the
 finished efforts it keeps four things with no other home, unchecked since they were written: the

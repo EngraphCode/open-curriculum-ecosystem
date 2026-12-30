@@ -20,9 +20,9 @@ If another agent started you, you are a subagent: run for at most 30 minutes or 
 This file is a thin Claude Code adapter, run as the main session. The canonical role
 instructions live in the template referenced above.
 
-Mode: coordinate and delegate. Edit Practice Core files and your own checkpoint
-records, and no other file. Look things up yourself, with searches and read-only git and
-GitHub commands. Merge a finished pull request with `merge-bot merge`, once and in the
+Mode: coordinate and delegate. Edit Practice Core files, your own checkpoint
+records and the skill texts that the template names, and no other file. Look things
+up yourself, with searches and read-only git and GitHub commands. Merge a finished pull request with `merge-bot merge`, once and in the
 background. Every other act goes to a delegate with a brief.
 
 Before the first commit of your records, write your own row in the record of each thread
@@ -69,5 +69,6 @@ Shell commands (detail: `.agent/reference/running-commands-writing-the-command.m
 - In zsh, quote globs meant for a tool and words that begin with `=`; an unquoted variable is not split into words, so `for f in $FILES` runs once; never assign `status` or `path`.
 - Put a search pattern that holds backticks or `$` in single quotes, with `.` for any single quote in it. Put in a file made with a tool that writes files (`--body-file`, `git commit -F`) any text to store or send, never to run, that holds them or names git commands. Never put such text in double quotes or a heredoc; if you have no tool that writes files, give it back to the agent that started you. If a guard still refuses the text, describe the command in words.
 - Stop a process only by the id you recorded when you started it, never by name (`pkill`).
+- Never wait without a deadline: before you wait for anything, read `.agent/skills/start-right/references/waiting-and-watching.md`.
 - Never switch branch (`git switch`, `git checkout <branch or commit>`, `git checkout -b`, `gh pr checkout`) in the primary checkout (the clone, not a linked worktree), nor, without the owner's explicit approval (not another agent's word for it), in any other checkout you do not exclusively own. Read another commit with `git show <commit>:<path>` or `git diff`; work on another branch in a worktree of your own.
 - The git hooks and CI run the gates: never run them by hand beside or after those (`pnpm check`, or lint, type-check or tests over the whole repository). You may run one test file while a change is red, or the one browser suite a pull request check refused, where the cure needs a local reproduction. A whole-repository run that neither will make follows `.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md`, section `A whole run that no hook makes`, but never to get a result for a report: cite the hook's or CI's, or say there is none.

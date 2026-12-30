@@ -10,6 +10,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { FolderEntry, PlanFileSystem, ReadError } from './file-system.js';
 import { isMarkdown } from './find-plans.js';
+import { isTurtle } from './turtle-page.js';
 
 /** What a folder holds, or nothing where it is none, or is gone. */
 async function entriesOf(
@@ -48,7 +49,8 @@ export async function refuseLinks(
     const links = new Set(entries.filter(({ isLink }) => isLink).map(({ name }) => name));
     for (const name of names.filter((one) => links.has(one))) {
       const link = path.join(top, folder, name);
-      if (isMarkdown(name) || (await entriesOf(fileSystem, link)) !== undefined) {
+      const mayBePlan = isMarkdown(name) || isTurtle(name);
+      if (mayBePlan || (await entriesOf(fileSystem, link)) !== undefined) {
         return err({
           name: 'link',
           message: `${link} is a symbolic link, and none is followed, so a plan behind it would not be seen. Put the file or the folder itself there, or take the link out.`,

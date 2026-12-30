@@ -15,6 +15,11 @@ import { showsWords, type PlanOrigin } from '@oaknational/graph-ingest/front-mat
 
 import { PLAN, RDF_TYPE } from './vocabulary.js';
 
+/** The property by which a plan has a gain. */
+export const HAS_GAIN = `${PLAN}hasGain`;
+/** The property of the block of text on who gains. */
+export const WHO_GAINS = `${PLAN}whoGains`;
+
 type PartName = 'when' | 'value' | 'happened' | 'notYet';
 
 /** Each part of an entry by its label, with its place in the order. The last place has one of two. */
@@ -24,6 +29,11 @@ const PARTS: ReadonlyMap<string, { readonly name: PartName; readonly place: numb
   ['Happened', { name: 'happened', place: 3 }],
   ['Not yet', { name: 'notYet', place: 3 }],
 ]);
+
+/** The property of each part with its label, in the order in which a page has them. */
+export const PART_LABELS: readonly (readonly [PartName, string])[] = [...PARTS].map(
+  ([label, { name }]) => [name, label],
+);
 
 /** A bold line that opens an entry, with nothing after it. One that ends in a colon is a label, and names nobody. */
 const WHO = /^- \*\*((?:(?!\*\*).)*)(?<!:)\*\*$/u;
@@ -45,7 +55,7 @@ interface OpenGain {
 }
 
 /** One entry, with each part as often as it stands there. */
-interface Gain {
+export interface Gain {
   readonly who: string;
   readonly parts: readonly { readonly name: PartName; readonly text: string }[];
 }
@@ -93,7 +103,7 @@ function takeStart(line: string, reading: Reading): void {
 }
 
 /** A text as it was typed, or empty where no reader sees a letter or a digit in it. */
-const shownOf = (typed: string): string => (showsWords(typed) ? typed.trim() : '');
+export const shownOf = (typed: string): string => (showsWords(typed) ? typed.trim() : '');
 
 /** Read the text under `## Who gains`. */
 export function readGains(section: string): ReadGains {
@@ -118,15 +128,21 @@ export function readGains(section: string): ReadGains {
 
 const property = (name: string): NamedNode => namedNode(PLAN + name);
 
-/** Say what one plan has under `## Who gains`. The address of an entry tells its plan and its place there. */
-function factsOf({ subject, object }: Quad): readonly Quad[] {
+/**
+ * Say what one plan has under `## Who gains`. An entry that its file holds as a gain has the address that
+ * it has there. The address of any other is made here, and tells its plan and its place.
+ */
+function factsOf({ subject, object }: Quad, inFiles: readonly Quad[]): readonly Quad[] {
   const { gains, notRead } = readGains(object.value);
+  const given = inFiles.filter((one) => one.subject.value === subject.value);
   return [
     ...notRead.map((line) => quad(subject, property('gainNotRead'), literal(line))),
     ...gains.flatMap(({ who, parts }, index) => {
-      const gain = namedNode(`${subject.value}/gain/${String(index + 1)}`);
+      const gain = namedNode(
+        given[index]?.object.value ?? `${subject.value}/gain/${String(index + 1)}`,
+      );
       return [
-        quad(subject, property('hasGain'), gain),
+        quad(subject, namedNode(HAS_GAIN), gain),
         quad(gain, namedNode(RDF_TYPE), property('Gain')),
         quad(gain, property('who'), literal(who)),
         ...parts.map(({ name, text }) => quad(gain, property(name), literal(text))),
@@ -135,9 +151,15 @@ function factsOf({ subject, object }: Quad): readonly Quad[] {
   ];
 }
 
-/** Say of each plan with a text under `## Who gains` who gains, when and what, and each line there that says none of it. */
-export function gainFacts(quads: readonly Quad[]): readonly Quad[] {
-  return quads.filter(({ predicate }) => predicate.value === `${PLAN}whoGains`).flatMap(factsOf);
+/**
+ * Say of each plan with a text under `## Who gains` who gains, when and what, and each line there that says none of it.
+ *
+ * @param inFiles - the statements by which plans have the gains of their files, those of one plan in their order
+ */
+export function gainFacts(quads: readonly Quad[], inFiles: readonly Quad[] = []): readonly Quad[] {
+  return quads
+    .filter(({ predicate }) => predicate.value === WHO_GAINS)
+    .flatMap((one) => factsOf(one, inFiles));
 }
 
 /** The file of each entry, which is that of its plan, so that a fault in one is told with its file. */
@@ -148,7 +170,7 @@ export function gainOrigins(
   return new Map(
     facts.flatMap(({ subject, predicate, object }) => {
       const origin = origins.get(subject.value);
-      return predicate.value === `${PLAN}hasGain` && origin !== undefined
+      return predicate.value === HAS_GAIN && origin !== undefined
         ? [[object.value, origin] as const]
         : [];
     }),

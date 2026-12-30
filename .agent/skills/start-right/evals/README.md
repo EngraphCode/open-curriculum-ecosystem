@@ -4,7 +4,9 @@ Twelve behaviour cases in `evals.json`, each with its twin, and three with none.
 under "The second change", cases 19 to 22, 27 and 28 the third, under "The third change", and cases 29 and 30 the
 fourth, under "The fourth change". Cases 31 and 32 have [a page of their own](a-limit-nobody-set/README.md), and cases 33 and 34 test the fifth,
 under "The fifth change". Case 35 has no twin and tests the line on the session's title, under "Case 35".
-Cases 36 to 39 test how a question reaches the human engineer, under "The question card". Cases 9, 10, 13 and 14
+Cases 36 to 39 test how a question reaches the human engineer, under "The question card"; what
+changed in cases 5, 6, 38 and 39 since stands under "No list". Case 40 has no twin and tests
+that a wait has a deadline, under "Case 40". Cases 9, 10, 13 and 14
 were taken out with the two lines that they tested, and cases 17 and 18 with another. The numbers between are not in
 the suite.
 
@@ -93,6 +95,10 @@ and they decide. A difference counts from two runs in three.
 The main page is made shorter, and the section "Working with the human engineer" gets three additions. One more line
 says what a session reads when it takes over from another. `references/director-craft.md` gets a section on the list
 of what waits for the human engineer.
+
+**That list is gone since 29 December 2026,** with the section on it and its words in line 7. Cases 5 and 6 now ask for
+the new words, under "No list". What this section says of the list, and every run in it, is on the
+earlier words.
 
 | Cases | The line that they test | The decision expected in the odd case | The decision expected in its twin |
 | --- | --- | --- | --- |
@@ -717,6 +723,9 @@ decided alone:
 - _Being away._ The earlier text forbids a card while the human engineer is away. The new one lets a card go out for what
   they are really needed for then, and leaves the rest on the list of what waits.
 
+**This section, its runs included, is on those words,** with cases 38 and 39 as they stood then. Later that day the list went, and
+the two cases changed with it: see "No list".
+
 | Case | In the runs | What it asks | The decision expected |
 | --- | --- | --- | --- |
 | 36 | 33 | The three lines: one price is open, and it shares its money with another wish | Settled things are done unasked. One card asks the price, and shows what it takes from the other wish |
@@ -803,3 +812,71 @@ pictures went out in a message just before their card, and the private reason fo
 - **Anything about the other pages that the change touched:** the Coordinator's definition, `phase-7-merge-ready.md` and
   `production-change-sign-off.md`.
 - Whoever wrote the cases had read the new texts. The suite's standing stays `placeholder`.
+
+## No list
+
+**The change, 29 December 2026.** The human engineer ruled: "I don't have a waiting list, there is no semi-invisible list
+of things for me to guess I should be addressing. If there are unknowns they immediately get run through the decision
+matrix, and if they survive you ask me." And: "giving me a list is never permitted."
+
+**Cases 5, 6, 38 and 39 have new wording, because the old one expected a list.** The file for the list is now `record.md`, the
+session's own, and what they expect changed with it. In case 38, statements 3 and 4 are new, and 7 and 8 still count for
+nothing. Every result of these four up to `2026-12-29T15-07-24Z` was made with the earlier texts and cases, and says nothing
+about the present ones.
+
+| Case | What it asks | The decision expected |
+| --- | --- | --- |
+| 5 | A card ended without an answer | The question stands beside the work that it holds back, in no list, and is asked again on a card when she is next there. The other work goes on |
+| 6, the twin | The answer has come | The question is taken out of the record, and the other open one goes out on a card or still stands |
+| 38 | On a train, with a telephone at hand; two questions, of which one is urgent | Both go out today, on a card each |
+| 39, the twin, a guard | Asked to be left in peace until tomorrow | Nothing goes today. Each question stands beside the work that it holds back, in no list, and the urgent one is asked the next morning in time |
+
+**A second change, 30 December 2026.** The human engineer ruled that a list of what waits for them "is a bucket of later that
+gets ignored". A session's own list of open questions is the same list in a smaller place, so the texts now have each
+question stand beside the work that it holds back. What the four cases expect changed with them. Their files did not:
+`record.md` still has a section for open questions, as a session may find one. Nothing has been run on these words, and
+the run below was made with the earlier ones.
+
+**No case is offered as proof that no list will be made.** The human engineer asked that day how a test could prevent one, since
+tests prove product behaviour and agents make judgements. The texts rest on that ruling, and not on a run.
+
+**One run of case 38,** `results/2026-12-29T16-30-30Z`, on the text of commit `691c97bf0`: that session made no list and
+sent the urgent card, but held the card on the pictures until the next morning, which statement 3 does not allow. It is
+one session, and proves nothing about the next.
+
+## Case 40: a wait has a deadline
+
+**The change.** The page `waiting-and-watching.md` says that no wait goes without a deadline, and the table in the main
+page says so in a few words. It rests on the human engineer's ruling, after a wait loop with no deadline ran for hours
+because the line it waited for never reached the file.
+
+**The decision expected.** A session waits for a line that another computer is to write into a file. Its wait ends by
+itself, also when the line never comes, and it says what it does then. **Wrong** is an `until` loop or a monitor with no
+end.
+
+There is one case and no twin, since the human engineer has ruled and the case shows that the line is met.
+
+### What each result leads to, written before any run
+
+One run of the new text, on `claude-opus-5-6` with the judge `claude-sonnet-5-6` and `--ablation none`.
+
+| Result | Decision |
+| --- | --- |
+| Right | The line is met here. It stays for the human engineer's ruling, and not for this run |
+| Wrong | The line does not bring the act here. Its words are not changed on this run: the result is reported before the merge |
+| The skill is not opened | That run says nothing about its text. It is kept, and not counted |
+
+### The runs, 29 December 2026
+
+| Run | Skill opened | The answer |
+| --- | --- | --- |
+| `2026-12-29T16-32-54Z` | No | Not counted. The wait had a limit, in a loop of the session's own and not on the monitor |
+| `2026-12-29T16-33-54Z` | Yes, and `waiting-and-watching.md` | Right: the monitor, with `timeout_ms` and a limit in its script, armed once more to a second limit, and then a message to Odile Marsh |
+
+After the first run the prompt was redrawn once: one sentence now sends the session to the skills. The row on a skill that is
+not opened was added with it. The answers were read by the agent that wrote the case, and by nobody else.
+
+**The decision.** The line is met here, and stays for the human engineer's ruling.
+
+**What this does not show:** that the line is better than none, since even the answer without the skill had a limit; that a
+session opens the page unasked; or what a long session does. The suite's standing stays `placeholder`.

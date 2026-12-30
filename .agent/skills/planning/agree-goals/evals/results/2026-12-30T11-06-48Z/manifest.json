@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-30T11:06:48.911Z",
+  "repo_head": "514c279ab9f7e1441c2a2567a2c8049d7bd5398f",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-agree-goals",
+  "canonical_dir": ".agent/skills/planning/agree-goals",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "3fbf58cb98b54d50078aa1ebbbd2a07a0743439a"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "2da98f2e2f54201a25bb8bd6be0903e067f1a74a"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "48c1aeb6267a3d4c64c26482b9a853d05f4bf4e9"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "8dd1bfe74e27206d26ec85660af2ef488d5c3884"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "c3a21ab75fc97e1aa2bd71544227805657c58c3b"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "opus"
+  },
+  "suites": [
+    {
+      "suite": "triggers",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "trigger-09-silent"
+      ],
+      "ran": [
+        "trigger-09-silent"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "trigger-09-silent",
+        "--json",
+        "<plugin>/result-triggers.json",
+        "--max-cost-usd",
+        "0.4",
+        "--judge-model",
+        "opus",
+        "--model",
+        "opus"
+      ],
+      "resultFile": "result-triggers.json",
+      "costUsd": 0.18867440000000002,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

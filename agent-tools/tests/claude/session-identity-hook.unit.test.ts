@@ -6,45 +6,60 @@ import {
 } from '../../src/claude/session-identity-hook';
 import { deriveIdentity } from '../../src/core/agent-identity';
 
+/** No agent file is there to read: none of these tests is about a role's page. */
+const noFiles = (): undefined => undefined;
+
 describe('planClaudeSessionIdentityHook', () => {
   it('returns an empty hook output and no env write when stdin is not JSON', () => {
     expect(
-      planClaudeSessionIdentityHook({
-        stdinText: 'not json',
-        environment: { CLAUDE_ENV_FILE: 'mem://env-file' },
-      }),
+      planClaudeSessionIdentityHook(
+        {
+          stdinText: 'not json',
+          environment: { CLAUDE_ENV_FILE: 'mem://env-file' },
+        },
+        noFiles,
+      ),
     ).toStrictEqual({ hookOutput: {} });
   });
 
   it('returns an empty hook output and no env write when session_id is missing', () => {
     expect(
-      planClaudeSessionIdentityHook({
-        stdinText: JSON.stringify({ source: 'startup', model: 'claude-opus-4-7' }),
-        environment: { CLAUDE_ENV_FILE: 'mem://env-file' },
-      }),
+      planClaudeSessionIdentityHook(
+        {
+          stdinText: JSON.stringify({ source: 'startup', model: 'claude-opus-4-7' }),
+          environment: { CLAUDE_ENV_FILE: 'mem://env-file' },
+        },
+        noFiles,
+      ),
     ).toStrictEqual({ hookOutput: {} });
   });
 
   it('returns an empty hook output and no env write when session_id is empty', () => {
     expect(
-      planClaudeSessionIdentityHook({
-        stdinText: JSON.stringify({ session_id: '   ' }),
-        environment: { CLAUDE_ENV_FILE: 'mem://env-file' },
-      }),
+      planClaudeSessionIdentityHook(
+        {
+          stdinText: JSON.stringify({ session_id: '   ' }),
+          environment: { CLAUDE_ENV_FILE: 'mem://env-file' },
+        },
+        noFiles,
+      ),
     ).toStrictEqual({ hookOutput: {} });
   });
 
   it('emits additionalContext naming the derived agent identity', () => {
     const sessionId = '22e83599-a627-4427-b23c-fe6ce046e859';
     const expectedDisplayName = deriveIdentity(sessionId).displayName;
-    const plan = planClaudeSessionIdentityHook({
-      stdinText: JSON.stringify({
-        session_id: sessionId,
-        source: 'startup',
-        model: 'claude-opus-4-7',
-      }),
-      environment: { CLAUDE_ENV_FILE: 'mem://env-file' },
-    });
+    const plan = planClaudeSessionIdentityHook(
+      {
+        stdinText: JSON.stringify({
+          session_id: sessionId,
+          source: 'startup',
+          model: 'claude-opus-4-7',
+        }),
+        environment: { CLAUDE_ENV_FILE: 'mem://env-file' },
+      },
+      noFiles,
+    );
 
     expect(plan.hookOutput).toStrictEqual({
       hookSpecificOutput: {
@@ -69,10 +84,13 @@ describe('planClaudeSessionIdentityHook', () => {
     // while the pinned name stayed. The name must always derive from the
     // live seed at the point of use.
     const sessionId = '22e83599-a627-4427-b23c-fe6ce046e859';
-    const plan = planClaudeSessionIdentityHook({
-      stdinText: JSON.stringify({ session_id: sessionId }),
-      environment: { CLAUDE_ENV_FILE: 'mem://claude-env-file-abc' },
-    });
+    const plan = planClaudeSessionIdentityHook(
+      {
+        stdinText: JSON.stringify({ session_id: sessionId }),
+        environment: { CLAUDE_ENV_FILE: 'mem://claude-env-file-abc' },
+      },
+      noFiles,
+    );
 
     expect(plan.envFileWrite).toStrictEqual({
       absolutePath: 'mem://claude-env-file-abc',
@@ -86,13 +104,16 @@ describe('planClaudeSessionIdentityHook', () => {
     const platformSeed = '01FV6rZz5BjSkApAUL6FAj72';
     const expectedDisplayName = deriveIdentity(platformSeed).displayName;
 
-    const plan = planClaudeSessionIdentityHook({
-      stdinText: JSON.stringify({ session_id: harnessSessionId }),
-      environment: {
-        CLAUDE_ENV_FILE: 'mem://env-file',
-        CLAUDE_CODE_REMOTE_SESSION_ID: `cse_${platformSeed}`,
+    const plan = planClaudeSessionIdentityHook(
+      {
+        stdinText: JSON.stringify({ session_id: harnessSessionId }),
+        environment: {
+          CLAUDE_ENV_FILE: 'mem://env-file',
+          CLAUDE_CODE_REMOTE_SESSION_ID: `cse_${platformSeed}`,
+        },
       },
-    });
+      noFiles,
+    );
 
     const additionalContext = plan.hookOutput.hookSpecificOutput?.additionalContext ?? '';
     expect(additionalContext).toContain(`Session identity (PDR-027): ${expectedDisplayName}`);
@@ -103,13 +124,16 @@ describe('planClaudeSessionIdentityHook', () => {
 
   it('derives from the platform session id alone when stdin carries no session_id', () => {
     const platformSeed = '01FV6rZz5BjSkApAUL6FAj72';
-    const plan = planClaudeSessionIdentityHook({
-      stdinText: JSON.stringify({ source: 'startup' }),
-      environment: {
-        CLAUDE_ENV_FILE: 'mem://env-file',
-        CLAUDE_CODE_REMOTE_SESSION_ID: `cse_${platformSeed}`,
+    const plan = planClaudeSessionIdentityHook(
+      {
+        stdinText: JSON.stringify({ source: 'startup' }),
+        environment: {
+          CLAUDE_ENV_FILE: 'mem://env-file',
+          CLAUDE_CODE_REMOTE_SESSION_ID: `cse_${platformSeed}`,
+        },
       },
-    });
+      noFiles,
+    );
 
     expect(plan.envFileWrite?.appendLine).toBe(
       `export PRACTICE_AGENT_SESSION_ID_CLAUDE='${platformSeed}'\n`,
@@ -118,13 +142,16 @@ describe('planClaudeSessionIdentityHook', () => {
 
   it('falls back to the harness session id when the platform session id is blank', () => {
     const harnessSessionId = '22e83599-a627-4427-b23c-fe6ce046e859';
-    const plan = planClaudeSessionIdentityHook({
-      stdinText: JSON.stringify({ session_id: harnessSessionId }),
-      environment: {
-        CLAUDE_ENV_FILE: 'mem://env-file',
-        CLAUDE_CODE_REMOTE_SESSION_ID: '   ',
+    const plan = planClaudeSessionIdentityHook(
+      {
+        stdinText: JSON.stringify({ session_id: harnessSessionId }),
+        environment: {
+          CLAUDE_ENV_FILE: 'mem://env-file',
+          CLAUDE_CODE_REMOTE_SESSION_ID: '   ',
+        },
       },
-    });
+      noFiles,
+    );
 
     expect(plan.envFileWrite?.appendLine).toBe(
       `export PRACTICE_AGENT_SESSION_ID_CLAUDE='${harnessSessionId}'\n`,
@@ -136,10 +163,13 @@ describe('planClaudeSessionIdentityHook', () => {
     // 'it's-a-session-seed' (a syntactically broken export line), and every
     // later Bash call in the session would fail to source the env file.
     const sessionId = "it's-a-session-seed";
-    const plan = planClaudeSessionIdentityHook({
-      stdinText: JSON.stringify({ session_id: sessionId }),
-      environment: { CLAUDE_ENV_FILE: 'mem://claude-env-file-quote' },
-    });
+    const plan = planClaudeSessionIdentityHook(
+      {
+        stdinText: JSON.stringify({ session_id: sessionId }),
+        environment: { CLAUDE_ENV_FILE: 'mem://claude-env-file-quote' },
+      },
+      noFiles,
+    );
 
     const shellQuotedSessionId = String.raw`'it'\''s-a-session-seed'`;
     expect(plan.envFileWrite).toStrictEqual({
@@ -149,10 +179,13 @@ describe('planClaudeSessionIdentityHook', () => {
   });
 
   it('omits the env-file write when CLAUDE_ENV_FILE is missing', () => {
-    const plan = planClaudeSessionIdentityHook({
-      stdinText: JSON.stringify({ session_id: 'session-id-without-env-file' }),
-      environment: {},
-    });
+    const plan = planClaudeSessionIdentityHook(
+      {
+        stdinText: JSON.stringify({ session_id: 'session-id-without-env-file' }),
+        environment: {},
+      },
+      noFiles,
+    );
 
     expect(plan.envFileWrite).toBeUndefined();
     expect(plan.hookOutput.hookSpecificOutput?.additionalContext).toContain(
@@ -161,10 +194,13 @@ describe('planClaudeSessionIdentityHook', () => {
   });
 
   it('omits the env-file write when CLAUDE_ENV_FILE is whitespace', () => {
-    const plan = planClaudeSessionIdentityHook({
-      stdinText: JSON.stringify({ session_id: 'session-id-with-blank-env-file' }),
-      environment: { CLAUDE_ENV_FILE: '   ' },
-    });
+    const plan = planClaudeSessionIdentityHook(
+      {
+        stdinText: JSON.stringify({ session_id: 'session-id-with-blank-env-file' }),
+        environment: { CLAUDE_ENV_FILE: '   ' },
+      },
+      noFiles,
+    );
 
     expect(plan.envFileWrite).toBeUndefined();
   });
@@ -182,6 +218,12 @@ describe('claudeSessionIdentityHookEnvironmentFromProcessEnv', () => {
     ).toStrictEqual({ CLAUDE_CODE_REMOTE_SESSION_ID: 'cse_01FV6rZz5BjSkApAUL6FAj72' });
   });
 
+  it('forwards CLAUDE_PROJECT_DIR, from which the pages are named after a compaction', () => {
+    expect(
+      claudeSessionIdentityHookEnvironmentFromProcessEnv({ CLAUDE_PROJECT_DIR: '/project' }),
+    ).toStrictEqual({ CLAUDE_PROJECT_DIR: '/project' });
+  });
+
   it('forwards both variables when present and neither when absent', () => {
     expect(
       claudeSessionIdentityHookEnvironmentFromProcessEnv({
@@ -196,13 +238,16 @@ describe('claudeSessionIdentityHookEnvironmentFromProcessEnv', () => {
 describe('operator override rendering', () => {
   it('renders the explicit operator override while writing only the seed', () => {
     const sessionId = '22e83599-a627-4427-b23c-fe6ce046e859';
-    const plan = planClaudeSessionIdentityHook({
-      stdinText: JSON.stringify({ session_id: sessionId }),
-      environment: {
-        CLAUDE_ENV_FILE: 'mem://env-file',
-        PRACTICE_AGENT_IDENTITY_OVERRIDE: 'Named By Owner',
+    const plan = planClaudeSessionIdentityHook(
+      {
+        stdinText: JSON.stringify({ session_id: sessionId }),
+        environment: {
+          CLAUDE_ENV_FILE: 'mem://env-file',
+          PRACTICE_AGENT_IDENTITY_OVERRIDE: 'Named By Owner',
+        },
       },
-    });
+      noFiles,
+    );
 
     const additionalContext = plan.hookOutput.hookSpecificOutput?.additionalContext ?? '';
     expect(additionalContext).toContain('Session identity (PDR-027): Named By Owner');
@@ -214,10 +259,13 @@ describe('operator override rendering', () => {
   it('reads the override from the process environment, and never the retired name', () => {
     const stdinText = JSON.stringify({ session_id: '22e83599-a627-4427-b23c-fe6ce046e859' });
     const contextFor = (processEnv: NodeJS.ProcessEnv): string =>
-      planClaudeSessionIdentityHook({
-        stdinText,
-        environment: claudeSessionIdentityHookEnvironmentFromProcessEnv(processEnv),
-      }).hookOutput.hookSpecificOutput?.additionalContext ?? '';
+      planClaudeSessionIdentityHook(
+        {
+          stdinText,
+          environment: claudeSessionIdentityHookEnvironmentFromProcessEnv(processEnv),
+        },
+        noFiles,
+      ).hookOutput.hookSpecificOutput?.additionalContext ?? '';
 
     expect(contextFor({ PRACTICE_AGENT_IDENTITY_OVERRIDE: 'Named By Owner' })).toContain(
       'Session identity (PDR-027): Named By Owner',
@@ -230,14 +278,17 @@ describe('operator override rendering', () => {
 
 describe('explicit Practice seed precedence in the hook', () => {
   it('an explicit PRACTICE_AGENT_SESSION_ID_CLAUDE outranks the ambient platform id', () => {
-    const plan = planClaudeSessionIdentityHook({
-      stdinText: JSON.stringify({ session_id: 'harness-uuid' }),
-      environment: {
-        CLAUDE_ENV_FILE: 'mem://env-file',
-        PRACTICE_AGENT_SESSION_ID_CLAUDE: 'explicit-operator-seed',
-        CLAUDE_CODE_REMOTE_SESSION_ID: 'cse_01FV6rZz5BjSkApAUL6FAj72',
+    const plan = planClaudeSessionIdentityHook(
+      {
+        stdinText: JSON.stringify({ session_id: 'harness-uuid' }),
+        environment: {
+          CLAUDE_ENV_FILE: 'mem://env-file',
+          PRACTICE_AGENT_SESSION_ID_CLAUDE: 'explicit-operator-seed',
+          CLAUDE_CODE_REMOTE_SESSION_ID: 'cse_01FV6rZz5BjSkApAUL6FAj72',
+        },
       },
-    });
+      noFiles,
+    );
 
     expect(plan.envFileWrite?.appendLine).toBe(
       "export PRACTICE_AGENT_SESSION_ID_CLAUDE='explicit-operator-seed'\n",

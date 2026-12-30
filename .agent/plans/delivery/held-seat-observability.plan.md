@@ -14,7 +14,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-12-26
+last_updated: 2026-12-30
 ---
 
 # The statusline shows whether the human engineer is here, and which sessions need them
@@ -35,8 +35,10 @@ On question cards, on 2026-12-24:
   _Resting_: nothing is running and nothing is asked of them. _Stuck_: its job
   is not finished and nothing will move it on.
 - **What the statusline marks:** which sessions need them, a finished job, and
-  which session is the Lead. The five team icons go; the feather and the bell
-  stay. A stuck session gets no mark, because nobody can detect it reliably.
+  which session is the Lead. The five team icons go; the feather stays. A stuck
+  session gets no mark, because nobody can detect it reliably. The bell was to
+  stay too, until they answered a card of 2026-12-30 on taking it out: "Yes,
+  take it out (Recommended)".
 - **A short sound** for question cards and permission prompts.
 - **Whether they are at the computer:** "Yes, measure it". One answer is kept
   for the whole computer. When they are here they hear the sound; when they are
@@ -293,9 +295,8 @@ Step 1b:
 Step 1c:
 
 8. **The icon follows the command, and the five icons are gone.** `repo-safe`:
-   render tests for here, away and no answer, in which the feather and the bell
-   still render. `owner-held`: the human engineer reads the icons in their
-   terminal.
+   render tests for here, away and no answer, in which the feather still
+   renders. `owner-held`: the human engineer reads the icons in their terminal.
 
 ## Todos
 
@@ -313,15 +314,15 @@ seconds of a prompt's refusal and of a card's dismissal. Typing into a session
 through `tmux` or `expect` did not count as the use of a key.
 
 **Fit with work under way in the same code.** Changes to the statusline's code
-land in this order: the mend of the index lock, the logos, step 1a, step 1c. The
-bell may land any time after step 1a, and does not wait for 1c. Step 1b does not
-touch that code.
+land in this order: the mend of the index lock, the logos, step 1a, step 1c.
+Taking the bell out is work of its own, outside this plan. Step 1b does not touch
+that code.
 Deriving the name without its own program, and letting the logo give way in a
 narrow window, change `statusline-identity.ts` and `statusline-render.ts`; steps
 1a and 1c each take `main` after whichever of them has landed, and add modules
 of their own with one line in each of those two files. The "needs you" line is
 outside the logo's block, as the error token is, so it does not depend on the
-logo's width. The bell's reader and the launcher's messages are untouched.
+logo's width. The launcher's messages are untouched.
 
 ## Estimate
 

@@ -138,9 +138,12 @@ overrides:
   # Bounded below 6 pre-emptively (no 6.x published at 2026-08-11): an
   # open floor admits the next major the day it ships, so the bound is
   # structural rather than conditional on watching the registry.
-  # Remove when every dependent's declared floor reaches >=5.0.12.
+  # Remove when every dependent's declared floor reaches >=5.1.6.
   # Raised 2026-11-02 to 5.0.12 for two further advisories, same 5.x line.
-  brace-expansion: '>=5.0.12 <6'
+  # Raised 2026-12-30 to 5.1.6 with minimatch 11.0.30, which declares ^5.1.6
+  # (from 11.0.22 on): this override replaces that range, so the old floor
+  # kept 5.0.12 under it and nothing said so.
+  brace-expansion: '>=5.1.6 <6'
   csstype: '>=3.2.3'
   # Security floor, added 2026-12-24: GHSA-mc5p-3gj7-h877 (high), patched in
   # 1.53.1. The vulnerable copy came in through commitlint alone, which

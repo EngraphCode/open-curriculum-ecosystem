@@ -58,7 +58,7 @@ task count, says the work is seat-bound (2026-09-15: four seats ran at 3.8
 seat-hours per merge against 0.95 at two, and two lanes handed most of their
 items back). Concurrent fix lanes across the team are capped by the narrowest
 serial stage, the push slot, the review turnaround and the session budget
-(about three lanes; open fix pull requests at most four), never by host CPU;
+(two goals in progress, with one Coordinator each; open fix pull requests at most four), never by host CPU;
 each seat holds one lane at a time and finishes it before it starts the next,
 and when the same finding repeats across lanes the cure is the generator, not
 another lane (2026-09-26).
@@ -101,7 +101,7 @@ never force one into git. What must last from a handoff record is written into
 the tracked thread record.
 
 **The Coordinator and the other roles.** The Practice's roles — owner,
-Coordinator (with a Lead Coordinator where several run), planner,
+Goal Alignment Reporter, Lead Coordinator, Coordinator, planner,
 Implementer, runner, reviewer and intake — are defined once, in
 [`.agent/sub-agents/roles.md`](../../../../.agent/sub-agents/roles.md): what each
 is for, what it owns and does not do, who starts it, how work and

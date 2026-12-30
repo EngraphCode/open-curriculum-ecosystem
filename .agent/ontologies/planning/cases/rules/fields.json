@@ -2132,6 +2132,16 @@
       "twins": [
         [
           {
+            "ontology": "planning.ttl",
+            "from": "plan:Gain a owl:Class ;",
+            "to": "plan:why <http://www.w3.org/ns/shacl#message> 1 ; <http://www.w3.org/2004/02/skos/core#definition> [] .\n\nplan:Gain a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
             "in": "example/delivery-plans/book.md",
             "from": "Nobody can see from home what is in, and more members give up each month.",
             "to": "Write access is missing today, so nobody at home can book a drill."

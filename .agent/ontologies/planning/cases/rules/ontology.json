@@ -304,7 +304,7 @@
           {
             "ontology": "planning.ttl",
             "from": "# ---------------- the sections of a page\n",
-            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colour plan:isProse false .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
           },
           {
             "ontology": "vision.ttl",
@@ -640,7 +640,7 @@
             {
               "ontology": "planning.ttl",
               "from": "# ---------------- the sections of a page\n",
-              "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
+              "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colour plan:isProse false .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
             },
             {
               "stampOntology": true
@@ -768,7 +768,7 @@
           {
             "ontology": "planning.ttl",
             "from": "# ---------------- the sections of a page\n",
-            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colour plan:isProse false .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
           },
           {
             "ontology": "vision.ttl",
@@ -1123,7 +1123,7 @@
           {
             "ontology": "planning.ttl",
             "from": "# ---------------- the sections of a page\n",
-            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colour plan:isProse false .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
           },
           {
             "ontology": "vision.ttl",
@@ -2608,7 +2608,7 @@
             {
               "ontology": "planning.ttl",
               "from": "# ---------------- the sections of a page\n",
-              "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+              "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colour plan:isProse false .\n\n# ---------------- the sections of a page\n"
             },
             {
               "ontology": "vision.ttl",
@@ -2764,7 +2764,7 @@
           {
             "ontology": "planning.ttl",
             "from": "# ---------------- the sections of a page\n",
-            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colour plan:isProse false .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
           },
           {
             "ontology": "vision.ttl",
@@ -3055,6 +3055,123 @@
             "ontology": "planning.ttl",
             "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
             "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-prose",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#colour)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "# ---------------- the sections of a page\n",
+              "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
+            },
+            {
+              "ontology": "vision.ttl",
+              "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+              "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#why)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:why plan:isProse true .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#outcome)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:outcome plan:isProse true .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#answer)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:answer plan:isProse true .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#value)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:value plan:isProse true .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#title)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:title plan:isProse false .\n",
+              "to": "plan:title plan:isProse false , true .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "# ---------------- the sections of a page\n",
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colour plan:isProse false .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
+          },
+          {
+            "ontology": "vision.ttl",
+            "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+            "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
           },
           {
             "stampOntology": true

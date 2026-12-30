@@ -81,7 +81,7 @@ Upkeep is real work, however often it comes back. **Every item takes one of the 
 
 - **An item the size of a delivery plan** takes its place by being `live`.
 - **A work plan or a job card that is upkeep by itself** takes a place that the command does not count, so the Coordinator counts it. It has two fixes and reruns of its own. Maintenance that a live plan needs is no item by itself: it is one of that plan's twelve.
-- **Where no place is free, other work is paused:** the lowest-priority live work, at the end of the work plan or job card in hand. For upkeep the size of a delivery plan, the paused plan becomes `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. For a smaller item the paused plan stays `live`, since the command refuses `yielded` there, and starts no job until the item has ended.
+- **Where no place is free, other work is paused:** the lowest-priority live work, at the end of the work plan or job card in hand. For upkeep the size of a delivery plan, the paused plan becomes `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. For a smaller item the paused plan stays `live`, since the command refuses `yielded` there, and starts no job until the item has ended. It may say so in `paused`, where a record paused it.
 - **Only where no other work can safely be paused or finished first is there one extra place.** It is for upkeep alone, ends with the item, and there is never a second. The command refuses a fifth `live` delivery plan there too: ask the owner before one starts.
 - But for the batch of maintenance, upkeep counts against no initiative's limits and no strategic plan's appetite.
 

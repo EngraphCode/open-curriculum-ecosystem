@@ -9,6 +9,9 @@ import { deriveIdentity } from '../../src/core/agent-identity';
 /** The one `export NAME='value'` line the hook appends to the Claude env file. */
 const EXPORT_LINE = /^export ([A-Z_]+)='([^']*)'\n$/u;
 
+/** No agent file is there to read: none of these tests is about a role's page. */
+const noFiles = (): undefined => undefined;
+
 describe('agent identity session cache', () => {
   it('re-derives the same identity from the Claude hook-emitted seed alone (no pinned name)', () => {
     // The hook emits only the seed (PDR-027, 2026-08-24 amendment); the CLI
@@ -16,10 +19,13 @@ describe('agent identity session cache', () => {
     // proving no pinned-name cache is needed for hook/CLI coherence.
     const sessionId = 'claude-session-cache-seed';
     const expected = deriveIdentity(sessionId);
-    const plan = planClaudeSessionIdentityHook({
-      stdinText: JSON.stringify({ session_id: sessionId }),
-      environment: { CLAUDE_ENV_FILE: '/repo/claude-env-file' },
-    });
+    const plan = planClaudeSessionIdentityHook(
+      {
+        stdinText: JSON.stringify({ session_id: sessionId }),
+        environment: { CLAUDE_ENV_FILE: '/repo/claude-env-file' },
+      },
+      noFiles,
+    );
     const exportLine = String(plan.envFileWrite?.appendLine);
 
     expect(plan.hookOutput.hookSpecificOutput?.additionalContext).toContain(expected.displayName);

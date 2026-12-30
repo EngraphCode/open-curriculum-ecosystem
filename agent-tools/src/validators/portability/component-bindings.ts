@@ -60,7 +60,13 @@ const CLOSED_TASKS = [
 export const COMPONENT_RULES: ComponentRules = {
   'principles/reviewer-mandate': {
     carriedBy: 'all-but',
-    definitions: ['adjudicator', 'coordinator', ...EDITING_SUBAGENTS, ...CLOSED_TASKS],
+    definitions: [
+      'adjudicator',
+      'coordinator',
+      'goal-alignment-reporter',
+      ...EDITING_SUBAGENTS,
+      ...CLOSED_TASKS,
+    ],
   },
   'behaviours/flag-conflicts': { carriedBy: 'all-but', definitions: CLOSED_TASKS },
   'behaviours/read-first': {

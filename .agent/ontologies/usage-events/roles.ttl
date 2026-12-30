@@ -5,11 +5,24 @@
 # The roles that an event may name, and the platform's names for each.
 #
 # - The roles are those of .agent/sub-agents/roles.md, which is their home: change them there first, and
-#   then here. The Lead Coordinator, a variant there, is a coordinator here. The owner is not here, since
-#   the owner runs no session.
+#   then here. The owner is not here, since the owner runs no session.
 # - The names are the agent definitions that .agent/sub-agents/README.md, under its heading Roles, lists
-#   for each role, with every variant that a platform has a definition of. No definition is intake.
+#   for each role, with every variant that a platform has a definition of. It lists "lead-coordinator"
+#   under Coordinator, whose template it shares, and says that its role is Lead Coordinator, as here.
+#   No definition is intake.
 #   "director" is no definition: it is the role name that claims still use for a coordinator.
+#   "goal-aligner" is none either: it is the name that the goal alignment reporter had until 2026-12-30, and
+#   the records of its sessions from before then still say it.
+
+usage:goalAlignmentReporter a usage:Role ;
+  rdfs:label "goal alignment reporter"@en ;
+  skos:definition "Checks at set times whether the work serves the goals that the owner agreed to."@en ;
+  usage:platformName "goal-alignment-reporter" , "goal-aligner" .
+
+usage:leadCoordinator a usage:Role ;
+  rdfs:label "lead coordinator"@en ;
+  skos:definition "Makes one whole of all the lanes, and speaks with the owner for them."@en ;
+  usage:platformName "lead-coordinator" .
 
 usage:coordinator a usage:Role ;
   rdfs:label "coordinator"@en ;

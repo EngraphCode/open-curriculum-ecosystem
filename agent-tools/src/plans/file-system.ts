@@ -10,6 +10,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import type { Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
@@ -52,6 +53,17 @@ export interface TextFile {
   readonly path: string;
   readonly text: string;
 }
+
+/** What a file says beside its text, where it holds a plan whose prose stands in entries, or whose gains are data. */
+export interface WithEntries {
+  /** What is said of the entries, of what they tell to wait or not to wait, of the orders of lists and of the gains, which no page has. */
+  readonly setAside?: readonly Quad[];
+  /** The statements by which the plan has the gains of its file, in their order. */
+  readonly gains?: readonly Quad[];
+}
+
+/** A plan as the text of its page, with what its file says of its entries. */
+export interface PlanFile extends TextFile, WithEntries {}
 
 /**
  * Why nothing could be read.
