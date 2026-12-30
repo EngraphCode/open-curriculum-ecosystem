@@ -41,8 +41,8 @@ phase 7).
   your name, the worktree and the branch, the limits that the page lacks, the time limit, the progress
   log and its branch, and the form of the report. A runner gets the card's path alone, with the roots of
   the other repositories that it names.
-- **Every other brief** holds one job, where to look, when it is done and when to stop (a subagent: 30
-  minutes or 25 turns, `roles.md` §The Governing Principle), the size, form and length of the
+- **Every other brief** holds one job, where to look, when it is done and when to stop (a subagent: the
+  limit of its type, `roles.md` §The Governing Principle), the size, form and length of the
   answer, your name, and that you run on its computer, where you do. A resource provided or a constraint
   agreed is no planning word.
 - **Name the skill that holds a rule, and do not write the rule out.** The owner, asked on 29 December
