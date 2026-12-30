@@ -73,6 +73,14 @@ rule:plan-reconsider-when a sh:NodeShape ;
   sh:severity sh:Violation ;
   sh:message "A plan with `state: stopped` or `state: retired` has exactly one `reconsider_when`, and any other plan has none." .
 
+rule:plan-paused a sh:PropertyShape ;
+  dcterms:identifier "01a2c467-7225-7e4d-b2db-fa4a4c92416a" ;
+  rdfs:comment "Counts the pauses of the plan." ;
+  sh:targetClass plan:StrategicPlan , plan:DeliveryPlan ;
+  sh:path plan:hasPause ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A plan has one `paused` at most: the pause that holds now. Keep that one, and take the others out." .
+
 rule:advisory-on-a-list a sh:PropertyShape ;
   dcterms:identifier "01a2b0f1-8755-7c4e-88b9-a34be5105a78" ;
   rdfs:comment "Compares each advisory with the forms of an address, or of a number, on a public list of advisories." ;

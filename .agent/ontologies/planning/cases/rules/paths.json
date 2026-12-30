@@ -270,6 +270,18 @@
               "to": "        runs: another/tests/labels.test.ts\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: live\npaused:\n  - id: {new1}\n    on: 2026-01-09\n    path: another/docs/guide.md\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -813,6 +825,18 @@
               "in": "example/job-cards/which-labels.md",
               "from": "        runs: example/scripts/pairs.ts\n",
               "to": "{{what a test that is not there runs}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: live\npaused:\n  - id: {new1}\n    on: 2026-01-09\n    path: example/docs/gone.md\n"
             }
           ]
         }

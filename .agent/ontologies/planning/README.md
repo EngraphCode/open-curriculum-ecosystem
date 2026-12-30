@@ -118,6 +118,27 @@ Each step from one state to another that a plan may take is a `plan:AllowedStep`
 The rule `step-not-declared` refuses every other: a step is allowed by a line there, and by no change of a rule.
 No initiative, strategic plan or delivery plan ends in the change that brings it in. A work plan and a job card may.
 
+## A plan whose work is paused
+
+`plan:hasPause`, which an author types as `paused`, says of a strategic plan or a delivery plan that its work is paused,
+with `plan:pausedOn`, the day from which it is paused, and the `plan:path` of the record that paused it. It is no state,
+and lets nothing off: no rule on states and no limit reads it, and the plan counts by its `state` as before. An agreement
+does not cover it. It is taken out when the work goes on, and when the plan ends.
+
+In a plan in Turtle, with a new id for the pause from `--ids`:
+
+```turtle
+@prefix : <https://example.org/oce/planning/> .
+@prefix p: <https://example.org/oce/planning#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:01900000-0000-7000-8000-000000000001 p:hasPause :01900000-0000-7000-8000-000000000002 .
+
+:01900000-0000-7000-8000-000000000002
+  p:pausedOn "2026-01-09"^^xsd:date ;
+  p:path "example/docs/guide.md" .
+```
+
 ## From when a property stays
 
 For each property of a plan, a criterion or a proof, and for the `request` of an entry of `requests`, a `plan:Staying`
@@ -147,13 +168,13 @@ called the answer to an advisory, a bug fix or maintenance, and that the main br
 Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:textMark`. It is worked out from what is
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
 comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
-which is of all but the `state` and the `requests`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
+which is of all but the `state`, the `requests` and the `paused`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
 `--stamp` writes both.
 
 A term is in a mark by its two names: the word that an author types for it, and its own name, which is what follows the
 last `#` or `/` of its address. The rest of the address is not. So the ontology can move to another address, whole or in part, and every agreement stands. **A
 renamed term, a renamed heading, or a word that is given to another term ends every agreement to a plan that has it,**
-but for the state, the requests, the version and the agreement itself, which it does not cover. The human engineer is
+but for the state, the requests, the pause, the version and the agreement itself, which it does not cover. The human engineer is
 then asked again. The context gives each word its whole address, and each address one word, or it is refused. The
 sections of a page count in no order. What a changed definition does to an agreed plan is not in its mark, so whoever
 reviews the change to the ontology looks for that.
