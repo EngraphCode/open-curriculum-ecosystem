@@ -104,7 +104,7 @@ are in §This host.
 | Directory                                | Purpose                                                                                              |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `sub-agents/`                            | The Practice's roles ([`roles.md`](sub-agents/roles.md)), and the sub-agent templates and components |
-| `collaboration/`                         | Rapid-comms channels for multi-seat sessions                                                         |
+| `collaboration/`                         | Rapid-comms channels and handoffs                                                                    |
 | `state/`                                 | Machine-local coordination state (git-ignored) and tracked decision provenance; see its `.gitignore` |
 | `hooks/`                                 | Hook policy for platform harnesses                                                                   |
 | `family/`                                | The family layer: the tooling family's declared Practice operations (`typescript/practice-operations.json`, its hook copies) and `host.json`, the host's placeholder values |
