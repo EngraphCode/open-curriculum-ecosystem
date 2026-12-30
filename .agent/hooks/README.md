@@ -276,12 +276,15 @@ Failure semantics:
 - `unbounded-wait` — a command that would wait with no end: a `while`, `until` or
   `for ((;;))` loop with a `sleep` in it that neither a count nor a clock stops,
   `watch`, and a `tail` that follows (`-f`, `-F`, `--follow`). Allowed are what
-  `timeout` runs, a loop over a list or over the lines that `read` takes, and a loop
-  that compares `SECONDS`, `date +%s` or a variable that it counts, in its condition
-  or beside a `break`, `exit` or `return`. A loop in a script file, or in a
-  here-document that a shell reads, is not seen. Only the Bash tool is judged, and
-  not the host's Monitor. The pattern is a label, which an older build finds in no
-  command.
+  `timeout` runs with a limit (nought and `infinity` are none), a loop over a list or
+  over the lines that `read` takes, and a loop that compares `SECONDS`, the time that
+  `date` gives in a format, or a variable that it counts. The comparison stands in the
+  loop's condition, or decides a `break`, `exit` or `return`: just before it, or as the
+  condition of the `if` that holds it. Where that cannot be told, the loop passes. More
+  than 50 loops in one another are refused unread. Not seen are a loop in a script file
+  or in a here-document that a shell reads, and `gh pr checks --watch`, `gh run watch`
+  and `gh event listen` with no time limit. Only the Bash tool is judged, and not the
+  host's Monitor. The pattern is a label, which an older build finds in no command.
 
 **Text a shell may run.** Where a command in the line runs text it is given
 (a shell, `eval`, `ssh`, `su`, `source`, `trap`), or makes a file executable

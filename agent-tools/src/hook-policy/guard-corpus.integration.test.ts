@@ -387,8 +387,11 @@ describe('canonical policy: a wait without an end', () => {
     },
   );
 
-  it('allows a wait under timeout, which its refusal names', async () => {
-    const command = "timeout 540 bash -c 'until test -f x; do sleep 10; done'";
+  it.each([
+    "timeout 170 bash -c 'until test -f x; do sleep 10; done'",
+    'until test -f x || [ $SECONDS -gt 170 ]; do sleep 10; done',
+    'for i in 1 2 3; do test -f x && break; sleep 10; done',
+  ])('allows %s, a form that its refusal names', async (command) => {
     expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
   });
 });
