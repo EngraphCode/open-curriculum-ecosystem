@@ -1775,6 +1775,20 @@ plan:thenThing a owl:ObjectProperty ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:ToldWait plan:ToldNoWait ) ] ;
   rdfs:range owl:Thing .
 
+plan:firstWithin a owl:ObjectProperty ;
+  dcterms:identifier "01a2c437-6fe1-76df-8a69-ade46e106bfa" ;
+  rdfs:label "first within"@en ;
+  skos:definition "The plan or the job card that `firstThing` is a step, a part, a goal or a moment of, where that is `plan:withinPlan`."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:ToldWait plan:ToldNoWait ) ] ;
+  rdfs:range plan:Plan .
+
+plan:thenWithin a owl:ObjectProperty ;
+  dcterms:identifier "01a2c437-6fe1-7b1c-87b4-fbccf2341ae5" ;
+  rdfs:label "then within"@en ;
+  skos:definition "The plan or the job card that `thenThing` is a step, a part, a goal or a moment of, where that is `plan:withinPlan`."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:ToldWait plan:ToldNoWait ) ] ;
+  rdfs:range plan:Plan .
+
 plan:holdsBack a owl:ObjectProperty ;
   dcterms:identifier "01a2c318-5344-7468-872b-0f0327430114" ;
   rdfs:label "holds back"@en ;
@@ -1824,10 +1838,20 @@ plan:ownersYes a plan:WaitEnd ;
   rdfs:label "owner's yes"@en ;
   skos:definition "The human engineer's yes, signature, answer or order."@en .
 
+plan:withinPlan a plan:WaitEnd ;
+  dcterms:identifier "01a2c437-6fe1-7ba3-81d3-a90efd0ea0f0" ;
+  rdfs:label "within a plan"@en ;
+  skos:definition "A step, a part, a goal or a moment, such as \"goes live\", of a plan or a job card that has an id, where the thing has no address of its own, or nobody has said which one it is. That id stands beside it, by `firstWithin` or `thenWithin`. A whole plan is its own address, and not this. So is a step or a part that has an address of its own, where it is known which one it is."@en .
+
+plan:outsideEvent a plan:WaitEnd ;
+  dcterms:identifier "01a2c437-6fe1-7d06-8aa9-40f0917d5241" ;
+  rdfs:label "outside event"@en ;
+  skos:definition "An event or a state outside all plans, which somebody could see has happened or holds. Among these is an act of the human engineer that is no yes, signature, answer or order, such as reading a page."@en .
+
 plan:unnamed a plan:WaitEnd ;
   dcterms:identifier "01a2c318-5344-7247-8381-ef4bf0322c78" ;
   rdfs:label "unnamed"@en ;
-  skos:definition "Something that has no id, or whose id the plan does not say: a part or a job, a pull request, an event, a tool, a measurement or a merge."@en .
+  skos:definition "Something that nobody can name. None of the other ends says what it is, and nobody knows of a plan or a job card with an id that it belongs to."@en .
 
 # What the order of a list says.
 

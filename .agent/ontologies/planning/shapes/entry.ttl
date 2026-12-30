@@ -7,7 +7,8 @@
 
 # What an entry of the prose of a plan holds, with what it tells to wait or not to wait, and what is said of the order of a list.
 # Of an entry, only what a program needs to put the prose together again is asked for. A wait, and what is told not to wait,
-# name both their things, and a wait what it holds back. Any other field may be missing.
+# name both their things, and a wait what it holds back. A thing that is within a plan has the id of that plan beside it. A thing
+# that is a word of the ontology is a declared end of a wait. Any other field may be missing.
 
 rule:entry-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-7b46-8925-ec270af5dec0" ;
@@ -39,25 +40,51 @@ rule:told-wait-whole a sh:NodeShape ;
   rdfs:comment "Counts and reads the kinds of the values of each wait that an entry tells, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:ToldWait ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type plan:firstThing plan:thenThing plan:holdsBack ) ;
+  sh:ignoredProperties ( rdf:type plan:firstThing plan:firstWithin plan:thenThing plan:thenWithin plan:holdsBack ) ;
   sh:node [ sh:property
     [ sh:path plan:firstThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
     [ sh:path plan:thenThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
     [ sh:path plan:holdsBack ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:HeldPart ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A wait that an entry tells has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`, and one `plan:holdsBack`, a `plan:HeldPart`. Where the plan does not say, write `plan:unnamed` or `plan:cannotTell` for a thing, and `plan:cannotTell` for what is held back. It has no other field." .
+  sh:message "A wait that an entry tells has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`, and one `plan:holdsBack`, a `plan:HeldPart`. Where nobody can name a thing, write `plan:unnamed`, and `plan:cannotTell` where it is not clear what the thing is, nor in which plan or job card it lies, or where it is not clear what is held back. Beside a thing that is `plan:withinPlan` stands `plan:firstWithin` or `plan:thenWithin`. It has no other field." .
 
 rule:told-no-wait-whole a sh:NodeShape ;
   dcterms:identifier "01a2c3b3-ee5e-7b19-88e5-cf670d58c82d" ;
   rdfs:comment "Counts and reads the kinds of the values of each `plan:ToldNoWait` that an entry tells, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:ToldNoWait ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type plan:firstThing plan:thenThing ) ;
+  sh:ignoredProperties ( rdf:type plan:firstThing plan:firstWithin plan:thenThing plan:thenWithin ) ;
   sh:node [ sh:property
     [ sh:path plan:firstThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
     [ sh:path plan:thenThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] ;
   sh:severity sh:Violation ;
-  sh:message "What an entry tells not to wait has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`. Where the plan does not say, write `plan:unnamed` or `plan:cannotTell`. It has no `plan:holdsBack`, since nothing is held back, and no other field." .
+  sh:message "What an entry tells not to wait has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`. Where nobody can name a thing, write `plan:unnamed`, and `plan:cannotTell` where it is not clear what the thing is, nor in which plan or job card it lies. Beside a thing that is `plan:withinPlan` stands `plan:firstWithin` or `plan:thenWithin`. It has no `plan:holdsBack`, since nothing is held back, and no other field." .
+
+rule:told-within-plan a sh:NodeShape ;
+  dcterms:identifier "01a2c437-6fe1-73cb-827c-425af59dbdef" ;
+  rdfs:comment "Compares, for each of the two things of a wait and of a `plan:ToldNoWait`, whether it is `plan:withinPlan` with whether an address stands beside it, counts those addresses, and reads whether each is of a plan or a job card." ;
+  sh:targetClass plan:ToldWait , plan:ToldNoWait ;
+  sh:node
+    [ sh:or (
+      [ sh:property [ sh:path plan:firstThing ; sh:hasValue plan:withinPlan ] , [ sh:path plan:firstWithin ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:Plan ] ]
+      [ sh:not [ sh:path plan:firstThing ; sh:hasValue plan:withinPlan ] ; sh:property [ sh:path plan:firstWithin ; sh:maxCount 0 ] ]
+    ) ] ,
+    [ sh:or (
+      [ sh:property [ sh:path plan:thenThing ; sh:hasValue plan:withinPlan ] , [ sh:path plan:thenWithin ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:Plan ] ]
+      [ sh:not [ sh:path plan:thenThing ; sh:hasValue plan:withinPlan ] ; sh:property [ sh:path plan:thenWithin ; sh:maxCount 0 ] ]
+    ) ] ;
+  sh:severity sh:Violation ;
+  sh:message "A `plan:firstThing` that is `plan:withinPlan` has one `plan:firstWithin` beside it, and such a `plan:thenThing` has one `plan:thenWithin`: the id of the plan or the job card that the thing is a step, a part, a goal or a moment of. It is the id of a whole plan, never of a part of one, such as a criterion, and of one that this check reads: a plan of another repository is known only where the check is given that repository as a root, by `--root <repository>=<the folder of its plans>`. Beside any other value stands no such address: take it out, or write `plan:withinPlan`. `plan:withinPlan` is for a thing that has no address of its own, or where nobody has said which one it is. Where the thing is a whole plan, or where it is known which step or part it is and that one has an address of its own, that address is the value itself, and `plan:withinPlan` is not used." .
+
+rule:told-end-declared a sh:NodeShape ;
+  dcterms:identifier "01a2c43d-f64c-7740-8dc4-980f93e773fe" ;
+  rdfs:comment "Reads, for each of the two things of a wait and of a `plan:ToldNoWait`, whether an address in the namespace of the ontology itself is a declared `plan:WaitEnd`." ;
+  sh:targetClass plan:ToldWait , plan:ToldNoWait ;
+  sh:node [ sh:property
+    [ sh:path plan:firstThing ; sh:or ( [ sh:class plan:WaitEnd ] [ sh:not [ sh:pattern "^https://example\\.org/oce/planning#" ] ] ) ] ,
+    [ sh:path plan:thenThing ; sh:or ( [ sh:class plan:WaitEnd ] [ sh:not [ sh:pattern "^https://example\\.org/oce/planning#" ] ] ) ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A `plan:firstThing` or a `plan:thenThing` that is written with `plan:` is one of the ends of a wait: `plan:withinPlan`, `plan:outsideEvent`, `plan:ownersYes`, `plan:unnamed` or `plan:cannotTell`. Look at the spelling, since no other word of the ontology may stand there. A thing with an id is named by its whole address, with no `#` in it." .
 
 rule:list-order-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-782b-8cb1-3daf3f803d6d" ;
