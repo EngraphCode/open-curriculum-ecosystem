@@ -4,7 +4,8 @@
  * @remarks
  * Every worktree that git lists is looked at, the clone's own folder included, wherever it stands. Two
  * things are measured of each: the commit at its head, and its changes in no commit, with the time when the
- * newest was made. A digest of both is its mark, which tells the next look whether it moved.
+ * newest was made. A digest of both is its mark, which tells the next look whether it moved. One on a branch
+ * whose work the owner directs elsewhere has no mark and is not shown, and is measured for the count alone.
  *
  * @packageDocumentation
  */
@@ -14,8 +15,9 @@ import { posix } from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import type { Project, ProjectClone } from './clones.js';
-import { fewAtATime, git, linesOf, type LookContext, whyNot } from './look.js';
+import type { Project } from './clones.js';
+import { fewAtATime, git, type LookContext, whyNot } from './look.js';
+import { type ListedRepository, type ListedWorktree, listWorktrees } from './worktree-list.js';
 import { compareMarks, type MarksCompared, type WorktreeMarks } from './worktree-marks.js';
 
 /** How many lines of one worktree's status are shown. */
@@ -58,29 +60,11 @@ export interface WorktreeLook extends Pick<MarksCompared, 'moved' | 'marks'> {
   readonly unreadable: readonly string[];
 }
 
-/** A worktree as git lists it. */
-export interface ListedWorktree {
-  readonly folder: string;
-  readonly head: string;
-  /** The time of the commit at its head; absent where it has none, or this could not be seen. */
-  readonly lastCommit: string | undefined;
-  /** Whether it was added to the clone; the clone's own folder was not, and git lists it first. */
-  readonly linked: boolean;
-}
-
 /** A worktree as it was measured. */
 export interface MeasuredWorktree extends ListedWorktree {
   readonly status: readonly string[];
   /** When the newest of its changes in no commit was made; absent where it has none. */
   readonly changedAt: Date | undefined;
-}
-
-/** One repository, and the worktrees that git lists of it. */
-export interface ListedRepository {
-  readonly repository: string;
-  /** Its worktrees; absent where git did not list them. */
-  readonly listed: readonly ListedWorktree[] | undefined;
-  readonly notSeen: readonly string[];
 }
 
 /** See what lies in every worktree of each clone. */
@@ -89,12 +73,15 @@ export async function lookAtWorktrees(
   before: Before,
   context: LookContext,
 ): Promise<WorktreeLook> {
-  const repositories = await Promise.all(project.clones.map((clone) => listOf(clone, context)));
+  const repositories = await Promise.all(
+    project.clones.map((clone) => listWorktrees(clone, context)),
+  );
   const all = repositories.flatMap(({ listed }) => listed ?? []);
   const measured = new Map(
     await fewAtATime(all, async (worktree) => [worktree.folder, await measure(worktree, context)]),
   );
-  const now = new Map(all.map((one) => [one.folder, markOf(one, measured.get(one.folder))]));
+  const looked = all.filter(({ elsewhere }) => !elsewhere);
+  const now = new Map(looked.map((one) => [one.folder, markOf(one, measured.get(one.folder))]));
   const allListed = repositories.every(({ listed }) => listed !== undefined);
   const { moved, marks, differs } = compareMarks(now, before.marks ?? {}, allListed);
   const hasMoved = (worktree: MeasuredWorktree): boolean =>
@@ -107,7 +94,7 @@ export async function lookAtWorktrees(
     repositories: repositories.map((repository) => workOf(repository, measured, hasMoved)),
     moved,
     marks,
-    unreadable: [...measured].flatMap(([folder, one]) => whyNot(folder, one)),
+    unreadable: looked.flatMap(({ folder }) => whyNot(folder, measuredIn(measured, folder))),
   };
 }
 
@@ -123,53 +110,6 @@ function markOf(
   return createHash('sha256')
     .update(JSON.stringify([head, changes]))
     .digest('hex');
-}
-
-/** List the worktrees of a clone, with the times of their commits, in two commands. */
-async function listOf(
-  { folder, fullName: repository }: ProjectClone,
-  context: LookContext,
-): Promise<ListedRepository> {
-  const printed = await git(folder, ['worktree', 'list', '--porcelain'], context);
-  const entries = printed.ok ? worktreesIn(printed.value) : [];
-  // A worktree on a branch without a commit has a head of zeros.
-  const heads = new Set(entries.map(({ head }) => head).filter((head) => !/^0+$/u.test(head)));
-  const logged =
-    heads.size === 0
-      ? ok('')
-      : await git(folder, ['log', '--no-walk', '--format=%H %cI', ...heads], context);
-  const times = logged.ok ? linesOf(logged.value) : [];
-  return {
-    repository,
-    listed: printed.ok
-      ? entries.map((entry) => ({ ...entry, lastCommit: valueOf(entry.head, times) }))
-      : undefined,
-    notSeen: [
-      ...whyNot('the worktrees', printed),
-      ...whyNot('the times of the commits in the worktrees', logged),
-    ],
-  };
-}
-
-/**
- * The worktrees that `git worktree list --porcelain` names. One whose folder is gone is still listed,
- * as `prunable`, and is none; a bare repository has no files.
- */
-function worktreesIn(porcelain: string): readonly Omit<ListedWorktree, 'lastCommit'>[] {
-  return porcelain.split('\n\n').flatMap((entry, index) => {
-    const lines = linesOf(entry);
-    const folder = valueOf('worktree', lines);
-    const head = valueOf('HEAD', lines);
-    const gone = lines.some((line) => /^prunable\b/u.test(line));
-    return folder === undefined || head === undefined || gone
-      ? []
-      : [{ folder, head, linked: index > 0 }];
-  });
-}
-
-/** What follows a name in the one line that begins with it. */
-function valueOf(name: string, lines: readonly string[]): string | undefined {
-  return lines.find((line) => line.startsWith(`${name} `))?.slice(name.length + 1);
 }
 
 async function measure(
@@ -208,15 +148,23 @@ function lastTouched(
   return found;
 }
 
+/** The worktree in a folder as it was measured, or why it was not. */
+function measuredIn(
+  measured: WorktreeLook['measured'],
+  folder: string,
+): Result<MeasuredWorktree, string> {
+  return measured.get(folder) ?? err('it was not looked at');
+}
+
+/** What the agent is shown of a repository's worktrees; those directed elsewhere are left out whole. */
 function workOf(
   { repository, listed, notSeen }: ListedRepository,
   measured: ReadonlyMap<string, Result<MeasuredWorktree, string>>,
   hasMoved: (worktree: MeasuredWorktree) => boolean,
 ): WorktreeWork {
-  const seen = (listed ?? []).map(({ folder }) => ({
-    folder,
-    one: measured.get(folder) ?? err('it was not looked at'),
-  }));
+  const seen = (listed ?? [])
+    .filter(({ elsewhere }) => !elsewhere)
+    .map(({ folder }) => ({ folder, one: measuredIn(measured, folder) }));
   const read = seen.flatMap(({ one }) => (one.ok ? [one.value] : []));
   const moved = read.filter(hasMoved);
   return {

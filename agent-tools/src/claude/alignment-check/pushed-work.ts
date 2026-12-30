@@ -28,14 +28,17 @@ const pullRequestsSchema = z.array(
     updatedAt: z.iso.datetime(),
     mergedAt: z.iso.datetime().nullable(),
     closedAt: z.iso.datetime().nullable(),
+    headRefName: z.string(),
+    isCrossRepository: z.boolean(),
+    mergeCommit: z.object({ oid: z.string() }).nullable(),
   }),
 );
 
-/** A pull request as `gh` gives it, of which only its state and these times are read here. */
+/** A pull request as `gh` gives it, of which only these fields are read here. */
 type PullRequest = z.infer<typeof pullRequestsSchema>[number];
 
 const PULL_REQUEST_FIELDS =
-  'number,title,state,isDraft,headRefName,headRefOid,baseRefName,createdAt,updatedAt,mergedAt,closedAt,mergeCommit';
+  'number,title,state,isDraft,headRefName,headRefOid,isCrossRepository,baseRefName,createdAt,updatedAt,mergedAt,closedAt,mergeCommit';
 
 /** What GitHub shows of one repository. */
 export interface PushedWork {
@@ -45,6 +48,8 @@ export interface PushedWork {
   readonly newestBranches: readonly string[];
   /** Its pull requests that changed since the given time, without those that had ended before it. */
   readonly pullRequestsChanged: readonly PullRequest[];
+  /** The merge commits of pull requests since then whose work the owner directs elsewhere. */
+  readonly mergedElsewhere: readonly string[];
   /** What could not be seen, or not whole. */
   readonly notSeen: readonly string[];
 }
@@ -90,17 +95,23 @@ async function lookAtRepository(
     ],
     context,
   );
+  const branches = heads.ok ? withoutElsewhere(heads.value, clone) : '';
   const listed = await pullRequests(clone, context);
   const changed = listed.ok
     ? listed.value.filter((request) => Date.parse(request.updatedAt) >= since.getTime())
     : [];
+  const { here, mergedElsewhere } = sortOut(
+    changed.filter((request) => !endedBefore(request, since)),
+    clone,
+  );
   return {
-    heads: fetched.ok && heads.ok ? heads.value : undefined,
+    heads: fetched.ok && heads.ok ? branches : undefined,
     work: {
       repository: clone.fullName,
       folder: clone.folder,
-      newestBranches: heads.ok ? linesOf(heads.value).slice(0, SHOWN) : [],
-      pullRequestsChanged: changed.filter((request) => !endedBefore(request, since)),
+      newestBranches: linesOf(branches).slice(0, SHOWN),
+      pullRequestsChanged: here,
+      mergedElsewhere,
       notSeen: [
         ...whyNot('the newest branches', fetched),
         ...whyNot('the branches', heads),
@@ -108,6 +119,30 @@ async function lookAtRepository(
         ...(changed.length === SHOWN ? ['pull requests that changed before these fifty'] : []),
       ],
     },
+  };
+}
+
+/** The lines of the pushed branches (time, commit and name) without those that are directed elsewhere. */
+function withoutElsewhere(heads: string, { elsewhere }: ProjectClone): string {
+  const named = new Set([...elsewhere].map((branch) => `origin/${branch}`));
+  return heads
+    .split('\n')
+    .filter((line) => !named.has(line.split(' ')[2] ?? ''))
+    .join('\n');
+}
+
+/** Part the pull requests of branches that are directed elsewhere from the others. A fork's branch is none. */
+function sortOut(
+  requests: readonly PullRequest[],
+  { elsewhere }: ProjectClone,
+): { readonly here: readonly PullRequest[]; readonly mergedElsewhere: readonly string[] } {
+  const isElsewhere = ({ headRefName, isCrossRepository }: PullRequest): boolean =>
+    !isCrossRepository && elsewhere.has(headRefName);
+  return {
+    here: requests.filter((request) => !isElsewhere(request)),
+    mergedElsewhere: requests
+      .filter(isElsewhere)
+      .flatMap(({ mergeCommit }) => (mergeCommit === null ? [] : [mergeCommit.oid])),
   };
 }
 

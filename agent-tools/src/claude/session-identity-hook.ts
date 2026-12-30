@@ -3,6 +3,7 @@ import { deriveIdentity } from '../core/agent-identity/index.js';
 import { stripSessionIdTag } from '../core/agent-identity/session-seed.js';
 import { shellSingleQuote } from '../core/shell-single-quote.js';
 import { afterCompactionContext, type ReadTextFile } from './after-compaction.js';
+import { goalWords } from './goal-words.js';
 
 /**
  * Environment inputs consumed by the Claude `SessionStart` identity hook.
@@ -97,8 +98,8 @@ export function resolveSessionIdentity(
  * Plan Claude Code `SessionStart` hook output and env-file persistence.
  *
  * @param input - Raw stdin JSON and environment values.
- * @param readTextFile - Reads the agent files that name a role's template, after
- *   a compaction only.
+ * @param readTextFile - Reads the goal in hand and the open drift and, after a
+ *   compaction only, the agent files that name a role's template.
  * @returns Hook stdout payload plus an optional env-file write description.
  */
 export function planClaudeSessionIdentityHook(
@@ -111,13 +112,18 @@ export function planClaudeSessionIdentityHook(
   }
   const { sessionId, displayName, prefix } = identity;
   const identityText = identityContext({ displayName, prefix });
-  const afterCompaction = afterCompactionContext({
+  const pages = {
     stdinText: input.stdinText,
     projectRoot: nonEmpty(input.environment.CLAUDE_PROJECT_DIR),
     readTextFile,
-  });
-  const additionalContext =
-    afterCompaction === undefined ? identityText : `${identityText}\n\n${afterCompaction}`;
+  };
+  const additionalContext = [
+    identityText,
+    afterCompactionContext(pages),
+    goalWords({ ...pages, sessionId }),
+  ]
+    .filter((text) => text !== undefined)
+    .join('\n\n');
 
   const hookOutput: ClaudeSessionIdentityHookOutput = {
     hookSpecificOutput: {

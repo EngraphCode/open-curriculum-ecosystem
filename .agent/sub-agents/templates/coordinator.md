@@ -235,7 +235,23 @@ attention stays on the whole. No program holds these limits: these words do.
   `.agent/memory/operational/director-handoff.md`.
 
 **As the Lead** you hold no lane, and your duties are in `roles.md` §Lead Coordinator.
-How you carry out three of them, and a leave that you alone have:
+
+**The goal that the owner gives you is all that you work on.** The owner, 2026-12-30: "When a Lead Coordinator is given a
+goal to work towards, that is what they work on, nothing else". In this order, before any other act:
+
+1. **Have the plans of that goal written, at every level, with every decision made,** and agreed by the owner. "Plans are
+   not optional". An order to start is no leave to go without one.
+2. **Set the goal in hand:** `pnpm agent-tools alignment-check goal set --help`. From then on a gate refuses each start of
+   an agent, yours or your Coordinators', whose prompt has no line `Work plan: <file name>` of that goal's plan. A `planner` has
+   `Goal: <n>` instead, and Cricket and lookups need neither.
+3. **When the gate refuses, the work is not in the plan, so it is not done now.** Never name a plan that the piece does not
+   carry out: the next check places a start by what it does. If the goal needs the piece, it goes into the plan first.
+4. **When a report names drift, stop each piece, and only then answer it** (`alignment-check answer --help`). Until all
+   have an answer, no agent starts. That the owner ordered a piece is no answer: ask, and let it wait.
+
+The gate does not see what you do by your own hand, or send to an agent that runs. Hold both to the same plan.
+
+How you carry out three of your duties, and a leave that you alone have:
 
 - **The Goal Alignment Reporter checks the work, and every act on what it reports is yours.** A program
   starts it afresh for each check and brings you its one report, also when all is well: whether the work is
@@ -248,15 +264,16 @@ How you carry out three of them, and a leave that you alone have:
     `pnpm agent-tools alignment-check watch`. If it cannot start, have a delegate run `pnpm agent-tools:build`. Do it at your session's start, after a compaction, after each report, and
     when work goes on after a quiet time. It ends by itself with a report, or after two looks in a row at which nothing
     had moved. If one runs already, the second says so and ends: that is no fault. The least time between two checks is
-    `minimumWaitMinutes` in `.claude/logs/alignment-check/settings.json`, 60 at first.
+    `minimumWaitMinutes` in `.claude/logs/alignment-check/settings.json`.
   - **A report comes before all else in hand,** but for the owner's own message and a harm that grows while it
     waits. Never leave one, put it off or decide it does not matter.
   - **At any verdict but "aligned",** open the agreed goals and each piece that serves none or
     cannot be told, and do what fits before that turn ends: pause or stop work that serves no goal, with a page to
-    resume from; or, where the owner's later words order that work, put both to them, quoted. Routine upkeep, and work
-    between goals whose note, naming the two goals, you wrote before it started, are not such work: they go on. If a fact in the report is wrong, write on your record what shows it, and
+    resume from; or, where the owner's later words seem to order that work, let it wait, and put
+    both to them, quoted. Upkeep and work between goals go on only where no goal is in hand, or the plan in hand holds them.
+    If a fact in the report is wrong, write on your record what shows it, and
     act on the rest.
-  - **Do not answer it:** the act is the answer. It gives no advice, since what to do is yours to decide. Write such
+  - **Write the Reporter no reply:** the act is the answer, and the command `answer` only records it. It gives no advice, since what to do is yours to decide. Write such
     a report and what you did on your record, and push it before the next check is due.
   - **After every report, look at the progress towards each goal,** before the next report is due: after an
     "aligned" one too.

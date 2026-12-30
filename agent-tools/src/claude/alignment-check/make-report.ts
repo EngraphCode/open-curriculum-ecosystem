@@ -16,8 +16,11 @@ import {
   type CheckFacts,
   ROLE_TEMPLATE,
 } from './agent-command.js';
+import type { AgentStart } from '../goal-gate/index-of-files.js';
 import type { Project } from './clones.js';
 import type { Count } from './count.js';
+import { recordDrift } from './drift.js';
+import { leftOutNote } from './elsewhere.js';
 import type { CheckInput, CheckPorts } from './ports.js';
 import type { PushedLook } from './pushed-work.js';
 import { readReport, reportMessage, reportName, reportsToRemove } from './report.js';
@@ -40,6 +43,8 @@ export interface Looks {
   readonly goalsFile: Result<string, string>;
   readonly pushed: PushedLook;
   readonly worktrees: WorktreeLook;
+  /** The starts of agents since the last check. */
+  readonly starts: readonly AgentStart[];
   readonly count: Count;
 }
 
@@ -48,7 +53,7 @@ export async function makeReport(
   { input, state, beganAt, ports }: Turn,
   settings: CheckSettings,
   project: Project,
-  { goalsFile, pushed, worktrees, count }: Looks,
+  { goalsFile, pushed, worktrees, starts, count }: Looks,
 ): Promise<Result<string, string>> {
   if (!goalsFile.ok) {
     return goalsFile;
@@ -58,20 +63,24 @@ export async function makeReport(
     since: looksSince(state, beganAt, settings.minimumWaitMs),
     pushed: pushed.repositories,
     worktrees: worktrees.repositories,
+    starts,
   };
   const limitMs = beganAt.getTime() + CHECK_LIMIT_MS - ports.now().getTime();
   const report = await askAgent(input, project, facts, { ...ports, limitMs });
   if (!report.ok) {
     return report;
   }
-  const keptIn = keepReport(input.checkout, beganAt, report.value, ports);
+  const leftOut = leftOutNote(settings.elsewhere);
+  const keptIn = keepReport(input.checkout, beganAt, `${report.value}\n${leftOut}`, ports);
+  const drift = recordDrift(input.checkout, { text: report.value, keptIn }, ports);
   const seen = {
     branches: pushed.branches,
     worktrees: worktrees.marks,
     standing: state.standing,
   };
   writeState(input.checkout, afterReport(beganAt, seen, settings.minimumWaitMs), ports);
-  return ok(reportMessage(report.value, keptIn, worktrees.unreadable, count.words));
+  const notes = `${leftOut}${drift}`;
+  return ok(reportMessage(report.value, keptIn, worktrees.unreadable, count.words, notes));
 }
 
 /** The folders of the worktrees that moved, which the agent may read. */
@@ -102,10 +111,10 @@ async function askAgent(
 }
 
 /** Keep a report and remove the oldest; the answer is its path from the checkout's root. */
-function keepReport(checkout: string, beganAt: Date, report: string, ports: CheckPorts): string {
+function keepReport(checkout: string, beganAt: Date, text: string, ports: CheckPorts): string {
   const folder = posix.join(FOLDER, 'reports');
   const keptIn = posix.join(folder, reportName(beganAt));
-  ports.writeText(posix.join(checkout, keptIn), `${report}\n`);
+  ports.writeText(posix.join(checkout, keptIn), text);
   for (const name of reportsToRemove(ports.list(posix.join(checkout, folder)))) {
     ports.remove(posix.join(checkout, folder, name));
   }

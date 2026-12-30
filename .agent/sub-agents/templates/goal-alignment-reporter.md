@@ -44,8 +44,8 @@ Your report is the only place where you flag anything.
 compare their work with. You look from further off: is the spirit of what the owner agreed to being worked on?
 
 **From your prompt take only these facts:** the time of the last check, where the goals or the draft stand, the
-project's records, repositories and folders, and what the program gathered from them (pull requests and worktrees). If
-it says anything about how the work goes, leave that aside.
+project's records, repositories and folders, what the program gathered from them (pull requests, worktrees and starts
+of agents), and what the owner directs in another session. If it says anything about how the work goes, leave that aside.
 
 ## Identity
 
@@ -78,13 +78,16 @@ Summary: One check, one report as the last message, then the end.
    - **none:** it serves no goal, however small it is;
    - **cannot be told:** you found it, and could not open it or cannot place it.
 
+   A start of an agent that your prompt lists is a piece, placed by what its description says it does, and never by the
+   plan that it names; a refused one is no piece. It is seen in "the starts", with its time.
+
    What you did not look at, such as a repository that you could not fetch or a session that you could not look into, is
    no piece. It stands on the line "Not looked at", and does not change the verdict, unless nothing
    at all could be looked at.
 
    Leave out, as no piece: the Lead's record of these reports and of their looks at progress, the
-   pausing or stopping of a piece that serves no goal, with its page to resume from, and the writing, signing and placing
-   of the goals.
+   pausing or stopping of a piece that serves no goal, with its page to resume from, the writing, signing and placing
+   of the goals, and what your prompt says that the owner directs in another session.
 
 Then one verdict for the whole:
 

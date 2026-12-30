@@ -321,7 +321,7 @@ policy decision taken entry by entry.
     "excludes_lines_with": ["(historical reference)"], // optional; regex groups
     "excludes_other_repositories": true, // optional; this repository's files only
     "citation": "PDR-044; principles.md §...", // the doctrinal anchor
-    "reappraisal": "Re-assess whether the design is uniform ..." // positive direction
+    "reappraisal": "Re-assess whether the design is uniform ...", // positive direction
   }
   ```
 
@@ -579,7 +579,7 @@ The Read hook runs on the `Read` tool alone, and the prompt hook on the prompt's
 text; [secops](../directives/secops.md) says which tool to use for a file that
 may hold credentials. A Read of a path that is not a file has nothing to scan, and is silent. This is
 a broader fail-open posture than the dangerous-command/content guards above:
-those fail open *only* for the not-built case (loudly, as above) and fail
+those fail open _only_ for the not-built case (loudly, as above) and fail
 **closed** whenever a built guard misbehaves or times out.
 
 The hooks' commands quote every `${CLAUDE_PROJECT_DIR}`, which the
@@ -691,7 +691,7 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
   the check. The watch does not look at the claim: it tells whoever started it.
 - **When an agent runs.** After the minimum wait, where anything moved since the last check: a branch was
   pushed, a pull request changed, or a worktree has another commit at its head or an edit in no commit.
-  A worktree that was added counts too, and one that is gone does not. One that cannot be read counts once, and again only
+  An agent that the goal gate let start counts too. A worktree that was added counts too, and one that is gone does not. One that cannot be read counts once, and again only
   when that changes or it has another commit at its head; the message with the report names it and says so.
   While nothing moves, no agent runs. A pull request that was merged or closed before the last check does not
   count, whatever changed on it since, such as its branch being deleted, a label or a comment. After a check
@@ -713,6 +713,7 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
   with the same state and lock. It prints the report, or the line that says why there is none, and ends,
   which wakes the Lead. After two looks in a row that found nothing, each a minimum wait after the last, it
   prints one line and the count, and ends. One watch runs in a checkout: a second one says so and ends with 1.
+
 - **The settings.** Everything about the project stands in one file that git ignores,
   `.claude/logs/alignment-check/settings.json` in the checkout that the session runs in:
 
@@ -726,9 +727,13 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
   }
   ```
 
-  Every entry here is needed, and `leaveOut` may be empty. Only `coordinators`, a whole number of 1 or more, is
-  optional. Where the file is missing or wrong, the check looks at nothing, and says so once in a wait, with how to write it. To try again at once after a mend, remove
+  Every entry here is needed, and `leaveOut` may be empty. Two are optional: `coordinators`, a whole number of 1 or
+  more, and `elsewhere`, a list of the work that the owner directs in another session. Each of its entries names one
+  whole branch, never `main` and never a pattern:
+  `{"repository": "<owner/name>", "branch": "<branch>", "whose": "<who works on it>", "words": "<the owner's words>", "at": "<their UTC time>"}`.
+  That branch, its pull request and its worktree are left out of the pieces, and every report names the entry. Where the file is missing or wrong, the check looks at nothing, and says so once in a wait, with how to write it. To try again at once after a mend, remove
   `state.json` beside it. Write nothing that the file holds into a tracked file.
+
 - **Where it looks.** At the repositories that the list lets the project write to, and that are cloned here,
   without those that `leaveOut` names. The list must hold the clone of the records too, since that tells
   where the project's folder is. The goals in force are the newest dated file of the goals folder on
@@ -752,6 +757,7 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
     were run by hand outside it.
 
   No test repeats this: try it again when the arguments change.
+
 - **How it is registered.** Under `adds` of the variant `lead-coordinator`, in
   `.agent/sub-agents/templates/coordinator.md`: the same entry under `Stop` and under `PostToolUse`, with
   `asyncRewake: true` and a `timeout` of 960 seconds. `pnpm portability:fix` renders it into
@@ -767,6 +773,35 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
   check began; and `/hooks` in the Lead's session, which lists the hook if it is registered.
 - **Proof.** `agent-tools/smoke-tests/alignment-check.smoke.ts` runs both built entries with stand-ins for
   the commands that they start.
+
+## Goal gate and drift lock
+
+A Lead Coordinator works towards one goal, by a plan that was written first. The gate holds each start of an
+agent to that, at the moment of the start, and the lock stops new work while a report of drift has no answer.
+
+- **Runtime.** `PreToolUse` on `Agent|Workflow` in `.claude/settings.json`, through
+  `run-pretooluse-guard.mjs`: the built entry `agent-tools/dist/src/bin/claude-goal-gate-hook.js` (source in
+  `agent-tools/src/claude/goal-gate/`). It has no key in `policy.json`. If it crashes, the start is refused; if it is
+  not built, the start passes with a warning.
+- **Whom it binds.** The session that the goal in hand names, the one that the newest `lead-coordinator` claim
+  names, and every agent inside them. Any other session passes, and is not logged.
+- **The goal in hand** is `goal-in-hand.json`, set from the primary checkout by
+  `pnpm agent-tools alignment-check goal set`, and shown by `goal show`. Without one, the gate starts only the
+  agents that need no line, and a `planner`.
+- **What a start needs.** Its prompt holds a line `Work plan: <file name>`: a work plan that the delivery plan in
+  hand names, and that names it. `cricket-*`, `goal-alignment-reporter`, `claude-code-guide` and `web-fetch` need no
+  line. A `planner` needs `Goal: <n>` instead, and starts with no goal in hand too, so that the plan can be written.
+- **The drift lock.** Each piece that a report marks `none`, `cannot be told` or as another goal's stands in
+  `open-drift.json` with a number. While one stands there, only the agents that need no line start.
+  `pnpm agent-tools alignment-check answer --piece <n>` takes it out, with `--stopped`, `--wrong` or `--asked`. There
+  is no answer that the work was ordered: such a piece is asked, and goes on once it is in the plan. A piece that
+  moves again after its answer opens again.
+- **What the Lead is told.** At each start and after each compaction, `agent-tools/src/claude/goal-words.ts`
+  gives the goal in hand, its plan, and the drift with no answer.
+- **What is kept.** Each start, passed or refused, in `starts.jsonl`, cut to the newest 500 once past 600. The check reads it. All these
+  files stand in `.claude/logs/alignment-check/`, which git ignores.
+- **What it does not see:** work that the Lead does by hand, new work sent to an agent that already runs, and a
+  start that names a plan which it does not carry out. The next check looks for the last, by what the start says.
 
 ## Subagent limits
 
@@ -812,7 +847,7 @@ moves. The hook is an observer: it has no key in `policy.json`, and stops no too
 - **How it is registered.** Under `claude` of the variant `coordinator`, in
   `.agent/sub-agents/templates/coordinator.md`; `lead-coordinator` extends it and has it too.
   `pnpm portability:fix` renders both. So it runs only in a session started with `claude --agent
-  coordinator` or `claude --agent lead-coordinator`, and only in a folder whose trust dialog was accepted.
+coordinator` or `claude --agent lead-coordinator`, and only in a folder whose trust dialog was accepted.
 - **What it does not see.** An agent that hangs after it was woken by its own background work, since no call
   starts that run: it is told of at the next look, whatever event brings it. A wait ends with the session.
   An agent that the person stopped in the interface while it only waited, for which the host may leave no
