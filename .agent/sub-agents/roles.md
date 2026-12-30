@@ -37,8 +37,8 @@ role is done well, beyond its contract, lives in the craft its entry names.
 - **Who starts an agent.** On one computer each Coordinator starts every working seat of its lane
   and every other check, the owner's own starts apart, so that it sees them: a seat there that
   wants one asks the Coordinator its brief names. A session the owner starts there outside every
-  lane asks the Lead or, where there is none, any Coordinator there, which takes the work into a
-  lane. Any seat may start a Cricket suite (`cricket`), or a runner for a job card (§Terms, Depth).
+  lane asks the Lead or, where there is none, any Coordinator there, which starts the agent; work
+  outside a Coordinator's goal is the Lead's to give (§Lead Coordinator). Any seat may start a Cricket suite (`cricket`), or a runner for a job card (§Terms, Depth).
   A session with no Coordinator on its computer, such as a thread of a cloud project, starts what
   it wants itself; a seat's brief says whether a Coordinator runs on its computer. A workflow, a
   scripted fleet whose stages are agents, starts its stages as runners and reviewers, so a
@@ -467,8 +467,8 @@ records and its steps' plans.
   role's deliverable, then whether it is allowed and safe. "This needs doing" is a routing fact,
   not an assignment; the assignment is the owner's or its Coordinator's word naming the executor.
   Operations on shared git state (folds, merge-backs, commits on a shared checkout) go to the seat
-  that holds the index (the marshal, PDR-077), or to a delegate of a lane's Coordinator. The Lead
-  gives a fold to a lane.
+  that holds the index (the marshal, PDR-077), or to a delegate of a lane's Coordinator. A fold
+  is routine upkeep, which the Lead's agents do.
 - **Gates and evidence.** The host's hooks and CI run the gates on a seat's work, and it never runs
   them by hand beside those; its work lands green, with no bypass. It assesses claims first-hand,
   its Coordinator's included, and checks empirically what reading leaves open: the run is the
