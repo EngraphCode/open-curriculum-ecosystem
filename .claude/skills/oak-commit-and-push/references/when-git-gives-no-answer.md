@@ -82,4 +82,4 @@ Force nothing: no `git branch -f`, reset or rebase.
 4. **Otherwise** cherry-pick your commits onto the intended branch, in that branch's own worktree.
 5. Do not push the other branch. Tell its owner at once which commits are yours, and leave it as it is until they agree
    to move it.
-6. Delete each `keep-` branch once its commits are on the intended branch.
+6. Delete each `keep-` branch once every commit on it, another's too, is on the branch that it belongs to.

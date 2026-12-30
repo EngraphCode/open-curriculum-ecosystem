@@ -119,7 +119,11 @@ long survey whose worth nobody had asked about.
    prefer a few agents with sharp questions to many with broad ones, and put cheap checks together as a list for one
    agent; the several judges that a drop for good needs stay. Name the model and the effort of each, as
    `.agent/skills/start-right/references/coordinator-several-agents.md` says.
-3. **Write the script, then run one agent for each phase and read what comes back.** This pilot comes before a fleet of any
+3. **Give the program's part to a program.** Go through the design step by step: what a script can fetch, list, count,
+   compare or prove, it does once, before the first agent starts, and the agents get its result. Agents get only what is
+   left, on the lowest tier that can judge it. If each agent would run the same commands for each item, the design is
+   not finished.
+4. **Write the script, then run one agent for each phase and read what comes back.** This pilot comes before a fleet of any
    size, on any platform. If its answers would not let anybody do what step 1 says, change the design or stop.
    - Give each agent a share that it can read with care.
    - Where agents search for each item, name in the brief the search command, the most to read for each item and the
@@ -134,7 +138,7 @@ long survey whose worth nobody had asked about.
      their turns and from the run's record (the figure shown when an agent stops is only its last context), times the
      number of agents, with your own session. From 100 dollars a step back comes first. What reaches the project's limit
      is the human engineer's to decide before the run starts.
-4. **Have the design read before the human engineer, or whoever holds the work, says go.** A fault in the design is
+5. **Have the design read before the human engineer, or whoever holds the work, says go.** A fault in the design is
    repeated by every agent in the fleet.
    - **A fleet that is plainly more work than the reading of its design has three to six readers.** They are chosen by
      substance: always `assumptions-expert` and one who challenges the frame, and others as the design asks, such as for
@@ -147,18 +151,18 @@ long survey whose worth nobody had asked about.
      the specification.
    - Where the fleet is an experiment, its design is reviewed and signed, as step 4 of the skill `experiment` says, before
      any agent runs, a pilot included.
-5. **Before launch, name in each prompt the kinds of command that wait for a yes, such as recursive deletes and network
+6. **Before launch, name in each prompt the kinds of command that wait for a yes, such as recursive deletes and network
    writes, and forbid them: nobody can answer the prompt.** One such call held a run of fifteen agents at the last one.
-6. **Launch in separate runs that save their output,** on a named commit, and move results by script. The record of the
+7. **Launch in separate runs that save their output,** on a named commit, and move results by script. The record of the
    launch holds the answer to step 1, what the pilot showed, the hand sample, the tiers, and the ceiling
    where one was set.
-7. **How the computer sleeps is the human engineer's to set.** On a Mac, each run of a fleet or a workflow goes under
+8. **How the computer sleeps is the human engineer's to set.** On a Mac, each run of a fleet or a workflow goes under
    `caffeinate -dims`, started and stopped with that run: a computer that sleeps ends every monitor in the middle. No
    agent changes a power setting.
-8. **At its ceiling, or the other end that the script sets, the run ends.** Before more is started, an added
-   phase or a resumed run included, ask step 1 again of what is left, and step 3's question about limits of the whole,
+9. **At its ceiling, or the other end that the script sets, the run ends.** Before more is started, an added
+   phase or a resumed run included, ask step 1 again of what is left, and step 4's question about limits of the whole,
    with what is already used. Never split work to stay below a limit.
-9. **Report at the end** what somebody can now do that they could not do before, and what was left out.
+10. **Report at the end** what somebody can now do that they could not do before, and what was left out.
 
 ### Add or Change a Role
 

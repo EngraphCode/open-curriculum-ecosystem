@@ -305,12 +305,12 @@ describe('canonical policy: a forced recursive removal', () => {
     expect(findBlockedPattern(command, await loadBlockedPatterns())).not.toBeNull();
   });
 
-  it.each(['rm -r a && tail -f log', "git commit -F- <<'EOF'\ndocs: why rm -rf is refused\nEOF"])(
-    'allows %s',
-    async (command) => {
-      expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
-    },
-  );
+  it.each([
+    'rm -r a && grep -f names log',
+    "git commit -F- <<'EOF'\ndocs: why rm -rf is refused\nEOF",
+  ])('allows %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
+  });
 });
 
 describe('canonical policy: an interactive rebase', () => {
@@ -373,6 +373,25 @@ describe('canonical policy: the whole environment', () => {
     "env | grep -c '^NAME='",
     `node -p 'Object.keys(process.env).join(" ")'`,
   ])('allows %s, which its refusal names', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
+  });
+});
+
+describe('canonical policy: a wait without an end', () => {
+  it.each(['until test -f x; do sleep 5; done', 'watch ls', 'tail -f run.log'])(
+    'refuses %s',
+    async (command) => {
+      expect(findBlockedPattern(command, await loadBlockedPatterns())).toMatchObject({
+        match: 'unbounded-wait',
+      });
+    },
+  );
+
+  it.each([
+    "timeout 170 bash -c 'until test -f x; do sleep 10; done'",
+    'until test -f x || [ $SECONDS -gt 170 ]; do sleep 10; done',
+    'for i in 1 2 3; do test -f x && break; sleep 10; done',
+  ])('allows %s, a form that its refusal names', async (command) => {
     expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
   });
 });
