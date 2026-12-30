@@ -65,36 +65,92 @@
           {
             "move": "example/work-plans/list.md",
             "to": "example/work-plans/list.ttl"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:said1 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> ; plan:ofField plan:summary ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said2 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said3 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> ; plan:ofField plan:job ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said4 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> ; plan:ofField plan:whoGains ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said5 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> ; plan:ofField plan:impact ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said6 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000038> ; plan:ofField plan:answer ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said7 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000003e> ; plan:ofField plan:text ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said8 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000003b> ; plan:ofField plan:shows ; plan:place 1 ; plan:text \"One statement.\" .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
           }
         ],
         [
           {
             "move": "example/planning-vision.md",
             "to": "example/planning-vision.ttl"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:said1 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001> ; plan:ofField plan:summary ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said2 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said3 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001> ; plan:ofField plan:theVision ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said4 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001> ; plan:ofField plan:whoGains ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said5 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001> ; plan:ofField plan:impact ; plan:place 1 ; plan:text \"One statement.\" .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
           }
         ],
         [
           {
             "move": "example/initiatives/borrowing.md",
             "to": "example/initiatives/borrowing.ttl"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:said1 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000004> ; plan:ofField plan:summary ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said2 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000004> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said3 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000004> ; plan:ofField plan:whoGains ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said4 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000004> ; plan:ofField plan:impact ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said5 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000006> ; plan:ofField plan:text ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said6 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000007> ; plan:ofField plan:shows ; plan:place 1 ; plan:text \"One statement.\" .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
           }
         ],
         [
           {
             "move": "example/strategic-plans/first-loans.md",
             "to": "example/strategic-plans/first-loans.ttl"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:said1 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009> ; plan:ofField plan:summary ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said2 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said3 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009> ; plan:ofField plan:outcome ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said4 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009> ; plan:ofField plan:whoGains ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said5 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009> ; plan:ofField plan:impact ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said6 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000000b> ; plan:ofField plan:text ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said7 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000000c> ; plan:ofField plan:shows ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said8 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000000d> ; plan:ofField plan:text ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said9 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000000e> ; plan:ofField plan:shows ; plan:place 1 ; plan:text \"One statement.\" .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
           }
         ],
         [
           {
             "move": "example/delivery-plans/shelf.md",
             "to": "example/delivery-plans/shelf.ttl"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:said1 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010> ; plan:ofField plan:summary ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said2 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said3 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010> ; plan:ofField plan:intent ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said4 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010> ; plan:ofField plan:whoGains ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said5 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010> ; plan:ofField plan:impact ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said6 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000013> ; plan:ofField plan:text ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said7 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000014> ; plan:ofField plan:shows ; plan:place 1 ; plan:text \"One statement.\" .\nplan:said8 a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000015> ; plan:ofField plan:text ; plan:place 1 ; plan:text \"One statement.\" .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
           }
         ],
         [
           {
             "move": "example/job-cards/which-names.md",
             "to": "example/job-cards/which-names.ttl"
+          },
+          {
+            "keep": "version",
+            "of": "example/job-cards/which-names.ttl"
+          },
+          {
+            "keep": "card id",
+            "of": "example/job-cards/which-names.ttl"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:cardSummary a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:summary ; plan:place 1 ; plan:text \"One tool has two names.\" .\nplan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\nplan:cardWhoGains a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:whoGains ; plan:place 1 ; plan:text \"The one who writes the list.\" .\nplan:cardImpact a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:impact ; plan:place 1 ; plan:text \"Households trust the list.\" .\nplan:firstPrecondition a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000049> ; plan:ofField plan:precondition ; plan:place 1 ; plan:text \"The list of tools is there.\" .\nplan:firstAction a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000049> ; plan:ofField plan:action ; plan:place 1 ; plan:text \"Run the program that prints the names in pairs.\" .\nplan:firstExpected a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000049> ; plan:ofField plan:expected ; plan:place 1 ; plan:text \"Each pair stands on a line.\" .\nplan:firstEvidence a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000049> ; plan:ofField plan:evidence ; plan:place 1 ; plan:text \"The number of lines.\" .\nplan:nextPrecondition a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000004a> ; plan:ofField plan:precondition ; plan:place 1 ; plan:text \"The pairs are printed.\" .\nplan:nextAction a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000004a> ; plan:ofField plan:action ; plan:place 1 ; plan:text \"Mark each pair that names one tool.\" .\nplan:nextRecognises a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000004a> ; plan:ofField plan:recognises ; plan:place 1 ; plan:text \"Two names for one tool.\" .\nplan:nextExpected a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000004a> ; plan:ofField plan:expected ; plan:place 1 ; plan:text \"Each pair has a mark or none.\" .\nplan:nextEvidence a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000004a> ; plan:ofField plan:evidence ; plan:place 1 ; plan:text \"The marked pairs.\" .\nplan:cardCriterion a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000004b> ; plan:ofField plan:text ; plan:place 1 ; plan:text \"Each pair is judged.\" .\nplan:cardProof a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000004c> ; plan:ofField plan:shows ; plan:place 1 ; plan:text \"The number of judged pairs is the number of pairs.\" .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
           }
         ]
       ]

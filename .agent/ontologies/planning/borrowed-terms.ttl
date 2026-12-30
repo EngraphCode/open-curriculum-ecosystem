@@ -72,3 +72,4 @@ skos:definition a plan:BorrowedTerm ; rdfs:comment "What a term means, which the
 skos:inScheme a plan:BorrowedTerm ; rdfs:comment "The list that a theme is on." .
 xsd:date a plan:BorrowedTerm ; rdfs:comment "The type of a day alone, told from a whole time." .
 xsd:dateTime a plan:BorrowedTerm ; rdfs:comment "The type of a whole time, in which the first or the last moment of a day is written to compare it." .
+xsd:string a plan:BorrowedTerm ; rdfs:comment "The type of a text, by which a field is found that may hold prose." .

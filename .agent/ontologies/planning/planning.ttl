@@ -1271,6 +1271,52 @@ plan:advisory plan:onlyInPlans true .
 plan:estimateMinutes plan:onlyInPlans true .
 plan:writes plan:onlyInPlans true .
 
+plan:isProse a owl:DatatypeProperty ;
+  dcterms:identifier "01a2c3c4-536f-7926-8075-a02af6420791" ;
+  rdfs:label "is prose"@en ;
+  skos:definition "Whether the text of this field says something, so that in Turtle it stands in entries, one for each statement. It is false of a name, a title, the question that heads a decision, a path, a command, and what the program works out."@en ;
+  rdfs:domain rdf:Property ;
+  rdfs:range xsd:boolean .
+
+plan:summary plan:isProse true .
+plan:theVision plan:isProse true .
+plan:outcome plan:isProse true .
+plan:intent plan:isProse true .
+plan:job plan:isProse true .
+plan:why plan:isProse true .
+plan:impact plan:isProse true .
+plan:whoGains plan:isProse true .
+plan:when plan:isProse true .
+plan:value plan:isProse true .
+plan:happened plan:isProse true .
+plan:notYet plan:isProse true .
+plan:text plan:isProse true .
+plan:shows plan:isProse true .
+plan:answer plan:isProse true .
+plan:whyDropped plan:isProse true .
+plan:reconsiderWhen plan:isProse true .
+plan:precondition plan:isProse true .
+plan:action plan:isProse true .
+plan:expected plan:isProse true .
+plan:evidence plan:isProse true .
+plan:recognises plan:isProse true .
+
+plan:title plan:isProse false .
+plan:pageHeading plan:isProse false .
+plan:who plan:isProse false .
+plan:question plan:isProse false .
+plan:advisory plan:isProse false .
+plan:path plan:isProse false .
+plan:writes plan:isProse false .
+plan:runs plan:isProse false .
+plan:script plan:isProse false .
+plan:command plan:isProse false .
+plan:leftEmpty plan:isProse false .
+plan:idBefore plan:isProse false .
+plan:readFrom plan:isProse false .
+plan:filePath plan:isProse false .
+plan:gainNotRead plan:isProse false .
+
 plan:maxLines a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3ba0-7b51-a5a2-ac230d34c83d" ;
   rdfs:label "most lines"@en ;

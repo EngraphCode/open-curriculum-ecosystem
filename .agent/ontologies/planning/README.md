@@ -95,6 +95,7 @@ The families of the rules that are queries:
 | `order`        | What comes before what: waits and places in an order                 |
 | `paths`        | The files that a plan names, and where the plan itself is            |
 | `repositories` | Which repositories a run reads together                              |
+| `prose`        | Whether the prose of a plan in Turtle stands in entries              |
 | `requests`     | What one request says of another                                     |
 | `states`       | The state of a plan beside the one it had, and those around it       |
 | `upkeep`       | What a repair restores, and when it may start                        |
@@ -285,6 +286,29 @@ what it holds back, of a `plan:ToldNoWait` its two things, and of all four class
 kind. Whatever else is missing is let pass. One passing case reads an entry as all 19 kinds, each a `plan:EntryKind`, so
 it fails if one of them is no longer declared. And 19 cases each show that one kind is refused where the meaning of an
 order belongs.
+
+**No field of a plan in Turtle holds a block of prose.** `plan:isProse` says in `planning.ttl` of each field whose value is a
+text whether it is prose. `ontology-prose` refuses a field of a plan, a part or a gain that does not say it, so a new one
+cannot be forgotten. Three rules hold the plans to it:
+
+- `prose-not-in-entries` refuses a text in a field of prose with no entry beside it, also a text of one sentence. The
+  text of `plan:whoGains` becomes gains, whose `when`, `value`, `happened` and `notYet` are prose, and whose `who` is a name.
+  A gain may have any address, also the one that the program would make, such as `<plan>/gain/1`. If no gain of the plan has an entry, `plan:whoGains` is refused, once for all of them.
+- `entry-holds-more` refuses an entry whose own text has a paragraph break, a heading beside a text, a list, a line that is a rule, two rows of a table, or its line of dashes, also inside a quotation.
+  The same forms are refused in a name, which needs no entry:
+  each field that `plan:isProse` says is no prose, such as `plan:title`, `plan:who` and `plan:question`. Its query lists those that are left out: paths, commands, scripts, and what the program works out.
+  One row of a table is one entry, the head row too, since a cell alone says nothing. The line breaks between the rows and the line of
+  dashes stand in the layout. An entry that is one block of code, and nothing else, is let pass.
+  A block of code inside a quotation is refused if it has an empty line in it. A heading alone is let pass, but not
+  where its text begins or ends with a line break, since the break belongs in the layout. A line is taken for a heading only where a space
+  or a tab follows its one to six `#` signs. Such a line in a block of code beside a text, or in a quoted block of code, is refused too. A heading
+  marked by a line of one or two signs under it (`X\n--`) is not seen. Three or more (`X\n---`, `X\n===`) are refused as a line that is a rule.
+- `layout-holds-words` refuses a layout with more in it than space, line breaks, bars, lines of dashes, and the marks of a heading, a quotation, a task and a
+  list, with its numbers.
+
+These things pass, and only a reader can see them: two statements in one paragraph or one sentence, a quotation beside a text with no empty line between them, and prose that is dressed as code.
+A plan that is a page is passed over, since a page has no word for an entry, so these
+rules do not say that every plan is free of blocks. The plans of the cases, and the vision of this repository, are pages. A record or a request is no plan, and is not looked at.
 
 ## Which files a job card speaks of
 
