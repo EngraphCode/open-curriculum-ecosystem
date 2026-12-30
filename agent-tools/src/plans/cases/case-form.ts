@@ -144,6 +144,7 @@ export const printFile = z.strictObject({
         requestList: lines,
         events: lines,
         notAdvanced: lines,
+        goalsInForce: lines,
         inProgress: lines,
         ready: lines,
         notReady: lines,

@@ -16,13 +16,11 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { CouldNotRunError } from './command-result.js';
 import type { Untold } from './find-plans.js';
 import { loadPlans } from './load-plans.js';
+import { ANOTHER_COMMIT } from './main-commit.js';
 import type { Past } from './main-files.js';
 import { onOneLine } from './print.js';
 import { planIn, type Checkout } from './read-roots.js';
 import { PLAN, RDF_TYPE } from './vocabulary.js';
-
-export const ANOTHER_COMMIT =
-  'To run the change that mends it, give with `--against` the last commit of main that has no such fault.';
 
 /** What there is where main has nothing. */
 export const NOTHING: FrontMatterGraph = {

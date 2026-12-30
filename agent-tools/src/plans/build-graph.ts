@@ -7,24 +7,20 @@
 import { posix } from 'node:path';
 
 import type { Quad } from '@oaknational/graph-core/term';
-import type {
-  FrontMatterError,
-  FrontMatterGraph,
-  PlanOrigin,
-} from '@oaknational/graph-ingest/front-matter';
+import type { FrontMatterError, PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 import type { DerivedRelation, ReadyRelation, RuleQuery } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { madeBy, withDerivedPlaces } from './derived-places.js';
-import { entriesTwice, entryFacts } from './entry-facts.js';
+import { entryFacts } from './entry-facts.js';
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
-import { formsOf } from './forms.js';
+import type { GoalFault } from './goals/read-goals.js';
 import { findOut } from './found-facts.js';
 import { headingsOf } from './headings.js';
 import type { RepositoryLists } from './list-facts.js';
-import { loadPlans } from './load-plans.js';
+import { loadRun, type GoalsOfRun } from './load-run.js';
 import { mainFacts, type RelationError } from './main-facts.js';
 import { markTermsOf, type MarkTerms } from './mark-terms.js';
 import { refuseUnknownGraphsOfRules } from './named-graphs.js';
@@ -58,7 +54,7 @@ export interface PlanningOntology {
 }
 
 /** All that one run is made over: the plans, and with which others those of each repository are read. */
-export interface RunSet extends PlanSet {
+export interface RunSet extends PlanSet, GoalsOfRun {
   readonly lists: RepositoryLists;
 }
 
@@ -173,18 +169,11 @@ export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly s
   );
 }
 
-/** Load the pages of a run, and refuse an address of an entry or a gain that another file has too. */
-async function loadRun(
-  { plans, records }: RunSet,
-  ontology: PlanningOntology,
-): Promise<Result<FrontMatterGraph, readonly FrontMatterError[]>> {
-  const loaded = await loadPlans([...plans, ...records], formsOf(ontology));
-  const twice = loaded.ok ? entriesTwice(plans, loaded.value) : [];
-  return twice.length > 0 ? err(twice) : loaded;
-}
+/** Why there is no graph: a file that cannot be read, or a fault of the ontology. */
+export type GraphFault = FrontMatterError | GoalFault | RelationError | NoTermError;
 
 /**
- * Make one graph of the plans, what is said of their entries, the decision records, the terms of the
+ * Make one graph of the plans, the goals, what is said of their entries, the decision records, the terms of the
  * ontology, what the program finds out about the run, and the relations that are derived from all of these.
  *
  * While any file cannot be read there is no graph: the error is every fault of
@@ -195,20 +184,21 @@ export async function buildGraph(
   run: RunSet,
   ontology: PlanningOntology,
   places: PlaceFinder,
-): Promise<Result<PlanningGraph, readonly (FrontMatterError | RelationError | NoTermError)[]>> {
+): Promise<Result<PlanningGraph, readonly GraphFault[]>> {
   const { plans, main, lists } = run;
   const { classes, context, relations, terms } = ontology;
   const loaded = await loadRun(run, ontology);
   if (!loaded.ok) {
     return loaded;
   }
-  const { quads } = loaded.value;
-  const found = await findOut(loaded.value, run, ontology, places);
+  const { goals, goalsThen, pages } = loaded.value;
+  const { quads } = pages;
+  const found = await findOut(pages, run, ontology, places);
   const facts = withTerms(found.facts, terms);
   if (!facts.ok) {
     return err([facts.error]);
   }
-  const held = mainFacts(main, lists.onMain, ontology);
+  const held = mainFacts({ plans: main, goals: goalsThen }, lists.onMain, ontology);
   if (!held.ok) {
     return err([held.error]);
   }
@@ -218,6 +208,7 @@ export async function buildGraph(
     ...quads,
     ...partFacts(quads, classes),
     ...entryFacts(plans),
+    ...goals.quads,
   ];
   const derived = deriveFrom(stated, held.value, relations);
   if (!derived.ok) {
@@ -227,7 +218,7 @@ export async function buildGraph(
     stated,
     derived: derived.value,
     quads: [...stated, ...derived.value.flatMap(({ quads: made }) => made)],
-    origins: found.origins,
+    origins: new Map([...found.origins, ...goals.origins]),
     wholes: new Set(
       quads
         .filter(({ predicate }) => predicate.value === `${PLAN}readFrom`)

@@ -1,0 +1,11 @@
+# Compares the time of each signature and of each acceptance with the present.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:signedAt ?at .
+  FILTER(?at > <urn:value:now>)
+  BIND(sh:Violation AS ?severity)
+  BIND("This `plan:signedAt` lies in the future. Read the time from the record of the human engineer's words, or, for the Lead Coordinator, from the clock." AS ?message)
+}

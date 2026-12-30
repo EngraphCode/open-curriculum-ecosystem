@@ -63,14 +63,20 @@ function saidOf(
   return facts.ok ? ok([...quads, ...partFacts(quads, classes), ...facts.value]) : facts;
 }
 
+/** What the files of main say: the plans of each repository, and the goals of all. */
+interface SaidOnMain {
+  readonly plans: readonly FrontMatterGraph[];
+  readonly goals: readonly Quad[];
+}
+
 /**
- * Say what main held of every repository, its plans and its list, in the graph that the vocabulary declares for it.
+ * Say what main held of every repository, its plans, its goals and its list, in the graph that the vocabulary declares for it.
  *
  * The relations are derived from it alone, so that a rule finds them on both sides. Where the
  * vocabulary has no such graph, or no term for what is said there, the run is refused.
  */
 export function mainFacts(
-  main: readonly FrontMatterGraph[],
+  main: SaidOnMain,
   lists: readonly RepositoryList[],
   ontology: FactTerms,
 ): Result<readonly Quad[], RelationError | NoTermError> {
@@ -78,8 +84,8 @@ export function mainFacts(
   if (!said.ok) {
     return said;
   }
-  const facts: Quad[] = [...said.value];
-  for (const graph of main) {
+  const facts: Quad[] = [...said.value, ...main.goals];
+  for (const graph of main.plans) {
     const ofPlans = saidOf(graph, ontology);
     if (!ofPlans.ok) {
       return ofPlans;

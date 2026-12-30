@@ -5,7 +5,7 @@
  */
 
 import type { CouldNotRunError } from './command-result.js';
-import type { PlanFile } from './file-system.js';
+import type { PlanFile, TextFile } from './file-system.js';
 
 /** A file of Turtle that cannot be read as a plan, by its path, and why. */
 export interface Unread {
@@ -17,6 +17,12 @@ export interface Unread {
 export interface ReadFiles {
   readonly files: readonly PlanFile[];
   readonly unread: readonly Unread[];
+}
+
+/** The same for a folder of plans, which may hold goals too. */
+export interface FolderRead extends ReadFiles {
+  /** The files of goals, which are no plans. */
+  readonly goals: readonly TextFile[];
 }
 
 /** Every one of these as one error, with a line for each, or nothing where there is none. */

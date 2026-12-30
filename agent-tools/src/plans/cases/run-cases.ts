@@ -40,7 +40,7 @@ async function checkSet(
   if (!laid.ok) {
     return laid;
   }
-  const { plans, records, repositories, registers, lists, places, ontology: files } = laid.value;
+  const { plans, places, ontology: files } = laid.value;
   const ontology = ontologies.of(files);
   if (!ontology.ok) {
     return err(ontology.error.message);
@@ -50,7 +50,7 @@ async function checkSet(
     return main;
   }
   const checked = await checkPlans(
-    { plans, records, repositories, registers, lists, main: main.value },
+    { ...laid.value, main: main.value },
     ontology.value,
     places,
     ground.facts.now,

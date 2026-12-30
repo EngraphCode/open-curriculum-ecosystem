@@ -13,6 +13,7 @@ import type { PlanningOntology } from './build-graph.js';
 import { couldNotRun, type CommandResult } from './command-result.js';
 import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
 import { readOne, type ReadError, type TextFile } from './file-system.js';
+import { stampGoals } from './goals/stamp-goals.js';
 import { inOrder } from './in-order.js';
 import { foldersNotRead } from './plan-lists.js';
 import { fileOf } from './places.js';
@@ -92,6 +93,43 @@ async function stampFile(
   return put.ok ? ok(true) : err([put.error]);
 }
 
+/** Write the mark of each signature that waits for one into the files of goals. With no such file there is no line. */
+async function stampFilesOfGoals(
+  all: readonly Pick<PlansOfRepository, 'checkout' | 'goals'>[],
+  fileSystem: PlanWriter,
+): Promise<{
+  readonly lines: readonly string[];
+  readonly left: readonly ReturnType<typeof notStamped>[];
+}> {
+  const written: string[] = [];
+  const left: ReturnType<typeof notStamped>[] = [];
+  const found = all.flatMap(({ checkout: { top }, goals }) => goals.map((file) => ({ top, file })));
+  for (const { top, file } of found) {
+    const stamped = stampGoals(file.text);
+    if (!stamped.ok) {
+      left.push(notStamped(file, [{ name: 'bad-goals', message: stamped.error }]));
+      continue;
+    }
+    if (stamped.value === file.text) {
+      continue;
+    }
+    const put = await writeOne(fileSystem, path.join(top, file.path), stamped.value);
+    if (put.ok) {
+      written.push(onOneLine(`- ${fileOf(file)}`));
+    } else {
+      left.push(notStamped(file, [put.error]));
+    }
+  }
+  const lines =
+    found.length === 0
+      ? []
+      : [
+          `Stamped ${String(written.length)} of ${String(found.length)} files of goals`,
+          ...written.toSorted(inOrder),
+        ];
+  return { lines, left };
+}
+
 /**
  * Write an id for each `id: new` of a page, and a new version into each plan whose text has changed,
  * wherever the plan lies. A plan that cannot be read or written is named with why, the others are stamped,
@@ -121,11 +159,14 @@ export async function stampPlans(
       written.push(fileOf(one.plan));
     }
   }
+  const goals = await stampFilesOfGoals(all.value, stamping.fileSystem);
+  left.push(...goals.left);
   const causes = left.toSorted((a, b) => inOrder(a.file, b.file)).flatMap((one) => one.lines);
   const output = [
     ...listLines(all.value),
     `Stamped ${String(written.length)} of ${String(count)} plans`,
     ...written.toSorted(inOrder).map((file) => onOneLine(`- ${file}`)),
+    ...goals.lines,
   ];
   return left.length === 0
     ? said(output)

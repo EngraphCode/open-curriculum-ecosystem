@@ -11,6 +11,8 @@ import { ok, type Result } from '@oaknational/result';
 import type { CouldNotRunError } from './command-result.js';
 import { readEveryPlan, type PlansOfRepository } from './every-plan.js';
 import { placesIn, type PlaceFinder } from './find-places.js';
+import type { GoalFile } from './goals/read-goals.js';
+import type { GoalsOfRun } from './load-run.js';
 import { readMain, type Reading } from './main-plans.js';
 import type { OnMain } from './on-main.js';
 import { eachIdOnce } from './one-id-on-main.js';
@@ -27,7 +29,7 @@ import { planIn, type PlanSet, type Root } from './read-roots.js';
 type Sources = TodaysSources & Reading;
 
 export interface Gathered extends ReadRegisters {
-  readonly plans: PlanSet;
+  readonly plans: PlanSet & GoalsOfRun;
   readonly places: PlaceFinder;
   readonly lists: readonly ReadLists[];
   /** What main held of each repository. */
@@ -43,6 +45,7 @@ interface Read {
   /** Its requests, and the register that holds them. */
   readonly asked: RequestsRead;
   readonly main: OnMain;
+  readonly goals: readonly GoalFile[];
 }
 
 /** Read what main held of a repository, and give each plan the id that it had there. */
@@ -71,12 +74,26 @@ async function withMain(
     return idBefore === undefined ? plan : { ...plan, idBefore };
   });
   const read = { ...lists, onMain: folders, leftOnMain: main.value.leftToAnother };
-  return ok({ repository, top, lists: read, plans, asked: asked.value, main: main.value });
+  return ok({
+    repository,
+    top,
+    lists: read,
+    plans,
+    asked: asked.value,
+    main: main.value,
+    goals: found.goals,
+  });
 }
 
 /** Each folder of plans of a repository that is left to another check, with the repository before it. */
 const leftOutOf = ({ repository, lists: { lists } }: Read): readonly string[] =>
   lists.left_to_another_check.map(({ folder }) => `${repository}/${folder}`);
+
+/** The files of goals of every repository, today and on main. */
+const goalsOf = (all: readonly Read[]): GoalsOfRun => ({
+  goals: all.flatMap(({ goals }) => goals),
+  goalsOnMain: all.flatMap(({ main }) => main.goals),
+});
 
 /** Read all that is asked for. Nothing is judged while any of it is missing. */
 export async function gather(
@@ -117,6 +134,7 @@ export async function gather(
         lists.register_of_requests === undefined ? [] : [repository],
       ),
       main: onMain.value,
+      ...goalsOf(all),
     },
     places: placesIn(checkouts, fileSystem),
     lists: all.map(({ lists }) => lists),

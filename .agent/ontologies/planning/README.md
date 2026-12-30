@@ -48,8 +48,8 @@ with that list in it, since the check compares the plans with those of main. Whi
 
 ## What the ontology holds
 
-The six levels of plan, what each holds, how they relate, and every rule that a program holds them to. To change
-anything here, follow
+The six levels of plan, the goals that stand above them, what each holds, how they relate, and every rule that a
+program holds them to. To change anything here, follow
 [changing the framework](../../skills/planning/plan/references/changing-the-framework.md).
 
 | File or folder       | What it holds                                                                                       |
@@ -88,6 +88,7 @@ The families of the rules that are queries:
 | `delivery`     | The stages, the pull requests and the checkpoints of a delivery plan |
 | `ends`         | What holds of a plan when it ends, and from then on                  |
 | `fields`       | What one plan says: its level, its values, its proofs and its page   |
+| `goals`        | What a set of goals says as a whole, and beside other sets and main  |
 | `ids`          | Ids and versions                                                     |
 | `links`        | What a plan serves, up to the vision, and what it belongs to         |
 | `ontology`     | The ontology itself                                                  |
@@ -162,6 +163,40 @@ Three things are no matter of one property and one moment, and have a rule of th
 the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to work that is
 called the answer to an advisory, a bug fix or maintenance, and that the main branch has as work which needs it, also before it starts.
 `started-left-main` keeps the plan itself.
+
+## The goals above the plans
+
+A `plan:GoalSet` holds the goals that work is checked against. It is no level of plan, and no plan has a field of its
+terms: a goal names the plan that carries it, and the plan says nothing of the goal. A file of goals is Turtle, holds one
+set, and gives each part an address of its own and its class.
+
+- **What a goal says** stands in statements, each with its place: `plan:hasGoalStatement` for what it wants, and
+  `plan:metWhen` for what shows that it is met. Joined in their order with one space between them, they are the text
+  that was agreed, to the letter.
+- **A signature** says as whom it is given, by whom, when, and which goals it covers. The human engineer's covers them
+  all, and alone puts the set in force, from its own time. The Lead Coordinator's may cover some, with an objection.
+- **The mark of the signed text,** `plan:signedMark`, is of the goals that the signature covers. The program works out that
+  of the present text, and `goal-signed-text` compares the two. Which plans carry a goal, and its acceptance, are in no
+  mark, so they change with no new signature.
+- **A goal that no plan carries** has no `plan:carriedBy`. A plan that carries only a part says so in `plan:carriesInPart`.
+- **A goal, or a whole set, ends** by a `plan:GoalAcceptance` of the human engineer, or when a later set replaces it.
+
+**Where the files stand:** in a folder `goals/` beside the folders of the levels, one file for each set, named by its day,
+such as `2026-12-30.ttl`. A second set of one day has a letter as well: `2026-12-30-b.ttl`. A repository with no such folder has
+no goals, which is no fault. The plans command reads and checks the files with the plans. To write one, take its ids from
+`pnpm agent-tools:plans --ids <number>`, give each signature `plan:signedMark "new"`, and run `--stamp`, which writes the mark.
+
+**The set in force** is worked out, and no file says it: the human engineer signed it, no signed set replaces it, and it is
+not accepted as complete. `goal-sets-in-force` refuses two such sets, so it is the newest. Another program finds it by
+`queries/answers/goals-in-force.rq`, and the command prints its goals. A set that is replaced or complete keeps its file.
+`goal-agreement-stays` holds each set, the signature of the human engineer and each acceptance to what the main branch has. The
+goals of that branch are compared only in the folder of plans that the check is given today. If that folder moves, its signed
+goals are not compared, and that is for a reviewer to see.
+
+**Each part has one place.** `goal-part-held-once` refuses a goal, a statement, a carrier, a signature or an acceptance that
+two things hold, so one acceptance ends one goal or one set. `goal-accepted-after-signed` refuses a new acceptance that is
+dated before the human engineer signed the set. One that the main branch has may be older than a new signature, as long as
+the statements of what was accepted are the same there, each with its place and text. Each time gives its zone.
 
 ## Comparing two texts of a plan
 

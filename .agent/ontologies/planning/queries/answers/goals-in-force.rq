@@ -1,0 +1,17 @@
+# The set of goals that is in force, with each statement of what its goals want. The human engineer signed it, no signed
+# set replaces it, and it is not accepted as complete. The rule goal-sets-in-force refuses two such sets, so there is one at
+# most, and it is the newest. With none in force there is no row.
+PREFIX plan: <https://example.org/oce/planning#>
+
+SELECT DISTINCT ?set ?since ?goal ?place ?statementPlace ?text ?isEnded
+WHERE {
+  ?set a plan:GoalSet ; plan:hasGoalSignature/plan:signedAs plan:humanEngineer .
+  FILTER NOT EXISTS { ?set plan:hasGoalAcceptance ?laterAccepted }
+  FILTER NOT EXISTS { ?later plan:replacesGoalSet ?set ; plan:hasGoalSignature/plan:signedAs plan:humanEngineer }
+  ?set plan:hasGoalSignature ?signature ; plan:hasGoal ?goal .
+  ?signature plan:signedAs plan:humanEngineer ; plan:signedAt ?since .
+  ?goal plan:goalPlace ?place ; plan:hasGoalStatement ?statement .
+  ?statement plan:goalPlace ?statementPlace ; plan:goalText ?text .
+  BIND(EXISTS { ?goal plan:hasGoalAcceptance ?done } AS ?isEnded)
+}
+ORDER BY ?place ?statementPlace

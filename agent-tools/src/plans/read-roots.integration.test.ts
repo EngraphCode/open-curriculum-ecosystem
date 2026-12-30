@@ -40,6 +40,7 @@ describe('readRoots', () => {
     expect(await readRoots(roots, tree)).toStrictEqual({
       ok: true,
       value: {
+        goals: [],
         repositories: ['alpha', 'beta'],
         plans: [
           { repository: 'alpha', path: 'a.md', text: 'A' },
