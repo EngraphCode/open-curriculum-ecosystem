@@ -2,6 +2,7 @@ import { sessionIdPrefix } from '../collaboration-state/identity.js';
 import { deriveIdentity } from '../core/agent-identity/index.js';
 import { stripSessionIdTag } from '../core/agent-identity/session-seed.js';
 import { shellSingleQuote } from '../core/shell-single-quote.js';
+import { afterCompactionContext, type ReadTextFile } from './after-compaction.js';
 
 /**
  * Environment inputs consumed by the Claude `SessionStart` identity hook.
@@ -26,6 +27,8 @@ export interface ClaudeSessionIdentityHookEnvironment {
    * seed on CLI seats.
    */
   readonly CLAUDE_CODE_REMOTE_SESSION_ID?: string;
+  /** The project's folder. Without it, no page can be named after a compaction. */
+  readonly CLAUDE_PROJECT_DIR?: string;
 }
 
 /**
@@ -94,17 +97,27 @@ export function resolveSessionIdentity(
  * Plan Claude Code `SessionStart` hook output and env-file persistence.
  *
  * @param input - Raw stdin JSON and environment values.
+ * @param readTextFile - Reads the agent files that name a role's template, after
+ *   a compaction only.
  * @returns Hook stdout payload plus an optional env-file write description.
  */
 export function planClaudeSessionIdentityHook(
   input: ClaudeSessionIdentityHookInput,
+  readTextFile: ReadTextFile,
 ): ClaudeSessionIdentityHookPlan {
   const identity = resolveSessionIdentity(input);
   if (identity === undefined) {
     return { hookOutput: {} };
   }
   const { sessionId, displayName, prefix } = identity;
-  const additionalContext = identityContext({ displayName, prefix });
+  const identityText = identityContext({ displayName, prefix });
+  const afterCompaction = afterCompactionContext({
+    stdinText: input.stdinText,
+    projectRoot: nonEmpty(input.environment.CLAUDE_PROJECT_DIR),
+    readTextFile,
+  });
+  const additionalContext =
+    afterCompaction === undefined ? identityText : `${identityText}\n\n${afterCompaction}`;
 
   const hookOutput: ClaudeSessionIdentityHookOutput = {
     hookSpecificOutput: {
@@ -153,6 +166,7 @@ export function claudeSessionIdentityHookEnvironmentFromProcessEnv(
     ...(env.PRACTICE_AGENT_IDENTITY_OVERRIDE === undefined
       ? {}
       : { PRACTICE_AGENT_IDENTITY_OVERRIDE: env.PRACTICE_AGENT_IDENTITY_OVERRIDE }),
+    ...(env.CLAUDE_PROJECT_DIR === undefined ? {} : { CLAUDE_PROJECT_DIR: env.CLAUDE_PROJECT_DIR }),
   };
 }
 

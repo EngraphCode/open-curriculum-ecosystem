@@ -5,14 +5,19 @@
  * @packageDocumentation
  */
 
+import path from 'node:path';
+
 import { lateFrontMatters, splitFile } from '@oaknational/graph-ingest/front-matter';
 import { mapErr, ok, type Result } from '@oaknational/result';
 import { isAlias, isMap, isScalar, isSeq, parseAllDocuments } from 'yaml';
 
 import type { GitRunner } from '../coordination/git.js';
 import type { CouldNotRunError } from './command-result.js';
-import { readOne, type PlanFileSystem, type TextFile } from './file-system.js';
+import { readOne, type PlanFile, type PlanFileSystem, type TextFile } from './file-system.js';
+import type { PageTerms } from './page-terms.js';
 import type { PlanWords } from './plan-words.js';
+import { isTurtle, pageAsRead, speaksOfPlans, typesFromTurtle } from './turtle-page.js';
+import type { ReadFiles, Unread } from './unread.js';
 
 /** The types of what a plan links to by its id, and that is no plan. */
 const RECORDS: ReadonlySet<string> = new Set(['DecisionRecord', 'ThingInUse']);
@@ -165,10 +170,10 @@ export function filesOf(
  * Name each file that was read from the disk as git names it. A Mac can hold a name with its accents
  * apart where git gives it with them joined, and the file would then be read twice, as its own copy.
  */
-export function asGitSpells(
-  read: readonly TextFile[],
+export function asGitSpells<T extends Pick<TextFile, 'path'>>(
+  read: readonly T[],
   files: readonly string[],
-): readonly TextFile[] {
+): readonly T[] {
   const inGit = new Set(files);
   const spelled = new Map(files.map((file) => [file.normalize('NFC'), file]));
   return read.map((file) =>
@@ -178,20 +183,57 @@ export function asGitSpells(
   );
 }
 
-/** Read each Markdown file of these. One that git lists and that is gone is taken out by this change. */
-export async function readMarkdown(
+/** How a file of Turtle is read as a page. */
+interface ReadingTurtle {
+  readonly terms: PageTerms;
+  /** Whether a file lies in a folder that is left out, where a plan is counted and not judged. */
+  readonly isOut: (file: string) => boolean;
+}
+
+/** The text that is judged of a file: that of the page, where it is Turtle. Nothing where that holds no plan. */
+async function asPage(
+  checkout: string,
+  file: TextFile,
+  { terms, isOut }: ReadingTurtle,
+): Promise<Result<PlanFile | undefined, CouldNotRunError>> {
+  if (!isTurtle(file.path)) {
+    return ok(file);
+  }
+  // Another ontology in the checkout, with a fault in it or none, is no matter of the plans.
+  if (!speaksOfPlans(file.text)) {
+    return ok(undefined);
+  }
+  const place = path.join(checkout, file.path);
+  return isOut(file.path) ? typesFromTurtle(file, terms, place) : pageAsRead(file, terms, place);
+}
+
+/**
+ * Read each Markdown file of these, and each file of Turtle that holds a plan, as the page of the
+ * plan. One that git lists and that is gone is taken out by this change. Each that is no good Turtle,
+ * or no plan as it stands, is given with why.
+ */
+export async function readTexts(
   checkout: string,
   files: readonly string[],
   fileSystem: PlanFileSystem,
-): Promise<Result<readonly TextFile[], CouldNotRunError>> {
-  const texts: TextFile[] = [];
-  for (const file of files.filter(isMarkdown)) {
+  turtle: ReadingTurtle,
+): Promise<Result<ReadFiles, CouldNotRunError>> {
+  const texts: PlanFile[] = [];
+  const unread: Unread[] = [];
+  for (const file of files.filter((one) => isMarkdown(one) || isTurtle(one))) {
     const read = await readOne(fileSystem, checkout, file);
-    if (read.ok) {
-      texts.push(read.value);
-    } else if (read.error.name !== 'missing-file') {
+    if (!read.ok && read.error.name === 'missing-file') {
+      continue;
+    }
+    if (!read.ok) {
       return read;
     }
+    const page = await asPage(checkout, read.value, turtle);
+    if (!page.ok) {
+      unread.push({ path: file, error: page.error });
+    } else if (page.value !== undefined) {
+      texts.push(page.value);
+    }
   }
-  return ok(texts);
+  return ok({ files: texts, unread });
 }

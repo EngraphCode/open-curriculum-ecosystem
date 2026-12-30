@@ -1,0 +1,60 @@
+# Looks in the text of each entry, and in each name of a plan in Turtle, for what shows by its form alone that it holds more than one statement: a paragraph break, a heading beside a text, a list, a line that is a rule, or more of a table than one row.
+# The layout between two entries stands in `plan:layoutBefore` and `plan:layoutAfter`, so the text of an entry has none of it. A line that merely runs on is let pass.
+# A number opens a list on the first line, and on a later one only where it is 1, as on a page: "in\n2026. Nobody" is one paragraph.
+# One row of a table is one statement, the head row too, since a cell alone says nothing. The line breaks beside a row and the line of dashes are layout.
+# A line that opens with a bar is a row. Of lines that do not, two that follow each other and have a bar each are taken for rows. A bar in code or after a backslash is not counted there.
+# The marks of a quotation are taken off each line first, so that what stands inside one is read as it is outside.
+# One block of code is one thing, whatever stands in it. An entry is passed over only where it holds nothing else: a fence inside, up to three spaces in, ends the block, as on a page.
+# A quoted block of code is not passed over, so an empty line in it is a paragraph break.
+# A heading alone is one statement. A quotation beside a text is let pass, since the two can be one: "Nobody said:\n> no".
+# A name is a field that `plan:isProse` says is no prose, and that is no path, no command, nothing that the program works out and no line that another rule refuses whole. A new field is looked at until it is named here.
+# Two statements in one paragraph, or in one sentence, are for a reader to see.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    ?subject a plan:Entry ; plan:text ?text .
+    FILTER(!REGEX(?text, "^```[^`\\n]*\\n( {0,3}([^ `\\n][^\\n]*|`{1,2}([^`\\n][^\\n]*)?)?\\n| {4}[^\\n]*\\n)*```$"))
+    FILTER(!REGEX(?text, "^~~~[^~\\n]*\\n( {0,3}([^ ~\\n][^\\n]*|~{1,2}([^~\\n][^\\n]*)?)?\\n| {4}[^\\n]*\\n)*~~~$"))
+  } UNION {
+    ?level rdfs:subClassOf plan:Plan .
+    ?plan a ?level ; plan:filePath ?path .
+    FILTER(STRENDS(?path, ".ttl"))
+    {
+      # What a group binds is worked out before it meets the rest, so each group asks for the plan itself.
+      ?plan plan:filePath ?own .
+      BIND(?plan AS ?subject)
+    } UNION {
+      ?holds rdfs:subPropertyOf plan:holds .
+      ?plan ?holds ?subject .
+    } UNION {
+      ?holds rdfs:subPropertyOf plan:holds .
+      ?plan ?holds ?part .
+      ?within rdfs:subPropertyOf plan:holds .
+      ?part ?within ?subject .
+    } UNION {
+      ?plan plan:hasGain ?subject .
+    }
+    ?name plan:isProse false .
+    FILTER(?name NOT IN (plan:path, plan:writes, plan:runs, plan:script, plan:command, plan:leftEmpty, plan:idBefore, plan:readFrom, plan:filePath, plan:gainNotRead))
+    ?subject ?name ?text .
+  }
+  BIND(REPLACE(REPLACE(STR(?text), "\\r\\n?", "\n"), "(^|\\n)([ \\t]*>)+[ \\t]?", "$1") AS ?plain)
+  VALUES (?form ?pattern) {
+    ("a paragraph break" "\\n\\s*\\n")
+    ("a heading beside a text" "(^|\\n) {0,3}#{1,6}[ \\t][^\\n]*\\n|\\n {0,3}#{1,6}[ \\t]")
+    ("a list" "^[ \\t]*([-*+•◦▪‣]|[0-9]{1,9}[.)])[ \\t]+[^ \\t]|\\n[ \\t]*([-*+•◦▪‣]|0*1[.)])[ \\t]+[^ \\t]")
+    ("a line that is a rule" "(^|\\n)[ \\t]*([-*_=][ \\t]*){3,}(\\n|$)")
+    ("more of a table than one row" "(^|\\n)[ \\t]*[|][^\\n]*\\n|\\n[ \\t]*[|]")
+    ("more of a table than one row" "(^|\\n)([^|`\\\\\\n]|\\\\[^\\n]|`[^`\\n]*`)*[|][^\\n]*\\n([^|`\\\\\\n]|\\\\[^\\n]|`[^`\\n]*`)*[|]")
+    ("the line of dashes of a table" "(^|\\n)[ \\t:|-]*(-[ \\t:]*[|]|[|][ \\t:]*-)[ \\t:|-]*(\\n|$)")
+  }
+  FILTER(REGEX(?plain, ?pattern))
+  BIND(sh:Violation AS ?severity)
+  BIND(IF(BOUND(?name),
+    CONCAT("`plan:", REPLACE(STR(?name), "^.*#", ""), "` is a name or one sentence, and has ", ?form, ". Say it in one line, and put what else it says into a field of prose, where each statement is an entry."),
+    CONCAT("This entry is not one statement alone, since its `plan:text` has ", ?form, ". Give each heading, each paragraph, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the list marks, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A block of code may stay whole, as an entry that holds nothing else.")) AS ?message)
+}

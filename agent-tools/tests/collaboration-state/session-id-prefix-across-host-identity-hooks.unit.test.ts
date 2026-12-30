@@ -4,6 +4,9 @@ import { planClaudeSessionIdentityHook } from '../../src/claude/session-identity
 import { planCodexSessionIdentityHook } from '../../src/codex/session-identity-hook';
 import { sessionIdPrefix } from '../../src/collaboration-state/identity';
 
+/** No agent file is there to read: none of these tests is about a role's page. */
+const noFiles = (): undefined => undefined;
+
 // Literal expectations, never derived: the prefix is the PDR-125 cross-estate
 // join key, so a derivation change (width, casing, normalisation) must turn
 // this table red. An assertion computed from sessionIdPrefix itself would move
@@ -26,10 +29,13 @@ describe('the PDR-027 session_id_prefix every host hook renders', () => {
   );
 
   it.each(seedVectors)('the claude hook renders $prefix for $seed', ({ seed, prefix }) => {
-    const plan = planClaudeSessionIdentityHook({
-      stdinText: JSON.stringify({ session_id: seed }),
-      environment: {},
-    });
+    const plan = planClaudeSessionIdentityHook(
+      {
+        stdinText: JSON.stringify({ session_id: seed }),
+        environment: {},
+      },
+      noFiles,
+    );
 
     const lines = (plan.hookOutput.hookSpecificOutput?.additionalContext ?? '').split('\n');
     expect(lines).toContain(`PDR-027 session_id_prefix (first 6 of the PDR-027 seed): ${prefix}.`);

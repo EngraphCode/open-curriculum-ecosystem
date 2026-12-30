@@ -1568,6 +1568,11 @@
           },
           {
             "ontology": "planning.ttl",
+            "from": "plan:outcome plan:isProse true .",
+            "to": "<https://example.org/ways#outcome> plan:isProse true ."
+          },
+          {
+            "ontology": "planning.ttl",
             "from": "plan:ofProperty plan:outcome ;",
             "to": "plan:ofProperty <https://example.org/ways#outcome> ;"
           },

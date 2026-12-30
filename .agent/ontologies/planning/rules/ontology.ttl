@@ -60,3 +60,8 @@ rule:ontology-stays a plan:Rule ;
   dcterms:identifier "01a2b15f-8f5a-708d-8ca8-cc2a65153ed4" ;
   rdfs:comment "Compares the lines that say from when a property stays with the properties that a plan, a criterion, a proof or an entry of `requests` can have, for each class that can have one." ;
   sh:severity sh:Violation .
+
+rule:ontology-prose a plan:Rule ;
+  dcterms:identifier "01a2c3c4-536f-7d55-83a8-a804d3bd38a5" ;
+  rdfs:comment "Looks for a property of a plan, a part or a gain whose value is a text, and that does not say once whether the text is prose." ;
+  sh:severity sh:Violation .

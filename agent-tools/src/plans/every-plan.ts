@@ -6,11 +6,12 @@
 
 import { posix } from 'node:path';
 
-import { ok, type Result } from '@oaknational/result';
+import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { checkoutOf, readCheckout, type FromCheckout, type Sources } from './read-lists.js';
 import { readRoots, type Checkout, type Root } from './read-roots.js';
+import { allUnread } from './unread.js';
 
 /** A repository with every plan that its checkout holds, wherever it lies. */
 export interface PlansOfRepository extends FromCheckout {
@@ -20,13 +21,13 @@ export interface PlansOfRepository extends FromCheckout {
 
 /**
  * Find every plan of each root and of the checkout that holds it. A root that is in no checkout is
- * refused, since a plan beside it could not be seen.
+ * refused, since a plan beside it could not be seen. What cannot be read as a plan is given with why.
  */
 export async function findEveryPlan(
   roots: readonly Root[],
   sources: Sources,
 ): Promise<Result<readonly PlansOfRepository[], CouldNotRunError>> {
-  const read = await readRoots(roots, sources.fileSystem);
+  const read = await readRoots(roots, sources.fileSystem, sources.words.page);
   if (!read.ok) {
     return read;
   }
@@ -36,9 +37,13 @@ export async function findEveryPlan(
     if (!checkout.ok) {
       return checkout;
     }
-    const inFolder = read.value.plans
-      .filter(({ repository }) => repository === root.repository)
-      .map(({ path, text }) => ({ path: posix.join(checkout.value.plansFolder, path), text }));
+    const fromTop = <T extends { readonly repository: string; readonly path: string }>(
+      some: readonly T[],
+    ): readonly T[] =>
+      some
+        .filter(({ repository }) => repository === root.repository)
+        .map((one) => ({ ...one, path: posix.join(checkout.value.plansFolder, one.path) }));
+    const inFolder = { files: fromTop(read.value.plans), unread: fromTop(read.value.unread) };
     const found = await readCheckout(root, checkout.value, inFolder, sources);
     if (!found.ok) {
       return found;
@@ -46,4 +51,17 @@ export async function findEveryPlan(
     all.push({ ...found.value, repository: root.repository, checkout: checkout.value });
   }
   return ok(all);
+}
+
+/**
+ * Find every plan as {@link findEveryPlan} does, for one who judges them together. Where any cannot be
+ * read there is none, since the others would be judged as if they were all: the error names each.
+ */
+export async function readEveryPlan(
+  roots: readonly Root[],
+  sources: Sources,
+): Promise<Result<readonly PlansOfRepository[], CouldNotRunError>> {
+  const found = await findEveryPlan(roots, sources);
+  const unread = found.ok ? allUnread(found.value.flatMap((one) => one.unread)) : undefined;
+  return unread === undefined ? found : err(unread);
 }

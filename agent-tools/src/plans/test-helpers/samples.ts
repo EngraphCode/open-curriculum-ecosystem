@@ -182,6 +182,7 @@ plan:leftOutWord a owl:DatatypeProperty .
 plan:onMain a sd:Graph .
 plan:intent rdfs:label "Intent"@en ; rdfs:subPropertyOf plan:section .
 plan:hasCriterion plan:onlyInPlans true ; rdfs:subPropertyOf plan:holds ; rdfs:range plan:Criterion .
+plan:hasProof rdfs:subPropertyOf plan:holds .
 `;
 
 const VERSION = `${PREFIXES}

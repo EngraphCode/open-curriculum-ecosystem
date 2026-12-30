@@ -27,6 +27,7 @@ import { printable } from './statusline-printable.js';
 /** Agent types whose role is not written as the type stands. */
 const ROLE_WORDS: ReadonlyMap<string, string> = new Map([
   ['coordinator', 'Coordinator'],
+  ['goal-aligner', 'Goal Aligner'],
   ['lead-coordinator', 'Lead Coordinator'],
 ]);
 

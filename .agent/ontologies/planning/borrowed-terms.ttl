@@ -38,6 +38,7 @@ rdfs:range a plan:BorrowedTerm ; rdfs:comment "What the values of a property are
 rdfs:subClassOf a plan:BorrowedTerm ; rdfs:comment "The wider class of a class." .
 rdfs:subPropertyOf a plan:BorrowedTerm ; rdfs:comment "The wider property of a property." .
 sd:Graph a plan:BorrowedTerm ; rdfs:comment "The type of a graph that stands beside the plans of today." .
+sh:IRI a plan:BorrowedTerm ; rdfs:comment "The kind of a value that is an address." .
 sh:NodeShape a plan:BorrowedTerm ; rdfs:comment "A rule on a node." .
 sh:PropertyShape a plan:BorrowedTerm ; rdfs:comment "A rule on the values of a property." .
 sh:Violation a plan:BorrowedTerm ; rdfs:comment "The one severity of a rule: a refusal." .
@@ -53,6 +54,7 @@ sh:message a plan:BorrowedTerm ; rdfs:comment "What a rule says to the reader." 
 sh:minCount a plan:BorrowedTerm ; rdfs:comment "The fewest values." .
 sh:minInclusive a plan:BorrowedTerm ; rdfs:comment "The smallest value." .
 sh:node a plan:BorrowedTerm ; rdfs:comment "A shape that a node has to meet." .
+sh:nodeKind a plan:BorrowedTerm ; rdfs:comment "Whether each value is an address, a text or a node with no address." .
 sh:not a plan:BorrowedTerm ; rdfs:comment "A shape that a node may not meet." .
 sh:or a plan:BorrowedTerm ; rdfs:comment "Shapes of which one is met." .
 sh:path a plan:BorrowedTerm ; rdfs:comment "The property that a rule reads." .
@@ -70,3 +72,4 @@ skos:definition a plan:BorrowedTerm ; rdfs:comment "What a term means, which the
 skos:inScheme a plan:BorrowedTerm ; rdfs:comment "The list that a theme is on." .
 xsd:date a plan:BorrowedTerm ; rdfs:comment "The type of a day alone, told from a whole time." .
 xsd:dateTime a plan:BorrowedTerm ; rdfs:comment "The type of a whole time, in which the first or the last moment of a day is written to compare it." .
+xsd:string a plan:BorrowedTerm ; rdfs:comment "The type of a text, by which a field is found that may hold prose." .

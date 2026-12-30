@@ -107,6 +107,29 @@ describe('a line that is not read', () => {
   });
 });
 
+describe('the gains that two files hold', () => {
+  it('stay with their own plan, each under the address that its file gives it', () => {
+    const [one, two] = [namedNode(`${PLAN}one`), namedNode(`${PLAN}two`)];
+    const has = namedNode(`${PLAN}hasGain`);
+    const inFiles = [
+      quad(one, has, namedNode(`${PLAN}a`)),
+      quad(two, has, namedNode(`${PLAN}b`)),
+      quad(two, has, namedNode(`${PLAN}c`)),
+    ];
+    const blocks = [
+      quad(two, namedNode(`${PLAN}whoGains`), literal('- **B**\n- **C**')),
+      quad(one, namedNode(`${PLAN}whoGains`), literal('- **A**')),
+    ];
+    const held = gainFacts(blocks, inFiles)
+      .filter(({ predicate }) => ['hasGain', 'who'].some((name) => predicate.value === PLAN + name))
+      .map(({ subject, object }) =>
+        [subject, object].map(({ value }) => value.replace(PLAN, '')).join(' '),
+      );
+
+    expect(held).toStrictEqual(['two b', 'b B', 'two c', 'c C', 'one a', 'a A']);
+  });
+});
+
 describe('the statements on who gains', () => {
   const plan = namedNode(`${PLAN}a-plan`);
   const madeFor = (level: string) =>

@@ -4,24 +4,47 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
-## [open-curriculum-ecosystem] 2026-12-29 — the owner has no list of what waits for them
+## [open-curriculum-ecosystem] 2026-12-30 — nobody keeps a list of what waits for the owner
 
 - **The change.** `roles.md` now says that what only the owner can decide or do goes to them at once, on a
-  card, and that they are never given a list. At night a card waits until morning, or for as long as
-  they asked for quiet, save for a harm that grows. A brief names the skill that holds a rule, and
-  does not repeat the rule. The Lead's duties take in the project's own instructions, settings and
-  workspace files.
+  card, and that nobody keeps a list of what waits for them, a session in its own record included. At night
+  a card waits until morning, or for as long as they asked for quiet, save for a harm that grows. A brief
+  names the skill that holds a rule, and does not repeat the rule. The Lead's duties take in the project's
+  own instructions, settings and workspace files.
 - **Why.** The owner: "If there are unknowns they immediately get run through the decision matrix, and if
-  they survive you ask me", and "giving me a list is never permitted".
-- **What a receiving repo does.** It takes out each page and each step that keeps such a list for its owner,
-  and has each session keep its own open questions in its own record.
+  they survive you ask me", "giving me a list is never permitted", and, of a list of what waits for them,
+  "it is a bucket of later that gets ignored".
+- **What a receiving repo does.** It takes out each page and each step that keeps such a list, in a session's
+  own record too. A question on its way to its owner stands in one sentence beside the work that it holds
+  back, and goes out in the step that settles it.
+
+## [open-curriculum-ecosystem] 2026-12-29 — the Goal Aligner also asks whether the work progresses
+
+- **The change.** The Goal Aligner answers two questions for each signed goal at each check: is the work
+  aligned with it, and has the work progressed towards it since the last check? Anything but a clear yes to
+  both goes to the Lead as a report. A yes to the second names a step that was not done then and is done now.
+- **Why.** The owner asked for it. Work can be aligned all day and finish nothing, and the first form of the
+  role would have said nothing about that.
+- **What a receiving repo does.** It has each goal signed with its steps, small enough that one is done between
+  one check and the next, and tells its Lead that more work which ends no step is no answer to a report.
+
+## [open-curriculum-ecosystem] 2026-12-29 — the Goal Aligner is a role, and so is the Lead Coordinator
+
+- **The change.** `roles.md` has two new entries, and PDR-144 names them. The Goal Aligner keeps the goals
+  that the owner has signed, checks at set times whether the work serves them, and sends the Lead one
+  report where it does not. The Lead Coordinator was a variant of the Coordinator and now has an entry of
+  its own, which says that it acts on every such report. The intake role is marked as deprecated.
+- **Why.** The owner asked for both, after a day on which the work left the priorities that they had set that
+  morning, and they were the one to notice. Whoever steers the work is badly placed to see that it drifts.
+- **What a receiving repo does.** It gives the signed goals a file that only its owner changes, starts one
+  Goal Aligner as a session, and adds the duty to act on its reports to its Lead's definition.
 
 ## [open-curriculum-ecosystem] 2026-12-29 — what really needs the owner reaches them while they are away
 
 - **The change.** `roles.md` no longer keeps a decision that only the owner can make on the lane's record
   until their first message. What really needs them now goes on a card while they are away, as the page of
-  `start-right` on putting a question says. (The list that the rest waited on went the same day: the
-  entry above.)
+  `start-right` on putting a question says. (The list that the rest waited on went the day after:
+  the entry of 2026-12-30.)
 - **Why.** The owner asked for it: if they are really needed, and the question has been through the decision
   lenses, they want it as a question that reaches their phone.
 - **What a receiving repo does.** It checks that its question tool reaches an owner who is away. If it does

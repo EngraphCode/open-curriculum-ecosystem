@@ -67,6 +67,12 @@ function ofFiles(
     diff: () =>
       print(
         typeSafeEntries(onMain)
+          // Only the files that are asked for after `--`, each asked for by its ending.
+          .filter(([file]) =>
+            flags
+              .slice(flags.indexOf('--') + 1)
+              .some((spec) => file.toLowerCase().endsWith(spec.slice(spec.lastIndexOf('*') + 1))),
+          )
           .filter(([file, text]) => files[`${top}${file}`] !== text)
           .map(([file]) => {
             const now = flags.some((one) => one.startsWith('--find-renames'))

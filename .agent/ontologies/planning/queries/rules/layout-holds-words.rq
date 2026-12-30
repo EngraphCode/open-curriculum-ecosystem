@@ -1,0 +1,13 @@
+# Looks in the layout of each entry for what is more than layout, since words that stand there are in no entry.
+# Layout is space and line breaks, bars and lines of dashes, a rule, and the marks that open a heading, a quotation, a task and an item of a list, with its number. Every letter is refused but the `x` in the box of a task that is done.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  VALUES (?field ?name) { (plan:layoutBefore "layoutBefore") (plan:layoutAfter "layoutAfter") }
+  ?subject a plan:Entry ; ?field ?layout .
+  FILTER(!REGEX(STR(?layout), "^([0-9]{1,9}[.)])?([\\s>][0-9]{1,9}[.)]|\\[[ xX]\\]|[\\s>#|:*+•◦▪‣_=-])*$"))
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`plan:", ?name, "` of this entry holds more than layout. Leave in it only space, line breaks, bars, lines of dashes, and the marks of a heading, a quotation, a task and a list, with its numbers. Put every word, and the signs that belong to a sentence, into the `plan:text` of an entry.") AS ?message)
+}
