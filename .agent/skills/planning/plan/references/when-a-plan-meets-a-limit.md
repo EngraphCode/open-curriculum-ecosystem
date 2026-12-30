@@ -93,7 +93,7 @@ Do this too where what has started keeps a plan over its limit.
 1. **Look first for a shorter way to the same goal.** If nothing agreed changes, take it, and say so.
 2. **Then for a smaller goal that still helps the same people.** It is the owner's to give, unless [the skill lets a Reviewer](../SKILL-CANONICAL.md#goal) loosen a criterion that nobody agreed to; then tell the owner.
 3. **Ask the owner once, one question that yes or no answers,** ready to send: what cannot be divided and why, your advice, and what follows from yes or no.
-4. **Where neither goal nor way can change, the limit itself goes into that message,** with what you know and do not know.
+4. **Where neither goal nor way can change, the limit itself is in question.** It goes to the owner only by [the way below](#the-limit-itself-seems-wrong), so a Reviewer judges your advice first. Then put it in that same message.
 
 ### The limit itself seems wrong
 

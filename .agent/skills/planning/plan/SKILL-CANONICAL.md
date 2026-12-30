@@ -90,7 +90,7 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 - **[Put these questions to a plan](references/special-cases.md#before-you-write)** before you write it.
 - **Leave no choice of mechanism to the builder.** A plan that would have to choose one goes back to the plan above it.
 - **Ask of each criterion what result would fail it.** If none would, it is no criterion. Read it against `testing-strategy.md` and `validation-strategy.md` too.
-- **Name no later phase, cycle or follow-on that nobody asked for.** One that was asked for cites where. "Later" stands only with a named event that somebody can observe.
+- **Name no later phase, cycle or follow-on that nobody asked for.** One that was asked for cites where. "Later" stands only with what it depends on, and why; not with a named event.
 - **An open question** stands once, on the page of the delivery or strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Work that needs the answer has no file yet.
 - **Once the plan exists, it is the source.** The page it was written from links to it, and keeps only what the plan cannot hold.
 
