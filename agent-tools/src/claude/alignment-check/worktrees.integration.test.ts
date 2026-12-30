@@ -76,10 +76,27 @@ describe('lookAtWorktrees', () => {
     expect(status?.at(-1)).toBe('and 20 more');
   });
 
-  it('names a worktree that it could not look into, and gives no digest', async () => {
-    const seen = await look([['/w/lane', '1111', err('git ended')]]);
-    expect(seen.repositories[0]?.notSeen.join()).toContain('/w/lane');
-    expect(seen.digest).toBeUndefined();
+  it('names a worktree that it could not look into', async () => {
+    const work = await lookedAt([['/w/lane', '1111', err('git ended')]]);
+    expect(work?.notSeen.join()).toContain('/w/lane');
+  });
+
+  it.each([
+    ['an older change was undone', ok('## feat/lane\0 M new.ts\0')],
+    ['a file of an old date was added', ok('## feat/lane\0 M new.ts\0 M old.ts\0?? very-old.ts\0')],
+    ['it can no longer be read', err('git ended')],
+  ])('gives another digest where, beside a newer change, %s', async (_case, status) => {
+    const before = await look([['/w/lane', '1111', ok('## feat/lane\0 M new.ts\0 M old.ts\0')]]);
+    const after = await look([['/w/lane', '1111', status]]);
+    expect(after.digest).not.toBe(before.digest);
+  });
+
+  it('gives the same digest where only what the branch is compared with moved', async () => {
+    const before = await look([
+      ['/w/lane', '1111', ok('## lane...origin/lane [ahead 1]\0 M a.ts\0')],
+    ]);
+    const after = await look([['/w/lane', '1111', ok('## lane...origin/lane\0 M a.ts\0')]]);
+    expect(after.digest).toBe(before.digest);
   });
 
   it('passes over a worktree whose folder is gone', async () => {

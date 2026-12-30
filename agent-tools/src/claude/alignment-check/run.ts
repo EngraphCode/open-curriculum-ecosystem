@@ -150,7 +150,7 @@ async function check(
   const keptIn = keepReport(checkout, beganAt, report.value, ports);
   const digests = { branches: pushed.branches, worktrees: worktrees.digest };
   writeState(checkout, afterReport(beganAt, digests, minimumWaitMs), ports);
-  return ok(told(reportMessage(report.value, keptIn)));
+  return ok(told(reportMessage(report.value, keptIn, worktrees.unreadable)));
 }
 
 /** The state with this check marked in it, or `undefined` where none is due or another began first. */

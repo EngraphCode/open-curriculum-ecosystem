@@ -673,8 +673,9 @@ to that one role, so its place is the frontmatter of the Lead's agent definition
   check runs, and within the minimum wait.
 - **When an agent runs.** After the minimum wait, where anything moved since the last check: a branch was
   pushed, a pull request changed, or a worktree has another commit at its head or an edit in no commit.
-  A worktree that was added, that is gone or that cannot be read counts too. While nothing moves, no agent
-  runs. After a check that failed, the first event after ten minutes tries again.
+  A worktree that was added or that is gone counts too. One that cannot be read counts once, and again only
+  when that changes or it has another commit at its head; the message with the report names it and says so.
+  While nothing moves, no agent runs. After a check that failed, the first event after ten minutes tries again.
 - **While the Lead is idle,** no event of its session starts the hook. For that time the Lead starts the
   watch in the background, in the same checkout:
 
@@ -708,12 +709,22 @@ to that one role, so its place is the frontmatter of the Lead's agent definition
   `origin/main`.
 - **What the program does.** It fetches each repository, and lists the pushed branches, the pull
   requests that changed and every worktree that git knows, the clone's own folder included. Of a worktree it
-  measures the commit at its head, and the newest time among the files that `git status` lists, which leaves
-  out what git ignores. The agent gets this as data, so it needs no network.
+  measures the commit at its head, the changes that `git status` lists, which leaves out what git ignores,
+  and the newest time among the changed files. The agent gets this as data, so it needs no network.
 - **What the agent may do.** It reads commits, files, and the `git status` and `git diff` of the worktrees
   that moved, and nothing else, also where a text that it reads tells it to act. It loads no settings but its
   own, each command that is not listed is refused, and the sandbox stops the network and every write in the
   project's folders. It gets only the variables that are listed. All of it is fixed in `agent-command.ts`; the model is the one that the role's template names.
+- **What was tried of these limits.** On 30 December 2026, between 11:24 and 11:26 UTC, with Claude Code
+  2.1.358 on macOS and the arguments that `agent-command.ts` gives, in a throwaway repository:
+  - a write into the project, by a command, a redirect, an option of git or a commit: refused each time;
+  - a network call, by `curl` and by `git fetch`: refused;
+  - `git show` of an env file, and Read of one: refused;
+  - programs that the repository's own configuration names for its diffs: harmless. The sandbox kept them
+    from the project, the home folder, the network and the env file, all of which they reached when they
+    were run by hand outside it.
+
+  No test repeats this: try it again when the arguments change.
 - **How it will be registered.** Under `adds` of the variant `lead-coordinator`, in
   `.agent/sub-agents/templates/coordinator.md`, and the same entry again under `PostToolUse`:
 

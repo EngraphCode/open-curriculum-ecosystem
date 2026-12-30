@@ -1,5 +1,6 @@
 import { unwrap, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
 
 import { agentArguments, agentEnvironment, agentModel, agentPrompt } from './agent-command.js';
 
@@ -7,6 +8,11 @@ const PROJECT = {
   records: '/project/office/ledger',
   clones: [{ fullName: 'someone/tools', folder: '/project/work/tools' }],
 };
+
+const settingsSchema = z.object({ permissions: z.object({ deny: z.array(z.string()) }) });
+
+/** A text as a pattern that means only itself. */
+const itself = (text: string): string => text.replaceAll(/[.(){}+?^$|[\]\\]/gu, String.raw`\$&`);
 
 describe('the prompt', () => {
   it('names the time that the check looks from', () => {
@@ -64,6 +70,31 @@ describe('the arguments', () => {
     const given = agentArguments(PROJECT, '/project/work/tools', 'some-model', ['/elsewhere/*']);
     expect(given.join('\n')).not.toContain('git -C /elsewhere/*');
   });
+});
+
+describe('the refused commands', () => {
+  const given = agentArguments(PROJECT, '/project/work/tools', 'some-model', []);
+  const settings = settingsSchema.parse(JSON.parse(given[given.indexOf('--settings') + 1] ?? ''));
+  // In a rule, a star stands for any text, and everything else for itself.
+  const refused = settings.permissions.deny
+    .filter((rule) => rule.startsWith('Bash('))
+    .map((rule) => rule.slice('Bash('.length, -1).split('*').map(itself).join('.*'))
+    .map((pattern) => new RegExp(`^${pattern}$`, 'u'));
+  const isRefused = (command: string): boolean => refused.some((rule) => rule.test(command));
+
+  it.each(['show :.env', 'show HEAD:app/.env.local', 'log -p -- .env', 'diff HEAD -- app/.env'])(
+    'hold a git command that names an env file: %s',
+    (read) => {
+      expect(isRefused(`git -C /project/work/tools ${read}`)).toBe(true);
+    },
+  );
+
+  it.each(['show HEAD:src/environment.ts', 'log -p -- src', 'diff HEAD --stat'])(
+    'do not hold any other read: %s',
+    (read) => {
+      expect(isRefused(`git -C /project/work/tools ${read}`)).toBe(false);
+    },
+  );
 });
 
 describe('the environment', () => {

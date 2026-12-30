@@ -30,13 +30,16 @@ describe('readReport', () => {
 describe('what the session is shown', () => {
   it('holds a report of 6,000 characters whole, and where it is kept', () => {
     const report = 'x'.repeat(6_000);
-    const message = reportMessage(report, 'reports/one.md');
+    const message = reportMessage(report, 'reports/one.md', []);
     expect(message).toContain(report);
     expect(message).toContain('reports/one.md');
   });
 
   it('cuts a very long report below what a hook may show, and says so', () => {
-    const message = reportMessage('x'.repeat(20_000), 'reports/one.md');
+    const message = reportMessage('x'.repeat(20_000), 'reports/one.md', [
+      '/w/a: git ended',
+      '/w/b: git ended',
+    ]);
     expect(message.length).toBeLessThan(10_000);
     expect(message).toContain('Cut here');
   });

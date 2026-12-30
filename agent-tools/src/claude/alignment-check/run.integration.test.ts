@@ -9,6 +9,7 @@ import {
   SETTINGS_PATH,
 } from './test-helpers/in-memory-computer.js';
 import { checkAtEvent } from './hook-event.js';
+import { type CheckOutcome, runAlignmentCheck } from './run.js';
 
 type Files = FakeComputer['files'];
 
@@ -53,6 +54,20 @@ describe('a check at an event of the session', () => {
     await event('10:00');
     answers.set('git', ok('2000-01-01T10:30:00Z 2222 origin/main\n'));
     expect(await event('10:59')).toBeUndefined();
+  });
+
+  it('turns away every other ask from the moment that one began', async () => {
+    const ports = fakeComputer().at('10:00');
+    const others: CheckOutcome[] = [];
+    const first = await runAlignmentCheck(INPUT, {
+      ...ports,
+      run: async (call) => {
+        others.push(await runAlignmentCheck(INPUT, ports));
+        return ports.run(call);
+      },
+    });
+    expect(first.kind).toBe('told');
+    expect(new Set(others.map(({ kind }) => kind))).toStrictEqual(new Set(['not-due']));
   });
 
   it('starts no agent while nothing moves, however long', async () => {
@@ -108,6 +123,19 @@ describe('a check at an event of the session', () => {
     expect(await fake.event('11:00')).toBeUndefined();
     move(fake);
     expect(await fake.event('12:00')).toContain('Verdict: aligned');
+  });
+
+  it('makes one check for a worktree that stays unreadable, says so, and one when it can be read', async () => {
+    const { event, answers } = computer();
+    answers.set('worktree', ok(listed([FIRST, '1111'])));
+    answers.set('status', err('git ended'));
+    const told = await event('10:00');
+    expect(told).toContain(FIRST);
+    expect(told).toContain('only when that changes');
+    expect(await event('11:00')).toBeUndefined();
+    expect(await event('12:00')).toBeUndefined();
+    answers.set('status', ok('## feat/first\0'));
+    expect(await event('13:00')).toContain('Verdict: aligned');
   });
 
   it('makes a check again where the look fails a second time', async () => {

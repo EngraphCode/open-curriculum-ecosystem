@@ -3,8 +3,8 @@
  *
  * @remarks
  * Every worktree that git lists is looked at, the clone's own folder included, wherever it stands. Two
- * things are measured of each: the commit at its head, and when its changes in no commit were last
- * touched. A digest of both tells the next look whether anything moved.
+ * things are measured of each: the commit at its head, and its changes in no commit, with the time when the
+ * newest was made. A digest of both tells the next look whether anything moved.
  *
  * @packageDocumentation
  */
@@ -43,8 +43,14 @@ export interface WorktreeWork {
 /** What lies in the worktrees, over every repository. */
 export interface WorktreeLook {
   readonly repositories: readonly WorktreeWork[];
-  /** A digest of every worktree, its head and its last change; absent where one could not be read. */
+  /**
+   * A digest of every worktree: its head, its changes in no commit and the time of the newest. That one
+   * cannot be read is part of it, so this counts as moved once, and again only when it changes. Absent
+   * where the worktrees of a repository could not be listed.
+   */
   readonly digest: string | undefined;
+  /** The worktrees that could not be read, each with the reason. */
+  readonly unreadable: readonly string[];
 }
 
 /** A worktree as git lists it. */
@@ -65,7 +71,8 @@ interface MeasuredWorktree extends ListedWorktree {
 /** One repository, and the worktrees that git lists of it. */
 interface ListedRepository {
   readonly repository: string;
-  readonly listed: readonly ListedWorktree[];
+  /** Its worktrees; absent where git did not list them. */
+  readonly listed: readonly ListedWorktree[] | undefined;
   readonly notSeen: readonly string[];
 }
 
@@ -76,20 +83,25 @@ export async function lookAtWorktrees(
   context: LookContext,
 ): Promise<WorktreeLook> {
   const repositories = await Promise.all(project.clones.map((clone) => listOf(clone, context)));
-  const all = repositories.flatMap(({ listed }) => listed);
+  const all = repositories.flatMap(({ listed }) => listed ?? []);
   const measured = new Map(
     await fewAtATime(all, async (worktree) => [worktree.folder, await measure(worktree, context)]),
   );
-  const works = repositories.map((repository) => workOf(repository, measured, since));
-  const marks = [...measured.values()].map((one) =>
-    one.ok ? [one.value.folder, one.value.head, one.value.changedAt?.getTime()] : [],
-  );
+  const marks = all.map(({ folder, head }) => [folder, head, markOf(measured.get(folder))]);
   return {
-    repositories: works,
-    digest: works.some((work) => work.notSeen.length > 0)
+    repositories: repositories.map((repository) => workOf(repository, measured, since)),
+    digest: repositories.some(({ listed }) => listed === undefined)
       ? undefined
       : createHash('sha256').update(JSON.stringify(marks)).digest('hex'),
+    unreadable: [...measured].flatMap(([folder, one]) => whyNot(folder, one)),
   };
+}
+
+/** What the digest holds of a worktree beside its head. Its branch line is left out: a fetch changes that. */
+function markOf(one: Result<MeasuredWorktree, string> | undefined): unknown {
+  return one?.ok === true
+    ? [one.value.changedAt?.getTime(), ...one.value.status.slice(1)]
+    : 'cannot be read';
 }
 
 /** List the worktrees of a clone, with the times of their commits, in two commands. */
@@ -108,7 +120,9 @@ async function listOf(
   const times = logged.ok ? linesOf(logged.value) : [];
   return {
     repository,
-    listed: entries.map((entry) => ({ ...entry, lastCommit: valueOf(entry.head, times) })),
+    listed: printed.ok
+      ? entries.map((entry) => ({ ...entry, lastCommit: valueOf(entry.head, times) }))
+      : undefined,
     notSeen: [
       ...whyNot('the worktrees', printed),
       ...whyNot('the times of the commits in the worktrees', logged),
@@ -176,7 +190,7 @@ function workOf(
   measured: ReadonlyMap<string, Result<MeasuredWorktree, string>>,
   since: Date,
 ): WorktreeWork {
-  const seen = listed.map(({ folder }) => ({
+  const seen = (listed ?? []).map(({ folder }) => ({
     folder,
     one: measured.get(folder) ?? err('it was not looked at'),
   }));
