@@ -124,7 +124,9 @@ Every role is written with the fields below, in this order, so that roles compar
   work itself and never from an account of it.
 - **Hands back**: its answers, one line for each goal, in its own session, where the owner can read
   them. Where one is no clear yes, also one report in the form of its template to the Lead or, where
-  there is none, to the owner. Then it stops until its next check.
+  there is none, to the owner. Then it stops until its next check. After three checks in a row that
+  found no activity it says so in its report and stops, until the owner starts it or writes
+  to it.
 - **Handoff**: none: the signed goals and the Lead's record of each report are all that a
   successor needs.
 - **Held when unstaffed**: by the Lead, who then asks the same two questions of the work that
@@ -346,8 +348,8 @@ says.
   lenses refocus attention, they do not gate questions.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to
   its Coordinator, which puts it to the owner by the same way; no other seat puts a decision to
-  the owner, but for the Goal Aligner, which puts to them itself the goals, their completion and a
-  drift that outlasts a report or is found where no Lead runs. While the owner is away, what really
+  the owner, but for the Goal Aligner, which puts to them itself the goals that it proposes, and no
+  other question. While the owner is away, what really
   needs them still goes to them by the same way, as
   `.agent/skills/start-right/references/putting-a-question.md` says.
 - **Downward.** The owner may direct any seat. A seat the owner directs follows the direction and

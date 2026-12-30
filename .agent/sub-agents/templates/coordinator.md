@@ -197,6 +197,8 @@ How you carry out three of them:
   - **The goals are the owner's.** You change none, nor does a delegate. When the Goal Aligner sends you a signed
     set, read the owner's yes in that session's log, and have a delegate place the set in the goals file word
     for word.
+  - **When it tells you that a goal looks complete, or that a step waits for the owner's word,** put that to the
+    owner yourself.
   - **You never brief, direct or stop the Goal Aligner,** or tell it how the work is going.
 - **Keep every repository of the project updated on this computer, and the tools that sessions call
   rebuilt:** the primary checkout of each, level with its remote's default branch, at your session's
