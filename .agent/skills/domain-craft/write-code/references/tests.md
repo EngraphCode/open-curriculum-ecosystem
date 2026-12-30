@@ -66,12 +66,14 @@ put no guard round the assertion.
     swallow the failure.
   - **One that gives another answer** suits a kept value, such as a price that a slow service gave before. Code that asks
     again, and falls back on the kept value only when that fails, now gives the wrong value.
-  - **One that never answers** suits a promise not to wait. Code that waits for it gives no result.
+  - **One that never answers** suits a promise not to wait. Code that waits for it gives no result. Where the
+    product gives up after a time, move the framework's fake timers past that time, and assert what the caller gets.
 - **To prove that the right thing is kept,** let the fake answer by item, from a table, so that asking for the wrong item
   gives the wrong value. Ask for a second item in between, and then for the first again: code that keeps only the last item
   fails.
 - **To prove that nothing was sent,** read the record of the output port: after a refused booking the mailer holds no
-  message, and that empty record is the proof.
+  message, and that empty record is the proof. Wait for the refusal first, and let a second case show that an accepted
+  booking does put a message there.
 - The test itself changes what the fake answers, between its own two calls. That is no answer in sequence, which moves with
   the number of calls.
 - **What no fake can see** is code that asks, does not wait and throws the answer away. The structure holds that: one place

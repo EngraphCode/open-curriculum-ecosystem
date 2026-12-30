@@ -50,7 +50,11 @@ accessibility, or a check that stops a destructive act. If you cannot rule that 
 **No question below removes a guard, or one case of it, until a named test has been seen to turn red on
 the same fault. Until then it stays, or is rewritten**, also when it looks like configuration, a
 duplicate or a test of another system, and also where a rule elsewhere, on this page or any other,
-says to delete it. A guard that no fault turns red is a gap: write the one that does.
+says to delete it. A guard that no fault turns red is a gap: write the one that does. The owner agreed
+to this for every test on 2026-12-30.
+
+When the behaviour itself is taken out of the product on purpose, its test goes in the same commit. For
+a guard, the pull request names who decided that the protection goes.
 
 1. **Does it assert something that our product does, as a user or a program meets it?** Tests that prove
    "config rather than behaviour", "implementation rather than behaviour" or "test code rather than
@@ -214,7 +218,9 @@ No test goes into it until a runner and a CI task run it; how a test is marked i
   the review request is what makes the admission cheap.
 - NEVER manipulate global state in tests: no `process.env` reads or mutations, no
   `vi.stubGlobal`, no `vi.mock`, no `vi.doMock`. A test that relies on timers uses the
-  framework's fake timers, and puts the real ones back.
+  framework's fake timers, and puts the real ones back in an `afterEach`, so that a failed
+  assertion does not leave them fake. `vi.setSystemTime` is used only together with them; a
+  time alone is passed in.
   Product code must accept configuration as a parameter, and may accept a time or a clock
   as one. For React components that fetch or derive async
   state, the DI seam that makes this holdable is the view-binder
