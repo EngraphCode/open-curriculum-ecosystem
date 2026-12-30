@@ -16,7 +16,7 @@ describe('readGoals', () => {
 
     expect(origins.get(partOfSample('13'))).toStrictEqual({
       repository: 'alpha',
-      path: 'goals/one.ttl',
+      path: 'goals/2027-01-05.ttl',
     });
     expect(origins.has(partOfSample('99'))).toBe(false);
   });
@@ -64,9 +64,21 @@ describe('readGoals', () => {
   });
 
   it('refuses an address that two files have', () => {
-    const faults = unwrapErr(readGoals([goalFile(), goalFile(GOALS, 'goals/two.ttl')], TERMS));
+    const faults = unwrapErr(
+      readGoals([goalFile(), goalFile(GOALS, 'goals/2027-01-05-b.ttl')], TERMS),
+    );
 
-    expect(new Set(faults.map(({ path }) => path))).toStrictEqual(new Set(['goals/two.ttl']));
-    expect(faults[0]?.message).toContain('stands in alpha/goals/one.ttl as well');
+    expect(new Set(faults.map(({ path }) => path))).toStrictEqual(
+      new Set(['goals/2027-01-05-b.ttl']),
+    );
+    expect(faults[0]?.message).toContain('stands in alpha/goals/2027-01-05.ttl as well');
+  });
+
+  it('refuses a file that is not named by the day of its set', () => {
+    const faults = unwrapErr(readGoals([goalFile(GOALS, 'goals/january.ttl')], TERMS));
+
+    expect(faults.map(({ message }) => message)).toStrictEqual([
+      expect.stringContaining('has the day of its set as its name'),
+    ]);
   });
 });

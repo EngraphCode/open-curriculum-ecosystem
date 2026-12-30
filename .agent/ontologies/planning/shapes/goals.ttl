@@ -6,7 +6,7 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
-# What one set of goals holds. What two sets say of each other, and what the main branch has, is no part of this file.
+# What one set of goals holds. What two sets say of each other, and what the main branch has, is held to by the queries in rules/goals.ttl.
 
 rule:goal-set-goals a sh:PropertyShape ;
   dcterms:identifier "01a2c6ce-de6f-7a3b-8a2e-4cf02785f974" ;

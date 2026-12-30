@@ -89,6 +89,7 @@ async function answerLines(
   const { answers, lists } = asked.value;
   const printed = printAnswers(answers, options.registers.leftOut);
   const sections = [
+    lists.get('goalsInForce') ?? [],
     printed.requests,
     printed.requestsNotLookedUp,
     lists.get('requestList') ?? [],

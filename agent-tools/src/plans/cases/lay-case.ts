@@ -50,6 +50,8 @@ export interface LaidCase {
   readonly records: readonly PlanText[];
   /** The files of goals that the case writes, each mark that waits written. The base set has none. */
   readonly goals: readonly GoalFile[];
+  /** Those that main held. */
+  readonly goalsOnMain: readonly GoalFile[];
   readonly repositories: readonly string[];
   /** Each repository with a request among the records. */
   readonly registers: readonly string[];
@@ -67,6 +69,7 @@ interface Laying extends RunOfCase {
   /** The folder in which the plans of a repository lie, where that is not its top. */
   readonly folders: Map<string, string>;
   main: readonly PlanText[];
+  goalsOnMain: readonly GoalFile[];
   listsOnMain: RepositoryLists['onMain'];
   ontology: OntologyFiles;
 }
@@ -144,7 +147,7 @@ function make(laying: Laying, change: Change): Result<undefined, string> {
 /** Make a change to a file as a whole, or to the run. */
 function makeWhole(laying: Laying, change: Change): Result<undefined, string> {
   if ('remove' in change) {
-    return laying.plans.delete(change.remove) || laying.records.delete(change.remove)
+    return [laying.plans, laying.records, laying.goals].some((files) => files.delete(change.remove))
       ? ok(undefined)
       : err(`${change.remove} is no file of the set`);
   }
@@ -174,6 +177,7 @@ function layingOver({ plans, records, ontology, facts }: Ground, ended: number):
     lists: new Map(),
     folders: new Map(),
     main: [],
+    goalsOnMain: [],
     listsOnMain: NO_LISTS.onMain,
     ontology,
   };
@@ -206,6 +210,7 @@ export async function layCase(
         return held;
       }
       laying.main = held.value;
+      laying.goalsOnMain = goalFiles(laying.goals);
       laying.listsOnMain = listsOf(laying);
       continue;
     }
@@ -227,6 +232,7 @@ export async function layCase(
     plans: inFolders(withIdsBefore(now.value, before), folders),
     records: [...records].map(([file, text]) => ({ ...toPlanText(file, text), isRecord: true })),
     goals: goalFiles(laying.goals),
+    goalsOnMain: laying.goalsOnMain,
     repositories: [...repositories],
     registers: registersIn(records),
     lists: { today: listsOf(laying), onMain: laying.listsOnMain },

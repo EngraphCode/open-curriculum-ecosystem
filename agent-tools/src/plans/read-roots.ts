@@ -21,9 +21,11 @@ import {
   type ReadError,
   type TextFile,
 } from './file-system.js';
+import { isGoalFile } from './goals/goal-files.js';
+import type { GoalFile } from './goals/read-goals.js';
 import type { PageTerms } from './page-terms.js';
 import { isTurtle, pageAsRead } from './turtle-page.js';
-import type { ReadFiles, Unread } from './unread.js';
+import type { FolderRead, ReadFiles, Unread } from './unread.js';
 
 /** Where a folder of plans is in the checkout that holds it. */
 export interface Checkout {
@@ -142,16 +144,21 @@ async function readRoot(
   { repository, folder, inCheckout }: Root,
   fileSystem: PlanFileSystem,
   terms: PageTerms,
-): Promise<Result<ReadFiles, CouldNotRunError>> {
+): Promise<Result<FolderRead, CouldNotRunError>> {
   const there = await readFolder(fileSystem, folder);
   if (!there.ok && there.error.name === 'missing-file' && inCheckout !== undefined) {
-    return ok({ files: [], unread: [] });
+    return ok({ files: [], unread: [], goals: [] });
   }
   if (!there.ok) {
     return err(asRootError(repository, there.error));
   }
   const files = await readTree(fileSystem, folder, isPlanFile, whyNoPlan);
-  return files.ok ? ok(await asPages(folder, files.value, terms)) : files;
+  if (!files.ok) {
+    return files;
+  }
+  const goals = files.value.filter(({ path: file }) => isGoalFile(file));
+  const plans = files.value.filter(({ path: file }) => !isGoalFile(file));
+  return ok({ ...(await asPages(folder, plans, terms)), goals });
 }
 
 /** A file that cannot be read as a plan, and whose it is. */
@@ -162,6 +169,8 @@ interface UnreadIn extends Unread {
 /** The plans under some roots, and what cannot be read as one there. */
 interface PlansOfRoots extends Pick<PlanSet, 'plans' | 'repositories'> {
   readonly unread: readonly UnreadIn[];
+  /** The files of goals of each root, which are no plans. */
+  readonly goals: readonly GoalFile[];
 }
 
 /**
@@ -187,6 +196,7 @@ export async function readRoots(
   }
   const plans: PlanWithEntries[] = [];
   const unread: UnreadIn[] = [];
+  const goals: GoalFile[] = [];
   for (const root of roots) {
     const read = await readRoot(root, fileSystem, terms);
     if (!read.ok) {
@@ -195,6 +205,7 @@ export async function readRoots(
     const { repository } = root;
     plans.push(...read.value.files.map((file) => ({ repository, ...file })));
     unread.push(...read.value.unread.map((one) => ({ repository, ...one })));
+    goals.push(...read.value.goals.map((file) => ({ repository, ...file })));
   }
-  return ok({ repositories, plans, unread });
+  return ok({ repositories, plans, unread, goals });
 }

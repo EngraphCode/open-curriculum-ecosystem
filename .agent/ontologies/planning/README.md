@@ -88,7 +88,7 @@ The families of the rules that are queries:
 | `delivery`     | The stages, the pull requests and the checkpoints of a delivery plan |
 | `ends`         | What holds of a plan when it ends, and from then on                  |
 | `fields`       | What one plan says: its level, its values, its proofs and its page   |
-| `goals`        | What one set of goals says as a whole                                |
+| `goals`        | What a set of goals says as a whole, and beside other sets and main  |
 | `ids`          | Ids and versions                                                     |
 | `links`        | What a plan serves, up to the vision, and what it belongs to         |
 | `ontology`     | The ontology itself                                                  |
@@ -181,7 +181,15 @@ set, and gives each part an address of its own and its class.
 - **A goal that no plan carries** has no `plan:carriedBy`. A plan that carries only a part says so in `plan:carriesInPart`.
 - **A goal, or a whole set, ends** by a `plan:GoalAcceptance` of the human engineer, or when a later set replaces it.
 
-The rules here judge one set by itself. The plans command does not read a file of goals yet, so only the cases run them.
+**Where the files stand:** in a folder `goals/` beside the folders of the levels, one file for each set, named by its day,
+such as `2026-12-30.ttl`. A second set of one day has a letter as well: `2026-12-30-b.ttl`. A repository with no such folder has
+no goals, which is no fault. The plans command reads and checks the files with the plans. To write one, take its ids from
+`pnpm agent-tools:plans --ids <number>`, give each signature `plan:signedMark "new"`, and run `--stamp`, which writes the mark.
+
+**The set in force** is worked out, and no file says it: the human engineer signed it, no signed set replaces it, and it is
+not accepted as complete. `goal-sets-in-force` refuses two such sets, so it is the newest. Another program finds it by
+`queries/answers/goals-in-force.rq`, and the command prints its goals. A set that is replaced or complete keeps its file.
+`goal-agreement-stays` holds each set, the signature of the human engineer and each acceptance to what the main branch has.
 
 ## Comparing two texts of a plan
 

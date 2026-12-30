@@ -1,0 +1,21 @@
+# Compares the set that each set of goals replaces with the sets that are there, and the times at which the human engineer signed the two.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:replacesGoalSet ?before .
+  # A set with no signature is refused by goal-set-signatures, and by nothing here.
+  FILTER(
+    NOT EXISTS { ?before a plan:GoalSet }
+    || EXISTS {
+      ?before plan:hasGoalSignature ?old .
+      ?old plan:signedAs plan:humanEngineer ; plan:signedAt ?then .
+      ?subject plan:hasGoalSignature ?new .
+      ?new plan:signedAs plan:humanEngineer ; plan:signedAt ?at .
+      FILTER(?then >= ?at)
+    }
+  )
+  BIND(sh:Violation AS ?severity)
+  BIND("The set in `plan:replacesGoalSet` is not among the files of goals that were read, or the human engineer signed it no earlier than this one. Name there the address of the set that was in force before this one, and keep its file. The first set of all, and one that follows a set accepted as complete, may leave the field out." AS ?message)
+}

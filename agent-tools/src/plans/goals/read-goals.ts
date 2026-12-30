@@ -14,6 +14,7 @@ import { fileOf } from '../places.js';
 import { readTurtle } from '../read-turtle.js';
 import { reach, saidIn, shown, type Said } from '../turtle-subjects.js';
 import { PLAN, PLAN_BASE, RDF_TYPE, RDFS_SUB_CLASS_OF } from '../vocabulary.js';
+import { isNamedByDay } from './goal-files.js';
 import { markOfSigned, signaturesIn } from './goal-marks.js';
 
 /** A file of goals, by its repository and its path. */
@@ -149,6 +150,11 @@ export function readGoals(
     const origin = { repository: file.repository, path: file.path };
     const tell = (message: string): number =>
       faults.push({ name: 'bad-goals', message, ...origin });
+    if (!isNamedByDay(file.path)) {
+      tell(
+        'A file of goals lies in the folder `goals/` itself, and has the day of its set as its name, such as `2026-12-30.ttl`. A second set of one day has a letter as well, such as `2026-12-30-b.ttl`. Rename it.',
+      );
+    }
     const read = readOneSet(file, classes);
     if (!read.ok) {
       read.error.forEach(tell);

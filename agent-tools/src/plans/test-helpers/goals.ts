@@ -25,23 +25,19 @@ g:51 a plan:GoalSignature ; plan:coversGoal g:01 ; plan:signedMark "new" .
 `;
 
 /** The sample as a file, with other text where a test gives one. */
-export const goalFile = (text: string = GOALS, path = 'goals/one.ttl'): GoalFile => ({
+export const goalFile = (text: string = GOALS, path = 'goals/2027-01-05.ttl'): GoalFile => ({
   repository: 'alpha',
   path,
   text,
 });
 
-/** The parts that a set of goals may hold. */
-export const TERMS = unwrap(
-  readTurtle([
-    {
-      path: 'planning.ttl',
-      text: `@prefix plan: <${PLAN}> .
+/** The terms for the parts that a set of goals may hold, as Turtle. */
+export const GOAL_TERMS = `@prefix plan: <${PLAN}> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 plan:Goal rdfs:subClassOf plan:GoalPart .
 plan:GoalStatement rdfs:subClassOf plan:GoalPart .
 plan:GoalCarrier rdfs:subClassOf plan:GoalPart .
-plan:GoalSignature rdfs:subClassOf plan:GoalPart .`,
-    },
-  ]),
-);
+plan:GoalSignature rdfs:subClassOf plan:GoalPart .`;
+
+/** The same, as they are read. */
+export const TERMS = unwrap(readTurtle([{ path: 'planning.ttl', text: GOAL_TERMS }]));

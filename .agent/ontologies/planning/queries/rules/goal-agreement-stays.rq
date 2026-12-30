@@ -1,0 +1,39 @@
+# Compares the signature of the human engineer under each set of goals that the main branch has, and each acceptance there, with what the same set and the same goal have now.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    GRAPH plan:onMain { ?subject a plan:GoalSet }
+    FILTER NOT EXISTS { ?subject a plan:GoalSet }
+    BIND("The main branch has this set of goals, and here it is gone. A set that the human engineer signed stays, also once another replaces it or it is accepted as complete. Put its file back." AS ?message)
+  } UNION {
+    GRAPH plan:onMain {
+      ?subject plan:hasGoalSignature ?was .
+      ?was plan:signedAs plan:humanEngineer ; plan:signedAt ?before .
+    }
+    ?subject a plan:GoalSet .
+    # The same signature, in every part.
+    FILTER(
+      NOT EXISTS { ?subject plan:hasGoalSignature ?was }
+      || EXISTS { GRAPH plan:onMain { ?was ?field ?value } FILTER NOT EXISTS { ?was ?field ?value } }
+    )
+    # A later one, with an address of its own.
+    FILTER NOT EXISTS {
+      ?subject plan:hasGoalSignature ?new .
+      ?new plan:signedAs plan:humanEngineer ; plan:signedAt ?at .
+      FILTER(?new != ?was && ?at > ?before)
+    }
+    BIND("The main branch has a signature of the human engineer under this set of goals. Here it is gone or changed, and no later one is in its place. Put back the goals and the signature as the main branch has them. If a goal has to change, ask the human engineer. Once they agree, write their agreement as a signature with an address of its own, the time of their words in `plan:signedAt`, the words in `plan:signedWords` and `plan:signedMark` as new, and run `pnpm agent-tools:plans --stamp`." AS ?message)
+  } UNION {
+    GRAPH plan:onMain { ?subject plan:hasGoalAcceptance ?accepted }
+    ?subject a ?class .
+    FILTER(
+      NOT EXISTS { ?subject plan:hasGoalAcceptance ?accepted }
+      || EXISTS { GRAPH plan:onMain { ?accepted ?field ?value } FILTER NOT EXISTS { ?accepted ?field ?value } }
+    )
+    BIND("The main branch has the human engineer's acceptance that this is complete, and here it is gone or changed. Put it back as the main branch has it. What they want after that is a goal of a new set, which they sign." AS ?message)
+  }
+  BIND(sh:Violation AS ?severity)
+}

@@ -13,6 +13,8 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { tellPlan } from './find-plans.js';
+import { isGoalFile } from './goals/goal-files.js';
+import { goalsThen } from './goals/goals-on-main.js';
 import { commitOfMain, type Compared } from './main-commit.js';
 import { pastOf, textsThen, type Past } from './main-files.js';
 import {
@@ -83,7 +85,9 @@ function plansThen(
   const untold = new Map<string, string>();
   const gains: Quad[] = [];
   const isOut = (file: string): boolean => notRead.some((folder) => file.startsWith(folder));
-  const files = [...past.files.keys()].filter((file) => mayHoldPlan(file) && !isOut(file));
+  const files = [...past.files.keys()].filter(
+    (file) => mayHoldPlan(file) && !isOut(file) && !isGoalFile(file, today.checkout.plansFolder),
+  );
   const held = textsThen(past, files);
   if (!held.ok) {
     return held;
@@ -159,7 +163,7 @@ async function readPast(
   past: Past,
   today: Today,
   { words, forms }: Pick<Reading, 'words' | 'forms'>,
-): Promise<Result<Omit<OnMain, 'isMainItself'>, CouldNotRunError>> {
+): Promise<Result<Omit<OnMain, 'isMainItself' | 'goals'>, CouldNotRunError>> {
   const lists = listsThen(past, today);
   if (!lists.ok) {
     return lists;
@@ -207,6 +211,7 @@ const nothingOnMain = (repository: string, isMainItself: boolean): OnMain => ({
   leftToAnother: new Map(),
   ids: new Map(),
   graph: NOTHING,
+  goals: [],
 });
 
 /** Read what main held of a repository, or say why it cannot be told. */
@@ -227,6 +232,10 @@ export async function readMain(
   if (!past.ok) {
     return past;
   }
+  const goals = goalsThen(past.value, today.repository, today.checkout.plansFolder);
+  if (!goals.ok) {
+    return goals;
+  }
   const held = await readPast(past.value, today, reading);
-  return held.ok ? ok({ ...held.value, isMainItself }) : held;
+  return held.ok ? ok({ ...held.value, isMainItself, goals: goals.value }) : held;
 }

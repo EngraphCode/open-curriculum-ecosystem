@@ -13,7 +13,7 @@ import type { PlanFile, PlanFileSystem } from './file-system.js';
 import { asGitSpells, filesOf, readTexts } from './find-plans.js';
 import type { PlanWords } from './plan-words.js';
 import { refuseLinks } from './refuse-links.js';
-import type { ReadFiles } from './unread.js';
+import type { FolderRead, ReadFiles } from './unread.js';
 
 /** The files of a checkout. Each path is from its top. */
 interface CheckoutFiles extends Pick<ReadFiles, 'unread'> {
@@ -31,7 +31,7 @@ interface CheckoutFiles extends Pick<ReadFiles, 'unread'> {
  */
 export async function readFilesOf(
   top: string,
-  inFolder: ReadFiles,
+  inFolder: FolderRead,
   notRead: readonly string[],
   {
     fileSystem,
@@ -54,7 +54,8 @@ export async function readFilesOf(
   }
   const own = asGitSpells(inFolder.files, names.value);
   const unreadHere = asGitSpells(inFolder.unread, names.value);
-  const isRead = new Set([...own, ...unreadHere].map(({ path }) => path));
+  const goals = asGitSpells(inFolder.goals, names.value);
+  const isRead = new Set([...own, ...unreadHere, ...goals].map(({ path }) => path));
   const others = await readTexts(
     top,
     names.value.filter((file) => !isRead.has(file)),

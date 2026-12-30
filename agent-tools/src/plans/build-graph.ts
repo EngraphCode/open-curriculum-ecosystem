@@ -16,11 +16,11 @@ import { madeBy, withDerivedPlaces } from './derived-places.js';
 import { entryFacts } from './entry-facts.js';
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
-import type { GoalFault, GoalFile } from './goals/read-goals.js';
+import type { GoalFault } from './goals/read-goals.js';
 import { findOut } from './found-facts.js';
 import { headingsOf } from './headings.js';
 import type { RepositoryLists } from './list-facts.js';
-import { loadRun } from './load-run.js';
+import { loadRun, type GoalsOfRun } from './load-run.js';
 import { mainFacts, type RelationError } from './main-facts.js';
 import { markTermsOf, type MarkTerms } from './mark-terms.js';
 import { refuseUnknownGraphsOfRules } from './named-graphs.js';
@@ -54,10 +54,8 @@ export interface PlanningOntology {
 }
 
 /** All that one run is made over: the plans, and with which others those of each repository are read. */
-export interface RunSet extends PlanSet {
+export interface RunSet extends PlanSet, GoalsOfRun {
   readonly lists: RepositoryLists;
-  /** The files of goals. None where nothing is said of them, and then no rule on goals finds anything. */
-  readonly goals?: readonly GoalFile[];
 }
 
 /** The plans of one run as one graph, with the terms of the ontology in it. */
@@ -193,14 +191,14 @@ export async function buildGraph(
   if (!loaded.ok) {
     return loaded;
   }
-  const { goals, pages } = loaded.value;
+  const { goals, goalsThen, pages } = loaded.value;
   const { quads } = pages;
   const found = await findOut(pages, run, ontology, places);
   const facts = withTerms(found.facts, terms);
   if (!facts.ok) {
     return err([facts.error]);
   }
-  const held = mainFacts(main, lists.onMain, ontology);
+  const held = mainFacts({ plans: main, goals: goalsThen }, lists.onMain, ontology);
   if (!held.ok) {
     return err([held.error]);
   }
