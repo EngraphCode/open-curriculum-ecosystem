@@ -30,8 +30,11 @@ const namedInput = z.object({ name: z.string() });
  * Wait until the agent that an event started would be over its limit, and look.
  *
  * @remarks
- * Where the type of the agent is not known, it looks when each limit would be passed, and ends at the
- * first look that has something to tell. So there are three waits at most, and no loop without an end.
+ * A message starts a wait only where it went to a subagent of this session: the id of an agent in the
+ * session's folder, or a name that a call of `Agent` in the session's transcripts started one by. A
+ * message to `main`, to another session or to anybody else starts none. Where the type of the agent
+ * is not known, it looks when each limit would be passed, and ends at the first look that has
+ * something to tell. So there are three waits at most, and no loop without an end.
  *
  * @param payload - The hook's payload, as text.
  * @param checkout - The whole path of the checkout that the session runs in.
@@ -62,16 +65,22 @@ function waitsFor(payload: string, ports: LookPorts): readonly number[] {
   if (event?.tool_name === 'Agent') {
     return [untilOverMs(limitsOf(event.tool_input.subagent_type))];
   }
-  const type = event && typeOfAddressee(event.tool_input.to, event.transcript_path, ports);
-  return (type === undefined ? ALL_LIMITS : [limitsOf(type)]).map(untilOverMs);
+  const limits =
+    event === undefined
+      ? ALL_LIMITS
+      : limitsForAddressee(event.tool_input.to, event.transcript_path, ports);
+  return limits.map(untilOverMs);
 }
 
-/** The type of the agent that a message went to, by its id or by the name that it was started with. */
-function typeOfAddressee(to: string, transcript: string, ports: LookPorts): string | undefined {
+/**
+ * The limits to look at after a message, by the id of the agent that it went to or by the name that
+ * the agent was started with: none where it went to no subagent of this session.
+ */
+function limitsForAddressee(to: string, transcript: string, ports: LookPorts): typeof ALL_LIMITS {
   const folder = agentFolderOf(transcript);
   const ids = agentIdsIn(folder, ports);
   if (ids.includes(to)) {
-    return metaOf(folder, to, ports).agentType;
+    return limitsForType(metaOf(folder, to, ports).agentType);
   }
   // The agent may have been started by another agent, so each transcript may hold the call.
   const calls = new Set(
@@ -80,7 +89,7 @@ function typeOfAddressee(to: string, transcript: string, ports: LookPorts): stri
     ),
   );
   if (calls.size === 0) {
-    return undefined;
+    return [];
   }
   const types = ids
     .map((id) => metaOf(folder, id, ports))
@@ -88,7 +97,12 @@ function typeOfAddressee(to: string, transcript: string, ports: LookPorts): stri
       toolUseId !== undefined && calls.has(toolUseId) ? [agentType] : [],
     );
   // One name given to agents of several types tells no type.
-  return new Set(types).size === 1 ? types[0] : undefined;
+  return limitsForType(new Set(types).size === 1 ? types[0] : undefined);
+}
+
+/** The limit of a type, or each limit where the type is not known. */
+function limitsForType(type: string | undefined): typeof ALL_LIMITS {
+  return type === undefined ? ALL_LIMITS : [limitsOf(type)];
 }
 
 /** The ids of the calls that started an agent by this name. */

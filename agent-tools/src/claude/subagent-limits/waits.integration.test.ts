@@ -30,16 +30,19 @@ async function looksOf(
     clock = '10:00',
     meta = {},
     main = [],
+    others = [],
   }: {
     readonly clock?: string;
     readonly meta?: Row;
     readonly main?: readonly Row[];
+    readonly others?: readonly (readonly [string, string])[];
   } = {},
 ): Promise<{ readonly after: readonly number[]; readonly told: string | undefined }> {
   const files = new Map([
     [SESSION, lines(main)],
     [`${FOLDER}/agent-a1.jsonl`, lines([said('10:00')])],
     [`${FOLDER}/agent-a1.meta.json`, JSON.stringify(meta)],
+    ...others,
   ]);
   const after: number[] = [];
   const wait = (ms: number): Promise<void> => {
@@ -84,16 +87,41 @@ describe('the wait after a message to an agent', () => {
     ]);
   });
 
-  it('ends after a look at each limit where nobody knows the type', async () => {
-    expect(await looksOf(event('SendMessage', { to: 'somebody' }))).toEqual({
-      after: [SIXTEEN, THIRTY_ONE, FIFTY_ONE],
-      told: undefined,
-    });
+  it.each(['main', 'another-session'])(
+    'is none where %s is no subagent of this session',
+    async (to) => {
+      expect(await looksOf(event('SendMessage', { to }), { clock: '10:16' })).toEqual({
+        after: [],
+        told: undefined,
+      });
+    },
+  );
+
+  const twoMenders = {
+    main: [
+      called('09:58', 't1', 'Agent', { name: 'mender' }),
+      called('09:59', 't2', 'Agent', { name: 'mender' }),
+    ],
+    meta: { agentType: 'builder', toolUseId: 't1-Agent' },
+    others: [
+      [`${FOLDER}/agent-a2.jsonl`, lines([said('10:00')])],
+      [
+        `${FOLDER}/agent-a2.meta.json`,
+        JSON.stringify({ agentType: 'coordinator', toolUseId: 't2-Agent' }),
+      ],
+    ],
+  } as const;
+
+  it('ends after a look at each limit where one name has several types', async () => {
+    const { after } = await looksOf(event('SendMessage', { to: 'mender' }), twoMenders);
+
+    expect(after).toEqual([SIXTEEN, THIRTY_ONE, FIFTY_ONE]);
   });
 
   it('ends at the first look that has something to tell', async () => {
-    const { after, told } = await looksOf(event('SendMessage', { to: 'somebody' }), {
-      clock: '10:16',
+    const { after, told } = await looksOf(event('SendMessage', { to: 'mender' }), {
+      ...twoMenders,
+      clock: '10:31',
     });
 
     expect(after).toEqual([SIXTEEN]);

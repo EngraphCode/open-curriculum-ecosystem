@@ -768,9 +768,11 @@ moves. The hook is an observer: it has no key in `policy.json`, and stops no too
   - After a call of `Agent` or `SendMessage`, which start an agent or start one again, it waits until that
     agent would be over, and then looks: after 16, 31 or 51 minutes and 15 seconds, by its type. An agent
     that hangs makes no event, so this finds it. The type is in the call of `Agent`; for `SendMessage` it is
-    found by the agent's id, or by the name that it was started with. Where it stays unknown, as for a
-    message to another session, the hook looks after each of the three times, and ends at the first look
-    that has something to tell. Claude Code stops it at its `timeout` of 3180 seconds, whatever happens.
+    found by the agent's id, or by the name that it was started with. A message to `main`, to another
+    session or to anybody else who is no subagent of the session starts no wait. Where the type of a
+    subagent stays unknown, as where one name was given to agents of several types, the hook looks after
+    each of the three times, and ends at the first look that has something to tell. Claude Code stops it
+    at its `timeout` of 3180 seconds, whatever happens.
 - **What it tells.** For each agent over a limit: its id and its job, its type and limit, its minutes and
   turns, how long it has been silent, and the call that it is in or what it last started; then what to do.
   Each agent is told of once in a run. One that was started again counts from the message that started it,
