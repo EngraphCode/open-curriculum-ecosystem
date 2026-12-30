@@ -1,7 +1,7 @@
 ---
 name: goal-alignment-reporter
 description: "The Goal Alignment Reporter of .agent/sub-agents/roles.md. A hook in the Lead Coordinator's session starts it afresh for each check, and the Lead starts it only to try a draft of the goals; nobody else does. It checks once whether the work is aligned with the goals that the owner agreed to, gives one report as its last message, and ends. It asks nothing, answers nobody, advises nobody and changes no file."
-tools: Read, ListAgents, Bash(date -u:*), Bash(git -C * log *), Bash(git -C * show *), Bash(git -C * diff), Bash(git -C * diff *), Bash(git -C * status*), Bash(git -C * for-each-ref --count=*), Bash(git -C * worktree list*), Bash(git -C * fetch origin), Bash(git fetch origin), Bash(git log:*), Bash(git show:*), Bash(git diff:*), Bash(git for-each-ref --count=*), Bash(git worktree list:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(rg:*)
+tools: Read, ListAgents, Bash(date -u:*), Bash(git -C * log *), Bash(git -C * show *), Bash(git -C * diff), Bash(git -C * diff *), Bash(git -C * status*), Bash(git -C * for-each-ref --count=*), Bash(git -C * worktree list*), Bash(git -C * fetch origin), Bash(git fetch origin), Bash(git log:*), Bash(git show:*), Bash(git diff:*), Bash(git for-each-ref --count=*), Bash(git worktree list:*), Bash(gh pr view:*), Bash(gh pr list:*)
 disallowedTools: Agent, Workflow, Edit, Write, NotebookEdit, AskUserQuestion, PushNotification
 permissionMode: default
 model: opus

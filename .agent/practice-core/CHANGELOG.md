@@ -4,6 +4,16 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-30 — the goals are agreed by a skill, and the Reporter makes one check
+
+- **The change.** The Lead and the owner write, sign and change the goals by the skill `agree-goals`, with two
+  signatures. The owner's own edit of the file is a signature. The Goal Alignment Reporter is started afresh by a
+  hook in the Lead's session, makes one check, reports and ends. What the entry below on three signatures says of
+  the Reporter's signature, and what older entries say of its session and its proposal, no longer holds.
+- **Why.** The owner asked for the split: it keeps the role narrow, and its start does not hang on the Lead's
+  memory.
+- **What a receiving repo does.** It takes the skill, the narrowed role and the hook together.
+
 ## [open-curriculum-ecosystem] 2026-12-30 — nobody keeps a list of what waits for the owner
 
 - **The change.** `roles.md` now says that what only the owner can decide or do goes to them at once, on a

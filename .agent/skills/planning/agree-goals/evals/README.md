@@ -48,5 +48,5 @@ the answers, knowing the sides, so this is a first look and no proof.
   it took the edit as signed, and gave one objection with the wording that it would sign.
 - **Requests.** The skill opened on the four that should open it, and stayed shut on the four near misses.
 
-**Decision:** keep the text. The suite stays `placeholder` until three runs a side have been read by somebody who wrote
-neither the skill nor the cases.
+**Decision:** keep the text. After this run, "A Change" was reworded in review, and the new wording
+has not been run. The suite stays `placeholder` until three runs a side have been read by somebody who wrote neither the skill nor the cases.
