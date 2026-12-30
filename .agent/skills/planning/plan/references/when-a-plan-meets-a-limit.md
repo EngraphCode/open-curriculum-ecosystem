@@ -14,7 +14,7 @@ Plans fit their limits because they hold the right work, and more is finished th
 - **Is anybody being harmed now?** End that first, as [the skill says](../SKILL-CANONICAL.md#before-you-start).
 - **Do you run this plan?** If not, tell its Coordinator which limit was met, and leave it.
 - **In a plan over its limit, no further job starts** until step 1 is written down and your draft fits, or the owner has the question. Never start a job to make it stay. What has started goes on.
-- **A question for the owner goes through whoever started you, or your Coordinator,** if the decision lenses leave it open, or it is the owner's alone. For a work plan or job card the Coordinator decides, but loosens no limit, and nothing that the owner agreed.
+- **A question for the owner goes through whoever started you, or your Coordinator,** if the [decision lenses](../../../cognition/reason/references/decision-lenses.md) leave it open, or it is the owner's alone. For a work plan or job card the Coordinator decides, but loosens no limit, and nothing that the owner agreed.
 
 ## 1. Look at the whole
 

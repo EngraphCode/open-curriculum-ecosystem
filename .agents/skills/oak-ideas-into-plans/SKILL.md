@@ -17,7 +17,7 @@ description: 'Bring an idea or a request to its end: taken in, weighed at every 
 Nobody has to ask what became of their idea, or say it again. "The owner" is the human engineer whom the work is for.
 
 - **The owner alone ends an idea:** they acknowledge its place in a plan that will do it, or another answer, or they drop it. Silence never ends one, nor does having been told, or an agent's word. Until then its issue stays open. It is open again if its plan is removed, or ends, without doing it.
-- **An idea is weighed first, and is no request to start.** Something that the owner asked for is planned to be done; only how and when are weighed.
+- **An idea is weighed first, and is no request to start.** Something that the owner asked for is planned to be done; only how and when are weighed. If you cannot tell a request from an idea, take it as a request.
 - **An idea that cannot be in an active plan yet may stand as an idea, with no order and no date.** It is read again when a place opens or a plan on its subject is written. A request, or anything that a plan holds, becomes an idea only at the owner's express yes.
 
 ## Workflow
@@ -50,7 +50,7 @@ Nobody has to ask what became of their idea, or say it again. "The owner" is the
    - **Nothing changes:** that sentence goes on the issue, and the answer to whoever asked and the owner.
 4. **Change all of those levels together,** by `plan`: one pull request in each repository that holds any. When the work comes is for the project's order, which the owner decides.
 5. **Work that is a concept of its own gets its own plan, where the plan above has room.** If a plan is too full, or a limit is in the way or looks wrong, go by `plan`, its page on limits; for any other planning rule, by its page on changing the framework. No single plan is let past a rule.
-6. **Take it through the decision lenses first.** They settle only how, and what is ours to decide; that is not asked. **A change to what the owner agreed or signed always goes to them,** whatever the lenses say. **Ask once,** through the Lead where one runs, for all of it together: a question that a yes or a no settles, with your advice, and the old text beside the new. Only that waits for the answer. `plan`, under "Have it agreed", says what else needs a yes.
+6. **Take it through the [decision lenses](../../../.agent/skills/cognition/reason/references/decision-lenses.md) first.** They settle only how, and what is ours to decide; that is not asked. **A change to what the owner agreed or signed always goes to them,** whatever the lenses say. **Ask once,** through the Lead where one runs, for all of it together: a question that a yes or a no settles, with your advice, and the old text beside the new. Only that waits for the answer. `plan`, under "Have it agreed", says what else needs a yes.
    - On a no, the plans stay, and the idea stays open.
 7. **Have it read** by somebody who made none of it, against the words of whoever asked. Then merge, link the plan on the issue, tell whoever asked, and ask the owner to acknowledge it.
    - In a private repository the plan quotes the idea's words and links its issue; in a public one the Coordinator keeps that link on the issue.
