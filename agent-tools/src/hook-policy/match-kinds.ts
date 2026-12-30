@@ -25,4 +25,5 @@ export const BLOCKED_PATTERN_MATCH_KINDS = [
   'gh-owner-write',
   'gh-closed-write',
   'hooks-cannot-run',
+  'unbounded-wait',
 ] as const;

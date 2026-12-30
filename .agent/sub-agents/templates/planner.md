@@ -147,7 +147,8 @@ id, and where its output goes, as a path from the repository root or from the se
 folder, since the write guard refuses an absolute home or temporary path in a file; give the full
 path in your report. Say there too when it ended and with what exit code. Your cache lives five
 minutes, so wait in one foreground call, or a few, that each block on the thing itself and end
-within 4.5 minutes, never by quick looks or a background sleep past the cache. For a longer wait,
+within 4.5 minutes, never by quick looks, a background sleep past the cache, or a wait or a loop
+that has no end of its own. For a longer wait,
 commit your state, report and end.
 
 ## Checks

@@ -273,6 +273,15 @@ Failure semantics:
   difference: where the install itself fails, mend its files on disk, install the
   hooks, then commit. The install reads the files on disk, so it needs no commit
   first. The pattern is a label, which an older build finds in no command.
+- `unbounded-wait` — a command that would wait with no end: a `while`, `until` or
+  `for ((;;))` loop with a `sleep` in it that neither a count nor a clock stops,
+  `watch`, and a `tail` that follows (`-f`, `-F`, `--follow`). Allowed are what
+  `timeout` runs, a loop over a list or over the lines that `read` takes, and a loop
+  that compares `SECONDS`, `date +%s` or a variable that it counts, in its condition
+  or beside a `break`, `exit` or `return`. A loop in a script file, or in a
+  here-document that a shell reads, is not seen. Only the Bash tool is judged, and
+  not the host's Monitor. The pattern is a label, which an older build finds in no
+  command.
 
 **Text a shell may run.** Where a command in the line runs text it is given
 (a shell, `eval`, `ssh`, `su`, `source`, `trap`), or makes a file executable
