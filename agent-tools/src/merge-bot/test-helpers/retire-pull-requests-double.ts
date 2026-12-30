@@ -3,11 +3,10 @@ import { z } from 'zod';
 import type { GithubApiFetch } from '../mint-installation-token.js';
 import type { DefaultBranchReading } from '../retire-parse.js';
 import type { PullRequestReadings } from '../retire-proof.js';
-import { FROM_BRANCH, INTO_BRANCH, INTO_PARENT } from '../retire-pull-request-lists.js';
 
 /**
  * GitHub for the `merge-bot retire` tests: the reads of a branch's pull
- * requests looked up in a fixed table, by the address, the query and the
+ * requests looked up in a fixed table, by the address, the filter and the
  * cursor of the request, and every other call given one constant answer. It
  * records no call.
  */
@@ -115,22 +114,36 @@ const requestSchema = z.object({
   variables: z.object({ after: z.string().optional() }).optional(),
 });
 
-/** What tells one request from another: its address, its query and its cursor. */
-const keyOf = (url: string, query?: string, after?: string): string =>
-  JSON.stringify([url, query, after]);
+/**
+ * The filter of each list, written out here and not taken from the product: a
+ * product query that filters by another field or state then misses its answer.
+ */
+const FILTERS = {
+  from: 'headRefName: $branch, states: [OPEN, CLOSED, MERGED]',
+  into: 'baseRefName: $branch, states: [OPEN]',
+  parent: 'parent { pullRequests(headRefName: $branch, states: [OPEN]',
+} as const;
+
+/** The filter that a query holds, if it is one of the three. */
+const filterOf = (query = ''): string | undefined =>
+  [FILTERS.from, FILTERS.into, FILTERS.parent].find((filter) => query.includes(filter));
+
+/** What tells one request from another: its address, its filter and its cursor. */
+const keyOf = (url: string, filter?: string, after?: string): string =>
+  JSON.stringify([url, filter, after]);
 
 /** Every request the table answers, by its key. */
 function tableOf(answers: PullRequestAnswers): ReadonlyMap<string, Reply> {
   const { from = pullPage([]), into = pullPage([]), parent = parentless(false) } = answers;
-  const list = (query: string, body: unknown, after?: string): [string, Reply] => [
-    keyOf(`${API}/graphql`, query, after),
+  const list = (filter: string, body: unknown, after?: string): [string, Reply] => [
+    keyOf(`${API}/graphql`, filter, after),
     { status: 200, body },
   ];
   return new Map([
-    list(FROM_BRANCH.query, from),
-    list(INTO_BRANCH.query, into),
-    list(INTO_PARENT.query, parent),
-    ...[...(answers.further ?? [])].map(([after, body]) => list(FROM_BRANCH.query, body, after)),
+    list(FILTERS.from, from),
+    list(FILTERS.into, into),
+    list(FILTERS.parent, parent),
+    ...[...(answers.further ?? [])].map(([after, body]) => list(FILTERS.from, body, after)),
     ...[...(answers.kept ?? [])].map(([number, reply]): [string, Reply] => [
       keyOf(`${API}/repos/acme/widgets/git/ref/pull/${String(number)}/head`),
       reply,
@@ -146,7 +159,7 @@ export function githubAnswering(
   const table = tableOf(answers);
   return (url, init) => {
     const { query, variables } = requestSchema.parse(JSON.parse(init.body ?? '{}'));
-    const { status, body } = table.get(keyOf(url, query, variables?.after)) ?? {
+    const { status, body } = table.get(keyOf(url, filterOf(query), variables?.after)) ?? {
       status: 200,
       body: graphql,
     };
