@@ -101,6 +101,19 @@ const userRow = z.object({
   message: z.object({ content: z.union([z.string(), blocks]) }),
 });
 
+/**
+ * All that the host writes in an agent's transcript when a person interrupts it. A message that only
+ * quotes these words has more in it.
+ */
+const interruptWords = z.enum([
+  '[Request interrupted by user]',
+  '[Request interrupted by user for tool use]',
+]);
+const interruptContent = z.union([
+  interruptWords,
+  z.tuple([z.object({ type: z.literal('text'), text: interruptWords })]),
+]);
+
 const momentRow = z.discriminatedUnion('type', [assistantRow, userRow]);
 
 const noticeRow = z.discriminatedUnion('type', [
@@ -113,17 +126,27 @@ const noticeRow = z.discriminatedUnion('type', [
   }),
 ]);
 
-/** Read what happened by one row of a transcript: `undefined` where it is in no known form. */
+/**
+ * Read what happened by one row of a transcript: `undefined` where it is in no known form, or is the
+ * host's own row on an interrupt.
+ *
+ * @remarks
+ * The host writes that row some milliseconds after its notice that the agent was killed. Taken for a
+ * message, it would start the agent again, and the agent would count as running for ever.
+ */
 export function momentIn(row: unknown): Moment | undefined {
   const known = momentRow.safeParse(row).data;
   return known && momentOf(known);
 }
 
-function momentOf(row: z.output<typeof momentRow>): Moment {
+function momentOf(row: z.output<typeof momentRow>): Moment | undefined {
   const at = row.timestamp;
   const { content } = row.message;
   if (row.type === 'assistant') {
     return { kind: 'turn', at, turn: row.message.id, calls: pick(content, useBlock).map(callOf) };
+  }
+  if (interruptContent.safeParse(content).success) {
+    return undefined;
   }
   const answers = pick(content, resultBlock).map((block) =>
     answerOf(block.tool_use_id, textOf(block.content)),

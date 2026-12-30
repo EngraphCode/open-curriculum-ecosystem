@@ -799,8 +799,9 @@ moves. The hook is an observer: it has no key in `policy.json`, and stops no too
 - **What it does not see.** An agent that hangs after it was woken by its own background work, since no call
   starts that run: it is told of at the next look, whatever event brings it. A wait ends with the session.
   An agent that the person stopped in the interface while it only waited, for which the host may leave no
-  notice: it is told of, and again after each further limit, though it has ended. The hooks of the main
-  session see the agents that a Coordinator starts which itself runs as a subagent.
+  notice: it is told of, and again after each further limit, though it has ended, until `TaskStop` is
+  called on it with success. Calling it is the way to end that. The hooks of the main session see the
+  agents that a Coordinator starts which itself runs as a subagent.
 - **A Coordinator as a subagent.** By Claude Code's documentation
   (<https://code.claude.com/docs/en/sub-agents>, "Hooks in subagent frontmatter"), the hooks of a definition
   also run while an agent of that definition runs as a subagent. That was not tried here. Both sets of hooks
@@ -811,7 +812,7 @@ moves. The hook is an observer: it has no key in `policy.json`, and stops no too
 - **What a look costs.** It reads every transcript of the session line by line, and keeps only what it
   measures. On 30 December 2026 a look at the largest session on one computer, of 2.3 GB, took 4 to 7 seconds
   and 260 MB of memory at the peak.
-- **When it fails.** Where a transcript cannot be read, or an agent's has three lines or more and not one in
+- **When it fails.** Where a transcript cannot be read, or an agent's has 20 lines or more and not one in
   a known form, it says so once and names the file; until that is mended it tells of no agent. Where the build is
   missing or the payload has another form, it ends with 1, and `.claude/logs/hook-errors.log` has the
   reason; `pnpm agent-tools:build` cures a missing build.

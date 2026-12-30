@@ -50,9 +50,10 @@ const MINUTE_MS = 60_000;
 
 /**
  * How many lines with nothing known in them show that the host has changed its rows. A new transcript
- * may open with a row or two of other kinds, and end in half a row.
+ * may open with several rows of other kinds, and end in half a row; that of an agent that has run for
+ * minutes has more lines than this.
  */
-const LINES_TO_JUDGE = 3;
+const LINES_TO_JUDGE = 20;
 
 /**
  * Measure every subagent of a session, the ended ones too.

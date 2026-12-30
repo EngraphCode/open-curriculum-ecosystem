@@ -90,12 +90,12 @@ const unknown = (rows: number): Readonly<Record<string, string>> => ({
 
 describe('a transcript whose rows are in no known form', () => {
   it('is named, and hides no agent in silence', () => {
-    const measured = measure('10:01', { b2: [said('10:00')] }, [], unknown(3));
+    const measured = measure('10:01', { b2: [said('10:00')] }, [], unknown(20));
     expect(measured.ok ? undefined : measured.error).toContain(`${FOLDER}/agent-a1.jsonl`);
   });
 
-  it('is waited for while it has only a line or two, as one that has just begun', () => {
-    expect(measure('10:01', {}, [], unknown(2))).toEqual(ok([]));
+  it('is waited for while it has fewer than 20 lines, as one that has just begun', () => {
+    expect(measure('10:01', {}, [], unknown(19))).toEqual(ok([]));
   });
 });
 

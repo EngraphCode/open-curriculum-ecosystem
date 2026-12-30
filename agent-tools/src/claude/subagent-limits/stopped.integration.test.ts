@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { measureSubagents } from './measure.js';
+import { measureSubagents, type SubagentMeasure } from './measure.js';
 import {
   answered,
   called,
@@ -8,6 +8,7 @@ import {
   endedTurn,
   FOLDER,
   lines,
+  notice,
   type Row,
   said,
   SESSION,
@@ -28,8 +29,8 @@ const stopping = (answer = SUCCESS): readonly Row[] => [
   answered('10:20', 's1-TaskStop', answer),
 ];
 
-/** Whether the agent a1 runs an hour after its start. */
-function isRunning(
+/** The agent a1 an hour after its start. */
+function measured(
   main: readonly Row[],
   {
     rows = WAITING,
@@ -38,16 +39,20 @@ function isRunning(
   }: Partial<Record<'rows' | 'parent', readonly Row[]>> & {
     readonly meta?: Readonly<Record<string, unknown>>;
   } = {},
-): boolean | undefined {
+): SubagentMeasure | undefined {
   const files = new Map([
     [SESSION, lines(main)],
     [`${FOLDER}/agent-a1.jsonl`, lines(rows)],
     [`${FOLDER}/agent-a1.meta.json`, JSON.stringify(meta)],
     [`${FOLDER}/agent-b2.jsonl`, lines(parent)],
   ]);
-  const measured = measureSubagents(SESSION, computerWith(files, '11:00'));
-  return measured.ok ? measured.value.find(({ id }) => id === 'a1')?.isRunning : undefined;
+  const all = measureSubagents(SESSION, computerWith(files, '11:00'));
+  return all.ok ? all.value.find(({ id }) => id === 'a1') : undefined;
 }
+
+/** Whether the agent a1 runs an hour after its start. */
+const isRunning = (...given: Parameters<typeof measured>): boolean | undefined =>
+  measured(...given)?.isRunning;
 
 describe('a subagent that waited and was stopped', () => {
   it('has ended by the answer to the call that stopped it', () => {
@@ -78,6 +83,47 @@ describe('a subagent that waited and was stopped', () => {
     const printed = [called('10:20', 's1', 'Bash'), answered('10:20', 's1-Bash', SUCCESS)];
 
     expect(isRunning(printed)).toBe(true);
+  });
+});
+
+const INTERRUPTED = '[Request interrupted by user]';
+
+const text = (words: string): Row => ({ type: 'text', text: words });
+
+/** A row of the agent's own, a few milliseconds after the host's notice that it was killed. */
+const justAfter = (content: string | readonly Row[]): Row => ({
+  ...said('10:05'),
+  timestamp: '2000-01-01T10:05:00.004Z',
+  message: { role: 'user', content },
+});
+
+describe('a subagent that a person stopped in the interface', () => {
+  const killed = [notice('10:05', 'killed', 'was stopped')];
+
+  it.each([
+    ['a text block', [text(INTERRUPTED)]],
+    ['a text block, in a call', [text('[Request interrupted by user for tool use]')]],
+    ['a string', INTERRUPTED],
+  ])('has ended, though the host writes of the interrupt after its notice: %s', (_, content) => {
+    expect(isRunning(killed, { rows: [...WAITING, justAfter(content)] })).toBe(false);
+  });
+
+  it('is in a new run after a message that came later', () => {
+    const rows = [
+      ...WAITING,
+      justAfter([text(INTERRUPTED)]),
+      said('10:30', 'coordinator'),
+      endedTurn('10:31', 't2'),
+    ];
+
+    expect(measured(killed, { rows })).toMatchObject({ isRunning: true, minutes: 30, turns: 1 });
+  });
+
+  it.each([
+    ['in a longer text', `Why does it say ${INTERRUPTED}?`],
+    ['in a block beside another', [text(INTERRUPTED), text('What is this?')]],
+  ])('is started again by a message that only quotes those words %s', (_, content) => {
+    expect(isRunning(killed, { rows: [...WAITING, justAfter(content)] })).toBe(true);
   });
 });
 
