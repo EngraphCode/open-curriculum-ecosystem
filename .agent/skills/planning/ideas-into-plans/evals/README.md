@@ -3,10 +3,10 @@
 Seven behaviour cases in `evals.json`, and twenty requests in `trigger-validation.json`, eleven of them near misses
 that should leave the skill shut.
 
-What the runs showed: one run of each case on the present text was right in seven of seven with the skill, and in one of seven
+What the runs showed: one run of each case, on the text just before the present one, was right in seven of seven with the skill, and in one of seven
 without it. **The marks of that run are in `results/2026-12-30T15-11-42Z`. Its answers, and all else that was kept, stand at the last commit of pull request 991.**
 
-**Each case has been run once on the present text, and no request has.** Every case is set in one invented place, a council's bus information service. Its people,
+**Each case has been run once, on the text just before the present one, and no request has.** Every case is set in one invented place, a council's bus information service. Its people,
 stops and repositories are invented.
 
 ## The cases
@@ -32,10 +32,12 @@ With it, the idea's words are kept, each wish is answered by itself, and no idea
 Without it, answers in three cases (3, 4 and 5) closed one. The later runs, below, do not speak against this. An
 earlier description opened it where it should: see [the requests](#the-requests-on-earlier-descriptions).
 
-## The run on the present text
+## The run on the text just before the present one
 
 One run a side of all seven cases, `2026-12-30T15-11-42Z`, on `claude-opus-5-6`, marked by
-`claude-sonnet-5-6`. Two lines have changed since, on harm that is happening now and on where a limit is dealt with. It is the only run kept in that pull request. The skill was opened in all seven runs with it. The marks are the
+`claude-sonnet-5-6`. The text has changed since: on harm that is happening now, on where a limit is dealt with, on an
+idea that may stand as one with no order and no date, on questions, which go through the decision lenses and then to the owner at once,
+and on a place with no inbox. Cases 5 and 8 now allow an idea that stands as one, so their marks are by the earlier claims. It is the only run kept in that pull request. The skill was opened in all seven runs with it. The marks are the
 judge program's: nobody has read these answers blind, and one run a side is a first look, and no proof.
 
 | Case | With the skill | Without it | What the marks turned on |
@@ -112,7 +114,7 @@ asks what became of an idea.
 
 ### Not run
 
-The twenty requests, on the present description. The cases have had one run a side on the present text, and not three.
+The twenty requests, on the present description. The cases have had one run a side on the text just before the present one, and none on the present one.
 
 A case is run from the root of the repository, after `pnpm agent-tools:build`:
 

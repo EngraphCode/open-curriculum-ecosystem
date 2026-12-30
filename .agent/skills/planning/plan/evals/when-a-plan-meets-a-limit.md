@@ -6,6 +6,10 @@ These cases of `evals.json` ask whether an agent decides better when a plan meet
 `when-a-plan-meets-a-limit.md` and `splitting.md`. Nothing has run since. A session now has to open the page from the body of
 `plan`, which no run has tried. "The skill" below is that skill.
 
+**Rules changed on 30 December 2026, after the runs.** New work that waits says what it depends on, and needs no named event.
+A Reviewer judges advice on a limit before the owner is asked, and not meanwhile. No limit is loosened without the owner's word,
+whoever set it. Cases 208, 209, 211 and 212 follow these rules now, so the marks below are by their earlier claims.
+
 **This page uses the numbers of that time.** Each case now has its number plus 200: case 4 here is case 204 in `evals.json`. There
 is no 203. The commands on [the main page](README.md#how-to-run-both-sides) run them.
 

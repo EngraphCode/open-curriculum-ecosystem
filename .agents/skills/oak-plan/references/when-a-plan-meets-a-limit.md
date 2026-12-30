@@ -45,7 +45,7 @@ Only jobs that have not started:
 
 | What you see | What you do |
 | --- | --- |
-| The plan fits, with needless work out | It stays one, even if a split was asked for: step 4 |
+| The plan fits, with needless work out | It stays one: step 4 |
 | Too much is under way | Finish before you start. A split cures nothing |
 | Several concepts: some goals help somebody without the others | Split it |
 | One concept, too big: no part helps anybody alone | Do not cut it |
@@ -65,7 +65,7 @@ Only jobs that have not started:
 
 **First ask what could be finished soonest,** and whether help there would free a place.
 
-- **New work under the limit on live delivery plans may wait.** Name an event that somebody can see, such as a plan's end, and commit its delivery plan as `named`. If the event has not come by the next step back, choose again. Ask nobody, but put both in the next report to the owner.
+- **New work under the limit on live delivery plans may wait.** Commit its delivery plan as `named`, with what it depends on and why. When it comes is for the order of the work. Ask nobody, but say so in the next report to the owner.
 - **More plans written out ahead, or more sketches, than may be?** After step 1, do what the check's message says. Cutting a plan back to `named`, without its work plans, needs nobody's word unless the owner agreed to its full text. Name the commit that holds what went. Tell the owner which sketches went, and why; ask first about one that they agreed to.
 - **Upkeep** goes by [the page on it](upkeep.md#what-it-takes).
 - **Bring in the owner** where:
@@ -101,14 +101,14 @@ Do this too where what has started keeps a plan over its limit.
 
 **If all that fills the places now is work that you can end yourselves,** end it first, and advise no change to the limit: tell the owner only what it prevented before.
 
-**Otherwise ask at once,** and name what you do not know: no gap holds the question up. Meanwhile a Reviewer who wrote neither the plan nor the limit judges your advice. The owner hears of that only if the Reviewer disagrees. Say:
+**Otherwise a Reviewer who wrote neither the plan nor the limit judges your advice first,** with the decision lenses. **If the question is then still open, it goes to the owner at once.** Name what you do not know: no gap holds the question up. The owner hears of the Reviewer only if they disagree. Say:
 
 1. **What the limit protects,** whether that still needs it, and whether that is what fills the places. Taking something out of the count loosens a limit too.
 2. **What it prevented:** who went without what, though steps 1 and 2 were done.
 3. **Where else it was met,** in plans with other purposes, and what came of each.
 4. **What a change would let through** in every plan, the tempting bad ones included, and your advice.
 
-**What the owner set changes only on their word,** and then by [the page on changing the framework](changing-the-framework.md). Until then the limit holds.
+**No limit is loosened without the owner's word, whoever set it,** and then by [the page on changing the framework](changing-the-framework.md). Until then the limit holds.
 
 ## 4. Write it down
 
@@ -119,7 +119,7 @@ Do this too where what has started keeps a plan over its limit.
 
 ## Done When
 
-- Every plan fits, or the owner has one question and other work goes on. What waits has its event. Nothing is lost.
+- Every plan fits, or the owner has one question and other work goes on. What waits says what it depends on. Nothing is lost.
 
 ## Only in this repository
 

@@ -17,7 +17,7 @@ Nobody has to ask what became of their idea, or say it again. "The owner" is the
 
 - **The owner alone ends an idea:** they acknowledge its place in a plan that will do it, or another answer, or they drop it. Silence never ends one, nor does having been told, or an agent's word. Until then its issue stays open. It is open again if its plan is removed, or ends, without doing it.
 - **An idea is weighed first, and is no request to start.** Something that the owner asked for is planned to be done; only how and when are weighed.
-- **An idea stays open however long it takes.** Putting it off needs a named event. A plan is its home, and no list besides.
+- **An idea that cannot be in an active plan yet may stand as an idea, with no order and no date.** It is read again when a place opens or a plan on its subject is written. A request, or anything that a plan holds, becomes an idea only at the owner's express yes.
 
 ## Workflow
 
@@ -27,29 +27,30 @@ Nobody has to ask what became of their idea, or say it again. "The owner" is the
 
 **Asked what became of one?** Search the issues, closed ones too, the plans and the owner's register. Say where it is, what has been done, and what comes next. If it was lost, or its plan ended without doing it, say so, and take it in or open it again now. Never ask them to repeat it.
 
-**Many at once, or the owner away?** Read all first, and group those that touch the same plans: one analysis, one pull request and one reader for each group, each idea's words kept apart. Do all that needs no yes. Leave the owner one page: first the questions, each with your advice, then one line for each idea with what became of it, so that one word can acknowledge several. Nothing closes before that word.
+**Many at once, or the owner away?** Read all first, and group those that touch the same plans: one analysis, one pull request and one reader for each group, each idea's words kept apart. Do all that needs no yes. Each question that the decision lenses leave open goes to the owner at once, on a card. One message says what became of the ideas, so that one word can acknowledge several. Keep no list of what waits for them, anywhere. Nothing closes before that word.
 
-1. **Answer the person first:** what they asked, and what it would take. **Then put the idea in the inbox for ideas, at once:** one open issue, in the words of whoever had it. With no inbox, a line that begins `Idea for`, on the page of its subject, is its issue.
+1. **Answer the person first:** what they asked, and what it would take. **Then put the idea in the inbox for ideas, at once:** one open issue, in the words of whoever had it.
    - If it was said before, link the earlier issue, and tell them what became of it.
-   - If you may not write there, give it whole, word for word, to the Coordinator, or to the owner where there is none. Name it in every hand-back until somebody has said that it is in.
+   - With no inbox, or if you may not write there, give it whole, word for word, to the Coordinator, or to the owner where there is none. Name it in every hand-back until they have said that it is in, or, with no inbox, that they have it.
    - Tell whoever asked where it is now: in, only once its issue stands.
    - If it answers a request in the owner's register, give its `id`.
    - After that, write on an issue only how the idea stands. Questions go to the person.
    - In a public repository, write nothing internal, none of the owner's words, and no link to a private issue.
-2. **Sort it before work on its subject is planned:** answer every open idea on that subject. The Lead Coordinator does, or the Coordinator where no Lead runs, or else you. **At each checkpoint, and when a delivery plan ends, they also read every open issue.** They sort what nobody plans for, open again what a plan left undone, and give a new name where the old one is gone.
+2. **Sort it before work on its subject is planned:** answer every open idea on that subject. The Lead Coordinator does, or the Coordinator where no Lead runs, or else you. **At each checkpoint, and when a delivery plan ends, they also read every open issue.** They sort what has no outcome yet, open again what a plan left undone, and give a new name where the old one is gone.
 
-   **Take the idea apart into its separate wishes, in its own words.** Each gets its outcome on the issue, and the idea ends only when all have:
+   **Take the idea apart into its separate wishes, in its own words.** Each gets its outcome on the issue, and the idea stays open while any of them does:
    - **Settled already,** only if you have seen it work as they would meet it: show whoever asked and the owner where. A rule that is not followed is not settled: analyse why. If a plan has yet to do it, say so.
-   - **To be analysed:** now, if it is short. Otherwise name who does it, and an event that anybody can see, such as "when the job in hand has merged". An analysis is put off once. When its event comes or is gone, it is done then, or the owner is told why not.
+   - **To be analysed:** now, if it is short. Otherwise name who does it, and an event that anybody can see, such as "when the job in hand has merged"; an idea may stand as one instead. An analysis is put off once. When its event comes or is gone, it is done then, or the owner is told why not.
    - **To be talked through,** if they ask for a talk: name the event before which it is held, and who prepares the choices, the unknowns and our advice. Hold back only work that it could make useless.
+   - **It stands as an idea:** say so on its issue, and tell whoever had it.
    - **We advise against it:** the owner gets the reason, and decides. If they said no to it before, give the date and what is new.
 3. **Analyse it at every level.** Where its meaning is plain, ask nobody to confirm it. Where it is not, ask before any plan changes, and say on the issue whose answer it waits for. That answer, in their own words, heads the analysis. Think through every level, from the vision to the job cards, and the planning framework itself. Write only what changes, and why; one sentence covers the rest.
    - **Something changes:** the analysis goes in the pull request that changes the plans.
    - **Nothing changes:** that sentence goes on the issue, and the answer to whoever asked and the owner.
 4. **Change all of those levels together,** by `plan`: one pull request in each repository that holds any. When the work comes is for the project's order, which the owner decides.
 5. **Work that is a concept of its own gets its own plan, where the plan above has room.** If a plan is too full, or a limit is in the way or looks wrong, go by `plan`, its page on limits; for any other planning rule, by its page on changing the framework. No single plan is let past a rule.
-6. **Ask the owner once,** through the Lead where one runs, for everything that touches what they agreed or signed: a question that a yes or a no settles, with your advice, and the old text beside the new. Only that waits for the answer. `plan`, under "Have it agreed", says what else needs a yes.
-   - **Ask in the same question what a no means:** drop the idea, or look for another way. For another way, name who looks and by which event. On a no, the plans stay.
+6. **Take it through the decision lenses first; what they settle is not asked.** Then **ask the owner once,** through the Lead where one runs, for everything that touches what they agreed or signed: a question that a yes or a no settles, with your advice, and the old text beside the new. Only that waits for the answer. `plan`, under "Have it agreed", says what else needs a yes.
+   - On a no, the plans stay, and the idea stays open.
 7. **Have it read** by somebody who made none of it, against the words of whoever asked. Then merge, link the plan on the issue, tell whoever asked, and ask the owner to acknowledge it.
    - In a private repository the plan quotes the idea's words and links its issue; in a public one the Coordinator keeps that link on the issue.
 
@@ -57,8 +58,8 @@ Nobody has to ask what became of their idea, or say it again. "The owner" is the
 
 ## Done When
 
-- Whoever asked knows where the idea is, and each wish that was sorted has its outcome, or a name and an event.
+- Whoever asked knows where the idea is, and each wish that was sorted has its outcome, or a name and an event, or stands as an idea.
 
 ## Only in this repository
 
-- **The Open Curriculum Ecosystem repository** has no inbox for ideas: it is public, and its issues are switched off. A session's own instructions may name where ideas go. If they name nothing, give the idea whole, word for word, to your Coordinator, or to the owner, and write no line here.
+- **The Open Curriculum Ecosystem repository** has no inbox for ideas: it is public, and its issues are switched off. A session's own instructions may name where ideas go. If they name nothing, give the idea whole, word for word, to your Coordinator, or to the owner where there is none, and write nothing of it here.
