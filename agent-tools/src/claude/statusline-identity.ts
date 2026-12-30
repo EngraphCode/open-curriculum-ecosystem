@@ -23,10 +23,8 @@
  * against the working directory in the payload; the ArcAngel wing from one cheap
  * listing of the primary checkout's rapid channels. The marks `Lead` and `finished:`
  * come from `lead.txt`, in the primary checkout of the folder the session was
- * started in (see `statusline-session-marks-io.ts`). The bell comes from
- * `owner-jobs.md` beside it, where `PRACTICE_STATUSLINE_ENABLE_BELL` is `true`
- * (see `statusline-owner-jobs-io.ts`). The `doing:` row is the session's own
- * words, from its own file (see `statusline-doing.ts`).
+ * started in (see `statusline-session-marks-io.ts`). The `doing:` row is the
+ * session's own words, from its own file (see `statusline-doing.ts`).
  *
  * Failure handling is split by segment. The **location facts** (working branch,
  * coordination branch) fail LOUD — an unexpected git error renders a visible
@@ -60,8 +58,6 @@ import { redrawCount } from './statusline-logo-cycle.js';
 import { needsYouLine } from './statusline-needs-you.js';
 import { gatherPresence, sessionsReader } from './statusline-presence-io.js';
 import { renderStatusline } from './statusline-render.js';
-import { gatherOwnerJobs } from './statusline-owner-jobs-io.js';
-import { type OwnerAttention } from './statusline-owner-jobs.js';
 import { gatherSessionMarks } from './statusline-session-marks-io.js';
 import {
   resolveSessionShape,
@@ -120,7 +116,6 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
       model: inputs.model,
       sessionShape: gatherSessionShape(git.primaryRoot, identity),
       presence: gatherPresence(sessions),
-      ownerAttention: gatherOwnerAttention(process.env),
       effortLevel: inputs.effortLevel,
     },
     {
@@ -145,11 +140,6 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
 function gatherOwnDoing(env: NodeJS.ProcessEnv, prefix: string | undefined): string | undefined {
   const stateDir = resolveDoingStateDir(env.XDG_STATE_HOME, env.HOME);
   return gatherDoing(prefix, new Date(), env.COLUMNS, stateDir, diskRepositoryProbe.readText);
-}
-
-/** What the bell shows now, by the settings and the project folder that this process was given. */
-function gatherOwnerAttention(env: NodeJS.ProcessEnv): OwnerAttention | undefined {
-  return gatherOwnerJobs(env.PRACTICE_STATUSLINE_ENABLE_BELL, env.CLAUDE_PROJECT_DIR, new Date());
 }
 
 /**

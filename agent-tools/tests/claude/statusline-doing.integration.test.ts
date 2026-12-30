@@ -78,7 +78,6 @@ describe('renderStatusline with the doing row', () => {
       model: undefined,
       sessionShape: undefined,
       presence: undefined,
-      ownerAttention: undefined,
       effortLevel: undefined,
     };
     const drawn = renderStatusline(parts, { doing: 'doing: testing (12m)' });
