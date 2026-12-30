@@ -9,15 +9,10 @@
  * @packageDocumentation
  */
 
-import { z } from 'zod';
+import type { Moment } from './rows.js';
 
-import { parseJsonLine } from '../../core/parse-json-line.js';
-import { momentsOf } from './rows.js';
-
-const STOP = 'TaskStop';
-const STOPPED = 'Successfully stopped task';
-
-const stoppedAnswer = z.object({ message: z.string().startsWith(STOPPED), task_id: z.string() });
+/** The tool that stops a task. */
+export const STOP = 'TaskStop';
 
 /** The end of one task, at a time in Unix milliseconds. */
 export interface TaskEnd {
@@ -25,13 +20,8 @@ export interface TaskEnd {
   readonly at: number;
 }
 
-/** Read which tasks were stopped by the calls in a transcript, and when. */
-export function stopsIn(transcript: string): readonly TaskEnd[] {
-  // A main transcript is long, and few of its rows hold such a call or its answer.
-  const rows = transcript
-    .split('\n')
-    .filter((line) => line.includes(`"${STOP}"`) || line.includes(STOPPED));
-  const moments = momentsOf(rows.join('\n'));
+/** Find which tasks were stopped by the calls in one transcript, and when. */
+export function stopsIn(moments: readonly Moment[]): readonly TaskEnd[] {
   const calls = new Set(
     moments
       .flatMap((moment) => (moment.kind === 'turn' ? moment.calls : []))
@@ -40,12 +30,9 @@ export function stopsIn(transcript: string): readonly TaskEnd[] {
   );
   return moments.flatMap((moment) =>
     moment.kind === 'answers'
-      ? moment.answers
-          .filter(({ callId }) => calls.has(callId))
-          .flatMap(({ text }) => {
-            const answer = stoppedAnswer.safeParse(parseJsonLine(text)).data;
-            return answer === undefined ? [] : [{ task: answer.task_id, at: moment.at }];
-          })
+      ? moment.answers.flatMap(({ callId, stopped }) =>
+          stopped !== undefined && calls.has(callId) ? [{ task: stopped, at: moment.at }] : [],
+        )
       : [],
   );
 }

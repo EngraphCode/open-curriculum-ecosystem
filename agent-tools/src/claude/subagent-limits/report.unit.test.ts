@@ -9,6 +9,7 @@ const HUNG: SubagentMeasure = {
   type: 'builder',
   starter: undefined,
   isRunning: true,
+  startedAt: 0,
   minutes: 90,
   turns: 7,
   silentMinutes: 80,
@@ -32,6 +33,17 @@ describe('limitsReport', () => {
     expect(limitsReport([{ ...HUNG, openCall }])).toContain(
       'in its present call for 12 minutes: Bash long-run',
     );
+  });
+
+  it('asks for a report first, then for a wait with an end, and then for a stop', () => {
+    expect(limitsReport([HUNG])).toMatch(/SendMessage.*Monitor.*3 minutes.*TaskStop/u);
+  });
+
+  it('tells a starter that reads it to act for itself', () => {
+    const starter = { id: 'b2', label: undefined };
+
+    expect(limitsReport([{ ...HUNG, starter }])).toContain('Where that subagent is you');
+    expect(limitsReport([HUNG])).not.toContain('Where that subagent is you');
   });
 
   it('gives each agent a line of its own', () => {

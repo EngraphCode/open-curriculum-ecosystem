@@ -22,16 +22,21 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { setTimeout as setTimeoutPromise } from 'node:timers/promises';
+import { setFlagsFromString } from 'node:v8';
 
-import { nodeCheckPorts } from '../claude/alignment-check/node-io.js';
 import { lookAtEvent } from '../claude/subagent-limits/look.js';
+import { nodeLookPorts } from '../claude/subagent-limits/node-ports.js';
 import { lookAtLimits } from '../claude/subagent-limits/waits.js';
+
+// A look goes through gigabytes of rows and keeps little of them. Without this, the engine lets its space
+// for new objects grow by more than a hundred megabytes meanwhile.
+setFlagsFromString('--semi-space-growth-factor=1');
 
 const payload = readFileSync(0, 'utf8');
 const checkout = process.env.CLAUDE_PROJECT_DIR ?? process.cwd();
 const result = process.argv.includes('--at-limit')
-  ? await lookAtLimits(payload, checkout, nodeCheckPorts, setTimeoutPromise)
-  : lookAtEvent(payload, checkout, nodeCheckPorts);
+  ? await lookAtLimits(payload, checkout, nodeLookPorts, setTimeoutPromise)
+  : lookAtEvent(payload, checkout, nodeLookPorts);
 // By descriptor, so that all of it is written before the process ends.
 if (!result.ok) {
   writeFileSync(2, `${result.error}\n`);

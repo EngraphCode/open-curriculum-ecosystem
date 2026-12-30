@@ -772,14 +772,16 @@ moves. The hook is an observer: it has no key in `policy.json`, and stops no too
     agent would be over, and then looks: after 16, 31 or 51 minutes and 15 seconds, by its type. An agent
     that hangs makes no event, so this finds it. The type is in the call of `Agent`; for `SendMessage` it is
     found by the agent's id, or by the name that it was started with. A message to `main`, to another
-    session or to anybody else who is no subagent of the session starts no wait. Where the type of a
+    session or to anybody else who is no subagent of the session starts no wait. Each start of an agent
+    keeps one small waiting process on the computer until its limit, also where the agent ends sooner. Where the type of a
     subagent stays unknown, as where one name was given to agents of several types, the hook looks after
     each of the three times, and ends at the first look that has something to tell. Claude Code stops it
     at its `timeout` of 3180 seconds, whatever happens.
 - **What it tells.** For each agent over a limit: its id and its job, its type and limit, its minutes and
   turns, how long it has been silent, and the call that it is in or what it last started; then what to do.
-  Each agent is told of once in a run. One that was started again counts from the message that started it,
-  and can be told of again. The agents of a workflow are left out.
+  Each run of an agent is told of once, and again at the first look after each further whole limit of
+  minutes of its type, since a message can be lost. One that was started again counts from the message that
+  started it, and is told of anew. The agents of a workflow are left out.
 - **An agent that a subagent started** is measured too. Its line names that subagent, which is the one to
   act; the reader acts where it has ended or does not.
 - **What counts as an end.** The agent's report was taken; or the host said that it finished, failed or was
@@ -797,12 +799,20 @@ moves. The hook is an observer: it has no key in `policy.json`, and stops no too
 - **What it does not see.** An agent that hangs after it was woken by its own background work, since no call
   starts that run: it is told of at the next look, whatever event brings it. A wait ends with the session.
   An agent that the person stopped in the interface while it only waited, for which the host may leave no
-  notice: it is told of once, though it has ended. And whether a Coordinator that runs as a subagent has
-  these hooks of its own: that was not tried. The hooks of the main session see the agents that it starts.
+  notice: it is told of, and again after each further limit, though it has ended. The hooks of the main
+  session see the agents that a Coordinator starts which itself runs as a subagent.
+- **A Coordinator as a subagent.** By Claude Code's documentation
+  (<https://code.claude.com/docs/en/sub-agents>, "Hooks in subagent frontmatter"), the hooks of a definition
+  also run while an agent of that definition runs as a subagent. That was not tried here. Both sets of hooks
+  then share the one state file of the session, so what one has told, the other does not tell as well.
 - **What is kept.** One small file for each session in `.claude/logs/subagent-limits/`, which git ignores: when
-  it last looked, which agents it has told of, and why the last look failed. The wrapper logs in
+  it last looked, which runs of which agents it has told of and when, and why the last look failed. The wrapper logs in
   `.claude/logs/hook-errors.log` that the hook ended with 2, which is an alert and no fault.
-- **When it fails.** Where a transcript cannot be read, it says so once and names the file. Where the build is
+- **What a look costs.** It reads every transcript of the session line by line, and keeps only what it
+  measures. On 30 December 2026 a look at the largest session on one computer, of 2.3 GB, took 4 to 7 seconds
+  and 260 MB of memory at the peak.
+- **When it fails.** Where a transcript cannot be read, or an agent's has three lines or more and not one in
+  a known form, it says so once and names the file; until that is mended it tells of no agent. Where the build is
   missing or the payload has another form, it ends with 1, and `.claude/logs/hook-errors.log` has the
   reason; `pnpm agent-tools:build` cures a missing build.
 - **Proof.** `agent-tools/smoke-tests/subagent-limits.smoke.ts` runs the built entry over real files. The
@@ -811,7 +821,7 @@ moves. The hook is an observer: it has no key in `policy.json`, and stops no too
   of 0 minutes and 3 turns. While the main session was idle, a tool call of a working agent woke it with
   that agent's alert, and the one wait woke it with the alert of an agent that had ended its turn to wait
   for a background command. Each was told of once. No test repeats the trial. It was made before each type
-  had its own limit. Not tried in the harness: the full waits of 16, 31 and 51 minutes, the look at each
+  had its own limit, and before an agent could be told of again. Not tried in the harness: the full waits of 16, 31 and 51 minutes, the look at each
   limit in turn, and a Coordinator as a subagent.
 
 ## Platform Support

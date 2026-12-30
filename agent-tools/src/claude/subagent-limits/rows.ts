@@ -5,24 +5,37 @@
  * The platform does not document the form of these rows, so a row in any other form is passed over. A
  * file that is being written may end in half a row, which is passed over too.
  *
+ * A session's rows are many gigabytes at times, so of each only what is measured is kept: never the whole
+ * input of a call or the text of an answer, and no string that was cut from a longer one, since such a
+ * string keeps the longer one in memory.
+ *
  * @packageDocumentation
  */
 
 import { z } from 'zod';
 
 import { parseJsonLine } from '../../core/parse-json-line.js';
+import { ownString } from './own-string.js';
 
 /** One call of a tool. */
 export interface ToolCall {
   readonly id: string;
   readonly name: string;
-  readonly input: unknown;
+  /** Its beginning, on one line, to show to whoever started the agent. */
+  readonly shown: string;
+  /** Whether its work goes on after it has answered. */
+  readonly goesOn: boolean;
+  /** Where it started an agent by a name, that name. */
+  readonly agentName: string | undefined;
 }
 
 /** The answer to one call. */
 export interface ToolAnswer {
   readonly callId: string;
-  readonly text: string;
+  /** Whether it has the words by which the host takes an agent's report. */
+  readonly saysTaken: boolean;
+  /** The task that it says was stopped. */
+  readonly stopped: string | undefined;
 }
 
 /** Something that happened in an agent's run, at a time in Unix milliseconds. */
@@ -41,6 +54,22 @@ export interface HostText {
   readonly at: number;
   readonly text: string;
 }
+
+/** How much of a call is shown. */
+const CALL_LENGTH = 120;
+
+/** The tools whose work goes on after they have answered. */
+const GOES_ON: ReadonlySet<string> = new Set(['Agent', 'Monitor']);
+
+const TAKEN = '"success":true';
+
+/** The first words of the answer to a call that stopped a task. */
+export const STOPPED = 'Successfully stopped task';
+
+const stoppedAnswer = z.object({ message: z.string().startsWith(STOPPED), task_id: z.string() });
+const commandInput = z.object({ command: z.string() });
+const backgroundInput = z.object({ run_in_background: z.literal(true) });
+const namedInput = z.object({ name: z.string() });
 
 const time = z.iso.datetime().transform((text) => Date.parse(text));
 
@@ -84,44 +113,54 @@ const noticeRow = z.discriminatedUnion('type', [
   }),
 ]);
 
-/** Read what happened in an agent's run, in the order of its transcript. */
-export function momentsOf(transcript: string): readonly Moment[] {
-  return transcript.split('\n').flatMap((line) => {
-    const row = momentRow.safeParse(parseJsonLine(line)).data;
-    return row === undefined ? [] : [momentOf(row)];
-  });
+/** Read what happened by one row of a transcript: `undefined` where it is in no known form. */
+export function momentIn(row: unknown): Moment | undefined {
+  const known = momentRow.safeParse(row).data;
+  return known && momentOf(known);
 }
 
 function momentOf(row: z.output<typeof momentRow>): Moment {
   const at = row.timestamp;
   const { content } = row.message;
   if (row.type === 'assistant') {
-    return { kind: 'turn', at, turn: row.message.id, calls: pick(content, useBlock) };
+    return { kind: 'turn', at, turn: row.message.id, calls: pick(content, useBlock).map(callOf) };
   }
-  const answers = pick(content, resultBlock).map((block) => ({
-    callId: block.tool_use_id,
-    text: textOf(block.content),
-  }));
+  const answers = pick(content, resultBlock).map((block) =>
+    answerOf(block.tool_use_id, textOf(block.content)),
+  );
   return answers.length === 0 ? { kind: 'message', at } : { kind: 'answers', at, answers };
 }
 
+function callOf({ id, name, input }: z.output<typeof useBlock>): ToolCall {
+  // A shell command as it stands, any other input as JSON.
+  const text = commandInput.safeParse(input).data?.command ?? JSON.stringify(input);
+  return {
+    id,
+    name,
+    shown: ownString(`${name} ${text}`.replaceAll(/\s+/gu, ' ').slice(0, CALL_LENGTH)),
+    goesOn: GOES_ON.has(name) || backgroundInput.safeParse(input).success,
+    agentName: name === 'Agent' ? namedInput.safeParse(input).data?.name : undefined,
+  };
+}
+
+function answerOf(callId: string, text: string): ToolAnswer {
+  const stopped = text.includes(STOPPED)
+    ? stoppedAnswer.safeParse(parseJsonLine(text)).data?.task_id
+    : undefined;
+  return { callId, saysTaken: text.includes(TAKEN), stopped };
+}
+
 /**
- * Read the notices that the host wrote into a transcript.
+ * Read the notice that the host wrote in one row of a transcript, if it did.
  *
  * @remarks
  * Only the rows in which the host itself writes are read. An agent that prints a transcript has the
  * same words in a tool's answer, and they say nothing there.
  */
-export function hostTextsOf(transcript: string): readonly HostText[] {
-  return transcript.split('\n').flatMap((line) => {
-    // A main transcript is long, and few of its rows hold a notice.
-    if (!line.includes('<task-notification>')) {
-      return [];
-    }
-    const row = noticeRow.safeParse(parseJsonLine(line)).data;
-    const text = row === undefined ? undefined : hostTextOf(row);
-    return row === undefined || text === undefined ? [] : [{ at: row.timestamp, text }];
-  });
+export function hostTextIn(row: unknown): HostText | undefined {
+  const known = noticeRow.safeParse(row).data;
+  const text = known && hostTextOf(known);
+  return known === undefined || text === undefined ? undefined : { at: known.timestamp, text };
 }
 
 function hostTextOf(row: z.output<typeof noticeRow>): string | undefined {

@@ -9,18 +9,10 @@
  * @packageDocumentation
  */
 
-import { z } from 'zod';
-
 import type { Moment, ToolCall } from './rows.js';
 
-/** The tool by which a subagent gives its report, and the words of an answer that took it. */
+/** The tool by which a subagent gives its report. */
 const HAND_BACK = 'SubagentHandback';
-const TAKEN = '"success":true';
-
-/** The tools whose work goes on after they have answered. */
-const GOES_ON: ReadonlySet<string> = new Set(['Agent', 'Monitor']);
-
-const backgroundInput = z.object({ run_in_background: z.literal(true) });
 
 /** A call that has no answer yet, and since when, in Unix milliseconds. */
 export interface OpenCall {
@@ -95,21 +87,17 @@ function withTurn(run: AgentRun, moment: Extract<Moment, { kind: 'turn' }>): Age
     turns: new Set([...run.turns, moment.turn]),
     open: [...open, ...moment.calls.map((call) => ({ call, since: moment.at }))],
     lastCall: moment.calls.at(-1) ?? run.lastCall,
-    lastInBackground: moment.calls.findLast(goesOn) ?? run.lastInBackground,
+    lastInBackground: moment.calls.findLast(({ goesOn }) => goesOn) ?? run.lastInBackground,
   };
 }
 
 function withAnswers(run: AgentRun, moment: Extract<Moment, { kind: 'answers' }>): AgentRun {
-  const answered = new Map(moment.answers.map(({ callId, text }) => [callId, text]));
+  const answered = new Map(moment.answers.map(({ callId, saysTaken }) => [callId, saysTaken]));
   return {
     ...run,
     hasEnded: run.open.some(
-      ({ call }) => call.name === HAND_BACK && answered.get(call.id)?.includes(TAKEN) === true,
+      ({ call }) => call.name === HAND_BACK && answered.get(call.id) === true,
     ),
     open: run.open.filter(({ call }) => !answered.has(call.id)),
   };
-}
-
-function goesOn(call: ToolCall): boolean {
-  return GOES_ON.has(call.name) || backgroundInput.safeParse(call.input).success;
 }

@@ -59,11 +59,41 @@ describe('a look at an event', () => {
 
     lookAtEvent(PAYLOAD, '/checkout', portsAt('09:40'));
     const quiet = told(lookAtEvent(PAYLOAD, '/checkout', portsAt('09:45')));
-    const next = told(lookAtEvent(PAYLOAD, '/checkout', portsAt('09:55')));
+    const next = told(lookAtEvent(PAYLOAD, '/checkout', portsAt('09:52')));
 
     expect(quiet).toBeUndefined();
     expect(next).toContain('b2');
     expect(next).not.toContain('a1');
+  });
+
+  it('tells of an agent that was started again and hangs again between two looks', () => {
+    const { files, at: portsAt } = computer({ a1: working('09:00') });
+    lookAtEvent(PAYLOAD, '/checkout', portsAt('09:40'));
+    files.set(`${FOLDER}/agent-a1.jsonl`, working('09:20'));
+
+    expect(told(lookAtEvent(PAYLOAD, '/checkout', portsAt('09:42')))).toContain('a1');
+  });
+
+  it('tells again of an agent that still hangs a whole limit later, and not sooner', () => {
+    const { at: portsAt } = computer({ a1: working('09:00') });
+    lookAtEvent(PAYLOAD, '/checkout', portsAt('09:40'));
+
+    expect(told(lookAtEvent(PAYLOAD, '/checkout', portsAt('09:54')))).toBeUndefined();
+    expect(told(lookAtEvent(PAYLOAD, '/checkout', portsAt('09:56')))).toContain('a1');
+    expect(told(lookAtEvent(PAYLOAD, '/checkout', portsAt('10:10')))).toBeUndefined();
+  });
+
+  it('reads the file of an older version, and tells once too often at most', () => {
+    const { files, at: portsAt } = computer({ a1: working('09:00') });
+    const lookedAt = Date.parse(at('09:39'));
+    files.set(
+      '/checkout/.claude/logs/subagent-limits/s1.json',
+      JSON.stringify({ lookedAt, told: ['a1'] }),
+    );
+
+    expect(told(lookAtEvent(PAYLOAD, '/checkout', portsAt('09:40')))).toBeUndefined();
+    expect(told(lookAtEvent(PAYLOAD, '/checkout', portsAt('09:41')))).toContain('a1');
+    expect(told(lookAtEvent(PAYLOAD, '/checkout', portsAt('09:45')))).toBeUndefined();
   });
 
   it('tells again of an agent that was started again and went over again', () => {

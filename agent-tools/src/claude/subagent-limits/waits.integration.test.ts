@@ -69,7 +69,56 @@ describe('the wait after a call that starts an agent', () => {
   });
 });
 
+describe('the look at the end of a wait', () => {
+  it('tells also where another look was less than two minutes ago', async () => {
+    const lookedAt = Date.parse('2000-01-01T10:15:00.000Z');
+    const state = JSON.stringify({ lookedAt, told: [] });
+
+    const { told } = await looksOf(event('Agent', {}), {
+      clock: '10:16',
+      others: [['/checkout/.claude/logs/subagent-limits/s1.json', state]],
+    });
+
+    expect(told).toContain('a1');
+  });
+});
+
 describe('the wait after a message to an agent', () => {
+  it('goes by the type of an agent that a subagent started by that name', async () => {
+    const starter = lines([called('09:59', 't1', 'Agent', { name: 'mender' })]);
+    const meta = { agentType: 'builder', toolUseId: 't1-Agent', parentAgentId: 'b2' };
+
+    const { after } = await looksOf(event('SendMessage', { to: 'mender' }), {
+      meta,
+      others: [[`${FOLDER}/agent-b2.jsonl`, starter]],
+    });
+
+    expect(after).toEqual([THIRTY_ONE]);
+  });
+
+  it.each(['main', 'uds:/run/peer', 'Another session (12ab)'])(
+    'reads nothing for %s, which can be no subagent',
+    async (to) => {
+      const read: string[] = [];
+      const files = computerWith(new Map([[SESSION, '']]), '10:00');
+      const ports = {
+        ...files,
+        list: (folder: string) => {
+          read.push(folder);
+          return files.list(folder);
+        },
+        eachLine: (path: string) => {
+          read.push(path);
+          return true;
+        },
+      };
+
+      await lookAtLimits(event('SendMessage', { to }), '/checkout', ports, () => Promise.resolve());
+
+      expect(read).toEqual([]);
+    },
+  );
+
   it('goes by the type of the agent with that id', async () => {
     const meta = { agentType: 'builder' };
 

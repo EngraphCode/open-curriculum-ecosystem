@@ -9,12 +9,17 @@ import { z } from 'zod';
 
 import { parseJsonLine } from '../../core/parse-json-line.js';
 import type { CheckPorts } from '../alignment-check/ports.js';
-import { measureSubagents, overLimits, type SubagentMeasure } from './measure.js';
+import {
+  measureSubagents,
+  type MeasurePorts,
+  overLimits,
+  type SubagentMeasure,
+} from './measure.js';
 import { limitsReport } from './report.js';
-import { BETWEEN_LOOKS_MS } from './settings.js';
+import { BETWEEN_LOOKS_MS, limitsOf } from './settings.js';
 
 /** What a look takes from the computer. */
-export type LookPorts = Pick<CheckPorts, 'now' | 'readText' | 'list' | 'writeText' | 'alone'>;
+export type LookPorts = MeasurePorts & Pick<CheckPorts, 'writeText' | 'alone'>;
 
 /** What a look tells: a message, `undefined` for nothing, or why the event could not be used. */
 export type LookResult = Result<string | undefined, string>;
@@ -25,16 +30,23 @@ const payloadSchema = z.object({
   transcript_path: z.string(),
 });
 
+/** One telling: of which run of which agent, and when, in Unix milliseconds. */
+const tellingSchema = z.object({ id: z.string(), startedAt: z.number(), at: z.number() });
+
+type Telling = z.output<typeof tellingSchema>;
+
 /** What one look leaves for the next, a file for each session. */
 const stateSchema = z.object({
   lookedAt: z.number(),
-  /** The agents that were over a limit at the last look, all of them told. */
-  told: z.array(z.string()),
+  /** The last telling of each run that was over a limit at the last look. One in an older form is none. */
+  told: z.array(tellingSchema).catch([]),
   /** Why the last look failed, which was told too. */
   failure: z.string().optional(),
 });
 
 type State = z.output<typeof stateSchema>;
+
+const MINUTE_MS = 60_000;
 
 const NO_STATE: State = { lookedAt: 0, told: [] };
 
@@ -90,16 +102,38 @@ function look(transcript: string, path: string, ports: LookPorts): string | unde
   const failure = measured.ok ? undefined : measured.error;
   // Where another process holds the lock, all is told: twice is better than never.
   let before = NO_STATE;
+  const now = ports.now().getTime();
   ports.alone(`${path}.lock`, () => {
     before = readState(path, ports);
-    // An agent that is no longer over leaves the list, so that its next run can be told of.
-    const told = measured.ok ? over.map(({ id }) => id) : before.told;
-    writeState(path, { lookedAt: ports.now().getTime(), told, failure }, ports);
+    const told = measured.ok
+      ? over.map((agent) => lastTelling(agent, before.told, now) ?? tellingOf(agent, now))
+      : before.told;
+    writeState(path, { lookedAt: now, told, failure }, ports);
   });
   if (failure !== undefined) {
     return failure === before.failure ? undefined : failed(failure);
   }
-  return reportOf(over.filter(({ id }) => !before.told.includes(id)));
+  return reportOf(over.filter((agent) => lastTelling(agent, before.told, now) === undefined));
+}
+
+/**
+ * The telling that still holds for an agent's present run. After another whole limit of minutes of its
+ * type it holds no longer: the message may have been lost, and the agent still hangs.
+ */
+function lastTelling(
+  { id, startedAt, type }: SubagentMeasure,
+  told: readonly Telling[],
+  now: number,
+): Telling | undefined {
+  const again = limitsOf(type).minutes * MINUTE_MS;
+  return told.find(
+    (telling) =>
+      telling.id === id && telling.startedAt === startedAt && Math.abs(now - telling.at) < again,
+  );
+}
+
+function tellingOf({ id, startedAt }: SubagentMeasure, at: number): Telling {
+  return { id, startedAt, at };
 }
 
 function reportOf(agents: readonly SubagentMeasure[]): string | undefined {

@@ -77,6 +77,13 @@ export function computerWith(
   return {
     now: () => new Date(at(clock)),
     readText: (path) => files.get(path),
+    eachLine: (path, take) => {
+      const text = files.get(path);
+      text?.split('\n').forEach((line) => {
+        take(line);
+      });
+      return text !== undefined;
+    },
     list: (folder) =>
       [...files.keys()]
         .filter((path) => path.startsWith(`${folder}/`))

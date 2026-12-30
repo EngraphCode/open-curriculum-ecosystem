@@ -11,8 +11,14 @@
  * @packageDocumentation
  */
 
-import { type HostText, hostTextsOf } from './rows.js';
-import { stopsIn } from './stops.js';
+import { createHash } from 'node:crypto';
+
+import { ownString } from './own-string.js';
+import type { HostText } from './rows.js';
+import type { TaskEnd } from './stops.js';
+
+/** Words by which a row that holds a notice is known. */
+export const NOTICE_MARK = '<task-notification>';
 
 const NOTICE = /<task-notification>.*?<\/task-notification>/gsu;
 const TASK = /<task-id>([^<]+)<\/task-id>/u;
@@ -21,36 +27,46 @@ const FINISHED = /<summary>[^<]* finished<\/summary>/u;
 
 const CUT_OFF: ReadonlySet<string> = new Set(['failed', 'killed', 'stopped']);
 
+/** The end of a task by one notice of the host. */
+export interface NoticedEnd extends TaskEnd {
+  /** The same for each copy of the same notice. It stands for the notice, whose text may be long. */
+  readonly notice: string;
+}
+
+/** The ends that one text of the host tells. */
+export function noticedEndsIn({ at, text }: HostText): readonly NoticedEnd[] {
+  return [...text.matchAll(NOTICE)].flatMap(([notice]) => {
+    const task = TASK.exec(notice)?.[1];
+    return task !== undefined && saysEnded(notice)
+      ? [{ task: ownString(task), at, notice: createHash('sha256').update(notice).digest('hex') }]
+      : [];
+  });
+}
+
 /**
  * Find when each task ended.
  *
- * @param transcripts - The transcripts of a session, its own and those of its agents: an end is told to
- *   whoever started or stopped the task, and that may be another agent.
+ * @param noticed - The ends that the host told, in all transcripts of a session, its own and those of
+ *   its agents: an end is told to whoever started or stopped the task, and that may be another agent.
+ * @param stops - The ends by a call, in the same transcripts.
  * @returns For each task's id, the times of its ends in Unix milliseconds. A notice is written again
  *   when it is delivered, which may be after the agent was started anew, so its first time counts.
  */
-export function endingsOf(transcripts: readonly string[]): ReadonlyMap<string, readonly number[]> {
-  const notices = firstTimesOf(transcripts.flatMap(hostTextsOf));
-  const told = [...notices].flatMap(([notice, at]) => {
-    const task = TASK.exec(notice)?.[1];
-    return task !== undefined && saysEnded(notice) ? [{ task, at }] : [];
-  });
+export function endingsOf(
+  noticed: readonly NoticedEnd[],
+  stops: readonly TaskEnd[],
+): ReadonlyMap<string, readonly number[]> {
+  const first = new Map<string, NoticedEnd>();
+  for (const end of noticed) {
+    if (end.at < (first.get(end.notice)?.at ?? Number.POSITIVE_INFINITY)) {
+      first.set(end.notice, end);
+    }
+  }
   const endings = new Map<string, number[]>();
-  for (const { task, at } of [...told, ...transcripts.flatMap(stopsIn)]) {
+  for (const { task, at } of [...first.values(), ...stops]) {
     endings.set(task, [...(endings.get(task) ?? []), at]);
   }
   return endings;
-}
-
-/** Each notice, with the first time that it was written. */
-function firstTimesOf(texts: readonly HostText[]): ReadonlyMap<string, number> {
-  const firstTimes = new Map<string, number>();
-  for (const { at, text } of texts) {
-    for (const [notice] of text.matchAll(NOTICE)) {
-      firstTimes.set(notice, Math.min(at, firstTimes.get(notice) ?? at));
-    }
-  }
-  return firstTimes;
 }
 
 function saysEnded(notice: string): boolean {

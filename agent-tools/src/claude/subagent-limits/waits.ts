@@ -10,8 +10,8 @@ import { z } from 'zod';
 import { parseJsonLine } from '../../core/parse-json-line.js';
 import { agentFolderOf, agentIdsIn, metaOf, transcriptOf } from './agent-files.js';
 import { lookAtLimit, type LookPorts, type LookResult } from './look.js';
-import { momentsOf } from './rows.js';
 import { ALL_LIMITS, limitsOf, untilOverMs } from './settings.js';
+import { callsThatNamed } from './transcript.js';
 
 const started = z.object({
   tool_name: z.literal('Agent'),
@@ -24,7 +24,11 @@ const messaged = z.object({
 });
 const eventSchema = z.discriminatedUnion('tool_name', [started, messaged]);
 
-const namedInput = z.object({ name: z.string() });
+/** The form of an agent's id or name. The address of another session has other characters too. */
+const AGENT_NAME = /^[\w-]+$/u;
+
+/** The address of the main session, which is no agent's name. */
+const MAIN = 'main';
 
 /**
  * Wait until the agent that an event started would be over its limit, and look.
@@ -77,6 +81,9 @@ function waitsFor(payload: string, ports: LookPorts): readonly number[] {
  * the agent was started with: none where it went to no subagent of this session.
  */
 function limitsForAddressee(to: string, transcript: string, ports: LookPorts): typeof ALL_LIMITS {
+  if (to === MAIN || !AGENT_NAME.test(to)) {
+    return [];
+  }
   const folder = agentFolderOf(transcript);
   const ids = agentIdsIn(folder, ports);
   if (ids.includes(to)) {
@@ -85,7 +92,7 @@ function limitsForAddressee(to: string, transcript: string, ports: LookPorts): t
   // The agent may have been started by another agent, so each transcript may hold the call.
   const calls = new Set(
     [transcript, ...ids.map((id) => transcriptOf(folder, id))].flatMap((path) =>
-      callsThatNamed(to, ports.readText(path) ?? ''),
+      callsThatNamed(to, path, ports.eachLine),
     ),
   );
   if (calls.size === 0) {
@@ -103,18 +110,4 @@ function limitsForAddressee(to: string, transcript: string, ports: LookPorts): t
 /** The limit of a type, or each limit where the type is not known. */
 function limitsForType(type: string | undefined): typeof ALL_LIMITS {
   return type === undefined ? ALL_LIMITS : [limitsOf(type)];
-}
-
-/** The ids of the calls that started an agent by this name. */
-function callsThatNamed(name: string, transcript: string): readonly string[] {
-  const rows = transcript.split('\n').filter((line) => line.includes('"Agent"'));
-  return momentsOf(rows.join('\n')).flatMap((moment) =>
-    moment.kind === 'turn'
-      ? moment.calls
-          .filter(
-            (call) => call.name === 'Agent' && namedInput.safeParse(call.input).data?.name === name,
-          )
-          .map(({ id }) => id)
-      : [],
-  );
 }

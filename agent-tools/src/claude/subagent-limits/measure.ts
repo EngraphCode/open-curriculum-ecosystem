@@ -5,17 +5,19 @@
  */
 
 import { err, ok, type Result } from '@oaknational/result';
-import { z } from 'zod';
 
 import type { CheckPorts } from '../alignment-check/ports.js';
 import { agentFolderOf, agentIdsIn, metaOf, transcriptOf } from './agent-files.js';
 import { endingsOf } from './endings.js';
 import { type AgentRun, lastRunOf } from './last-run.js';
-import { momentsOf, type ToolCall } from './rows.js';
+import type { EachLine } from './lines.js';
 import { limitsOf } from './settings.js';
+import { type AgentTranscript, readAgent, readEnds } from './transcript.js';
 
 /** What the measure takes from the computer. */
-export type MeasurePorts = Pick<CheckPorts, 'now' | 'readText' | 'list'>;
+export type MeasurePorts = Pick<CheckPorts, 'now' | 'readText' | 'list'> & {
+  readonly eachLine: EachLine;
+};
 
 /** Who a subagent is. */
 export interface AgentName {
@@ -31,6 +33,8 @@ export interface SubagentMeasure extends AgentName {
   /** The subagent that started it; `undefined` where the main session did. */
   readonly starter: AgentName | undefined;
   readonly isRunning: boolean;
+  /** When its present run started, in Unix milliseconds. With its id, this names the run. */
+  readonly startedAt: number;
   /** From the message that last started it to now or, where it has ended, to its last row. */
   readonly minutes: number;
   readonly turns: number;
@@ -44,43 +48,60 @@ export interface SubagentMeasure extends AgentName {
 
 const MINUTE_MS = 60_000;
 
-/** How much of a call is shown. */
-const CALL_LENGTH = 120;
-
-const commandSchema = z.object({ command: z.string() });
+/**
+ * How many lines with nothing known in them show that the host has changed its rows. A new transcript
+ * may open with a row or two of other kinds, and end in half a row.
+ */
+const LINES_TO_JUDGE = 3;
 
 /**
  * Measure every subagent of a session, the ended ones too.
  *
  * @param transcript - The whole path of the session's own transcript, as a hook is given it.
- * @returns The agents, or in plain words which file could not be read.
+ * @returns The agents, or in plain words which file could not be read or understood.
  */
 export function measureSubagents(
   transcript: string,
   ports: MeasurePorts,
 ): Result<readonly SubagentMeasure[], string> {
-  const main = ports.readText(transcript);
+  const main = readEnds(transcript, ports.eachLine);
   if (main === undefined) {
     return err(`the session's transcript cannot be read: ${transcript}`);
   }
   const folder = agentFolderOf(transcript);
-  const transcripts = new Map<string, string>();
+  const agents = new Map<string, AgentTranscript>();
   for (const id of agentIdsIn(folder, ports)) {
-    const path = transcriptOf(folder, id);
-    const text = ports.readText(path);
-    if (text === undefined) {
-      return err(`a subagent's transcript cannot be read: ${path}`);
+    const agent = agentAt(transcriptOf(folder, id), ports);
+    if (!agent.ok) {
+      return agent;
     }
-    transcripts.set(id, text);
+    agents.set(id, agent.value);
   }
-  const endings = endingsOf([main, ...transcripts.values()]);
+  const all = [main, ...agents.values()];
+  const endings = endingsOf(
+    all.flatMap(({ noticed }) => noticed),
+    all.flatMap(({ stops }) => stops),
+  );
   const now = ports.now().getTime();
   return ok(
-    [...transcripts].flatMap(([id, text]) => {
-      const run = lastRunOf(momentsOf(text), endings.get(id) ?? []);
+    [...agents].flatMap(([id, { moments }]) => {
+      const run = lastRunOf(moments, endings.get(id) ?? []);
       return run === undefined ? [] : [{ ...whoIs(folder, id, ports), ...measureOf(run, now) }];
     }),
   );
+}
+
+function agentAt(path: string, ports: MeasurePorts): Result<AgentTranscript, string> {
+  const agent = readAgent(path, ports.eachLine);
+  if (agent === undefined) {
+    return err(`a subagent's transcript cannot be read: ${path}`);
+  }
+  // Passed over in silence, such an agent could hang and nobody would be told.
+  return agent.moments.length === 0 && agent.lines >= LINES_TO_JUDGE
+    ? err(
+        `no row of a subagent's transcript is in a known form: ${path}. Compare its rows with the schemas in agent-tools/src/claude/subagent-limits/rows.ts`,
+      )
+    : ok(agent);
 }
 
 /** The agents that run and have passed a limit of their type. One that has only reached it has not. */
@@ -107,20 +128,15 @@ function measureOf(run: AgentRun, now: number): Omit<SubagentMeasure, keyof Iden
   const started = run.lastInBackground ?? run.lastCall;
   return {
     isRunning: !run.hasEnded,
+    startedAt: run.startedAt,
     minutes: minutesBetween(run.startedAt, run.hasEnded ? run.lastAt : now),
     turns: run.turns.size,
     silentMinutes: minutesBetween(run.lastAt, now),
-    openCall: open && { text: shown(open.call), minutes: minutesBetween(open.since, now) },
-    lastStarted: started && shown(started),
+    openCall: open && { text: open.call.shown, minutes: minutesBetween(open.since, now) },
+    lastStarted: started?.shown,
   };
 }
 
 function minutesBetween(from: number, to: number): number {
   return Math.max(0, Math.floor((to - from) / MINUTE_MS));
-}
-
-/** The beginning of a call, on one line: a shell command as it stands, any other input as JSON. */
-function shown({ name, input }: ToolCall): string {
-  const command = commandSchema.safeParse(input).data?.command ?? JSON.stringify(input);
-  return `${name} ${command}`.replaceAll(/\s+/gu, ' ').slice(0, CALL_LENGTH);
 }
