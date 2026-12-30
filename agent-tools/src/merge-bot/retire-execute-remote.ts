@@ -6,14 +6,19 @@ import {
   baseMismatch,
   classifyRemoteReadback,
   classifyRemoteReread,
-  type PlannedDelete,
   type RemoteDeleteOutcome,
+} from './retire-classify.js';
+import {
+  pullRequestChange,
+  pullRequestsRestedOn,
+  type PlannedDelete,
   type RetirePlan,
 } from './retire-decision.js';
 import type { RetireGitPort } from './retire-git-port.js';
 import { readRemoteRefByApi, requestRefDelete } from './retire-github-api.js';
 import type { DefaultBranchReading } from './retire-parse.js';
-import type { NameReport, RetireOutcome } from './retire-report.js';
+import type { PullRequestReadings } from './retire-proof.js';
+import { proofReports, type NameReport, type RetireOutcome } from './retire-report.js';
 
 /**
  * The retire command's remote write: the branch deleted by compare-and-swap
@@ -32,6 +37,10 @@ export interface ExecuteSeams {
   readonly git: RetireGitPort;
   /** Mints the `branch-retire` token; called only when a remote delete is planned. */
   readonly mintToken: () => Promise<Result<string, Error>>;
+  /** Reads the branch's pull requests again, with `refs/pull/N/head` of those the filter accepts. */
+  readonly readPullRequests: (
+    refWanted: (number: number) => boolean,
+  ) => Promise<Result<PullRequestReadings, Error>>;
   readonly fetchImpl: GithubApiFetch;
   readonly repo: BotRepository;
 }
@@ -62,9 +71,30 @@ function stopWith(context: Context, kind: 'failed' | 'refused', reason: string):
 }
 
 /**
+ * Read the pull requests again, last before the first delete, and stop on any
+ * change: one opened or reopened, or one a tip rests on that reads otherwise.
+ * GitHub offers no compare-and-swap for this, so a pull request opened between
+ * this read and the delete is a race that stays.
+ */
+async function pullRequestStop(
+  context: Context,
+  seams: ExecuteSeams,
+): Promise<RemoteStep | undefined> {
+  const rested = pullRequestsRestedOn(context.plan);
+  const pulls = await seams.readPullRequests((number) => rested.has(number));
+  if (!pulls.ok) {
+    return stopWith(context, 'failed', `${pulls.error.message}; nothing was deleted`);
+  }
+  const change = pullRequestChange(context.plan, context.base, pulls.value);
+  return change === undefined
+    ? undefined
+    : stopWith(context, 'refused', `${change}; nothing was deleted`);
+}
+
+/**
  * Mint the token and re-read the remote through the identity's repository.
  * A default branch other than the proven one refuses, as does a branch that
- * moved; a branch already gone is done.
+ * moved, and a pull request that changed; a branch already gone is done.
  */
 async function mintAndReread(
   target: PlannedDelete,
@@ -89,6 +119,10 @@ async function mintAndReread(
     const reason = `the remote branch moved after its proof (it was at ${target.expectedSha}); nothing was deleted`;
     return stopWith(context, 'refused', reason);
   }
+  const stopped = await pullRequestStop(context, seams);
+  if (stopped !== undefined) {
+    return stopped;
+  }
   return reread === 'absent'
     ? { kind: 'done', report: ABSENT }
     : { kind: 'ready', token: token.value, repositoryId: state.value.repositoryId };
@@ -101,7 +135,8 @@ export async function retireRemote(
   seams: ExecuteSeams,
 ): Promise<RemoteStep> {
   if (target === undefined) {
-    return { kind: 'done', report: ABSENT };
+    // No remote delete is due: the pull requests are read again before the local ones.
+    return (await pullRequestStop(context, seams)) ?? { kind: 'done', report: ABSENT };
   }
   const ready = await mintAndReread(target, context, seams);
   if (ready.kind !== 'ready') {
@@ -145,6 +180,7 @@ export function partialOutcome(
       tracking: untouched(context.plan.tracking),
       local: untouched(context.plan.local),
     },
+    ...proofReports(context.plan),
     reason,
   };
 }

@@ -134,11 +134,18 @@ export async function retire(
   branch: string,
   fetchImpl: GithubApiFetch,
   json = true,
+  abandonedBy: string | undefined = undefined,
 ): Promise<{ readonly exit: number; readonly out: string; readonly err: string }> {
   const out: string[] = [];
   const err: string[] = [];
   const exit = await runMergeBotCli({
-    args: ['retire', '--branch', branch, ...(json ? ['--json'] : [])],
+    args: [
+      'retire',
+      '--branch',
+      branch,
+      ...(json ? ['--json'] : []),
+      ...(abandonedBy === undefined ? [] : ['--abandoned-by', abandonedBy]),
+    ],
     env: { HOME: rig.root },
     stdout: { write: (chunk: string) => out.push(chunk) > 0 },
     stderr: { write: (chunk: string) => err.push(chunk) > 0 },

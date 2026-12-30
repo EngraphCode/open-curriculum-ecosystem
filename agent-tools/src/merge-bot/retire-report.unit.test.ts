@@ -20,6 +20,12 @@ const retired: RetireOutcome = {
     tracking: { state: 'absent' },
     local: { state: 'deleted', sha: TIP },
   },
+  proofs: {
+    remote: { kind: 'pull-request', number: 7, state: 'closed', base: 'main' },
+    tracking: undefined,
+    local: { kind: 'ancestor' },
+  },
+  abandonedBy: 'the comment that closed it',
 };
 
 describe('renderRetireOutcome', () => {
@@ -27,6 +33,10 @@ describe('renderRetireOutcome', () => {
     const rendered = renderRetireOutcome(retired, true);
 
     expect(JSON.parse(rendered.stdout)).toEqual(retired);
+    expect(JSON.parse(rendered.stdout)).toMatchObject({
+      proofs: { remote: { number: 7, state: 'closed' } },
+      abandonedBy: 'the comment that closed it',
+    });
     expect(rendered.stderr).toBe('');
   });
 
@@ -39,6 +49,8 @@ describe('renderRetireOutcome', () => {
     expect(rendered.stdout).toContain(`main@${BASE.sha}`);
     expect(remote).toContain('deleted');
     expect(remote).toContain(TIP);
+    expect(remote).toContain('closed pull request #7');
+    expect(rendered.stdout).toContain('abandoned by: the comment that closed it');
   });
 
   it.each([

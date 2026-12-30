@@ -23,16 +23,19 @@ function fetchAnswering(status: number, body: unknown): GithubApiFetch {
 const refusing: GithubApiFetch = () => Promise.reject(new Error('connection reset'));
 
 function plannedRemote(): PlannedDelete {
-  const decision = decideRetirement({
-    branch: 'feat/x',
-    base: { name: 'main', sha: 'b'.repeat(40) },
-    local: undefined,
-    tracking: undefined,
-    remote: { sha: SHA_A, onBase: true },
-    inUseBy: [],
-    caseCollisions: [],
-    symbolic: [],
-  });
+  const decision = decideRetirement(
+    {
+      branch: 'feat/x',
+      base: { name: 'main', sha: 'b'.repeat(40) },
+      local: undefined,
+      tracking: undefined,
+      remote: { sha: SHA_A, onBase: true },
+      inUseBy: [],
+      caseCollisions: [],
+      symbolic: [],
+    },
+    { defaultBranch: 'main', heads: [], openInto: [] },
+  );
   assert(
     decision.kind === 'plan' && decision.plan.remote !== undefined,
     'the fixture plans a remote delete',

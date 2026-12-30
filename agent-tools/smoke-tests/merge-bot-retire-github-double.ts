@@ -16,9 +16,19 @@ import { GIT, git, refAt, SMOKE_TOKEN, type RetireRig } from './merge-bot-retire
  * prove the command's fail-secure paths.
  */
 
+/** One pull request of the repository, from one of its branches into another. */
+export interface DoublePullRequest {
+  readonly number: number;
+  readonly state: 'OPEN' | 'CLOSED' | 'MERGED';
+  readonly head: string;
+  readonly base: string;
+}
+
 /** How the GitHub double departs from the documented contract, to prove the command's fail-secure paths. */
 export interface GithubDoubleOptions {
-  /** Runs when a token is minted, before GitHub answers. */
+  /** The branch's pull requests at each read; none unless told. Their kept heads are the bare repository's own refs. */
+  readonly pullRequests?: () => readonly DoublePullRequest[];
+  /** Runs when the token that deletes is minted, after every proof, before GitHub answers. */
   readonly onMint?: () => void;
   /** Runs when `updateRefs` arrives, before GitHub applies it: a push landing between the re-read and the swap. */
   readonly beforeUpdate?: () => void;
@@ -26,7 +36,7 @@ export interface GithubDoubleOptions {
   readonly afterUpdate?: () => void;
   /** `updateRefs` answers success and changes nothing, or deletes and then answers an error. */
   readonly updateRefs?: 'contract' | 'accepts-without-deleting' | 'errors-after-deleting';
-  /** Answer the Nth GraphQL call (1-based) with a GraphQL error instead. */
+  /** Answer the Nth GraphQL call (1-based), the reads of pull requests not counted, with a GraphQL error instead. */
   readonly failGraphqlCall?: number;
 }
 
@@ -36,7 +46,8 @@ const GRAPHQL_ERROR = { errors: [{ message: 'Something went wrong while executin
 const graphqlDocument = z.object({
   query: z.string(),
   variables: z.object({
-    ref: z.string(),
+    ref: z.string().default(''),
+    branch: z.string().default(''),
     before: z.string().optional(),
     after: z.string().optional(),
   }),
@@ -56,6 +67,39 @@ function answerRead(rig: RetireRig, ref: string): unknown {
             ? null
             : { name: head.replace('refs/heads/', ''), target: { oid: headSha } },
         ref: current === undefined ? null : { target: { oid: current } },
+      },
+    },
+  };
+}
+
+/** One whole page: the pull requests from the branch, or the open ones into it. */
+function answerPullRequests(
+  rig: RetireRig,
+  { query, variables }: z.infer<typeof graphqlDocument>,
+  all: readonly DoublePullRequest[],
+): unknown {
+  const { branch } = variables;
+  const nodes = query.includes('headRefName: $branch')
+    ? all.filter((pull) => pull.head === branch)
+    : all.filter((pull) => pull.base === branch && pull.state === 'OPEN');
+  return {
+    data: {
+      repository: {
+        id: 'R_1',
+        defaultBranchRef: {
+          name: git(rig, rig.origin, 'symbolic-ref', 'HEAD').replace('refs/heads/', ''),
+        },
+        pullRequests: {
+          totalCount: nodes.length,
+          pageInfo: { hasNextPage: false, endCursor: null },
+          nodes: nodes.map(({ number, state, head, base }) => ({
+            number,
+            state,
+            headRefName: head,
+            baseRefName: base,
+            headRepository: { id: 'R_1' },
+          })),
+        },
       },
     },
   };
@@ -90,39 +134,65 @@ function answerUpdate(
   return options.updateRefs === 'errors-after-deleting' ? GRAPHQL_ERROR : UPDATED;
 }
 
+const reply = (status: number, body: unknown): ReturnType<GithubApiFetch> =>
+  Promise.resolve({ status, json: () => Promise.resolve(body) });
+
+/** `refs/pull/N/head` over REST, from the bare repository, or undefined for any other URL. */
+function answerKeptHead(rig: RetireRig, url: string): ReturnType<GithubApiFetch> | undefined {
+  const name = /\/git\/ref\/(pull\/\d+\/head)$/u.exec(url)?.[1];
+  if (name === undefined) {
+    return undefined;
+  }
+  const sha = refAt(rig, rig.origin, `refs/${name}`);
+  return sha === undefined
+    ? reply(404, { message: 'Not Found' })
+    : reply(200, { ref: `refs/${name}`, object: { type: 'commit', sha } });
+}
+
+/** GraphQL over the bare repository; only the calls that read or delete the branch are counted. */
+function graphqlAnswers(
+  rig: RetireRig,
+  options: GithubDoubleOptions,
+): (body: string | undefined) => unknown {
+  let calls = 0;
+  return (body) => {
+    const document = graphqlDocument.parse(JSON.parse(body ?? '{}'));
+    if (document.query.includes('pullRequests(')) {
+      return answerPullRequests(rig, document, options.pullRequests?.() ?? []);
+    }
+    calls += 1;
+    if (calls === options.failGraphqlCall) {
+      return GRAPHQL_ERROR;
+    }
+    return document.query.includes('updateRefs')
+      ? answerUpdate(rig, document.variables, options)
+      : answerRead(rig, document.variables.ref);
+  };
+}
+
 /**
- * GitHub as a double of its GraphQL contract, applied to the bare
- * repository. It records no calls: every smoke reads the refs git holds
- * afterwards, and `mints()` counts tokens issued, an external effect.
+ * GitHub as a double of its contract, applied to the bare repository. It
+ * records no calls: every smoke reads the refs git holds afterwards, and
+ * `mints()` counts the tokens issued that can write, an external effect.
  */
 export function fakeGithub(
   rig: RetireRig,
   options: GithubDoubleOptions = {},
 ): { readonly fetchImpl: GithubApiFetch; readonly mints: () => number } {
   let mints = 0;
-  let graphqlCalls = 0;
-  const reply = (status: number, body: unknown): ReturnType<GithubApiFetch> =>
-    Promise.resolve({ status, json: () => Promise.resolve(body) });
+  const answerGraphql = graphqlAnswers(rig, options);
   const fetchImpl: GithubApiFetch = (url, init) => {
     if (url.endsWith('/installation')) {
       return reply(200, { id: 55 });
     }
     if (url.endsWith('/access_tokens')) {
-      mints += 1;
-      options.onMint?.();
+      if (init.body?.includes('write') === true) {
+        mints += 1;
+        options.onMint?.();
+      }
       return reply(201, { token: SMOKE_TOKEN, expires_at: '2026-09-28T15:00:00Z' });
     }
-    graphqlCalls += 1;
-    if (graphqlCalls === options.failGraphqlCall) {
-      return reply(200, GRAPHQL_ERROR);
-    }
-    const document = graphqlDocument.parse(JSON.parse(init.body ?? '{}'));
-    return reply(
-      200,
-      document.query.includes('updateRefs')
-        ? answerUpdate(rig, document.variables, options)
-        : answerRead(rig, document.variables.ref),
-    );
+    return answerKeptHead(rig, url) ?? reply(200, answerGraphql(init.body));
   };
   return { fetchImpl, mints: () => mints };
 }

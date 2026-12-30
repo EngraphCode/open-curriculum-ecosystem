@@ -1,6 +1,7 @@
 import type { Result } from '@oaknational/result';
 
-import type { CasOutcome, PlannedDelete, RetireReadings } from './retire-decision.js';
+import type { CasOutcome } from './retire-classify.js';
+import type { PlannedDelete, RetireReadings } from './retire-decision.js';
 import { deletePlannedRef, removeBranchConfig } from './retire-git-delete.js';
 import { readOriginUrls } from './retire-git-read.js';
 import type { RetireGit } from './retire-git-run.js';

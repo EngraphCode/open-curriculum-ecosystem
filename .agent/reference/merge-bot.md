@@ -227,7 +227,8 @@ are defined in `agent-tools/src/merge-bot/token-scopes.ts`:
 | `code-scanning-alerts` | `security_events: read`                                       | reading code-scanning alerts                                                  |
 | `workflow-dispatch`    | `actions: write`                                              | dispatching a workflow; re-running a failed job                               |
 | `issue-work`           | `issues: write`                                               | opening, commenting on, labelling and closing an issue ([the commands](#on-an-issue)) |
-| `branch-retire`        | `contents: write`                                             | deleting a merged branch ref (what `merge-bot retire` mints itself)           |
+| `branch-retire`        | `contents: write`                                             | deleting a proven branch ref (what `merge-bot retire` mints itself)           |
+| `branch-retire-read`   | `pull_requests: read`, `contents: read`                       | reading a branch's pull requests and the heads they keep, before a delete (what `merge-bot retire` mints itself) |
 | `branch-read`          | `contents: read`                                              | reading a repository's default branch and a branch ref; no write of any kind  |
 
 That table is a **mirror**, kept inline because a reader choosing a scope
@@ -749,13 +750,40 @@ as an operational failure:
 
 ## Retiring a merged branch
 
-`merge-bot retire` deletes every name a merged branch has: the local
-branch, its cached `origin` tracking ref and the remote branch. It deletes
-them only once each is proven an ancestor of the remote default branch's tip:
+`merge-bot retire` deletes every name a finished branch has: the local
+branch, its cached `origin` tracking ref and the remote branch.
 
 ```bash
 pnpm agent-tools merge-bot retire --branch <name>
+pnpm agent-tools merge-bot retire --branch <name> --abandoned-by "<where it was said>"
 ```
+
+**Before you run it, look whether the branch holds something that the human
+engineer asked for.** Such a branch never goes before that is on the default
+branch. No program can see it, so whoever runs the command answers for having
+looked.
+
+Each name needs a proof of its own that its commits are kept, one of two:
+
+1. **Ancestry.** Its tip is an ancestor of the remote default branch's tip.
+2. **A finished pull request.** Its tip is exactly `refs/pull/N/head`, read
+   from GitHub, of a merged or closed pull request of the bot's repository
+   that had this branch as its head. One that only contains the commit is no
+   proof. All the pull requests of that name are looked at, and the one that
+   asks least counts. GitHub kept such a ref after its branch was gone: on
+   2026-12-30 `refs/pull/2/head` still stood on the Engraph fork, for a pull
+   request closed without a merge in August 2026. That is an observation, and
+   no promise of GitHub's.
+
+**`--abandoned-by` says where the branch was abandoned.** It is needed when
+the remote branch will be deleted and its tip rests on a pull request that was
+closed without a merge, or merged into another branch than the present
+default. What counts is an explicit abandonment, by somebody with the standing
+to say it, in a place that can be cited. It is one line, not blank, with no
+control characters. The report gives it, in the text and under `--json`, with
+each name's proof: the pull request's number, and whether it was merged or
+closed. The program cannot judge the citation: whoever gives it answers for
+it. A merge into the default branch, and a purely local delete, need none.
 
 - Every proof runs before any delete. No read writes a ref the command may
   delete: a remote branch's objects arrive by an objects-only fetch.
@@ -767,8 +795,18 @@ pnpm agent-tools merge-bot retire --branch <name>
   primary-checkout lookup, read no commit.
 - The remote branch goes first, as the bot, through GraphQL `updateRefs`
   with the proven sha as `beforeOid`. That is a compare-and-swap on the
-  server, so a push landing after the proof is kept. The token is minted
-  only when a remote delete is due, with the `branch-retire` scope.
+  server, so a push landing after the proof is kept. The token
+  that deletes is minted only when a remote delete is due, with the
+  `branch-retire` scope.
+- The pull requests are read under a token of their own that can only read
+  (`branch-retire-read`), whenever a delete is due, a purely local one too.
+  Just before the first delete the open pull requests are read again, with
+  each `refs/pull/N/head` that a tip rests on, and a change refuses. GitHub
+  has no compare-and-swap for a pull request, so one opened between that
+  read and the delete is a race that stays.
+- An answer about the pull requests that is missing, partial, of an unknown
+  shape, carries errors or is too long to read whole is never "none": it
+  fails the run (exit 1) before any delete.
 - At the mint, GitHub must read the branch tip, and the default branch's
   name and tip, in the bot's repository exactly as they were proven. This
   binds the proofs to the repository the delete lands in, even when git's
@@ -790,7 +828,11 @@ pnpm agent-tools merge-bot retire --branch <name>
   there.
 - It refuses (exit 3, nothing deleted):
   - a default branch;
-  - a tip that is not on the default;
+  - a tip with neither proof;
+  - an open pull request from this branch, or into it, whatever proves the
+    tips. One of a fork that only uses the same name does not count; one
+    whose head repository GitHub does not name does;
+  - a remote branch that needs `--abandoned-by`, without it;
   - a branch in use in any worktree (checked out, or named by a rebase or
     bisect), read at the proof and read again just before the local
     deletes; a worktree that takes the branch between that last read and
@@ -810,12 +852,10 @@ pnpm agent-tools merge-bot retire --branch <name>
   cannot be asked for its rebase and bisect state, a prunable one included,
   fails the run until it is repaired or pruned. The origin URL itself is
   never printed, only the repository parsed from it.
-- Whether a branch is wanted is the caller's judgement; the command checks
-  no pull request.
-- It has no form for an unmerged branch. An explicitly abandoned one, the
-  other circumstance in which an agent may delete a remote branch
-  ([leaving a worktree](../skills/set-up-worktree-lane/references/leaving-a-worktree.md)), is refused
-  here and deleted singly, its tip recorded and read again just before.
+- Whether a branch is wanted is the caller's judgement
+  ([leaving a worktree](../skills/set-up-worktree-lane/references/leaving-a-worktree.md)).
+- It has no form for a tip that neither the default branch nor a finished pull
+  request keeps, abandoned or not: that is refused here.
 
 ## Running a gh command as the bot
 

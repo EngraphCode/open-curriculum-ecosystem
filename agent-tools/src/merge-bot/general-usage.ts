@@ -35,7 +35,7 @@ const ACTION_LINES = {
   },
   retire: {
     form: 'retire --branch <name>',
-    does: 'delete a merged branch, here and on GitHub',
+    does: 'delete a merged or abandoned branch, here and on GitHub',
   },
   'mint-token': {
     form: 'mint-token --scope <name>',
