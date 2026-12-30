@@ -14,7 +14,9 @@ now work side by side, which a contract for one Director did not allow for (the 
 2026-12-23 that no Director role is defined and that the delivery lead is dropped; the wording is
 agents'); amended 2026-12-29 (owner-directed): the Goal Aligner is a new role, and the Lead
 Coordinator is a role of its own, no longer a variant of the Coordinator, in clause 1; the Goal
-Aligner also asks whether the work progresses towards each goal, and only a clear yes passes
+Aligner also asks whether the work progresses towards each goal, and only a clear yes passes;
+amended 2026-12-30 (owner-directed): the Goal Aligner reports on alignment alone, and the Lead
+answers for progress
 **Date**: 2026-12-20
 **Supersedes**: [PDR-071](PDR-071-coordinator-allocates-without-gating.md),
 [PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md),

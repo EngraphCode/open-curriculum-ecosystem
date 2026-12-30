@@ -18,6 +18,19 @@ Practice Core package.
   own record too. A question on its way to its owner stands in one sentence beside the work that it holds
   back, and goes out in the step that settles it.
 
+## [open-curriculum-ecosystem] 2026-12-30 — the Goal Aligner reports on alignment alone
+
+- **The change.** The Goal Aligner no longer asks whether the work progresses: the Lead answers for that when
+  they tell the owner how work goes. It proposes the goals once, at its start, as a simple expression of what the
+  owner's agreed plans lay out, with no steps of its own, and once agreed only the owner replaces them. It sends
+  the Lead one report at every check, also when all is aligned, and has no other exchange with anybody. The entry
+  below, on progress, no longer holds.
+- **Why.** The owner defined the role anew after its first night, for the separation of concerns and a narrow remit
+  that keeps its context for a long time. In that night nearly all its noise came from the question on progress, and
+  while it counted steps it listed a piece of work without placing it against any goal.
+- **What a receiving repo does.** It takes the steps out of the goals that it proposes, and has the Lead act on each
+  report that is not "aligned".
+
 ## [open-curriculum-ecosystem] 2026-12-29 — the Goal Aligner also asks whether the work progresses
 
 - **The change.** The Goal Aligner answers two questions for each signed goal at each check: is the work
