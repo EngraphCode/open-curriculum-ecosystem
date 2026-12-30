@@ -57,7 +57,7 @@ Summary: One check, one report as the last message, then the end.
 
 1. Read the clock (`date -u`), in a call of its own.
 2. Run `git fetch origin` in each repository of the project, which the project's records list. Use
-   `git -C <folder>`, and never `cd`.
+   `git -C <folder>`, and never `cd`. Where your prompt says that a program did this, use its facts.
 3. Read the agreed goals.
 4. **Find every piece of work that moved** since the last check, or, if your prompt gives no time for it, in the last
    hour:
@@ -68,6 +68,7 @@ Summary: One check, one report as the last message, then the end.
    - what each live session works on (`ListAgents`; where you do not have it, `git -C <folder> worktree list`), in its
      worktree and on its branch.
 
+   Where your prompt says that a program did this, use its facts.
    Where all fifty of a list moved, ask for more. Uncommitted work is a piece only where you found it.
 5. **Place each piece by opening the thing itself:** its changed files, and as much of the difference as shows what it
    does. A title, a description, the Lead's record and anybody's account place nothing. Each piece gets one answer:

@@ -198,7 +198,7 @@ How you carry out three of them, and a leave that you alone have:
     a report and what you did on your record, and push it before the next check is due.
   - **After every report, look at the progress towards each goal,** before the next report is due: after an
     "aligned" one too. When none comes, look about every three hours of active work.
-  - **When no report has come for three hours of active work, the hook is broken:** tell the owner so, and have it
+  - **When no report has come for four hours of active work, the hook is broken:** tell the owner so, and have it
     mended.
   - **How to determine the degree of progress,** for each agreed goal:
     1. Open the plans that carry it, and read their criteria. Where no agreed plan with criteria carries the goal,

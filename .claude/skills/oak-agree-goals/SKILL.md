@@ -41,7 +41,7 @@ Only the human engineer changes a goal, in one of two ways. Nobody else does, a 
 - **They edit the file themself.** That edit is their signature: ask for no other, and do not undo or reword it. The commit's author does not prove it, since agents commit under their name. Unless they told you of the edit themself, ask once: "Is this edit yours?" Until they say yes, the earlier wording holds.
 - **They ask you.** If their message gives the new words, it is their signature: place them exactly. If you worded it, show the old and the new side by side, and they sign as in step 4.
 
-Either way, then sign the changed set as in step 3, or say once what you cannot sign. Your objection does not delay it. A changed sentence needs no new trial, unless they ask for one.
+Either way, then sign the changed set as in step 3, or say once what you cannot sign. Your objection does not delay it. Write their signature under the set, for an edit its commit and time, and place it as in step 5. A changed sentence needs no new trial, unless they ask for one.
 
 ## Done When
 
