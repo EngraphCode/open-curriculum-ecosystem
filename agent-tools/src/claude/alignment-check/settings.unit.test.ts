@@ -19,7 +19,13 @@ describe('parseSettings', () => {
       goals: 'aims',
       leaveOut: ['someone/diary'],
       minimumWaitMs: 45 * 60_000,
+      coordinators: 1,
     });
+  });
+
+  it('reads how many Coordinators there are, where the file says so', () => {
+    const text = JSON.stringify({ ...WRITTEN, coordinators: 3 });
+    expect(unwrap(parseSettings(text)).coordinators).toBe(3);
   });
 
   it('says so where there is no file', () => {
@@ -34,6 +40,7 @@ describe('parseSettings', () => {
     ['goals', '--aims'],
     ['leaveOut', undefined],
     ['minimumWaitMinutes', 0],
+    ['coordinators', 0],
   ])('names the entry %s where it holds %s', (entry, value) => {
     const text = JSON.stringify({ ...WRITTEN, [entry]: value });
     expect(unwrapErr(parseSettings(text))).toContain(entry);

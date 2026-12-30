@@ -3,18 +3,23 @@
  *
  * @remarks
  * The Lead starts it in the background, and its end wakes the Lead. It asks for the same check as the
- * hook, with the same state and the same lock, so the two never make one check twice.
+ * hook, with the same state and the same lock, so the two never make one check twice. A check that was told
+ * ends the watch, also where it was only the count of what stands still.
  *
  * @packageDocumentation
  */
 
 import { posix } from 'node:path';
 
+import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import { parseJsonLine } from '../../core/parse-json-line.js';
+import { failureAsError } from '../../core/failure-as-error.js';
+import type { Count } from './count.js';
 import type { CheckInput, CheckPorts } from './ports.js';
 import { runAlignmentCheck } from './run.js';
+import { aloneWithState, readState, writeState } from './state-file.js';
 import { FOLDER, minimumWaitOf, parseSettings, SETTINGS_FILE } from './settings.js';
 
 /** From one ask to the next. A shorter minimum wait makes it as short. */
@@ -73,12 +78,44 @@ async function askUntilTold(input: CheckInput, ports: WatchPorts): Promise<strin
       return outcome.message;
     }
     quietLooks += outcome.kind === 'quiet' ? 1 : 0;
-    if (quietLooks >= QUIET_LOOKS_TO_THE_END) {
-      return 'The watch of the goal alignment check ends: in two looks in a row nothing moved: no push, no changed pull request, and no commit or edit in a worktree. Start it again when work goes on.\n';
+    if (outcome.kind === 'quiet' && quietLooks >= QUIET_LOOKS_TO_THE_END) {
+      return quietEnd(input.checkout, outcome.count, ports);
     }
     const settings = parseSettings(ports.readText(posix.join(input.checkout, SETTINGS_FILE)));
     await ports.sleep(Math.min(BETWEEN_ASKS_MS, minimumWaitOf(settings)));
   }
+}
+
+/** What the watch says after its quiet looks, with the last count, which the Lead has then been told. */
+function quietEnd(checkout: string, { words, told }: Count, ports: WatchPorts): string {
+  const end =
+    'The watch of the goal alignment check ends: in two looks in a row nothing moved: no push, no changed pull request, and no commit or edit in a worktree. Start it again when work goes on.\n';
+  const kept = rememberTold(checkout, told, ports);
+  return kept.ok
+    ? `${end}\n${words}`
+    : `${end}That the count was told could not be remembered: ${kept.error}\n\n${words}`;
+}
+
+/** Remember what the Lead was told, alone with the state: a check of the hook may begin at any moment. */
+function rememberTold(
+  checkout: string,
+  told: Count['told'],
+  ports: CheckPorts,
+): Result<undefined, string> {
+  let kept: Result<undefined, string> = err('a check begins at this very moment');
+  const remember = (): void => {
+    const state = readState(checkout, ports);
+    if (state !== undefined) {
+      writeState(checkout, { ...state, standing: told }, ports);
+    }
+    kept = ok(undefined);
+  };
+  try {
+    aloneWithState(checkout, remember, ports);
+  } catch (error) {
+    return err(failureAsError(error, 'state').message);
+  }
+  return kept;
 }
 
 /** Take the one place of a watch in this checkout, unless another process that still runs holds it. */
