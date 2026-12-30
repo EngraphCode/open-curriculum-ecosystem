@@ -50,28 +50,33 @@ export interface Before {
 
 /** What lies in the worktrees, over every repository. */
 export interface WorktreeLook extends Pick<MarksCompared, 'moved' | 'marks'> {
+  readonly listed: readonly ListedRepository[];
+  /** Each listed worktree as it was measured, by its folder. */
+  readonly measured: ReadonlyMap<string, Result<MeasuredWorktree, string>>;
   readonly repositories: readonly WorktreeWork[];
   /** The worktrees that could not be read, each with the reason. */
   readonly unreadable: readonly string[];
 }
 
 /** A worktree as git lists it. */
-interface ListedWorktree {
+export interface ListedWorktree {
   readonly folder: string;
   readonly head: string;
   /** The time of the commit at its head; absent where it has none, or this could not be seen. */
   readonly lastCommit: string | undefined;
+  /** Whether it was added to the clone; the clone's own folder was not, and git lists it first. */
+  readonly linked: boolean;
 }
 
 /** A worktree as it was measured. */
-interface MeasuredWorktree extends ListedWorktree {
+export interface MeasuredWorktree extends ListedWorktree {
   readonly status: readonly string[];
   /** When the newest of its changes in no commit was made; absent where it has none. */
   readonly changedAt: Date | undefined;
 }
 
 /** One repository, and the worktrees that git lists of it. */
-interface ListedRepository {
+export interface ListedRepository {
   readonly repository: string;
   /** Its worktrees; absent where git did not list them. */
   readonly listed: readonly ListedWorktree[] | undefined;
@@ -97,6 +102,8 @@ export async function lookAtWorktrees(
       ? lastMoved(worktree) >= before.since.getTime()
       : differs(worktree.folder);
   return {
+    listed: repositories,
+    measured,
     repositories: repositories.map((repository) => workOf(repository, measured, hasMoved)),
     moved,
     marks,
@@ -148,13 +155,15 @@ async function listOf(
  * The worktrees that `git worktree list --porcelain` names. One whose folder is gone is still listed,
  * as `prunable`, and is none; a bare repository has no files.
  */
-function worktreesIn(porcelain: string): readonly Pick<ListedWorktree, 'folder' | 'head'>[] {
-  return porcelain.split('\n\n').flatMap((entry) => {
+function worktreesIn(porcelain: string): readonly Omit<ListedWorktree, 'lastCommit'>[] {
+  return porcelain.split('\n\n').flatMap((entry, index) => {
     const lines = linesOf(entry);
     const folder = valueOf('worktree', lines);
     const head = valueOf('HEAD', lines);
     const gone = lines.some((line) => /^prunable\b/u.test(line));
-    return folder === undefined || head === undefined || gone ? [] : [{ folder, head }];
+    return folder === undefined || head === undefined || gone
+      ? []
+      : [{ folder, head, linked: index > 0 }];
   });
 }
 
@@ -227,7 +236,7 @@ function workOf(
 }
 
 /** The later of a worktree's last commit and its newest change in none. */
-function lastMoved({ lastCommit, changedAt }: MeasuredWorktree): number {
+export function lastMoved({ lastCommit, changedAt }: MeasuredWorktree): number {
   const committed = lastCommit === undefined ? 0 : Date.parse(lastCommit);
   return Math.max(committed, changedAt?.getTime() ?? 0);
 }

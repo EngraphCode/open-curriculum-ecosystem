@@ -13,6 +13,7 @@ function settings(leaveOut: readonly string[] = []): CheckSettings {
     repositories: 'lists/repositories.json',
     goals: 'aims',
     leaveOut,
+    coordinators: 1,
     minimumWaitMs: 1,
   };
 }

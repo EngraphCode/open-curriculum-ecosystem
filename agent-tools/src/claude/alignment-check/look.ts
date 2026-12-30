@@ -6,7 +6,8 @@
 
 import { err, type Result } from '@oaknational/result';
 
-import type { CheckPorts, Environment } from './ports.js';
+import type { CheckInput, CheckPorts, Environment } from './ports.js';
+import { LOOKS_LIMIT_MS } from './schedule.js';
 
 /** The longest that one command may take. */
 const LOOK_LIMIT_MS = 30_000;
@@ -20,6 +21,16 @@ export interface LookContext extends Pick<CheckPorts, 'now' | 'run' | 'changedAt
   readonly environment: Environment;
   /** When the last look must have ended. */
   readonly endsAt: Date;
+}
+
+/** What the looks of one check, or of one count, that began at a time run their commands with. */
+export function lookContext(
+  { checkout, environment }: CheckInput,
+  beganAt: Date,
+  { now, run, changedAt }: Pick<CheckPorts, 'now' | 'run' | 'changedAt'>,
+): LookContext {
+  const endsAt = new Date(beganAt.getTime() + LOOKS_LIMIT_MS);
+  return { now, run, changedAt, cwd: checkout, environment, endsAt };
 }
 
 /** What a failed look did not show, and why. */
@@ -55,6 +66,11 @@ export function git(
   context: LookContext,
 ): Promise<Result<string, string>> {
   return look('git', ['-C', folder, ...args], context);
+}
+
+/** Bring what a clone knows of its repository on GitHub up to date. */
+export function fetchOrigin(folder: string, context: LookContext): Promise<Result<string, string>> {
+  return git(folder, ['fetch', '--quiet', 'origin'], context);
 }
 
 /** What a command printed, or why there is nothing. */
