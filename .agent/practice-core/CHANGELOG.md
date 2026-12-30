@@ -4,6 +4,16 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-30 — a program is the lowest tier, and a subagent has 25 turns
+
+- **The change.** `program` joins the tiers, below `light`: what a script can do goes to a script and not to an
+  agent. A subagent runs for at most 30 minutes or 25 turns, in place of 30 minutes or two compactions. Then its
+  Coordinator stops it safely, reflects, and gives a refined job to a new one. No agent starts a wait without an end.
+- **Why.** The owner's words, after agents had hung for hours "because they were waiting for state that would never
+  come", and a fleet had run by hand what one script could.
+- **What a receiving repo does.** It brings its briefs and templates to the new limit, and gives its Coordinators a
+  check that wakes them, since a hung agent is silent.
+
 ## [open-curriculum-ecosystem] 2026-12-30 — one goal for each Coordinator, and two goals at a time
 
 - **The change.** A Coordinator works on one goal of the signed set, in place of two related areas. At most two

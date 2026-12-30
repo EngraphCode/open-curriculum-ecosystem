@@ -7,6 +7,9 @@ session that starts them. First go through "Start a Fleet" in
 
 ## Before they start
 
+- **Give a script what a script can do, before any agent starts:** what it can fetch, list, count, compare or
+  prove it does once for all, and agents get only what it cannot decide, since a fleet once ran the same few git
+  commands branch by branch, and judged 59 branches that one command proves merged.
 - **Name the model and the effort of each agent, the cheapest that can do its work:** otherwise each
   inherits the session's, and the cost is multiplied without a word. Checks and extraction go on the
   cheapest tier, judgement in the frame on the middle one, one challenge on the top one. A wide run on

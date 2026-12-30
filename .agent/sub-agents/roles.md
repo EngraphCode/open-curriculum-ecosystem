@@ -27,7 +27,12 @@ role is done well, beyond its contract, lives in the craft its entry names.
 - **Capability tier**: what a role needs, named by tier, never by model, because models change
   and tiers do not. `frontier` is the most capable model the host uses; `strong` the mainstream
   capable model; `medium` a fast, efficient model; `light` the most efficient model, for
-  high-volume closed tasks. A host maps each tier to a model per platform.
+  high-volume closed tasks; and `program`, below them all, is a script and no model. The owner,
+  2026-12-30: "if a script can do it then give it to a script not an agent", and "we treat programs
+  as a layer frontier, high, medium, low, program" (`high` is our `strong`, `low` our `light`). So the
+  tier of a job is chosen from below: what a program can fetch, count, compare or prove goes to one
+  first, once for all agents, and only what it cannot decide goes to the lowest model that can. A
+  host maps each tier but `program` to a model per platform.
 - **Depth.** A session may start subagents. A subagent may start runners for job cards and
   Cricket suites, which start none, and no other agent, so no agent runs more than three layers
   deep (the owner, 2026-12-20: "That way we only have two layers of agents and the coordinator can
@@ -53,11 +58,14 @@ short but a Coordinator's, which keeps its context low. A seat with several comp
 of work drifts and loses focus (the owner, 2026-12-19); the roles are cut to avoid it, and work too
 much for one Coordinator is divided into lanes (§Lanes).
 
-**How long a subagent runs.** The owner, 2026-12-25: "let's set general guidance that subagents
-should not run for more than 30m or two compactions, whichever comes first". Our additions: the time
-counts from its start and includes waiting; its starter cuts the job to fit and watches the clock;
-its brief states the limit; at the limit it saves what it may write, says what is unfinished and
-ends, and the work passes on by its role's **Handoff**. A main session goes on (PDR-063).
+**How long a subagent runs: at most 30 minutes or 25 turns.** The owner, 2026-12-30: "any agent over
+30m or 25 turns is safely stopped, the work reflected on by the Coordinator, and a refined job passed
+to a new subagent". And: "wait loops are forbidden, subagents must never start infinite loops, use a
+monitor with a time limit". The agents of a workflow are not subject to these limits (the same day).
+Our additions: the time counts from its start and includes waiting; its starter cuts the job to fit;
+its brief states the limit; near the limit it saves what it may write, says what is unfinished and
+ends. **An agent that has fallen silent and has not handed back is looked at, and not taken for
+finished:** it may wait for something that never comes. A main session goes on (PDR-063).
 
 **How narrow a Coordinator's focus is: one goal.** The owner agreed on 2026-12-30 that a Coordinator
 works on one goal of the signed set, and that at most two goals are in progress at once, each with

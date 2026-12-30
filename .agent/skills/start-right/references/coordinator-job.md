@@ -5,6 +5,11 @@ your first brief. It holds for any session that starts an agent.
 
 ## Who gets it
 
+**First, can a program do it?** The tiers are `frontier`, `strong`, `medium`, `light` and, below them all,
+`program`. What a script can fetch, list, count, compare or prove goes to a script, never to an agent, and is
+done once for all. Only what it cannot decide goes to an agent, on the lowest tier that can judge it. When a
+brief has the agent run the same commands for each item of a list, that part is a script's.
+
 Before you start an agent, ask whether the job can join another that has not started, or need not be done
 at all. Records go in batches, but for the owner's own decisions, which are written down at once.
 
@@ -37,7 +42,7 @@ phase 7).
   log and its branch, and the form of the report. A runner gets the card's path alone, with the roots of
   the other repositories that it names.
 - **Every other brief** holds one job, where to look, when it is done and when to stop (a subagent: 30
-  minutes or two compactions, `roles.md` §The Governing Principle), the size, form and length of the
+  minutes or 25 turns, `roles.md` §The Governing Principle), the size, form and length of the
   answer, your name, and that you run on its computer, where you do. A resource provided or a constraint
   agreed is no planning word.
 - **Name the skill that holds a rule, and do not write the rule out.** The owner, asked on 29 December
