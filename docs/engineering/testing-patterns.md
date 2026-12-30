@@ -269,8 +269,11 @@ split once made the same source green in a no-colour run and red in a colour
 one); a genuinely bad test (proves types, mirrors implementation, tests the
 mock) gets **deleted**. Never skip, retry-wrap, or loosen a flake — the
 wrapper silences the signal without curing the coupling; the only
-dispositions are fix-the-assertion or delete (see
+dispositions are mend-the-product, fix-the-assertion or delete (see
 [`testing-strategy`](../../.agent/directives/testing-strategy.md) §Rules).
+
+**Can the product itself give both results,** as in a race? Then the test
+did its work. Mend the product, and keep the test.
 
 ## Acceptance Value-Proxies
 

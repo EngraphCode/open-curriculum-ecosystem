@@ -61,6 +61,22 @@ put no guard round the assertion.
   meets the five conditions in the testing strategy.
 - **To check an effect,** read as a value the record that a simple fake kept of what the product sent out. Assert return
   values, public behaviour or that record, and never which calls were made, how often or in what order.
+- **To prove that something is not reached,** give that port a fake that would spoil the result, and assert the result. A
+  count of calls is no proof. Choose the fake by the faulty version that somebody could really write:
+  - **One that fails** suits a refusal, such as a token service after a refused sign-in. It is not enough where the code may
+    swallow the failure.
+  - **One that gives another answer** suits a kept value, such as a price that a slow service gave before. Code that asks
+    again, and falls back on the kept value only when that fails, now gives the wrong value.
+  - **One that never answers** suits a promise not to wait. Code that waits for it gives no result.
+- **To prove that the right thing is kept,** let the fake answer by item, from a table, so that asking for the wrong item
+  gives the wrong value. Ask for a second item in between, and then for the first again: code that keeps only the last item
+  fails.
+- **To prove that nothing was sent,** read the record of the output port: after a refused booking the mailer holds no
+  message, and that empty record is the proof.
+- The test itself changes what the fake answers, between its own two calls. That is no answer in sequence, which moves with
+  the number of calls.
+- **What no fake can see** is code that asks, does not wait and throws the answer away. The structure holds that: one place
+  that asks, reached only when nothing is kept.
 - **Use no complex helper that the test does not own,** and write none. Put no complex logic in the test itself either: it
   would need a test of its own. Make the code and the test simpler.
 - **When one change edits a copy of something and also the test that pins it, a pass proves nothing.** Read what changed in
