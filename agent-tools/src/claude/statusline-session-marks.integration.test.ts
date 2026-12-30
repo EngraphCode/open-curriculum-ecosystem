@@ -10,7 +10,6 @@ import { describe, expect, it } from 'vitest';
 import { type RepositoryProbe } from '../hook-policy/repository-probe.js';
 import { posixPath } from '../hook-policy/test-helpers/posix-path.js';
 import { type Logo } from './logo.js';
-import { type OwnerAttention } from './statusline-owner-jobs.js';
 import { gatherSessionMarks } from './statusline-session-marks-io.js';
 import {
   renderStatusline,
@@ -24,7 +23,6 @@ const LEAD_FILE = `${LEAD}finished: d4e5f6 the new names of the roles\n`;
 
 const PARTS: Omit<StatuslineParts, 'identityPrefix' | 'sessionMarks'> = {
   identity: 'Forge rides Brimstone',
-  ownerAttention: undefined,
   dir: 'repo',
   branch: undefined,
   dirty: false,
@@ -92,24 +90,14 @@ const statuslineOf = (
     sessionMarks: gatherSessionMarks(projectDir, sessionPrefix, probe),
   }).replaceAll(COLOUR, '');
 
-const FIVE_WAIT: OwnerAttention = {
-  kind: 'number',
-  waiting: 5,
-  link: 'https://example.com/jobs',
-};
-
-/** The rendered top row of a session in a window of so many columns. */
-const topRow = (
-  file: string,
-  options: StatuslineRenderOptions,
-  ownerAttention: OwnerAttention = FIVE_WAIT,
-): string => {
+/** The rendered top row of a session, in a window of so many columns, whose person is here. */
+const topRow = (file: string, options: StatuslineRenderOptions): string => {
   const sessionMarks = gatherSessionMarks(LANE, 'a1b2c3', computerWith(file));
-  const parts = {
+  const parts: StatuslineParts = {
     ...PARTS,
     identityPrefix: 'a1b2c3',
     sessionMarks,
-    ownerAttention,
+    presence: 'here',
   };
   const [row = ''] = renderStatusline(parts, options).split('\n');
   return stripVTControlCharacters(row);
@@ -157,37 +145,31 @@ describe('the marks for the Lead and for a finished job', () => {
   describe('the name of a long job', () => {
     const LOGO: Logo = { name: 'wide', frames: [[[{ text: 'aaaa', ink: 'green' }]]] };
 
-    // Each row that is cut, or just fits, takes the columns less four; the bell takes two.
+    // Each row that is cut, or just fits, takes the columns less four; the icon takes two.
     it.each([
-      ['79', 'Forge rides Brimstone (a1b2c3) · finished: the new names of the roles · \u{1F514}5'],
-      ['78', 'Forge rides Brimstone (a1b2c3) · finished: the new names of the rol… · \u{1F514}5'],
-      ['60', 'Forge rides Brimstone (a1b2c3) · finished: the ne… · \u{1F514}5'],
+      ['78', 'Forge rides Brimstone (a1b2c3) · finished: the new names of the roles · \u{1F4BB}'],
+      ['77', 'Forge rides Brimstone (a1b2c3) · finished: the new names of the rol… · \u{1F4BB}'],
+      ['59', 'Forge rides Brimstone (a1b2c3) · finished: the ne… · \u{1F4BB}'],
     ])('is cut to what the rest of its row leaves of %s columns', (columns, row) => {
       expect(topRow(JOB, { columns })).toBe(row);
     });
 
     it('leaves room for the mark of the Lead', () => {
-      expect(topRow(LEAD + JOB, { columns: '67' })).toBe(
-        'Forge rides Brimstone (a1b2c3) · Lead · finished: the ne… · \u{1F514}5',
-      );
-    });
-
-    it('is cut no shorter where the bell is a link than where it is not', () => {
-      expect(topRow(JOB, { columns: '60' }, { kind: 'unknown', link: undefined })).toBe(
-        'Forge rides Brimstone (a1b2c3) · finished: the ne… · \u{1F514}?',
+      expect(topRow(LEAD + JOB, { columns: '66' })).toBe(
+        'Forge rides Brimstone (a1b2c3) · Lead · finished: the ne… · \u{1F4BB}',
       );
     });
 
     it('is whole beside a logo at the last width where both fit', () => {
-      expect(topRow(JOB, { columns: '85', logo: LOGO })).toBe(
-        'aaaa  Forge rides Brimstone (a1b2c3) · finished: the new names of the roles · \u{1F514}5',
+      expect(topRow(JOB, { columns: '84', logo: LOGO })).toBe(
+        'aaaa  Forge rides Brimstone (a1b2c3) · finished: the new names of the roles · \u{1F4BB}',
       );
     });
 
     // One column less than both need, and then a window where the row alone is too long.
     it.each([
-      ['84', 'Forge rides Brimstone (a1b2c3) · finished: the new names of the roles · \u{1F514}5'],
-      ['66', 'Forge rides Brimstone (a1b2c3) · finished: the new name… · \u{1F514}5'],
+      ['83', 'Forge rides Brimstone (a1b2c3) · finished: the new names of the roles · \u{1F4BB}'],
+      ['65', 'Forge rides Brimstone (a1b2c3) · finished: the new name… · \u{1F4BB}'],
     ])('takes the place of the logo at %s columns', (columns, row) => {
       expect(topRow(JOB, { columns, logo: LOGO })).toBe(row);
     });
@@ -208,11 +190,11 @@ describe('the marks for the Lead and for a finished job', () => {
       ['20', JOB, 'F… · finished: …'],
       ['37', LEAD + JOB, 'Fo… (a1b2c3) · Lead · finished: …'],
     ])('cuts the name at %s columns, so that a mark is seen', (columns, file, start) => {
-      expect(topRow(file, { columns })).toBe(`${start} · \u{1F514}5`);
+      expect(topRow(file, { columns })).toBe(`${start} · \u{1F4BB}`);
     });
 
     it('leaves the name of a session with no mark as it is', () => {
-      expect(topRow('', { columns: '20' })).toBe('Forge rides Brimstone (a1b2c3) · \u{1F514}5');
+      expect(topRow('', { columns: '20' })).toBe('Forge rides Brimstone (a1b2c3) · \u{1F4BB}');
     });
   });
 
