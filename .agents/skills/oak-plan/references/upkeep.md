@@ -9,7 +9,7 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 3. **Did it work before?** For a bug fix, find the earlier commit or day when it did, and show that it now fails. What never worked is new work: go back to step 1 of the skill.
 4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.
 5. **Is it upkeep at all?** Use the test in the next section.
-6. **Place it** by the table. As long as the repository has no `tiers/planning-vision.md` in `.agent/plans/`, nothing in the table passes the check, and a repair that needs a file is [an older node](older-plans.md). Small upkeep of a thing in use needs none: [it goes ahead without one](#when-it-needs-a-yes).
+6. **Place it** by the table. As long as the repository has no `tiers/planning-vision.md` in `.agent/plans/`, nothing in the table passes the check, and a repair that needs a file is [an older node](older-plans.md). Only a change that is quicker to make than its plan is to write, and that also has a low impact, [needs none](#with-no-plan-file).
 
 | The work                                           | What it points to                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -20,7 +20,7 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 | A batch of maintenance the size of a delivery plan | A delivery plan that `serves` the strategic plan that it keeps, while that is open |
 | Other maintenance of one thing                     | A work plan that `restores`, or a job card that does where its steps are closed    |
 
-- **`restores` names one thing, by its `id`:** as `criterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or as `thing`, a thing in use. A thing in use has a file of its own, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`. In this repository CI gives the command no such folder, and so refuses each plan that restores a `thing`, with `links-nowhere`. As long as that is so, small upkeep of a thing goes ahead [with no plan file](#when-it-needs-a-yes), and a larger repair is an older node too.
+- **`restores` names one thing, by its `id`:** as `criterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or as `thing`, a thing in use. A thing in use has a file of its own, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`. In this repository CI gives the command no such folder, and so refuses each plan that restores a `thing`, with `links-nowhere`. As long as that is so, the plan for upkeep of a thing is an older node too, small or large, [but for one exception](#with-no-plan-file).
 - **A job card** for a step of a work plan that `restores` serves that work plan. A card that is upkeep by itself can hold no `agreed`. For a thing in use it needs none, and for a criterion it needs that of the strategic plan which holds it. The reviewer looks whether it hides new work, or is one job cut into several.
 - **A batch of maintenance** counts against the appetite of the strategic plan that it serves, with no recorded advance. It need not name a criterion in `advances`.
 - **Upkeep bigger than one delivery plan** goes to the owner. Under `tiers/` there is no standing initiative or plan for upkeep. This repository has one among its older nodes, `.agent/plans/strategic/maintenance.plan.md`, and it holds: to fix what a code analyser finds serves it.
@@ -46,7 +46,11 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 | A repair or maintenance of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
 | Any other upkeep of a thing in use that is the size of a delivery plan | `agreed` on itself, or on the strategic plan that it serves, and its [signed list of objectives](running-a-plan.md#the-owners-own-words) |
 
-**Where no plan file can hold it:** as long as the repository has no vision under `tiers/`, or its CI refuses a `thing`, upkeep of a thing in use that needs no yes in this table, and that is one job no larger than a work plan, goes ahead with no plan file, as work that is [done now](#something-found-with-no-outside-signal). Its commit says what shows that it is done, and who checked it. It has a pull request of its own, which names it as upkeep and gives its class, such as maintenance. The description of that pull request holds this exact line:
+### With no plan file
+
+**All work has a plan, with one exception: a change that is quicker to make than its plan is to write, and that also has a low impact.** Both halves hold, or there is a plan. That a change is small, that the owner agreed to it, or that a check would refuse its plan, is not enough.
+
+The change goes ahead as work that is [done now](#something-found-with-no-outside-signal), once it has any yes that the table asks for. Its commit says what shows that it is done, and who checked it. It has a pull request of its own, which says why both halves hold. For upkeep, the pull request also names it as that and gives its class, such as maintenance. Where the table asks for no yes, its description holds this exact line:
 
 ```text
 Small upkeep: goes ahead without an agreement of its own.
@@ -59,8 +63,6 @@ gh pr list --repo EngraphCode/open-curriculum-ecosystem --state all --limit 1000
   --search '"Small upkeep: goes ahead without an agreement of its own." in:body'
 ```
 
-This holds until the plans are in use here and CI takes a `thing`. From then on small upkeep has a plan file, and the list that the command prints takes over.
-
 Work that `main` has under another plan is no upkeep because its `kind` was changed: it still needs the agreement.
 
 **The list.** Under "Goes ahead without an agreement of its own" the command prints upkeep that goes ahead or has ended, with what it restores: bug fixes and maintenance of a thing in use, the answers to critical advisories on one, and maintenance of a criterion, with the strategic plan whose agreement covers it. Small maintenance that was stopped is there too. Under errors the list is printed as well, and a plan in error may be missing from it, or be on it although it is refused. It leaves out:
@@ -69,7 +71,7 @@ Work that `main` has under another plan is no upkeep because its `kind` was chan
 - delivery plans that were stopped or have not started;
 - repairs of a criterion, and upkeep that has an `agreed` of its own;
 - the work of a live delivery plan;
-- small upkeep that was done with no plan file, which has only its commit and its pull request, and is found by the search above.
+- upkeep that was done with no plan file, which has only its commit and its pull request, and is found by the search above.
 
 The Coordinator and the reviewer read the list, and look for new work in it, and for one job that was cut into several.
 
@@ -105,7 +107,7 @@ A work plan leaves nothing to decide, so a mend cannot be planned before its cau
 
 ## Something found, with no outside signal
 
-**Work that somebody should do is done now, placed in a plan, or, if the owner did not ask for it, not done, with the reason.** "Done now" is for work that needs no new yes, and for one job no larger than a work plan. Its commit says what shows that it is done, and who checked it. What needs a second job is placed in a plan. Upkeep that is done now [takes a place](#what-it-takes) too.
+**Work that somebody should do is done now, placed in a plan, or, if the owner did not ask for it, not done, with the reason.** "Done now" is for a change that [needs no plan file](#with-no-plan-file) and no new yes. Its commit says what shows that it is done, and who checked it. All other work that is to be done is placed in a plan. Upkeep that is done now [takes a place](#what-it-takes) too.
 
 Two things are not yet work:
 
