@@ -4,6 +4,17 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-30 — no branch is on one computer only
+
+- **The change.** A Coordinator's aim is always no unpushed branch and no open pull request, and more than one
+  of either is a tripwire: it starts nothing, and clears first. This takes the place of the limit of two open
+  pull requests. A branch is pushed with a pull request that is meant to merge, or is deleted, with or without a
+  worktree, and nothing else is pushed. The Lead answers for every clone on its computer.
+- **Why.** The owner: "no branch on this computer is only on this computer, ones we keep are pushed and in a PR,
+  ones we do not keep are deleted." Branches without a worktree had gathered where no list of worktrees showed them.
+- **What a receiving repo does.** It lists every local branch in every clone, decides on each, and only then relies
+  on the limits. It takes out each text that keeps a branch, or a tag, for its history.
+
 ## [open-curriculum-ecosystem] 2026-12-30 — one goal for each Coordinator, and two goals at a time
 
 - **The change.** A Coordinator works on one goal of the signed set, in place of two related areas. At most two

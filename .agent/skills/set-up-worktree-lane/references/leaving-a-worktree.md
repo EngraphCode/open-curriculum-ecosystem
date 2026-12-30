@@ -16,15 +16,17 @@ landed, or asks the human engineer.
 computer, ones we keep are pushed and in a PR, ones we do not keep are deleted. That applies to branches whether they are in a
 worktree or not. Worktrees must be deleted once they are no longer being used. All of this is always true." So:
 
-- **Decide for each branch: do we mean to merge it?** If yes, push it and open its pull request in the same step. If no, bring what is
-  worth keeping to a branch that will merge, write down the abandonment, and delete it.
+- **Decide for each branch: do we mean to merge it?** If yes, push it and open its pull request in the same step. If no, land what is
+  worth keeping, have somebody with the standing abandon the rest in a place that can be cited, and delete it in the same step.
 - **Push nothing that is not meant to merge.** "Anything pushed, including earlier, that we never intended to merge is a failure and
   should not have happened." A push is no backup.
 - **The aim is always no unpushed branch and no open pull request,** "with tripwires when that exceeds one unpushed branch or one open
   PR per Coordinator". Past that, start nothing: clear first.
 - **Count branches, and not worktrees.** `git worktree list` does not show a branch that has none. In each clone, list every local
-  branch with `git for-each-ref refs/heads`, and for each run `git rev-list --count <branch> --not --remotes=origin`: any number but 0
-  is work that only this computer has.
+  branch with `git for-each-ref refs/heads`, and for each run `git rev-list --count <branch> --not --remotes=origin`. Any
+  number but 0 is work to look at: not pushed, or landed by a squash, which the comparison below settles. At 0, `git ls-remote origin
+  refs/heads/<branch>` must still show the branch, and `gh pr list --head <branch> --state open` its pull request; else it goes by the
+  proofs below.
 
 A pushed branch is no safe place for work. Work is safe once it is pushed and in a pull request, and complete once it is merged. So
 work in a worktree or a branch is made safe in that way or, where it is of no use, deleted by the proofs on this page. Only the
@@ -73,7 +75,7 @@ An ignored file there that you cannot show to be held elsewhere, or made again b
 **Never touch** what fails a proof, a lane that is active, or what another live session holds. Whatever is outside these proofs and the cases on this page goes only at the human engineer's word.
 
 **Where he has decided not to merge something,** its worktree goes too, once its status is empty and its ignored files are named.
-Its branches stay until they may be deleted.
+His decision is the abandonment: its branches go in the same step, here and on the remote, once what is worth keeping has landed.
 
 **The worktree that your session is in goes last.** Finish every git act first, the proofs and the deletion of other branches
 included: afterwards every git command is refused, and what was not proven by then cannot be. Remove it from a script that has
