@@ -6,7 +6,7 @@
  * By importing the multiplier constant, tests remain valid even if
  * the multiplier value is changed.
  *
- * @see testing-strategy.md - "Test real behaviour, not implementation details"
+ * @see testing-strategy.md - "Which Tests Exist, and Which Go"
  */
 import { describe, it, expect } from 'vitest';
 import {

@@ -23,7 +23,8 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before a pull request
      goes forward and back; after a refactor, the tests pass and what you touched is seen to run as before.
    - What only CI, production or a schedule can run goes out with a written plan that says which later run will prove it,
      and why, and with everything outside that one point working.
-3. **Every pushed branch has its draft from the first push** that carries a commit. Never base a
+3. **Every pushed branch has its draft from the first push** that carries a commit, and only what is
+   meant to merge is pushed. Never base a
    pull request on another branch: a branch built ahead
    on another of your own opens against the default branch all the same.
    - List `origin/<base>..HEAD` first: this story's own commits and its merges of the base, and nothing else. While the

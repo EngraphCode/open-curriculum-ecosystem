@@ -75,8 +75,8 @@ pass across every skill with new lines; this runbook is for one skill read whole
    pointer, a name that no longer exists, a statement its source contradicts. An
    improvement is not an error and waits for step 7.
 6. `agent` — **List the observations**, each with the sessions it rests on, counted as
-   independent sessions and not as lines. Take each through the decision lenses in
-   `.agent/directives/principles.md`.
+   independent sessions and not as lines. Take each through the decision lenses of the
+   skill `reason`.
 7. `agent` — **End each observation in exactly one of the pass's six endings.** A change to
    the skill's text rests on two or more independent sessions that show the text failing.
    That bound is on the skill's text alone. An observation from one session ends as no

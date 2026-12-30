@@ -37,8 +37,8 @@ the same audit-shaped test was wrong twice, recommended once.
 - **Precedent triggers the principle check, never waives it.** When the
   justification for a shape is "a landed artefact already does this", that is
   the tripwire to run the governing principle (`principles.md` §Strict and
-  Complete, the Decision Lenses) over THIS site — first-principles review
-  beat precedent twice in one arc.
+  Complete, and the decision lenses of the skill `reason`) over THIS site —
+  first-principles review beat precedent twice in one arc.
 - **Check the precedent's recorded rationale before reuse.** A precedent with
   no recorded rationale, or a rationale grounded in a different site shape,
   transfers nothing.

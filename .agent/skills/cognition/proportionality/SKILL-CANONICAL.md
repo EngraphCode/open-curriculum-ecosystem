@@ -15,7 +15,7 @@ Size the work and the instrument before shaping either. A pre-decision gate, sib
 
 **Governance**: the pre-decision sizing gate that runs alongside
 [`concept-exploration`](../concept-exploration/SKILL-CANONICAL.md) and ahead of the
-[`principles.md` decision lenses](../../../directives/principles.md#decision-lenses--order-of-resolution).
+[decision lenses](../reason/references/decision-lenses.md) of the skill `reason`.
 Concept exploration asks *"is this the right question?"*; this asks *"is this the right
 SIZE of question, and the right LEVEL to answer it?"* It carries the general form of a
 principle several surfaces already operationalise in their own domains — most

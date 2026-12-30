@@ -4,7 +4,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this after every
 
 ## Phase 6 — After EVERY push, re-fetch; resolve only what is settled
 
-1. **See that it is still OPEN.** A push to the branch of a merged pull request succeeds and lands nowhere. If it reads MERGED, check `git merge-base --is-ancestor <tip> origin/<base>`; what did not get in goes by cherry-pick to a new branch. Never delete the old one to tidy up.
+1. **See that it is still OPEN.** A push to the branch of a merged pull request succeeds and lands nowhere. If it reads MERGED, check `git merge-base --is-ancestor <tip> origin/<base>`; what did not get in goes by cherry-pick to a new branch. Delete the old one only once that has landed, by [leaving a worktree](../../../set-up-worktree-lane/references/leaving-a-worktree.md).
 2. **Read all feedback again** ([phase 3](phase-3-harvest.md)). "0 unresolved" is a moment, not a state: a bot can write minutes after the push. Read again when you call it ready, and once more after you mark a draft ready, since that can bring new reviewers in. `pnpm agent-tools pr state <n>` judges no finding in the body of a review and reads no local review: read those yourself, and name that reading where you say that it is ready.
 3. **Answer each thread** with the commit and what changed, then resolve it. Resolve only what is settled, never to clear a field. A script that resolves is given one thread's id, and the unresolved count is read back: a script with a wider reach can resolve every open thread at once.
 4. **Ask for no new review because you pushed.** `pr state` says what each reviewer still owes; [asking for a review](asking-for-a-review.md) says when to ask.

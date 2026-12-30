@@ -49,7 +49,8 @@ session that starts them. First go through "Start a Fleet" in
   mistakes are common. Read the sources that matter before a report shapes your view, and open each
   figure, place and state again before it enters a record or a message; mark the rest as not verified. An
   agent's correction of your own finding is checked too. Of a reviewer's findings, take the weightiest to
-  the live files, and look for what the reviewer could not see.
+  the live files, and look for what the reviewer could not see. Critically assess every result of a
+  workflow AND its cited sources first-hand.
 - **Where cheaper agents read and one top-tier agent writes,** the writer opens the source of every claim
   that it writes. What it cannot open is not written, and nothing cites the notes.
 - **After a wide search by the top tier,** send a few cheaper agents at what it did not find, aimed by its

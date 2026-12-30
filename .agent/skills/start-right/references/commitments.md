@@ -59,15 +59,12 @@ This section is the standing rule's doctrine home.
 Before the first non-planning edit, leave a small observable plan
 artefact whose size matches the work:
 
-- **Trivial work**: the landing target or no-landing reason is enough.
-- **Bounded non-trivial work**: record a simple plan in chat or the
-  touched thread record naming goal, scope, validation, and lifecycle
-  touch points.
-- **Anything larger than one job, or that needs a new yes**: use the `plan` skill, which says
-  where the plan goes and when work may start.
+- **A change that is quicker to make than its plan is to write, and that also has a low impact**:
+  the landing target or no-landing reason is enough. Both halves hold, or there is a plan.
+- **All other work, small or agreed work too**: use the `plan` skill, which says where the plan
+  goes and when work may start.
 
-This is a work-shape declaration, not a repo plan file for every edit.
-It operationalises PDR-026 without turning small fixes into plan theatre.
+Harm to people that is happening now is ended first, before any plan.
 
 ## Session Priority
 

@@ -4,8 +4,7 @@
  * `GraphView<TNode, TNodeId, TEdgeType>` is satisfiable by a minimal object
  * implementing the sole `subgraph` operation — the structural binding is the
  * load-bearing type check, and the runtime assertion proves the construction
- * path executes without throw (the "do not test types alone" testing-strategy
- * rule).
+ * path executes without throw (the testing-strategy rule that types are left to the type checker).
  */
 
 import { ok, type Result } from '@oaknational/result';
@@ -29,7 +28,7 @@ describe('GraphView interface implementation contract', () => {
     // TypeScript rejects the binding at declaration if the method signature
     // is wrong. The runtime expectations below prove the construction AND
     // invocation paths execute without throw and yield a Result, satisfying
-    // the "do not test types alone" testing-strategy rule.
+    // the testing-strategy rule that types are left to the type checker.
     expectTypeOf(view).toExtend<GraphView<FixtureNode, string, string>>();
     expect(typeof view.subgraph).toBe('function');
     const result = view.subgraph({ rootIds: [], depth: 1 });

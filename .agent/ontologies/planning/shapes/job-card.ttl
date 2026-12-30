@@ -81,7 +81,7 @@ rule:job-card-estimate-minutes a sh:PropertyShape ;
   sh:targetClass plan:JobCard ;
   sh:path plan:estimateMinutes ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 2 ;
   sh:severity sh:Violation ;
-  sh:message "`estimate_minutes` is one whole number from 1 to 2, without quotes. A longer job is split into more cards." .
+  sh:message "`estimate_minutes` is one whole number from 1 to 2, without quotes. A longer job is split into more cards, as `references/when-a-plan-meets-a-limit.md` of the skill `plan` says." .
 
 rule:job-card-writes a sh:NodeShape ;
   dcterms:identifier "01a2b2c5-d851-7c62-85e1-b07775b23b28" ;

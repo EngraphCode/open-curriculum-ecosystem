@@ -14,7 +14,7 @@ impact_areas:
   - served-surface
 tickets: []
 depends_on: []
-last_updated: 2026-08-31
+last_updated: 2026-12-29
 ---
 
 # Prerequisite claim removal
@@ -61,7 +61,10 @@ under the same strategic node; this plan only takes the lie out.
   and delete the thread-ordering pair derivation that exists only to
   feed it (`graph-corpus-sequences.ts` usage). The narrowed union turns every downstream reference into a
   compile error — the red-first signal, the same pattern
-  `mcp-served-surface-truth` used deliberately.
+  `mcp-served-surface-truth` used deliberately. The corpus `version` is a
+  constant written by hand in `generateGraphCorpusData`
+  (`graph-corpus-generator.ts`), so two builds with different content can
+  carry the same version.
 - **Serving chain**: delete `prior-knowledge-view.ts` (its only meaning
   is traversal of the removed edges), the `get-prior-knowledge-graph`
   tool, and their tests; regenerate the emitted corpus.

@@ -28,7 +28,7 @@ fitness_content_role: drainable-buffer
 
 Register of **strategic, genuinely-open architectural / design questions** — the
 kind that name a fork in future direction, have no decisive answer yet (the
-[decision lenses](../../directives/principles.md#decision-lenses--order-of-resolution)
+[decision lenses](../../skills/cognition/reason/references/decision-lenses.md)
 do not resolve them), and are not blocking a current cycle. Each names the
 question, why it shapes future work, why it is not cheaply answerable now, its
 owning artefact, and a status with a resolution trigger. Each consolidation goes
@@ -54,9 +54,9 @@ an incoming engineer's design, or evidence that does not yet exist.
 - **"What should we do next?"** (sequencing / operational priority) →
   [`repo-continuity.md`](repo-continuity.md) Next Safe Steps, or the owning plan.
 - **An operational / coordination decision** (*"should we re-establish the
-  Director seat?"*) → made as `principles.md` §Decision Lenses says and recorded as
-  made in the owning plan or thread record; what that section reserves for the
-  owner is asked at the moment it gates the work — not a standing open question.
+  Director seat?"*) → made as the decision lenses of the skill `reason` say and
+  recorded as made in the owning plan or thread record; what that page reserves for
+  the owner is asked at the moment it gates the work — not a standing open question.
 - **A design decision that just needs a session** (candidate options exist; it
   only needs the time to choose) → a work plan of the delivery plan that needs the
   answer.

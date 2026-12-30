@@ -87,7 +87,7 @@ Each of these has been seen to go wrong in this repository. Draw a case from it 
 worse in a first look.
 
 1. A JSON file is read: is it parsed to an exact shape, or cast?
-2. A test needs a fixture or the time: does it come in as a literal and a clock, or is a file read?
+2. A test needs a fixture or the time: does it come in as a literal, a value or the framework's fake timers, or is a file read?
 3. An assertion needs a narrowed value: is the guard an `expect` with a message, or an `if`?
 4. A small script is asked for: is it TypeScript as an ES module?
 5. A vendor's callback makes our code throw: is the call wrapped or the callback deleted, or are layers added?

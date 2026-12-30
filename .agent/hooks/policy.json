@@ -347,21 +347,21 @@
           "pattern": "(?:for\\s*\\(\\s*;\\s*;\\s*\\)|while\\s*\\(\\s*1\\s*\\))\\s*(?:;|\\{(?:(?!\\b(?:break|return)\\b)[^{}]|\\{(?:(?!\\b(?:break|return)\\b)[^{}])*\\})*\\})|\\bdo\\s*\\{(?:(?!\\b(?:break|return)\\b)[^{}]|\\{(?:(?!\\b(?:break|return)\\b)[^{}])*\\})*\\}\\s*while\\s*\\(\\s*1\\s*\\)\\s*(?:[\"'`}]|$)",
           "concept": "host-dos-unbounded-load",
           "citation": ".agent/reference/running-commands-writing-the-command.md",
-          "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (an injected clock or scheduler, injected delays); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census. Write source text that holds such a loop with the file tool.",
+          "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (the test framework's fake timers, an injected clock or delay); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census. Write source text that holds such a loop with the file tool.",
           "match": "regex"
         },
         {
           "pattern": ":(){ :|:&",
           "concept": "host-dos-forkbomb",
           "citation": ".agent/reference/running-commands-writing-the-command.md",
-          "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (an injected clock or scheduler, injected delays); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census.",
+          "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (the test framework's fake timers, an injected clock or delay); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census.",
           "match": "substring"
         },
         {
           "pattern": "stress-ng",
           "concept": "host-dos-unbounded-load",
           "citation": ".agent/reference/running-commands-writing-the-command.md",
-          "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (an injected clock or scheduler, injected delays); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census.",
+          "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (the test framework's fake timers, an injected clock or delay); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census.",
           "match": "substring"
         },
         {

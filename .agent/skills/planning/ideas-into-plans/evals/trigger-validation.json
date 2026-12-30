@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Carry on with the header, please. Oh, and could the search page also remember the last thing somebody looked for?",
+    "should_trigger": true
+  },
+  {
+    "query": "Wouldn't it be lovely if teachers could print the whole unit on one page? Anyway, how is the fix going?",
+    "should_trigger": true
+  },
+  {
+    "query": "I had a thought in the shower: what if the tool told people which lessons need no equipment?",
+    "should_trigger": true
+  },
+  {
+    "query": "A colleague asks whether we could offer the glossary in Welsh. What do we do with that?",
+    "should_trigger": true
+  },
+  {
+    "query": "The owner sent four suggestions this morning. Go through them and say what becomes of each.",
+    "should_trigger": true
+  },
+  {
+    "query": "Work out which of our plans would have to change if we took up the idea of offline use.",
+    "should_trigger": true
+  },
+  {
+    "query": "This suggestion is a bad one, I think. Can I just close it?",
+    "should_trigger": true
+  },
+  {
+    "query": "Twelve jobs in one plan is a silly limit, it cuts our importer in half. What do we do about it?",
+    "should_trigger": false
+  },
+  {
+    "query": "What became of my suggestion about dark mode?",
+    "should_trigger": true
+  },
+  {
+    "query": "The owner would like to talk through whether we need the export page at all. What do we do with that?",
+    "should_trigger": true
+  },
+  {
+    "query": "While I was in there I noticed that we need a way to undo an import, and none of our plans mentions it. What now?",
+    "should_trigger": false
+  },
+  {
+    "query": "Write the work plan for the third job of the bookings delivery plan, so that somebody can start.",
+    "should_trigger": false
+  },
+  {
+    "query": "The export has been broken since yesterday's release. Get it working again.",
+    "should_trigger": false
+  },
+  {
+    "query": "There is a critical advisory on the parser we use. Deal with it.",
+    "should_trigger": false
+  },
+  {
+    "query": "Brainstorm ten names for the new command.",
+    "should_trigger": false
+  },
+  {
+    "query": "Could you also run the tests before you hand back?",
+    "should_trigger": false
+  },
+  {
+    "query": "Could you also fix the typo in the heading while you have that file open?",
+    "should_trigger": false
+  },
+  {
+    "query": "Is this feature of any use to a teacher, and how would we know?",
+    "should_trigger": false
+  },
+  {
+    "query": "The delivery plan is finished and its proof passes. Close it off.",
+    "should_trigger": false
+  },
+  {
+    "query": "I have two half-formed notions of what is going wrong with our reviews, and no question yet. Help me look at it.",
+    "should_trigger": false
+  }
+]

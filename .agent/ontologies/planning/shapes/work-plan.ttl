@@ -96,7 +96,7 @@ rule:work-plan-estimate-minutes a sh:PropertyShape ;
   sh:targetClass plan:WorkPlan ;
   sh:path plan:estimateMinutes ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 10 ;
   sh:severity sh:Violation ;
-  sh:message "`estimate_minutes` is one whole number from 1 to 10, without quotes. Work that takes longer is split along its concepts into at least two work plans." .
+  sh:message "`estimate_minutes` is one whole number from 1 to 10, without quotes. Work that takes longer is split along its concepts into at least two work plans, as `references/when-a-plan-meets-a-limit.md` of the skill `plan` says." .
 
 rule:work-plan-writes a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5b-75ad-9988-1d2247027e81" ;

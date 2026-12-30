@@ -14,6 +14,24 @@ Practice Core package.
 - **What a receiving repo does.** It brings its briefs and templates to the new limit, and gives its Coordinators a
   check that wakes them, since a hung agent is silent.
 
+## [open-curriculum-ecosystem] 2026-12-30 — a job that a later one builds on is reviewed first
+
+- **The change.** `roles.md` now says that any such job is reviewed before the later one starts, inside a delivery
+  plan or not, and that high-risk work keeps its specialist review.
+- **Why.** A shortening had loosened it, and nobody had agreed to that.
+- **What a receiving repo does.** It checks its own text for the same loss.
+
+## [open-curriculum-ecosystem] 2026-12-30 — no branch is on one computer only
+
+- **The change.** A Coordinator's aim is always no unpushed branch and no open pull request, and more than one
+  of either is a tripwire: it starts nothing, and clears first. This takes the place of the limit of two open
+  pull requests. A branch is pushed with a pull request that is meant to merge, or is deleted, with or without a
+  worktree, and nothing else is pushed. The Lead answers for every clone on its computer.
+- **Why.** The owner: "no branch on this computer is only on this computer, ones we keep are pushed and in a PR,
+  ones we do not keep are deleted." Branches without a worktree had gathered where no list of worktrees showed them.
+- **What a receiving repo does.** It lists every local branch in every clone, decides on each, and only then relies
+  on the limits. It takes out each text that keeps a branch, or a tag, for its history.
+
 ## [open-curriculum-ecosystem] 2026-12-30 — one goal for each Coordinator, and two goals at a time
 
 - **The change.** A Coordinator works on one goal of the signed set, in place of two related areas. At most two
@@ -120,6 +138,31 @@ Practice Core package.
 - **Why.** A message that starts a turn makes its reader go through their whole context again.
 - **What a receiving repo does.** It takes the texts of its role definitions and of its page on
   briefs into line.
+
+## [open-curriculum-ecosystem] 2026-12-28 — which tests go
+
+- **The change.** PDR-087 says which tests go: those that remove no risk, those of other systems, and
+  redundant ones, once the test that stays has been seen to catch the same fault. Before, a test went
+  only when no behaviour lost its only proof.
+- **Why.** The human engineer decided it on 2026-12-28. The human engineer agreed to
+  the rule for a test that guards people, or what cannot be got back, on 2026-12-30.
+- **What a receiving repo does.** It puts the questions into its own testing strategy, and has its
+  test reviewer use them.
+
+## [open-curriculum-ecosystem] 2026-12-28 — a test and its code are no longer called one act of design
+
+- **The change.** PDR-087: the definition drops "two halves of one act of design", and gives the
+  owner's words: "test driven development is a design methodology that forces proper encapsulation and
+  interface design". That a test and its product code land in one commit stands. PDR-038 names the
+  skill `reason` as the place of the Decision Lenses, and no longer gives a new rule file as an
+  example of a candidate surface. PDR-011 names a change to a skill, or a new check, where it named a
+  new rule.
+- **Why.** The owner called the earlier thought "an oversimplification" on 2026-12-26. They agreed on
+  2026-12-28 that the lenses move from the principles into a skill, to be opened when there is
+  something to decide.
+- **What a receiving repo does.** It looks for the earlier definition in its own testing texts. It may
+  keep the lenses where its agents find them, as long as a page that every agent reads at its start says to use
+  them first.
 
 ## [open-curriculum-ecosystem] 2026-12-27 — the entry files welcome, and `AGENT.md` is an index by moment
 

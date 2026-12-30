@@ -33,8 +33,9 @@ intent is legible only through enforcement and correction, agents build a
 psychological model of whoever corrects them, and file system design as personality.
 
 The cure direction is **generative intent at system level** — a compact set of
-generators from which the mechanisms are derivable (the Decision Lenses in
-[`principles.md`](../../../directives/principles.md) are the proof shape; the
+generators from which the mechanisms are derivable (the decision lenses of the
+skill [`reason`](../../../skills/cognition/reason/references/decision-lenses.md)
+are the proof shape; the
 ADR-200 (`200-intent-as-a-living-idea-graph.md`, a file OCE holds)
 idea-graph is the structural home) — **never more prose per mechanism**. The
 per-mechanism Why layer already exists and context budgets are owner-ratified; the

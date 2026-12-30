@@ -35,9 +35,12 @@ answers compose into a verdict: **keep**, **demote** (move to a lower level),
 | 2 | **Does it prove something about *product* code, not test code or stub data?** | If the test asserts properties of stub fixtures (e.g. `useStubTools: true` paths) through the product surface, it is testing the stub. The proof belongs in the stub's unit tests, never re-asserted through the server. See [`testing-strategy.md` §Test Assertion Placement](../../../directives/testing-strategy.md#test-assertion-placement). |
 | 3 | **Could it be tested at a lower level?** | If a pure function maps `(input → decision)`, the proof belongs at unit level on the function with an `it.each` table — not by booting the entire app to exercise one branch via supertest. |
 | 4 | **Is it using live infrastructure where a simple fake would enable the same proof?** | Booting the full Express app + OAuth + MCP server to prove one middleware decision is the live-infrastructure-for-fake-job anti-pattern. The proof costs a flake-surface; the fake costs nothing. |
-| 5 | **Do we need the test *at all*?** Is the same invariant already proved elsewhere (lower-level unit test, higher-level system-transport-invariant test, type system)? | Repeated proofs are forbidden by [`testing-strategy.md` §Rules](../../../directives/testing-strategy.md#rules) ("Each proof should happen ONCE"). Delete the duplicate. |
+| 5 | **Do we need the test *at all*?** Is the same invariant already proved elsewhere (lower-level unit test, higher-level system-transport-invariant test, type system)? | [`testing-strategy.md` §Which Tests Exist, and Which Go](../../../directives/testing-strategy.md#which-tests-exist-and-which-go) decides: judge twins together, and never remove a guard until the test that stays has been seen to turn red on the same fault. |
 
 ## Composite Verdicts
+
+[`testing-strategy.md` §Which Tests Exist, and Which Go](../../../directives/testing-strategy.md#which-tests-exist-and-which-go)
+decides every delete in this lens.
 
 | Answers | Verdict |
 | --- | --- |

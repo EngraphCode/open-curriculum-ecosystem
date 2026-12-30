@@ -4,7 +4,7 @@
  * `evidenceForMoveHeadlines` projects each member to its headline shape while
  * preserving the rest of the envelope — proven against the full `evidenceForMove`
  * result, never asserted in isolation. Types are proven by `type-check`, not here
- * (testing-strategy.md §"Do not test types").
+ * (testing-strategy.md §Which Tests Exist, and Which Go).
  */
 
 import { describe, expect, it } from 'vitest';
