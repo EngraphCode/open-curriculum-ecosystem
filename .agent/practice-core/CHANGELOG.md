@@ -122,6 +122,21 @@ Practice Core package.
 - **What a receiving repo does.** It takes the texts of its role definitions and of its page on
   briefs into line.
 
+## [open-curriculum-ecosystem] 2026-12-28 — a test and its code are no longer called one act of design
+
+- **The change.** PDR-087: the definition drops "two halves of one act of design", and gives the
+  owner's words: "test driven development is a design methodology that forces proper encapsulation and
+  interface design". That a test and its product code land in one commit stands. PDR-038 names the
+  skill `reason` as the place of the Decision Lenses, and no longer gives a new rule file as an
+  example of a candidate surface. PDR-011 names a change to a skill, or a new check, where it named a
+  new rule.
+- **Why.** The owner called the earlier thought "an oversimplification" on 2026-12-26. They agreed on
+  2026-12-28 that the lenses move from the principles into a skill, to be opened when there is
+  something to decide.
+- **What a receiving repo does.** It looks for the earlier definition in its own testing texts. It may
+  keep the lenses where its agents find them, as long as a page that every agent reads at its start says to use
+  them first.
+
 ## [open-curriculum-ecosystem] 2026-12-27 — the entry files welcome, and `AGENT.md` is an index by moment
 
 - **The change.** PDR-009 and PDR-124: an entry file may also carry a short welcome.

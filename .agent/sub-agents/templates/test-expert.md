@@ -43,9 +43,9 @@ Prefer reuse over duplication, and avoid speculative "just in case" recommendati
 ## The Foundational Definition
 
 > A test does not verify code. A test **describes a system state**, and product
-> code is the path that **guides the system into that state**. Test and product
-> code are two halves of one act of design. Writing them separately, in either
-> order, is a category error.
+> code is the path that **guides the system into that state**. A test and its
+> product code land in one commit. Writing them separately, in either order, is a
+> category error.
 
 When a finding is ambiguous, return to this definition.
 

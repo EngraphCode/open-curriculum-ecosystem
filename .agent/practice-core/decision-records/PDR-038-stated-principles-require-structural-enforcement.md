@@ -79,8 +79,8 @@ The discipline has three concrete moves:
 
 1. **Pair principle with surface at authoring time.** When stating a
    principle, name the enforcement surface in the same edit. If no
-   suitable surface exists, name the candidate (a new rule file, a
-   new validator script, a new ESLint rule, a schema constraint).
+   suitable surface exists, name the candidate (a new validator
+   script, a new ESLint rule, a schema constraint).
 2. **Close the gap structurally.** Authoring the rule file or
    validator is the work; the prose paragraph alone is not. The arc
    of work that names the principle either closes the gap or
@@ -111,8 +111,7 @@ The discipline has three concrete moves:
 - **Pending register entries get a stricter shape.** Bare "PDR
   candidate" entries are not self-contained — the candidate
   enforcement surface must be named (e.g. "trigger: clear answer from
-  the decision lenses; surface: a host-local rule file under the host's
-  canonical rules path").
+  the decision lenses; surface: a new validator script").
 
 ## Implementation Notes
 
@@ -226,7 +225,7 @@ reliability; the job needs judgment held to account — both, paired.
 The economy constraint is binding: intent expression must be
 **generative, not enumerative**. The cure for illegible intent is a
 compact system-level generator from which the mechanisms are
-derivable (the Decision Lenses in the host's principles directive
+derivable (the Decision Lenses in the host's skill `reason`
 are the proof shape; the host's intent-as-idea-graph architecture
 is the structural home), never a per-mechanism essay — the
 per-mechanism Why layer already
@@ -260,6 +259,9 @@ bridged via the practice-index Rules section.
 
 ## Amendment Log
 
+- **2026-12-28**: a new rule file is no longer an example of a candidate
+  surface, and the decision lenses are named in the skill `reason`, where
+  they now stand.
 - **2026-12-25**: a pending candidate waits for a clear answer from the
   decision lenses or for the owner's direction, never for a count alone,
   to agree with the `one-instance-is-an-observation` rule.

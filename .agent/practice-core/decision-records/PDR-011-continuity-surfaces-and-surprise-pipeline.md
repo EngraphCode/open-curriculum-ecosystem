@@ -467,7 +467,7 @@ session's own work and records safe.
   - Settled doctrine exists only in ephemeral artefacts.
   - Practice exchange needs processing.
   - Fitness pressure requires action.
-  - Repeated surprises suggest a new rule, pattern, ADR, or PDR.
+  - Repeated surprises suggest a change to a skill, or a new check, pattern, ADR, or PDR.
   - Documentation drift needs graduation.
 
 **The consolidation gate** inside session-handoff is the bridge:

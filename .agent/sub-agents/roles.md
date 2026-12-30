@@ -353,8 +353,8 @@ says.
 
 - **Upward.** Questions and decisions travel from a seat to its Coordinator to the owner, and
   through the Lead Coordinator where there is one (the owner, 2026-12-23). The Coordinator answers
-  what it can, runs what is ambiguous through the decision lenses (`principles.md` §Decision
-  Lenses), and sends up only what the lenses leave open or what is constitutively the owner's, with
+  what it can, runs what is ambiguous through the decision lenses (skill `reason`),
+  and sends up only what the lenses leave open or what is constitutively the owner's, with
   what was read, what it leaves open, and its advice. Asking the owner is always legitimate: the
   lenses refocus attention, they do not gate questions.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to

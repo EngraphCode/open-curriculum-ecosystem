@@ -40,6 +40,7 @@ clears it_, and, outside `agent-tools/`, _which sites instantiate it_.
   judgement Sonar's hotspot model defers to a human.
 
 [principles]: ../../.agent/directives/principles.md
+[lenses]: ../../.agent/skills/cognition/reason/references/decision-lenses.md
 [safety]: ./safety-and-security.md
 [check-stays-on]: ../../.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md
 
@@ -166,7 +167,7 @@ These govern _how_ a finding is dispositioned, beneath the per-class catalogue:
   first-hand at each site. (A 12×-dismissed `incomplete-sanitization` rule still
   flagged a real backslash-escaping bug; the fix was genuine.)
 - **A lens-resolvable cure is not an owner decision.** When the
-  [decision lenses][principles] (LTAE first) decisively resolve which change
+  [decision lenses][lenses] (LTAE first) decisively resolve which change
   cures a site, decide it — framing a lens-resolved call as an owner-fork is
   analysis-passback. Escalate only when all lenses genuinely fail or the
   scope is product/feature. (The exceptions, the tracked exclusion of

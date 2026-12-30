@@ -86,8 +86,8 @@ An entry belongs ONLY if all three hold:
 - **An operational what-next, or a decision met in the work** (*"should we
   re-establish the Director seat?"*) → [`repo-continuity.md`](repo-continuity.md)
   (Next Safe Steps) or the owning plan or thread record. A decision is made as
-  `principles.md` §Decision Lenses says and recorded there as made; what that
-  section reserves for the owner is asked at the moment it gates the work.
+  the decision lenses of the skill `reason` say and recorded there as made; what
+  that page reserves for the owner is asked at the moment it gates the work.
 - **A tooling gap** → the frictions register.
 
 The test: if you cannot name the *exact* rule / PDR / ADR / skill / role template /

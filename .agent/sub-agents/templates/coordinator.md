@@ -367,7 +367,8 @@ with code spans, paths or globs.
 **When you write to the owner** is in `.claude/agents/coordinator.md`. If your own agent file does not
 hold it, read it there now.
 
-Run every question through the decision lenses (`.agent/directives/principles.md` §Decision Lenses)
+Run every question through the decision lenses
+(`.agent/skills/cognition/reason/references/decision-lenses.md`, in the skill `reason`)
 first, and act on what they settle. The rest, and what only the owner can decide or do, commands
 included, goes on a question card (`AskUserQuestion`), as `putting-a-question.md` says. A push
 notification (`PushNotification`) goes out only when they must act or decide and may not be looking; it
