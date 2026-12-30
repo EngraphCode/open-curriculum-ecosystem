@@ -189,7 +189,13 @@ no goals, which is no fault. The plans command reads and checks the files with t
 **The set in force** is worked out, and no file says it: the human engineer signed it, no signed set replaces it, and it is
 not accepted as complete. `goal-sets-in-force` refuses two such sets, so it is the newest. Another program finds it by
 `queries/answers/goals-in-force.rq`, and the command prints its goals. A set that is replaced or complete keeps its file.
-`goal-agreement-stays` holds each set, the signature of the human engineer and each acceptance to what the main branch has.
+`goal-agreement-stays` holds each set, the signature of the human engineer and each acceptance to what the main branch has. The
+command finds the files of goals of that branch wherever they stood, by the folder `goals/` and the name by the day, but for
+folders that its lists leave out. So a move of the folder of plans hides no change.
+
+**Each part has one place.** `goal-part-held-once` refuses a goal, a statement, a carrier, a signature or an acceptance that
+two things hold, so one acceptance ends one goal or one set. `goal-accepted-after-signed` refuses a new acceptance that is
+dated before the human engineer signed the set. Each time gives its zone.
 
 ## Comparing two texts of a plan
 

@@ -1,113 +1,28 @@
 /**
- * What stood on main: the one place that reads it. Its plans are found by the rule by which those
- * of today are found, with the lists as they stood there, and go through the same loader.
+ * What stood on main, put together for one repository. Its plans are found with the lists as they stood
+ * there, and go through the same loader as those of today.
  *
  * @packageDocumentation
  */
 
-import { posix } from 'node:path';
-
-import type { Quad } from '@oaknational/graph-core/term';
 import type { FrontMatterOptions } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
-import { tellPlan } from './find-plans.js';
-import { isGoalFile } from './goals/goal-files.js';
-import { goalsThen } from './goals/goals-on-main.js';
-import { ANOTHER_COMMIT, commitOfMain, type Compared } from './main-commit.js';
+import { commitOfMain, type Compared } from './main-commit.js';
 import { pastOf, textsThen, type Past } from './main-files.js';
-import {
-  graphThen,
-  idsIn,
-  NOTHING,
-  noKnownType,
-  unreadable,
-  type PlansThen,
-} from './main-graph.js';
-import { inAnotherForm, mayHoldPlan, pagesThen, plansThere } from './main-pages.js';
+import { filesThen, type Today } from './main-found.js';
+import { graphThen, idsIn, NOTHING, unreadable } from './main-graph.js';
+import { inAnotherForm, mayHoldPlan, plansThere } from './main-pages.js';
 import type { OnMain } from './on-main.js';
-import { foldersNotRead, LIST_PATH, readPlanLists, type PlanLists } from './plan-lists.js';
+import { foldersNotRead, LIST_PATH } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import { onOneLine } from './print.js';
-import { isPlanFile, type Checkout } from './read-roots.js';
-
-/** A repository as it stands today, whose past is asked for. */
-interface Today {
-  readonly repository: string;
-  readonly checkout: Checkout;
-  readonly lists: PlanLists;
-  /** The text of every Markdown file as it is now, and of the page of every plan in Turtle, by its path from the top. */
-  readonly texts: ReadonlyMap<string, string>;
-}
 
 /** What a file on main is known for a plan by, and read with. */
 export interface Reading extends Omit<Compared, 'top'> {
   readonly words: PlanWords;
   readonly forms: FrontMatterOptions;
-}
-
-/** The lists of main, and those by which its plans are found, which are today's where main had none. */
-interface ListsThen extends Pick<OnMain, 'lists'> {
-  readonly used: PlanLists;
-}
-
-/**
- * The lists as they stood. Main has none until the change that brings them is merged. Until then no
- * plan there was read by this check, and the lists of that change say which ones are to be.
- */
-function listsThen(past: Past, { repository, lists }: Today): Result<ListsThen, CouldNotRunError> {
-  if (!past.files.has(LIST_PATH)) {
-    return ok({ used: lists, lists: undefined });
-  }
-  const read = textsThen(past, [LIST_PATH]);
-  if (!read.ok) {
-    return read;
-  }
-  const then = readPlanLists(`${repository}/${LIST_PATH}`, read.value.get(LIST_PATH) ?? '');
-  return then.ok
-    ? ok({ used: then.value, lists: then.value })
-    : err({
-        name: 'bad-lists-on-main',
-        message: `${then.error.message}. That is how it stood on main at ${past.commit}, so it cannot be told which plans main had. ${ANOTHER_COMMIT}`,
-      });
-}
-
-/** Every plan that main had, and every file that may be one under a type that is no longer known. */
-function plansThen(
-  past: Past,
-  today: Today,
-  notRead: readonly string[],
-  words: PlanWords,
-): Result<PlansThen, CouldNotRunError> {
-  const texts = new Map<string, string>();
-  const untold = new Map<string, string>();
-  const gains: Quad[] = [];
-  const isOut = (file: string): boolean => notRead.some((folder) => file.startsWith(folder));
-  const files = [...past.files.keys()].filter(
-    (file) => mayHoldPlan(file) && !isOut(file) && !isGoalFile(file, today.checkout.plansFolder),
-  );
-  const held = textsThen(past, files);
-  if (!held.ok) {
-    return held;
-  }
-  const isInFolder = (file: string): boolean =>
-    file.startsWith(today.checkout.plansFolder) && isPlanFile(posix.basename(file));
-  const pages = pagesThen(held.value, isInFolder, words);
-  if (!pages.ok) {
-    return unreadable(today, past, pages.error);
-  }
-  for (const [file, { text, gains: inFile }] of pages.value) {
-    const told = isInFolder(file) ? 'plan' : tellPlan(text, words);
-    if (told !== undefined) {
-      texts.set(file, text);
-      gains.push(...inFile);
-    }
-    if (told !== undefined && told !== 'plan') {
-      untold.set(file, noKnownType(told));
-    }
-  }
-  return ok({ texts, untold, gains });
 }
 
 /** Count the plans that main had in each folder that is left to another check today. */
@@ -162,16 +77,13 @@ async function readPast(
   past: Past,
   today: Today,
   { words, forms }: Pick<Reading, 'words' | 'forms'>,
-): Promise<Result<Omit<OnMain, 'isMainItself' | 'goals'>, CouldNotRunError>> {
-  const lists = listsThen(past, today);
-  if (!lists.ok) {
-    return lists;
+): Promise<Result<Omit<OnMain, 'isMainItself'>, CouldNotRunError>> {
+  const files = filesThen(past, today, words);
+  if (!files.ok) {
+    return files;
   }
-  const plans = plansThen(past, today, foldersNotRead(lists.value.used), words);
-  if (!plans.ok) {
-    return plans;
-  }
-  const before = new Set(plans.value.texts.keys());
+  const { lists, goals, plans } = files.value;
+  const before = new Set(plans.texts.keys());
   // Where git says that a file was moved, that stands.
   const moved = new Map([...inAnotherForm(before, new Set(today.texts.keys())), ...past.moved]);
   const hidden = refuseHidden(moved, today, before);
@@ -182,7 +94,7 @@ async function readPast(
   if (!left.ok) {
     return left;
   }
-  const graph = await graphThen(past, today, plans.value, forms);
+  const graph = await graphThen(past, today, plans, forms);
   if (!graph.ok) {
     return graph;
   }
@@ -194,10 +106,11 @@ async function readPast(
   return ok({
     repository: today.repository,
     commit: past.commit,
-    lists: lists.value.lists,
+    lists: lists.lists,
     leftToAnother: left.value,
     ids: new Map([...ids, ...moves]),
     graph: graph.value,
+    goals,
   });
 }
 
@@ -231,10 +144,6 @@ export async function readMain(
   if (!past.ok) {
     return past;
   }
-  const goals = goalsThen(past.value, today.repository, today.checkout.plansFolder);
-  if (!goals.ok) {
-    return goals;
-  }
   const held = await readPast(past.value, today, reading);
-  return held.ok ? ok({ ...held.value, isMainItself, goals: goals.value }) : held;
+  return held.ok ? ok({ ...held.value, isMainItself }) : held;
 }

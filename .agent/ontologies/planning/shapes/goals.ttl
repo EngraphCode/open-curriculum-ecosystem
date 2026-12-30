@@ -136,14 +136,14 @@ rule:goal-carrier-no-other a sh:NodeShape ;
 
 rule:goal-signature-whole a sh:NodeShape ;
   dcterms:identifier "01a2c6ce-de6f-7a08-8f9a-cd7f5e3bddc6" ;
-  rdfs:comment "Counts as whom, by whom and when the signature was given, and reads the first against its closed list." ;
+  rdfs:comment "Counts as whom, by whom and when the signature was given, reads the first against its closed list, and looks for the zone of the time." ;
   sh:targetClass plan:GoalSignature ;
   sh:node [ sh:property
     [ sh:path plan:signedAs ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:GoalSigner ] ,
     [ sh:path plan:signedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ,
-    [ sh:path plan:signedAt ; sh:minCount 1 ; sh:maxCount 1 ] ] ;
+    [ sh:path plan:signedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A signature has one `plan:signedAs`, which is `plan:humanEngineer` or `plan:leadCoordinator`, one name in `plan:signedBy`, and one `plan:signedAt`, its time with its zone." .
+  sh:message "A signature has one `plan:signedAs`, which is `plan:humanEngineer` or `plan:leadCoordinator`, one name in `plan:signedBy`, and one `plan:signedAt`, its time with its zone, such as `2027-01-05T10:00:00Z`." .
 
 rule:goal-signature-words a sh:NodeShape ;
   dcterms:identifier "01a2c6ce-de6f-7268-8b50-bad9bf6f7c28" ;
@@ -192,15 +192,15 @@ rule:goal-ended-by a sh:PropertyShape ;
 
 rule:goal-accepted-by a sh:NodeShape ;
   dcterms:identifier "01a2c6ce-de6f-779c-8f2b-0e07f899db3b" ;
-  rdfs:comment "Reads whether the acceptance is the human engineer's, and counts its name, its time and its words." ;
+  rdfs:comment "Reads whether the acceptance is the human engineer's, counts its name, its time and its words, and looks for the zone of the time." ;
   sh:targetClass plan:GoalAcceptance ;
   sh:node [ sh:property
     [ sh:path plan:signedAs ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue plan:humanEngineer ] ,
     [ sh:path plan:signedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ,
-    [ sh:path plan:signedAt ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:signedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ] ,
     [ sh:path plan:signedWords ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ] ;
   sh:severity sh:Violation ;
-  sh:message "Only the human engineer accepts that a goal or a set is complete. The acceptance has `plan:signedAs plan:humanEngineer`, their name in `plan:signedBy`, the time in `plan:signedAt` and their own words in `plan:signedWords`, each once. Without all of these, take the acceptance out: the goal has not ended." .
+  sh:message "Only the human engineer accepts that a goal or a set is complete. The acceptance has `plan:signedAs plan:humanEngineer`, their name in `plan:signedBy`, the time with its zone in `plan:signedAt` and their own words in `plan:signedWords`, each once. Without all of these, take the acceptance out: the goal has not ended." .
 
 rule:goal-acceptance-no-other a sh:NodeShape ;
   dcterms:identifier "01a2c6ce-de6f-72da-84a6-23a32fa1e7df" ;

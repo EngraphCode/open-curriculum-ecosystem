@@ -41,3 +41,13 @@ rule:goal-agreement-stays a plan:Rule ;
   dcterms:identifier "01a2c6f9-2fc3-7152-88f0-8760b9024f9f" ;
   rdfs:comment "Compares the signature of the human engineer under each set that the main branch has, and each acceptance there, with what the same set and the same goal have now." ;
   sh:severity sh:Violation .
+
+rule:goal-part-held-once a plan:Rule ;
+  dcterms:identifier "01a2c72a-bdef-7bcd-8a41-05a4bc89de85" ;
+  rdfs:comment "Counts what holds each goal, statement, carrier, signature and acceptance, in every file of goals." ;
+  sh:severity sh:Violation .
+
+rule:goal-accepted-after-signed a plan:Rule ;
+  dcterms:identifier "01a2c72a-bdef-7883-86c6-d6aa74295100" ;
+  rdfs:comment "Compares the time of each acceptance that the main branch does not have with that of the human engineer's signature under the set." ;
+  sh:severity sh:Violation .

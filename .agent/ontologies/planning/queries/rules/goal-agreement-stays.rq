@@ -7,7 +7,7 @@ WHERE {
   {
     GRAPH plan:onMain { ?subject a plan:GoalSet }
     FILTER NOT EXISTS { ?subject a plan:GoalSet }
-    BIND("The main branch has this set of goals, and here it is gone. A set that the human engineer signed stays, also once another replaces it or it is accepted as complete. Put its file back." AS ?message)
+    BIND("The main branch has this set of goals, and here it is gone. A set that the human engineer signed stays, also once another replaces it or it is accepted as complete. Put its file back, in the folder `goals/` of the plans that this run reads." AS ?message)
   } UNION {
     GRAPH plan:onMain {
       ?subject plan:hasGoalSignature ?was .

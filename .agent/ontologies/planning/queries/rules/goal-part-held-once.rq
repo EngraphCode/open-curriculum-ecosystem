@@ -1,0 +1,18 @@
+# Finds each part of a set of goals that two things hold, or that one thing holds in two fields. A signature that covers a goal does not hold it.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT ?subject (COUNT(*) AS ?places)
+    WHERE {
+      VALUES ?field { plan:hasGoal plan:hasGoalStatement plan:metWhen plan:carriedBy plan:hasGoalSignature plan:hasGoalAcceptance }
+      ?holder ?field ?subject .
+    }
+    GROUP BY ?subject
+  }
+  FILTER(?places > 1)
+  BIND(sh:Violation AS ?severity)
+  BIND("Two things hold this part of a set of goals, or one holds it in two fields, and each part has one place alone. Leave it where it was first. An acceptance ends only what the human engineer accepted by it: for anything else that is complete, write one of its own, with their words for that. A goal that goes on in a new set is written there anew, as is each statement, carrier and signature, with an address of its own." AS ?message)
+}
