@@ -8,7 +8,7 @@ push. When a foreign index lock appears in the coordination worktree, read
    in a worktree, when a session has records and no branch of work to put them on
    ([`cutting-the-branch.md`](cutting-the-branch.md)). Until then, records go on the
    branch of the work they belong to.
-   `merge-bot retire` proves every name of the branch merged before it deletes any,
+   `merge-bot retire` proves for every name of the branch that its commits are kept, before it deletes any,
    and refuses a branch that a worktree has checked out. So read the branch's name in
    the coordination worktree (`git branch --show-current`), read the default branch's
    name as step 4 says
@@ -24,15 +24,14 @@ push. When a foreign index lock appears in the coordination worktree, read
    the remote branch as the bot, reads it back absent, and then deletes the local one
    ([leaving a worktree](../../set-up-worktree-lane/references/leaving-a-worktree.md)).
    Where the remote branch is already gone, it deletes the local names alone.
-   On a refusal (exit 3) nothing is deleted: read its reason. Where a tip is not
-   merged, `git switch <folded branch>` takes the worktree back; otherwise mend the
+   On a refusal (exit 3) nothing is deleted: read its reason. Where a tip has
+   no proof, `git switch <folded branch>` takes the worktree back; otherwise mend the
    cause and run it again. A failure (exit 1) can come after a delete: read what it reports of
    each name, mend the cause and run it again.
-   A tip that reads unmerged holds commits made after the merge, or the fold was
-   merged by a squash: surface it, and never delete it on that reading. A
-   squash-merged fold is retired as [leaving a worktree](../../set-up-worktree-lane/references/leaving-a-worktree.md) says, with the worktree left
-   detached, on a recorded comparison of its content with the default branch, since
-   `merge-bot retire` refuses it.
+   A tip with no proof holds commits made after the merge or, where the fold was
+   merged by a squash, is not exactly the head of its pull request: surface it, and
+   never delete it on that reading. A squash-merged fold whose tips are exactly that
+   head is accepted as any other.
    Commits made after the merge go by a lane pull request, from a branch
    cut at that tip, and the folded branch is deleted once that has merged and
    `merge-bot retire` accepts it (four record commits reached a folded branch after the owner merged its
