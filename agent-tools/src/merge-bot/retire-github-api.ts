@@ -35,11 +35,19 @@ const DELETE_MUTATION = `mutation($id: ID!, $ref: GitRefname!, $before: GitObjec
 
 const targetSchema = z.object({ oid: z.string().regex(/^[0-9a-f]{40}$/) });
 
+/** A repository's default branch with its tip, as GraphQL reads it; undefined when the repository names none. */
+export const defaultBranchRefSchema = z
+  .object({ name: z.string().min(1), target: targetSchema })
+  .nullable()
+  .transform((ref): DefaultBranchReading | undefined =>
+    ref === null ? undefined : { name: ref.name, sha: ref.target.oid },
+  );
+
 const remoteRefSchema = z.object({
   data: z.object({
     repository: z.object({
       id: z.string().min(1),
-      defaultBranchRef: z.object({ name: z.string().min(1), target: targetSchema }).nullable(),
+      defaultBranchRef: defaultBranchRefSchema,
       ref: z.object({ target: targetSchema }).nullable(),
     }),
   }),
@@ -76,10 +84,7 @@ export async function readRemoteRefByApi(
   const { id, defaultBranchRef, ref } = parsed.data.data.repository;
   return ok({
     repositoryId: id,
-    defaultBranch:
-      defaultBranchRef === null
-        ? undefined
-        : { name: defaultBranchRef.name, sha: defaultBranchRef.target.oid },
+    defaultBranch: defaultBranchRef,
     ref: ref === null ? { kind: 'absent' } : { kind: 'present', sha: ref.target.oid },
   });
 }

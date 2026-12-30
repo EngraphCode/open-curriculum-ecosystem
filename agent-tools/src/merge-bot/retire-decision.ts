@@ -186,6 +186,7 @@ export function decideRetirement(
   return { kind: 'plan', plan: { ...proven, abandonedBy } };
 }
 
+/** The deletes a plan names, in the order they run. */
 const plannedDeletes = (plan: RetirePlan): readonly PlannedDelete[] =>
   [plan.remote, plan.tracking, plan.local].filter((target) => target !== undefined);
 

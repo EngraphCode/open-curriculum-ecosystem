@@ -8,6 +8,7 @@ import {
   type RetireReadings,
 } from './retire-decision.js';
 import type { HeadPullRequest, PullRequestReadings } from './retire-proof.js';
+import { noPullRequests } from './test-helpers/retire-pull-requests-double.js';
 
 /**
  * The retire decision where pull requests decide: which one proves a tip,
@@ -49,7 +50,7 @@ const pull = (number: number, fields: Partial<HeadPullRequest> = {}): HeadPullRe
 const pulls = (
   heads: readonly HeadPullRequest[],
   fields: Partial<PullRequestReadings> = {},
-): PullRequestReadings => ({ defaultBranch: 'main', heads, openInto: [], ...fields });
+): PullRequestReadings => ({ ...noPullRequests(BASE), heads, ...fields });
 
 const reasonOf = (decision: RetireDecision): string =>
   decision.kind === 'refused' ? decision.reason : `(not refused: ${decision.kind})`;
@@ -142,9 +143,24 @@ const FORBIDDING = [
   },
   { what: 'open into the branch', now: pulls([pull(7)], { openInto: [12] }), says: '#12' },
   {
+    what: 'open in the parent repository from the branch',
+    now: pulls([pull(7)], { parentHeads: [{ number: 12, headRepository: 'same' }] }),
+    says: '#12 of the parent',
+  },
+  {
+    what: 'open in the parent repository from one GitHub does not name',
+    now: pulls([pull(7)], { parentHeads: [{ number: 12, headRepository: 'unknown' }] }),
+    says: '#12 of the parent',
+  },
+  {
     what: 'under another default',
-    now: pulls([pull(7)], { defaultBranch: 'trunk' }),
+    now: pulls([pull(7)], { defaultBranch: { ...BASE, name: 'trunk' } }),
     says: 'trunk',
+  },
+  {
+    what: 'under a default that moved',
+    now: pulls([pull(7)], { defaultBranch: { ...BASE, sha: OTHER } }),
+    says: OTHER,
   },
   { what: 'under no default', now: pulls([pull(7)], { defaultBranch: undefined }), says: 'main' },
 ] as const;
@@ -163,7 +179,10 @@ describe('a pull request that forbids a delete', () => {
   it('leaves alone a branch whose name an open pull request of a fork uses', () => {
     const fork = pull(12, { state: 'OPEN', headRepository: 'other' });
 
-    expect(decideRetirement(readings({ remote: on(TIP) }), pulls([fork])).kind).toBe('plan');
+    const parentHeads = [{ number: 13, headRepository: 'other' }] as const;
+    const now = pulls([fork], { parentHeads });
+
+    expect(decideRetirement(readings({ remote: on(TIP) }), now).kind).toBe('plan');
   });
 });
 

@@ -3,7 +3,6 @@ import type { Result } from '@oaknational/result';
 import type { GithubApiFetch } from './mint-installation-token.js';
 import type { BotRepository } from './resolve-identity.js';
 import {
-  baseMismatch,
   classifyRemoteReadback,
   classifyRemoteReread,
   type RemoteDeleteOutcome,
@@ -17,7 +16,7 @@ import {
 import type { RetireGitPort } from './retire-git-port.js';
 import { readRemoteRefByApi, requestRefDelete } from './retire-github-api.js';
 import type { DefaultBranchReading } from './retire-parse.js';
-import type { PullRequestReadings } from './retire-proof.js';
+import { baseMismatch, type PullRequestReadings } from './retire-proof.js';
 import { proofReports, type NameReport, type RetireOutcome } from './retire-report.js';
 
 /**
@@ -72,20 +71,25 @@ function stopWith(context: Context, kind: 'failed' | 'refused', reason: string):
 
 /**
  * Read the pull requests again, last before the first delete, and stop on any
- * change: one opened or reopened, or one a tip rests on that reads otherwise.
+ * change: one opened or reopened, one a tip rests on that reads otherwise, the
+ * default branch, or a repository other than the one the delete goes to.
  * GitHub offers no compare-and-swap for this, so a pull request opened between
  * this read and the delete is a race that stays.
  */
 async function pullRequestStop(
   context: Context,
   seams: ExecuteSeams,
+  deletesIn?: string,
 ): Promise<RemoteStep | undefined> {
   const rested = pullRequestsRestedOn(context.plan);
   const pulls = await seams.readPullRequests((number) => rested.has(number));
   if (!pulls.ok) {
     return stopWith(context, 'failed', `${pulls.error.message}; nothing was deleted`);
   }
-  const change = pullRequestChange(context.plan, context.base, pulls.value);
+  const change =
+    deletesIn === undefined || pulls.value.repositoryId === deletesIn
+      ? pullRequestChange(context.plan, context.base, pulls.value)
+      : 'the pull requests were read in another repository than the one the delete goes to; re-run';
   return change === undefined
     ? undefined
     : stopWith(context, 'refused', `${change}; nothing was deleted`);
@@ -119,13 +123,14 @@ async function mintAndReread(
     const reason = `the remote branch moved after its proof (it was at ${target.expectedSha}); nothing was deleted`;
     return stopWith(context, 'refused', reason);
   }
-  const stopped = await pullRequestStop(context, seams);
+  const { repositoryId } = state.value;
+  const stopped = await pullRequestStop(context, seams, repositoryId);
   if (stopped !== undefined) {
     return stopped;
   }
   return reread === 'absent'
     ? { kind: 'done', report: ABSENT }
-    : { kind: 'ready', token: token.value, repositoryId: state.value.repositoryId };
+    : { kind: 'ready', token: token.value, repositoryId };
 }
 
 /** Delete the remote branch by compare-and-swap, if planned, and read it back through GitHub. */

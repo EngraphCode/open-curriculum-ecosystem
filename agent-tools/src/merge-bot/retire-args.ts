@@ -41,10 +41,13 @@ export const RETIRE_USAGE = `merge-bot retire --branch <name> [--abandoned-by <w
   Every proof runs before any delete; the remote goes first, as the BOT,
   through GraphQL updateRefs with the proven sha as its beforeOid, so a push
   landing after the proof is kept. The local names go only once the remote
-  reads back absent. Just before the first delete the open pull requests and
-  each refs/pull/N/head a tip rests on are read again and, for a remote
-  delete, the branch tip and the default branch's name and tip: a change
-  refuses.
+  reads back absent. Just before the first delete the open pull requests,
+  each refs/pull/N/head a tip rests on, the default branch's name and tip
+  and, for a remote delete, the branch tip are read again: a change refuses.
+
+  Open pull requests are looked for in two repositories: the bot's own and,
+  where that is a fork, its parent. One from this branch into any other
+  repository is not seen: whoever runs the command looks for it.
 
   No ref this command may delete is written while reading: a remote branch's
   objects arrive by an objects-only fetch. The reads refresh the default
@@ -54,10 +57,12 @@ export const RETIRE_USAGE = `merge-bot retire --branch <name> [--abandoned-by <w
 
   Refuses (exit 3, nothing deleted): main, master, HEAD and the default
   branch in any case; a tip with neither proof; an open pull request from this
-  branch or into it, whatever proves the tips; a proof that needs
-  --abandoned-by without it; a branch checked out, or mid-rebase or bisect, in
-  any worktree; a local or tracking ref that is symbolic; a name another ref
-  matches when case is ignored; an origin that is not the bot identity's
+  branch or into it, or from it into the parent, whatever proves the tips; an
+  open one from a branch of this name whose head repository GitHub does not
+  name; a default branch that GitHub reads with another name or tip than
+  origin gave; a proof that needs --abandoned-by without it; a branch checked
+  out, or mid-rebase or bisect, in any worktree; a local or tracking ref that
+  is symbolic; a name another ref matches when case is ignored; an origin that is not the bot identity's
   repository; anything read again before the delete that changed. Names are
   limited to ASCII letters, digits and . _ / -.
 

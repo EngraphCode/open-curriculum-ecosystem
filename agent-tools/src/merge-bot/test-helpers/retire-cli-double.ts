@@ -99,7 +99,7 @@ export const UNREADABLE: GitWorld = {
 };
 
 /** The port over a constant world. A ref the world holds no swap for answers a failure naming it. */
-function portOver(world: GitWorld): RetireGitPort {
+export function portOver(world: GitWorld): RetireGitPort {
   return {
     originUrls: () => Promise.resolve(world.originUrls),
     readings: () => Promise.resolve(world.readings),

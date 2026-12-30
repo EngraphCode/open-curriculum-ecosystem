@@ -1,12 +1,13 @@
 import { assert, describe, expect, it } from 'vitest';
 
 import {
-  baseMismatch,
   classifyCasOutcome,
   classifyRemoteReadback,
   classifyRemoteReread,
 } from './retire-classify.js';
 import { decideRetirement, type PlannedDelete } from './retire-decision.js';
+import { baseMismatch } from './retire-proof.js';
+import { noPullRequests } from './test-helpers/retire-pull-requests-double.js';
 
 /** What a ref or a default branch read again means, against the plan the decision made. */
 
@@ -25,7 +26,7 @@ function remoteOnly(): PlannedDelete {
       caseCollisions: [],
       symbolic: [],
     },
-    { defaultBranch: 'main', heads: [], openInto: [] },
+    noPullRequests(BASE),
   );
   assert(
     planned.kind === 'plan' && planned.plan.remote !== undefined,
@@ -74,6 +75,7 @@ describe('baseMismatch', () => {
     { read: { name: 'trunk', sha: BASE.sha }, seen: `trunk@${BASE.sha}` },
     { read: { name: 'main', sha: 'e'.repeat(40) }, seen: `main@${'e'.repeat(40)}` },
     { read: undefined, seen: 'no default branch' },
+    { read: { name: 'tr\u202Eunk', sha: BASE.sha }, seen: `trunk@${BASE.sha}` },
   ])(
     'names what the identity repository read, $seen, against the proven default',
     ({ read, seen }) => {

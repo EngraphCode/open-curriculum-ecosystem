@@ -3,6 +3,7 @@ import { createSign } from 'node:crypto';
 import { z } from 'zod';
 
 import { parseWithSchema } from '../core/schema-parse.js';
+import { printable } from '../pr-watch/printable.js';
 import { err, ok, type Result } from '@oaknational/result';
 import { readTokenAnswer, type TokenAnswer } from './mint-token-answer.js';
 import type { TokenPermissions } from './token-scopes.js';
@@ -134,10 +135,10 @@ export async function githubErrorDetail(response: {
   return body.ok ? githubErrorDetailOf(body.value) : '';
 }
 
-/** {@link githubErrorDetail} for a body already read. */
+/** {@link githubErrorDetail} for a body already read, with nothing in it that a terminal would obey. */
 export function githubErrorDetailOf(body: unknown): string {
   const parsed = GITHUB_ERROR_BODY_SCHEMA.safeParse(body);
-  return parsed.success ? ` — ${parsed.data.message}` : '';
+  return parsed.success ? ` — ${printable(parsed.data.message)}` : '';
 }
 
 /** The headers every bot call to GitHub's API sends: the media type, the bearer, a user agent, the pinned API version. */

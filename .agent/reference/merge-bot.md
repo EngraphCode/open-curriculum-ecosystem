@@ -801,9 +801,15 @@ it. A merge into the default branch, and a purely local delete, need none.
 - The pull requests are read under a token of their own that can only read
   (`branch-retire-read`), whenever a delete is due, a purely local one too.
   Just before the first delete the open pull requests are read again, with
-  each `refs/pull/N/head` that a tip rests on, and a change refuses. GitHub
-  has no compare-and-swap for a pull request, so one opened between that
-  read and the delete is a race that stays.
+  each `refs/pull/N/head` that a tip rests on and the default branch's name
+  and tip, and a change refuses. GitHub has no compare-and-swap for a pull
+  request, so one opened between that read and the delete is a race that
+  stays.
+- Open pull requests are looked for in two repositories: the bot's own and,
+  where that is a fork, its parent. One from this branch into any other
+  repository is not seen, so whoever runs the command looks for it. The
+  token read a public parent on 2026-12-30; a parent it cannot read fails
+  the run.
 - An answer about the pull requests that is missing, partial, of an unknown
   shape, carries errors or is too long to read whole is never "none": it
   fails the run (exit 1) before any delete.
@@ -829,9 +835,10 @@ it. A merge into the default branch, and a purely local delete, need none.
 - It refuses (exit 3, nothing deleted):
   - a default branch;
   - a tip with neither proof;
-  - an open pull request from this branch, or into it, whatever proves the
-    tips. One of a fork that only uses the same name does not count; one
-    whose head repository GitHub does not name does;
+  - an open pull request from this branch, into it, or from it into the
+    parent repository, whatever proves the tips. One of a fork that only uses
+    the same name does not count; one whose head repository GitHub does not
+    name does;
   - a remote branch that needs `--abandoned-by`, without it;
   - a branch in use in any worktree (checked out, or named by a rebase or
     bisect), read at the proof and read again just before the local
@@ -841,8 +848,12 @@ it. A merge into the default branch, and a purely local delete, need none.
   - a local or tracking ref that is symbolic;
   - a name another ref matches when case is ignored;
   - an `origin` that is not the bot identity's repository;
-  - a remote, or a default branch, that GitHub reads at the mint as moved
-    after its proof.
+  - a default branch that GitHub reads with another name or tip than `origin`
+    gave, at the proof or just before the first delete, a purely local one too;
+  - a remote branch that GitHub reads at the mint as moved after its proof;
+  - a pull request that a tip rests on and that reads otherwise just before
+    the first delete, or pull requests read in another repository than the
+    one the delete goes to.
 - A failure (exit 1) after a delete may have happened reports every name:
   deleted, absent, kept (it moved, or was re-created, at the sha it holds),
   failed (the delete did not take), unknown, or not reached. A delete GitHub

@@ -1,9 +1,8 @@
-import { printable } from '../pr-watch/printable.js';
 import type { PlannedDelete } from './retire-decision.js';
-import type { DefaultBranchReading, RemoteRefReading } from './retire-parse.js';
+import type { RemoteRefReading } from './retire-parse.js';
 
 /**
- * What `merge-bot retire` makes of a ref or a default branch read again,
+ * What `merge-bot retire` makes of a ref read again,
  * before or after a delete, against what the decision planned. Pure.
  */
 
@@ -49,26 +48,6 @@ export function classifyRemoteReadback(
     return { kind: 'unchanged' };
   }
   return { kind: accepted ? 'replaced' : 'moved', sha: readback.sha };
-}
-
-/**
- * Whether the identity's repository, read through GitHub at the mint, has
- * the default branch the proofs were made on, by name and by tip. `origin`'s
- * traffic can be rewritten (`insteadOf`), so the repository git read may not
- * be the one the bot deletes in; equal shas make the proofs hold in both,
- * because ancestry is a fact about commits, not about repositories. That
- * holds because the proofs read the commits as they are: replacement refs
- * and grafts, which can give a commit other parents, are off for every read.
- */
-export function baseMismatch(
-  proven: DefaultBranchReading,
-  read: DefaultBranchReading | undefined,
-): string | undefined {
-  if (read?.name === proven.name && read.sha === proven.sha) {
-    return undefined;
-  }
-  const seen = read === undefined ? 'no default branch' : `${printable(read.name)}@${read.sha}`;
-  return `the bot's repository reads ${seen} as its default, not ${proven.name}@${proven.sha} as proven: origin's traffic reaches another repository, or the default moved; re-run`;
 }
 
 /** What a local compare-and-swap delete left behind. */

@@ -29,10 +29,10 @@ import { exitCodeFor, writeRetireOutcome, type RetireOutcome } from './retire-re
  * can still be rewritten (`insteadOf`), so the proofs are bound to that
  * repository again at the mint, by sha: the branch tip and the default
  * branch's name and tip must read there, through GitHub, exactly as proven.
- * When no remote delete is due no token that can write is minted, and the
- * local names are deleted on the proofs of the repository git's traffic
- * reached. The pull requests are always read in the bot's repository, under
- * a read-only token of their own.
+ * When no remote delete is due no token that can write is minted. The pull
+ * requests are always read through the bot's repository, under a read-only
+ * token of their own, and the default branch's name and tip with them, so a
+ * purely local delete is bound to that repository too.
  */
 
 /** Branch names refused before anything is read, compared case-insensitively: the default names, and HEAD. */

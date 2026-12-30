@@ -72,23 +72,31 @@ function answerRead(rig: RetireRig, ref: string): unknown {
   };
 }
 
-/** One whole page: the pull requests from the branch, or the open ones into it. */
+/** One whole page: the pull requests from the branch, or the open ones into it. The repository is no fork. */
 function answerPullRequests(
   rig: RetireRig,
   { query, variables }: z.infer<typeof graphqlDocument>,
   all: readonly DoublePullRequest[],
 ): unknown {
   const { branch } = variables;
+  const head = git(rig, rig.origin, 'symbolic-ref', 'HEAD');
+  const repository = {
+    id: 'R_1',
+    defaultBranchRef: {
+      name: head.replace('refs/heads/', ''),
+      target: { oid: refAt(rig, rig.origin, head) },
+    },
+  };
+  if (query.includes('parent {')) {
+    return { data: { repository: { ...repository, isFork: false, parent: null } } };
+  }
   const nodes = query.includes('headRefName: $branch')
     ? all.filter((pull) => pull.head === branch)
     : all.filter((pull) => pull.base === branch && pull.state === 'OPEN');
   return {
     data: {
       repository: {
-        id: 'R_1',
-        defaultBranchRef: {
-          name: git(rig, rig.origin, 'symbolic-ref', 'HEAD').replace('refs/heads/', ''),
-        },
+        ...repository,
         pullRequests: {
           totalCount: nodes.length,
           pageInfo: { hasNextPage: false, endCursor: null },

@@ -1,162 +1,25 @@
 import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
-import { isUrlSafeBranchName } from './branch-arg.js';
-import { graphqlJson } from './github-graphql.js';
 import { restJson } from './github-rest.js';
-import type { GithubApiFetch } from './mint-installation-token.js';
-import type { BotRepository } from './resolve-identity.js';
 import type { HeadPullRequest, PullRequestReadings } from './retire-proof.js';
+import {
+  FROM_BRANCH,
+  INTO_BRANCH,
+  INTO_PARENT,
+  readList,
+  type PullRequestNode,
+  type PullRequestSource,
+  type WholeList,
+} from './retire-pull-request-lists.js';
 
 /**
  * The retire command's reads of a branch's pull requests, in the bot
- * identity's own repository. The lists are GraphQL, so the branch name
- * travels in a JSON body. `refs/pull/N/head` is read over REST: on
- * 2026-12-30 GraphQL's `ref(qualifiedName:)` answered null for such a ref
- * while REST's `git/ref/pull/N/head` answered it.
- *
- * No answer is ever read as "none" unless GitHub gave it whole: errors, an
- * unknown shape, a node that is not what was asked for, a page that does not
- * lead on, more pages than {@link MAX_PAGES}, or a count that does not match
- * what was read is a failure, which stops the run.
+ * identity's own repository and in the parent it is a fork of. The lists are
+ * `retire-pull-request-lists.ts`, each whole or a failure. `refs/pull/N/head`
+ * is read over REST: on 2026-12-30 GraphQL's `ref(qualifiedName:)` answered
+ * null for such a ref while REST's `git/ref/pull/N/head` answered it.
  */
-
-/** Pages of a hundred read for one list before the command gives up. */
-const MAX_PAGES = 10;
-
-const listQuery = (filter: string): string =>
-  `query($owner: String!, $name: String!, $branch: String!, $after: String) {
-  repository(owner: $owner, name: $name) {
-    id
-    defaultBranchRef { name }
-    pullRequests(${filter}, first: 100, after: $after) {
-      totalCount
-      pageInfo { hasNextPage endCursor }
-      nodes { number state headRefName baseRefName headRepository { id } }
-    }
-  }
-}`;
-
-const nodeSchema = z.object({
-  number: z.int().positive(),
-  state: z.enum(['OPEN', 'CLOSED', 'MERGED']),
-  headRefName: z.string().min(1),
-  // Printed in a report, so held to the names this command prints.
-  baseRefName: z.string().refine(isUrlSafeBranchName, 'a base branch name this command handles'),
-  headRepository: z.object({ id: z.string().min(1) }).nullable(),
-});
-
-type PullRequestNode = z.output<typeof nodeSchema>;
-
-const pageSchema = z.object({
-  // An `errors` of any shape beside the data makes the answer partial.
-  errors: z.undefined().optional(),
-  data: z.object({
-    repository: z.object({
-      id: z.string().min(1),
-      defaultBranchRef: z.object({ name: z.string().min(1) }).nullable(),
-      pullRequests: z.object({
-        totalCount: z.int().nonnegative(),
-        pageInfo: z.object({ hasNextPage: z.boolean(), endCursor: z.string().nullable() }),
-        nodes: z.array(nodeSchema),
-      }),
-    }),
-  }),
-});
-
-/** One of the two lists, and the test every node GitHub returns for it must meet. */
-interface ListKind {
-  readonly label: string;
-  readonly query: string;
-  readonly asked: (node: PullRequestNode, branch: string) => boolean;
-}
-
-const FROM_BRANCH: ListKind = {
-  label: 'the read of the pull requests from the branch',
-  query: listQuery('headRefName: $branch, states: [OPEN, CLOSED, MERGED]'),
-  asked: (node, branch) => node.headRefName === branch,
-};
-
-const INTO_BRANCH: ListKind = {
-  label: 'the read of the open pull requests into the branch',
-  query: listQuery('baseRefName: $branch, states: [OPEN]'),
-  asked: (node, branch) => node.baseRefName === branch && node.state === 'OPEN',
-};
-
-/** GitHub, the token for it, and the branch whose pull requests are read. */
-export interface PullRequestSource {
-  readonly fetchImpl: GithubApiFetch;
-  readonly token: string;
-  readonly repo: BotRepository;
-  readonly branch: string;
-}
-
-interface WholeList {
-  readonly repositoryId: string;
-  readonly defaultBranch: string | undefined;
-  readonly nodes: readonly PullRequestNode[];
-}
-
-/** The list once its last page is in, or why what was read is not the whole of it. */
-function wholeList(
-  kind: ListKind,
-  branch: string,
-  repository: z.output<typeof pageSchema>['data']['repository'],
-  nodes: ReadonlyMap<number, PullRequestNode>,
-): Result<WholeList, Error> {
-  const read = [...nodes.values()];
-  if (!read.every((node) => kind.asked(node, branch))) {
-    return err(new Error(`${kind.label} answered a pull request that was not asked for`));
-  }
-  const { totalCount } = repository.pullRequests;
-  return read.length === totalCount
-    ? ok({
-        repositoryId: repository.id,
-        defaultBranch: repository.defaultBranchRef?.name,
-        nodes: read,
-      })
-    : err(
-        new Error(
-          `${kind.label} gave ${String(read.length)} of the ${String(totalCount)} that GitHub counts`,
-        ),
-      );
-}
-
-/** Read every page of one list. */
-async function readList(
-  source: PullRequestSource,
-  kind: ListKind,
-): Promise<Result<WholeList, Error>> {
-  const { fetchImpl, token, repo, branch } = source;
-  const nodes = new Map<number, PullRequestNode>();
-  let after: string | undefined;
-  for (let page = 0; page < MAX_PAGES; page += 1) {
-    const variables = { owner: repo.owner, name: repo.repoName, branch };
-    const answer = await graphqlJson(
-      fetchImpl,
-      token,
-      kind.label,
-      { query: kind.query, variables: after === undefined ? variables : { ...variables, after } },
-      pageSchema,
-    );
-    if (!answer.ok) {
-      return answer;
-    }
-    const { repository } = answer.value.data;
-    for (const node of repository.pullRequests.nodes) {
-      nodes.set(node.number, node);
-    }
-    const { hasNextPage, endCursor } = repository.pullRequests.pageInfo;
-    if (!hasNextPage) {
-      return wholeList(kind, branch, repository, nodes);
-    }
-    if (endCursor === null) {
-      return err(new Error(`${kind.label} has a further page and no cursor for it`));
-    }
-    after = endCursor;
-  }
-  return err(new Error(`${kind.label} has more than ${String(MAX_PAGES)} pages`));
-}
 
 /** Read `refs/pull/N/head` itself. A finished pull request always has one, so its absence is a failure too. */
 async function readKeptHead(
@@ -182,6 +45,7 @@ async function readKeptHead(
   return read.ok ? ok(read.value.object.sha) : read;
 }
 
+/** Whether a pull request's head is in the bot's repository, in another, or in one GitHub does not name. */
 function headRepositoryOf(
   node: PullRequestNode,
   repositoryId: string,
@@ -192,10 +56,34 @@ function headRepositoryOf(
   return node.headRepository.id === repositoryId ? 'same' : 'other';
 }
 
+/** The pull requests from the branch, each finished one of the same repository with its kept head where wanted. */
+async function readHeads(
+  source: PullRequestSource,
+  from: WholeList,
+  refWanted: (number: number) => boolean,
+): Promise<Result<readonly HeadPullRequest[], Error>> {
+  const heads: HeadPullRequest[] = [];
+  for (const node of from.nodes) {
+    const { number, state, baseRefName: base } = node;
+    const headRepository = headRepositoryOf(node, from.repositoryId);
+    let keptHead: string | undefined;
+    if (state !== 'OPEN' && headRepository === 'same' && refWanted(number)) {
+      const read = await readKeptHead(source, number);
+      if (!read.ok) {
+        return read;
+      }
+      keptHead = read.value;
+    }
+    heads.push({ number, state, base, headRepository, keptHead });
+  }
+  return ok(heads);
+}
+
 /**
  * Read a branch's pull requests: every one from it, the open ones into it,
- * and `refs/pull/N/head` of each finished one of the same repository whose
- * number `refWanted` accepts.
+ * the open ones from it into the parent repository, and `refs/pull/N/head` of
+ * each finished one of the same repository whose number `refWanted` accepts.
+ * The default branch is the one read with the last list.
  */
 export async function readPullRequests(
   source: PullRequestSource,
@@ -209,23 +97,25 @@ export async function readPullRequests(
   if (!into.ok) {
     return into;
   }
-  const heads: HeadPullRequest[] = [];
-  for (const node of from.value.nodes) {
-    const { number, state, baseRefName: base } = node;
-    const headRepository = headRepositoryOf(node, from.value.repositoryId);
-    let keptHead: string | undefined;
-    if (state !== 'OPEN' && headRepository === 'same' && refWanted(number)) {
-      const read = await readKeptHead(source, number);
-      if (!read.ok) {
-        return read;
-      }
-      keptHead = read.value;
-    }
-    heads.push({ number, state, base, headRepository, keptHead });
+  const parent = await readList(source, INTO_PARENT);
+  if (!parent.ok) {
+    return parent;
   }
-  return ok({
-    defaultBranch: from.value.defaultBranch,
-    heads,
-    openInto: into.value.nodes.map((node) => node.number),
-  });
+  const { repositoryId } = from.value;
+  if ([into, parent].some((list) => list.value.repositoryId !== repositoryId)) {
+    return err(new Error('the reads of the pull requests answered from different repositories'));
+  }
+  const heads = await readHeads(source, from.value, refWanted);
+  return heads.ok
+    ? ok({
+        repositoryId,
+        defaultBranch: parent.value.defaultBranch,
+        heads: heads.value,
+        openInto: into.value.nodes.map((node) => node.number),
+        parentHeads: parent.value.nodes.map((node) => ({
+          number: node.number,
+          headRepository: headRepositoryOf(node, repositoryId),
+        })),
+      })
+    : heads;
 }

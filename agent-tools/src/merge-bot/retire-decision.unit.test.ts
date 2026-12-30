@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { decideRetirement, type RetireDecision, type RetireReadings } from './retire-decision.js';
 import type { PullRequestReadings, TipState } from './retire-proof.js';
+import { noPullRequests } from './test-helpers/retire-pull-requests-double.js';
 
 /**
  * The retire decision: readings in, a refusal, "nothing to retire" or a
@@ -13,7 +14,7 @@ import type { PullRequestReadings, TipState } from './retire-proof.js';
 
 const BASE = { name: 'main', sha: '0'.repeat(39) + '1' };
 /** A branch that no pull request names. */
-const NO_PULLS: PullRequestReadings = { defaultBranch: 'main', heads: [], openInto: [] };
+const NO_PULLS: PullRequestReadings = noPullRequests(BASE);
 type TipName = 'local' | 'tracking' | 'remote';
 type TipCase = 'absent' | 'merged' | 'unmerged';
 
@@ -157,7 +158,7 @@ describe('decideRetirement refusals decided before the tips', () => {
   it('reads the default branch from the remote, not from a fixed name', () => {
     const engraph = { ...merged, base: { name: 'engraph', sha: BASE.sha } };
 
-    const pulls = { ...NO_PULLS, defaultBranch: 'engraph' };
+    const pulls = { ...NO_PULLS, defaultBranch: { name: 'engraph', sha: BASE.sha } };
 
     expect(decideRetirement({ ...engraph, branch: 'Engraph' }, pulls).kind).toBe('refused');
     expect(decideRetirement({ ...engraph, branch: 'main' }, pulls).kind).toBe('plan');

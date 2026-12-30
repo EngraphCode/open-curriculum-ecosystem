@@ -89,6 +89,7 @@ function describeProof(proof: Proof | undefined): string {
     : ` (proof: ${describePullRequest(proof)})`;
 }
 
+/** One line for each name, with what became of it and its proof, then the citation when one was given. */
 function nameLines({ names, proofs, abandonedBy }: NamedOutcome): string {
   const lines = (['remote', 'tracking', 'local'] as const).map(
     (key) => `  ${key}: ${describeName(names[key])}${describeProof(proofs[key])}\n`,

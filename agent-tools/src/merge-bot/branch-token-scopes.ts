@@ -48,6 +48,10 @@ export const BRANCH_TOKEN_SCOPES = {
    * open ones into it, and `refs/pull/N/head` of a merged one and of a closed
    * one. The repository is public, so this does not show that both
    * permissions are needed, nor was a write tried under this row.
+   *
+   * On the same day the reader, under this row, also read the open pull
+   * requests of the repository that this one is a fork of, and found one
+   * that is there. That parent is public too: a private one was not tried.
    */
   'branch-retire-read': {
     pull_requests: 'read',
