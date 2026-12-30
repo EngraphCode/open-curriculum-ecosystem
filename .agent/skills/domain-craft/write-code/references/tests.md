@@ -20,9 +20,8 @@ The testing strategy defines them. The process boundary decides, never the file'
 
 ## Nothing from outside the process
 
-- **Pass everything in.** No file, network, socket (loopback included), child process, clock, runtime timer or start of an
-  SDK; no `process.env`, no `process.cwd()` and no `.env` file. A fixture comes in as a module or a literal, a path as a
-  literal, the time as an injected clock.
+- **Pass everything in.** No file, network, socket (loopback included), child process, real clock, real timer or start of an SDK; no `process.env`, no `process.cwd()` and no `.env` file. A fixture comes in as a module or a literal, a path as a
+  literal, a time as a value or a clock passed in. A test that relies on timers uses the framework's fake timers.
 - **Import only the code under test,** never a factory or a loader that reads settings or does IO. Its parsing is proven as a
   pure function.
 - **Never pass in a real object that does IO.** Pass a harmless real one only where the asserted result depends on it.
@@ -84,7 +83,7 @@ put no guard round the assertion.
 - **Name the behaviour as its user would,** so that a rewrite which keeps it stays green. Never assert a value of our own
   configuration or a constant.
 - **Prove something about the product:** not the scaffolding, not that a name equals itself, and not that a fake returns what
-  it was told to. Delete a test that proves only a type.
+  it was told to. A test that proves only a type goes as the testing strategy says.
 - **Class a test by the boundary that it crosses, then cure it,** and make its name match. A suffix never decides the kind.
 - **Clear every one of these faults from a suite before you call it sound.**
 
@@ -92,9 +91,8 @@ put no guard round the assertion.
 
 - **Every assertion runs on every machine.** No `if` round an assertion or a registration, and no `try` and `catch` that
   swallows one: the test then passes because nothing was checked.
-- **No test is skipped, pending or a todo:** mend it or delete it.
-- **Never use `vi.mock`, `vi.doMock`, `vi.stubGlobal`, `vi.useFakeTimers` or `vi.setSystemTime`:** pass the dependency or the
-  clock in. Never read or change `process.env`, an ambient env file, `process.cwd()`, a global object or the module cache.
+- **No test is skipped, pending or a todo:** mend it, or delete it where the testing strategy's section on which tests exist says so.
+- **Never use `vi.mock`, `vi.doMock` or `vi.stubGlobal`:** pass the dependency in. A test that relies on timers uses the framework's fake timers, and puts the real ones back. Never read or change `process.env`, an ambient env file, `process.cwd()`, a global object or the module cache.
 - **To narrow a value, first lift the result out or parse it at the boundary.** Where a guard is still needed, it is an
   `expect` that carries a message, before the narrowed assertions. It fails where an `if` skips. It is not a throw.
 - **Assert no one computer's spelling or ability,** such as a POSIX path or a symbolic link. Assert what holds on each, or name

@@ -374,7 +374,7 @@ Each line is a lesson from the review of a test that had passed its gates.
 - **A surviving mutant marks a deletion candidate only when removing the code it touches
   leaves every required result unchanged**; one that varies our own configuration or an
   implementation choice and leaves every required result as it was is neither dead code nor
-  a missing test; one that alters a required result (a status code, a retry limit) is a gap,
+  a missing test; one that alters a required result (a status code, what a caller gets when the retries run out) is a gap,
   however the value is written (`testing-strategy` §Rules, "Assert relations to injected
   inputs, never literals of our own").
 - **A mutant can survive because an earlier layer answers first.** Dropping an empty-token

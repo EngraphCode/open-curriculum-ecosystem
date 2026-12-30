@@ -78,8 +78,17 @@ system does. An *auditing* test can be derived mechanically from the
 product code, names methods/fields/branches, breaks under any
 behaviour-preserving refactor, and constrains *how*. Audit-shaped tests
 carry zero design value and impose refactoring friction; they are
-rewritten as descriptions, and one is deleted only when no behaviour
-loses its only proof — never ratified on the strength of passing.
+rewritten as descriptions, or they go — never ratified on the strength of
+passing.
+
+**Which tests go** (amended 2026-12-28, at the human engineer's word:
+"Tests that remove zero or negligible risk must be removed", "We test our
+systems, not other systems", and "redundant tests must be removed"). A
+test that removes no risk goes even where no other test proves the same
+thing. A redundant one goes once the test that stays has been seen to turn
+red on the same fault. By our reading, a test that guards people, or what
+cannot be got back, never goes before that has been seen. The host's
+testing strategy holds the questions in full.
 
 ## Consequences
 
@@ -91,8 +100,8 @@ loses its only proof — never ratified on the strength of passing.
 - Each TDD cycle lands as one atomic commit (test + greening code +
   refactor); every commit ends green at every scale.
 - Tests are screened for describe-vs-audit shape; audit-shaped tests are
-  rewritten, or deleted where no behaviour loses its only proof, not
-  accepted because they pass.
+  rewritten, or go as "Which tests go" says, and are not accepted because
+  they pass.
 
 ### Forbidden
 

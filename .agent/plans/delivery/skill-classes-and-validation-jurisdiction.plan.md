@@ -42,8 +42,8 @@ the clauses themselves are re-trued inline so no misleading text survives):
 The estate holds three classes of skills but its machinery was built as if
 there were one. Because the classes were never named, our validation claims
 jurisdiction over content that belongs to an external system, violating
-doctrine that already existed: testing-strategy.md line 59 — "NEVER test
-external functionality, that is not under our control." Nothing here is new
+a rule that already existed: testing-strategy.md §Which Tests Exist, and Which Go, now worded
+"We test our systems, not other systems." Nothing here is new
 policy; this plan applies existing policy to a surface that escaped it.
 
 The measured facts:
@@ -134,8 +134,7 @@ enforceable rather than aspirational.
      assurance tiers).
    - validation-strategy.md: a short §Validation jurisdiction clause —
      every validator names whose system it validates, and external-system
-     content is never in scope — citing testing-strategy.md's existing
-     "NEVER test external functionality" line as its ground.
+     content is never in scope — citing testing-strategy.md's "We test our systems, not other systems" as its ground.
 6. **Records:** comment on MCP-567 stating the reversal outcome (no
    vendoring; superseded by this plan) so the Done ticket does not read
    as executed work; mint this plan's Linear ticket at pickup

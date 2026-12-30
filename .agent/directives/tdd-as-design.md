@@ -155,7 +155,7 @@ Our reading of the owner's words, and not the words themselves:
 - A higher proof never stands in for the unit test, and code that cannot
   be unit tested is redesigned until it can be.
 - "Everything" is product code that has behaviour. Configuration and
-  removed features still get no test.
+  removed features still get no test; where configuration is the product, its behaviour does.
 - No check that another text requires, such as the smoke check of each
   built binary or the browser proofs of a UI, is dropped because of "once".
 
@@ -189,8 +189,8 @@ A test that audits:
 - Constrains *how* the system does what it does.
 
 Audit-shaped tests have zero design value and produce friction during
-refactoring. Rewrite them as descriptions. Delete one only when no
-behaviour loses its only proof.
+refactoring. `testing-strategy.md` §Which Tests Exist, and Which Go decides which are
+rewritten as descriptions and which go.
 
 ## Cross-References
 

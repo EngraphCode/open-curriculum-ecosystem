@@ -905,8 +905,8 @@ node` headed so `vercel.json`'s `ignoreCommand` invokes it
   would have guarded was structurally eliminated by relocating the
   canonical script into the consuming app workspace (WS3.1 of
   `.agent/plans/observability/current/sentry-release-identifier-single-source-of-truth.plan.md`).
-  Per `.agent/directives/testing-strategy.md` `Test real behaviour,
-not implementation details`, no behavioural test was lost — the
+  Per `.agent/directives/testing-strategy.md` §"Which Tests Exist, and Which Go",
+  no behavioural test was lost — the
   script's unit tests at the new in-app location cover the rule's
   behaviour, and Vercel's deploy probe covers wiring. There is no
   longer an indirection layer between `vercel.json` and the canonical
