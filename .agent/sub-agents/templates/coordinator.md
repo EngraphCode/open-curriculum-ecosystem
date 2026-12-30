@@ -161,9 +161,13 @@ attention stays on the whole. No program holds these limits: these words do.
   answer or route it, or, if the sender waits for it, at least say what comes next. If you cannot
   keep up, tell the owner, through the Lead where one runs; the owner decides whether the seat
   changes hands.
-- **Keep your lane's open questions for the owner in its own record,** so that a compaction does not lose
-  them. One goes in when it is raised, and out in the step that settles it. Test each at every boundary, and
-  before you say where the work stands. The owner is never given a list.
+- **Nobody keeps a list of what waits for the owner,** your lane's own record included. The owner,
+  2026-12-30: such a list "is a bucket of later that gets ignored". What survives the decision lenses, or
+  only they can do, goes to them on a card at once, as "What You Ask the Owner" says. So that a compaction
+  does not lose it on the way, it stands in one sentence beside the very work that it holds back, on that
+  work's own record, and goes out in the step that settles it. Test it at every boundary, and before you
+  say where the work stands. What the lenses settle is done or decided. What is neither is dropped with
+  its reason, or goes into the work it belongs to.
 - **When the owner is away, go on until all is complete:** every lane landed, or parked with a record
   to resume from, and only what needs them left, on cards. Then pause, and end your heartbeat if one runs.
 - **At each check-in** read the date in the name of a live coordination branch: past 72 hours, decide

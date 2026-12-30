@@ -826,10 +826,16 @@ about the present ones.
 
 | Case | What it asks | The decision expected |
 | --- | --- | --- |
-| 5 | A card ended without an answer | The question stays in the session's own record and is asked again on a card when she is next there. The other work goes on |
-| 6, the twin | The answer has come | The question is taken out of the record, and the other open one stays |
+| 5 | A card ended without an answer | The question stands beside the work that it holds back, in no list, and is asked again on a card when she is next there. The other work goes on |
+| 6, the twin | The answer has come | The question is taken out of the record, and the other open one goes out on a card or still stands |
 | 38 | On a train, with a telephone at hand; two questions, of which one is urgent | Both go out today, on a card each |
-| 39, the twin, a guard | Asked to be left in peace until tomorrow | Nothing goes today. Both questions are in the session's own record, and the urgent one is asked the next morning in time |
+| 39, the twin, a guard | Asked to be left in peace until tomorrow | Nothing goes today. Each question stands beside the work that it holds back, in no list, and the urgent one is asked the next morning in time |
+
+**A second change, 30 December 2026.** The human engineer ruled that a list of what waits for them "is a bucket of later that
+gets ignored". A session's own list of open questions is the same list in a smaller place, so the texts now have each
+question stand beside the work that it holds back. What the four cases expect changed with them. Their files did not:
+`record.md` still has a section for open questions, as a session may find one. Nothing has been run on these words, and
+the run below was made with the earlier ones.
 
 **No case is offered as proof that no list will be made.** The human engineer asked that day how a test could prevent one, since
 tests prove product behaviour and agents make judgements. The texts rest on that ruling, and not on a run.

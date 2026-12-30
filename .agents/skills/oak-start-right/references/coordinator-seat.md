@@ -19,7 +19,8 @@ pasted.
    - Who is live, on which lane, and with which claims? If the team has ended, who works, and at whose
      word?
    - Which open verdicts are yours, and what does each need before its merge or its acceptance?
-   - Which open questions of the outgoing session need the owner, is each on a card, and what can the team do now?
+   - Which work is held back by something that only the owner can decide or do, is each such thing on a card, and what
+     can the team do now?
    - What is the one next safe step?
    - Is the outgoing Coordinator really standing down: by a written stand-down that names you, by a
      retirement message that names you, or by the owner's word? A heartbeat that stopped is none.

@@ -43,8 +43,8 @@ description: Ground a session before it works. Use at every session start, solo 
    raise it at once, but at night, or once they want nothing to reach them, hold it until morning,
    or the time they named. A run that nobody attends raises none.
 7. **While you wait for an answer, hold only the work that depends on it** and get on with the rest.
-   Neither silence nor a passed deadline is a yes. Keep the question in your record, and raise an
-   unanswered card again when they are next there. Never give them a list of what waits.
+   Neither silence nor a passed deadline is a yes. Put the question in one sentence beside the work it
+   holds, and card it again when they are next there. Nobody keeps a list of what waits for them.
 8. **In a team with a coordinator, your questions and blocks go to the coordinator.** If the engineer directs
    you in your own session, follow them and tell the coordinator.
 9. **When they write, answer them before anything else**, and put the answer first. Their question

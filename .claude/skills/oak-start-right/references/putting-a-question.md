@@ -143,16 +143,19 @@ frame it differently.
     human engineer where no Lead runs or answers. A session may always stop a process that it started
     itself.
 - **A card that ends without an answer** is raised again when they are next there. Raise none on what they have put off.
-- **They have no list of things to do, and are never given one.** Keep your own open question in your own record, so
-  that a compaction does not lose it. That record never goes to them as a list, and no message to them is, holds or ends
-  in a list of things for them to do.
+- **Nobody keeps a list of what waits for them, and they are never given one.** That holds for your own record too.
+  Their word, 30 December 2026: such a list "is a bucket of later that gets ignored". No section, page or register
+  gathers these things, and no message to them is, holds or ends in a list of things for them to do.
+  - So that a compaction does not lose a question on its way, it stands in one sentence beside the very work that it holds
+    back, on that work's own record, and goes out in the step that settles it.
+  - What is neither settled by the lenses nor theirs is dropped with its reason, or goes into the work it belongs to.
 - **A run that nobody attends** (scheduled or unattended, not one where they are only away) raises no card. Write the
   question where the next session of that work looks: in the record of its thread,
   `.agent/memory/operational/threads/<slug>.next-session.md` (for a pull request's go-ahead, on the pull request too),
   which the reading order of the main page, step 4, has that session read. If the work has no
   thread, start one by `threads/README.md`. Commit and push the record, since nobody else sees what is only on this
   computer. Notify if you can and they are not asleep. The next attended session, or the Lead, raises the card.
-- **Say with the question, on a card or in your record, its facts, the answer that you propose and what may run out
+- **Say with the question, on a card or beside the work, its facts, the answer that you propose and what may run out
   meanwhile**, and what you then do first. In public, the pull request and the thread record included, leave out what
   is private; if the question makes no sense without it, say there only that a question is open, and keep the rest in the
   project's private record.

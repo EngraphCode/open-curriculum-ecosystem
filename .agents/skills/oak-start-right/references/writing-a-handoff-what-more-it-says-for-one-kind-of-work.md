@@ -50,7 +50,7 @@ An item marked "once" rests on one source: weigh it as an observation.
 
 ## A coordinating role
 
-- For a coordinating role, give the required reading, standing rulings and their homes, guiding plans, open items with their owners, items waiting on the owner, duties, and the exact steps to take over. Keep this as a dated, tracked journal entry of the tenure.
+- For a coordinating role, give the required reading, standing rulings and their homes, guiding plans, open items with their owners, each with the question to the owner that holds it back, if one does, and never a list of those questions, duties, and the exact steps to take over. Keep this as a dated, tracked journal entry of the tenure.
 - Keep one pick-up page, linked from the first line of the plans index: where things stand, the next actions in order, how to run and check helpers, how a change is made, what must never be written in tracked files, how the owner wants to be worked with, and everything known but not done. (once)
 - Transfer a duty to remind the owner explicitly, with its trigger. A good trigger needs both no movement on the item and the owner's absence: never chase while they are present and working. (once)
 - If a discussion is still open when the seat changes hands, let the handover go first, and write the open questions and unsettled wording into the record, marked as open. Mark an open conversation with the owner as a conversation, not a task, so that the successor does not rush to close it. For a lead role, put in the reading order first the letter that conveys the character of the work, then the factual state, then that conversation.
