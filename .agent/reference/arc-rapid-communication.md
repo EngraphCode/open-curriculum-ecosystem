@@ -50,7 +50,8 @@ of 2026-08-03 in OCE.
   ARC keeps its place for a pair s2s cannot reach and for a dialogue whose
   transcript is itself the record; the conservation clause and the mirroring
   obligation apply on both.
-- **Each participant tails the file** with a persistent watcher:
+- **Each participant tails the file** with a persistent watcher, run in the host's
+  Monitor tool, since the Bash guard refuses a `tail` that follows:
 
   ```bash
   tail -n 0 -F <absolute-path-to-channel-file>
