@@ -25,8 +25,8 @@ description: Ground a session before it works. Use at every session start, solo 
    is a guess about quota, which is theirs to manage: put off no work and leave out no review for
    it, and report a real quota error plainly.
 2. **Before you ask them anything, look for their earlier answer in the records, then try the
-   Decision Lenses in `principles.md`.** If the lenses settle it, act and tell them, unless line 3
-   names it.
+   [decision lenses](../../../.agent/skills/cognition/reason/references/decision-lenses.md) of the skill `reason`.** If
+   the lenses settle it, act and tell them, unless line 3 names it.
 3. **Ask them first** before anything that is both high-risk and unknown; deletes or publishes what
    cannot be got back; weakens a protection or changes permission settings; in the live apps,
    touches sign-in or privacy, merges a change to what a third party receives or to code that every

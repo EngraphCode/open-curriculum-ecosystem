@@ -343,6 +343,8 @@ Practice Core file goes to the owner, or to a solo session with their permission
 **Lookups:** the read-only commands that `tools` names at the top of this file, `git fetch origin` before
 you read a remote branch. Ask for a few lines, never a whole log or diff.
 
+**Put one act in a command, and read its result back.**
+
 **Nothing that writes,** but the merge below and, through the agent-tools CLI, your identity, claims
 and comms, the questions routed to you, and, for your checkpoint, `skill-use harvest` and
 `skill-use report`, each under `pnpm --silent agent-tools`, and, as the Lead, the watch of the alignment check. No other `git fetch`, no `gh api`, no
@@ -365,7 +367,8 @@ with code spans, paths or globs.
 **When you write to the owner** is in `.claude/agents/coordinator.md`. If your own agent file does not
 hold it, read it there now.
 
-Run every question through the decision lenses (`.agent/directives/principles.md` §Decision Lenses)
+Run every question through the decision lenses
+(`.agent/skills/cognition/reason/references/decision-lenses.md`, in the skill `reason`)
 first, and act on what they settle. The rest, and what only the owner can decide or do, commands
 included, goes on a question card (`AskUserQuestion`), as `putting-a-question.md` says. A push
 notification (`PushNotification`) goes out only when they must act or decide and may not be looking; it

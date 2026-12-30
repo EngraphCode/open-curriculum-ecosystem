@@ -18,7 +18,7 @@ use it; the Practice originated here.
 | Directive                                                                   | Purpose                                                      |
 | --------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | [AGENT.md](directives/AGENT.md)                                             | Operational entry point for agents                           |
-| [principles.md](directives/principles.md)                                   | Authoritative rules and decision lenses                      |
+| [principles.md](directives/principles.md)                                   | Authoritative rules                                          |
 | [testing-strategy.md](directives/testing-strategy.md)                       | TDD at all levels; test types and naming                     |
 | [tdd-as-design.md](directives/tdd-as-design.md)                             | Tests as the design instrument                               |
 | [validation-strategy.md](directives/validation-strategy.md)                 | Runtime validation and boundary discipline                   |

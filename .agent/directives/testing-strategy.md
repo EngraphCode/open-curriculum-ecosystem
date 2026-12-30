@@ -9,8 +9,10 @@ split_strategy: "Move recipes to docs/engineering/testing-patterns.md and docs/e
 # Testing and Development Strategy
 
 > Foundational definition (see [tdd-as-design.md](tdd-as-design.md)): a test
-> describes a system state, product code guides the system into it. They are
-> two halves of one act of design. This directive defines the test-type
+> describes a state of the system, and product code is the path that guides the
+> system into it. "test driven development is a design methodology that forces
+> proper encapsulation and interface design" (the owner, 2026-12-26). This
+> directive defines the test-type
 > taxonomy and shape rules; `tdd-as-design.md` defines _why_ tests exist and
 > the atomic-landing invariant.
 

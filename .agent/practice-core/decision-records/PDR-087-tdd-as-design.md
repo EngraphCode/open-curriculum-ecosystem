@@ -46,21 +46,26 @@ re-deriving it wrong, as the verify-after-the-fact default.
 ### The foundational definition
 
 A test does not verify code. **A test describes a system state, and
-product code is the path that guides the system into that state.** Test
-and product code are two halves of one act of design; writing them
-separately, in either order, is a category error. Every downstream rule
-in this PDR derives from this definition.
+product code is the path that guides the system into that state.**
+Every other rule in this PDR but the atomic landing derives from this
+definition.
+
+**Amended 2026-12-28.** The definition no longer says that a test and its
+product code are one act of design: the owner called that thought "an
+oversimplification", and said instead that "test driven development is a
+design methodology that forces proper encapsulation and interface design"
+(the owner, 2026-12-26). That the two land in one commit stands.
 
 ### The atomic-landing invariant
 
-Because test and product code are *co-defined* — neither can be cleanly
-written without understanding the shape of the other — they are one
-landing unit. **Every TDD cycle lands as one commit: the failing test,
+Test and product code are *co-defined*: neither can be cleanly written
+without understanding the shape of the other. That they are one landing
+unit is a rule of its own. **Every TDD cycle lands as one commit: the failing test,
 the product code that greens it, and any refactor, together. Test and
-product code never travel in separate commits.** The atomic landing is a
-TDD *invariant*, not a process convenience; landing the halves
-separately treats one act of design as two outputs, and the
-second-arriving half is necessarily an audit of the first.
+product code never travel in separate commits.** Writing them separately,
+in either order, is a category error. The atomic landing is a
+TDD *invariant*, not a process convenience: a test that arrives in a
+later commit than its code was not there to shape it.
 
 If a cycle cannot be greened in a single landing, the slice is too big:
 decompose into smaller test+code pairs and land each as its own cycle. A
@@ -78,8 +83,8 @@ system does. An *auditing* test can be derived mechanically from the
 product code, names methods/fields/branches, breaks under any
 behaviour-preserving refactor, and constrains *how*. Audit-shaped tests
 carry zero design value and impose refactoring friction; they are
-rewritten as descriptions, or they go — never ratified on the strength of
-passing.
+rewritten as descriptions, or they go as the next paragraph says — never
+ratified on the strength of passing.
 
 **Which tests go** (amended 2026-12-28, at the human engineer's word:
 "Tests that remove zero or negligible risk must be removed", "We test our

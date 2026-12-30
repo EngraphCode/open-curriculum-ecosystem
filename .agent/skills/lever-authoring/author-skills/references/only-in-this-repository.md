@@ -11,7 +11,8 @@ This page holds for the Open Curriculum Ecosystem alone, as the section of the s
 | A document that several skills open and none of them owns | `.agent/skills/references/` |
 | Whose skills stand where: the Practice's, the product's, and those from outside | `.agent/skills/README.md` |
 | What every session loads | `.agent/directives/AGENT.md`, to which `CLAUDE.md` and `AGENTS.md` lead. `start-right` may say to main sessions what binds them throughout, and agents that somebody starts do not load it |
-| The principles, and the decision lenses | `.agent/directives/principles.md` |
+| The principles | `.agent/directives/principles.md` |
+| The decision lenses | `.agent/skills/cognition/reason/references/decision-lenses.md` |
 | How a skill is reviewed from its use | `.agent/plans/runbooks/skill-review.plan.md`. Its steps 9 and 10 say how the earlier text and the new one are run |
 | How the record of a skill's use is read | `.agent/skills/references/skill-use-evidence.md` |
 | The rounds behind what the skill says of three tries, and of an exception in a guard | `.agent/skills/update-bulk-download-schema/evals/README.md` |

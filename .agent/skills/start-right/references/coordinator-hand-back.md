@@ -19,7 +19,8 @@ Read every return before you use any. If you are a Coordinator, a return is no r
   that changes an outcome, a proof or a ruling is a new job for a fresh agent, or goes up by `roles.md` §Routing. None
   stands because it is declared.
 - **Read an agent's diff, and its sources, before you rely on it.** Nothing is called done until the
-  thing itself is read back.
+  thing itself is read back. Critically assess every result of a workflow AND its cited sources
+  first-hand.
 
 ## A review of work
 

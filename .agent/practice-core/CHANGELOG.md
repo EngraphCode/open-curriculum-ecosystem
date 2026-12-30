@@ -4,6 +4,13 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-30 — a job that a later one builds on is reviewed first
+
+- **The change.** `roles.md` now says that any such job is reviewed before the later one starts, inside a delivery
+  plan or not, and that high-risk work keeps its specialist review.
+- **Why.** A shortening had loosened it, and nobody had agreed to that.
+- **What a receiving repo does.** It checks its own text for the same loss.
+
 ## [open-curriculum-ecosystem] 2026-12-30 — no branch is on one computer only
 
 - **The change.** A Coordinator's aim is always no unpushed branch and no open pull request, and more than one
@@ -131,6 +138,21 @@ Practice Core package.
   the rule for a test that guards people, or what cannot be got back, on 2026-12-30.
 - **What a receiving repo does.** It puts the questions into its own testing strategy, and has its
   test reviewer use them.
+
+## [open-curriculum-ecosystem] 2026-12-28 — a test and its code are no longer called one act of design
+
+- **The change.** PDR-087: the definition drops "two halves of one act of design", and gives the
+  owner's words: "test driven development is a design methodology that forces proper encapsulation and
+  interface design". That a test and its product code land in one commit stands. PDR-038 names the
+  skill `reason` as the place of the Decision Lenses, and no longer gives a new rule file as an
+  example of a candidate surface. PDR-011 names a change to a skill, or a new check, where it named a
+  new rule.
+- **Why.** The owner called the earlier thought "an oversimplification" on 2026-12-26. They agreed on
+  2026-12-28 that the lenses move from the principles into a skill, to be opened when there is
+  something to decide.
+- **What a receiving repo does.** It looks for the earlier definition in its own testing texts. It may
+  keep the lenses where its agents find them, as long as a page that every agent reads at its start says to use
+  them first.
 
 ## [open-curriculum-ecosystem] 2026-12-27 — the entry files welcome, and `AGENT.md` is an index by moment
 
