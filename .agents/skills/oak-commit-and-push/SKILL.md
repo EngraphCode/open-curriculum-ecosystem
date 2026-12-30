@@ -122,8 +122,8 @@ description: Commit finished work, push it, and mend what a check refuses, on Gi
 8. **Read the commit back,** with `git log -1` and `git show --stat`, and after any refusal or interruption, since it
    may have landed.
 9. **Push only what you have seen work.** Compiling, linting, or passing tests that do not run the change is no proof.
-   - Commit what does not run yet, and do not push it while you mend it. Before you stop, it runs and is pushed with its
-     draft, or its branch goes by `leaving-a-worktree.md` of the skill `set-up-worktree-lane`.
+   - Commit what does not run yet, unpushed. Before you stop, it runs and is pushed with its draft, or its branch goes
+     (Invariant 9).
    - Where only GitHub can show that one part works, say beforehand which check will. If nothing can show it, do not push.
    - Push the first commit at once, unless your role or brief holds the push. After that, push at a boundary of the work: a
      close, a handover, a review round answered, or readiness to merge.
@@ -154,7 +154,7 @@ Read the page whole, before you act.
 
 - `git show --stat` lists the files of your piece and no other, and its hooks ran, or the ruling's checks did.
 - No finished piece of yours is outside a commit.
-- The remote branch is at your commit, unless your role or brief holds the push.
+- The remote branch is at your commit, unless the push is held.
 
 ## Only in this repository
 
