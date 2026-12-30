@@ -1,4 +1,5 @@
 import { findBlockedPattern } from './blocked-patterns.js';
+import type { OverLimit } from './clone-branches.js';
 import { unreadListNote } from './gh-closed-write.js';
 import { namingCheckout } from './hooks-cannot-run.js';
 import {
@@ -36,7 +37,8 @@ export type PolicyDecision =
       readonly kind: 'deny-protected-file';
       readonly finding: ProtectedFinding;
       readonly files: ProtectedFiles;
-    };
+    }
+  | { readonly kind: 'deny-unpushed-branches'; readonly over: OverLimit };
 
 /**
  * One content change with its prior content, and whether its file is in

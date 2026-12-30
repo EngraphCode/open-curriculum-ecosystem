@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "hooks": {
     "preToolUse": {
+      "unpushed_branches": {
+        "message": "Finish what stands before you start more. For each branch: push it and open its pull request, or delete it as the page on leaving a worktree says. To land part of an old branch, cut that branch down to the part, in its worktree, then push it. A branch that your session may not delete goes to the Lead Coordinator.",
+        "citation": ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md"
+      },
       "blocked_patterns": [
         {
           "pattern": "git push --force",
@@ -587,10 +591,7 @@
             "/var/folders"
           ],
           "include_paths": [""],
-          "exclude_paths": [
-            "./.agent/hooks/policy.json",
-            "validate-no-machine-local-paths"
-          ],
+          "exclude_paths": ["./.agent/hooks/policy.json", "validate-no-machine-local-paths"],
           "citation": "principles.md \u00a7No machine-local paths; docs/governance/safety-and-security.md \u00a7Machine-local paths; org policy \u2014 no PII (a user-home absolute path leaks a username)",
           "reappraisal": "Use a repo-root-relative path for in-repo targets, or a platform-provided variable / tilde form (~/...) for per-user surfaces. A user-home or machine-temp absolute path resolves only on one machine and often leaks a username (PII). Portable system paths (/usr/bin, /opt/homebrew/bin) are fine; placeholder forms (/Users/<user>/) are fine."
         }

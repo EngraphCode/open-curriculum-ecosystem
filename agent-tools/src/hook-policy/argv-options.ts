@@ -33,8 +33,14 @@ function namesOf(spec: OptionSpec): readonly string[] {
   return spec.implies ?? [spec.name];
 }
 
+/** What is collected of an invocation's options while its words are read. */
+interface Collected {
+  readonly present: Set<string>;
+  readonly values: Map<string, string>;
+}
+
 /** Record an option as present, cancelling the options it overrides (last on the line wins). */
-function recordPresent(spec: OptionSpec, present: Set<string>): void {
+function recordPresent(spec: OptionSpec, { present }: Collected): void {
   for (const cancelled of spec.overrides ?? []) {
     present.delete(cancelled);
   }
@@ -43,45 +49,71 @@ function recordPresent(spec: OptionSpec, present: Set<string>): void {
   }
 }
 
+/** Record the value that an option was given, where it takes one and there is one. */
+function recordValue(spec: OptionSpec, value: string | undefined, { values }: Collected): void {
+  if (spec.arg !== undefined && value !== undefined) {
+    values.set(spec.name, value);
+  }
+}
+
 /** Resolve one short-option letter; `null` when the table does not list it. */
 function resolveShortOption(letter: string, table: readonly OptionSpec[]): OptionSpec | null {
   return table.find((spec) => spec.short?.includes(letter) === true) ?? null;
 }
 
+/** The words that follow the one being read. */
+interface Rest {
+  readonly words: readonly ShellWord[];
+  /** The index of the first of them. */
+  readonly next: number;
+}
+
 /** Parse one `--name[=value]` invocation word; returns the index of the next word to read. */
 function parseLongWord(
   text: string,
-  next: number,
+  rest: Rest,
   table: readonly OptionSpec[],
-  present: Set<string>,
+  collected: Collected,
 ): number {
+  const { words, next } = rest;
   const equals = text.indexOf('=');
   const name = equals === -1 ? text.slice(2) : text.slice(2, equals);
   const spec = resolveLongOption(name, table);
   if (spec === null) {
     return next;
   }
-  recordPresent(spec, present);
-  return spec.arg === 'required' && equals === -1 ? next + 1 : next;
+  recordPresent(spec, collected);
+  const takesNext = spec.arg === 'required' && equals === -1;
+  const attached = equals === -1 ? undefined : text.slice(equals + 1);
+  recordValue(spec, takesNext ? words[next]?.text : attached, collected);
+  return takesNext ? next + 1 : next;
+}
+
+/** The value of a short option: the rest of its cluster or, where that is empty, the next word. */
+function shortValue(attached: string, following: ShellWord | undefined): string | undefined {
+  return attached === '' ? following?.text : attached;
 }
 
 /** Parse one `-abc` cluster; returns the index of the next word to read. */
 function parseShortCluster(
   text: string,
-  next: number,
+  rest: Rest,
   table: readonly OptionSpec[],
-  present: Set<string>,
+  collected: Collected,
 ): number {
+  const { words, next } = rest;
   const letters = text.slice(1);
   for (let position = 0; position < letters.length; position += 1) {
     const spec = resolveShortOption(letters[position] ?? '', table);
     if (spec === null) {
       continue;
     }
-    recordPresent(spec, present);
+    recordPresent(spec, collected);
+    const attached = letters.slice(position + 1);
     if (spec.arg === 'required') {
       // The rest of the cluster is the value; an empty rest takes the next word.
-      return position + 1 < letters.length ? next : next + 1;
+      recordValue(spec, shortValue(attached, words[next]), collected);
+      return attached === '' ? next + 1 : next;
     }
     if (spec.arg === 'optional') {
       // The rest of the cluster, if any, is the value; the next word never is.
@@ -103,9 +135,11 @@ function isOptionWord(word: ShellWord): boolean {
 /** The word that ends the options; recorded as present even at the end, where `xargs` adds the operands. */
 export const END_OF_OPTIONS = '--';
 
-/** What one invocation carries: its options by canonical name, and its operands as the command receives them. */
+/** What one invocation carries: its options by canonical name, the values given to them, and its operands as the command receives them. */
 export interface InvocationArguments {
   readonly present: ReadonlySet<string>;
+  /** The value of each option that takes one and was given it, by the option's own name; the last on the line wins. */
+  readonly values: ReadonlyMap<string, string>;
   readonly operands: readonly string[];
 }
 
@@ -145,6 +179,7 @@ export function collectInvocationArguments(
   const received = receivedWords(given);
   const words = runByFind ? wordsUntilFindEnds(received) : received;
   const present = new Set<string>();
+  const collected: Collected = { present, values: new Map() };
   const operands: ShellWord[] = [];
   let index = 0;
   while (index < words.length) {
@@ -163,10 +198,10 @@ export function collectInvocationArguments(
       break;
     }
     index = word.text.startsWith('--')
-      ? parseLongWord(word.text, index, table, present)
-      : parseShortCluster(word.text, index, table, present);
+      ? parseLongWord(word.text, { words, next: index }, table, collected)
+      : parseShortCluster(word.text, { words, next: index }, table, collected);
   }
-  return { present, operands: operands.map((word) => word.text) };
+  return { ...collected, operands: operands.map((word) => word.text) };
 }
 
 function resolveShortLetters(

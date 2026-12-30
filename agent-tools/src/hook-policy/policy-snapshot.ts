@@ -9,9 +9,15 @@ import {
   parseBlockedPatternPolicy,
   parseProtectedFiles,
   parseScopedContentBlocks,
+  parseUnpushedBranchesRule,
 } from './policy-loader.js';
 import { unjudgedKindsIn } from './unjudged-kinds.js';
-import type { ProtectedFiles, RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
+import type {
+  ProtectedFiles,
+  RawBlockedPattern,
+  ScopedContentBlockGroup,
+  UnpushedBranchesRule,
+} from './types.js';
 
 /**
  * One validated read of the canonical hook policy.
@@ -33,6 +39,8 @@ export interface PolicySnapshot {
   readonly scopedBlocks: Result<readonly ScopedContentBlockGroup[], Error>;
   /** `hooks.preToolUseContent.protected_files` — the files no subagent changes; `undefined` where the policy has none. */
   readonly protectedFiles: Result<ProtectedFiles | undefined, Error>;
+  /** `hooks.preToolUse.unpushed_branches` — the rule on a new branch; `undefined` where the policy has none. */
+  readonly unpushedBranches: Result<UnpushedBranchesRule | undefined, Error>;
   /** The kinds of entry in the Bash guard section that this build does not know. */
   readonly unjudgedKinds: readonly string[];
 }
@@ -90,6 +98,7 @@ export async function loadPolicySnapshot(
     contentPatterns: sectionOutcome(() => parseBlockedContentPolicy(policy)),
     scopedBlocks: sectionOutcome(() => parseScopedContentBlocks(policy)),
     protectedFiles: sectionOutcome(() => parseProtectedFiles(policy)),
+    unpushedBranches: sectionOutcome(() => parseUnpushedBranchesRule(policy)),
     unjudgedKinds: unjudgedKindsIn(policy),
   };
 }

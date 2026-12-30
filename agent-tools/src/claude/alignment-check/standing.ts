@@ -16,8 +16,9 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { Project, ProjectClone } from './clones.js';
 import { type HeadsOnGitHub, headsOnGitHub, openPullRequests } from './github-now.js';
-import { git, linesOf, type LookContext, whyNot } from './look.js';
+import { type LookContext, whyNot } from './look.js';
 import type { StandingKind } from './schedule.js';
+import { unpushedBranches } from './unpushed.js';
 import {
   lastMoved,
   type ListedRepository,
@@ -71,7 +72,7 @@ async function tallyClone(clone: ProjectClone, context: LookContext): Promise<re
     headsOnGitHub(clone.folder, context),
     openPullRequests(repository, context),
   ]);
-  const unpushed = heads.ok ? await unpushedBranches(clone.folder, heads.value, context) : heads;
+  const unpushed = heads.ok ? await unpushedIn(clone.folder, heads.value, context) : heads;
   const covered = requests.ok ? requests.value.branches : requests;
   const unproposed = heads.ok ? withoutPullRequest(heads.value, covered) : heads;
   const branches = (names: Result<readonly string[], string>): readonly StandingItem[] =>
@@ -98,25 +99,16 @@ async function tallyClone(clone: ProjectClone, context: LookContext): Promise<re
   ];
 }
 
-/** The local branches with a commit that no branch on GitHub holds. */
-async function unpushedBranches(
+/** The unpushed branches; a clone that lacks a commit of GitHub's is not counted. */
+async function unpushedIn(
   folder: string,
-  { commits }: HeadsOnGitHub,
+  heads: HeadsOnGitHub,
   context: LookContext,
 ): Promise<Result<readonly string[], string>> {
-  const printed = await git(
-    folder,
-    [
-      'for-each-ref',
-      '--format=%(refname:lstrip=2)',
-      ...commits.map((commit) => `--no-merged=${commit}`),
-      'refs/heads',
-    ],
-    context,
-  );
-  return printed.ok
-    ? ok(linesOf(printed.value))
-    : err(`${printed.error}, perhaps since the clone lacks a commit that GitHub has`);
+  const names = await unpushedBranches(folder, heads, context);
+  return names.ok
+    ? names
+    : err(`${names.error}, perhaps since the clone lacks a commit that GitHub has`);
 }
 
 /** The branches on GitHub, but for the default one, that no open pull request is for. */

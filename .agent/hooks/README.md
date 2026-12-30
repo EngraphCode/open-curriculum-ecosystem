@@ -287,6 +287,33 @@ Failure semantics:
   and `gh event listen` with no time limit. Only the Bash tool is judged, and not the
   host's Monitor. The pattern is a label, which an older build finds in no command.
 
+**A new branch while others are unpushed.** `preToolUse.unpushed_branches` is a rule
+of its own, beside the patterns: a command that makes a new branch is refused while
+the clone it runs in has more unpushed branches than the limit. The limit is one
+for each Coordinator: `coordinators` in the settings of the goal alignment check, at
+this repository's primary checkout, and one where they cannot be read. An unpushed branch
+is a local one with a commit that no branch on GitHub holds, by the count of the
+goal alignment check (`agent-tools/src/claude/alignment-check/unpushed.ts`). The
+count is of the clone and not of one session's work, since a program cannot tell
+whose a branch is.
+
+- **What makes a new branch:** `git worktree add` with `-b`, or with a folder alone;
+  `git branch <name>` and its `--copy`; `git switch --create`; `git checkout -b`;
+  and `--orphan`. The folder is followed through `cd` and `git -C`. Where a
+  branch of that name is there already, none is made.
+- **What passes with no count:** pushing, committing, opening a pull request,
+  deleting, listing, removing a worktree, and a worktree for a branch that is there
+  already, which is a way to finish it.
+- **When it is asked:** last, and only where every other rule has passed the
+  command. All of the count ends within 3 seconds, and what it started is stopped
+  then. Nobody is asked for a password.
+- **Where it cannot count,** the command passes, and a note says so and why.
+- **What the refusal says:** each branch, up to 20, then the policy's `message` and
+  `citation`. Where GitHub has a head that the clone lacks, that head is left out,
+  and the refusal says to run `git fetch origin` and try again.
+
+A policy without this part has no such rule.
+
 **Text a shell may run.** Where a command in the line runs text it is given
 (a shell, `eval`, `ssh`, `su`, `source`, `trap`), or makes a file executable
 (`chmod`), the `argv`, `invocation`, `env-file-print`, `hooks-path-change`,
@@ -321,7 +348,7 @@ policy decision taken entry by entry.
     "excludes_lines_with": ["(historical reference)"], // optional; regex groups
     "excludes_other_repositories": true, // optional; this repository's files only
     "citation": "PDR-044; principles.md §...", // the doctrinal anchor
-    "reappraisal": "Re-assess whether the design is uniform ..." // positive direction
+    "reappraisal": "Re-assess whether the design is uniform ...", // positive direction
   }
   ```
 
@@ -579,7 +606,7 @@ The Read hook runs on the `Read` tool alone, and the prompt hook on the prompt's
 text; [secops](../directives/secops.md) says which tool to use for a file that
 may hold credentials. A Read of a path that is not a file has nothing to scan, and is silent. This is
 a broader fail-open posture than the dangerous-command/content guards above:
-those fail open *only* for the not-built case (loudly, as above) and fail
+those fail open _only_ for the not-built case (loudly, as above) and fail
 **closed** whenever a built guard misbehaves or times out.
 
 The hooks' commands quote every `${CLAUDE_PROJECT_DIR}`, which the
@@ -699,6 +726,7 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
   with the same state and lock. It prints the report, or the line that says why there is none, and ends,
   which wakes the Lead. After two looks in a row that found nothing, each a minimum wait after the last, it
   prints one line and ends. One watch runs in a checkout: a second one says so and ends with 1.
+
 - **The settings.** Everything about the project stands in one file that git ignores,
   `.claude/logs/alignment-check/settings.json` in the checkout that the session runs in:
 
@@ -715,6 +743,7 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
   Every entry is needed; `leaveOut` may be empty. Where the file is missing or wrong, the check looks at
   nothing, and says so once in a wait, with how to write it. To try again at once after a mend, remove
   `state.json` beside it. Write nothing that the file holds into a tracked file.
+
 - **Where it looks.** At the repositories that the list lets the project write to, and that are cloned here,
   without those that `leaveOut` names. The list must hold the clone of the records too, since that tells
   where the project's folder is. The goals in force are the newest dated file of the goals folder on
@@ -737,6 +766,7 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
     were run by hand outside it.
 
   No test repeats this: try it again when the arguments change.
+
 - **How it is registered.** Under `adds` of the variant `lead-coordinator`, in
   `.agent/sub-agents/templates/coordinator.md`: the same entry under `Stop` and under `PostToolUse`, with
   `asyncRewake: true` and a `timeout` of 960 seconds. `pnpm portability:fix` renders it into
@@ -796,7 +826,7 @@ moves. The hook is an observer: it has no key in `policy.json`, and stops no too
 - **How it is registered.** Under `claude` of the variant `coordinator`, in
   `.agent/sub-agents/templates/coordinator.md`; `lead-coordinator` extends it and has it too.
   `pnpm portability:fix` renders both. So it runs only in a session started with `claude --agent
-  coordinator` or `claude --agent lead-coordinator`, and only in a folder whose trust dialog was accepted.
+coordinator` or `claude --agent lead-coordinator`, and only in a folder whose trust dialog was accepted.
 - **What it does not see.** An agent that hangs after it was woken by its own background work, since no call
   starts that run: it is told of at the next look, whatever event brings it. A wait ends with the session.
   An agent that the person stopped in the interface while it only waited, for which the host may leave no
@@ -828,11 +858,11 @@ moves. The hook is an observer: it has no key in `policy.json`, and stops no too
 
 ## Platform Support
 
-| Platform | Upstream hook surface | Repo activation |
-| --- | --- | --- |
-| Claude Code | Native lifecycle hooks | Soft `SessionStart` identity context, with a short text after a compaction that sends a session back to its role's definition, `PreToolUse` command/content guards and a never-blocking `PreCompact` observer in tracked `.claude/settings.json` |
-| Codex CLI | Stable lifecycle hooks | Soft `SessionStart` identity context in tracked `.codex/config.toml` |
-| GitHub Copilot CLI | Not reassessed in this Codex research pass as of 2026-07-25 | No Copilot-native activation; INHERITS the Claude `PreToolUse` activation and is enforced through the dispatcher's `copilot-compat-string` route (live observation recorded in `policy.json`) |
+| Platform           | Upstream hook surface                                       | Repo activation                                                                                                                                                                                                                                  |
+| ------------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Claude Code        | Native lifecycle hooks                                      | Soft `SessionStart` identity context, with a short text after a compaction that sends a session back to its role's definition, `PreToolUse` command/content guards and a never-blocking `PreCompact` observer in tracked `.claude/settings.json` |
+| Codex CLI          | Stable lifecycle hooks                                      | Soft `SessionStart` identity context in tracked `.codex/config.toml`                                                                                                                                                                             |
+| GitHub Copilot CLI | Not reassessed in this Codex research pass as of 2026-07-25 | No Copilot-native activation; INHERITS the Claude `PreToolUse` activation and is enforced through the dispatcher's `copilot-compat-string` route (live observation recorded in `policy.json`)                                                    |
 
 See `.agent/memory/executive/cross-platform-agent-surface-matrix.md` for the
 full local support status. The version-pinned catalogue records the official

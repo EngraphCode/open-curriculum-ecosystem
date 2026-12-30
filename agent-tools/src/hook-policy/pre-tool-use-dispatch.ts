@@ -1,7 +1,8 @@
 import { isEntryModule } from '../core/entry-module.js';
 import { claudePolicyRoutes } from './claude-adapter.js';
 import { renderClaudeDecision } from './claude-renderer.js';
-import { dispatchPreToolUse, type RunPreToolUseDispatchOptions } from './dispatcher.js';
+import type { RunPreToolUseDispatchOptions } from './dispatch-defaults.js';
+import { dispatchPreToolUse } from './dispatcher.js';
 
 /**
  * Composition root for the unified PreToolUse hook: one artefact serves the

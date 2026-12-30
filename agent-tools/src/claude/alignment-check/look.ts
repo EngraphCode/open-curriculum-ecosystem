@@ -15,13 +15,16 @@ const LOOK_LIMIT_MS = 30_000;
 /** How many commands of a long row run beside each other. */
 const AT_A_TIME = 8;
 
-/** What the looks run their commands with. */
-export interface LookContext extends Pick<CheckPorts, 'now' | 'run' | 'changedAt'> {
+/** What a command is run with. */
+export interface CommandContext extends Pick<CheckPorts, 'now' | 'run'> {
   readonly cwd: string;
   readonly environment: Environment;
-  /** When the last look must have ended. */
+  /** When the last command must have ended. */
   readonly endsAt: Date;
 }
+
+/** What the looks take from the computer. */
+export interface LookContext extends CommandContext, Pick<CheckPorts, 'changedAt'> {}
 
 /** What the looks of one check, or of one count, that began at a time run their commands with. */
 export function lookContext(
@@ -63,7 +66,7 @@ export async function fewAtATime<Item, Answer>(
 export function git(
   folder: string,
   args: readonly string[],
-  context: LookContext,
+  context: CommandContext,
 ): Promise<Result<string, string>> {
   return look('git', ['-C', folder, ...args], context);
 }
@@ -77,7 +80,7 @@ export function fetchOrigin(folder: string, context: LookContext): Promise<Resul
 export function look(
   command: string,
   args: readonly string[],
-  context: LookContext,
+  context: CommandContext,
 ): Promise<Result<string, string>> {
   const left = context.endsAt.getTime() - context.now().getTime();
   if (left <= 0) {

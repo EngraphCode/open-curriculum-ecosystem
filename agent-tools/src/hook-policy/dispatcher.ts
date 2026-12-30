@@ -1,18 +1,17 @@
-import { diskCheckoutHooks, type CheckoutHooks } from './checkout-hooks.js';
-import { closedRepositoriesOf, type ClosedRepositories } from './closed-repositories.js';
+import type { CheckoutHooks } from './checkout-hooks.js';
+import type { CloneBranches } from './clone-branches.js';
+import type { ClosedRepositories } from './closed-repositories.js';
+import {
+  applyDispatchDefaults,
+  type HookOutputWriter,
+  type RunPreToolUseDispatchOptions,
+} from './dispatch-defaults.js';
 import type { PolicyDecision } from './evaluate.js';
 import { parseHookInput, readStreamText } from './hook-input.js';
-import { POLICY_URL, REPO_ROOT } from './policy-loader.js';
-import { loadPolicySnapshot, policyUnusable, type PolicySnapshot } from './policy-snapshot.js';
-import {
-  diskPriorReadEdge,
-  priorContentReader,
-  REQUEST_READ_BUDGET,
-} from './prior-content-read.js';
-import { primaryCheckoutOf, type PrimaryCheckout } from './primary-checkout.js';
-import { protectedFileTest, type FindProtected } from './protected-files.js';
-import { otherRepositoryTest } from './repository-identity.js';
-import { diskTellOnce, type TellOnce } from './unjudged-kinds.js';
+import { policyUnusable, type PolicySnapshot } from './policy-snapshot.js';
+import type { PrimaryCheckout } from './primary-checkout.js';
+import type { FindProtected } from './protected-files.js';
+import type { TellOnce } from './unjudged-kinds.js';
 import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
 
 /**
@@ -35,7 +34,7 @@ import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
  * memoised snapshot accessor for un-injected sections, the prior-content
  * reader for Write payloads, the tests for a file in another repository and for one
  * that no subagent changes, the clone's primary checkout, the repositories it closes for writes,
- * and the hooks of the checkouts.
+ * the hooks of the checkouts, and the branches of the clones.
  */
 export interface PolicyRouteContext {
   /** The parsed hook stdin payload. */
@@ -62,6 +61,8 @@ export interface PolicyRouteContext {
   readonly tellOnce: TellOnce;
   /** Whether a checkout's hooks are installed (disk by default). */
   readonly checkoutHooks: CheckoutHooks;
+  /** The branches of a clone in which a command would make another (git and GitHub by default). */
+  readonly cloneBranches: CloneBranches;
 }
 
 /**
@@ -79,89 +80,12 @@ export interface PolicyRoute {
   readonly evaluate: (context: PolicyRouteContext) => Promise<PolicyDecision>;
 }
 
-/**
- * Minimal writable surface for the dispatcher's stdout/stderr seams —
- * structurally identical to the renderer's writer contract, declared here so
- * the generic dispatcher never imports a host-specific module.
- */
-interface HookOutputWriter {
-  write(text: string): void;
-}
-
 /** Render one canonical decision into a host's output contract. */
 export type RenderPolicyDecision = (
   decision: PolicyDecision,
   stdout: HookOutputWriter,
   stderr: HookOutputWriter,
 ) => void;
-
-/**
- * Injectable seams for the unified PreToolUse dispatcher (testing +
- * composition). Injected policy sections win over the snapshot; `loadSnapshot`
- * exists so tests can count loads and simulate failures.
- */
-export interface RunPreToolUseDispatchOptions {
-  readonly stdin?: AsyncIterable<string | Buffer>;
-  readonly stdout?: HookOutputWriter;
-  readonly stderr?: HookOutputWriter;
-  readonly policyUrl?: URL;
-  readonly bashPatterns?: readonly RawBlockedPattern[];
-  readonly contentPatterns?: readonly string[];
-  readonly scopedBlocks?: readonly ScopedContentBlockGroup[];
-  readonly readPriorContent?: (filePath: string) => string | null;
-  readonly isInOtherRepository?: (filePath: string) => boolean;
-  readonly findProtected?: FindProtected;
-  readonly primaryCheckout?: PrimaryCheckout;
-  readonly closedRepositories?: ClosedRepositories;
-  readonly tellOnce?: TellOnce;
-  readonly checkoutHooks?: CheckoutHooks;
-  readonly loadSnapshot?: (policyUrl: URL) => Promise<PolicySnapshot>;
-}
-
-/** The process's own streams, where none are given. */
-function streamDefaults(options: RunPreToolUseDispatchOptions) {
-  return {
-    stdin: options.stdin ?? process.stdin,
-    stdout: options.stdout ?? process.stdout,
-    stderr: options.stderr ?? process.stderr,
-  };
-}
-
-/** Where the policy is read from, and what is told of it. */
-function policyDefaults(options: RunPreToolUseDispatchOptions) {
-  return {
-    policyUrl: options.policyUrl ?? POLICY_URL,
-    loadSnapshot: options.loadSnapshot ?? loadPolicySnapshot,
-    tellOnce: options.tellOnce ?? diskTellOnce(REPO_ROOT),
-  };
-}
-
-/** What the bash route asks about the clone and its checkouts, read from the disk where none is given. */
-function checkoutDefaults(options: RunPreToolUseDispatchOptions) {
-  return {
-    primaryCheckout: options.primaryCheckout ?? primaryCheckoutOf(REPO_ROOT),
-    closedRepositories: options.closedRepositories ?? closedRepositoriesOf(REPO_ROOT),
-    checkoutHooks: options.checkoutHooks ?? diskCheckoutHooks(process.env),
-  };
-}
-
-/**
- * Apply default seams so the orchestrator stays under the complexity cap.
- */
-function applyDispatchDefaults(options: RunPreToolUseDispatchOptions) {
-  return {
-    ...streamDefaults(options),
-    ...policyDefaults(options),
-    ...checkoutDefaults(options),
-    bashPatterns: options.bashPatterns,
-    contentPatterns: options.contentPatterns,
-    scopedBlocks: options.scopedBlocks,
-    readPriorContent:
-      options.readPriorContent ?? priorContentReader(diskPriorReadEdge, REQUEST_READ_BUDGET),
-    isInOtherRepository: options.isInOtherRepository ?? otherRepositoryTest(REPO_ROOT),
-    findProtected: options.findProtected ?? protectedFileTest(REPO_ROOT),
-  };
-}
 
 /** Render a caught error's message for the stderr surface. */
 function formatGuardError(error: unknown): string {
@@ -240,6 +164,7 @@ export async function dispatchPreToolUse(
       closedRepositories: seams.closedRepositories,
       tellOnce: seams.tellOnce,
       checkoutHooks: seams.checkoutHooks,
+      cloneBranches: seams.cloneBranches,
     });
     render(decision, seams.stdout, seams.stderr);
     return { exitCode: 0 };

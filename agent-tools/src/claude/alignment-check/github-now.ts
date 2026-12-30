@@ -8,7 +8,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import { parseJsonLine } from '../../core/parse-json-line.js';
-import { git, linesOf, look, type LookContext } from './look.js';
+import { type CommandContext, git, linesOf, look, type LookContext } from './look.js';
 
 /** The most open pull requests of one repository that are listed. */
 const LISTED = 200;
@@ -44,7 +44,7 @@ export interface OpenPullRequests {
 /** Ask GitHub for the branches that it has now. */
 export async function headsOnGitHub(
   folder: string,
-  context: LookContext,
+  context: CommandContext,
 ): Promise<Result<HeadsOnGitHub, string>> {
   const printed = await git(
     folder,

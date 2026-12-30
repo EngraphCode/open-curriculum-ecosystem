@@ -83,6 +83,7 @@ function countingLoadSnapshot(): {
         contentPatterns: ok([]),
         scopedBlocks: ok([]),
         protectedFiles: ok(undefined),
+        unpushedBranches: ok(undefined),
         unjudgedKinds: [],
       });
     },
@@ -313,6 +314,7 @@ describe('dispatchPreToolUse', () => {
           contentPatterns: ok([]),
           scopedBlocks: ok([]),
           protectedFiles: ok(undefined),
+          unpushedBranches: ok(undefined),
           unjudgedKinds: [],
         }),
     });

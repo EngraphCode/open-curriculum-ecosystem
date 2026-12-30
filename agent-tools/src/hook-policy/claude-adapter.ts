@@ -1,4 +1,4 @@
-import { isAbsolute, resolve } from 'node:path';
+import { isAbsolute } from 'node:path';
 
 import { isJsonObject } from '../core/json.js';
 
@@ -7,11 +7,13 @@ import { extractBashCommand } from './blocked-patterns.js';
 import type { PolicyRoute, PolicyRouteContext } from './dispatcher.js';
 import { evaluateBashCommand, evaluateContentChanges, type PolicyDecision } from './evaluate.js';
 import { extractContentChanges, resolveContentPair } from './hook-input.js';
+import { placePath } from './place-path.js';
 import { REPO_ROOT } from './policy-loader.js';
 import { unwrapPolicySection } from './policy-snapshot.js';
 import { subagentEditRefusal, subagentCommandRefusal } from './subagent-refusal.js';
 import type { ScopedContentBlockGroup } from './types.js';
 import { notingUnjudgedKinds } from './unjudged-kinds.js';
+import { refusingNewBranch } from './unpushed-refusal.js';
 
 /**
  * The three production PreToolUse routes for the Claude hook contract (which
@@ -96,7 +98,8 @@ function matchesCompatStringShape(hookInput: unknown): boolean {
  * Evaluate the payload as a Bash command: injected `bashPatterns` win, and
  * only an un-injected section touches the memoised snapshot. The command runs in
  * the payload's working directory, which can be another checkout than the hook's.
- * A command that the patterns pass is then asked about the files that no subagent changes.
+ * A command that the patterns pass is then asked about the files that no subagent changes, and last,
+ * where every other rule passed it, about the branches it would make.
  */
 async function evaluateBashRoute(context: PolicyRouteContext): Promise<PolicyDecision> {
   const command = extractBashCommand(context.hookInput);
@@ -112,7 +115,11 @@ async function evaluateBashRoute(context: PolicyRouteContext): Promise<PolicyDec
   });
   const refusal =
     decision.kind === 'allow' ? await subagentCommandRefusal(command, folder, context) : undefined;
-  return refusal ?? notingUnjudgedKinds(decision, context, REPO_ROOT);
+  if (refusal !== undefined) {
+    return refusal;
+  }
+  const judged = await refusingNewBranch(decision, command, folder, context);
+  return notingUnjudgedKinds(judged, context, REPO_ROOT);
 }
 
 /**
@@ -190,30 +197,6 @@ function inOtherRepository(
 /** The payload's working directory, when the harness supplies one. */
 function payloadCwd(hookInput: unknown): string | undefined {
   return isJsonObject(hookInput) && typeof hookInput.cwd === 'string' ? hookInput.cwd : undefined;
-}
-
-/**
- * A payload path placed in the file system, trimmed as the tools trim it: an absolute path with its `.` and `..` segments
- * resolved, so the scoping reads it where it lands, never inside a directory it climbs back
- * out of; a relative one (the `apply_patch` program's form) resolved against the payload's
- * working directory when that directory is absolute; otherwise left as it is, for the scoping
- * to read as unplaced. A relative working directory has no place of its own (it would be
- * completed from the hook process's directory, a global read), so it places nothing: fail
- * closed.
- * A path that begins at the home folder is left as it is for the same reason.
- */
-export function placePath(
-  filePath: string | undefined,
-  cwd: string | undefined,
-): string | undefined {
-  const path = filePath?.trim();
-  if (path === undefined || path.startsWith('~/')) {
-    return path;
-  }
-  if (isAbsolute(path)) {
-    return resolve(path);
-  }
-  return cwd === undefined || !isAbsolute(cwd) ? path : resolve(cwd, path);
 }
 
 /** The Bash blocked-pattern route, covering all four recorded command containers. */

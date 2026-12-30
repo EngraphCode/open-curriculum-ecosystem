@@ -11,9 +11,11 @@ import {
   ProtectedFilesSchema,
   RawBlockedPatternSchema,
   ScopedContentBlockGroupSchema,
+  UnpushedBranchesRuleSchema,
   type ProtectedFiles,
   type RawBlockedPattern,
   type ScopedContentBlockGroup,
+  type UnpushedBranchesRule,
 } from './types.js';
 
 /** The repository root the hook policy belongs to; anchors the policy's root-anchored path scopes. */
@@ -97,6 +99,28 @@ export function parseProtectedFiles(policy: unknown): ProtectedFiles | undefined
       'The canonical hook policy hooks.preToolUseContent.protected_files was malformed.',
       { cause: parsed.error },
     );
+  }
+  return parsed.data;
+}
+
+/**
+ * Parse the rule on a new branch while others are unpushed from already-loaded
+ * policy data; `undefined` when the policy has no `unpushed_branches` section.
+ */
+export function parseUnpushedBranchesRule(policy: unknown): UnpushedBranchesRule | undefined {
+  if (
+    !isJsonObject(policy) ||
+    !isJsonObject(policy.hooks) ||
+    !isJsonObject(policy.hooks.preToolUse) ||
+    !('unpushed_branches' in policy.hooks.preToolUse)
+  ) {
+    return undefined;
+  }
+  const parsed = UnpushedBranchesRuleSchema.safeParse(policy.hooks.preToolUse.unpushed_branches);
+  if (!parsed.success) {
+    throw new Error('The canonical hook policy hooks.preToolUse.unpushed_branches was malformed.', {
+      cause: parsed.error,
+    });
   }
   return parsed.data;
 }

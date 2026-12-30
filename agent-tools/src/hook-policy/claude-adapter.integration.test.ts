@@ -6,11 +6,11 @@ import {
   claudeContentRoute,
   claudePolicyRoutes,
   copilotCompatStringRoute,
-  placePath,
 } from './claude-adapter.js';
 import type { PolicyRouteContext } from './dispatcher.js';
 import { REPO_ROOT } from './policy-loader.js';
 import type { PolicySnapshot } from './policy-snapshot.js';
+import { placePath } from './place-path.js';
 import { posixPath } from './test-helpers/posix-path.js';
 import type { ScopedContentBlockGroup } from './types.js';
 
@@ -38,6 +38,11 @@ function contextFor(
     tellOnce: () => false,
     checkoutHooks: {
       checkoutLacking: () => undefined,
+    },
+    cloneBranches: {
+      names: () => Promise.reject(new Error('no clone is asked in this test')),
+      unpushed: () => Promise.reject(new Error('no clone is asked in this test')),
+      limit: () => 1,
     },
     ...overrides,
   };
@@ -91,6 +96,7 @@ function snapshotWith(overrides: Partial<PolicySnapshot> = {}): PolicySnapshot {
     contentPatterns: ok([]),
     scopedBlocks: ok([]),
     protectedFiles: ok(undefined),
+    unpushedBranches: ok(undefined),
     unjudgedKinds: [],
     ...overrides,
   };

@@ -121,6 +121,18 @@ describe('the branches that stand still', () => {
   });
 });
 
+describe('a clone that lacks a commit of GitHub', () => {
+  it('is not counted, and the reason says so', async () => {
+    const answers = { 'for-each-ref': err('git ended with 129') };
+    expect(await tally('unpushed', { answers })).toMatchObject({
+      items: [],
+      notCounted: [
+        'someone/tools: git ended with 129, perhaps since the clone lacks a commit that GitHub has',
+      ],
+    });
+  });
+});
+
 describe('the open pull requests', () => {
   it('names each with its author, drafts and those of forks included', async () => {
     const answers = {

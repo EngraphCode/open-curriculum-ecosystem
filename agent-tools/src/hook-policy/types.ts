@@ -102,6 +102,18 @@ export const ProtectedFilesSchema = z
 /** The files that no subagent changes. Derived from {@link ProtectedFilesSchema}. */
 export type ProtectedFiles = z.infer<typeof ProtectedFilesSchema>;
 
+/**
+ * Zod schema for the rule on a new branch while others are unpushed. A policy with
+ * no such part has no such rule. The refusal names the branches, then gives
+ * `message`, which says the ways out, and the `citation`.
+ */
+export const UnpushedBranchesRuleSchema = z
+  .object({ message: z.string().min(1), citation: z.string().min(1) })
+  .readonly();
+
+/** The rule on a new branch. Derived from {@link UnpushedBranchesRuleSchema}. */
+export type UnpushedBranchesRule = z.infer<typeof UnpushedBranchesRuleSchema>;
+
 /** Resolved content-change shape extracted from a Claude Edit/Write payload. */
 export interface ContentChange {
   readonly newContent: string;

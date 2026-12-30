@@ -2,6 +2,7 @@ import { buildPreToolUseDenyResponse as buildBashDenyResponse } from './blocked-
 import { buildPreToolUseDenyResponse as buildContentDenyResponse } from './content-deny-response.js';
 import type { PolicyDecision } from './evaluate.js';
 import { PRE_TOOL_USE_EVENT_NAME } from './types.js';
+import { buildUnpushedDenyResponse } from './unpushed-refusal.js';
 
 /**
  * Claude-contract rendering of canonical policy decisions.
@@ -106,6 +107,9 @@ export function renderClaudeDecision(
           }),
         )}\n`,
       );
+      return;
+    case 'deny-unpushed-branches':
+      stdout.write(`${JSON.stringify(buildUnpushedDenyResponse(decision.over))}\n`);
       return;
     default: {
       const exhaustive: never = decision;
