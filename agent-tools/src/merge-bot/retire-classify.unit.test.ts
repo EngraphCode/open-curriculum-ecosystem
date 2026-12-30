@@ -6,10 +6,9 @@ import {
   classifyRemoteReread,
 } from './retire-classify.js';
 import { decideRetirement, type PlannedDelete } from './retire-decision.js';
-import { baseMismatch } from './retire-proof.js';
 import { noPullRequests } from './test-helpers/retire-pull-requests-double.js';
 
-/** What a ref or a default branch read again means, against the plan the decision made. */
+/** What a ref read again means, against the plan the decision made. */
 
 const BASE = { name: 'main', sha: '0'.repeat(39) + '1' };
 
@@ -62,27 +61,6 @@ describe('classifyRemoteReadback', () => {
     'reads $readback.kind after accepted=$accepted as $outcome.kind',
     ({ accepted, readback, outcome }) => {
       expect(classifyRemoteReadback(target, accepted, readback)).toEqual(outcome);
-    },
-  );
-});
-
-describe('baseMismatch', () => {
-  it('finds none when the identity repository reads the proven default name and tip', () => {
-    expect(baseMismatch(BASE, BASE)).toBeUndefined();
-  });
-
-  it.each([
-    { read: { name: 'trunk', sha: BASE.sha }, seen: `trunk@${BASE.sha}` },
-    { read: { name: 'main', sha: 'e'.repeat(40) }, seen: `main@${'e'.repeat(40)}` },
-    { read: undefined, seen: 'no default branch' },
-    { read: { name: 'tr\u202Eunk', sha: BASE.sha }, seen: `trunk@${BASE.sha}` },
-  ])(
-    'names what the identity repository read, $seen, against the proven default',
-    ({ read, seen }) => {
-      const mismatch = baseMismatch(BASE, read);
-
-      expect(mismatch).toContain(seen);
-      expect(mismatch).toContain(`main@${BASE.sha}`);
     },
   );
 });

@@ -62,9 +62,9 @@ export const RETIRE_USAGE = `merge-bot retire --branch <name> [--abandoned-by <w
   name; a default branch that GitHub reads with another name or tip than
   origin gave; a proof that needs --abandoned-by without it; a branch checked
   out, or mid-rebase or bisect, in any worktree; a local or tracking ref that
-  is symbolic; a name another ref matches when case is ignored; an origin that is not the bot identity's
-  repository; anything read again before the delete that changed. Names are
-  limited to ASCII letters, digits and . _ / -.
+  is symbolic; a name another ref matches when case is ignored; an origin that
+  is not the bot identity's repository; anything read again before the delete
+  that changed. Names are limited to ASCII letters, digits and . _ / -.
 
   An answer about pull requests that is missing, partial, of an unknown shape
   or too long to read whole is never "none": it fails the run (exit 1) before

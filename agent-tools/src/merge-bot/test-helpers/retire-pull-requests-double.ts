@@ -1,11 +1,15 @@
+import { z } from 'zod';
+
 import type { GithubApiFetch } from '../mint-installation-token.js';
 import type { DefaultBranchReading } from '../retire-parse.js';
 import type { PullRequestReadings } from '../retire-proof.js';
+import { FROM_BRANCH, INTO_BRANCH, INTO_PARENT } from '../retire-pull-request-lists.js';
 
 /**
  * GitHub for the `merge-bot retire` tests: the reads of a branch's pull
- * requests answered from a table, by what each asks for, and every other
- * call with one constant answer. It records no call.
+ * requests looked up in a fixed table, by the address, the query and the
+ * cursor of the request, and every other call given one constant answer. It
+ * records no call.
  */
 
 /** The fields a case may give a listed pull request, beyond its number. */
@@ -28,10 +32,11 @@ export function pullNode(number: number, fields: PullFields = {}): unknown {
   };
 }
 
-/** How a page may fall short of the whole list. */
+/** How a page may fall short of the whole list, or name another repository or default branch. */
 interface PageFields {
   readonly totalCount?: number;
   readonly next?: string;
+  readonly repository?: Partial<typeof REPOSITORY>;
 }
 
 /** The bot's repository as every list names it: its id, and its default branch with its tip. */
@@ -51,7 +56,11 @@ export function pullPage(
   nodes: readonly unknown[],
   page: PageFields = {},
 ): { readonly data: unknown } {
-  return { data: { repository: { ...REPOSITORY, pullRequests: connection(nodes, page) } } };
+  return {
+    data: {
+      repository: { ...REPOSITORY, ...page.repository, pullRequests: connection(nodes, page) },
+    },
+  };
 }
 
 /** One page of the open pull requests in the parent repository. */
@@ -60,7 +69,7 @@ export function parentPage(
   page: PageFields = {},
 ): { readonly data: unknown } {
   const parent = { pullRequests: connection(nodes, page) };
-  return { data: { repository: { ...REPOSITORY, isFork: true, parent } } };
+  return { data: { repository: { ...REPOSITORY, ...page.repository, isFork: true, parent } } };
 }
 
 /** What GitHub answers of a parent when the repository names none. */
@@ -73,7 +82,19 @@ export function noPullRequests(defaultBranch: DefaultBranchReading): PullRequest
   return { repositoryId: 'R_1', defaultBranch, heads: [], openInto: [], parentHeads: [] };
 }
 
-/** What GitHub answers about the branch's pull requests; what is left out is an empty list, or a missing ref. */
+/** One answer of GitHub: its status and its body. */
+export interface Reply {
+  readonly status: number;
+  readonly body: unknown;
+}
+
+/** The entry of `kept` for a pull request whose `refs/pull/N/head` is the commit `sha`. */
+export function keptHead(number: number, sha: string): readonly [number, Reply] {
+  const ref = `refs/pull/${String(number)}/head`;
+  return [number, { status: 200, body: { ref, object: { type: 'commit', sha } } }];
+}
+
+/** What GitHub answers about the branch's pull requests; a list left out is empty. */
 export interface PullRequestAnswers {
   /** The first page of those from the branch. */
   readonly from?: unknown;
@@ -83,44 +104,52 @@ export interface PullRequestAnswers {
   readonly into?: unknown;
   /** The list of the open ones in the parent; a repository that is no fork unless told. */
   readonly parent?: unknown;
-  /** `refs/pull/N/head`, by N. */
-  readonly kept?: ReadonlyMap<string, string>;
+  /** The answer to the read of `refs/pull/N/head`, by N. */
+  readonly kept?: ReadonlyMap<number, Reply>;
 }
 
-const reply = (status: number, body: unknown): ReturnType<GithubApiFetch> =>
-  Promise.resolve({ status, json: () => Promise.resolve(body) });
+const API = 'https://api.github.com';
 
-function keptAnswer(number: string, sha: string | undefined): ReturnType<GithubApiFetch> {
-  return sha === undefined
-    ? reply(404, { message: 'Not Found' })
-    : reply(200, { ref: `refs/pull/${number}/head`, object: { type: 'commit', sha } });
+const requestSchema = z.object({
+  query: z.string().optional(),
+  variables: z.object({ after: z.string().optional() }).optional(),
+});
+
+/** What tells one request from another: its address, its query and its cursor. */
+const keyOf = (url: string, query?: string, after?: string): string =>
+  JSON.stringify([url, query, after]);
+
+/** Every request the table answers, by its key. */
+function tableOf(answers: PullRequestAnswers): ReadonlyMap<string, Reply> {
+  const { from = pullPage([]), into = pullPage([]), parent = parentless(false) } = answers;
+  const list = (query: string, body: unknown, after?: string): [string, Reply] => [
+    keyOf(`${API}/graphql`, query, after),
+    { status: 200, body },
+  ];
+  return new Map([
+    list(FROM_BRANCH.query, from),
+    list(INTO_BRANCH.query, into),
+    list(INTO_PARENT.query, parent),
+    ...[...(answers.further ?? [])].map(([after, body]) => list(FROM_BRANCH.query, body, after)),
+    ...[...(answers.kept ?? [])].map(([number, reply]): [string, Reply] => [
+      keyOf(`${API}/repos/acme/widgets/git/ref/pull/${String(number)}/head`),
+      reply,
+    ]),
+  ]);
 }
 
-function fromAnswer(body: string, answers: PullRequestAnswers): unknown {
-  const cursor = /"after":"([^"]*)"/u.exec(body)?.[1];
-  return cursor === undefined ? (answers.from ?? pullPage([])) : answers.further?.get(cursor);
-}
-
-/** The answer to one GraphQL body: a list by what it asks for, and `graphql` for any other. */
-function graphqlAnswer(body: string, graphql: unknown, answers: PullRequestAnswers): unknown {
-  if (body.includes('parent {')) {
-    return answers.parent ?? parentless(false);
-  }
-  if (body.includes('baseRefName: $branch')) {
-    return answers.into ?? pullPage([]);
-  }
-  return body.includes('headRefName: $branch') ? fromAnswer(body, answers) : graphql;
-}
-
-/** GitHub: the pull requests from `answers`, and every other call, all GraphQL, with `graphql`. */
+/** GitHub: the pull requests from `answers`, and every other call with `graphql`, which is no kept head. */
 export function githubAnswering(
   graphql: unknown,
   answers: PullRequestAnswers = {},
 ): GithubApiFetch {
+  const table = tableOf(answers);
   return (url, init) => {
-    const number = /\/git\/ref\/pull\/(\d+)\/head$/u.exec(url)?.[1];
-    return number === undefined
-      ? reply(200, graphqlAnswer(init.body ?? '', graphql, answers))
-      : keptAnswer(number, answers.kept?.get(number));
+    const { query, variables } = requestSchema.parse(JSON.parse(init.body ?? '{}'));
+    const { status, body } = table.get(keyOf(url, query, variables?.after)) ?? {
+      status: 200,
+      body: graphql,
+    };
+    return Promise.resolve({ status, json: () => Promise.resolve(body) });
   };
 }

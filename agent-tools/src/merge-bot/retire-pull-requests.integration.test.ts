@@ -5,11 +5,13 @@ import { readPullRequests } from './retire-pull-requests.js';
 import { failureMessage } from './test-helpers/result-failure.js';
 import {
   githubAnswering,
+  keptHead,
   parentless,
   parentPage,
   pullNode,
   pullPage,
   type PullRequestAnswers,
+  type Reply,
 } from './test-helpers/retire-pull-requests-double.js';
 
 /**
@@ -30,15 +32,16 @@ const read = (fetchImpl: GithubApiFetch, refWanted = (): boolean => true) =>
 const forbidding: GithubApiFetch = () =>
   Promise.resolve({ status: 403, json: () => Promise.resolve({ message: 'Forbidden' }) });
 
-/** The three lists whole, and one constant answer to the read of a kept head. */
-const keptHeadAnswering =
-  (status: number, body: unknown): GithubApiFetch =>
-  (url, init) =>
-    url.includes('/git/ref/')
-      ? Promise.resolve({ status, json: () => Promise.resolve(body) })
-      : answering({ from: pullPage([pullNode(7)]) })(url, init);
-
 const answering = (answers: PullRequestAnswers): GithubApiFetch => githubAnswering({}, answers);
+
+/** The three lists whole, with pull request 7 closed, and `reply` to the read of its kept head. */
+const sevenKept = (reply: Reply): GithubApiFetch =>
+  answering({ from: pullPage([pullNode(7)]), kept: new Map([[7, reply]]) });
+
+/** A page that reads the default branch at `oid`. */
+const at = (oid: string) => ({
+  repository: { defaultBranchRef: { name: 'main', target: { oid } } },
+});
 
 describe('readPullRequests', () => {
   it('reads each one from the branch, the kept head of the finished ones, and the open ones into it', async () => {
@@ -52,7 +55,7 @@ describe('readPullRequests', () => {
       pullNode(12, { state: 'OPEN', headRefName: 'feat/y', baseRefName: 'feat/x' }),
     ]);
 
-    expect(await read(answering({ from, into, kept: new Map([['7', SHA]]) }))).toEqual({
+    expect(await read(answering({ from, into, kept: new Map([keptHead(7, SHA)]) }))).toEqual({
       ok: true,
       value: {
         repositoryId: 'R_1',
@@ -74,7 +77,7 @@ describe('readPullRequests', () => {
       answering({
         from: pullPage([pullNode(7)], { totalCount: 2, next: 'c1' }),
         further: new Map([['c1', pullPage([pullNode(8, { state: 'OPEN' })], { totalCount: 2 })]]),
-        kept: new Map([['7', SHA]]),
+        kept: new Map([keptHead(7, SHA)]),
       }),
     );
 
@@ -153,7 +156,6 @@ describe('readPullRequests', () => {
       what: 'errors beside the parent',
       answers: { parent: { ...parentPage([]), errors: [{ message: 'timed out' }] } },
     },
-    { what: 'no kept head for a finished one', answers: { from: pullPage([pullNode(7)]) } },
   ])('fails, never reading none, on $what', async ({ answers }) => {
     expect((await read(answering(answers))).ok).toBe(false);
   });
@@ -164,21 +166,40 @@ describe('readPullRequests', () => {
   ])('fails when the read of a kept head answers $what', async ({ ref, type }) => {
     const body = { ref, object: { type, sha: SHA } };
 
-    expect((await read(keptHeadAnswering(200, body))).ok).toBe(false);
+    expect((await read(sevenKept({ status: 200, body }))).ok).toBe(false);
   });
 
-  it('fails when two of the lists name different repositories', async () => {
-    const parent = {
-      data: {
-        repository: { id: 'R_2', defaultBranchRef: null, isFork: false, parent: null },
-      },
-    };
+  it('fails when GitHub has no kept head for a finished one', async () => {
+    const missing = sevenKept({ status: 404, body: { message: 'Not Found' } });
 
-    expect((await read(answering({ parent }))).ok).toBe(false);
+    expect(failureMessage(await read(missing))).toContain('Not Found');
+  });
+
+  it('gives the default branch as the last list read it, when it moved between them', async () => {
+    const result = await read(
+      answering({
+        from: pullPage([], at('2'.repeat(40))),
+        into: pullPage([], at('3'.repeat(40))),
+        parent: parentPage([], at('4'.repeat(40))),
+      }),
+    );
+
+    expect(result).toMatchObject({
+      ok: true,
+      value: { defaultBranch: { name: 'main', sha: '4'.repeat(40) } },
+    });
+  });
+
+  const elsewhere = { repository: { id: 'R_2' } };
+  it.each([
+    { what: 'into the branch', answers: { into: pullPage([], elsewhere) } },
+    { what: 'in the parent', answers: { parent: parentPage([], elsewhere) } },
+  ])('fails when the list $what comes from another repository', async ({ answers }) => {
+    expect(failureMessage(await read(answering(answers)))).toContain('different repositories');
   });
 
   it("gives GitHub's message on a kept head with nothing a terminal would obey", async () => {
-    const refused = keptHeadAnswering(403, { message: 'For\u001Bbid\u202Eden' });
+    const refused = sevenKept({ status: 403, body: { message: 'For\u001Bbid\u202Eden' } });
 
     expect(failureMessage(await read(refused))).toContain('Forbidden');
   });

@@ -123,12 +123,16 @@ describe('executePlan, a remote delete', () => {
       const outcome = await carryOut(plan, reopened(REMOTE_TIP), remoteSha);
 
       expect(outcome).toMatchObject({ kind: 'refused' });
+      expect(JSON.stringify(outcome)).toContain('#7 is open from this branch');
     },
   );
 
   it('refuses when the pull requests are those of another repository than the delete goes to', async () => {
     const elsewhere = ok(reading(REMOTE_TIP, { repositoryId: 'R_2' }));
 
-    expect(await carryOut(plan, elsewhere, REMOTE_TIP)).toMatchObject({ kind: 'refused' });
+    const outcome = await carryOut(plan, elsewhere, REMOTE_TIP);
+
+    expect(outcome).toMatchObject({ kind: 'refused' });
+    expect(JSON.stringify(outcome)).toContain('read in another repository');
   });
 });

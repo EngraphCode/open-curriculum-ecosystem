@@ -14,7 +14,7 @@ import {
   runRetire,
   type GitWorld,
 } from './test-helpers/retire-cli-double.js';
-import { pullNode, pullPage } from './test-helpers/retire-pull-requests-double.js';
+import { keptHead, pullNode, pullPage } from './test-helpers/retire-pull-requests-double.js';
 
 /**
  * `merge-bot retire` through the front door where pull requests decide. A
@@ -36,7 +36,7 @@ const REMOTE_ONLY: GitWorld = {
     remote: { sha: REMOTE_TIP, onBase: false },
   }),
 };
-const CLOSED = { from: pullPage([pullNode(7)]), kept: new Map([['7', REMOTE_TIP]]) };
+const CLOSED = { from: pullPage([pullNode(7)]), kept: new Map([keptHead(7, REMOTE_TIP)]) };
 
 describe('merge-bot retire, by a pull request', () => {
   it('retires a local branch that a closed pull request keeps, with no citation, and reports the proof', async () => {
@@ -49,7 +49,7 @@ describe('merge-bot retire, by a pull request', () => {
       }),
     };
     const run = await runRetire(RUN, world, {
-      pullRequests: { from: pullPage([pullNode(7)]), kept: new Map([['7', LOCAL_TIP]]) },
+      pullRequests: { from: pullPage([pullNode(7)]), kept: new Map([keptHead(7, LOCAL_TIP)]) },
     });
 
     expect(run.exit).toBe(0);
