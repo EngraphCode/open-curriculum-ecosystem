@@ -36,7 +36,9 @@ describe('limitsReport', () => {
   });
 
   it('asks for a report first, then for a wait with an end, and then for a stop', () => {
-    expect(limitsReport([HUNG])).toMatch(/SendMessage.*Monitor.*3 minutes.*TaskStop/u);
+    expect(limitsReport([HUNG])).toMatch(
+      /SendMessage.*Monitor on `sleep 170`.*3 minutes.*TaskStop/u,
+    );
   });
 
   it('tells a starter that reads it to act for itself', () => {

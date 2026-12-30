@@ -280,7 +280,8 @@ Failure semantics:
   over the lines that `read` takes, and a loop that compares `SECONDS`, the time that
   `date` gives in a format, or a variable that it counts. The comparison stands in the
   loop's condition, or decides a `break`, `exit` or `return`: just before it, or as the
-  condition of the `if` that holds it. Where that cannot be told, the loop passes. More
+  condition of the `if` that holds it. Where that cannot be told, the loop mostly passes; a way
+  out in an `if` or in braces is always told. More
   than 50 loops in one another are refused unread. Not seen are a loop in a script file
   or in a here-document that a shell reads, and `gh pr checks --watch`, `gh run watch`
   and `gh event listen` with no time limit. Only the Bash tool is judged, and not the
