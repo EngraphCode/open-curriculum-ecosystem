@@ -18,8 +18,9 @@ a PDR is proposed or applied, and before a directive or a rule is edited.
       - **Drift** from it: does the trinity still say how work happens, the templates which stack we use, a PDR's Notes
         what this repo is? Drift is commoner than contradiction, and shows only to a deliberate look.
    2. **Write each find in the session's own record:** the surface, the kind of change, and one sentence with the evidence
-      and the proposed amendment. The user is given no list of them. What only the user can decide goes to them on a card
-      as it is found, one decision each, as `.agent/skills/start-right/references/putting-a-question.md` says.
+      and the proposed amendment. The user is given no list of them. What waits for the user's answer is not written in
+      the session's record: it goes on its card as it is found. What only the user can decide goes to them on a card as
+      it is found, one decision each, as `.agent/skills/start-right/references/putting-a-question.md` says.
    3. **Who edits, and with whose consent.**
       - **Only a Coordinator edits these files or, where none runs, a solo session with the owner's permission. Never a
         sub-agent,** in any pass

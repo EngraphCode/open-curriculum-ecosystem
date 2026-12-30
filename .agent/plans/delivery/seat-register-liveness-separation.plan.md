@@ -126,8 +126,9 @@ the five icons, in the other plan's step 1c.
 1c, because both change the same files and those marks matter more. Without that
 step it still ships whole: the two marks would stand beside the old icons.
 
-**Fit with work under way in the same code.** The reader follows the shape of the
-bell's, in a module of its own, with one line where the segments are joined.
+**Fit with work under way in the same code.** The reader follows the shape that
+the bell's reader had before pull request 971 took the bell out: a module of its
+own, with one line where the segments are joined.
 
 ## Estimate
 
