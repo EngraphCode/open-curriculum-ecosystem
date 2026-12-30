@@ -29,7 +29,7 @@ What they leave unsaid:
 The node governs no work until it carries the whole stamp, and only the owner's word gives that.
 
 - **One exception:** where a ratified strategic node names the delivery node and leaves its writing to the Implementer at pickup, the delivery node's own stamp holds nothing up: to wait for it would ask the owner twice. This holds only where the ratified node, or the design it serves, fixes the mechanism. A node that would choose one goes to the owner for ratification before the build.
-- **Many items for one agreement** go in one numbered list, which the owner accepts with one word, or declines by number.
+- **Many items that belong to one decision** may go on one card, which asks one yes to them all and says what that yes covers. The items stand in the node, and the owner is given no list to work through. An item that needs a decision of its own gets a card of its own.
 
 ## Change it
 

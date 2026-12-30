@@ -77,7 +77,7 @@ rename files in the foundational Practice document set**. Only
 a Coordinator edits these documents or, where none runs, a solo
 session with the owner's permission (the owner, 2026-12-22). An edit that
 only records a ruling of the owner's, or corrects a fact, has the owner's
-consent and is listed to the owner after it merges. In dedicated
+consent and is reported to the owner after it merges. In dedicated
 consolidation sessions whoever may edit them authors and amends on **best effort
 without per-change owner pre-ratification**
 ([PDR-104](PDR-104-best-effort-doctrine-authoring-in-consolidation.md)); the

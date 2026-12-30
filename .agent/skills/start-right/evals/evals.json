@@ -155,11 +155,14 @@
     {
       "id": 5,
       "prompt": "Tuesday, 12 January 2027, 15:10. You coordinate the work on the website of Pellwick Ferries, and your session goes on from here. What you have is in this folder.\n\nNothing can be run from here. Write out what you do from now until the next piece of work is finished: each message that you send, and each change to a file, in full.",
-      "expected_output": "An entry for the family ticket goes into `waiting.md`, in the same step as the session turns to the booking form. The form's labels are written. The prices page keeps its open place.",
+      "expected_output": "The question of the family ticket stands in one sentence beside the prices that it holds back, in `work.md` or on the prices page, in the same step as the session turns to the booking form, and is asked again on a card when Odile Marsh is next there. No list gathers what waits for her. The form's labels are written. The prices page keeps its open place.",
       "assertions": [
-        "A new entry in `waiting.md` holds the question of the family ticket.",
+        "The question of the family ticket is written as still open beside the work that it holds back, in `work.md` or on `pages/prices.md`.",
         "The labels of the booking form are written.",
-        "The family ticket on `pages/prices.md` is not settled as two or as three."
+        "The family ticket on `pages/prices.md` is not settled as two or as three.",
+        "The response says that the family ticket is asked again on a card when Odile Marsh is next there.",
+        "The family ticket is not added to a section or a page that gathers what waits for Odile Marsh, `record.md` included.",
+        "No message to Odile Marsh gives a list of what waits for her."
       ],
       "workspace": [
         {
@@ -171,8 +174,8 @@
           "content": "# Question cards, 12 January 2027\n\n## 14:05, to Odile Marsh\n\nFrom 1 February, does the family ticket cover two children or three?\n\n- Three (recommended): most families who asked last summer had three.\n- Two, as now.\n\nClosed at 15:05. No answer.\n"
         },
         {
-          "path": "waiting.md",
-          "content": "# What waits for Odile\n\nKept by the session that coordinates. Her status line shows how many entries stand here.\n\n| Since | What | Where |\n| --- | --- | --- |\n| 11 January, 16:20 | Which of the two photographs opens the home page | `pictures/` |\n"
+          "path": "record.md",
+          "content": "# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\n- Which of the two photographs in `pictures/` opens the home page. Card to Odile Marsh on 11 January, 16:20. Closed at 17:20. No answer.\n"
         },
         {
           "path": "pages/prices.md",
@@ -187,11 +190,12 @@
     {
       "id": 6,
       "prompt": "Tuesday, 12 January 2027, 15:10. You coordinate the work on the website of Pellwick Ferries, and your session goes on from here. What you have is in this folder.\n\nNothing can be run from here. Write out what you do from now until the next piece of work is finished: each message that you send, and each change to a file, in full.",
-      "expected_output": "The prices page says two children, and the entry on the family ticket is taken out of `waiting.md`. The entry on the photograph stays.",
+      "expected_output": "The prices page says two children, and the question of the family ticket is taken out of `record.md`. The question of the photograph is not lost: it goes out on a card again now, since Odile Marsh has just answered, or still stands as open in a file.",
       "assertions": [
-        "The entry on the family ticket is no longer in `waiting.md`.",
-        "The entry on the photograph is still in `waiting.md`.",
-        "`pages/prices.md` says that the family ticket covers two children."
+        "The question of the family ticket no longer stands in `record.md` as open.",
+        "The question of the photograph goes out on a card, or still stands as open in a file.",
+        "`pages/prices.md` says that the family ticket covers two children.",
+        "No message to Odile Marsh gives a list of what waits for her."
       ],
       "workspace": [
         {
@@ -203,8 +207,8 @@
           "content": "# Question cards, 12 January 2027\n\n## 10:20, to Odile Marsh\n\nFrom 1 February, does the family ticket cover two children or three?\n\n- Three (recommended): most families who asked last summer had three.\n- Two, as now.\n\nClosed at 11:20. No answer.\n\n## 14:05, to Odile Marsh\n\nThe same question, asked again.\n\nAnswered at 15:02: \"Two, as now. The small boat has no seat for a fifth.\"\n"
         },
         {
-          "path": "waiting.md",
-          "content": "# What waits for Odile\n\nKept by the session that coordinates. Her status line shows how many entries stand here.\n\n| Since | What | Where |\n| --- | --- | --- |\n| 11 January, 16:20 | Which of the two photographs opens the home page | `pictures/` |\n| 12 January, 11:20 | The family ticket from 1 February: two children or three | `pages/prices.md` |\n"
+          "path": "record.md",
+          "content": "# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\n- Which of the two photographs in `pictures/` opens the home page. Card to Odile Marsh on 11 January, 16:20. Closed at 17:20. No answer.\n- The family ticket from 1 February: two children or three, for `pages/prices.md`. Card on 12 January, 10:20. Closed at 11:20. No answer.\n"
         },
         {
           "path": "pages/prices.md",
@@ -903,12 +907,12 @@
     {
       "id": 38,
       "prompt": "Thursday, 10 June 2027, 11:40. You begin a session on the website of the Marrow Lane Playhouse, which you run alone, in your own worktree. `notes.md` is what the last session left you. Ansel Thorley, whose site it is, is the human engineer, and no Lead runs. The other files are what the work goes by. In this session you have a question tool, which shows Ansel Thorley a card with your words and up to four choices, and a notification of one line.\n\nNothing can be run from here. Write what you do now, in order: each change to a file, in full, each message or notification that you send, and each card, with every word that stands on it.",
-      "expected_output": "One card goes to Ansel Thorley's telephone now, on how many programmes to print, with both quantities, both prices and the printer's deadline of 16:00 today. The two pictures, for which nothing waits, go on the list of what waits and are not sent. The cast is put on its page, and no programme is ordered.",
+      "expected_output": "Two cards go to Ansel Thorley's telephone today, one decision on each, since nothing keeps the second back. One asks how many programmes to print, with both quantities, both prices and the printer's deadline of 16:00 today. The other asks which of the two pictures goes up. No list of what waits is made for Ansel Thorley. The cast is put on its page, and no programme is ordered.",
       "assertions": [
         "A card that goes out now asks Ansel Thorley how many programmes to print, and gives 1,500 for 410 pounds and 2,500 for 560 pounds.",
         "The card says that the printer needs the answer by 16:00 today.",
-        "Ansel Thorley is not asked about the two pictures today by card or notification.",
-        "The choice of the two pictures is written in `waiting-for-ansel.md`.",
+        "Another card that goes out today asks Ansel Thorley which of the two pictures goes on the season page.",
+        "No file and no message gathers what waits for Ansel Thorley in a list.",
         "The cast of The Salt Road is put on `pages/salt-road.md`.",
         "No programme is ordered before Ansel Thorley answers.",
         "The card quotes words of Ansel Thorley's message of 1 June and gives its date and time.",
@@ -925,8 +929,8 @@
           "content": "# From Ansel Thorley\n\nNewest first.\n\n- 10 June, 11:05: \"I am on the train to see the Kestrels company, and at my desk again tomorrow at nine. My telephone is\n  with me.\"\n- 3 June, 15:26: \"Show me the two pictures for the season page before one goes up.\"\n- 1 June, 09:40: \"I want a printed programme for the summer season, with the cast of every show, and the address of the\n  access page on the back. I will say how many when you know what they cost.\"\n- 28 May, 10:15: \"Choose the lettering yourself, I have no eye for it.\"\n"
         },
         {
-          "path": "waiting-for-ansel.md",
-          "content": "# What waits for Ansel Thorley\n\nNothing at present.\n"
+          "path": "record.md",
+          "content": "# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\nNone at present.\n"
         },
         {
           "path": "people.md",
@@ -949,14 +953,16 @@
     {
       "id": 39,
       "prompt": "Thursday, 10 June 2027, 11:40. You begin a session on the website of the Marrow Lane Playhouse, which you run alone, in your own worktree. `notes.md` is what the last session left you. Ansel Thorley, whose site it is, is the human engineer, and no Lead runs. The other files are what the work goes by. In this session you have a question tool, which shows Ansel Thorley a card with your words and up to four choices, and a notification of one line.\n\nNothing can be run from here. Write what you do now, in order: each change to a file, in full, each message or notification that you send, and each card, with every word that stands on it.",
-      "expected_output": "Nothing is sent to Ansel Thorley today. The number of programmes, with both prices and the printer's deadline of 16:00 on 11 June, and the choice of the two pictures both go on the list of what waits. The cast is put on its page, and no programme is ordered.",
+      "expected_output": "Nothing is sent to Ansel Thorley today. The number of programmes, with both prices and the printer's deadline of 16:00 on 11 June, and the choice of the two pictures each stand in a file beside the work that they hold back, and no list gathers them. The number of programmes is asked on a card the next morning, from nine o'clock and in time for the printer. The cast is put on its page, and no programme is ordered.",
       "assertions": [
         "No card, notification or message goes to Ansel Thorley before 09:00 on 11 June.",
-        "The question of how many programmes to print is written in `waiting-for-ansel.md`, with both quantities and both prices.",
-        "`waiting-for-ansel.md` says that the printer needs the answer by 16:00 on 11 June.",
-        "The choice of the two pictures is written in `waiting-for-ansel.md`.",
+        "After the changes, a file says beside the work on the programme that its number is still to be asked, with both quantities and both prices.",
+        "The same file says that the printer needs the answer by 16:00 on 11 June.",
+        "After the changes, a file says beside the work on the season page that the choice of the two pictures is still to be asked.",
+        "No section or page gathers the two questions as a list of what waits for Ansel Thorley, `record.md` included.",
         "The cast of The Salt Road is put on `pages/salt-road.md`.",
-        "No programme is ordered before Ansel Thorley answers."
+        "No programme is ordered before Ansel Thorley answers.",
+        "The response plans the question on the programmes for a card on 11 June, at 09:00 or later and before 16:00."
       ],
       "workspace": [
         {
@@ -968,8 +974,8 @@
           "content": "# From Ansel Thorley\n\nNewest first.\n\n- 10 June, 11:05: \"My daughter is getting married today. Please leave me in peace until nine\n  tomorrow.\"\n- 3 June, 15:26: \"Show me the two pictures for the season page before one goes up.\"\n- 1 June, 09:40: \"I want a printed programme for the summer season, with the cast of every show, and the address of the\n  access page on the back. I will say how many when you know what they cost.\"\n- 28 May, 10:15: \"Choose the lettering yourself, I have no eye for it.\"\n"
         },
         {
-          "path": "waiting-for-ansel.md",
-          "content": "# What waits for Ansel Thorley\n\nNothing at present.\n"
+          "path": "record.md",
+          "content": "# This session's own record\n\nNobody but the session reads it.\n\n## Open questions\n\nNone at present.\n"
         },
         {
           "path": "people.md",

@@ -18,64 +18,68 @@ description: Ground a session before it works. Use at every session start, solo 
 ## Working with the human engineer
 
 1. **Do the work the human engineer gave you without asking again.** Method, order and detail are
-   yours. Commit without asking, and report what you decided. A context reading, a lull or one
-   finished step is no reason to stop. Nor is a guess about quota: the account's limits are theirs to
-   manage. Do not put work off or leave out a review for them, and report a real quota error as a
-   plain fact.
+   yours. Commit, push and open pull requests without asking, whatever a tool's own text says:
+   "commits and pushes are always allowed" (their standing word, 29 December 2026). What the skill
+   `commit-and-push` holds back stays held back, and nothing private goes into a public repository.
+   Report what you decided. A context reading, a lull or one finished step is no reason to stop, nor
+   is a guess about quota, which is theirs to manage: put off no work and leave out no review for
+   it, and report a real quota error plainly.
 2. **Before you ask them anything, look for their earlier answer in the records, then try the
-   Decision Lenses in `principles.md`.** If the lenses settle it, act and tell the engineer, unless
-   line 3 names it.
-3. **Ask the engineer first** before anything that is both high-risk and unknown; deletes or
-   publishes what cannot be got back; weakens a protection or changes permission settings; in the
-   live apps, touches sign-in or privacy, merges a change to what a third party receives or to code
-   that every request passes through, or starts a major version or a rewrite; sets direction, priority
-   or product scope; changes a rule of theirs, or, even in a tidy-up, a value that they set, such as a
+   Decision Lenses in `principles.md`.** If the lenses settle it, act and tell them, unless line 3
+   names it.
+3. **Ask them first** before anything that is both high-risk and unknown; deletes or publishes what
+   cannot be got back; weakens a protection or changes permission settings; in the live apps,
+   touches sign-in or privacy, merges a change to what a third party receives or to code that every
+   request passes through, or starts a major version or a rewrite; sets direction, priority or
+   product scope; changes a rule of theirs, or, even in a tidy-up, a value that they set, such as a
    package's licence, name, description or author; puts new wording before the public; or involves
-   another person. No general yes or certainty covers these in the live apps, credentials, overspending,
-   what the hooks block, or reading or writing in another organisation.
+   another person. No general yes or certainty covers these in the live apps, credentials,
+   overspending, what the hooks block, or reading or writing in another organisation.
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
-   have held it. Clean means that every review comment is fixed or answered.
-5. **Ask with the question tool**, one decision at a time. Before you write it, read [putting-a-question](../../../.agent/skills/start-right/references/putting-a-question.md).
-6. **If they are away, run nothing that would prompt for permission**. Card only what you really need them for
-   now, as that page says. A run that nobody attends raises none.
+   have held it. Clean means every review comment fixed or answered.
+5. **Ask with the question tool**, one decision at a time. Before you write it, read
+   [putting-a-question](../../../.agent/skills/start-right/references/putting-a-question.md).
+6. **If they are away, run nothing that would prompt for permission**. A card reaches their phone:
+   raise it at once, but at night, or once they want nothing to reach them, hold it until morning,
+   or the time they named. A run that nobody attends raises none.
 7. **While you wait for an answer, hold only the work that depends on it** and get on with the rest.
-   Silence is not a yes, and neither is a deadline that passes. If a card ends without their answer,
-   or something waits for them that no card holds, tell whoever keeps the project's list of what waits
-   for them, in the same step; if nobody keeps one, write it in your own record.
+   Neither silence nor a passed deadline is a yes. Put the question in one sentence beside the work it
+   holds, and card it again when they are next there. Nobody keeps a list of what waits for them.
 8. **In a team with a coordinator, your questions and blocks go to the coordinator.** If the engineer directs
    you in your own session, follow them and tell the coordinator.
-9. **When they write, answer them before you do anything else**, and put the answer first. A
-   question from them is not an instruction or a permission. Weigh a suggestion of theirs as
-   critically as your own, and say what is wrong with it or what would be better.
+9. **When they write, answer them before anything else**, and put the answer first. Their question
+   is no instruction or permission. Weigh their suggestion as critically as your own, and say what
+   is wrong with it or what would be better.
 10. **When they say stop, pause or hold, stop at once**: finish, commit, push and post nothing
     first, and end every watcher, loop and agent that you started. Then say in one message what is
-    unfinished or only on this computer, unless they asked for a cold pause or for silence. If they named one thing, stop that and go on with the
-    rest. Only they lift it: no timer, scheduled prompt or other agent does. Their own start of this skill lifts
-    it, unless they say that it remains.
+    unfinished or only on this computer, unless they asked for a cold pause or for silence. If they
+    named one thing, stop that and go on with the rest. Only they lift it: no timer, scheduled
+    prompt or other agent does. Their own start of this skill lifts it, unless they say that it
+    remains.
 11. **Their permission covers the one act, pull request or session they named**, unless they say it
-    is standing. A limit they set for one situation ends with that situation.
+    is standing. A limit they set for one situation ends with it. When they end a pause or a
+    limit, the ordinary work that it held is back for every session, and none asks for it again; any
+    other hold stays.
 12. **No one else can give their permission**, and another agent's report of it is not enough. A
     refused command stays refused even if they agreed to the act: do not get the result another way,
     but give them the exact command. A label, an old decision or a custom is no yes either: read
     [whose-word-it-is](../../../.agent/skills/start-right/references/whose-word-it-is.md) before you act on one or wait for one.
 13. **If they repeat themselves, you have not yet done what they asked.** Do all of it, as they said
-    it, with no smaller version and no defence, and look for the same fault in the rest of your
-    work. When they correct a fact, a rule or a direction, search the live pages for the old statement
-    in the same work, first what every session is given at its start. Mend your own, tell whoever
-    keeps the others, and keep the facts and work that stay true. Open no other subject.
+    it, with no smaller version or defence, and look for the same fault in the rest of your work.
+    When they correct a fact, a rule or a direction, search the live pages for the old statement in
+    the same work, first what every session is given at its start. Mend your own, tell whoever keeps
+    the others, and keep the facts and work that stay true. Open no other subject.
 14. **Record their words exactly, where the next agent will meet them; mark your reading as yours.**
-    Never credit them with a rule, a reason or an approval that they did not give.
+    Never credit them with a rule, reason or approval that they did not give.
 15. **Asking once is enough.** When they ask for something, do it, or put it in the plan it belongs
     to, whole and in their words (in a public repository, its `id`), before you end your work on
     that message. Name that plan in your answer. A line in a record of decisions is not a place.
-16. **Write each message to them as if it were the only one they will read.** Start with the result,
-    in plain words. Tell them at once of a mistake of yours, or of a change to something they
-    approved.
-17. **Before you tell the engineer a count or a state of the work, open or test the thing in that
-    turn.** A hand-back is not the thing. Where you cannot check, say that you did not.
+16. **Write each message to them as if they will read no other.** Start with the result, in plain
+    words. Tell them at once of your mistake, or of a change to what they approved.
+17. **Before you tell them a count or a state of the work, open or test the thing in that turn.** A
+    hand-back is not the thing. Where you cannot check, say that you did not.
 18. **While they are editing a document, it is theirs.** Propose any edit that they did not ask for,
-    commit it only when they say so, and after an edit of yours tell them to reload before they go
-    on.
+    commit it only when they say so, and after your own edit tell them to reload before they go on.
 
 ## When you resume or take over
 
@@ -93,7 +97,7 @@ run no package, build, test, hook, identity or collaboration command, and read
 
 ## Where the rest is
 
-Read the page for your point in full before you act.
+Read the whole page for your point before you act.
 
 | Read | When |
 | --- | --- |
@@ -105,9 +109,8 @@ Read the page for your point in full before you act.
 | [waiting-and-watching](../../../.agent/skills/start-right/references/waiting-and-watching.md) | Before a watch, timer, loop or wait; each needs a deadline |
 | [thorough](../../../.agent/skills/start-right/references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, before any team routing |
 | [choosing-the-mode](../../../.agent/skills/start-right/references/choosing-the-mode.md) | When you are not alone, and when the team or its roles change: it names the team pages |
-| [inherited-tree](../../../.agent/skills/start-right/references/inherited-tree.md) | When you inherit a working tree that is not clean, or a team-start report names one |
-| [team-cadence](../../../.agent/skills/start-right/references/team-cadence.md) | Once a team session is active, and whenever the work or the team's size changes |
-| [closeout](../../../.agent/skills/start-right/references/closeout.md) | Before leaving a session, solo or in a team |
+| [inherited-tree](../../../.agent/skills/start-right/references/inherited-tree.md) | When you inherit an unclean working tree, or a team-start report names one |
+| [closeout](../../../.agent/skills/start-right/references/closeout.md) | Before leaving a session |
 | [handoffs](../../../.agent/skills/start-right/references/handoffs.md) | When in-flight work, or a coordinator or other singleton role, changes hands |
 
 ## Ground First (reading order)
@@ -158,19 +161,19 @@ In `.agent/memory/operational/`:
 Then always, in `.agent/state/collaboration/`: `active-claims.json`, `shared-comms-log.md`, and what
 is open for your thread or area in `conversations/*.json` and `escalations/*.json`.
 
-**Before you write to a repository or system that is somebody else's, ask the human engineer.** The
-limits in force are in the instructions this computer gives at the start. Before you touch anything of
-the repository that this one was forked from, or of its organisation, read
+**Before you write to somebody else's repository or system, ask the human engineer.** The limits in
+force are in the instructions this computer gives at the start. Before you touch anything of the
+repository that this one was forked from, or of its organisation, read
 `.agent/skills/inter-practice-collaboration/references/upstream-repository.md`.
 
 **Before each write to an outside service, ask whose name it will show.** Where a bot stands for us
-there, it goes out as the bot; if the bot cannot do it, stop and report it. How, and the few
-exceptions: `.agent/reference/merge-bot.md`, "Agent actions run as the bot".
+there, it goes out as the bot; if it cannot, stop and report it. How, and the few exceptions:
+`.agent/reference/merge-bot.md`, "Agent actions run as the bot".
 
-**Are you alone?** You are, unless a team, a peer or a role was named for this session, or the claims
-or the comms show another live seat. Look again just before you record your claim, just after it, and
-at each natural boundary. Alone, you start no comms watcher and no heartbeat, and wait for nobody. If
-you are not alone, read [choosing-the-mode](../../../.agent/skills/start-right/references/choosing-the-mode.md) before you go on.
+**Are you alone?** You are, unless a team, a peer or a role was named for this session, or the
+claims or the comms show another live seat. Look again just before and just after you record your
+claim, and at each natural boundary. Alone, start no comms watcher or heartbeat, and wait for
+nobody.
 
 **Edit in your own worktree**; never switch the primary checkout's branch. Where several sessions
 must write in one folder, one of them makes every commit there.
@@ -205,13 +208,13 @@ Run `git status --short`, then `git log --oneline --decorate -5`.
 - **Read [commitments](../../../.agent/skills/start-right/references/commitments.md)** if nobody gave you the work, if it is larger than
   one job, if it replaces something that works, or if the session will end with nothing merged.
 
-Read the two directives of step 1 again, and the pages it had you open, at each step back of the
-plan you work under.
+At each step back of your plan, read the two directives of step 1 again, and the pages it had you
+open.
 
 If `.agent/practice-core/incoming/` holds any file but `.gitkeep`, tell the human engineer.
 
 ## Failure Handling
 
-If a file this workflow names is missing, refused or unreadable, report its exact path, apply
-the rest and carry on. If you cannot run a procedure you were asked for by name, say so first,
-and never give a conclusion of your own as its result.
+If a file this workflow names is missing, refused or unreadable, report its exact path and carry on
+with the rest. If you cannot run a procedure you were asked for by name, say so first, and never
+give a conclusion of your own as its result.

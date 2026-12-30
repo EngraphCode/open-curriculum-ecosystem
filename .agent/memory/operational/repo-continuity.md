@@ -162,9 +162,10 @@ the skill `plan`. Each plan was written months ago: read it against the code fir
 - Architecture: [source-integration workspaces](../../plans-backlog-2026-07/architecture-and-infrastructure/current/oak-source-integration-workspaces.plan.md).
 - The Practice: [the fitness system](../../plans-backlog-2026-07/agentic-engineering-enhancements/current/fitness-system-closure-and-role-routing.findings.md),
   [the discovery hub](../../plans-backlog-2026-07/discovery/current/agent-readiness-discovery-hub.plan.md).
-- For the owner to decide: the reports on
+- Two reports that propose work, on
   [architectural fitness](../../reports/architectural-fitness-functions-concept-exploration-2026-07-15.md) and
   [mutation testing](../../reports/mutation-testing-incremental-rollout-concept-exploration-2026-07-15.md).
+  Whoever would take one up asks the owner about that one, on a card.
 
 What this page held until 2026-12-22, whole, is in `archive/repo-continuity-2026-12-22.md`. Beside the
 finished efforts it keeps four things with no other home, unchecked since they were written: the
