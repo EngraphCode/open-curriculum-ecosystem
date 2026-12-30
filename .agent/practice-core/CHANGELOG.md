@@ -4,6 +4,26 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-30 — one goal for each Coordinator, and two goals at a time
+
+- **The change.** A Coordinator works on one goal of the signed set, in place of two related areas. At most two
+  goals are in progress, each with one Coordinator, and the Lead holds none. Work between goals goes to one
+  agent, and the Lead notes where it fell. Routine upkeep is done in rounds by the Lead's agents.
+- **Why.** The owner, asking for it: a limit on the goals and not on the work means "that more resources are given to
+  finishing any one goal", and less change of subject for the Lead.
+- **What a receiving repo does.** It names who holds each goal in progress. Goals beyond two wait, or are set
+  down with a page to resume from; nothing is stopped only to meet the number if a goal is close to met.
+
+## [open-curriculum-ecosystem] 2026-12-30 — the goals are agreed by a skill, and the Reporter makes one check
+
+- **The change.** The Lead and the owner write, sign and change the goals by the skill `agree-goals`, with two
+  signatures. The owner's own edit of the file is a signature. The Goal Alignment Reporter is started afresh by a
+  hook in the Lead's session, or its watch, makes one check, reports and ends. What the entry below on three signatures says of
+  the Reporter's signature, and what older entries say of its session and its proposal, no longer holds.
+- **Why.** The owner asked for the split: it keeps the role narrow, and its start does not hang on the Lead's
+  memory.
+- **What a receiving repo does.** It takes the skill, the narrowed role and the hook together.
+
 ## [open-curriculum-ecosystem] 2026-12-30 — nobody keeps a list of what waits for the owner
 
 - **The change.** `roles.md` now says that what only the owner can decide or do goes to them at once, on a

@@ -34,8 +34,8 @@ delivered on each strand, with no quota and no judgement in it, so that a drift 
 
 The
 Lead Coordinator or, where there is none, the one Coordinator that the others
-have agreed on ("the Lead" below) gives the fold to a lane, whose seat works in the
-coordination worktree, which holds the coordination branch. The primary
+have agreed on ("the Lead" below) gives the fold to one of its own agents, as routine upkeep.
+That agent works in the coordination worktree, which holds the coordination branch. The primary
 checkout stays on the default branch.
 
 A coordination branch is always cut and named by the recipe in
@@ -62,8 +62,8 @@ Code found there already is taken out at once by `git revert`, and comes back by
 **The branch carries shared coordination-home state only** — fleet state, doctrine and
 memory surfaces. At the trigger check, read the commits since the cut: a work product with its
 own review contract (a report, a source change, a plan under active edit) belongs on a
-branch of its own, in the lane whose work it is; where no lane has it, the Lead gives it to one at
-claim time. One other than code found already on the
+branch of its own, in the lane whose work it is; where no lane has it, the Lead gives it to one
+agent of its own at claim time. One other than code found already on the
 branch is never re-cut out of history; the fold PR names it in §Scope and declares the class
 PDR-140 §Decision gives it: a served document or a plan under active edit is prose-class
 and carries the intake (a served document: records-class, verification point merge); a
