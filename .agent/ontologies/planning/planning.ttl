@@ -569,7 +569,7 @@ plan:hasAgreement a owl:ObjectProperty ;
 plan:hasPause a owl:ObjectProperty ;
   dcterms:identifier "01a2c467-7213-70be-95e4-b0617d5de250" ;
   rdfs:label "paused"@en ;
-  skos:definition "Where the work under this plan is paused: since when, and by which record. It stands beside the `state` and is none: the `state` stays as it is, and every limit counts the plan as before. It is not said of an initiative, which is `inactive` where it is not pursued, nor in place of `yielded`, which a delivery plan is while upkeep has its live place. Where the plan is not paused, leave the field out, and take it out when the work goes on."@en ;
+  skos:definition "Where the work under this plan is paused: since when, and by which record. It stands beside the `state` and is none: the `state` stays as it is, and every limit counts the plan as before. It is not said of an initiative, which is `inactive` where it is not pursued, nor in place of `yielded`, which a delivery plan is while upkeep has its live place. Where the plan is not paused, leave the field out. Take it out when the work goes on, and when the plan ends."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan ) ] ;
   rdfs:range plan:Pause ;
   rdfs:subPropertyOf plan:holds .
@@ -991,12 +991,13 @@ plan:agreedAt a owl:DatatypeProperty ;
   rdfs:domain plan:Agreement ;
   rdfs:range xsd:dateTime .
 
-plan:pausedAt a owl:DatatypeProperty ;
+plan:pausedOn a owl:DatatypeProperty ;
   dcterms:identifier "01a2c467-7216-77ca-9231-a41424061320" ;
-  rdfs:label "at"@en ;
-  skos:definition "The time from which the work is paused, read from the record that paused it."@en ;
+  rdfs:label "on"@en ;
+  skos:definition "The day from which the work is paused, as the record that paused it gives it."@en ;
+  skos:scopeNote "It is a day alone, with no time and no zone, since a record often gives no more. No time is made up for it, and no midnight."@en ;
   rdfs:domain plan:Pause ;
-  rdfs:range xsd:dateTime .
+  rdfs:range xsd:date .
 
 plan:saidAt a owl:DatatypeProperty ;
   dcterms:identifier "01a2b0de-6d9b-771a-841e-758534fcc2e6" ;
@@ -1197,7 +1198,7 @@ plan:textMark a owl:DatatypeProperty ;
 plan:agreementMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b00e-29db-765d-8ce1-f0814a1eab00" ;
   rdfs:label "agreement mark"@en ;
-  skos:definition "The mark that an agreement to a plan carries: the text mark with `state` and `requests` left out too, so that every other part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
+  skos:definition "The mark that an agreement to a plan carries: the text mark with `state`, `requests` and `paused` left out too, so that every other part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 
@@ -2253,7 +2254,7 @@ plan:hasStoppingCriterionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f5
 plan:hasAgreementStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-77f9-9bcb-ee7a17202f5a" ; plan:ofProperty plan:hasAgreement ; plan:staysFrom plan:never ;
   plan:staysBecause "A later agreement takes the place of an earlier one. `agreement-replaced` refuses one that is changed, moved or only taken out." .
 plan:hasPauseStays a plan:Staying ; dcterms:identifier "01a2c467-721e-7a20-bdde-32a7dc904b4b" ; plan:ofProperty plan:hasPause ; plan:staysFrom plan:never ;
-  plan:staysBecause "It is taken out when the work goes on, and that is how a plan resumes." .
+  plan:staysBecause "It is taken out when the work goes on, which is how a plan resumes, and when the plan ends." .
 plan:hasDecisionRecordStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-75c5-a2aa-2c95363aa055" ; plan:ofProperty plan:hasDecisionRecord ; plan:staysFrom plan:never ;
   plan:staysBecause "A record may be written while the work goes on, or after it." .
 plan:answersRequestStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-75f7-a5d3-1a59b71aa214" ; plan:ofProperty plan:answersRequest ; plan:staysFrom plan:never ;

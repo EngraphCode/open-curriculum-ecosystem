@@ -37,7 +37,7 @@ const WRITTEN_OUT = ofPlan('hasCheckpoint', 'hasStage');
 export interface Marks {
   /**
    * Of the text. That of a plan is of all but its own `id`, `version` and `agreed`, and that of a
-   * job card of all but its `state` and its `requests` too, the text of its parts included. That of a part is of what the part itself says, but for its own `id`: a part
+   * job card of all but its `state`, its `requests` and a `paused` too, which no card may have, the text of its parts included. That of a part is of what the part itself says, but for its own `id`: a part
    * that it holds is named there by its id, and has a mark of its own.
    */
   readonly text: string;

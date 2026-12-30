@@ -26,15 +26,15 @@ themes:
 # `done`: Ended with every criterion met.
 # `stopped`: Ended before every criterion was met.
 state:
-# Where the work under this plan is paused: since when, and by which record. It stands beside the `state` and is none: the `state` stays as it is, and every limit counts the plan as before. It is not said of an initiative, which is `inactive` where it is not pursued, nor in place of `yielded`, which a delivery plan is while upkeep has its live place. Where the plan is not paused, leave the field out, and take it out when the work goes on.
+# Where the work under this plan is paused: since when, and by which record. It stands beside the `state` and is none: the `state` stays as it is, and every limit counts the plan as before. It is not said of an initiative, which is `inactive` where it is not pursued, nor in place of `yielded`, which a delivery plan is while upkeep has its live place. Where the plan is not paused, leave the field out. Take it out when the work goes on, and when the plan ends.
 # A plan has one `paused` at most: the pause that holds now. Keep that one, and take the others out.
 paused:
   id: new
-  # The time from which the work is paused, read from the record that paused it.
-  # `paused` has two parts, each once: `at`, the time from which the work is paused, with its zone, such as 2001-02-03T04:05:06Z, and `path`, the record that paused it, as the repository, `/` and the path from there. Read both from that record. Where no record pauses the plan, take `paused` out.
-  at:
+  # The day from which the work is paused, as the record that paused it gives it.
+  # `paused` has two parts, each once: `on`, the day from which the work is paused, as the record gives it, with no time and no zone, such as 2001-02-03, and `path`, the record that paused it, as the repository, `/` and the path from there. Read both from that record. Where no record pauses the plan, take `paused` out.
+  on:
   # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
-  # `paused` has two parts, each once: `at`, the time from which the work is paused, with its zone, such as 2001-02-03T04:05:06Z, and `path`, the record that paused it, as the repository, `/` and the path from there. Read both from that record. Where no record pauses the plan, take `paused` out.
+  # `paused` has two parts, each once: `on`, the day from which the work is paused, as the record gives it, with no time and no zone, such as 2001-02-03, and `path`, the record that paused it, as the repository, `/` and the path from there. Read both from that record. Where no record pauses the plan, take `paused` out.
   path:
 # Why the plan was dropped.
 # A plan with `state: stopped` or `state: retired` has exactly one `why_dropped`, and any other plan has none.

@@ -32,7 +32,7 @@ const FIELDS = JSON.stringify({
   agreed: { '@id': `${PLAN}hasAgreement`, '@context': { at: `${PLAN}at` } },
   restores: { '@id': `${PLAN}restores`, '@context': { of: `${PLAN}toCriterion` } },
   requests: { '@id': `${PLAN}answersRequest`, '@context': { request: `${PLAN}toRequest` } },
-  paused: { '@id': `${PLAN}hasPause`, '@context': { at: `${PLAN}at` } },
+  paused: { '@id': `${PLAN}hasPause`, '@context': { on: `${PLAN}on` } },
   place: `${PLAN}place`,
   checkpoints: { '@id': `${PLAN}hasCheckpoint`, '@context': { when: `${PLAN}when` } },
   stages: { '@id': `${PLAN}hasStage` },
@@ -251,12 +251,13 @@ describe('what the marks of a plan leave out', () => {
     [
       'the pause of its work',
       'state: open',
-      `state: open\npaused:\n  - id: ${PAUSE}\n    at: this evening`,
+      `state: open\npaused:\n  - id: ${PAUSE}\n    on: this day`,
     ],
   ])('is %s too, for an agreement alone', async (_what, from, to) => {
     const [before, after] = [await markOf(PLAN_TEXT), await markOf(changed(from, to))];
 
     expect(after?.agreement).toStrictEqual(before?.agreement);
+    expect(after?.outline).toStrictEqual(before?.outline);
     expect(after?.text).not.toBe(before?.text);
   });
 

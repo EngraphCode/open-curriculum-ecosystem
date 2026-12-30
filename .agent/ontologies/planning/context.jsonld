@@ -52,9 +52,9 @@
     "paused": {
       "@id": "https://example.org/oce/planning#hasPause",
       "@context": {
-        "at": {
-          "@id": "https://example.org/oce/planning#pausedAt",
-          "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+        "on": {
+          "@id": "https://example.org/oce/planning#pausedOn",
+          "@type": "http://www.w3.org/2001/XMLSchema#date"
         },
         "path": "https://example.org/oce/planning#path"
       }

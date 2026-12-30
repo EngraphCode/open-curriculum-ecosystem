@@ -121,8 +121,23 @@ No initiative, strategic plan or delivery plan ends in the change that brings it
 ## A plan whose work is paused
 
 `plan:hasPause`, which an author types as `paused`, says of a strategic plan or a delivery plan that its work is paused,
-with `plan:pausedAt` and the `plan:path` of the record that paused it. It is no state, and lets nothing off: no rule on
-states and no limit reads it, and the plan counts by its `state` as before. An agreement does not cover it.
+with `plan:pausedOn`, the day from which it is paused, and the `plan:path` of the record that paused it. It is no state,
+and lets nothing off: no rule on states and no limit reads it, and the plan counts by its `state` as before. An agreement
+does not cover it. It is taken out when the work goes on, and when the plan ends.
+
+In a plan in Turtle, with a new id for the pause from `--ids`:
+
+```turtle
+@prefix : <https://example.org/oce/planning/> .
+@prefix p: <https://example.org/oce/planning#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:01900000-0000-7000-8000-000000000001 p:hasPause :01900000-0000-7000-8000-000000000002 .
+
+:01900000-0000-7000-8000-000000000002
+  p:pausedOn "2026-01-09"^^xsd:date ;
+  p:path "example/docs/guide.md" .
+```
 
 ## From when a property stays
 

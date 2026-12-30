@@ -542,7 +542,7 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "state: live\n",
-              "to": "state: live\npaused:\n  - id: {new1}\n    at: 2026-01-09T09:00:00Z\n    path: example/docs/guide.md\n"
+              "to": "state: live\npaused:\n  - id: {new1}\n    on: 2026-01-09\n    path: example/docs/guide.md\n"
             }
           ]
         }
@@ -2241,7 +2241,7 @@
             {
               "in": "example/strategic-plans/first-loans.md",
               "from": "state: active\n",
-              "to": "state: active\npaused:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    path: example/docs/guide.md\n"
+              "to": "state: active\npaused:\n  - id: {new9}\n    on: 2026-01-09\n    path: example/docs/guide.md\n"
             }
           ]
         }
