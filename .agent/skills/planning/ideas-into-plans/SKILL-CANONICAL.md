@@ -29,7 +29,7 @@ Nobody has to ask what became of their idea, or say it again. "The owner" is the
 
 **Many at once, or the owner away?** Read all first, and group those that touch the same plans: one analysis, one pull request and one reader for each group, each idea's words kept apart. Do all that needs no yes. Each question that the decision lenses leave open goes to the owner by step 6, as soon as it is ready. One message says what became of the ideas, so that one word can acknowledge several. Keep no list of what waits for them, anywhere. Nothing closes before that word.
 
-1. **Answer the person first:** what they asked, and what it would take. **Then put the idea in the inbox for ideas, at once:** one open issue, in the words of whoever had it. The inbox is the one that the project's management repository names, wherever the work itself is.
+1. **Answer the person first:** what they asked, and what it would take. **Then put the idea in the inbox for ideas, at once:** one open issue, in the words of whoever had it. The inbox is the one that the project's management repository names for whoever had the idea, wherever the work itself is.
    - If it was said before, link the earlier issue, and tell them what became of it.
    - With no inbox, or if you cannot write there, give it whole, word for word, to the Coordinator, or to the owner where there is none. Name it in every hand-back until they have said that it is in, or, with no inbox, that they have it.
    - Tell whoever asked where it is now: in, only once its issue stands.
@@ -62,4 +62,4 @@ Nobody has to ask what became of their idea, or say it again. "The owner" is the
 
 ## Only in this repository
 
-- **No idea is kept in this repository.** Ideas live in the project's management repository, whose own pages say where, and how to write there. The issue, the outcome of each wish and a reopened idea all stand there. If you cannot write there, give the idea whole, word for word, to your Coordinator, or to the owner where there is none.
+- **No idea is kept in this repository.** The project's management repository says where each goes, and how to write there: the owner's own ideas have a place of their own, and every other idea, an agent's or one that came from play, stands in the management repository itself. Both are brought to their end in the same way. The issue, the outcome of each wish and a reopened idea stand there, and never here. If you cannot write there, give the idea whole, word for word, to your Coordinator, or to the owner where there is none.
