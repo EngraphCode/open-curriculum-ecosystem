@@ -38,6 +38,24 @@ When reviewing, always ask:
 
 <!-- /component -->
 
+<!-- component: principles/whom-does-this-let-off -->
+
+**Whom does this let off, and where are the owner's own words for it?** No
+exceptions are allowed (`.agent/directives/principles.md`, Strict and
+Complete). Read the change itself, and not only its description: what breach
+would a rule, a check or a step have caught before that it now lets through,
+what does it put where an older exemption hides it, and what does a new rule
+leave out although its reason covers it? Each is a blocking finding of your
+gravest class, whatever it is called, and its first cure is to solve what
+made it needed. Only the owner's own words for that very thing clear it:
+quoted and dated, with a source that can be opened (a private one by its
+`id`). A yes of theirs is not stretched, and a brief, a plan or a review is
+not their word: hold the brief against it too. Where you cannot check their
+words, say so, and the finding still blocks until somebody has opened the
+source.
+
+<!-- /component -->
+
 Reuse existing patterns and avoid speculative "just in case" recommendations.
 
 ## Reading Requirements
@@ -199,7 +217,8 @@ each of these as one signal:
   patch, prettier-ignore, a new ignore entry for a vendor tool, etc.)
 - Split/merge churn on the same file-set within one workstream
 
-Each individual tactical fix may be correct. Their accumulation against the
+Each individual tactical fix may be correct in shape, though the question of
+whom it lets off, above, still blocks an exception. Their accumulation against the
 same shape is NOT — the shape itself is likely wrong. Do not silently approve
 the third fix; surface the ratchet count in the review output and recommend
 solution-class re-review.

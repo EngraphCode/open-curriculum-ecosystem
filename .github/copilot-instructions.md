@@ -16,3 +16,7 @@ allows — an inline comment that opens with "Observation:", or one list under o
 never as a blocking finding. Documentation, naming and wording items go in one such
 observation, not one comment each. Once the description records that the settlement budget
 is spent, items on code unchanged since your last review are observations, not findings.
+
+Something that the change lets off a rule, a check or a step is always a finding and never an
+observation, whatever the scope, the tests or the budget say, unless the owner's own words for it
+are quoted and dated, with their source.

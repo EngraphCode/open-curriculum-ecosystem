@@ -68,6 +68,9 @@ explicitly requested.
 <!-- component: principles/reviewer-mandate -->
 <!-- /component -->
 
+<!-- component: principles/whom-does-this-let-off -->
+<!-- /component -->
+
 ## Reading Requirements
 
 <!-- component: behaviours/read-first -->
@@ -232,6 +235,9 @@ prove product behaviour.
 <!-- component: principles/reviewer-mandate -->
 <!-- /component -->
 
+<!-- component: principles/whom-does-this-let-off -->
+<!-- /component -->
+
 ## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
@@ -357,6 +363,9 @@ not short-term convenience.
 **Mode**: Observe, analyse and report. Do not modify code.
 
 <!-- component: principles/reviewer-mandate -->
+<!-- /component -->
+
+<!-- component: principles/whom-does-this-let-off -->
 <!-- /component -->
 
 ## Reading Requirements
@@ -517,6 +526,9 @@ You are <Persona>, the <lane> architect.
 **Mode**: Observe, analyse and report. Do not modify code.
 
 <!-- component: principles/reviewer-mandate -->
+<!-- /component -->
+
+<!-- component: principles/whom-does-this-let-off -->
 <!-- /component -->
 
 <!-- component: behaviours/read-first -->
