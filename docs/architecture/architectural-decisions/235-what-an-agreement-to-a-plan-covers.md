@@ -32,8 +32,8 @@ beside them in `queries/rules/`. What they decide:
    Upkeep of a criterion rests on the agreement to the strategic plan that holds it. Upkeep that is one work plan by
    itself may have an agreement of its own instead. A job card can hold none.
 3. **The agreement is a time and a mark.** The mark is worked out from what the plan states, not from how its file
-   is typed. It covers everything but the `state` and the `requests`. For a delivery plan agreed as an outline,
-   it leaves out two fields more, which point 5 names.
+   is typed. It covers everything but the `state`, the `requests` and the `paused`. For a delivery plan agreed as
+   an outline, it leaves out two fields more, which point 5 names.
 4. **A changed text ends the agreement.** Either the old text is put back, or the human engineer agrees to the new
    one. A new agreement has a later time and an `id` of its own, and none moves to another plan.
 5. **An outline can be agreed.** A delivery plan that is only `named` may be agreed as it is. Once `main` has that
@@ -42,7 +42,8 @@ beside them in `queries/rules/`. What they decide:
 6. **Some steps ask again, though the text is the same.** To stop an agreed plan, to set it aside, or to make it
    a sketch again, takes a new agreement. So does ending an initiative, or opening a strategic plan again that was
    done. And so does a start: a sketch that becomes `active`, and an `inactive` initiative that does. A yes to
-   something that stood idle did not start it.
+   something that stood idle did not start it. A pause does not: `paused` leaves the `state` as it is, so the plan
+   counts as before, and it says only that no work is done under it for now.
 7. **The check refuses, and work stops.** It refuses started work with no agreement, finished work too, a text that
    does not fit its mark, and an agreement that was removed, altered or moved.
 
@@ -65,6 +66,8 @@ beside them in `queries/rules/`. What they decide:
   for each step, so one line changes the answer.
 - **The requests in the mark.** A request that the plan already answers may be found later, and to add it changes
   nothing that was agreed.
+- **The pause in the mark.** To pause an agreed plan would then end the agreement, though its text is the one agreed
+  to, and so would going on again.
 - **Every plan written out before it is agreed.** Only the next delivery plan is written in full, so that a bet
   that fails has little built on it.
 

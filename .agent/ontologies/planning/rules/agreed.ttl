@@ -14,7 +14,7 @@ rule:agreed-ahead a plan:Rule ;
 
 rule:agreed-text a plan:Rule ;
   dcterms:identifier "01a2aea3-130a-75e2-8552-f257782ca91a" ;
-  rdfs:comment "Compares the mark in the version that was agreed with that of the plan as it now stands without its `state` and its `requests`, for each plan, ended or not. For a delivery plan whose agreement the main branch has already, the mark of its outline will do, which leaves out its `checkpoints` and its `stages` too." ;
+  rdfs:comment "Compares the mark in the version that was agreed with that of the plan as it now stands without its `state`, its `requests` and its `paused`, for each plan, ended or not. For a delivery plan whose agreement the main branch has already, the mark of its outline will do, which leaves out its `checkpoints` and its `stages` too." ;
   sh:severity sh:Violation .
 
 rule:not-agreed a plan:Rule ;

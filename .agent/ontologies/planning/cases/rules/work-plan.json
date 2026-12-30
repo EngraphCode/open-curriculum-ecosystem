@@ -1097,6 +1097,18 @@
               "to": "## Intent\n\nWrite.\n\n## Who gains"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: open\npaused:\n  - id: {new1}\n    on: 2026-01-09\n    path: example/docs/guide.md\n"
+            }
+          ]
         }
       ],
       "twins": [
