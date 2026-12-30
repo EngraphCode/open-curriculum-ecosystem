@@ -133,9 +133,9 @@ and what the role owns and does not do in [`.agent/sub-agents/roles.md`](../../.
   and post nothing first. Then tell the owner, in the session, what is left unfinished, unless they
   asked for a cold pause or for silence. What the stop covers is in
   [`compaction.md`](../../checkpoint/references/compaction.md).
-- **A close leaves no record known to be untrue,** and every pushed branch in a pull request. At a pause,
-  unless they asked for a cold pause or for silence, what is untrue or outside a pull request is said to the
-  owner at once and mended at the owner's word.
+- **A close leaves no record known to be untrue,** and every branch, pushed or not, in a pull request or
+  deleted. At a pause, unless they asked for a cold pause or for silence, what is untrue or outside a pull
+  request is said to the owner at once and mended at the owner's word.
 - **A closing report has no list of what was not done.** What would go in such a list is the work queue, and
   the report waits for it; what is truly another session's is in a plan with its owner, and the report names
   the plan.
