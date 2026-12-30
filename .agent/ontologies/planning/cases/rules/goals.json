@@ -2084,6 +2084,42 @@
               "to": "Nearly."
             }
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2d000-0000-7000-8000-000000000002)"
+          ],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "do": "main has the second goal as accepted"
+            },
+            {
+              "do": "the set is signed again later"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "  plan:hasGoal g:01 , g:02 ;\n",
+              "to": "  plan:hasGoal g:01 ;\n"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "  plan:coversGoal g:01 , g:02 ;",
+              "to": "  plan:coversGoal g:01 ;"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "g:02 a plan:Goal ; plan:goalPlace 2 ;\n  plan:hasGoalStatement g:21 ;\n  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance g:61 .\ng:21 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Every tool comes back.\" .\ng:23 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"No tool is missing for a month.\" .\n",
+              "to": ""
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-02-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" .\n",
+              "to": ""
+            }
+          ]
         }
       ],
       "twins": [

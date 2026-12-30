@@ -28,12 +28,11 @@ WHERE {
     BIND("The main branch has a signature of the human engineer under this set of goals. Here it is gone or changed, and no later one is in its place. Put back the goals and the signature as the main branch has them. If a goal has to change, ask the human engineer. Once they agree, write their agreement as a signature with an address of its own, the time of their words in `plan:signedAt`, the words in `plan:signedWords` and `plan:signedMark` as new, and run `pnpm agent-tools:plans --stamp`." AS ?message)
   } UNION {
     GRAPH plan:onMain { ?subject plan:hasGoalAcceptance ?accepted }
-    ?subject a ?class .
     FILTER(
       NOT EXISTS { ?subject plan:hasGoalAcceptance ?accepted }
       || EXISTS { GRAPH plan:onMain { ?accepted ?field ?value } FILTER NOT EXISTS { ?accepted ?field ?value } }
     )
-    BIND("The main branch has the human engineer's acceptance that this is complete, and here it is gone or changed. Put it back as the main branch has it. What they want after that is a goal of a new set, which they sign." AS ?message)
+    BIND("The main branch has the human engineer's acceptance that this is complete, and here it is gone or changed. Put it back, and what it accepts if that is gone too, as the main branch has them. What they want after that is a goal of a new set, which they sign." AS ?message)
   }
   BIND(sh:Violation AS ?severity)
 }

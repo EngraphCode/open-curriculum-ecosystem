@@ -92,7 +92,7 @@ describe('the plans command over a file of goals', () => {
     expect(changed.output.join('\n')).toContain('signed-anew: main has another mark');
   });
 
-  it('misses one of main that was moved out of the folder of goals', async () => {
+  it('refuses one of main that was moved out of the folder of goals', async () => {
     const text = signed(GOALS);
     const moved = await run({ [FILE]: text }, { 'plans/after/goals/2027-01-05.ttl': text });
 
