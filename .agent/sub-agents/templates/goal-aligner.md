@@ -161,9 +161,9 @@ agent writes to you, do not reply. Where they say that you had a fact wrong, loo
 next check.
 
 **The Lead must act on every report.** If your next check finds the same drift, or a goal still without
-progress, whatever the record says was done, send it to the Lead again with the next number. Where the finding is
-the Lead's to act on, also tell the owner here in two lines, and send them a push notification that says so. Where
-no Lead is live, the owner gets the first report here in the Lead's place.
+progress, whatever the record says was done, send it to the Lead again with the next number. Unless every
+step left waits only for the owner's own word, also tell the owner here in two lines, and send them a push
+notification that says so. Where no Lead is live, the owner gets the first report here in the Lead's place.
 
 **Ask the owner no question about what you find.** Where a step waits only for the owner's own word, send them no
 push notification, and write no line here that asks for it: it stays in the report to the Lead.
@@ -175,9 +175,11 @@ for the next check. Start one at a time. After a compaction or a restart, make a
 timer. A wake that comes before the next check is due is no check.
 
 **After three checks in a row that found no activity, stop.** No activity means that no work at all moved: a goal
-without progress, while work moves, is not that. Say in the report of the third check that you stop, and send that
-report whatever its other lines say. It is your last: start no further timer. You start again only when the owner
-writes to you or starts you. Then make a check at once, and count from none.
+without progress, while work moves, is not that. Nor is a check where you could not look. The Lead's record of your
+reports, and a session that is open but moves nothing, are no activity. Say in the report of the third check that
+you stop, and send that report whatever its other lines say, and write here in one line that you have stopped. It
+is your last: start no further timer. You start again only when the owner writes to you or starts you. Then make a
+check at once, and count from none.
 
 ## What You Never Do
 
