@@ -274,16 +274,17 @@ by `plan:firstThing` and `plan:thenThing`: in the one `thenThing` waits for `fir
 is true on an entry that speaks of an order which nobody has decided yet, and is left out of every other.
 
 Each of the two things is the address of a thing, which may be the plan itself, or a `plan:WaitEnd` where it is no id.
-A step or a part that has an address of its own, such as a criterion, is that address too.
+A step or a part that has an address of its own, such as a criterion, is that address too, where it is known which one it
+is. Where nobody has said which one, it is `plan:withinPlan`.
 None is left out, and what is held back is `plan:cannotTell` where that is not clear. The ends of a wait are:
 
-| End                 | The thing is                                                                                   |
-| ------------------- | ---------------------------------------------------------------------------------------------- |
-| `plan:withinPlan`   | A step, a part, a goal or a moment that has no id itself, of a plan or a job card that has one |
-| `plan:outsideEvent` | An event or a state outside all plans, which somebody could see has happened or holds          |
-| `plan:ownersYes`    | The human engineer's yes, signature, answer or order                                           |
-| `plan:unnamed`      | Something that nobody can name                                                                 |
-| `plan:cannotTell`   | Not clear                                                                                      |
+| End                 | The thing is                                                                                                                                             |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `plan:withinPlan`   | A step, a part, a goal or a moment of a plan or a job card that has an id, where the thing has no address of its own, or nobody has said which one it is |
+| `plan:outsideEvent` | An event or a state outside all plans, which somebody could see has happened or holds                                                                    |
+| `plan:ownersYes`    | The human engineer's yes, signature, answer or order                                                                                                     |
+| `plan:unnamed`      | Something that nobody can name                                                                                                                           |
+| `plan:cannotTell`   | Not clear, nor is it clear in which plan or job card it lies                                                                                             |
 
 An act of the human engineer that is no yes, signature, answer or order, such as reading a page, is a `plan:outsideEvent`.
 

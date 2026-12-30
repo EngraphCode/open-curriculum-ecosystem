@@ -46,7 +46,7 @@ rule:told-wait-whole a sh:NodeShape ;
     [ sh:path plan:thenThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
     [ sh:path plan:holdsBack ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:HeldPart ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A wait that an entry tells has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`, and one `plan:holdsBack`, a `plan:HeldPart`. Where nobody can name a thing, write `plan:unnamed`, and `plan:cannotTell` where it is not clear what the thing is, or what is held back. Beside a thing that is `plan:withinPlan` stands `plan:firstWithin` or `plan:thenWithin`. It has no other field." .
+  sh:message "A wait that an entry tells has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`, and one `plan:holdsBack`, a `plan:HeldPart`. Where nobody can name a thing, write `plan:unnamed`, and `plan:cannotTell` where it is not clear what the thing is, nor in which plan or job card it lies, or where it is not clear what is held back. Beside a thing that is `plan:withinPlan` stands `plan:firstWithin` or `plan:thenWithin`. It has no other field." .
 
 rule:told-no-wait-whole a sh:NodeShape ;
   dcterms:identifier "01a2c3b3-ee5e-7b19-88e5-cf670d58c82d" ;
@@ -58,7 +58,7 @@ rule:told-no-wait-whole a sh:NodeShape ;
     [ sh:path plan:firstThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
     [ sh:path plan:thenThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] ;
   sh:severity sh:Violation ;
-  sh:message "What an entry tells not to wait has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`. Where nobody can name a thing, write `plan:unnamed`, and `plan:cannotTell` where it is not clear what the thing is. Beside a thing that is `plan:withinPlan` stands `plan:firstWithin` or `plan:thenWithin`. It has no `plan:holdsBack`, since nothing is held back, and no other field." .
+  sh:message "What an entry tells not to wait has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`. Where nobody can name a thing, write `plan:unnamed`, and `plan:cannotTell` where it is not clear what the thing is, nor in which plan or job card it lies. Beside a thing that is `plan:withinPlan` stands `plan:firstWithin` or `plan:thenWithin`. It has no `plan:holdsBack`, since nothing is held back, and no other field." .
 
 rule:told-within-plan a sh:NodeShape ;
   dcterms:identifier "01a2c437-6fe1-73cb-827c-425af59dbdef" ;
@@ -74,7 +74,7 @@ rule:told-within-plan a sh:NodeShape ;
       [ sh:not [ sh:path plan:thenThing ; sh:hasValue plan:withinPlan ] ; sh:property [ sh:path plan:thenWithin ; sh:maxCount 0 ] ]
     ) ] ;
   sh:severity sh:Violation ;
-  sh:message "A `plan:firstThing` that is `plan:withinPlan` has one `plan:firstWithin` beside it, and such a `plan:thenThing` has one `plan:thenWithin`: the id of the plan or the job card that the thing is a step, a part, a goal or a moment of. It is the id of a whole plan, never of a part of one, such as a criterion, and of one that this check reads: a plan of another repository is known only where the check is given that repository as a root, by `--root <repository>=<the folder of its plans>`. Beside any other value stands no such address: take it out, or write `plan:withinPlan`. Where the thing is a whole plan, or a step or a part with an address of its own, that address is the value itself, and `plan:withinPlan` is not used." .
+  sh:message "A `plan:firstThing` that is `plan:withinPlan` has one `plan:firstWithin` beside it, and such a `plan:thenThing` has one `plan:thenWithin`: the id of the plan or the job card that the thing is a step, a part, a goal or a moment of. It is the id of a whole plan, never of a part of one, such as a criterion, and of one that this check reads: a plan of another repository is known only where the check is given that repository as a root, by `--root <repository>=<the folder of its plans>`. Beside any other value stands no such address: take it out, or write `plan:withinPlan`. `plan:withinPlan` is for a thing that has no address of its own, or where nobody has said which one it is. Where the thing is a whole plan, or where it is known which step or part it is and that one has an address of its own, that address is the value itself, and `plan:withinPlan` is not used." .
 
 rule:told-end-declared a sh:NodeShape ;
   dcterms:identifier "01a2c43d-f64c-7740-8dc4-980f93e773fe" ;
