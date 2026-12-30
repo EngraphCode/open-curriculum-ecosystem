@@ -22,7 +22,7 @@ export const ALIGNMENT_CHECK_HELP_TEXT = [
   '',
   'It ends with a line of its own where a check gave no report, and after two looks in a row,',
   'a minimum wait apart, that found nothing moved: no push, no changed pull request, and no',
-  'commit or edit in a worktree. It ends too where what stands still holds something new.',
+  'commit or edit in a worktree, and no start of an agent.',
   '',
   'count: count now what stands still (unpushed branches, pushed branches with no open pull',
   'request, idle worktrees and open pull requests), print it and end. It starts no agent, and',
@@ -59,7 +59,7 @@ export async function runAlignmentCheckTopic(
   args: readonly string[],
 ): Promise<AgentToolsCliResult> {
   const [action, ...rest] = args;
-  if (action === '--help' || action === '-h') {
+  if (args.includes('--help') || args.includes('-h')) {
     return { exitCode: 0, stdout: `${ALIGNMENT_CHECK_HELP_TEXT}\n`, stderr: '' };
   }
   const act = actionOf(action, rest);

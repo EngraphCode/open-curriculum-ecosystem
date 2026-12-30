@@ -246,8 +246,19 @@ goal to work towards, that is what they work on, nothing else". In this order, b
    `Goal: <n>` instead, and Cricket and lookups need neither.
 3. **When the gate refuses, the work is not in the plan, so it is not done now.** Never name a plan that the piece does not
    carry out: the next check places a start by what it does. If the goal needs the piece, it goes into the plan first.
-4. **When a report names drift, stop each piece, and only then answer it** (`alignment-check answer --help`). Until all
-   have an answer, no agent starts. That the owner ordered a piece is no answer: ask, and let it wait.
+4. **When a report names drift, stop each piece, then answer it, then have it parked** (`pnpm agent-tools alignment-check answer`).
+   Until all have an answer, no agent starts. `--stopped`: nobody works on it now, whether it is parked or finished, and where.
+   `--wrong`: it is no drift of yours, and what shows it, such as the owner's words that gave it to another session. `--asked`:
+   put to the owner. If a work plan holds that piece, take the work plan out of the delivery plan by your own hand first. That
+   the owner ordered a piece is no answer: ask, and let it wait.
+5. **What the goal needs for its own upkeep is in its plan too:** one work plan for its records, the parking of stopped work and
+   the updating of checkouts. Once the plan has merged, set the goal again with the path in the primary checkout, since the
+   path in a worktree ends with it.
+
+**No program makes the judgement for you.** The owner, 2026-12-30: "programs compute, agents judge", and "no amount of tooling
+can prevent a poor decision, it can only provide information". That a start passes the gate, or a report says "aligned", does not
+show that the work is worth doing. Before you start a piece, say who will use it, in what circumstances, and what they can do
+then that they cannot do now. If the owner says a thing twice, stop, and look at what you are doing in its light.
 
 The gate does not see what you do by your own hand, or send to an agent that runs. Hold both to the same plan.
 
@@ -395,7 +406,7 @@ you read a remote branch. Ask for a few lines, never a whole log or diff.
 
 **Nothing that writes,** but the merge below and, through the agent-tools CLI, your identity, claims
 and comms, the questions routed to you, and, for your checkpoint, `skill-use harvest` and
-`skill-use report`, each under `pnpm --silent agent-tools`, and, as the Lead, the watch of the alignment check. No other `git fetch`, no `gh api`, no
+`skill-use report`, each under `pnpm --silent agent-tools`, and, as the Lead, `alignment-check` with `watch`, `goal` and `answer`. No other `git fetch`, no `gh api`, no
 `find`, and no option that writes a file or runs a program, such as `--output` on `git diff`, `log` and
 `show`, `--upload-pack` on `git ls-remote` or `--pre` on `rg`. Every commit, push and gate is a delegate's.
 

@@ -8,7 +8,6 @@ import {
   type FakeComputer,
   fakeComputer,
   INPUT,
-  SETTINGS_PATH,
 } from './test-helpers/in-memory-computer.js';
 
 const DRIFTING = [
@@ -64,6 +63,28 @@ function drifting(): FakeComputer {
   fake.files.set(`${CHECKOUT}/${GOAL_FILE}`, JSON.stringify(goal));
   return fake;
 }
+
+describe('the goal in hand', () => {
+  it('is given to the agent, with the words that gave it', async () => {
+    const { prompt } = await ask(drifting(), '10:00');
+    expect(prompt).toContain('The path is laid.');
+    expect(prompt).toContain('Lay the path.');
+    expect(prompt).not.toContain('No goal is in hand');
+  });
+
+  it('is said not to be there where there is none', async () => {
+    const { prompt } = await ask(fakeComputer(), '10:00');
+    expect(prompt).toContain('No goal is in hand');
+  });
+
+  it('is never taken for none where its file is broken, which the message says', async () => {
+    const fake = drifting();
+    fake.files.set(`${CHECKOUT}/${GOAL_FILE}`, '{}');
+    const { told, prompt } = await ask(fake, '10:00');
+    expect(told).toContain(GOAL_FILE);
+    expect(prompt).toBe('');
+  });
+});
 
 function kept({ files }: FakeComputer): string | undefined {
   return [...files].find(([path]) => path.includes('/reports/'))?.[1];
@@ -138,35 +159,5 @@ describe('the drift that a report names', () => {
     expect(told).toContain('Verdict: drifting');
     expect(told).toContain('no space left');
     expect(kept(fake)).toContain('Verdict: drifting');
-  });
-});
-
-describe('work that is directed elsewhere', () => {
-  it('is named in the message and in the kept report, each entry in one line', async () => {
-    const fake = fakeComputer();
-    const settings: unknown = JSON.parse(fake.files.get(SETTINGS_PATH) ?? '');
-    const elsewhere = [
-      {
-        repository: 'someone/tools',
-        branch: 'feat/one',
-        whose: 'another session',
-        words: 'Do this\nthere.',
-        at: '2000-01-01T09:00:00Z',
-      },
-    ];
-    fake.files.set(SETTINGS_PATH, JSON.stringify(Object.assign({}, settings, { elsewhere })));
-    const { told } = await ask(fake, '10:00');
-    for (const text of [told, kept(fake)]) {
-      const line = text?.split('\n').find((one) => one.includes('feat/one'));
-      expect(line).toContain('someone/tools');
-      expect(line).toContain('another session');
-      expect(line).toContain('Do this there.');
-    }
-  });
-
-  it('is not spoken of where there is none', async () => {
-    const fake = fakeComputer();
-    await ask(fake, '10:00');
-    expect(kept(fake)).toBe('Verdict: aligned\n');
   });
 });

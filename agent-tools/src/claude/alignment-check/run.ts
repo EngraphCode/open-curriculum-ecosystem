@@ -5,9 +5,9 @@
  * Two things ask for it, in the same way: a hook of the session (`hook-event.ts`) and a watch for the
  * time when the session is idle (`watch.ts`). Most asks end here at once. When the minimum wait has
  * passed, a look over the project's repositories, their worktrees and the starts of agents tells whether
- * anything moved, pushed or not. If so, an agent that can only read makes the check. What it reports is returned, for the entry
- * to hand to the session. At each look the program also counts what stands still (`count.ts`). Every message
- * carries that count, and a count that says something new is told also where nothing moved.
+ * anything moved, pushed or not. If so, an agent that can only read makes the check. What it reports is
+ * returned, for the entry to hand to the session. At each look the program also counts what stands still
+ * (`count.ts`), and the count goes with every message.
  *
  * @packageDocumentation
  */
@@ -17,14 +17,14 @@ import { posix } from 'node:path';
 import { type AgentStart, STARTS_FILE } from '../goal-gate/index-of-files.js';
 import { startsSince } from '../goal-gate/starts.js';
 import { findProject, type Project } from './clones.js';
-import { type Count, takeCount } from './count.js';
+import { takeCount } from './count.js';
 import { findGoalsFile } from './goals.js';
 import { hasMoved } from './has-moved.js';
 import { lookContext } from './look.js';
 import { makeReport, type Turn } from './make-report.js';
 import type { CheckInput, CheckPorts } from './ports.js';
 import { lookAtPushedWork } from './pushed-work.js';
-import { countOnlyMessage, failureMessage } from './report.js';
+import { failureMessage } from './report.js';
 import {
   AFTER_FAILURE_MS,
   afterFailure,
@@ -48,9 +48,9 @@ import { lookAtWorktrees } from './worktrees.js';
 export type CheckOutcome =
   /** The minimum wait has not passed, or another check runs. */
   | { readonly kind: 'not-due' }
-  /** Nothing moved since the last report, on GitHub or in a worktree, and the count holds nothing new. */
-  | { readonly kind: 'quiet'; readonly count: Count }
-  /** A report, the line that says why there is none, or the count alone; each with the count. */
+  /** Nothing moved since the last report, on GitHub or in a worktree, and no agent was started. */
+  | { readonly kind: 'quiet'; readonly count: string }
+  /** A report, or the line that says why there is none; each with the count, where one was made. */
   | { readonly kind: 'told'; readonly message: string };
 
 /**
@@ -118,27 +118,22 @@ async function check(turn: Turn, settings: CheckSettings, project: Project): Pro
     lookAtWorktrees(project, { since, marks: state.worktrees }, context),
   ]);
   // Looked for before the count, which may take all the time that the looks have left.
-  const goalsFile = hasMoved(state, pushed, worktrees, starts)
-    ? await findGoalsFile(project.records, settings.goals, context)
-    : undefined;
-  const before = state.standing;
+  const goalsFile = await findGoalsFile(project.records, settings.goals, context);
   const count = await takeCount(
-    { checkout, settings, beganAt, before, project, worktrees },
+    { checkout, settings, beganAt, project, worktrees },
     context,
     ports,
   );
-  const toldTurn = { ...turn, state: { ...state, standing: count.told } };
+  if (!hasMoved(state, pushed, worktrees, starts)) {
+    writeState(checkout, afterNoCheck(state, beganAt, settings.minimumWaitMs), ports);
+    return { kind: 'quiet', count };
+  }
   try {
-    if (goalsFile !== undefined) {
-      const looks = { goalsFile, pushed, worktrees, starts, count };
-      const report = await makeReport(toldTurn, settings, project, looks);
-      return told(report.ok ? report.value : `${fail(toldTurn, report.error)}\n${count.words}`);
-    }
-    const next = count.hasNews ? toldTurn.state : state;
-    writeState(checkout, afterNoCheck(next, beganAt, settings.minimumWaitMs), ports);
-    return count.hasNews ? told(countOnlyMessage(count.words)) : { kind: 'quiet', count };
+    const looks = { goalsFile, pushed, worktrees, starts, count };
+    const report = await makeReport(turn, settings, project, looks);
+    return told(report.ok ? report.value : `${fail(turn, report.error)}\n${count}`);
   } catch (error) {
-    return told(`${fail(toldTurn, messageOf(error))}\n${count.words}`);
+    return told(`${fail(turn, messageOf(error))}\n${count}`);
   }
 }
 

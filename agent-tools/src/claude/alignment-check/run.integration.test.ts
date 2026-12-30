@@ -85,9 +85,7 @@ describe('a check at an event of the session', () => {
     [
       'a pull request changed',
       'gh',
-      ok(
-        '[{"state":"OPEN","updatedAt":"2000-01-01T10:30:00Z","mergedAt":null,"closedAt":null,"headRefName":"feat/one","isCrossRepository":false,"mergeCommit":null}]\n',
-      ),
+      ok('[{"state":"OPEN","updatedAt":"2000-01-01T10:30:00Z","mergedAt":null,"closedAt":null}]\n'),
     ],
     ['the look could not be made', 'git', err('no network')],
   ])('makes a check after a wait in which %s', async (_case, command, answer) => {

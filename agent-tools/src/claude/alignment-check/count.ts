@@ -12,7 +12,6 @@ import { failureAsError } from '../../core/failure-as-error.js';
 import { findProject } from './clones.js';
 import { fetchOrigin, type LookContext, lookContext } from './look.js';
 import type { CheckInput, CheckPorts } from './ports.js';
-import type { CheckState } from './schedule.js';
 import {
   type CheckSettings,
   FOLDER,
@@ -22,7 +21,6 @@ import {
 } from './settings.js';
 import { type CountedFrom, countStanding } from './standing.js';
 import { countFailed, countFile, countMessage } from './standing-words.js';
-import { hasNews, toldAfter } from './told.js';
 import { lookAtWorktrees } from './worktrees.js';
 
 /** The file that holds every name of the last count, from the checkout's root. */
@@ -31,67 +29,43 @@ const COUNT_FILE = posix.join(FOLDER, 'standing.md');
 /** A worktree is idle after so many minimum waits, so that the end of a watch, after two, shows it. */
 const IDLE_WAITS = 2;
 
-/** What came of a count. */
-export interface Count {
-  /** What the Lead is shown. */
-  readonly words: string;
-  /** Whether it is worth a message of its own. */
-  readonly hasNews: boolean;
-  /** What to remember once the words went out. */
-  readonly told: CheckState['standing'];
-}
-
 /** What a count is taken from. */
 export interface CountTurn extends Omit<CountedFrom, 'idleSince'> {
   readonly checkout: string;
-  readonly settings: Pick<CheckSettings, 'coordinators' | 'minimumWaitMs'>;
+  readonly settings: Pick<CheckSettings, 'minimumWaitMs'>;
   readonly beganAt: Date;
-  /** What the Lead was told before. */
-  readonly before: CheckState['standing'];
 }
 
 /**
  * Count what stands still, as a part of a check.
  *
- * @remarks
- * A fault of the count must not cost the check its report, so nothing is thrown here. The names told before
- * stay told, and are marked as not counted whole, so that the same fault does not speak at every look.
+ * @remarks A fault of the count must not cost the check its report, so nothing is thrown here.
+ * @returns What the Lead is shown.
  */
 export async function takeCount(
   turn: CountTurn,
   context: LookContext,
   ports: Pick<CheckPorts, 'writeText'>,
-): Promise<Count> {
+): Promise<string> {
   try {
     return await countAndKeep(turn, context, ports);
   } catch (error) {
-    const before = turn.before ?? [];
-    return {
-      words: `${countFailed(failureAsError(error, 'count').message)}\n`,
-      hasNews: before.some(({ whole }) => whole),
-      told: before.map((tally) => ({ ...tally, whole: false })),
-    };
+    return `${countFailed(failureAsError(error, 'count').message)}\n`;
   }
 }
 
-/** Count what stands still, and write the file of every name anew. */
+/** Count what stands still, write the file of every name anew, and give what is shown of it. */
 async function countAndKeep(
-  { checkout, settings, beganAt, before = [], project, worktrees }: CountTurn,
+  { checkout, settings, beganAt, project, worktrees }: CountTurn,
   context: LookContext,
   ports: Pick<CheckPorts, 'writeText'>,
-): Promise<Count> {
-  const { coordinators, minimumWaitMs } = settings;
-  const idleForMs = IDLE_WAITS * minimumWaitMs;
+): Promise<string> {
+  const idleForMs = IDLE_WAITS * settings.minimumWaitMs;
   const idleSince = new Date(beganAt.getTime() - idleForMs);
   const tallies = await countStanding({ project, worktrees, idleSince }, context);
-  const count = { tallies, coordinators, clones: project.clones.length, idleForMs };
+  const count = { tallies, clones: project.clones.length, idleForMs };
   const kept = keep(checkout, countFile(count, beganAt), ports);
-  return {
-    words: `${countMessage(count, kept)}\n`,
-    hasNews: hasNews(tallies, before, coordinators),
-    // Without the file, the names that the words leave out reached nobody.
-    told: kept.ok ? [...toldAfter(tallies, before)] : [...before],
-  };
+  return `${countMessage(count, kept)}\n`;
 }
 
 /** Take the count now, for whoever asks, and change nothing that the check remembers. */
@@ -116,10 +90,8 @@ export async function countNow(
     { since: beganAt, marks: undefined },
     context,
   );
-  const turn = { ...input, settings: settings.value, beganAt, before: undefined };
-  const from = { ...turn, project: project.value, worktrees };
-  const { words } = await countAndKeep(from, context, ports);
-  return ok(words);
+  const turn = { ...input, settings: settings.value, beganAt, project: project.value, worktrees };
+  return ok(await countAndKeep(turn, context, ports));
 }
 
 /** Write the file of every name: its path from the checkout's root, or why it could not be written. */

@@ -26,6 +26,18 @@ describe('the drift that a report names', () => {
     expect(driftIn(report, 4)).toEqual([]);
   });
 
+  it.each([
+    'the Lead sees drift sooner than goal 2 asks',
+    'the Lead sees drift, of which there was none',
+    'the Lead sees what serves another: goal 2, or none',
+    'the Lead sees what is left: none',
+  ])('reads a piece of the goal in hand as that, whatever its reason names: %s', (reason) => {
+    expect(driftIn(`- The oven: goal 4, since ${reason}. ${SEEN}`, 4)).toEqual([]);
+    expect(driftIn(`- The oven: goal 2, since ${reason}. ${SEEN}`, 4)).toMatchObject([
+      { what: 'The oven', serves: 'goal 2' },
+    ]);
+  });
+
   it('keeps a colon in the description', () => {
     expect(driftIn(`- The oven: its door: none. ${SEEN}`, 4)).toMatchObject([
       { what: 'The oven: its door', serves: 'none' },
