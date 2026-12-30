@@ -33,8 +33,8 @@ for start-right". The same day: "put all of the open decisions through the decis
 and "all documents must be kept up to date, accurate, relevant, cohesive and cogent at all
 times".
 
-The decision lenses in `principles.md` settle every decision in this node. The order of work
-is the owner's: the continuity index first, then the skill.
+The decision lenses of the skill `reason` settle every decision in this node. The order of
+work is the owner's: the continuity index first, then the skill.
 
 ## Goal
 

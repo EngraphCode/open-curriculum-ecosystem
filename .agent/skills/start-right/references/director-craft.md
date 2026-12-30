@@ -11,7 +11,9 @@ and what the role owns and does not do in [`.agent/sub-agents/roles.md`](../../.
 - **Minimum action.** Act on substance (a question, a request, a block, a verdict, a pull request opened,
   a genuine stall) and stay silent on routine signals. Look a small fact up yourself: a status line costs
   less to read than an agent does to start. A doctrine-class change is read first-hand by a reviewer
-  before it merges; you read the verdict.
+  before it merges; you read the verdict and verify it, as the next point says.
+- **Own verdicts and verify them first-hand,** a pull request's inline review comments included, and not
+  just `gh pr checks`.
 - **Not your lane's bottleneck.** Standing directions, and routing set up before work is ready, keep
   routing off your queue, so that your lane never waits on you. Hand out lanes, and not each small step:
   agents order those faster themselves.

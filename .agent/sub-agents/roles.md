@@ -201,7 +201,8 @@ Every role is written with the fields below, in this order, so that roles compar
   delivery plan, and each change of its order, it steps back and runs a Cricket suite; at every
   handover, and before every compaction, a safety sweep (the owner agreed, 2026-12-26). A job
   outside a delivery plan has two: the premise review of its brief, before the agent starts, and one
-  review of its pull request before the merge. A delivery plan has:
+  review of its pull request before the merge. If a later job builds on it, it is reviewed before that one
+  starts, and high-risk work keeps its specialist review. A delivery plan has:
   - a premise review (verify) of the brief that each work plan starts from, before its agent
     starts;
   - one review of each pull request before it merges, which covers every work plan in it, the work
@@ -352,8 +353,8 @@ says.
 
 - **Upward.** Questions and decisions travel from a seat to its Coordinator to the owner, and
   through the Lead Coordinator where there is one (the owner, 2026-12-23). The Coordinator answers
-  what it can, runs what is ambiguous through the decision lenses (`principles.md` §Decision
-  Lenses), and sends up only what the lenses leave open or what is constitutively the owner's, with
+  what it can, runs what is ambiguous through the decision lenses (skill `reason`),
+  and sends up only what the lenses leave open or what is constitutively the owner's, with
   what was read, what it leaves open, and its advice. Asking the owner is always legitimate: the
   lenses refocus attention, they do not gate questions.
 - **Owner decisions go through the Coordinator.** A seat holding an owner decision routes it to

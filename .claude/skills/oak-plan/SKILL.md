@@ -43,12 +43,12 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 **A repair, an advisory or maintenance goes by [the page on upkeep](../../../.agent/skills/planning/plan/references/upkeep.md) first.**
 
-**For a work plan under a given delivery plan, or a job card under a given work plan,** read only what that plan links to and the register of requests. If a fact you need is not there, look for it as below, the record of the owner's answers first, before you ask. Then go to step 2. For all other work:
+**For a work plan under a given delivery plan, or a job card under a given work plan,** read only what that plan links to and the register of requests. If a fact is not there, look for it as below, the record of the owner's answers first, before you ask. Then go to step 2. For all other work:
 
 1. Search the plans, ended ones too, the decision records, the skills and the record of the owner's answers for the plan's central noun, not your own words for the idea. **If the thing is there, was declined, or stopped and what would reopen it has not happened, write no plan:** tell whoever asked, with the place. Else cite what is agreed, and add only what it lacks. The owner's word now beats an old plan or refusal: name it, dated, and go on. Safety limits and standing bans hold.
 2. For a vision, an initiative or a strategic plan, and for any request that names a solution ("we need X"), first write down the gap, whom it harms, why you think it happens, and what success looks like.
 3. If it is not settled what the work is good for, go to `user-value`; if it is not settled what a thing that a step relies on must do, go to `specification`. Never invent the answer in the plan. Only the steps that rest on it wait.
-4. Take each question that is left through the decision lenses, and write the answer into the plan with the lens that gave it. Ask the owner only what they leave open, or what is the owner's alone.
+4. Take each question left through the [decision lenses](../../../.agent/skills/cognition/reason/references/decision-lenses.md), and write the answer into the plan with its lens. Ask the owner only what they leave open, or what is the owner's alone.
 
 **For any plan or decision record, first [look up the owner's requests](../../../.agent/skills/planning/plan/references/requests.md) that it answers.**
 
@@ -71,13 +71,13 @@ Where a plan needs a parent, none exists that it can truly serve, and it restore
 
 A **bet** is an outcome pursued because it is expected to serve the initiative. Its `appetite` is how many delivery plans it may start, and is never raised.
 
-A delivery plan takes the name of its strategic plan, with the next number that none has had. A work plan takes the name of its delivery plan, with the next number unused there, in two digits. Every other plan, and one that `restores` something, is named by a few words. None is named `README.md`. A file's name never changes. "Most" is the page's lines and characters.
+A delivery plan takes the name of its strategic plan, with the next number that none has had. A work plan takes the name of its delivery plan, with the next number unused there, in two digits. Any other plan, and one that `restores`, is named by a few words. None is named `README.md`. A file's name never changes. "Most" is the page's lines and characters.
 
 A job card asks for one thing to be recognised, never for a choice. Only its `requests`, and the `state` of a repair by itself, are ever edited: a better card is a new file, and the old one is taken out. No two cards of one work plan write the same file.
 
 Where a request could mean two tiers, say which you take, and why: never the higher by default.
 
-**Is there room?** Where the delivery plan has twelve work plans, ended ones too, add none: stop, and tell its Coordinator. A fix or rerun in a work plan is not counted.
+**Is there room?** Where the delivery plan has twelve work plans, ended ones too, add none: stop, tell its Coordinator, and go by the page on limits. A fix or rerun in a work plan is not counted.
 
 ### 3. Make the file
 
@@ -99,7 +99,7 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 ### 5. Estimate
 
-- **Base it on the working time of like work, waits left out.** With no like work to go by, say so.
+- **Base it on the working time of like work, waits left out.** If there is none, say so.
 - Count first the pull requests, and the files that use what is to change.
 - A work plan whose estimate is over ten minutes goes by the page on limits before it starts. A run that passes ten finishes what is in hand. Then comes a **step back**: its Coordinator asks whether it still serves its purpose, and decides: go on, reshape or stop.
 - The owner's guide to the time is a yardstick, never a deadline. Estimate what is left as you go: past twice the guide, stop and reshape the work.
@@ -115,7 +115,7 @@ Before each commit that changes a plan, stage every change under that repository
 
 ### 8. Change it, and end it
 
-When a decision changes a plan, change the plan in the pull request that carries the decision, never in a later one. Search the whole plan for what rested on the old one, and tell whoever asked what else moved. Before you rewrite a plan that no longer matches what it describes, read the thing itself.
+When a decision changes a plan, change it in the decision's own pull request, never in a later one. Search the whole plan for what rested on the old one, and tell whoever asked what else moved. Before you rewrite a plan that no longer matches its subject, read that itself.
 
 **To end a plan, or loosen a criterion, follow [the page on ending](../../../.agent/skills/planning/plan/references/ending-a-plan.md).** Put a design that other work rests on in a decision record that the plan cites.
 

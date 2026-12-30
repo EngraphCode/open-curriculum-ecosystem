@@ -381,10 +381,9 @@ emptied a worktree's `node_modules`.
 ## Validation jurisdiction: we validate our own systems
 
 Every validator names whose system it validates, and external-system content is
-never in scope — the testing doctrine's existing "NEVER test external
-functionality, that is not under our control"
-([testing-strategy.md](testing-strategy.md)), applied to the whole validation
-estate. A check whose walk crosses territory another system owns (an external
+never in scope: "We test our systems, not other systems" (owner, 2026-12-28;
+[testing-strategy.md](testing-strategy.md) §Which Tests Exist, and Which Go), applied to the whole
+validation estate. A check whose walk crosses territory another system owns (an external
 installer's output, a vendor's artefacts) must be scoped so that territory is
 invisible to it, never tolerated through an exemption list: an exemption over
 foreign territory is a jurisdiction claim wearing a tolerance, and it converts the
