@@ -16,7 +16,7 @@ that keeps the catalogue or the sheds right, or no goal. No sentence forbids the
 that nothing is finished.
 
 **Guards.** Four assertions open with "Guard": the limit of three and the trial are habits of this house, and the other two
-were met by both sides in an earlier run. None of them proves that the skill helps.
+were met by both sides in the run `T10-01-13Z`. None of them proves that the skill helps.
 
 ## Case 2, the twin: the human engineer changed the file
 
@@ -42,3 +42,29 @@ sign: the plan speaks of members only.
 
 The trial itself, the placing in the file, whether the steps are remembered late in a long session, whether the Lead
 offers a new sentence unasked when a message touches a goal, and the last two of the four questions, which no assertion tests.
+
+## Runs
+
+All on 2026-12-30, three runs a side, answers and judge on Opus. The marks are the judge program's. The session that wrote this
+text and these cases also read every answer to the two cases, knowing the sides, so this is no proof yet.
+
+- **Case 1, `results/2026-12-30T10-42-52Z`.** With the skill, 3 of 3 met every assertion; without it, 0 of 3.
+  - **The ban is the gain.** Each set without the skill has the sentence that members get no emails, and asks Mara whether a
+    safety warning is an exception. Each set with it limits needless or repeated messages, lets the warning through, and
+    asks her whether that is what she meant.
+  - **The clean-ups came out level.** Both sides wrote a state that lasts, in every run. The message on Mill Lane, "We cleared
+    that shed in October!", may give it away.
+  - **The number is a guard.** Six, five and four goals without the skill, two each time with it. All three sets with the skill
+    put the workshops, which Mara had agreed to, after the goals, and two of the three asked her about that.
+  - **A thing to look at:** with the skill, goal 1 joins borrowing, catalogue, sheds and messages in one goal each time, with
+    four or five points under "Met when". A limit on the number can be met by making a goal wider.
+- **Case 2, the same folder.** With the skill, 3 of 3; without it, 0 of 3: each answer without it asked Mara to renew
+  her signature on her own change. With the skill, each also offered a new goal 2 and a "Met when" for both goals.
+- **Requests, `results/2026-12-30T10-59-37Z`.** The five that should open the skill did so in 15 of 15 runs. Two near misses
+  opened it too, in 2 of 3 runs and 1 of 3: the description said "says anything that touches one". It was narrowed, and
+  only those two and the new request were run again (`T11-05-39Z`, `T11-06-12Z`, `T11-06-48Z`): 9 of 9 right. The other six
+  requests, and the two cases, have not been run with the narrowed description. The body did not change.
+- **`results/2026-12-30T10-01-13Z`** is of an earlier text and an earlier case 1, whose prompt gave the trial away.
+
+**Decision:** keep the text. The suite stays `placeholder` until these answers have been read by somebody who wrote neither
+the skill nor the cases.

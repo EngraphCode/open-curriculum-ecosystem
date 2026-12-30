@@ -1,7 +1,7 @@
 ---
 name: agree-goals
 classification: active
-description: "Write the one, two or three goals that all work is checked against, have them signed, and change them. Use when the human engineer sets or signs goals, or says anything that touches one. Not for the plans that carry them (plan)."
+description: "Write the one, two or three goals that all work is checked against, have them signed, and change them. Use when the human engineer sets, signs or edits goals, or corrects what one says. Not for checking work against them, nor for plans (plan)."
 ---
 
 # Agree Goals
