@@ -215,6 +215,11 @@ describe('a plan whose prose stands in entries', () => {
   it.each([
     ['what an entry is read as', 'p:asOrder', 'p:asStep'],
     ['a wait', 'p:holdsBack p:toStart', 'p:holdsBack p:toLand'],
+    [
+      'the plan that a thing of a wait is within',
+      'p:firstThing :meeting',
+      `p:firstThing p:withinPlan ; p:firstWithin :${DELIVERY_PLAN}`,
+    ],
     ['an order that nobody has decided', ' ; p:orderUndecided true', ''],
     ['what does not wait', `p:firstThing :${DELIVERY_PLAN}`, 'p:firstThing :meeting'],
     ['the order of a list', 'p:inOrder false', 'p:inOrder true'],
