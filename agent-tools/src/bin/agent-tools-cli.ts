@@ -16,6 +16,7 @@ import {
   runReviewCostTopic,
   runSkillEvalsTopic,
 } from './agent-tools-cli-topics.js';
+import { runAlignmentCheckTopic } from './alignment-check-topic.js';
 import { runArcMetricsTopic } from './arc-metrics-topic.js';
 import { runSkillUseTopic } from './skill-use-topic.js';
 import { runWorktreeEnvTopic } from './worktree-env-topic.js';
@@ -130,6 +131,7 @@ type UniformTopicHandler = (
 ) => AgentToolsCliResult | Promise<AgentToolsCliResult>;
 
 const UNIFORM_TOPIC_HANDLERS: Readonly<Record<string, UniformTopicHandler>> = {
+  'alignment-check': runAlignmentCheckTopic,
   'arc-metrics': runArcMetricsTopic,
   'branch-touched-files': runBranchTouchedFilesTopic,
   'context-cost': runContextCostTopic,

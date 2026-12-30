@@ -47,6 +47,8 @@ const rendered = (...variants: readonly unknown[]) =>
     ),
   );
 
+const group = (command: string) => ({ hooks: [{ type: 'command', command }] });
+
 describe('a variant that extends another', () => {
   it('renders the tools and the note of its base with its own after them, and its own name, title and description', () => {
     const adapters = rendered(pilot, leadPilot);
@@ -80,6 +82,37 @@ describe('a variant that extends another', () => {
     const lead = adapters.get('.codex/agents/lead-pilot.toml');
     expect(lead).toContain('Fly on Codex.\n\nLead the others.\n');
     expect(lead).toContain('description = "Leads."\n');
+  });
+
+  it('renders the hooks that it adds after those of its base, as the last fields', () => {
+    const watched = { ...pilot, claude: { ...pilot.claude, hooks: { Stop: [group('log')] } } };
+    const check = { type: 'command', command: '"$ROOT/check" now', timeout: 9, asyncRewake: true };
+    const lead = {
+      ...leadPilot,
+      adds: {
+        hooks: { Stop: [group('count')], PostToolUse: [{ matcher: 'Bash', hooks: [check] }] },
+      },
+    };
+    expect(rendered(watched, lead).get('.claude/agents/lead-pilot.md')).toContain(
+      [
+        'hooks:',
+        '  Stop:',
+        '    - hooks:',
+        '        - type: command',
+        '          command: log',
+        '    - hooks:',
+        '        - type: command',
+        '          command: count',
+        '  PostToolUse:',
+        '    - matcher: Bash',
+        '      hooks:',
+        '        - type: command',
+        `          command: '"$ROOT/check" now'`,
+        '          timeout: 9',
+        '          asyncRewake: true',
+        '---',
+      ].join('\n'),
+    );
   });
 
   it('may stand before its base', () => {

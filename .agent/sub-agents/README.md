@@ -46,7 +46,7 @@ Every template carries a frontmatter declaration: the one source for its adapter
 platform. A template declares its `node`, its `role` and its `description` and, per platform (`claude`, `codex`), only what
 deviates from the standard adapter body: a Claude `tools` list off the
 default (`inherit` when the adapter carries none), `disallowedTools`, `permissionMode`, `color`,
-`model`, `effort`, `maxTurns`, `omitClaudeMd`, `shellLines`; a Codex `model` or `effort`; a Codex
+`model`, `effort`, `maxTurns`, `omitClaudeMd`, `hooks`, `shellLines`; a Codex `model` or `effort`; a Codex
 `description` where the template's own states what only Claude enforces (it
 also heads the template's registry block); a `note` where the closing prose is not the platform's
 standard one; a `pointerTail` where the pointer paragraph continues past the template path
@@ -60,8 +60,8 @@ its own name, which is the template's or holds it (`runner-sonnet-low`, `lead-co
 and every `note`, because the variants differ by design and are never flattened; a variant
 renders what it declares. One variant may instead extend another of its template and say only what it
 adds, so that what they share is written once: `extends` names the other, whose `capability` and
-platform fields it takes, and `adds` holds `tools`, listed after the other's, and a `note`, a paragraph
-after the other's. It writes its own `name`, `platforms`, `description` and, if need be, `title`. The one it
+platform fields it takes, and `adds` holds `tools`, listed after the other's, Claude `hooks`, beside the
+other's, and a `note`, a paragraph after the other's. It writes its own `name`, `platforms`, `description` and, if need be, `title`. The one it
 extends is written out in full: there is no chain. `lead-coordinator` extends `coordinator` so.
 `code-expert`'s declaration is the whole standard shape, a Claude
 `color` and a Codex `description` of its own (with its two-item `platforms` list):

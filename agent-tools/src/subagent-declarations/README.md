@@ -16,6 +16,7 @@ the renderers; the validator leg and its drift check live in `validators/portabi
   [`variant-extension.ts`](variant-extension.ts) the step that makes an extending one whole, so
   no reader of a declaration sees the difference; [`claude-fields.ts`](claude-fields.ts) the Claude
   block and the combinations it refuses (`tools: none`, `body: system-prompt`);
+  [`hook-fields.ts`](hook-fields.ts) the hooks that a Claude adapter registers, and their form there;
   [`declaration-scalars.ts`](declaration-scalars.ts) the platform enum, the one-line scalar
   and the prose fields; [`template-name.ts`](template-name.ts) the name a path can carry.
 - [`capabilities.ts`](capabilities.ts) — the four capability tiers a declaration may name in

@@ -15,7 +15,7 @@
  * the estate's formatter keeps (`yaml-scalar.ts` states it); every other field value is plain where YAML reads it plain and quoted by
  * the same rule otherwise; the Claude field order is the one that reproduces
  * every file, `tools`, `disallowedTools`, `color`, `permissionMode`, `model`, `effort`, then
- * `maxTurns` and `omitClaudeMd`, written bare; the Codex form and what it refuses are
+ * `maxTurns` and `omitClaudeMd`, written bare, and last `hooks`, as a block (`hook-fields.ts`); the Codex form and what it refuses are
  * `render-codex-adapter.ts`.
  *
  * One Claude shape departs from the pointer skeleton (`claude-fields.ts`): a role whose
@@ -41,6 +41,7 @@ import { CLAUDE_DEFAULTS } from './adapter-defaults.js';
 import type { CapabilityModels } from './capabilities.js';
 import { ZERO_TOOLS, type ClaudeFields } from './claude-fields.js';
 import type { SubagentPlatform } from './declaration-scalars.js';
+import { hookLines } from './hook-fields.js';
 import { renderCodexAdapter } from './render-codex-adapter.js';
 import { PRE_POINTER, systemPromptClosing } from './standard-adapter-body.js';
 import { capabilityModelIssue, type SubagentDeclaration } from './subagent-declaration.js';
@@ -126,6 +127,7 @@ function renderClaude(path: string, spec: AdapterSpec): Result<string, string> {
     `name: ${spec.name}`,
     `description: ${yamlQuoted(spec.description)}`,
     ...CLAUDE_KEY_ORDER.flatMap((key) => claudeFieldLine(key, fields)),
+    ...hookLines(fields.hooks),
     '---',
   ];
   return ok(`${lines.join('\n')}\n${body.value}`);
