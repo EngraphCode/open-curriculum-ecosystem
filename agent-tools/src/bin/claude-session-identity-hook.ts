@@ -8,7 +8,8 @@
  * to `$CLAUDE_ENV_FILE` so subsequent Bash tool calls in the session can read
  * it, and prints a `hookSpecificOutput` JSON object with `additionalContext`
  * carrying the identity row. After a compaction it adds the text of
- * `../claude/after-compaction.ts`, for which it reads agent files. The hook
+ * `../claude/after-compaction.ts`, for which it reads agent files, and it tells the
+ * Lead's session the goal in hand (`../claude/goal-words.ts`). The hook
  * is a soft surface: any failure path emits an empty `{}` object so the
  * harness never disrupts the session.
  *

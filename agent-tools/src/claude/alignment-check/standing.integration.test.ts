@@ -7,7 +7,10 @@ import { countStanding, type Tally } from './standing.js';
 import { lookAtWorktrees } from './worktrees.js';
 
 const CLONE = '/project/tools';
-const PROJECT = { records: CLONE, clones: [{ fullName: 'someone/tools', folder: CLONE }] };
+const PROJECT = {
+  records: CLONE,
+  clones: [{ fullName: 'someone/tools', folder: CLONE, elsewhere: new Set<string>() }],
+};
 const IDLE_SINCE = new Date('2000-01-01T10:00:00.000Z');
 const BEFORE = new Date('2000-01-01T09:00:00.000Z');
 const AFTER = new Date('2000-01-01T10:30:00.000Z');

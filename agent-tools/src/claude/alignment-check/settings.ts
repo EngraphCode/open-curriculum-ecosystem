@@ -14,6 +14,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import { parseJsonLine } from '../../core/parse-json-line.js';
+import { type DirectedElsewhere, directedElsewhereSchema } from './elsewhere.js';
 
 /** Where the state, the reports and the settings are kept, under the checkout; git ignores it. */
 export const FOLDER = '.claude/logs/alignment-check';
@@ -50,6 +51,7 @@ const settingsSchema = z.strictObject({
   leaveOut: z.array(z.string()),
   minimumWaitMinutes: z.number().int().positive(),
   coordinators: z.number().int().positive().default(1),
+  elsewhere: z.array(directedElsewhereSchema).default([]),
 });
 
 /** What the check knows about the project. */
@@ -66,6 +68,8 @@ export interface CheckSettings {
   readonly minimumWaitMs: number;
   /** How many Coordinators there are. Of each kind of thing that stands still, one for each is no excess. */
   readonly coordinators: number;
+  /** The branches whose work the owner directs in another session. */
+  readonly elsewhere: readonly DirectedElsewhere[];
 }
 
 /**
@@ -100,5 +104,7 @@ export const HOW_TO_WRITE = [
   '"goals", the path in it of the folder of dated goals files;',
   '"leaveOut", a list of the repositories not to look at (owner/name), which may be empty;',
   '"minimumWaitMinutes", a whole number.',
-  'A sixth may be added: "coordinators", how many there are, a whole number of 1 or more (1 without it)',
+  'A sixth may be added: "coordinators", how many there are, a whole number of 1 or more (1 without it).',
+  'So may a seventh: "elsewhere", a list of the branches whose work the owner directs in another session, each with',
+  '"repository" (owner/name), "branch" (one whole name, never main), "whose", "words" (the owner\'s) and "at" (their time, in UTC)',
 ].join(' ');

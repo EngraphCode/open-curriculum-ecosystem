@@ -162,7 +162,13 @@ Every role is written with the fields below, in this order, so that roles compar
   of the two signatures on them, that agreed plans with criteria carry each one and that it answers
   for them; and the act that answers each report that is not "aligned", never
   left, put off or replied to.
-- **Holds at most**: no goal, two goals in progress among the Coordinators, and a Coordinator's limits
+- **Holds at most**: the one goal that the owner gives it, built by others, and it works on nothing else until that
+  goal is met. The owner, 2026-12-30: "When a Lead Coordinator is given a goal to work towards, that is what they work
+  on, nothing else". The plans of that goal come first: they are "not optional", "must be written and decision complete
+  before work starts" and "must exist at all levels". It sets the goal in hand, and a gate then refuses each start of an
+  agent for no work plan of it, but for planners and checks; useful work outside the plan waits. After a report of drift no agent starts until each
+  piece is stopped, shown to be wrong, or put to the owner: that the owner once ordered it is no answer.
+  Among the Coordinators, two goals in progress at most, and a Coordinator's limits
   on unpushed branches and open pull requests. It answers for them in every clone of the project on its
   computer, for branches that no lane holds too, and counts them there by a program at each look at
   progress. At each look at progress it writes down which goals are in progress and who

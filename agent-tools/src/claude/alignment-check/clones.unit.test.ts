@@ -15,6 +15,7 @@ function settings(leaveOut: readonly string[] = []): CheckSettings {
     leaveOut,
     coordinators: 1,
     minimumWaitMs: 1,
+    elsewhere: [],
   };
 }
 
@@ -50,8 +51,8 @@ describe('findProject', () => {
     expect(unwrap(findProject(settings(), reads(list, cloned)))).toStrictEqual({
       records: RECORDS,
       clones: [
-        { fullName: 'someone/ledger', folder: RECORDS },
-        { fullName: 'someone/tools', folder: '/project/work/tools' },
+        { fullName: 'someone/ledger', folder: RECORDS, elsewhere: new Set() },
+        { fullName: 'someone/tools', folder: '/project/work/tools', elsewhere: new Set() },
       ],
     });
   });
@@ -73,6 +74,13 @@ describe('findProject', () => {
     ['nothing is cloned', [LEDGER], [], 'none'],
   ])('says so where %s', (_case, list, leaveOut, words) => {
     expect(unwrapErr(findProject(settings(leaveOut), reads(list, [])))).toContain(words);
+  });
+
+  it('says so where work is directed elsewhere in a repository that is not in the list', () => {
+    const at = { whose: 'a session', words: 'There.', at: '2000-01-01T09:00:00Z' };
+    const elsewhere = [{ repository: 'someone/tolls', branch: 'feat/one', ...at }];
+    const found = findProject({ ...settings(), elsewhere }, reads([LEDGER], [RECORDS]));
+    expect(unwrapErr(found)).toContain('directed elsewhere');
   });
 
   it('says so where there is no list', () => {

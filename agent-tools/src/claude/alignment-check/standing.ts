@@ -18,13 +18,8 @@ import type { Project, ProjectClone } from './clones.js';
 import { type HeadsOnGitHub, headsOnGitHub, openPullRequests } from './github-now.js';
 import { git, linesOf, type LookContext, whyNot } from './look.js';
 import type { StandingKind } from './schedule.js';
-import {
-  lastMoved,
-  type ListedRepository,
-  type ListedWorktree,
-  type MeasuredWorktree,
-  type WorktreeLook,
-} from './worktrees.js';
+import type { ListedRepository, ListedWorktree } from './worktree-list.js';
+import { lastMoved, type MeasuredWorktree, type WorktreeLook } from './worktrees.js';
 
 /** One thing that stands still. */
 export interface StandingItem {

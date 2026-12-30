@@ -4,8 +4,8 @@
  * @remarks
  * Two things ask for it, in the same way: a hook of the session (`hook-event.ts`) and a watch for the
  * time when the session is idle (`watch.ts`). Most asks end here at once. When the minimum wait has
- * passed, a look over the project's repositories and their worktrees tells whether anything moved, pushed
- * or not. If so, an agent that can only read makes the check. What it reports is returned, for the entry
+ * passed, a look over the project's repositories, their worktrees and the starts of agents tells whether
+ * anything moved, pushed or not. If so, an agent that can only read makes the check. What it reports is returned, for the entry
  * to hand to the session. At each look the program also counts what stands still (`count.ts`). Every message
  * carries that count, and a count that says something new is told also where nothing moved.
  *
@@ -14,6 +14,8 @@
 
 import { posix } from 'node:path';
 
+import { type AgentStart, STARTS_FILE } from '../goal-gate/index-of-files.js';
+import { startsSince } from '../goal-gate/starts.js';
 import { findProject, type Project } from './clones.js';
 import { type Count, takeCount } from './count.js';
 import { findGoalsFile } from './goals.js';
@@ -51,15 +53,22 @@ export type CheckOutcome =
   /** A report, the line that says why there is none, or the count alone; each with the count. */
   | { readonly kind: 'told'; readonly message: string };
 
-/** Make the check if one is due. */
+/**
+ * Make the check if one is due.
+ *
+ * @param lateByMs - How long the check must have been due already for this ask to make it.
+ */
 export async function runAlignmentCheck(
   input: CheckInput,
   ports: CheckPorts,
+  lateByMs = 0,
 ): Promise<CheckOutcome> {
   const settings = parseSettings(ports.readText(posix.join(input.checkout, SETTINGS_FILE)));
   const minimumWaitMs = minimumWaitOf(settings);
   const beganAt = ports.now();
-  const state = takeTurn(input.checkout, beganAt, minimumWaitMs, ports);
+  const mayBegin = (found: CheckState | undefined): boolean =>
+    isDue(found, beganAt, minimumWaitMs, lateByMs);
+  const state = takeTurn(input.checkout, beganAt, mayBegin, ports);
   if (state === undefined) {
     return { kind: 'not-due' };
   }
@@ -79,6 +88,14 @@ export async function runAlignmentCheck(
   }
 }
 
+/**
+ * Whether a start was of an agent that needs a plan. The gate lets one that names none start only where it
+ * checks or looks up, as a second opinion does: that is no piece of work, and serving no goal is no drift.
+ */
+function needsPlan({ allowed, named }: AgentStart): boolean {
+  return !allowed || named !== null;
+}
+
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
@@ -93,12 +110,15 @@ async function check(turn: Turn, settings: CheckSettings, project: Project): Pro
   const { checkout } = input;
   const since = looksSince(state, beganAt, settings.minimumWaitMs);
   const context = lookContext(input, beganAt, ports);
+  const starts = startsSince(ports.readText(posix.join(checkout, STARTS_FILE)), since).filter(
+    needsPlan,
+  );
   const [pushed, worktrees] = await Promise.all([
     lookAtPushedWork(project, since, context),
     lookAtWorktrees(project, { since, marks: state.worktrees }, context),
   ]);
   // Looked for before the count, which may take all the time that the looks have left.
-  const goalsFile = hasMoved(state, pushed, worktrees)
+  const goalsFile = hasMoved(state, pushed, worktrees, starts)
     ? await findGoalsFile(project.records, settings.goals, context)
     : undefined;
   const before = state.standing;
@@ -110,7 +130,7 @@ async function check(turn: Turn, settings: CheckSettings, project: Project): Pro
   const toldTurn = { ...turn, state: { ...state, standing: count.told } };
   try {
     if (goalsFile !== undefined) {
-      const looks = { goalsFile, pushed, worktrees, count };
+      const looks = { goalsFile, pushed, worktrees, starts, count };
       const report = await makeReport(toldTurn, settings, project, looks);
       return told(report.ok ? report.value : `${fail(toldTurn, report.error)}\n${count.words}`);
     }
@@ -126,16 +146,16 @@ async function check(turn: Turn, settings: CheckSettings, project: Project): Pro
 function takeTurn(
   checkout: string,
   now: Date,
-  minimumWaitMs: number,
+  mayBegin: (state: CheckState | undefined) => boolean,
   ports: CheckPorts,
 ): CheckState | undefined {
-  if (!isDue(readState(checkout, ports), now, minimumWaitMs)) {
+  if (!mayBegin(readState(checkout, ports))) {
     return undefined;
   }
   let taken: CheckState | undefined;
   const take = (): void => {
     const state = readState(checkout, ports);
-    if (!isDue(state, now, minimumWaitMs)) {
+    if (!mayBegin(state)) {
       return;
     }
     taken = begun(state, now);
