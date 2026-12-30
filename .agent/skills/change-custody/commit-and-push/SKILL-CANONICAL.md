@@ -115,21 +115,21 @@ description: "Commit finished work, push it, and mend what a check refuses, on G
 7. **Let the hook check.** Never run the gates by hand, before or beside a commit or push, unless a page below orders it
    for your case. Formatting and linting your own files by name as you write them, the tests of your own piece, and the
    message check are not that.
-   - Do not edit in that worktree until the hook ends.
+   - Do not edit in that worktree until the hook or push ends.
    - Make one commit in each command, and read its result before the next `git add`. After a refusal the files stay staged,
      and a later commit that names none takes them.
 8. **Read the commit back,** with `git log -1` and `git show --stat`, and after any refusal or interruption, since it
    may have landed.
 9. **Push only what you have seen work.** Compiling, linting, or passing tests that do not run the change is no proof.
-   - Commit what does not run yet, unpushed. Before you stop, it runs and is pushed with its draft, or its branch goes
-     (Invariant 9).
-   - Where only GitHub can show that one part works, say beforehand which check will. If nothing can show it, do not push.
-   - Push the first commit at once, unless your role or brief holds the push. After that, push at a boundary of the work: a
-     close, a handover, a review round answered, or readiness to merge.
-   - Where GitHub runs the full check in place of your push hook, push again only once it has passed or failed on your
-     last head.
+   - Commit what does not run yet, unpushed. Before your session ends, unless Invariant 10 holds, it runs and is
+     pushed with its draft, or its branch goes (Invariant 9).
+   - Where only GitHub can show that one part works, say first which check will. If nothing can, do not push: tell your
+     starter, and the branch goes.
+   - Push the first commit at once, unless your role or brief holds the push. After that, at a boundary: a close, a
+     handover, a review round answered, or readiness to merge.
+   - Where GitHub runs the full check in place of your push hook, push again only once it has ended on your last head.
    - The tree is clean first. Run the push (last part) as the host's own background task, never cut loose in the shell
-     (`& disown`), with no time limit of your own. Edit nothing there until it ends.
+     (`& disown`), with no time limit of your own.
    - Then read the remote branch back. A first push needs its draft pull request at once, by `pr-lifecycle`.
 
 ## Which Page, And When
