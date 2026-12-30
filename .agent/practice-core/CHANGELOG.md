@@ -4,6 +4,13 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-30 — a job that a later one builds on is reviewed first
+
+- **The change.** `roles.md` now says that any such job is reviewed before the later one starts, inside a delivery
+  plan or not, and that high-risk work keeps its specialist review.
+- **Why.** A shortening had loosened it, and nobody had agreed to that.
+- **What a receiving repo does.** It checks its own text for the same loss.
+
 ## [open-curriculum-ecosystem] 2026-12-30 — no branch is on one computer only
 
 - **The change.** A Coordinator's aim is always no unpushed branch and no open pull request, and more than one

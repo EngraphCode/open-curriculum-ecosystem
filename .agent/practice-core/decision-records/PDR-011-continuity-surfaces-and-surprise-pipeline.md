@@ -4,7 +4,7 @@ pdr_kind: governance
 
 # PDR-011: Continuity Surfaces and the Surprise Pipeline
 
-**Status**: Accepted (amended 2026-04-20, amended 2026-04-21, amended 2026-04-25, amended 2026-05-29, amended 2026-06-07, amended 2026-06-08, amended 2026-06-12, amended 2026-07-28, amended 2026-09-17, amended 2026-12-02, amended 2026-12-24, amended 2026-12-25)
+**Status**: Accepted (amended 2026-04-20, amended 2026-04-21, amended 2026-04-25, amended 2026-05-29, amended 2026-06-07, amended 2026-06-08, amended 2026-06-12, amended 2026-07-28, amended 2026-09-17, amended 2026-12-02, amended 2026-12-24, amended 2026-12-25, amended 2026-12-28)
 **Date**: 2026-04-18 (amended 2026-04-20 — contract host abstracted
 from "primary session-continuation prompt" to "canonical repo-local
 surface set"; field set split into portable minimum plus optional
@@ -31,6 +31,8 @@ unit).
 
 ## Amendment Log
 
+- **2026-12-28**: repeated surprises suggest a change to a skill, or a new
+  check, where this record named a new rule.
 - **2026-12-25** (owner's word): the refined memory surface (`distilled.md` or
   its like) is withdrawn. A lesson goes from the field notes to its permanent
   home, and one with no home yet stays in the field notes. Where this or
