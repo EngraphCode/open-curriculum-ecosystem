@@ -1,8 +1,8 @@
 import { unwrap, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { findProject, type ProjectReads } from './clones';
-import type { CheckSettings } from './settings';
+import { findProject, type ProjectReads } from './clones.js';
+import type { CheckSettings } from './settings.js';
 
 const RECORDS = '/project/office/ledger';
 const LEDGER = entry('ledger', 'write', 'office/ledger');

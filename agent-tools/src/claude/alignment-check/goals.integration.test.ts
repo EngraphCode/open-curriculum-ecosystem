@@ -1,7 +1,7 @@
 import { err, ok, type Result, unwrap, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { findGoalsFile } from './goals';
+import { findGoalsFile } from './goals.js';
 
 function goalsFile(listed: Result<string, string>): Promise<Result<string, string>> {
   return findGoalsFile('/project/office/ledger', 'aims', {

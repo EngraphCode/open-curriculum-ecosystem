@@ -1,7 +1,7 @@
 import { unwrap, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { agentEnvironment, agentModel, agentPrompt } from './agent-command';
+import { agentEnvironment, agentModel, agentPrompt } from './agent-command.js';
 
 const PROJECT = {
   records: '/project/office/ledger',

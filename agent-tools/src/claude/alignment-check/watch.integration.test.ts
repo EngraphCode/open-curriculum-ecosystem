@@ -1,9 +1,9 @@
 import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { fakeComputer, INPUT } from './test-helpers/in-memory-computer';
-import { runAlignmentCheck } from './run';
-import { watchAlignmentCheck } from './watch';
+import { fakeComputer, INPUT } from './test-helpers/in-memory-computer.js';
+import { runAlignmentCheck } from './run.js';
+import { watchAlignmentCheck } from './watch.js';
 
 const OTHER = { pid: 2, started: 'before' };
 

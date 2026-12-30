@@ -7,8 +7,8 @@ import {
   INPUT,
   LIST_PATH,
   SETTINGS_PATH,
-} from './test-helpers/in-memory-computer';
-import { checkAtEvent } from './hook-event';
+} from './test-helpers/in-memory-computer.js';
+import { checkAtEvent } from './hook-event.js';
 
 type Files = FakeComputer['files'];
 

@@ -1,7 +1,7 @@
 import { err, ok, type Result } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { lookAtWorktrees, type WorktreeWork } from './worktrees';
+import { lookAtWorktrees, type WorktreeWork } from './worktrees.js';
 
 const CLONE = '/project/tools';
 const SINCE = new Date('2000-01-01T10:00:00.000Z');

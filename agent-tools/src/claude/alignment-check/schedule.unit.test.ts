@@ -8,7 +8,7 @@ import {
   isDue,
   looksSince,
   parseState,
-} from './schedule';
+} from './schedule.js';
 
 const BEGAN = new Date('2000-01-01T10:00:00.000Z');
 

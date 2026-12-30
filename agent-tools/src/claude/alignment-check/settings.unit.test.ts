@@ -1,7 +1,7 @@
 import { unwrap, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { minimumWaitOf, parseSettings } from './settings';
+import { minimumWaitOf, parseSettings } from './settings.js';
 
 const WRITTEN = {
   records: '/project/office/ledger',

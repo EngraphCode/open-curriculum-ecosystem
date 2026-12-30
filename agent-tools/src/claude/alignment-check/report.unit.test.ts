@@ -1,7 +1,13 @@
 import { unwrap, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { failureMessage, readReport, reportMessage, reportName, reportsToRemove } from './report';
+import {
+  failureMessage,
+  readReport,
+  reportMessage,
+  reportName,
+  reportsToRemove,
+} from './report.js';
 
 function output(overrides: Record<string, unknown>): string {
   return JSON.stringify({ is_error: false, subtype: 'success', result: 'aligned', ...overrides });
