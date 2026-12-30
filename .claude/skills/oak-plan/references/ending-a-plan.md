@@ -40,7 +40,7 @@ The Coordinator who runs it makes it, whether the plan is done or stopped, and w
 1. **The reason: was there an advance?** Say who has now done what they could not do before, and did not build it, or what the work showed that changes what is done next. Either is an advance. A criterion that only came nearer is none: then say that there was none.
 2. **The decision on the bet: continue, reshape or stop.** If that changes what the owner agreed, the owner decides. The strategic plan and the next delivery plan are changed in the same pull request.
 
-**Two delivery plans in a row with no recorded advance** are a tripwire, as is an appetite used up with the outcome not met. First say what the whole bet is for, what it has taken, and whether it is still worth it. It is then ended, split by the skill `split-a-plan`, or dropped and the initiative's intent looked at again. It is never extended.
+**Two delivery plans in a row with no recorded advance** are a tripwire, as is an appetite used up with the outcome not met. First say what the whole bet is for, what it has taken, and whether it is still worth it. It is then ended, split by [the page on limits](when-a-plan-meets-a-limit.md), or dropped and the initiative's intent looked at again. It is never extended.
 
 **The command tells of an appetite used up, and refuses nothing for it.** Under "What has happened" it names each strategic plan under way that has started as many delivery plans as its `appetite` allows. Whoever runs that plan makes the step back above, and the work in hand goes on. What is refused is one more delivery plan than the appetite, and an appetite that is raised.
 

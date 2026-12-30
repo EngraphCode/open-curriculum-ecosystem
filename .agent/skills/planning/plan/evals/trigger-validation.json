@@ -1,18 +1,126 @@
 [
-  {"query": "Plan the delivery of this approved feature across the next two sprints.", "should_trigger": true},
-  {"query": "Turn this ratified scope into an executable plan with its acceptance and validation.", "should_trigger": true},
-  {"query": "Write up the next job of the bookings work, so that an Implementer can be handed it and start.", "should_trigger": true},
-  {"query": "Write a fixed list of steps for renaming these forty headings that a small, cheap agent can follow without having to choose anything.", "should_trigger": true},
-  {"query": "Here is our delivery plan, with four jobs ready to go. Give the next one out to an agent.", "should_trigger": true},
-  {"query": "The last pull request of `.agent/plans/tiers/work-plans/reminders-2-04.md` is merged and its proof passes. Close it off.", "should_trigger": true},
-  {"query": "This delivery plan already has twelve jobs in it and we have just agreed on another. What do we do with it?", "should_trigger": false},
-  {"query": "The council has changed its mind about the second criterion of our delivery plan. Take it out, and put right whatever hangs on it.", "should_trigger": true},
-  {"query": "We wrote down how we would build this back in October. Can we still build from it?", "should_trigger": true},
-  {"query": "Who could use this feature and is its value claim justified?", "should_trigger": false},
-  {"query": "Define what this component must do, preserve and permit.", "should_trigger": false},
-  {"query": "Can the API's subject slugs and the partner tool's taxonomy be relied on together?", "should_trigger": false},
-  {"query": "Commit the two files I changed, with a sensible message.", "should_trigger": false},
-  {"query": "Open a ticket for the broken search box and mark it as blocking the release.", "should_trigger": false},
-  {"query": "The pull request is approved and its checks are green. Merge it.", "should_trigger": false},
-  {"query": "This file has grown to 900 lines. Split it into modules, one for each thing it does.", "should_trigger": false}
+  {
+    "query": "Plan the delivery of this approved feature across the next two sprints.",
+    "should_trigger": true
+  },
+  {
+    "query": "Turn this ratified scope into an executable plan with its acceptance and validation.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write up the next job of the bookings work, so that an Implementer can be handed it and start.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a fixed list of steps for renaming these forty headings that a small, cheap agent can follow without having to choose anything.",
+    "should_trigger": true
+  },
+  {
+    "query": "Here is our delivery plan, with four jobs ready to go. Give the next one out to an agent.",
+    "should_trigger": true
+  },
+  {
+    "query": "The last pull request of `.agent/plans/tiers/work-plans/reminders-2-04.md` is merged and its proof passes. Close it off.",
+    "should_trigger": true
+  },
+  {
+    "query": "This delivery plan already has twelve jobs in it and we have just agreed on another. What do we do with it?",
+    "should_trigger": true
+  },
+  {
+    "query": "The council has changed its mind about the second criterion of our delivery plan. Take it out, and put right whatever hangs on it.",
+    "should_trigger": true
+  },
+  {
+    "query": "We wrote down how we would build this back in October. Can we still build from it?",
+    "should_trigger": true
+  },
+  {
+    "query": "Who could use this feature and is its value claim justified?",
+    "should_trigger": false
+  },
+  {
+    "query": "Define what this component must do, preserve and permit.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can the API's subject slugs and the partner tool's taxonomy be relied on together?",
+    "should_trigger": false
+  },
+  {
+    "query": "Commit the two files I changed, with a sensible message.",
+    "should_trigger": false
+  },
+  {
+    "query": "Open a ticket for the broken search box and mark it as blocking the release.",
+    "should_trigger": false
+  },
+  {
+    "query": "The pull request is approved and its checks are green. Merge it.",
+    "should_trigger": false
+  },
+  {
+    "query": "This file has grown to 900 lines. Split it into modules, one for each thing it does.",
+    "should_trigger": false
+  },
+  {
+    "query": "The check says there are 14 work plans in this delivery plan and the most is 12. Help me put that right.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our initiative has grown so big that nobody can say what it is about any more. Work out whether it is really two.",
+    "should_trigger": true
+  },
+  {
+    "query": "This strategic plan would need a fifth delivery plan, and four is the most. What now?",
+    "should_trigger": true
+  },
+  {
+    "query": "The page of our strategic plan is 40 lines over the limit. I think there are two different bets in it.",
+    "should_trigger": true
+  },
+  {
+    "query": "This job is estimated at 25 minutes and a work plan may take ten. Break it up sensibly.",
+    "should_trigger": true
+  },
+  {
+    "query": "Put the last three jobs of this plan into an overflow plan, since it is full.",
+    "should_trigger": true
+  },
+  {
+    "query": "The job card asks the small model to recognise two different things. It is too much for one card.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our planning vision tries to say everything and is past its length. Look at it with me.",
+    "should_trigger": true
+  },
+  {
+    "query": "The delivery plan is bursting. Divide it down the middle so that two people can take a half each.",
+    "should_trigger": true
+  },
+  {
+    "query": "Three delivery plans are live and that is the most. The owner wants a fourth to begin this week. What do I tell them?",
+    "should_trigger": true
+  },
+  {
+    "query": "We keep running into the limit of three active initiatives. Is the limit wrong, or are we?",
+    "should_trigger": true
+  },
+  {
+    "query": "The plans command refuses my change because too many plans are under way. How do I get this work done?",
+    "should_trigger": true
+  },
+  {
+    "query": "This pull request touches 34 files. Cut it into smaller ones.",
+    "should_trigger": false
+  },
+  {
+    "query": "Split this skill into two, since it covers two activities.",
+    "should_trigger": false
+  },
+  {
+    "query": "Is this piece of work too big for what it brings, or is it the right size?",
+    "should_trigger": false
+  }
 ]

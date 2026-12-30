@@ -47,7 +47,7 @@ Nobody has to ask what became of their idea, or say it again. "The owner" is the
    - **Something changes:** the analysis goes in the pull request that changes the plans.
    - **Nothing changes:** that sentence goes on the issue, and the answer to whoever asked and the owner.
 4. **Change all of those levels together,** by `plan`: one pull request in each repository that holds any. When the work comes is for the project's order, which the owner decides.
-5. **Work that is a concept of its own gets its own plan, where the plan above has room.** If a plan is too full, or a limit is in the way or looks wrong, go by `split-a-plan`; for any other planning rule, by `plan`'s page on changing the framework. No single plan is let past a rule.
+5. **Work that is a concept of its own gets its own plan, where the plan above has room.** If a plan is too full, or a limit is in the way or looks wrong, go by `plan`, its page on limits; for any other planning rule, by its page on changing the framework. No single plan is let past a rule.
 6. **Ask the owner once,** through the Lead where one runs, for everything that touches what they agreed or signed: a question that a yes or a no settles, with your advice, and the old text beside the new. Only that waits for the answer. `plan`, under "Have it agreed", says what else needs a yes.
    - **Ask in the same question what a no means:** drop the idea, or look for another way. For another way, name who looks and by which event. On a no, the plans stay.
 7. **Have it read** by somebody who made none of it, against the words of whoever asked. Then merge, link the plan on the issue, tell whoever asked, and ask the owner to acknowledge it.

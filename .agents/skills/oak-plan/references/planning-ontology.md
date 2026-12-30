@@ -72,4 +72,4 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 
 Twelve work plans in a delivery plan is a ceiling and not a target. Every committed version is held to it, changes during a run included.
 
-What to do when a plan at any tier is over a limit, when too much is under way, or when a limit itself seems wrong, is in the skill `split-a-plan`.
+What to do when a plan at any tier is over a limit, when too much is under way, or when a limit itself seems wrong, is on [the page on limits](when-a-plan-meets-a-limit.md).

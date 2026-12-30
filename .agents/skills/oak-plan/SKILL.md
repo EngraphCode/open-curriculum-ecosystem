@@ -1,6 +1,6 @@
 ---
 name: oak-plan
-description: "Write or run a plan: vision, initiative, strategic, delivery or work plan, job card, older *.plan.md node or runbook. Use when work needs one, or a plan or planning rule is run, revised, closed. Not for full ones (split-a-plan) or value (user-value)."
+description: "Write or run a plan: vision, initiative, strategic, delivery or work plan, job card, older *.plan.md node or runbook. Use when work needs one, or a plan or planning rule is run, revised, split, closed, or meets a limit. Not for value (user-value)."
 ---
 
 <!-- Generated from `.agent/skills/planning/plan/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -9,10 +9,10 @@ description: "Write or run a plan: vision, initiative, strategic, delivery or wo
 
 ## Applicability
 
-- **Use when**: work, a repair included, needs a plan first; or a plan is run, changed, made live or ended.
-- **Not for**: a plan at a limit (`split-a-plan`); what a thing is good for (`user-value`); what it must do or promise (`specification`); tickets (`ticket-management`).
+- **Use when**: work, a repair included, needs a plan first; or a plan is run, changed, made live or ended, or meets a limit.
+- **Not for**: what a thing is good for (`user-value`); what it must do or promise (`specification`); tickets (`ticket-management`).
 - **Right looks like**: a new file that truly serves its parent or restores something, and from which a stranger to it can start; a changed plan that nowhere says the old thing; an ended plan that says how; or no file, and the reason told.
-- **Wrong looks like**: an initiative invented so that a job can have a file; a choice of design left to whoever builds.
+- **Wrong looks like**: an initiative invented so that a job can have a file.
 
 ## Goal
 
@@ -21,7 +21,7 @@ The plan is committed where it belongs, its check finds no error in it, and the 
 These hold while the work runs. "The owner" is the human engineer whom the work is for.
 
 - **Work under a plan in `tiers/` starts only when its delivery plan or its strategic plan has `agreed`.** An agreed vision or initiative is not enough. A new delivery plan also waits until the owner has [signed its list of objectives](../../../.agent/skills/planning/plan/references/running-a-plan.md#the-owners-own-words). Upkeep: see [when it needs a yes](../../../.agent/skills/planning/plan/references/upkeep.md#when-it-needs-a-yes).
-- **An older node, which is a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, or has ratified the strategic node that names it and leaves its writing to the Implementer, where that node or the design it serves fixes the mechanism.
+- **An older node, which is a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, with [two exceptions](../../../.agent/skills/planning/plan/references/older-plans.md#have-it-ratified). Upkeep that needs no yes is one.
 - **Only the owner loosens, drops or leaves unmet what the owner agreed,** and only the owner ends an initiative. Any other criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate, and the owner is told.
 - **Whoever takes up a work plan puts its checks in place first:** each `test`, `lint` and `tool` of its criteria, in the file that it `runs`.
 - **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met. Nor is the plan `done` before somebody who did not make it has [held it against the owner's own words](../../../.agent/skills/planning/plan/references/running-a-plan.md#the-owners-own-words).
@@ -33,6 +33,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 - **Is anybody being harmed now?** End that before any plan. Whoever must approve a change to the live thing still does.
 - **New to the framework?** Read the first part of [the planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md).
 - **Running a plan?** Read [the page on it](../../../.agent/skills/planning/plan/references/running-a-plan.md).
+- **Is a limit passed, would the next work pass it, or does one seem in the way?** Go by [the page on limits](../../../.agent/skills/planning/plan/references/when-a-plan-meets-a-limit.md), and split by [its own](../../../.agent/skills/planning/plan/references/splitting.md). Nothing goes round a limit.
 - **In another repository,** read its own rules first, in its `AGENTS.md` or `CLAUDE.md`: they say whether and how you may write there.
 - **Changing a term, a field, a limit, a check, a message or a template of the planning framework itself?** Plan it like any other work, by [its own page](../../../.agent/skills/planning/plan/references/changing-the-framework.md). What the owner set or agreed changes only on the owner's word. For a fault you find there, read [its first part](../../../.agent/skills/planning/plan/references/changing-the-framework.md#a-fault-that-you-find).
 
@@ -47,7 +48,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 1. Search the plans, ended ones too, the decision records, the skills and the record of the owner's answers for the plan's central noun, not your own words for the idea. **If the thing is there, was declined, or stopped and what would reopen it has not happened, write no plan:** tell whoever asked, with the place. Else cite what is agreed, and add only what it lacks. The owner's word now beats an old plan or refusal: name it, dated, and go on. Safety limits and standing bans hold.
 2. For a vision, an initiative or a strategic plan, and for any request that names a solution ("we need X"), first write down the gap, whom it harms, why you think it happens, and what success looks like.
 3. If it is not settled what the work is good for, go to `user-value`; if it is not settled what a thing that a step relies on must do, go to `specification`. Never invent the answer in the plan. Only the steps that rest on it wait.
-4. Take each question that is left through the decision lenses of `principles.md`, and write the answer into the plan with the lens that gave it. Ask the owner only what they leave open, or what is the owner's alone.
+4. Take each question that is left through the decision lenses, and write the answer into the plan with the lens that gave it. Ask the owner only what they leave open, or what is the owner's alone.
 
 **For any plan or decision record, first [look up the owner's requests](../../../.agent/skills/planning/plan/references/requests.md) that it answers.**
 
@@ -76,7 +77,7 @@ A job card asks for one thing to be recognised, never for a choice. Only its `re
 
 Where a request could mean two tiers, say which you take, and why: never the higher by default.
 
-**Is there room?** Where the delivery plan has twelve work plans, ended ones too, add none: stop, and tell its Coordinator, who uses `split-a-plan`. A fix or rerun in a work plan is not counted.
+**Is there room?** Where the delivery plan has twelve work plans, ended ones too, add none: stop, and tell its Coordinator. A fix or rerun in a work plan is not counted.
 
 ### 3. Make the file
 
@@ -88,7 +89,7 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 ### 4. Write what no check can see
 
 - **[Put these questions to a plan](../../../.agent/skills/planning/plan/references/special-cases.md#before-you-write)** before you write it.
-- **Leave no choice of mechanism to the builder.** Design comes first, then the plan, then the building. A plan that would have to choose one goes back to the plan above it.
+- **Leave no choice of mechanism to the builder.** A plan that would have to choose one goes back to the plan above it.
 - **Ask of each criterion what result would fail it.** If none would, it is no criterion. Read it against `testing-strategy.md` and `validation-strategy.md` too.
 - **Name no later phase, cycle or follow-on that nobody asked for.** One that was asked for cites where. "Later" stands only with a named event that somebody can observe.
 - **An open question** stands once, on the page of the delivery or strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Work that needs the answer has no file yet.
@@ -100,13 +101,13 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 - **Base it on the working time of like work, waits left out.** With no like work to go by, say so.
 - Count first the pull requests, and the files that use what is to change.
-- A work plan whose estimate is over ten minutes goes by `split-a-plan` before it starts. A run that passes ten finishes what is in hand. Then comes a **step back**: its Coordinator asks whether it still serves its purpose, and decides: go on, reshape or stop.
+- A work plan whose estimate is over ten minutes goes by the page on limits before it starts. A run that passes ten finishes what is in hand. Then comes a **step back**: its Coordinator asks whether it still serves its purpose, and decides: go on, reshape or stop.
 - The owner's guide to the time is a yardstick, never a deadline. Estimate what is left as you go: past twice the guide, stop and reshape the work.
 - Where a decision widens agreed work, tell the owner what it adds and lets somebody do. It all waits for the answer. Record it in the plan, with its bound.
 
 ### 6. Check it
 
-Before each commit that changes a plan, stage every change under that repository's `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error: one about a limit goes by `split-a-plan`.
+Before each commit that changes a plan, stage every change under that repository's `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error: one about a limit goes by the page on limits.
 
 ### 7. Have it agreed
 
@@ -138,4 +139,4 @@ When a decision changes a plan, change the plan in the pull request that carries
 - **The plans command** is `pnpm agent-tools:plans`, run in this checkout. It needs `pnpm agent-tools:build` first, and again after a pull.
 - **For another repository's plans,** give `--root <repository>=<path>`: its name without its owner, and the whole path of its `tiers` folder.
 - **The estate validator** is `pnpm --filter @oaknational/agent-tools validate-plan-corpus`.
-- **In `.agent/`:** `tiers/` is in `plans/`; `principles.md` and the two strategies in `directives/`; reviewers in `memory/executive/invoke-code-experts.md`.
+- **In `.agent/`:** `tiers/` is in `plans/`; the two strategies in `directives/`; reviewers in `memory/executive/invoke-code-experts.md`.

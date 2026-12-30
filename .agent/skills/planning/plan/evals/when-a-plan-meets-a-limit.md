@@ -1,7 +1,13 @@
-# Evals of `split-a-plan`
+# Cases 202 to 212: a plan that meets a limit
 
-`evals.json` asks whether an agent that has the skill open decides better when a plan meets a limit.
-`trigger-validation.json` asks whether the skill is found by its description. People, places and plans are made up.
+These cases of `evals.json` ask whether an agent decides better when a plan meets a limit. People, places and plans are made up.
+
+**All that is told here was measured on a skill of its own, `split-a-plan`, before its text became two pages of the skill `plan`,**
+`when-a-plan-meets-a-limit.md` and `splitting.md`. Nothing has run since. A session now has to open the page from the body of
+`plan`, which no run has tried. "The skill" below is that skill.
+
+**This page uses the numbers of that time.** Each case now has its number plus 200: case 4 here is case 204 in `evals.json`. There
+is no 203. The commands on [the main page](README.md#how-to-run-both-sides) run them.
 
 What the runs showed: on the present text all twelve runs of cases 4, 9, 11 and 12 met every claim, though one answer of case 4
 still asks for a rule made so that its plan fits, and the answers are longer than without the skill. **The runs stand at the last commit of pull request 984, and not here:** each `results/` below is a folder there.
@@ -147,7 +153,7 @@ one plan. The first judge was not.
 | 6 | With the skill: first, third and fifth | The same cut on both sides, and close |
 | 7 | With the skill: a shared first, fourth and fifth | Level. The length costs what the content gains |
 
-**The decision: keep the skill.** It helps in cases 2, 4 and 5, a little in case 6, and in case 7 not at all, at more length.
+**The decision: keep the text.** It helps in cases 2, 4 and 5, a little in case 6, and in case 7 not at all, at more length.
 
 **It is one reader's view.** Nobody told the judge the sides, but the judge guessed the skill's three answers rightly in all five
 cases, by their form. Part of the gain in cases 2 and 4 is a habit of this house, kept.
@@ -176,9 +182,11 @@ Both are said openly, and are the owner's to refuse.
 
 ## Is it found?
 
+The numbers here are those of the earlier list of requests. The skill is no longer in the list that a session sees.
+
 Three runs each, with `plan` offered beside the skill. On 28 December 2026 all 26 requests ran on the description that the skill has,
 and on another one that a reader proposed. **Each was right in 25 of the 26, in every run, and wrong in the same one.** So the
-present description stays.
+description stayed.
 
 | Requests | The present description | The other one |
 | --- | --- | --- |

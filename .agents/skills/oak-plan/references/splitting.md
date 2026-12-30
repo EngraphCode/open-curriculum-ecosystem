@@ -1,6 +1,6 @@
-# Split a plan: how to divide it
+# Plan: how to split one
 
-Part of [the skill `split-a-plan`](../SKILL.md). Read this whole once its step 3 has shown several concepts in a plan that is too full. What holds throughout a split stands there.
+Part of [the `plan` skill](../SKILL.md). Read this whole once [step 3 of the page on limits](when-a-plan-meets-a-limit.md#3-choose) has shown several concepts in a plan that is too full. What holds throughout a split stands there.
 
 ## 1. Find the concepts
 
@@ -10,7 +10,7 @@ Part of [the skill `split-a-plan`](../SKILL.md). Read this whole once its step 3
 
 **One concept or two? In doubt,** take the reading by which each part could be finished alone, and say what would show it wrong. If none could, it is one.
 
-If only one group is left, go back to step 3 of the skill: it is one concept.
+If only one group is left, go back to [step 3 of the page on limits](when-a-plan-meets-a-limit.md#3-choose): it is one concept.
 
 ## 2. Give each part its goals and jobs
 
@@ -35,11 +35,11 @@ The parts count there, and so do the plans that have ended.
 | --- | --- |
 | Job card | New cards, no two writing the same file. The old card is taken out. Ask nobody |
 | Work plan | Work plans, each with a result that can be checked by itself. Ask nobody |
-| Work plan that stands alone and `restores` | A delivery plan that `restores`. Before it starts it needs the owner's `agreed`, on itself or, for a criterion, on the strategic plan that holds it. The answer to a critical advisory on a thing in use needs none: `plan`, its page on upkeep. The owner signs its list of objectives, as in the next row |
-| Delivery plan | Delivery plans of the same strategic plan. Ask nobody for the split, unless an agreed text or the plan's own page asks for a yes. Before work under a new one starts, the owner signs its list of objectives: `plan`, its page on running a plan. For one that `restores`, as in the row above |
+| Work plan that stands alone and `restores` | A delivery plan that `restores`. Before it starts it needs the owner's `agreed`, on itself or, for a criterion, on the strategic plan that holds it. The answer to a critical advisory on a thing in use needs none: [the page on upkeep](upkeep.md#when-it-needs-a-yes). The owner signs its list of objectives, as in the next row |
+| Delivery plan | Delivery plans of the same strategic plan. Ask nobody for the split, unless an agreed text or the plan's own page asks for a yes. Before work under a new one starts, the owner signs [its list of objectives](running-a-plan.md#the-owners-own-words). For one that `restores`, as in the row above |
 | Strategic plan | Strategic plans of the same initiative, each with an `appetite` of its own. The owner agrees to them |
 | Initiative, vision | The owner alone makes a new one. Bring the concepts, and your advice |
 
 **When a strategic plan is split, tell the owner** how many delivery plans the whole has started, with every plan it was split from, how many the parts ask for in all, and whether that is still worth it.
 
-Then go back to step 4 of the skill, and write it down.
+Then go back to [step 4 of the page on limits](when-a-plan-meets-a-limit.md#4-write-it-down), and write it down.

@@ -46,6 +46,10 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 | A repair or maintenance of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
 | Any other upkeep of a thing in use that is the size of a delivery plan | `agreed` on itself, or on the strategic plan that it serves, and its [signed list of objectives](running-a-plan.md#the-owners-own-words) |
 
+### In an older node
+
+**Where the table asks for no yes, an older node needs no ratification.** It stays a `sketch`, and its work goes ahead. Its pull request says so, and holds the same line as work [with no plan file](#with-no-plan-file).
+
 ### With no plan file
 
 **All work has a plan, with one exception: a change that is quicker to make than its plan is to write, and that also has a low impact.** Both halves hold, or there is a plan. That a change is small, that the owner agreed to it, or that a check would refuse its plan, is not enough.
@@ -71,7 +75,7 @@ Work that `main` has under another plan is no upkeep because its `kind` was chan
 - delivery plans that were stopped or have not started;
 - repairs of a criterion, and upkeep that has an `agreed` of its own;
 - the work of a live delivery plan;
-- upkeep that was done with no plan file, which has only its commit and its pull request, and is found by the search above.
+- upkeep in an older node or with no plan file, which is found by the search above.
 
 The Coordinator and the reviewer read the list, and look for new work in it, and for one job that was cut into several.
 
@@ -118,7 +122,7 @@ Two things are not yet work:
 
 ## Judgement, not machinery
 
-Upkeep that is over a limit goes by `split-a-plan`, as any plan does. The parts still need the agreement that the whole needed. It is never merged, relabelled or reclassified to fit a tier, a cap or the order. The reviewer of upkeep asks:
+Upkeep that is over a limit goes by [the page on limits](when-a-plan-meets-a-limit.md), as any plan does. The parts still need the agreement that the whole needed. It is never merged, relabelled or reclassified to fit a tier, a cap or the order. The reviewer of upkeep asks:
 
 - What behaviour that worked before does it restore, or what does it keep working while nothing is broken? A bug fix adds its proof first.
 - Can any user now do something that they could not before?

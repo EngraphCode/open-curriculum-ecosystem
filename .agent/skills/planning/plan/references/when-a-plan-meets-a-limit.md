@@ -1,49 +1,39 @@
----
-name: split-a-plan
-classification: active
-description: "Step back when a plan meets a limit, then cut, split, wait or ask. Use when a plan at any scale exceeds its capacity and needs exploring and splitting, too many are under way, or a limit seems in the way. Not for writing or running one (plan)."
----
+# Plan: when a plan meets a limit
 
-# Split A Plan
+Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this whole when a plan at any level is over a limit, or the next work would take it over or be one too many under way; or when a limit seems to stop good work. It is not for an oversized pull request or code file.
 
-## Applicability
-
-- **Use when**: a plan at any level is over a limit, or the next work would take it over or be one too many under way; or a limit seems to stop good work.
-- **Not for**: writing, running or ending a plan (`plan`); an oversized pull request or code file.
 - **Right looks like**: whoever asked knows which of the five answers it was, why, and what happens now.
 - **Wrong looks like**: "it is blocked", and no more; "part 2" or "the rest"; a way past the limit.
 
-## Goal
+## What it is for
 
-Plans fit their limits because they hold the right work, and more is finished than started. Nothing that the owner agreed is lost or thinned. "The owner" is the human engineer whom the work is for. A plan's goals are its `criteria`; a delivery plan's jobs are work plans.
+Plans fit their limits because they hold the right work, and more is finished than started. Nothing that the owner agreed is lost or thinned. A plan's goals are its `criteria`; a delivery plan's jobs are work plans.
 
 ## Before You Start
 
-- **Is anybody being harmed now?** End that first, by `plan`.
+- **Is anybody being harmed now?** End that first, as [the skill says](../SKILL-CANONICAL.md#before-you-start).
 - **Do you run this plan?** If not, tell its Coordinator which limit was met, and leave it.
 - **In a plan over its limit, no further job starts** until step 1 is written down and your draft fits, or the owner has the question. Never start a job to make it stay. What has started goes on.
-- **A question for the owner goes through whoever started you, or your Coordinator,** if the decision lenses of `principles.md` leave it open, or it is the owner's alone. For a work plan or job card the Coordinator decides, but loosens no limit, and nothing that the owner agreed.
+- **A question for the owner goes through whoever started you, or your Coordinator,** if the decision lenses leave it open, or it is the owner's alone. For a work plan or job card the Coordinator decides, but loosens no limit, and nothing that the owner agreed.
 
-## Workflow
-
-### 1. Look at the whole
+## 1. Look at the whole
 
 A limit is there to make you do this.
 
 **Open these, as they are now:**
 
 - the plan, and the plan above it;
-- the owner's own words: what they agreed to, the requests that the plan answers, and what they have said about meeting a limit: search by the situation, not by the plan's name. `plan` says where;
+- the owner's own words: what they agreed to, the requests that the plan answers, and what they have said about meeting a limit: search by the situation, not by the plan's name. [The page on requests](requests.md) says where;
 - the other plans under way (the plans command lists them), and what each waits for.
 
 **Before you choose, use `metacognition`, and write down:**
 
-1. Who can do what once the whole is done. Is that still wanted, and this the best way? If not, reshape or end the plan by `plan`, and split nothing.
+1. Who can do what once the whole is done. Is that still wanted, and this the best way? If not, [reshape or end the plan](../SKILL-CANONICAL.md#8-change-it-and-end-it), and split nothing.
 2. What each job or plan that fills the places makes possible, and for whom.
 3. How they depend on each other.
 4. What could be finished soonest, and what that needs.
 
-### 2. Take out what is needless
+## 2. Take out what is needless
 
 Only jobs that have not started:
 
@@ -51,7 +41,7 @@ Only jobs that have not started:
 - **One that no goal would miss** goes too, if you know that nobody asked for it. If not, it stays, with your advice. Only the owner lets go of what they agreed to or asked for.
 - **Before the draft lands, or a job that this touched starts, a Reviewer who wrote none of the plan agrees** to what was joined or taken out, and after a split, that each part is one concept and nothing of the old plan is lost or thinner. Cutting a mere repeat on the page needs no Reviewer. The draft does not wait.
 
-### 3. Choose
+## 3. Choose
 
 | What you see | What you do |
 | --- | --- |
@@ -71,13 +61,13 @@ Only jobs that have not started:
 
 **Once the question is out, what does not hang on the answer goes on.** Name those jobs, and add none. A job hangs on it if any answer would move, change or drop it. One that every way to the goal needs does not.
 
-#### Too much is under way
+### Too much is under way
 
 **First ask what could be finished soonest,** and whether help there would free a place.
 
 - **New work under the limit on live delivery plans may wait.** Name an event that somebody can see, such as a plan's end, and commit its delivery plan as `named`. If the event has not come by the next step back, choose again. Ask nobody, but put both in the next report to the owner.
 - **More plans written out ahead, or more sketches, than may be?** After step 1, do what the check's message says. Cutting a plan back to `named`, without its work plans, needs nobody's word unless the owner agreed to its full text. Name the commit that holds what went. Tell the owner which sketches went, and why; ask first about one that they agreed to.
-- **Upkeep** goes by `plan`'s page on it.
+- **Upkeep** goes by [the page on it](upkeep.md#what-it-takes).
 - **Bring in the owner** where:
   - the limit is on initiatives, active or inactive, or on active strategic plans;
   - more delivery plans are live than may be;
@@ -86,9 +76,9 @@ Only jobs that have not started:
 
 **Bring them half a page:** what is under way, and whom it helps; what has stalled, and on what; why you think unfinished work grows; and, as one question, which plan to finish or end, or which new one waits, with your advice. Never ask them to choose again what they have ordered, and name every other limit that a yes would leave standing.
 
-#### Several concepts
+### Several concepts
 
-**Open [the page on splitting](references/splitting.md) and follow it.** Throughout:
+**Open [the page on splitting](splitting.md) and follow it.** Throughout:
 
 - **Divide along the concepts, and never by number,** equal size, the order or layer of the work, or who does it.
 - **Each goal, request, stopping criterion and open question stands whole in one part,** in its own words.
@@ -96,16 +86,16 @@ Only jobs that have not started:
 - **What the owner signed or agreed moves only with their yes.** Prepare the split, and ask.
 - **The parts count in the plan above.** If they do not fit there, take that plan through step 1 first. A part that would be one too many under way waits.
 
-#### One concept that is too big
+### One concept that is too big
 
 Do this too where what has started keeps a plan over its limit.
 
 1. **Look first for a shorter way to the same goal.** If nothing agreed changes, take it, and say so.
-2. **Then for a smaller goal that still helps the same people.** It is the owner's to give, unless `plan` lets a Reviewer loosen a criterion that nobody agreed to; then tell the owner.
+2. **Then for a smaller goal that still helps the same people.** It is the owner's to give, unless [the skill lets a Reviewer](../SKILL-CANONICAL.md#goal) loosen a criterion that nobody agreed to; then tell the owner.
 3. **Ask the owner once, one question that yes or no answers,** ready to send: what cannot be divided and why, your advice, and what follows from yes or no.
 4. **Where neither goal nor way can change, the limit itself goes into that message,** with what you know and do not know.
 
-#### The limit itself seems wrong
+### The limit itself seems wrong
 
 **One plan that does not fit is enough to raise the question, never to propose a figure.**
 
@@ -118,12 +108,12 @@ Do this too where what has started keeps a plan over its limit.
 3. **Where else it was met,** in plans with other purposes, and what came of each.
 4. **What a change would let through** in every plan, the tempting bad ones included, and your advice.
 
-**What the owner set changes only on their word,** and then by `plan`'s page on changing the framework. Until then the limit holds.
+**What the owner set changes only on their word,** and then by [the page on changing the framework](changing-the-framework.md). Until then the limit holds.
 
-### 4. Write it down
+## 4. Write it down
 
-- **A text that the owner agreed to and that changes needs a new yes,** and so does a new plan where `plan` asks for one. What moved does not start, and **nothing is merged, before a yes that is owed.**
-- Make the whole change at once, by `plan`, so that no goal is ever in no plan, and run the plans command.
+- **A text that the owner agreed to and that changes needs a new yes,** and so does a new plan where [the skill asks for one](../SKILL-CANONICAL.md#7-have-it-agreed). What moved does not start, and **nothing is merged, before a yes that is owed.**
+- Make the whole change at once, by [the steps of the skill](../SKILL-CANONICAL.md#workflow), so that no goal is ever in no plan, and run the plans command.
 - **Say the outcome first,** then only what the reader must decide or would not expect: one question, with your advice; what changed in meaning; what was joined or taken out, and why.
 - Tell whoever runs each changed plan, and the plan above.
 
@@ -133,4 +123,4 @@ Do this too where what has started keeps a plan over its limit.
 
 ## Only in this repository
 
-- **The limits by size** are in `plan`'s table of tiers. `.agent/ontologies/planning/` has those by count in `queries/rules/cap-*.rq`, and `appetite` and minutes in `shapes/`. It is right where they differ.
+- **The limits by size** are in [the skill's table of tiers](../SKILL-CANONICAL.md#2-find-where-the-work-belongs). `.agent/ontologies/planning/` has those by count in `queries/rules/cap-*.rq`, and `appetite` and minutes in `shapes/`. It is right where they differ.

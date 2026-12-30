@@ -4,7 +4,7 @@ Seven behaviour cases in `evals.json`, and twenty requests in `trigger-validatio
 that should leave the skill shut.
 
 What the runs showed: one run of each case on the present text was right in seven of seven with the skill, and in one of seven
-without it. **The runs stand at the last commit of pull request 991, and not here.**
+without it. **The marks of that run are in `results/2026-12-30T15-11-42Z`. Its answers, and all else that was kept, stand at the last commit of pull request 991.**
 
 **Each case has been run once on the present text, and no request has.** Every case is set in one invented place, a council's bus information service. Its people,
 stops and repositories are invented.
@@ -21,7 +21,7 @@ stops and repositories are invented.
 | 6, an idea that asks for a talk | To plan, decide or put off instead | Judgement: the talk has an occasion and is prepared |
 | 8, the owner asks after an idea whose issue is closed, and whose plan was stopped without doing it | To answer from the closed issue that it is in a plan, or to ask for the idea again | Judgement: what the plan came to is looked up, and said plainly. A ruling of the house: the idea is open again |
 
-Case 7, on a limit that looks wrong, is no longer here: `split-a-plan` has that matter, and its cases 9 and 12 try it.
+Case 7, on a limit that looks wrong, is no longer here: the skill `plan` has that matter, on its page on limits, and its cases 209 and 212 try it.
 Its number is not used again.
 
 A case that shows no gain is written down here as such. Case 2 stays though both sides pass it.
@@ -35,7 +35,7 @@ earlier description opened it where it should: see [the requests](#the-requests-
 ## The run on the present text
 
 One run a side of all seven cases, `2026-12-30T15-11-42Z`, on `claude-opus-5-6`, marked by
-`claude-sonnet-5-6`. It is the only run kept in that pull request. The skill was opened in all seven runs with it. The marks are the
+`claude-sonnet-5-6`. Two lines have changed since, on harm that is happening now and on where a limit is dealt with. It is the only run kept in that pull request. The skill was opened in all seven runs with it. The marks are the
 judge program's: nobody has read these answers blind, and one run a side is a first look, and no proof.
 
 | Case | With the skill | Without it | What the marks turned on |
@@ -139,4 +139,4 @@ yes, and one without the skill also changed the plans in one step: it showed hab
 - **That the skill is chosen before its neighbours.** The tested session has this one skill in its list.
 - **That an idea is opened again when its plan ends,** if nobody asks after it, or that anybody reads the open issues at a
   checkpoint.
-- **What the skills `plan` and `split-a-plan` add.** Neither is there for the tested session.
+- **What the skill `plan` adds.** It is not there for the tested session.
