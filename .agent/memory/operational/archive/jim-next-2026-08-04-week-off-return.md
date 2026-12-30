@@ -4,9 +4,9 @@ The single surface to open on returning from the week off (or when peeking
 mid-week). It combines the paused PRs, the plan-corpus states, the paused
 team's lanes, and the day's owner-held items into one ordered map. Pointers,
 not duplication: seat rehydration mechanics live in
-[`team-resume-2026-08-03-matt-clear-run.md`](team-resume-2026-08-03-matt-clear-run.md);
+[`team-resume-2026-08-03-matt-clear-run.md`](../team-resume-2026-08-03-matt-clear-run.md);
 per-PR comment detail lives in
-[`../../reports/pr-comment-triage-2026-08-04.md`](../../reports/pr-comment-triage-2026-08-04.md).
+[`../../../reports/pr-comment-triage-2026-08-04.md`](../../../reports/pr-comment-triage-2026-08-04.md).
 Recompute anything time-sensitive first-hand — this froze on 2026-08-04.
 
 ## During the week (nothing owed)

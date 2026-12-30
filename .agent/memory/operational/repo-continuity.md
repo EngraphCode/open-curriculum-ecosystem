@@ -106,7 +106,7 @@ were paused because their work is on Oak's surfaces.
 | [`estate-coordination`](threads/paused/estate-coordination.next-session.md) | The Director lane's journal, board and seat chain |
 | [`open-surface-zero`](threads/paused/open-surface-zero.next-session.md) | Disposing of the owner's open pull requests, oldest first (Oak's repository) |
 | [`design-system-integration`](threads/paused/design-system-integration.next-session.md) | The design system as an integrated system (ADR-213) |
-| [`agentic-engineering-enhancements`](threads/paused/agentic-engineering-enhancements.next-session.md) | Practice continuity and curation, many lanes; its record holds four design shapes for a session with the owner |
+| [`agentic-engineering-enhancements`](threads/paused/agentic-engineering-enhancements.next-session.md) | Practice continuity and curation, many lanes; its record holds four design shapes, and whether to adopt them is decided when that work opens |
 | [`oak-slack-assistants`](threads/paused/oak-slack-assistants.next-session.md) | Slack assistants over Oak's MCP servers; the plan is decision-complete |
 | [`codex-dialogues`](threads/paused/codex-dialogues.next-session.md) | Codex as an invocable second opinion |
 | [`agentic-mechanisms-discovery`](threads/paused/agentic-mechanisms-discovery.next-session.md) | Web-based agent discovery of Oak data and tools |

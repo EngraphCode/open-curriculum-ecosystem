@@ -29,7 +29,7 @@ Part of [the `start-right` skill](../SKILL.md). Read this before you start a wat
 
 ## End it
 
-**End a watch after three periods in a row that brought nothing you acted on, a loop after five rounds that did nothing, and all that runs on a timer after an hour with no active work.** A session with nothing to do once armed its watcher again for ten hours, about twenty turns, and heard nothing.
+**End a watch after three periods in a row that brought nothing you acted on, a loop after five rounds that did nothing, and all that runs on a timer after an hour with no active work,** but for the timer of a question card that is held until morning or a named time (`putting-a-question.md`): that one stays until it fires. A session with nothing to do once armed its watcher again for ten hours, about twenty turns, and heard nothing.
 
 - A period is one arming, from its start to its expiry; its own start and expiry lines do not count. Whatever brings something to act on sets the count back to nothing. A monitor that you arm again at each expiry has the three periods.
 - This ends the message watcher too that is kept for a session that cannot be messaged directly.
