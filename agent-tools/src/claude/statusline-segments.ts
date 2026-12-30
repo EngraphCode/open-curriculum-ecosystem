@@ -18,7 +18,6 @@ import { stripVTControlCharacters } from 'node:util';
 import { BOLD, DIM, RED, RESET, HORIZONTAL_SEPARATOR } from './statusline-ansi.js';
 import { formatIdentity, formatSessionIndicators } from './statusline-indicators.js';
 import { buildLocationRows } from './statusline-location-rows.js';
-import { formatOwnerAttention, type OwnerAttention } from './statusline-owner-jobs.js';
 import { type PresenceShown } from './statusline-presence.js';
 import { formatSessionMarks, type SessionMarks } from './statusline-session-marks.js';
 import { type SessionShape } from './statusline-session-shape.js';
@@ -95,8 +94,6 @@ export interface StatuslineParts {
    * unexpected git error. Rendered as a glaring leading token, never swallowed.
    */
   readonly error: string | undefined;
-  /** What the bell shows; undefined where it is not switched on, or nothing waits. */
-  readonly ownerAttention: OwnerAttention | undefined;
   /**
    * The session's live reasoning-effort level (`low`…`max`), shown after the
    * current checkout's name (`repo · e:high`); undefined when the model has no
@@ -111,8 +108,6 @@ export interface Segments {
   /** `Lead` and `finished: <job>`, beside the name; absent on every other session. */
   readonly marks: string | undefined;
   readonly indicators: string | undefined;
-  /** The bell for what waits for the human engineer; absent when it is off, or nothing waits. */
-  readonly attention: string | undefined;
   /** The Claude.ai rate-limit gauges (`s:…%(…) · w:…%(…)`); absent off Claude.ai or before the first response. */
   readonly rateLimits: string | undefined;
   readonly model: string | undefined;
@@ -146,15 +141,10 @@ export function buildSegments(parts: StatuslineParts, room: number): Segments {
     roomBesideLeastMarks(parts.sessionMarks, room),
   );
   const indicators = formatSessionIndicators(parts.sessionShape, parts.presence);
-  const attention = formatOwnerAttention(parts.ownerAttention);
   return {
     identity,
-    marks: formatSessionMarks(
-      parts.sessionMarks,
-      room - widthBeside(identity, indicators, attention),
-    ),
+    marks: formatSessionMarks(parts.sessionMarks, room - widthBeside(identity, indicators)),
     indicators,
-    attention,
     rateLimits: formatRateLimits(parts),
     model: parts.model === undefined ? undefined : `${DIM}${parts.model}${RESET}`,
     context: parts.usedPercentage === undefined ? undefined : formatContext(parts.usedPercentage),
