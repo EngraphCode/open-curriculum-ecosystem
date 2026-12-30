@@ -15,10 +15,9 @@ import type { CouldNotRunError } from './command-result.js';
 import { tellPlan } from './find-plans.js';
 import { isGoalFile } from './goals/goal-files.js';
 import { goalsThen } from './goals/goals-on-main.js';
-import { commitOfMain, type Compared } from './main-commit.js';
+import { ANOTHER_COMMIT, commitOfMain, type Compared } from './main-commit.js';
 import { pastOf, textsThen, type Past } from './main-files.js';
 import {
-  ANOTHER_COMMIT,
   graphThen,
   idsIn,
   NOTHING,

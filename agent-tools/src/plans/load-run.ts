@@ -13,7 +13,7 @@ import { entriesTwice } from './entry-facts.js';
 import { formsOf } from './forms.js';
 import { readGoals, type GoalFault, type GoalFile, type GoalsRead } from './goals/read-goals.js';
 import { loadPlans } from './load-plans.js';
-import { ANOTHER_COMMIT } from './main-graph.js';
+import { ANOTHER_COMMIT } from './main-commit.js';
 import type { PlanSet } from './read-roots.js';
 
 /** The files of goals of a run. None where nothing is said of them, and then no rule on goals finds anything. */
