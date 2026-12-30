@@ -2,52 +2,20 @@ import { err } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { measureSubagents, overLimits, type SubagentMeasure } from './measure.js';
-
-const SESSION = '/projects/work/s1.jsonl';
-const FOLDER = '/projects/work/s1/subagents';
-
-const at = (clock: string): string => `2000-01-01T${clock}:00.000Z`;
-
-type Row = Readonly<Record<string, unknown>>;
-
-const said = (clock: string, kind?: string): Row => ({
-  type: 'user',
-  timestamp: at(clock),
-  origin: kind === undefined ? undefined : { kind },
-  message: { content: 'some words' },
-});
-
-const called = (clock: string, turn: string, name: string, input: Row = {}): Row => ({
-  type: 'assistant',
-  timestamp: at(clock),
-  message: { id: turn, content: [{ type: 'tool_use', id: `${turn}-${name}`, name, input }] },
-});
-
-const answered = (clock: string, call: string, text = 'done'): Row => ({
-  type: 'user',
-  timestamp: at(clock),
-  message: {
-    content: [{ type: 'tool_result', tool_use_id: call, content: [{ type: 'text', text }] }],
-  },
-});
-
-const endedTurn = (clock: string, turn: string): Row => ({
-  type: 'assistant',
-  timestamp: at(clock),
-  message: { id: turn, stop_reason: 'end_turn', content: [{ type: 'text', text: 'I wait.' }] },
-});
-
-const noticeText = (status: string, summary: string): string =>
-  `<task-notification>\n<task-id>a1</task-id>\n<status>${status}</status>\n<summary>Agent "Job" ${summary}</summary>\n</task-notification>`;
-
-const notice = (clock: string, status: string, summary: string): Row => ({
-  type: 'queue-operation',
-  operation: 'enqueue',
-  timestamp: at(clock),
-  content: noticeText(status, summary),
-});
-
-const lines = (rows: readonly Row[]): string => rows.map((row) => JSON.stringify(row)).join('\n');
+import {
+  answered,
+  at,
+  called,
+  computerWith,
+  endedTurn,
+  FOLDER,
+  lines,
+  notice,
+  noticeText,
+  type Row,
+  said,
+  SESSION,
+} from './test-helpers/session-files.js';
 
 /** Measure a session at a time of day, given its own rows and the files beside its agents. */
 function measure(
@@ -63,14 +31,7 @@ function measure(
     ),
     ...Object.entries(others).map(([name, text]) => [`${FOLDER}/${name}`, text] as const),
   ]);
-  const measured = measureSubagents(SESSION, {
-    now: () => new Date(at(clock)),
-    readText: (path) => files.get(path),
-    list: (folder) =>
-      [...files.keys()]
-        .filter((path) => path.startsWith(`${folder}/`))
-        .map((path) => path.slice(folder.length + 1)),
-  });
+  const measured = measureSubagents(SESSION, computerWith(files, clock));
   return measured.ok ? measured.value : [];
 }
 
@@ -254,6 +215,8 @@ describe('the session that is measured', () => {
 const agent = (id: string, minutes: number, turns: number, isRunning = true): SubagentMeasure => ({
   id,
   label: undefined,
+  type: 'reviewer',
+  starter: undefined,
   isRunning,
   minutes,
   turns,
@@ -265,14 +228,11 @@ const agent = (id: string, minutes: number, turns: number, isRunning = true): Su
 describe('the agents over the limits', () => {
   it('are those that run and have passed either one', () => {
     const agents = [
-      agent('at both', 7, 3),
-      agent('long', 8, 1),
-      agent('many turns', 1, 4),
+      agent('at both', 15, 15),
+      agent('long', 16, 1),
+      agent('many turns', 1, 16),
       agent('ended', 99, 99, false),
     ];
-    expect(overLimits(agents, { minutes: 7, turns: 3 }).map(({ id }) => id)).toEqual([
-      'long',
-      'many turns',
-    ]);
+    expect(overLimits(agents).map(({ id }) => id)).toEqual(['long', 'many turns']);
   });
 });

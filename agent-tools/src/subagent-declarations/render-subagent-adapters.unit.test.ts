@@ -8,7 +8,7 @@ import {
   PRE_POINTER,
   READ_WHOLE,
   SHELL_LINES,
-  SUBAGENT_LIMIT,
+  subagentLimit,
 } from './standard-adapter-body.js';
 import type { FanOutDeclaration, RoleDeclaration } from './subagent-declaration.js';
 
@@ -18,6 +18,9 @@ import type { FanOutDeclaration, RoleDeclaration } from './subagent-declaration.
  * role from the defaults it does not deviate from, a variant exactly as declared. The shapes
  * here are synthetic; the estate's own files are the live proof.
  */
+
+/** The paragraph on its limit that an agent carries, or nothing. */
+const limitParagraph = (name: string): string => subagentLimit(name) ?? '';
 
 /** A synthetic capability map; the estate's own is `.agent/sub-agents/capabilities.json`. */
 const CAPABILITIES: CapabilityModels = {
@@ -50,7 +53,7 @@ const CLAUDE_ALPHA = [
   '',
   AFTER_COMPACTION,
   '',
-  SUBAGENT_LIMIT,
+  limitParagraph('alpha'),
   '',
   'This file is a thin Claude Code adapter. The canonical reviewer instructions live in the',
   'template referenced above.',
@@ -75,7 +78,7 @@ const CODEX_ALPHA = [
   '',
   AFTER_COMPACTION,
   '',
-  SUBAGENT_LIMIT,
+  limitParagraph('alpha'),
   '',
   'This file is a thin Codex adapter. The canonical reviewer instructions live in',
   'the template referenced above.',
@@ -123,7 +126,7 @@ const CLAUDE_PROSE = [
   '',
   AFTER_COMPACTION,
   '',
-  SUBAGENT_LIMIT,
+  limitParagraph('prose'),
   '',
   'Review and report only. Do not modify files. The calling agent executes any',
   'rewrite you recommend.',
@@ -147,7 +150,7 @@ const CODEX_PROSE = [
   '',
   AFTER_COMPACTION,
   '',
-  SUBAGENT_LIMIT,
+  limitParagraph('prose'),
   '',
   'Codex prose note.',
   '',
@@ -196,7 +199,7 @@ const CLAUDE_CRICKET_HIGH = [
   '',
   AFTER_COMPACTION,
   '',
-  SUBAGENT_LIMIT,
+  limitParagraph('cricket-high'),
   '',
   'Judge and report from the supplied context.',
   '',
@@ -493,5 +496,38 @@ describe('renderSubagentAdapters, shellLines', () => {
     const texts = [...textsOf([own]).values()];
     expect(texts.map((text) => text.includes(SHELL_LINES))).toStrictEqual([false, false]);
     expect(texts.map((text) => text.includes('shellLines'))).toStrictEqual([false, false]);
+  });
+});
+
+describe('renderSubagentAdapters, how long a subagent runs', () => {
+  it.each([
+    { name: 'reviewer', limit: '15 minutes or 15 turns' },
+    { name: 'implementer', limit: '30 minutes or 25 turns' },
+    { name: 'builder', limit: '30 minutes or 25 turns' },
+    { name: 'coordinator', limit: '50 minutes or 50 turns' },
+  ])('tells $name on both platforms that it has at most $limit', ({ name, limit }) => {
+    const texts = [...textsOf([{ ...ALPHA, name }]).values()];
+    expect(texts.map((text) => text.includes(`run for at most ${limit},`))).toStrictEqual([
+      true,
+      true,
+    ]);
+  });
+
+  it('takes the limit of a variant from its own name and not from its template', () => {
+    const builder: FanOutDeclaration = {
+      ...CRICKET,
+      variants: [{ ...CRICKET.variants[0], name: 'builder' }],
+    };
+    expect(textsOf([builder]).get('.claude/agents/builder.md')).toContain(
+      'run for at most 30 minutes or 25 turns,',
+    );
+  });
+
+  it('gives the Lead Coordinator, which is only ever a main session, no limit and no gap in its place', () => {
+    const text = textsOf([{ ...ALPHA, name: 'lead-coordinator' }]).get(
+      '.claude/agents/lead-coordinator.md',
+    );
+    expect(text).not.toContain('run for at most');
+    expect(text).toContain(`${AFTER_COMPACTION}\n\nThis file is a thin Claude Code adapter.`);
   });
 });

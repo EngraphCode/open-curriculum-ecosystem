@@ -1,0 +1,102 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  called,
+  computerWith,
+  FOLDER,
+  lines,
+  type Row,
+  said,
+  SESSION,
+} from './test-helpers/session-files.js';
+import { lookAtLimits } from './waits.js';
+
+const SIXTEEN = 975_000;
+const THIRTY_ONE = 1_875_000;
+const FIFTY_ONE = 3_075_000;
+
+const event = (tool: string, input: Row): string =>
+  JSON.stringify({
+    session_id: 's1',
+    transcript_path: SESSION,
+    tool_name: tool,
+    tool_input: input,
+  });
+
+/** What was told, and how long after the event each look came, for an agent a1 that hangs. */
+async function looksOf(
+  payload: string,
+  {
+    clock = '10:00',
+    meta = {},
+    main = [],
+  }: {
+    readonly clock?: string;
+    readonly meta?: Row;
+    readonly main?: readonly Row[];
+  } = {},
+): Promise<{ readonly after: readonly number[]; readonly told: string | undefined }> {
+  const files = new Map([
+    [SESSION, lines(main)],
+    [`${FOLDER}/agent-a1.jsonl`, lines([said('10:00')])],
+    [`${FOLDER}/agent-a1.meta.json`, JSON.stringify(meta)],
+  ]);
+  const after: number[] = [];
+  const wait = (ms: number): Promise<void> => {
+    after.push((after.at(-1) ?? 0) + ms);
+    return Promise.resolve();
+  };
+  const result = await lookAtLimits(payload, '/checkout', computerWith(files, clock), wait);
+  return { after, told: result.ok ? result.value : result.error };
+}
+
+describe('the wait after a call that starts an agent', () => {
+  it.each([
+    ['reviewer', SIXTEEN],
+    ['implementer', THIRTY_ONE],
+    ['coordinator', FIFTY_ONE],
+  ])('is one, until a %s would be over', async (type, wait) => {
+    const { after } = await looksOf(event('Agent', { subagent_type: type }));
+
+    expect(after).toEqual([wait]);
+  });
+
+  it('is the shortest where the call names no type', async () => {
+    expect((await looksOf(event('Agent', { prompt: 'a job' }))).after).toEqual([SIXTEEN]);
+  });
+});
+
+describe('the wait after a message to an agent', () => {
+  it('goes by the type of the agent with that id', async () => {
+    const meta = { agentType: 'builder' };
+
+    expect((await looksOf(event('SendMessage', { to: 'a1' }), { meta })).after).toEqual([
+      THIRTY_ONE,
+    ]);
+  });
+
+  it('goes by the type of the agent that was given that name', async () => {
+    const main = [called('09:59', 't1', 'Agent', { name: 'mender' })];
+    const meta = { agentType: 'coordinator', toolUseId: 't1-Agent' };
+
+    expect((await looksOf(event('SendMessage', { to: 'mender' }), { meta, main })).after).toEqual([
+      FIFTY_ONE,
+    ]);
+  });
+
+  it('ends after a look at each limit where nobody knows the type', async () => {
+    expect(await looksOf(event('SendMessage', { to: 'somebody' }))).toEqual({
+      after: [SIXTEEN, THIRTY_ONE, FIFTY_ONE],
+      told: undefined,
+    });
+  });
+
+  it('ends at the first look that has something to tell', async () => {
+    const { after, told } = await looksOf(event('SendMessage', { to: 'somebody' }), {
+      clock: '10:16',
+    });
+
+    expect(after).toEqual([SIXTEEN]);
+    expect(told).toContain('a1');
+  });
+});

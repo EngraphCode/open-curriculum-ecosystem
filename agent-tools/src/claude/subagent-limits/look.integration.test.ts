@@ -1,12 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { lookAtEvent, lookAtLimit, type LookPorts } from './look.js';
+import { at, computerWith, FOLDER, SESSION } from './test-helpers/session-files.js';
 
-const SESSION = '/projects/work/s1.jsonl';
-const FOLDER = '/projects/work/s1/subagents';
 const PAYLOAD = JSON.stringify({ session_id: 's1', transcript_path: SESSION });
-
-const at = (clock: string): string => `2000-01-01T${clock}:00.000Z`;
 
 /** A transcript of an agent that was started at a time, and is in a call since then. */
 const working = (clock: string): string =>
@@ -33,25 +30,7 @@ function computer(agents: Readonly<Record<string, string>>): {
     [SESSION, ''],
     ...Object.entries(agents).map(([id, text]) => [`${FOLDER}/agent-${id}.jsonl`, text] as const),
   ]);
-  return {
-    files,
-    at: (clock, isLocked = false) => ({
-      now: () => new Date(at(clock)),
-      readText: (path) => files.get(path),
-      list: (folder) =>
-        [...files.keys()]
-          .filter((path) => path.startsWith(`${folder}/`))
-          .map((path) => path.slice(folder.length + 1)),
-      writeText: (path, text) => {
-        files.set(path, text);
-      },
-      alone: (_lock, act) => {
-        if (!isLocked) {
-          act();
-        }
-      },
-    }),
-  };
+  return { files, at: (clock, isLocked) => computerWith(files, clock, isLocked) };
 }
 
 const told = (result: ReturnType<typeof lookAtEvent>): string | undefined =>
@@ -61,7 +40,7 @@ describe('a look at an event', () => {
   it('is silent while no agent is over a limit', () => {
     const { at: portsAt } = computer({ a1: working('09:00') });
 
-    expect(told(lookAtEvent(PAYLOAD, '/checkout', portsAt('09:20')))).toBeUndefined();
+    expect(told(lookAtEvent(PAYLOAD, '/checkout', portsAt('09:15')))).toBeUndefined();
   });
 
   it('names an agent that is over, its call, and what to do', () => {
@@ -76,7 +55,7 @@ describe('a look at an event', () => {
   });
 
   it('tells of an agent once, and of the next one that goes over', () => {
-    const { at: portsAt } = computer({ a1: working('09:00'), b2: working('09:20') });
+    const { at: portsAt } = computer({ a1: working('09:00'), b2: working('09:35') });
 
     lookAtEvent(PAYLOAD, '/checkout', portsAt('09:40'));
     const quiet = told(lookAtEvent(PAYLOAD, '/checkout', portsAt('09:45')));

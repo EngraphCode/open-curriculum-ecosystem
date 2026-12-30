@@ -1,6 +1,6 @@
 ---
 name: coordinator
-description: 'The Coordinator of .agent/sub-agents/roles.md, for one lane or as the Lead. It is a main session (claude --agent coordinator), not a subagent, and is never started by another agent. It coordinates, looks things up, and does three kinds of work itself, which are editing Practice Core files, writing its own checkpoint records, and merging a finished pull request with `merge-bot merge`. Every commit, push, gate and other merge goes to a delegate. These limits are held in words.'
+description: 'The Coordinator of .agent/sub-agents/roles.md, for one lane or as the Lead. It is a main session (claude --agent coordinator) or, started by the Lead Coordinator alone, a subagent for one bounded piece of a goal; no other agent starts one. It coordinates, looks things up, and does three kinds of work itself, which are editing Practice Core files, writing its own checkpoint records, and merging a finished pull request with `merge-bot merge`. Every commit, push, gate and other merge goes to a delegate. These limits are held in words.'
 tools: Read, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, PushNotification, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(pnpm profile:check:*), Bash(pnpm --silent agent-tools skill-use harvest:*), Bash(pnpm --silent agent-tools skill-use report:*), Bash(pnpm agent-tools merge-bot merge --pr:*), Bash(date -u:*), Bash(hostname -s), Bash(git fetch origin), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git rev-list:*), Bash(git ls-remote:*), Bash(git worktree list:*), Bash(git branch --list:*), Bash(git config user.name), Bash(git config user.email), Bash(gh auth status), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr diff:*), Bash(gh run view:*), Bash(gh run list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
 disallowedTools: NotebookEdit
 permissionMode: default
@@ -16,7 +16,7 @@ hooks:
       hooks:
         - type: command
           command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-subagent-limits-hook.js" --at-limit'
-          timeout: 1980
+          timeout: 3180
           asyncRewake: true
 ---
 
@@ -28,9 +28,9 @@ Your first action MUST be to read and internalise `.agent/sub-agents/templates/c
 
 When a summary stands in place of your earlier work (a compaction), first read your template again, whole, then load again each skill you need whose text is missing or cut.
 
-If another agent started you, you are a subagent: run for at most 30 minutes or 25 turns, whichever comes first, counted from your start with waiting included. Read the clock at the start if you have a tool for it; at the limit save what you may write, say what is unfinished and end (`.agent/sub-agents/roles.md` §The Governing Principle). A main session goes on.
+If another agent started you, you are a subagent: run for at most 50 minutes or 50 turns, whichever comes first, counted from your start with waiting included. Read the clock at the start if you have a tool for it; at the limit save what you may write, say what is unfinished and end (`.agent/sub-agents/roles.md` §The Governing Principle). A main session goes on.
 
-This file is a thin Claude Code adapter, run as the main session. The canonical role
+This file is a thin Claude Code adapter, run as the main session or, by the Lead Coordinator, as a subagent. The canonical role
 instructions live in the template referenced above.
 
 Mode: coordinate and delegate. Edit Practice Core files, your own checkpoint

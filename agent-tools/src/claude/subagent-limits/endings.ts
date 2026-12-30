@@ -1,5 +1,5 @@
 /**
- * When the host said that an agent had ended.
+ * When an agent ended: the host said so, or a call stopped it.
  *
  * @remarks
  * The host sends its notice each time that an agent stops, with the status `completed` also where the
@@ -11,7 +11,8 @@
  * @packageDocumentation
  */
 
-import type { HostText } from './rows.js';
+import { type HostText, hostTextsOf } from './rows.js';
+import { stopsIn } from './stops.js';
 
 const NOTICE = /<task-notification>.*?<\/task-notification>/gsu;
 const TASK = /<task-id>([^<]+)<\/task-id>/u;
@@ -23,17 +24,20 @@ const CUT_OFF: ReadonlySet<string> = new Set(['failed', 'killed', 'stopped']);
 /**
  * Find when each task ended.
  *
- * @param texts - What the host wrote into the transcripts of a session.
+ * @param transcripts - The transcripts of a session, its own and those of its agents: an end is told to
+ *   whoever started or stopped the task, and that may be another agent.
  * @returns For each task's id, the times of its ends in Unix milliseconds. A notice is written again
  *   when it is delivered, which may be after the agent was started anew, so its first time counts.
  */
-export function endingsOf(texts: readonly HostText[]): ReadonlyMap<string, readonly number[]> {
-  const endings = new Map<string, number[]>();
-  for (const [notice, at] of firstTimesOf(texts)) {
+export function endingsOf(transcripts: readonly string[]): ReadonlyMap<string, readonly number[]> {
+  const notices = firstTimesOf(transcripts.flatMap(hostTextsOf));
+  const told = [...notices].flatMap(([notice, at]) => {
     const task = TASK.exec(notice)?.[1];
-    if (task !== undefined && saysEnded(notice)) {
-      endings.set(task, [...(endings.get(task) ?? []), at]);
-    }
+    return task !== undefined && saysEnded(notice) ? [{ task, at }] : [];
+  });
+  const endings = new Map<string, number[]>();
+  for (const { task, at } of [...told, ...transcripts.flatMap(stopsIn)]) {
+    endings.set(task, [...(endings.get(task) ?? []), at]);
   }
   return endings;
 }

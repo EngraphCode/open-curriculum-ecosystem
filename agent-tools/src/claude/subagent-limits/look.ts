@@ -11,7 +11,7 @@ import { parseJsonLine } from '../../core/parse-json-line.js';
 import type { CheckPorts } from '../alignment-check/ports.js';
 import { measureSubagents, overLimits, type SubagentMeasure } from './measure.js';
 import { limitsReport } from './report.js';
-import { BETWEEN_LOOKS_MS, SUBAGENT_LIMITS } from './settings.js';
+import { BETWEEN_LOOKS_MS } from './settings.js';
 
 /** What a look takes from the computer. */
 export type LookPorts = Pick<CheckPorts, 'now' | 'readText' | 'list' | 'writeText' | 'alone'>;
@@ -48,7 +48,7 @@ export function lookAtEvent(payload: string, checkout: string, ports: LookPorts)
   return lookFor(payload, checkout, ports, isDue);
 }
 
-/** Look whenever the last look was: for the one time at which an agent reaches the limit. */
+/** Look whenever the last look was: for the time at which an agent reaches its limit. */
 export function lookAtLimit(payload: string, checkout: string, ports: LookPorts): LookResult {
   return lookFor(payload, checkout, ports, () => true);
 }
@@ -86,7 +86,7 @@ function isDue(path: string, ports: LookPorts): boolean {
 
 function look(transcript: string, path: string, ports: LookPorts): string | undefined {
   const measured = measureSubagents(transcript, ports);
-  const over = measured.ok ? overLimits(measured.value, SUBAGENT_LIMITS) : [];
+  const over = measured.ok ? overLimits(measured.value) : [];
   const failure = measured.ok ? undefined : measured.error;
   // Where another process holds the lock, all is told: twice is better than never.
   let before = NO_STATE;
@@ -103,7 +103,7 @@ function look(transcript: string, path: string, ports: LookPorts): string | unde
 }
 
 function reportOf(agents: readonly SubagentMeasure[]): string | undefined {
-  return agents.length === 0 ? undefined : limitsReport(agents, SUBAGENT_LIMITS);
+  return agents.length === 0 ? undefined : limitsReport(agents);
 }
 
 function failed(why: string): string {

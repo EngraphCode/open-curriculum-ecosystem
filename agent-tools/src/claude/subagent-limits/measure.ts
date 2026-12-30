@@ -1,5 +1,5 @@
 /**
- * How long each subagent of a session has run, and which are over the limits.
+ * How long each subagent of a session has run, and which are over the limits of their type.
  *
  * @packageDocumentation
  */
@@ -7,21 +7,29 @@
 import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
-import { parseJsonLine } from '../../core/parse-json-line.js';
 import type { CheckPorts } from '../alignment-check/ports.js';
+import { agentFolderOf, agentIdsIn, metaOf, transcriptOf } from './agent-files.js';
 import { endingsOf } from './endings.js';
 import { type AgentRun, lastRunOf } from './last-run.js';
-import { hostTextsOf, momentsOf, type ToolCall } from './rows.js';
-import type { SubagentLimits } from './settings.js';
+import { momentsOf, type ToolCall } from './rows.js';
+import { limitsOf } from './settings.js';
 
 /** What the measure takes from the computer. */
 export type MeasurePorts = Pick<CheckPorts, 'now' | 'readText' | 'list'>;
 
-/** One subagent, and its present run. */
-export interface SubagentMeasure {
+/** Who a subagent is. */
+export interface AgentName {
   readonly id: string;
   /** What whoever started it called its job. */
   readonly label: string | undefined;
+}
+
+/** One subagent, and its present run. */
+export interface SubagentMeasure extends AgentName {
+  /** The name of its definition, which sets its limits. */
+  readonly type: string | undefined;
+  /** The subagent that started it; `undefined` where the main session did. */
+  readonly starter: AgentName | undefined;
   readonly isRunning: boolean;
   /** From the message that last started it to now or, where it has ended, to its last row. */
   readonly minutes: number;
@@ -39,10 +47,6 @@ const MINUTE_MS = 60_000;
 /** How much of a call is shown. */
 const CALL_LENGTH = 120;
 
-/** An agent's transcript, straight in the folder: the agents of a workflow lie deeper, and do not count. */
-const AGENT_FILE = /^agent-([\w-]+)\.jsonl$/u;
-
-const metaSchema = z.object({ description: z.string() });
 const commandSchema = z.object({ command: z.string() });
 
 /**
@@ -59,42 +63,46 @@ export function measureSubagents(
   if (main === undefined) {
     return err(`the session's transcript cannot be read: ${transcript}`);
   }
-  const folder = `${transcript.replace(/\.jsonl$/u, '')}/subagents`;
+  const folder = agentFolderOf(transcript);
   const transcripts = new Map<string, string>();
-  for (const name of ports.list(folder)) {
-    const id = AGENT_FILE.exec(name)?.[1];
-    if (id !== undefined) {
-      const text = ports.readText(`${folder}/${name}`);
-      if (text === undefined) {
-        return err(`a subagent's transcript cannot be read: ${folder}/${name}`);
-      }
-      transcripts.set(id, text);
+  for (const id of agentIdsIn(folder, ports)) {
+    const path = transcriptOf(folder, id);
+    const text = ports.readText(path);
+    if (text === undefined) {
+      return err(`a subagent's transcript cannot be read: ${path}`);
     }
+    transcripts.set(id, text);
   }
-  // An agent's end is told to whoever started it, and that may be another agent.
-  const endings = endingsOf([main, ...transcripts.values()].flatMap(hostTextsOf));
+  const endings = endingsOf([main, ...transcripts.values()]);
   const now = ports.now().getTime();
   return ok(
     [...transcripts].flatMap(([id, text]) => {
       const run = lastRunOf(momentsOf(text), endings.get(id) ?? []);
-      const label = labelOf(ports.readText(`${folder}/agent-${id}.meta.json`));
-      return run === undefined ? [] : [{ id, label, ...measureOf(run, now) }];
+      return run === undefined ? [] : [{ ...whoIs(folder, id, ports), ...measureOf(run, now) }];
     }),
   );
 }
 
-/** The agents that run and have passed a limit. One that has only reached it has not. */
-export function overLimits(
-  agents: readonly SubagentMeasure[],
-  limits: SubagentLimits,
-): readonly SubagentMeasure[] {
-  return agents.filter(
-    ({ isRunning, minutes, turns }) =>
-      isRunning && (minutes > limits.minutes || turns > limits.turns),
-  );
+/** The agents that run and have passed a limit of their type. One that has only reached it has not. */
+export function overLimits(agents: readonly SubagentMeasure[]): readonly SubagentMeasure[] {
+  return agents.filter(({ isRunning, minutes, turns, type }) => {
+    const limits = limitsOf(type);
+    return isRunning && (minutes > limits.minutes || turns > limits.turns);
+  });
 }
 
-function measureOf(run: AgentRun, now: number): Omit<SubagentMeasure, 'id' | 'label'> {
+type Identity = Pick<SubagentMeasure, 'id' | 'label' | 'type' | 'starter'>;
+
+function whoIs(folder: string, id: string, ports: MeasurePorts): Identity {
+  const { agentType: type, description: label, parentAgentId: parent } = metaOf(folder, id, ports);
+  const starter =
+    parent === undefined
+      ? undefined
+      : { id: parent, label: metaOf(folder, parent, ports).description };
+  return { id, label, type, starter };
+}
+
+function measureOf(run: AgentRun, now: number): Omit<SubagentMeasure, keyof Identity> {
   const [open] = run.open;
   const started = run.lastInBackground ?? run.lastCall;
   return {
@@ -115,8 +123,4 @@ function minutesBetween(from: number, to: number): number {
 function shown({ name, input }: ToolCall): string {
   const command = commandSchema.safeParse(input).data?.command ?? JSON.stringify(input);
   return `${name} ${command}`.replaceAll(/\s+/gu, ' ').slice(0, CALL_LENGTH);
-}
-
-function labelOf(meta: string | undefined): string | undefined {
-  return metaSchema.safeParse(parseJsonLine(meta ?? '')).data?.description;
 }

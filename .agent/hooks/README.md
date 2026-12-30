@@ -750,10 +750,12 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
 
 ## Subagent limits
 
-A Coordinator, the Lead included, is told when one of its subagents has run for more than 30 minutes or
-25 turns, with nobody having to remember it. The case that matters most is an agent that hangs: it waits
-for something that never comes, and nothing in the session moves. The hook is an observer: it has no key
-in `policy.json`, and stops no tool and no agent.
+A Coordinator, the Lead included, is told when one of its subagents has passed the limit of its type, with
+nobody having to remember it: 15 minutes or 15 turns by default, 30 minutes or 25 turns for `implementer`
+and `builder`, and 50 minutes or 50 turns for `coordinator`. The type stands in the file
+`agent-<id>.meta.json` beside the agent's transcript; one that is not known has the default. The case that
+matters most is an agent that hangs: it waits for something that never comes, and nothing in the session
+moves. The hook is an observer: it has no key in `policy.json`, and stops no tool and no agent.
 
 - **Runtime.** The built entry `agent-tools/dist/src/bin/claude-subagent-limits-hook.js` (source in
   `agent-tools/src/bin/` and `agent-tools/src/claude/subagent-limits/`) runs in the background
@@ -763,21 +765,35 @@ in `policy.json`, and stops no tool and no agent.
   - After every tool call it looks at once, but not within two minutes of the last look. The tool calls
     of the subagents count too: Claude Code runs the main session's hooks for them, with the main
     session's transcript in the payload. So agents that work are seen while the Coordinator is idle.
-  - After a call of `Agent` or `SendMessage`, which start an agent or start one again, it waits once, for
-    31 minutes and 15 seconds, and then looks. An agent that hangs makes no event, so this finds it. It is
-    one wait with an end and no loop, and Claude Code stops it at its `timeout` of 1980 seconds.
-- **What it tells.** For each agent over a limit: its id and its job, its minutes and turns, how long it has
-  been silent, and the call that it is in or what it last started; then what to do. Each agent is told of
-  once in a run. One that was started again counts from the message that started it, and can be told of
-  again. The agents of a workflow are left out.
-- **The settings.** The limits and the two waits stand in `agent-tools/src/claude/subagent-limits/settings.ts`.
-  Whoever makes the limit of minutes longer makes the `timeout` of the second entry longer too.
+  - After a call of `Agent` or `SendMessage`, which start an agent or start one again, it waits until that
+    agent would be over, and then looks: after 16, 31 or 51 minutes and 15 seconds, by its type. An agent
+    that hangs makes no event, so this finds it. The type is in the call of `Agent`; for `SendMessage` it is
+    found by the agent's id, or by the name that it was started with. Where it stays unknown, as for a
+    message to another session, the hook looks after each of the three times, and ends at the first look
+    that has something to tell. Claude Code stops it at its `timeout` of 3180 seconds, whatever happens.
+- **What it tells.** For each agent over a limit: its id and its job, its type and limit, its minutes and
+  turns, how long it has been silent, and the call that it is in or what it last started; then what to do.
+  Each agent is told of once in a run. One that was started again counts from the message that started it,
+  and can be told of again. The agents of a workflow are left out.
+- **An agent that a subagent started** is measured too. Its line names that subagent, which is the one to
+  act; the reader acts where it has ended or does not.
+- **What counts as an end.** The agent's report was taken; or the host said that it finished, failed or was
+  killed; or a call of `TaskStop` was answered with success, by whoever made it. The last is the only sign
+  where the agent had ended its turn and only waited. `finished` and `stoppedByUser` in the file beside the
+  transcript count for nothing: the first stands also on agents that wait for their own background work, and
+  the second has no time.
+- **The settings.** The limits of each type and the waits stand in
+  `agent-tools/src/claude/subagent-limits/settings.ts`. Whoever makes the longest limit of minutes longer
+  makes the `timeout` of the second entry longer too.
 - **How it is registered.** Under `claude` of the variant `coordinator`, in
   `.agent/sub-agents/templates/coordinator.md`; `lead-coordinator` extends it and has it too.
   `pnpm portability:fix` renders both. So it runs only in a session started with `claude --agent
   coordinator` or `claude --agent lead-coordinator`, and only in a folder whose trust dialog was accepted.
 - **What it does not see.** An agent that hangs after it was woken by its own background work, since no call
   starts that run: it is told of at the next look, whatever event brings it. A wait ends with the session.
+  An agent that the person stopped in the interface while it only waited, for which the host may leave no
+  notice: it is told of once, though it has ended. And whether a Coordinator that runs as a subagent has
+  these hooks of its own: that was not tried. The hooks of the main session see the agents that it starts.
 - **What is kept.** One small file for each session in `.claude/logs/subagent-limits/`, which git ignores: when
   it last looked, which agents it has told of, and why the last look failed. The wrapper logs in
   `.claude/logs/hook-errors.log` that the hook ended with 2, which is an alert and no fault.
@@ -785,11 +801,13 @@ in `policy.json`, and stops no tool and no agent.
   missing or the payload has another form, it ends with 1, and `.claude/logs/hook-errors.log` has the
   reason; `pnpm agent-tools:build` cures a missing build.
 - **Proof.** `agent-tools/smoke-tests/subagent-limits.smoke.ts` runs the built entry over real files. The
-  harness was tried once, on 30 December 2026 between 14:35 and 14:38 UTC, with Claude Code 2.1.358 on macOS:
-  a session in stream mode with these two entries and, for the trial alone, limits of 0 minutes and 3 turns. While
-  the main session was idle, a tool call of a working agent woke it with that agent's alert, and the one wait
-  woke it with the alert of an agent that had ended its turn to wait for a background command. Each was told of
-  once. The half hour itself was not waited out, and no test repeats the trial.
+  harness was tried once, on 30 December 2026 between 14:35 and 14:38 UTC, with Claude Code 2.1.358 on
+  macOS: a session in stream mode with these two entries and, for the trial alone, one limit for all types,
+  of 0 minutes and 3 turns. While the main session was idle, a tool call of a working agent woke it with
+  that agent's alert, and the one wait woke it with the alert of an agent that had ended its turn to wait
+  for a background command. Each was told of once. No test repeats the trial. It was made before each type
+  had its own limit. Not tried in the harness: the full waits of 16, 31 and 51 minutes, the look at each
+  limit in turn, and a Coordinator as a subagent.
 
 ## Platform Support
 
