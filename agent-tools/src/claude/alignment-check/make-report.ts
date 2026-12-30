@@ -16,11 +16,10 @@ import {
   type CheckFacts,
   ROLE_TEMPLATE,
 } from './agent-command.js';
-import type { AgentStart } from '../goal-gate/index-of-files.js';
+import { parseGoal } from '../goal-gate/goal-in-hand.js';
+import { type AgentStart, GOAL_FILE } from '../goal-gate/index-of-files.js';
 import type { Project } from './clones.js';
-import type { Count } from './count.js';
 import { recordDrift } from './drift.js';
-import { leftOutNote } from './elsewhere.js';
 import type { CheckInput, CheckPorts } from './ports.js';
 import type { PushedLook } from './pushed-work.js';
 import { readReport, reportMessage, reportName, reportsToRemove } from './report.js';
@@ -45,7 +44,8 @@ export interface Looks {
   readonly worktrees: WorktreeLook;
   /** The starts of agents since the last check. */
   readonly starts: readonly AgentStart[];
-  readonly count: Count;
+  /** What the Lead is shown of the count of what stands still. */
+  readonly count: string;
 }
 
 /** Have an agent make the report, and keep it: the report's message, or why there is none. */
@@ -58,8 +58,13 @@ export async function makeReport(
   if (!goalsFile.ok) {
     return goalsFile;
   }
+  const goal = parseGoal(ports.readText(posix.join(input.checkout, GOAL_FILE)));
+  if (!goal.ok) {
+    return goal;
+  }
   const facts = {
     goalsFile: goalsFile.value,
+    goal: goal.value,
     since: looksSince(state, beganAt, settings.minimumWaitMs),
     pushed: pushed.repositories,
     worktrees: worktrees.repositories,
@@ -70,17 +75,11 @@ export async function makeReport(
   if (!report.ok) {
     return report;
   }
-  const leftOut = leftOutNote(settings.elsewhere);
-  const keptIn = keepReport(input.checkout, beganAt, `${report.value}\n${leftOut}`, ports);
+  const keptIn = keepReport(input.checkout, beganAt, `${report.value}\n`, ports);
   const drift = recordDrift(input.checkout, { text: report.value, keptIn }, ports);
-  const seen = {
-    branches: pushed.branches,
-    worktrees: worktrees.marks,
-    standing: state.standing,
-  };
+  const seen = { branches: pushed.branches, worktrees: worktrees.marks };
   writeState(input.checkout, afterReport(beganAt, seen, settings.minimumWaitMs), ports);
-  const notes = `${leftOut}${drift}`;
-  return ok(reportMessage(report.value, keptIn, worktrees.unreadable, count.words, notes));
+  return ok(reportMessage(report.value, keptIn, worktrees.unreadable, drift, count));
 }
 
 /** The folders of the worktrees that moved, which the agent may read. */

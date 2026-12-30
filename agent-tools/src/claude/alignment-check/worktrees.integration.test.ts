@@ -5,10 +5,7 @@ import { lookAtWorktrees, type WorktreeLook, type WorktreeWork } from './worktre
 
 const CLONE = '/project/tools';
 const SINCE = new Date('2000-01-01T10:00:00.000Z');
-const PROJECT = {
-  records: CLONE,
-  clones: [{ fullName: 'someone/tools', folder: CLONE, elsewhere: new Set<string>() }],
-};
+const PROJECT = { records: CLONE, clones: [{ fullName: 'someone/tools', folder: CLONE }] };
 
 /** Commit `1111` is older than the time that is looked from, and `2222` is newer. */
 const COMMITS = ok('1111 1999-12-01T10:00:00+00:00\n2222 2000-01-01T10:30:00+00:00\n');
@@ -142,43 +139,4 @@ describe('lookAtWorktrees', () => {
     const work = await lookedAt([], { endsAt: '2000-01-01T10:59:00.000Z' });
     expect(work?.notSeen.join()).toContain('time');
   });
-});
-
-/** Look at one worktree, on the branch that git names so, where `feat/one` is directed elsewhere. */
-const directed = (branch: string): Promise<WorktreeLook> =>
-  lookAtWorktrees(
-    {
-      ...PROJECT,
-      clones: PROJECT.clones.map((clone) => ({ ...clone, elsewhere: new Set(['feat/one']) })),
-    },
-    { since: SINCE, marks: {} },
-    {
-      cwd: CLONE,
-      environment: {},
-      changedAt: () => undefined,
-      now: () => new Date('2000-01-01T11:00:00.000Z'),
-      endsAt: new Date('2000-01-01T11:04:00.000Z'),
-      run: ({ args: [, , verb] }) =>
-        Promise.resolve(
-          verb === 'worktree' ? ok(`worktree /w/one\nHEAD 2222\n${branch}\n\n`) : COMMITS,
-        ),
-    },
-  );
-
-describe('a worktree on a branch that is directed elsewhere', () => {
-  it('moves nothing and is not shown, and stays among those that are counted', async () => {
-    const seen = await directed('branch refs/heads/feat/one');
-    expect(seen).toMatchObject({ moved: false, marks: {}, unreadable: [] });
-    expect(seen.repositories[0]).toMatchObject({ worktrees: [], quietWorktrees: 0, notSeen: [] });
-    expect([...seen.measured.keys()]).toStrictEqual(['/w/one']);
-  });
-
-  it.each(['branch refs/heads/feat/two', 'detached'])(
-    'is shown again as soon as it stands on "%s"',
-    async (branch) => {
-      const seen = await directed(branch);
-      expect(seen.moved).toBe(true);
-      expect(seen.repositories[0]?.worktrees.map(({ folder }) => folder)).toStrictEqual(['/w/one']);
-    },
-  );
 });

@@ -27,6 +27,9 @@ const DRIFT_VERDICT = /^\**Verdict:\** \**(?<verdict>drifting|off course)\b/imu;
  */
 const SERVES = /: (?<serves>goal (?<goal>\d+)|none|cannot be told)(?=[.;:,]|\s\(|$)/gu;
 
+/** What follows the words on what a piece serves where a reason is given. The reason may name any goal. */
+const REASON = ', since ';
+
 /**
  * The pieces of a report that are drift.
  *
@@ -51,7 +54,9 @@ function driftOf(line: string, goalInHand: number | undefined): readonly DriftPi
   const seenAt = line.lastIndexOf(SEEN_IN);
   const piece = seenAt === -1 ? line : line.slice(0, seenAt);
   const seenIn = seenAt === -1 ? '' : line.slice(seenAt + SEEN_IN.length).replace(/\.$/u, '');
-  const said = [...piece.matchAll(SERVES)];
+  const found = [...piece.matchAll(SERVES)];
+  const reasoned = found.findIndex((one) => piece.startsWith(REASON, one.index + one[0].length));
+  const said = reasoned === -1 ? found : found.slice(0, reasoned + 1);
   const [first] = said;
   if (first === undefined) {
     return [{ what: piece, serves: 'cannot be told', seenIn }];

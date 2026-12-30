@@ -17,9 +17,16 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { Project, ProjectClone } from './clones.js';
 import { type HeadsOnGitHub, headsOnGitHub, openPullRequests } from './github-now.js';
 import { git, linesOf, type LookContext, whyNot } from './look.js';
-import type { StandingKind } from './schedule.js';
-import type { ListedRepository, ListedWorktree } from './worktree-list.js';
-import { lastMoved, type MeasuredWorktree, type WorktreeLook } from './worktrees.js';
+import {
+  lastMoved,
+  type ListedRepository,
+  type ListedWorktree,
+  type MeasuredWorktree,
+  type WorktreeLook,
+} from './worktrees.js';
+
+/** A kind of thing that stands still. */
+export type StandingKind = 'unpushed' | 'unproposed' | 'idle' | 'pull-requests';
 
 /** One thing that stands still. */
 export interface StandingItem {

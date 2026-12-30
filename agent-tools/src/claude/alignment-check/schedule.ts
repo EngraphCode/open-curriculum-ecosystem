@@ -35,21 +35,6 @@ const HELD_WHILE_RUNNING_MS = 17 * MINUTE_MS;
 /** How late a check must be before a session that is not the Lead's makes it. */
 export const LEFT_TO_THE_LEAD_MS = 20 * MINUTE_MS;
 
-/** What stood still of one kind in one repository, as the Lead was last told. */
-const toldSchema = z.object({
-  repository: z.string(),
-  kind: z.enum(['unpushed', 'unproposed', 'idle', 'pull-requests']),
-  names: z.array(z.string()),
-  /** Whether all of it could be counted. */
-  whole: z.boolean(),
-});
-
-/** What the Lead was last told of one kind in one repository. */
-export type ToldTally = Readonly<z.infer<typeof toldSchema>>;
-
-/** A kind of thing that stands still. */
-export type StandingKind = ToldTally['kind'];
-
 const stateSchema = z.object({
   /** Before this time nothing begins. */
   dueAt: z.iso.datetime(),
@@ -59,8 +44,6 @@ const stateSchema = z.object({
   branches: z.string().optional(),
   /** A digest of each worktree, by its folder, taken as that check began. */
   worktrees: z.record(z.string(), z.string()).optional(),
-  /** What the Lead was last told of what stands still. */
-  standing: z.array(toldSchema).optional(),
 });
 
 /** What is remembered between two events. */
@@ -113,7 +96,7 @@ export function afterNoCheck(state: CheckState, beganAt: Date, minimumWaitMs: nu
 /** The state after a check that gave a report. */
 export function afterReport(
   beganAt: Date,
-  seen: Pick<CheckState, 'branches' | 'worktrees' | 'standing'>,
+  seen: Pick<CheckState, 'branches' | 'worktrees'>,
   minimumWaitMs: number,
 ): CheckState {
   return {

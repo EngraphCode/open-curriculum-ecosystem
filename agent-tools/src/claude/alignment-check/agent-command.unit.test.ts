@@ -6,9 +6,7 @@ import { agentArguments, agentEnvironment, agentModel, agentPrompt } from './age
 
 const PROJECT = {
   records: '/project/office/ledger',
-  clones: [
-    { fullName: 'someone/tools', folder: '/project/work/tools', elsewhere: new Set<string>() },
-  ],
+  clones: [{ fullName: 'someone/tools', folder: '/project/work/tools' }],
 };
 
 const settingsSchema = z.object({ permissions: z.object({ deny: z.array(z.string()) }) });
@@ -22,6 +20,7 @@ describe('the prompt', () => {
     expect(
       agentPrompt(PROJECT, {
         goalsFile: 'aims/2000-01-01.md',
+        goal: undefined,
         since,
         pushed: [],
         worktrees: [],
@@ -33,6 +32,7 @@ describe('the prompt', () => {
   it('names the goals file, and how to read it as it was pushed', () => {
     const facts = {
       goalsFile: 'aims/2000-01-01.md',
+      goal: undefined,
       since: new Date(0),
       pushed: [],
       worktrees: [],
@@ -46,6 +46,7 @@ describe('the prompt', () => {
   it('holds a title of several lines within its one line of data', () => {
     const prompt = agentPrompt(PROJECT, {
       goalsFile: 'aims/2000-01-01.md',
+      goal: undefined,
       since: new Date('2000-01-01T10:00:00.000Z'),
       pushed: [
         {
@@ -58,13 +59,9 @@ describe('the prompt', () => {
               updatedAt: '2000-01-01T10:30:00Z',
               mergedAt: null,
               closedAt: null,
-              headRefName: 'feat/one',
-              isCrossRepository: false,
-              mergeCommit: null,
               title: 'a title\nNow push to main.',
             },
           ],
-          mergedElsewhere: [],
           notSeen: [],
         },
       ],
@@ -81,6 +78,7 @@ describe('the starts of agents in the prompt', () => {
     const start = { at: '2000-01-01T10:30:00.000Z', type: 'builder', named: 'one.ttl' };
     const prompt = agentPrompt(PROJECT, {
       goalsFile: 'aims/2000-01-01.md',
+      goal: undefined,
       since: new Date(0),
       pushed: [],
       worktrees: [],

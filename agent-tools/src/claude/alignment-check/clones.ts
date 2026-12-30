@@ -15,7 +15,6 @@ import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import { parseJsonLine } from '../../core/parse-json-line.js';
-import { branchesElsewhere } from './elsewhere.js';
 import type { CheckSettings } from './settings.js';
 
 const listSchema = z.object({
@@ -38,8 +37,6 @@ export interface ProjectClone {
   readonly fullName: string;
   /** The whole path of its clone. */
   readonly folder: string;
-  /** Its branches whose work the owner directs in another session, which a check leaves out. */
-  readonly elsewhere: ReadonlySet<string>;
 }
 
 /** The project as this computer holds it. */
@@ -66,7 +63,7 @@ export interface ProjectReads {
  * @returns The project, or in plain words what is wrong with the settings or the list.
  */
 export function findProject(
-  { records, repositories, leaveOut, elsewhere }: CheckSettings,
+  { records, repositories, leaveOut }: CheckSettings,
   reads: ProjectReads,
 ): Result<Project, string> {
   const text = reads.readText(posix.join(records, repositories));
@@ -82,22 +79,13 @@ export function findProject(
   if (leaveOut.some((name) => !known.has(name))) {
     return err("the settings leave out a repository that is not in the project's list");
   }
-  if (elsewhere.some(({ repository }) => !known.has(repository))) {
-    return err(
-      "the settings name work directed elsewhere in a repository that is not in the project's list",
-    );
-  }
   const root = projectFolder(records, listed);
   if (root === undefined) {
     return err("the project's list does not hold the clone of the records that the settings name");
   }
   const clones = listed
     .filter((entry) => entry.access === 'write' && !leaveOut.includes(entry.full_name))
-    .map((entry) => ({
-      fullName: entry.full_name,
-      folder: posix.join(root, placeOf(entry)),
-      elsewhere: branchesElsewhere(elsewhere, entry.full_name),
-    }))
+    .map((entry) => ({ fullName: entry.full_name, folder: posix.join(root, placeOf(entry)) }))
     .filter((clone) => reads.list(clone.folder).includes('.git'));
   return clones.length === 0
     ? err('none of the repositories that the project writes to is cloned here')

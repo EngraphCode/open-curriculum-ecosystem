@@ -698,10 +698,8 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
   that failed, the first event after ten minutes tries again.
 - **What stands still.** At each due look the program also counts local branches with a commit that no branch
   on GitHub holds, pushed branches with no open pull request, linked worktrees with no commit or edit for two
-  minimum waits, and open pull requests. Every message carries the count, and `standing.md` beside the settings
-  holds every name. Where nothing moved, it speaks only if a kind over the limit holds a name not yet told, or
-  something newly could not be counted. The limit is one of each kind for each Coordinator: the optional setting
-  `coordinators`, 1 without it. `pnpm agent-tools alignment-check count` counts at once.
+  minimum waits, and open pull requests. The four numbers stand below the report, and `standing.md` beside the
+  settings holds every name. The count alone wakes nobody. `pnpm agent-tools alignment-check count` counts at once.
 - **While the Lead is idle,** no event of its session starts the hook. For that time the Lead starts the
   watch in the background, in the same checkout:
 
@@ -727,11 +725,7 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
   }
   ```
 
-  Every entry here is needed, and `leaveOut` may be empty. Two are optional: `coordinators`, a whole number of 1 or
-  more, and `elsewhere`, a list of the work that the owner directs in another session. Each of its entries names one
-  whole branch, never `main` and never a pattern:
-  `{"repository": "<owner/name>", "branch": "<branch>", "whose": "<who works on it>", "words": "<the owner's words>", "at": "<their UTC time>"}`.
-  That branch, its pull request and its worktree are left out of the pieces, and every report names the entry. Where the file is missing or wrong, the check looks at nothing, and says so once in a wait, with how to write it. To try again at once after a mend, remove
+  Every entry here is needed, and `leaveOut` may be empty. Where the file is missing or wrong, the check looks at nothing, and says so once in a wait, with how to write it. To try again at once after a mend, remove
   `state.json` beside it. Write nothing that the file holds into a tracked file.
 
 - **Where it looks.** At the repositories that the list lets the project write to, and that are cloned here,
