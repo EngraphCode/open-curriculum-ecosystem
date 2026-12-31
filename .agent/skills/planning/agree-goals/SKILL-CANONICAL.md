@@ -65,7 +65,7 @@ Either way, then sign the changed set as in step 4, or say once what you cannot 
 
 ## Failure Handling
 
-- **No agreed plan carries what they want.** They can still sign the goal, but you cannot: have a plan drafted for their agreement.
+- **No agreed plan carries what they want.** They can still sign the goal, but you cannot: your objection stands in place of your signature. Once the set is in force, a plan for that goal is the first thing drafted.
 - **The trial gives no report.** Say so, and mend its start. Do not make the check yourself in its place: you stand inside the work.
 
 ## Only in this repository

@@ -271,8 +271,10 @@ grows while it waits. The Reporter stands outside the work and sees what you, in
 its verdict, and open the agreed goals and each piece that it doubts. Then do one of these for each such piece, in that same
 turn:
 
-- **stop it,** and have it taken out of its plan, or pause it with a page to resume from;
-- **reshape it** so that it serves the goal.
+- **stop it,** and have it taken out of its plan, or pause it, with a page to resume from once a signed goal
+  holds it;
+- **reshape it** so that it serves the goal, and the next report can see that it does. What has merged is put right by a
+  new change.
 
 **There is no third way.** The owner, 2026-12-31: "we never, ever dismiss a drifting or explain it away". No reason keeps a
 piece going as it was: not a detail that the report has wrong, a piece that is nearly done, or later words of the owner's.

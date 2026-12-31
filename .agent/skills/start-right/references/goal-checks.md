@@ -1,8 +1,8 @@
 # Start right: the Lead's goal in hand, and the checks on it
 
 Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when you are the Lead Coordinator: at the start of a
-session, after a compaction, and at each report of the Goal Alignment Reporter. These programs inform you, and what to do
-is yours to judge: your role says how, under "As the Lead".
+session, after a compaction, and at each report of the Goal Alignment Reporter. These programs inform you, and you judge
+what to do. A report of drift is always acted on. Your role says how, under "As the Lead".
 
 ## Set the goal in hand
 
