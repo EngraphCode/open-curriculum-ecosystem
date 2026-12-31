@@ -14,8 +14,8 @@
 
 import { posix } from 'node:path';
 
-import { type AgentStart, STARTS_FILE } from '../goal-gate/index-of-files.js';
-import { startsSince } from '../goal-gate/starts.js';
+import { STARTS_FILE } from '../goal-in-view/index-of-files.js';
+import { startsSince } from '../goal-in-view/starts.js';
 import { findProject, type Project } from './clones.js';
 import { takeCount } from './count.js';
 import { findGoalsFile } from './goals.js';
@@ -88,14 +88,6 @@ export async function runAlignmentCheck(
   }
 }
 
-/**
- * Whether a start was of an agent that needs a plan. The gate lets one that names none start only where it
- * checks or looks up, as a second opinion does: that is no piece of work, and serving no goal is no drift.
- */
-function needsPlan({ allowed, named }: AgentStart): boolean {
-  return !allowed || named !== null;
-}
-
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
@@ -110,9 +102,7 @@ async function check(turn: Turn, settings: CheckSettings, project: Project): Pro
   const { checkout } = input;
   const since = looksSince(state, beganAt, settings.minimumWaitMs);
   const context = lookContext(input, beganAt, ports);
-  const starts = startsSince(ports.readText(posix.join(checkout, STARTS_FILE)), since).filter(
-    needsPlan,
-  );
+  const starts = startsSince(ports.readText(posix.join(checkout, STARTS_FILE)), since);
   const [pushed, worktrees] = await Promise.all([
     lookAtPushedWork(project, since, context),
     lookAtWorktrees(project, { since, marks: state.worktrees }, context),

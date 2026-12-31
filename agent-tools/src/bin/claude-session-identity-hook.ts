@@ -9,7 +9,8 @@
  * it, and prints a `hookSpecificOutput` JSON object with `additionalContext`
  * carrying the identity row. After a compaction it adds the text of
  * `../claude/after-compaction.ts`, for which it reads agent files, and it tells the
- * Lead's session the goal in hand (`../claude/goal-words.ts`). The hook
+ * Lead's session the goal in hand, its plan and the last judgement of the work
+ * (`../claude/goal-words.ts`). The hook
  * is a soft surface: any failure path emits an empty `{}` object so the
  * harness never disrupts the session.
  *
@@ -18,6 +19,7 @@
 
 import { appendFileSync, readFileSync } from 'node:fs';
 
+import { nodeCheckPorts } from '../claude/alignment-check/node-io.js';
 import {
   claudeSessionIdentityHookEnvironmentFromProcessEnv,
   planClaudeSessionIdentityHook,
@@ -29,7 +31,7 @@ function emit(): void {
   const stdinText = readStdin();
   const plan = planClaudeSessionIdentityHook(
     { stdinText, environment: claudeSessionIdentityHookEnvironmentFromProcessEnv(process.env) },
-    readTextFile,
+    nodeCheckPorts,
   );
 
   if (plan.envFileWrite !== undefined) {
@@ -41,15 +43,6 @@ function emit(): void {
   }
 
   process.stdout.write(`${JSON.stringify(plan.hookOutput)}\n`);
-}
-
-/** A file that cannot be read counts as none: the text then names no template. */
-function readTextFile(absolutePath: string): string | undefined {
-  try {
-    return readFileSync(absolutePath, 'utf8');
-  } catch {
-    return undefined;
-  }
 }
 
 function readStdin(): string {

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { GOAL_FILE, OPEN_DRIFT_FILE } from './goal-gate/index-of-files.js';
-import { withReport } from './goal-gate/open-drift.js';
+import { GOAL_FILE } from './goal-in-view/index-of-files.js';
 import { goalWords } from './goal-words.js';
 
 const GOAL = JSON.stringify({
@@ -22,7 +21,11 @@ function wordsFor(
     stdinText: JSON.stringify(payload),
     sessionId,
     projectRoot: '/checkout',
-    readTextFile: (path) => files[path],
+    readText: (path) => files[path],
+    list: (folder) =>
+      Object.keys(files)
+        .filter((path) => path.startsWith(`${folder}/`))
+        .map((path) => path.slice(folder.length + 1)),
   });
 }
 
@@ -37,16 +40,15 @@ describe('the words on the goal in hand', () => {
     expect(words).toContain('/plans/delivery-plans/search-1.ttl');
   });
 
-  it('names each piece of drift that waits for an answer', () => {
-    const report = '- Colours of the menu | serves: none | seen in: example/app, branch feat/menu';
-    const drift = withReport(undefined, { text: report, keptIn: 'reports/one.md' }, 2);
+  it('gives the last judgement of the work, as it stands before the pieces of the report', () => {
+    const folder = '/checkout/.claude/logs/alignment-check/reports';
+    const report = 'Few can use it yet.\nVerdict: aligned\n- Colours of the menu: goal 2.';
+    const files = { ...withGoal, [`${folder}/2026-01-05T10-00-00.000Z.md`]: report };
 
-    const words = wordsFor(
-      { ...withGoal, [`/checkout/${OPEN_DRIFT_FILE}`]: drift },
-      'abc123-the-rest',
-    );
+    const words = wordsFor(files, 'abc123-the-rest');
 
-    expect(words).toContain('1. Colours of the menu');
+    expect(words).toContain('Few can use it yet.\nVerdict: aligned');
+    expect(words).not.toContain('Colours of the menu');
   });
 
   it('has a Lead with no goal in hand write the plans and set one', () => {

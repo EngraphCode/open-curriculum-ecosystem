@@ -1,5 +1,5 @@
 /**
- * What the goal gate takes from the real computer.
+ * What the goal in view takes from the real computer.
  *
  * @packageDocumentation
  */
@@ -8,10 +8,10 @@ import { appendFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 import { nodeCheckPorts } from '../alignment-check/node-io.js';
-import type { GatePorts } from './gate-event.js';
+import type { StartPorts } from './start-event.js';
 
-/** The real computer. A write that fails throws, so that no start goes unlogged. */
-export const nodeGatePorts: GatePorts = {
+/** The real computer. A write that fails throws, and the wrapper of the hook logs it. */
+export const nodeStartPorts: StartPorts = {
   ...nodeCheckPorts,
   appendText: (path, text) => {
     mkdirSync(dirname(path), { recursive: true });

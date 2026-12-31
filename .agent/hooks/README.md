@@ -691,7 +691,7 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
   the check. The watch does not look at the claim: it tells whoever started it.
 - **When an agent runs.** After the minimum wait, where anything moved since the last check: a branch was
   pushed, a pull request changed, or a worktree has another commit at its head or an edit in no commit.
-  An agent that the goal gate let start counts too. A worktree that was added counts too, and one that is gone does not. One that cannot be read counts once, and again only
+  An agent that was started counts too. A worktree that was added counts too, and one that is gone does not. One that cannot be read counts once, and again only
   when that changes or it has another commit at its head; the message with the report names it and says so.
   While nothing moves, no agent runs. A pull request that was merged or closed before the last check does not
   count, whatever changed on it since, such as its branch being deleted, a label or a comment. After a check
@@ -768,34 +768,28 @@ definition, and not in `.claude/settings.json`. It is an observer: it has no key
 - **Proof.** `agent-tools/smoke-tests/alignment-check.smoke.ts` runs both built entries with stand-ins for
   the commands that they start.
 
-## Goal gate and drift lock
+## Goal in view
 
-A Lead Coordinator works towards one goal, by a plan that was written first. The gate holds each start of an
-agent to that, at the moment of the start, and the lock stops new work while a report of drift has no answer.
+A Lead Coordinator works towards one goal, by a plan that was written first. Beside each start of an agent the
+Lead is shown the goal, its plan and the last judgement of the work, in time to stop the agent. The program
+refuses nothing: it can see what a start says, and not whether the work is worth doing, which the Lead judges.
 
-- **Runtime.** `PreToolUse` on `Agent|Workflow` in `.claude/settings.json`, through
-  `run-pretooluse-guard.mjs`: the built entry `agent-tools/dist/src/bin/claude-goal-gate-hook.js` (source in
-  `agent-tools/src/claude/goal-gate/`). It has no key in `policy.json`. If it crashes, the start is refused; if it is
-  not built, the start passes with a warning.
-- **Whom it binds.** The session that the goal in hand names, the one that the newest `lead-coordinator` claim
-  names, and every agent inside them. Any other session passes, and is not logged.
+- **Runtime.** `PreToolUse` on `Agent|Workflow` in `.claude/settings.json`, through `log-hook-errors.sh`: the built
+  entry `agent-tools/dist/src/bin/claude-goal-in-view-hook.js` (source in `agent-tools/src/claude/goal-in-view/`). It
+  is an observer: it has no key in `policy.json`, and its words are the `additionalContext` of the hook. Where it
+  fails or is not built, it ends with 1, the start goes ahead, and `.claude/logs/hook-errors.log` has the reason.
+- **Whose starts it answers.** Those of the session that the goal in hand names, of the one that the newest
+  `lead-coordinator` claim names, and of every agent inside them. Any other session is told nothing, and is not logged.
+  Nor is a start of `cricket-*`, `goal-alignment-reporter`, `claude-code-guide` or `web-fetch` answered or logged.
 - **The goal in hand** is `goal-in-hand.json`, set from the primary checkout by
-  `pnpm agent-tools alignment-check goal set`, and shown by `goal show`. Without one, the gate starts only the
-  agents that need no line, and a `planner`.
-- **What a start needs.** Its prompt holds a line `Work plan: <file name>`: a work plan that the delivery plan in
-  hand names, and that names it. `cricket-*`, `goal-alignment-reporter`, `claude-code-guide` and `web-fetch` need no
-  line. A `planner` needs `Goal: <n>` instead, and starts with no goal in hand too, so that the plan can be written.
-- **The drift lock.** Each piece that a report marks `none`, `cannot be told` or as another goal's stands in
-  `open-drift.json` with a number. While one stands there, only the agents that need no line start.
-  `pnpm agent-tools alignment-check answer --piece <n>` takes it out, with `--stopped`, `--wrong` or `--asked`. There
-  is no answer that the work was ordered: such a piece is asked, and goes on once it is in the plan. A piece that
-  moves again after its answer opens again.
-- **What the Lead is told.** At each start and after each compaction, `agent-tools/src/claude/goal-words.ts`
-  gives the goal in hand, its plan, and the drift with no answer.
-- **What is kept.** Each start, passed or refused, in `starts.jsonl`, cut to the newest 500 once past 600. The check reads it. All these
-  files stand in `.claude/logs/alignment-check/`, which git ignores.
-- **What it does not see:** work that the Lead does by hand, new work sent to an agent that already runs, and a
-  start that names a plan which it does not carry out. The next check looks for the last, by what the start says.
+  `pnpm agent-tools alignment-check goal set`, which checks that the plan's file is there, and no more.
+- **What is shown.** The sentence of the goal, the path of its plan, the last report of the alignment check up to its
+  first piece, and the path of that report. `pnpm agent-tools alignment-check goal show` prints the same. When a
+  session begins or was compacted, `agent-tools/src/claude/goal-words.ts` gives it to the Lead too.
+- **What is kept.** The time, the type and the description of each start, in `starts.jsonl`, cut to the newest 500
+  once past 600. The check reads it. Both files stand in `.claude/logs/alignment-check/`, which git ignores.
+- **What it does not see:** work that the Lead does by hand, and new work sent to an agent that already runs.
+- **Proof.** `agent-tools/smoke-tests/goal-in-view.smoke.ts` runs the registered command, wrapper and all.
 
 ## Subagent limits
 
@@ -873,11 +867,11 @@ coordinator` or `claude --agent lead-coordinator`, and only in a folder whose tr
 
 ## Platform Support
 
-| Platform | Upstream hook surface | Repo activation |
-| --- | --- | --- |
-| Claude Code | Native lifecycle hooks | Soft `SessionStart` identity context, with a short text after a compaction that sends a session back to its role's definition, `PreToolUse` command/content guards and a never-blocking `PreCompact` observer in tracked `.claude/settings.json` |
-| Codex CLI | Stable lifecycle hooks | Soft `SessionStart` identity context in tracked `.codex/config.toml` |
-| GitHub Copilot CLI | Not reassessed in this Codex research pass as of 2026-07-25 | No Copilot-native activation; INHERITS the Claude `PreToolUse` activation and is enforced through the dispatcher's `copilot-compat-string` route (live observation recorded in `policy.json`) |
+| Platform           | Upstream hook surface                                       | Repo activation                                                                                                                                                                                                                                  |
+| ------------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Claude Code        | Native lifecycle hooks                                      | Soft `SessionStart` identity context, with a short text after a compaction that sends a session back to its role's definition, `PreToolUse` command/content guards and a never-blocking `PreCompact` observer in tracked `.claude/settings.json` |
+| Codex CLI          | Stable lifecycle hooks                                      | Soft `SessionStart` identity context in tracked `.codex/config.toml`                                                                                                                                                                             |
+| GitHub Copilot CLI | Not reassessed in this Codex research pass as of 2026-07-25 | No Copilot-native activation; INHERITS the Claude `PreToolUse` activation and is enforced through the dispatcher's `copilot-compat-string` route (live observation recorded in `policy.json`)                                                    |
 
 See `.agent/memory/executive/cross-platform-agent-surface-matrix.md` for the
 full local support status. The version-pinned catalogue records the official

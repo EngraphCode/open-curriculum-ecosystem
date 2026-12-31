@@ -1,5 +1,5 @@
 /**
- * The log of the starts that the gate judged: what one line holds, and how the lines are read.
+ * The log of the starts of agents in the Lead's session: what one line holds, and how the lines are read.
  *
  * @packageDocumentation
  */
@@ -19,8 +19,6 @@ const startSchema = z.object({
   at: z.iso.datetime(),
   type: z.string(),
   description: z.string(),
-  named: z.string().nullable(),
-  allowed: z.boolean(),
 }) satisfies z.ZodType<AgentStart>;
 
 /** One start as its line of the log, with the end of the line. */

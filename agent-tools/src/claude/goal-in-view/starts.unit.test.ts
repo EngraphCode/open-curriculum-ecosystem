@@ -7,8 +7,6 @@ const start = (at: string): AgentStart => ({
   at,
   type: 'implementer',
   description: 'Bake',
-  named: null,
-  allowed: false,
 });
 
 const EARLY = start('2000-01-01T09:00:00.000Z');
