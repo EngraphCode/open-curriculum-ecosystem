@@ -12,6 +12,7 @@ import { posix } from 'node:path';
 
 import { ok, type Result } from '@oaknational/result';
 
+import { attempt } from '../../core/attempt.js';
 import { PRE_TOOL_USE_EVENT_NAME } from '../../hook-policy/types.js';
 import { isLedByAnother } from '../alignment-check/lead-session.js';
 import type { CheckPorts } from '../alignment-check/ports.js';
@@ -63,10 +64,16 @@ export function startAtEvent(
   ) {
     return ok('');
   }
-  keepStart(start.value, checkout, ports);
+  // The words are made first, and a log that cannot be written never hides them.
+  const words = viewWords(checkout, ports);
+  const kept = attempt(() => {
+    keepStart(start.value, checkout, ports);
+  });
   const hookSpecificOutput = {
     hookEventName: PRE_TOOL_USE_EVENT_NAME,
-    additionalContext: viewWords(checkout, ports),
+    additionalContext: kept.ok
+      ? words
+      : `${words}The log of starts, ${STARTS_FILE}, could not be written: ${kept.error.message}\n`,
   };
   return ok(`${JSON.stringify({ hookSpecificOutput })}\n`);
 }

@@ -10,6 +10,9 @@ import { DELIVERY_PATH, GOAL_TEXT, LEAD, OTHER } from './test-helpers.js';
 const CLAIMS = `${CHECKOUT}/.agent/state/collaboration/active-claims.json`;
 const REPORTS = `${CHECKOUT}/.claude/logs/alignment-check/reports`;
 
+const NEWEST_NAME = 'reports/2000-01-01T09-00-00.000Z.md';
+const NEWEST = `${CHECKOUT}/.claude/logs/alignment-check/${NEWEST_NAME}`;
+
 const DRIFTING = [
   'Most of the work went to the shed.',
   'Verdict: drifting',
@@ -47,18 +50,22 @@ const payload = (type: string, session: string) => ({
 
 /** A checkout with a goal in hand and a report of drift. */
 function checkout() {
-  const { files, at } = fakeComputer();
+  const { files, unwritable, at } = fakeComputer();
   files.set(`${CHECKOUT}/${GOAL_FILE}`, GOAL_TEXT);
   files.set(`${REPORTS}/2000-01-01T08-00-00.000Z.md`, 'Verdict: aligned\n');
-  files.set(`${REPORTS}/2000-01-01T09-00-00.000Z.md`, DRIFTING);
+  files.set(NEWEST, DRIFTING);
   const ports = {
     ...at('10:00'),
     appendText: (path: string, text: string) => {
+      if (unwritable.has(path)) {
+        throw new Error('no space left');
+      }
       files.set(path, `${files.get(path) ?? ''}${text}`);
     },
   };
   return {
     files,
+    unwritable,
     /** What the program prints for a start. */
     start: (type = 'implementer', session = LEAD): string => {
       const output = startAtEvent(JSON.stringify(payload(type, session)), CHECKOUT, ports);
@@ -102,8 +109,30 @@ describe('a start of an agent', () => {
     expect(words).toContain(DELIVERY_PATH);
     expect(words).toContain('Most of the work went to the shed.');
     expect(words).toContain('Verdict: drifting');
-    expect(words).toContain('reports/2000-01-01T09-00-00.000Z.md');
+    expect(words).toContain(NEWEST_NAME);
     expect(words).not.toContain('The shed is painted');
+  });
+
+  it('has the goal beside it, and the reason, where the log cannot be written', () => {
+    const { start, unwritable } = checkout();
+    unwritable.add(`${CHECKOUT}/${STARTS_FILE}`);
+    const words = beside(start());
+    expect(words).toContain('The bread is good.');
+    expect(words).toContain('no space left');
+  });
+
+  it('has a short report with no marked piece beside it whole', () => {
+    const { start, files } = checkout();
+    files.set(NEWEST, 'Verdict: aligned\nNothing was listed.');
+    expect(beside(start())).toContain('Nothing was listed.');
+  });
+
+  it('has the first 2,000 characters of a long report with no marked piece, then its file', () => {
+    const { start, files } = checkout();
+    files.set(NEWEST, `${'a'.repeat(2_000)}bbb`);
+    const [, after = ''] = beside(start()).split('a'.repeat(2_000));
+    expect(after).not.toContain('bbb');
+    expect(after).toContain(NEWEST_NAME);
   });
 
   it('is a fault that denies nothing where its payload cannot be read', () => {

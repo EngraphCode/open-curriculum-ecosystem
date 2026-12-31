@@ -10,7 +10,7 @@ import { dirname } from 'node:path';
 import { nodeCheckPorts } from '../alignment-check/node-io.js';
 import type { StartPorts } from './start-event.js';
 
-/** The real computer. A write that fails throws, and the wrapper of the hook logs it. */
+/** The real computer. A write that fails throws, and the words beside the start give the reason. */
 export const nodeStartPorts: StartPorts = {
   ...nodeCheckPorts,
   appendText: (path, text) => {
