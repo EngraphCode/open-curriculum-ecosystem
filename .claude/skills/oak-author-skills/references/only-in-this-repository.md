@@ -27,7 +27,7 @@ The hooks and CI run these, and their messages give the numbers.
 
 | Check | What it reads |
 | --- | --- |
-| `validate-skill-form`, in `pnpm repo-validators:check` | Name, description, length, suite, and how many skills there are. When the number is full, a new skill takes the place of one |
+| `validate-skill-form`, in `pnpm repo-validators:check` | Name, description, length and suite. When there are more skills than the number at which to look, it also asks for a review of the newest ones, and refuses none for that. Say in the pull request what the review found, or at which event it is made |
 | `pnpm skills:check` | Whether the platform copies match the skill |
 | `pnpm portability:check` | The classification, and the skill's permission |
 | `pnpm docs-validators:check` | Links, and the paths and scripts that the text cites |

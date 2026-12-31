@@ -52,6 +52,7 @@
       "Skill(oak-update-upstream-api-spec)",
       "Skill(oak-user-value)",
       "Skill(oak-visual-verification)",
+      "Skill(oak-worth-doing)",
       "Skill(oak-write-code)",
       "Skill(oak-checkpoint)",
       "Skill(oak-agree-goals:*)",
@@ -87,6 +88,7 @@
       "Skill(oak-update-upstream-api-spec:*)",
       "Skill(oak-user-value:*)",
       "Skill(oak-visual-verification:*)",
+      "Skill(oak-worth-doing:*)",
       "Skill(oak-write-code:*)",
       "Skill(oak-checkpoint:*)",
       "WebFetch(domain:www.w3.org)",
@@ -213,9 +215,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/run-pretooluse-guard.mjs\" agent-tools/dist/src/bin/claude-goal-gate-hook.js",
-            "timeout": 5,
-            "onFailure": "block"
+            "command": "\"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh\" node \"${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-goal-in-view-hook.js\"",
+            "timeout": 5
           }
         ]
       },

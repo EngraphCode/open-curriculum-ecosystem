@@ -1,7 +1,6 @@
-import { ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { GOAL_FILE, OPEN_DRIFT_FILE, STARTS_FILE } from '../goal-gate/index-of-files.js';
+import { GOAL_FILE, STARTS_FILE } from '../goal-in-view/index-of-files.js';
 import { runAlignmentCheck } from './run.js';
 import {
   CHECKOUT,
@@ -9,13 +8,6 @@ import {
   fakeComputer,
   INPUT,
 } from './test-helpers/in-memory-computer.js';
-
-const DRIFTING = [
-  'Verdict: drifting',
-  '- The shed is painted: none. Seen in someone/tools, 1111.',
-  '- The gate is mended: goal 1. Seen in someone/tools, 2222.',
-  '- The path is laid: goal 2. Seen in someone/tools, 3333.',
-].join('\n');
 
 /** Ask at a time: what the session is told, and what the agent was given to read. */
 async function ask(
@@ -34,24 +26,12 @@ async function ask(
   return { told: outcome.kind === 'told' ? outcome.message : undefined, prompt: prompts.join() };
 }
 
-function start(allowed: boolean): string {
-  const at = '2000-01-01T10:30:00.000Z';
-  const description = 'Paint the shed';
-  return `${JSON.stringify({ at, type: 'builder', description, named: 'one.ttl', allowed })}\n`;
-}
+/** A line of the log of starts. */
+const START = `${JSON.stringify({ at: '2000-01-01T10:30:00.000Z', type: 'builder', description: 'Paint the shed' })}\n`;
 
-/** The start of an agent that only looks something over, which the gate lets start with no plan. */
-function freeStart(): string {
-  const at = '2000-01-01T10:40:00.000Z';
-  const free = { at, type: 'looker', description: 'Give a second opinion', named: null };
-  return `${JSON.stringify({ ...free, allowed: true })}\n`;
-}
-
-/** A computer whose agent reports a piece of drift, with goal 2 in hand. */
-function drifting(): FakeComputer {
+/** A computer with goal 2 in hand. */
+function withGoal(): FakeComputer {
   const fake = fakeComputer();
-  const result = { is_error: false, subtype: 'success', result: DRIFTING };
-  fake.answers.set('claude', ok(JSON.stringify(result)));
   const goal = {
     goal: 2,
     says: 'The path is laid.',
@@ -66,7 +46,7 @@ function drifting(): FakeComputer {
 
 describe('the goal in hand', () => {
   it('is given to the agent, with the words that gave it', async () => {
-    const { prompt } = await ask(drifting(), '10:00');
+    const { prompt } = await ask(withGoal(), '10:00');
     expect(prompt).toContain('The path is laid.');
     expect(prompt).toContain('Lay the path.');
     expect(prompt).not.toContain('No goal is in hand');
@@ -78,7 +58,7 @@ describe('the goal in hand', () => {
   });
 
   it('is never taken for none where its file is broken, which the message says', async () => {
-    const fake = drifting();
+    const fake = withGoal();
     fake.files.set(`${CHECKOUT}/${GOAL_FILE}`, '{}');
     const { told, prompt } = await ask(fake, '10:00');
     expect(told).toContain(GOAL_FILE);
@@ -86,78 +66,14 @@ describe('the goal in hand', () => {
   });
 });
 
-function kept({ files }: FakeComputer): string | undefined {
-  return [...files].find(([path]) => path.includes('/reports/'))?.[1];
-}
-
 describe('the starts of agents since the last check', () => {
   it('make a check where nothing else moved, and are given to its agent', async () => {
     const fake = fakeComputer();
     await ask(fake, '10:00');
-    fake.files.set(`${CHECKOUT}/${STARTS_FILE}`, start(true));
+    fake.files.set(`${CHECKOUT}/${STARTS_FILE}`, START);
     const { told, prompt } = await ask(fake, '11:00');
     expect(told).toContain('Verdict: aligned');
     expect(prompt).toContain('Paint the shed');
     expect((await ask(fake, '12:00')).told).toBeUndefined();
-  });
-
-  it('make no check where all of them were refused', async () => {
-    const fake = fakeComputer();
-    await ask(fake, '10:00');
-    fake.files.set(`${CHECKOUT}/${STARTS_FILE}`, start(false));
-    expect((await ask(fake, '11:00')).told).toBeUndefined();
-  });
-
-  it('leave out an agent that needs no plan, which so makes no check and is no piece', async () => {
-    const fake = fakeComputer();
-    await ask(fake, '10:00');
-    fake.files.set(`${CHECKOUT}/${STARTS_FILE}`, freeStart());
-    expect((await ask(fake, '11:00')).told).toBeUndefined();
-    fake.files.set(`${CHECKOUT}/${STARTS_FILE}`, `${freeStart()}${start(true)}`);
-    const { prompt } = await ask(fake, '12:00');
-    expect(prompt).toContain('Paint the shed');
-    expect(prompt).not.toContain('Give a second opinion');
-  });
-});
-
-describe('the drift that a report names', () => {
-  it('is recorded by the goal in hand, and the session is told where and how to answer it', async () => {
-    const fake = drifting();
-    const { told } = await ask(fake, '10:00');
-    const open = fake.files.get(`${CHECKOUT}/${OPEN_DRIFT_FILE}`);
-    expect(open).toContain('The shed is painted');
-    expect(open).toContain('The gate is mended');
-    expect(open).not.toContain('The path is laid');
-    expect(told).toContain(OPEN_DRIFT_FILE);
-    expect(told).toContain('alignment-check answer --piece');
-  });
-
-  it('is not spoken of where every piece serves the goal', async () => {
-    const { told } = await ask(fakeComputer(), '10:00');
-    expect(told).toContain('Verdict: aligned');
-    expect(told).not.toContain('Drift is open');
-  });
-
-  it('is told not to be recorded while an answer is being written', async () => {
-    const fake = drifting();
-    const outcome = await runAlignmentCheck(INPUT, {
-      ...fake.at('10:00'),
-      alone: (lock, act) => {
-        if (!lock.includes('open-drift')) {
-          act();
-        }
-      },
-    });
-    expect(outcome).toMatchObject({ kind: 'told' });
-    expect(outcome.kind === 'told' && outcome.message).toContain('could not be recorded');
-  });
-
-  it('never costs the session its report where it cannot be recorded, and that is said', async () => {
-    const fake = drifting();
-    fake.unwritable.add('open-drift');
-    const { told } = await ask(fake, '10:00');
-    expect(told).toContain('Verdict: drifting');
-    expect(told).toContain('no space left');
-    expect(kept(fake)).toContain('Verdict: drifting');
   });
 });

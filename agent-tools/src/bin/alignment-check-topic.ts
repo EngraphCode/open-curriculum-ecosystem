@@ -3,8 +3,9 @@ import { nodeCheckPorts, nodeWatchPorts } from '../claude/alignment-check/node-i
 import type { CheckInput } from '../claude/alignment-check/ports.js';
 import { SETTINGS_FILE } from '../claude/alignment-check/settings.js';
 import { watchAlignmentCheck } from '../claude/alignment-check/watch.js';
-import { readAnswerArguments, readGoalArguments } from '../claude/goal-gate/arguments.js';
-import { answerDrift, goalInHandWords, setGoal } from '../claude/goal-gate/commands.js';
+import { readGoalArguments } from '../claude/goal-in-view/arguments.js';
+import { setGoal } from '../claude/goal-in-view/commands.js';
+import { viewWords } from '../claude/goal-in-view/view.js';
 import { resolveInvokingGitRoot } from '../collaboration-state/invoking-git-root.js';
 import type { AgentToolsCliInput, AgentToolsCliResult } from './agent-tools-cli-types.js';
 
@@ -14,7 +15,6 @@ export const ALIGNMENT_CHECK_HELP_TEXT = [
   '       agent-tools alignment-check count',
   '       agent-tools alignment-check goal set --goal <n> --plan <file> --words "<words>" --at <time>',
   '       agent-tools alignment-check goal show',
-  '       agent-tools alignment-check answer --piece <n> --stopped|--wrong|--asked "<words>"',
   '',
   'watch: wait for the next goal alignment check, print its report and end. Start it in the',
   'background: its end wakes an idle session. It asks every ten minutes whether a check is',
@@ -30,18 +30,13 @@ export const ALIGNMENT_CHECK_HELP_TEXT = [
   '',
   'goal set: set the one goal that this session works towards. <file> is the whole path of the',
   "delivery plan that carries it, <words> are the human engineer's that gave the goal, and <time>",
-  'is when they gave them, as 2000-01-01T09:00:00Z. From then on, this session and its agents',
-  'start an agent only for a work plan of that delivery plan: its prompt holds the line',
-  '"Work plan: <file name>", or "Goal: <n>" for a planner.',
+  'is when they gave them, as 2000-01-01T09:00:00Z. From then on, each start of an agent',
+  'in this session shows what goal show prints. It refuses no start.',
   '',
-  'goal show: print the goal in hand, its plan, and the drift that waits for an answer.',
+  'goal show: print the goal in hand, its plan, and the last report up to its first piece.',
   '',
-  'answer: answer one piece of drift that a report named. No agent starts until each has one:',
-  '  --stopped "<what ended>", --wrong "<what shows that the report is wrong>", or',
-  '  --asked "<the question put to the human engineer>", also where they ordered the work.',
-  '',
-  'Run goal and answer in the primary checkout, where the session runs. They end with 0 when it',
-  'is done, 1 when it is refused, with the reason, and 2 when they are typed wrongly.',
+  'Run goal set and goal show in the primary checkout, where the session runs. They end with 0',
+  'when it is done, 1 when the goal is not set, with the reason, and 2 when typed wrongly.',
   '',
   `What both look at stands in ${SETTINGS_FILE}, which git ignores.`,
 ].join('\n');
@@ -64,7 +59,7 @@ export async function runAlignmentCheckTopic(
   }
   const act = actionOf(action, rest);
   return act === undefined
-    ? misused('its actions are watch, count, goal set, goal show and answer')
+    ? misused('its actions are watch, count, goal set and goal show')
     : act({ environment: process.env, checkout: resolveInvokingGitRoot(input.cwd) });
 }
 
@@ -74,14 +69,11 @@ type Act = (check: CheckInput) => AgentToolsCliResult | Promise<AgentToolsCliRes
 /** What was typed, as something to do, or `undefined` where it is no action. */
 function actionOf(action: string | undefined, rest: readonly string[]): Act | undefined {
   const [verb, ...flags] = rest;
-  if (action === 'answer') {
-    return ({ checkout }) => answer(rest, checkout);
-  }
   if (action === 'goal' && verb === 'set') {
     return (check) => goalSet(flags, check);
   }
   if (action === 'goal' && verb === 'show' && flags.length === 0) {
-    return ({ checkout }) => done(goalInHandWords(checkout, nodeCheckPorts));
+    return ({ checkout }) => done(viewWords(checkout, nodeCheckPorts));
   }
   if (rest.length > 0) {
     return undefined;
@@ -96,7 +88,7 @@ function done(stdout: string): AgentToolsCliResult {
   return { exitCode: 0, stdout, stderr: '' };
 }
 
-/** What was asked for was refused, with the reason. */
+/** What was asked for was not done, with the reason. */
 function refused(why: string): AgentToolsCliResult {
   return { exitCode: 1, stdout: '', stderr: `alignment-check: ${why}\n` };
 }
@@ -119,16 +111,6 @@ async function goalSet(flags: readonly string[], check: CheckInput): Promise<Age
   const session = check.environment.PRACTICE_AGENT_SESSION_ID_CLAUDE;
   const set = await setGoal({ ...request.value, session }, check, nodeCheckPorts);
   return set.ok ? done(set.value) : refused(set.error);
-}
-
-/** The action `answer`. */
-function answer(flags: readonly string[], checkout: string): AgentToolsCliResult {
-  const given = readAnswerArguments(flags);
-  if (!given.ok) {
-    return misused(given.error);
-  }
-  const answered = answerDrift(given.value, checkout, nodeCheckPorts);
-  return answered.ok ? done(answered.value) : refused(answered.error);
 }
 
 /** The action `count`: its words, or an exit of 1 where the settings cannot be used. */

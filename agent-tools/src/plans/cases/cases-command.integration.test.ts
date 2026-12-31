@@ -21,6 +21,9 @@ const PRINTS = `/repo/${CASES}/prints.json`;
 
 const IN = `/repo/${ONTOLOGY}`;
 const QUERY = files[`${IN}/queries/rules/agreed-later.rq`] ?? '';
+const PROOFS = `${IN}/shapes/parts/proofs.ttl`;
+/** The rule about proofs, asking for a review in place of refusing. */
+const ASKING = (files[PROOFS] ?? '').replace('sh:message', 'sh:severity sh:Warning ; sh:message');
 
 const run = async (
   changed: Readonly<Record<string, string>>,
@@ -42,6 +45,15 @@ describe('the run of the cases', () => {
     expect(await run(casesOf('proof-kind', BAD_PROOF), '--rule', 'proof-kind')).toStrictEqual({
       exitCode: 0,
       output: ['cases: OK (1 rules, 3 sets of plans).', 'themes: OK (1 as on the page).'],
+      errors: [],
+    });
+  });
+
+  it('ends with 0 where a rule asks for a review of its case, as the case says', async () => {
+    const asked = casesOf('proof-kind', { asksAt: BAD_PROOF.at, changes: BAD_PROOF.changes });
+
+    expect(await run({ [PROOFS]: ASKING, ...asked }, '--rule', 'proof-kind')).toMatchObject({
+      exitCode: 0,
       errors: [],
     });
   });
@@ -169,6 +181,28 @@ WHERE { ?subject plan:title ?is . GRAPH plan:onMain { ?subject plan:title ?was }
       'proof-kind, twin 1, is refused by proof-kind at alpha/work-plan.md',
     ],
     [
+      'a rule that refuses where its case has it ask for a review',
+      casesOf('proof-kind', { asksAt: BAD_PROOF.at, changes: BAD_PROOF.changes }),
+      'proof-kind, refused 1, is refused by proof-kind at alpha/work-plan.md',
+    ],
+    [
+      'a rule that asks for a review where its case has it refuse',
+      { [PROOFS]: ASKING, ...casesOf('proof-kind', BAD_PROOF) },
+      'proof-kind, refused 1, is asked for a review by proof-kind at alpha/work-plan.md',
+    ],
+    [
+      'a twin for which a review is asked',
+      {
+        [PROOFS]: ASKING,
+        ...casesOf(
+          'proof-kind',
+          { asksAt: BAD_PROOF.at, changes: BAD_PROOF.changes },
+          BAD_PROOF.changes,
+        ),
+      },
+      'proof-kind, twin 1, is asked for a review by proof-kind at alpha/work-plan.md',
+    ],
+    [
       'cases of a rule that there is not',
       casesOf('proof-kinds', BAD_PROOF),
       'proof-kinds is no rule, or has its cases in two places',
@@ -191,6 +225,11 @@ WHERE { ?subject plan:title ?is . GRAPH plan:onMain { ?subject plan:title ?was }
 
   it.each<[string, Readonly<Record<string, string>>, string]>([
     ['a file of cases that is not in the form', { [RULES]: '{"cases":[{}]}' }, 'bad-case: '],
+    [
+      'a case that says no place',
+      casesOf('proof-kind', { changes: BAD_PROOF.changes }),
+      'bad-case: ',
+    ],
     ['a file of cases that is no JSON', { [RULES]: '{' }, 'bad-case: '],
     [
       'a rule that is no Turtle',

@@ -1,6 +1,6 @@
 /**
- * The `plans` command: read plans, check them, and print what is wrong or, with nothing
- * wrong, what is in progress, which work is ready, and what the rest waits for.
+ * The `plans` command: read plans, check them, and print what is wrong, what to review and, with
+ * nothing wrong, what is in progress, which work is ready, and what the rest waits for.
  *
  * It is given the time, the file system, git and a source of chance, so nothing here reads a
  * clock or a disk by itself.

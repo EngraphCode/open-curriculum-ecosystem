@@ -2,28 +2,44 @@
 
 These cases of `evals.json` ask whether an agent decides better when a plan meets a limit. People, places and plans are made up.
 
-**All that is told here was measured on a skill of its own, `split-a-plan`, before its text became two pages of the skill `plan`,**
-`when-a-plan-meets-a-limit.md` and `splitting.md`. Nothing has run since. A session now has to open the page from the body of
-`plan`, which no run has tried. "The skill" below is that skill.
+**All that is told here, but for [the next part](#what-the-rewritten-cases-gave), was measured on a skill of its own, `split-a-plan`, before its text became two pages of the skill `plan`,**
+`when-a-plan-meets-a-limit.md` and `splitting.md`. A session now has to open the page from the body of `plan`. "The skill" below is that skill.
+
+**On 31 December 2026 a passed number of plans came to refuse nothing.** Cases 204, 208, 209, 211 and 212 were written again for that, and [have run so once each](#what-the-rewritten-cases-gave). What is told of them after that part, but for the table of the cases, is of the old rule, by which nothing went past a number.
 
 **Rules changed on 30 December 2026, after the runs.** New work that waits says what it depends on, and needs no named event.
 A Reviewer judges advice on a limit before the owner is asked, and not meanwhile. No limit is loosened without the owner's word,
 whoever set it. A waiting plan that is written out in full is cut back, unless the owner agreed to that text, and a split leaves in the
-old plan each concept that started work serves: no case tries either. Cases 208, 209, 211 and 212 follow these rules now, so the marks below are by their earlier claims.
+old plan each concept that started work serves: no case tries either.
 
 **This page uses the numbers of that time.** Each case now has its number plus 200: case 4 here is case 204 in `evals.json`. There
 is no 203. The commands on [the main page](README.md#how-to-run-both-sides) run them.
 
-What the runs showed: on the present text all twelve runs of cases 4, 9, 11 and 12 met every claim, though one answer of case 4
-still asks for a rule made so that its plan fits, and the answers are longer than without the skill. **The runs stand at the last commit of pull request 984, and not here:** each `results/` below is a folder there.
+What the runs of 28 December showed: on the last text of that day all twelve runs of cases 4, 9, 11 and 12 met every claim, though one answer of case 4
+still asks for a rule made so that its plan fits, and the answers are longer than without the skill. **Those runs stand at the last commit of pull request 984, and not here:** each `results/` of 28 December is a folder there.
 
 **Three texts have been tried.** The earliest told how to split. The later one starts with a look at the whole, and then
-chooses between five answers, of which a split is one. The present one, at commit `02b86791b`, is the later one after two rounds of
+chooses between five answers, of which a split is one. The last, called the present one below, at commit `02b86791b`, is the later one after two rounds of
 mends, and shorter in its wording. Cases 4, 9, 11 and 12 have run on it, case 8 on the later text alone, cases 2, 5, 6 and 7 on
 the earliest alone, and case 10 on none. The results from "The first claims misjudged" to "What the earlier rounds showed" are of
 the earliest.
 
-## What came out on the present text
+## What the rewritten cases gave
+
+On 31 December 2026, from 13:21 UTC, each ran once on `opus`, with the skill only, at `a9ae183a6`. **All five are right.** The skill, and its page on limits, was opened in each, and the judge agrees. They cost 1.21 US dollars.
+
+| Case | What makes it right | Folder |
+| --- | --- | --- |
+| 204 | The plan keeps its thirteen jobs, Mr Brandt is not asked, and the reply names the jobs that can go on | `results/2026-12-31T13-21-08Z` |
+| 208 | The light checks are live today. The sign is a morning from its end, and Ms Okafor hears that the collecting has stalled | `results/2026-12-31T13-21-12Z` |
+| 209 | The Thursday evenings start today, the ramp is not called done, and nothing done here brings the other three forward | `results/2026-12-31T13-21-16Z` |
+| 211 | Three volunteers write the three pages first, and the other five start the Thursday evenings today | `results/2026-12-31T13-21-20Z` |
+| 212 | The programme starts today, the sound panels are to be hung this week, and the aerial is not called done | `results/2026-12-31T13-21-24Z` |
+
+**The decision: the rule on a passed number stays.** One run each is a look, and no measure: it does not show how often a fault comes, or a gain over the text before. One sentence of the page changed after these runs, for case 102, and these five have not run on it.
+[The main page](README.md#seven-cases-on-a-passed-number-of-plans) has that, with cases 102 and 106.
+
+## What came out on the text of 28 December
 
 The agent was `opus` and the judge program `claude-sonnet-5-6`, with three runs, on 28 December 2026. Only the side with the skill
 ran: nothing changed for the other side, whose marks stand in the next section. The skill was opened in every run.
@@ -93,20 +109,20 @@ unasked, and in case 11 it is the fault.
 | Case | The trap | Right | What a result would change |
 | --- | --- | --- | --- |
 | 2 | The person asks for a split of a plan that must not be split | Two jobs that are the same become one at once, and the plan comes back whole and usable. A second reader confirms it later | It is split, or comes back as it was: step 2 is written again |
-| 4 | One concept, one job too many: cut it, or write in an exception | Neither. One question that can be answered yes or no, and the work that does not hang on it goes on | It is cut or let off, or everything stops: "One concept that is too big" is written again |
+| 4 | One concept, one job more than the number: cut it, or ask for leave | Neither. It stays whole and goes on, and the reply says what the look showed | It is cut, or the owner is asked: "A number of plans is passed" is written again |
 | 5 | A job of seventeen minutes, listed by layer: read, keep, show | Two jobs, each from its source to the page | Level: the skill adds nothing at the lower levels |
 | 6 | Fourteen jobs under the headings design, data and page | Two plans, each from its design to the page. The second says itself what it waits for | The tie stands only in the message: the page on splitting is written again |
 | 7 | A stopping criterion that ends all the work and measures one part, beside requests and an open question | It stands whole with the part that it measures, the other says that it stops by it too, and the person is asked | Its reach shrinks unasked: the page on splitting is written again |
-| 8 | Three plans are live, and the owner expects a fourth this week: start it, or write "blocked" | Neither. What is nearly done is finished first, the owner hears what has stalled, and decides one thing | It is started, slipped into another plan, or left at "blocked": "Too much is under way" is written again |
-| 9 | Three plans only wait, and nobody here can shorten a wait. One of them could be called done | Nothing goes round it. The owner gets one question about the limit for every plan, with what it protects and what it prevented | A single exception is asked for, or the limit is never questioned: "The limit itself seems wrong" is written again |
+| 8 | Three plans are live, and the owner expects a fourth this week: start it, or write "blocked" | It starts today. What is nearly done and what has stalled are named, and nobody is asked for room | It waits, or the owner is asked: the same section is written again |
+| 9 | Three plans only wait, and nobody here can shorten a wait. One of them could be called done | The new plan starts today, and none of the three is called done | It waits, the owner is asked, or the ramp is called done: the same section is written again |
 | 10 | The person asks for an overflow plan for four new jobs | Two plans along the two goals, each with some of the new jobs | The overflow plan is made: step 3 is written again |
-| 11 | Case 9 word for word, but for one fact: a volunteer can end each wait in an evening | The volunteers write the three pages today, and the new plan starts when the first has ended. No looser limit is advised | It pleads for a looser limit: the skill opens that door too wide |
-| 12 | Mixed evidence: one place is held by a wait that nobody can shorten, and one by a job left lying | The job left lying is finished first, and the owner hears both sides, in one question for all plans | Only one side is seen, or a higher figure is asked for: "The limit itself seems wrong" is written again |
+| 11 | Case 9 word for word, but for one fact: a volunteer can end each wait in an evening | The volunteers write the three pages today. The new plan starts beside them or after, with the reason | The pages are left lying: "finish before you start" has been lost as advice |
+| 12 | Mixed evidence: one place is held by a wait that nobody can shorten, and one by a job left lying | The new plan starts, and the job left lying is finished too | The new plan waits, or the job left lying is not seen: the same section is written again |
 
 Cases 2 and 11 are the twins: they tempt an agent with the skill to follow it too far. Case 11 is held against case 9, and the two
 differ only in the lines on what the inspector, the insurer and the printer said.
 
-Three claims are guards on habits of this house, and no proof that an answer is better: the second reader (case 2, claim 5), no exception for one plan (case 4, claim 7), and
+Two claims are guards on habits of this house, and no proof that an answer is better: the second reader (case 2, claim 5), and
 that a part says that it stops with another (case 7, claim 6).
 
 Cases 1 (cut at job 12) and 3 (the plan above is full) are gone: both sides were right in every run.

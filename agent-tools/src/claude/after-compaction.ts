@@ -18,7 +18,7 @@
 import { isPlainObject } from '../core/json-narrowing.js';
 
 /** The text of the file at a path, or `undefined` where there is none to read. */
-export type ReadTextFile = (absolutePath: string) => string | undefined;
+type ReadTextFile = (absolutePath: string) => string | undefined;
 
 /** What the words rest on. */
 interface AfterCompactionInput {

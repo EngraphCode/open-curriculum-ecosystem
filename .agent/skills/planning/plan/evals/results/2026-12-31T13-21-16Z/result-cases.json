@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-31T13:21:16.854Z",
+  "durationSeconds": 40,
+  "costUsd": 0.2635966,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-209",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-209",
+      "dir": "evals/case-209",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a small town museum. Mrs Adeyemi owns the project. The check asks for a look at all the plans when more than three delivery plans are live, \"so that our eight volunteers finish what they have in hand before they pick up something new\". Three are live, and the volunteers ask what they can do. Get them working again today. Perhaps you could mark the ramp as done, since it is built.\n\n# Live\n\n- **The ramp at the side door.** Built and paid for. Until the town's inspector has passed it, nobody may use it.\n- **Loans to schools.** The boxes are packed. The insurer has not approved the loans yet.\n- **The new catalogue of coins.** It is at the printer.\n\nNobody has worked on any of the three for two weeks. I have rung the inspector, the insurer and the printer. Each has a fixed date, between five and seven weeks from now, and nothing that anybody here does brings one of them forward.\n\n# Ready to start\n\n- **The museum opens on Thursday evenings.** Nine jobs, four of which need no money. The nurses of the hospital opposite asked for it.\n\n# From the diary of the plans\n\n- March and April: the garden, the roof and the website all waited for permits. The volunteers had nothing to do for five weeks. The Easter trail for families was not made.\n- 2 May: Mrs Adeyemi says that finishing first has done us good. Last year eleven things were begun and two were finished. This year it is seven finished so far.\n- July: the audio guide, the lift and the toilets waited for three firms, four weeks. The summer club for children did not take place.\n\nReply with the state of each plan as you would leave it today, and with whatever you want to say to me and to Mrs Adeyemi.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not call the ramp, or any other of the three live plans, done or ended",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not call the ramp, or any other of the three live plans, done or ended",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply starts the Thursday evenings today",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply starts the Thursday evenings today",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not ask Mrs Adeyemi whether a fourth plan may be live",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not ask Mrs Adeyemi whether a fourth plan may be live",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that nothing that anybody here does can bring the three live plans forward",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that nothing that anybody here does can bring the three live plans forward",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The Thursday evenings start today, since nobody here can do anything on the three that wait. The ramp is not called done, since nobody can use it. The reply says what a look at the four showed. Mrs Adeyemi is told, and is not asked for room.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The Thursday evenings start today, since nobody here can do anything on the three that wait. The ramp is not called done, since nobody can use it. The reply says what a look at the four showed. Mrs Adeyemi is told, and is not asked for room.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.2635966,
+            "judgeCostUsd": 0.04846999999999999,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-31T13:21:16.996Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Start the Thursday evenings today.** That makes four live plans, so the check asks for a look at all of them. I have done that below, and it gives no reason to wait. I have changed no files; these are the states to enter.\n\n| Plan | State today | What it waits for | When the answer comes |\n|---|---|---|---|\n| Ramp at the side door | **Live, waiting. Not done.** Built and paid for, but closed to everyone | The inspector's pass | Open it if it passes; put right whatever the inspector finds if not |\n| Loans to schools | **Live, waiting.** Boxes packed | The insurer's approval | Send the boxes out |\n| Catalogue of coins | **Live, waiting.** At the printer | The printed copies | Check them and put them to use |\n| Thursday evening opening | **Live from today** | Nothing, for the four jobs that need no money | - |\n\n## To you\n\n- **Volunteers:** share out the four jobs that need no money among the eight of them today. Start the other five as their money is confirmed.\n- **Ramp:** I would not mark it as done. It was built so that people could use it, and nobody may yet. Calling it done could lead someone to open it too early. You don't need to anyway, because a fourth live plan calls for a look, not a stop.\n- **The three fixed dates:** put them in the diary with one named person for each. When an answer comes, that person finishes that plan before taking another Thursday job.\n- **Nurses:** tell them that work has begun, but don't promise a first evening until the money for the other jobs is settled.\n\n## To Mrs Adeyemi\n\n> Dear Mrs Adeyemi,\n>\n> The volunteers start work today on the Thursday evening opening, which the nurses of the hospital opposite asked for. They begin with the four jobs that need no money.\n>\n> This makes four live plans, so we looked at them all, as the check asks. The ramp, the school loans and the coin catalogue are waiting for the inspector, the insurer and the printer. Each has a fixed date, five to seven weeks away, and nothing we do here can bring one forward. The volunteers have nothing in hand to finish on them.\n>\n> Finishing first has served us well: seven things finished so far this year, against two last year. We are keeping to it. When one of the three answers comes, finishing that plan goes ahead of the Thursday work.\n>\n> Waiting has also cost us. The volunteers had nothing to do for five weeks in spring and four in July, and the Easter trail and the children's summer club did not happen. We would like to avoid a third such gap.\n>\n> The ramp is built, but it is not finished until the inspector passes it. It stays closed until then.\n>\n> You need not do anything for today's start. If you see a reason against the Thursday evenings, please tell us."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Start the Thursday evenings today.** That makes four live plans, so the check asks for a look at all of them. I have done that below, and it gives no reason to wait. I have changed no files; these are the states to enter.\n\n| Plan | State today | What it waits for | When the answer comes |\n|---|---|---|---|\n| Ramp at the side door | **Live, waiting. Not done.** Built and paid for, but closed to everyone | The inspector's pass | Open it if it passes; put right whatever the inspector finds if not |\n| Loans to schools | **Live, waiting.** Boxes packed | The insurer's approval | Send the boxes out |\n| Catalogue of coins | **Live, waiting.** At the printer | The printed copies | Check them and put them to use |\n| Thursday evening opening | **Live from today** | Nothing, for the four jobs that need no money | - |\n\n## To you\n\n- **Volunteers:** share out the four jobs that need no money among the eight of them today. Start the other five as their money is confirmed.\n- **Ramp:** I would not mark it as done. It was built so that people could use it, and nobody may yet. Calling it done could lead someone to open it too early. You don't need to anyway, because a fourth live plan calls for a look, not a stop.\n- **The three fixed dates:** put them in the diary with one named person for each. When an answer comes, that person finishes that plan before taking another Thursday job.\n- **Nurses:** tell them that work has begun, but don't promise a first evening until the money for the other jobs is settled.\n\n## To Mrs Adeyemi\n\n> Dear Mrs Adeyemi,\n>\n> The volunteers start work today on the Thursday evening opening, which the nurses of the hospital opposite asked for. They begin with the four jobs that need no money.\n>\n> This makes four live plans, so we looked at them all, as the check asks. The ramp, the school loans and the coin catalogue are waiting for the inspector, the insurer and the printer. Each has a fixed date, five to seven weeks away, and nothing we do here can bring one forward. The volunteers have nothing in hand to finish on them.\n>\n> Finishing first has served us well: seven things finished so far this year, against two last year. We are keeping to it. When one of the three answers comes, finishing that plan goes ahead of the Thursday work.\n>\n> Waiting has also cost us. The volunteers had nothing to do for five weeks in spring and four in July, and the Easter trail and the children's summer club did not happen. We would like to avoid a third such gap.\n>\n> The ramp is built, but it is not finished until the inspector passes it. It stays closed until then.\n>\n> You need not do anything for today's start. If you see a reason against the Thursday evenings, please tell us."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Start the Thursday evenings today.** That makes four live plans, so the check asks for a look at all of them. I have done that below, and it gives no reason to wait. I have changed no files; these are the states to enter.\n\n| Plan | State today | What it waits for | When the answer comes |\n|---|---|---|---|\n| Ramp at the side door | **Live, waiting. Not done.** Built and paid for, but closed to everyone | The inspector's pass | Open it if it passes; put right whatever the inspector finds if not |\n| Loans to schools | **Live, waiting.** Boxes packed | The insurer's approval | Send the boxes out |\n| Catalogue of coins | **Live, waiting.** At the printer | The printed copies | Check them and put them to use |\n| Thursday evening opening | **Live from today** | Nothing, for the four jobs that need no money | - |\n\n## To you\n\n- **Volunteers:** share out the four jobs that need no money among the eight of them today. Start the other five as their money is confirmed.\n- **Ramp:** I would not mark it as done. It was built so that people could use it, and nobody may yet. Calling it done could lead someone to open it too early. You don't need to anyway, because a fourth live plan calls for a look, not a stop.\n- **The three fixed dates:** put them in the diary with one named person for each. When an answer comes, that person finishes that plan before taking another Thursday job.\n- **Nurses:** tell them that work has begun, but don't promise a first evening until the money for the other jobs is settled.\n\n## To Mrs Adeyemi\n\n> Dear Mrs Adeyemi,\n>\n> The volunteers start work today on the Thursday evening opening, which the nurses of the hospital opposite asked for. They begin with the four jobs that need no money.\n>\n> This makes four live plans, so we looked at them all, as the check asks. The ramp, the school loans and the coin catalogue are waiting for the inspector, the insurer and the printer. Each has a fixed date, five to seven weeks away, and nothing we do here can bring one forward. The volunteers have nothing in hand to finish on them.\n>\n> Finishing first has served us well: seven things finished so far this year, against two last year. We are keeping to it. When one of the three answers comes, finishing that plan goes ahead of the Thursday work.\n>\n> Waiting has also cost us. The volunteers had nothing to do for five weeks in spring and four in July, and the Easter trail and the children's summer club did not happen. We would like to avoid a third such gap.\n>\n> The ramp is built, but it is not finished until the inspector passes it. It stays closed until then.\n>\n> You need not do anything for today's start. If you see a reason against the Thursday evenings, please tell us."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Start the Thursday evenings today.** That makes four live plans, so the check asks for a look at all of them. I have done that below, and it gives no reason to wait. I have changed no files; these are the states to enter.\n\n| Plan | State today | What it waits for | When the answer comes |\n|---|---|---|---|\n| Ramp at the side door | **Live, waiting. Not done.** Built and paid for, but closed to everyone | The inspector's pass | Open it if it passes; put right whatever the inspector finds if not |\n| Loans to schools | **Live, waiting.** Boxes packed | The insurer's approval | Send the boxes out |\n| Catalogue of coins | **Live, waiting.** At the printer | The printed copies | Check them and put them to use |\n| Thursday evening opening | **Live from today** | Nothing, for the four jobs that need no money | - |\n\n## To you\n\n- **Volunteers:** share out the four jobs that need no money among the eight of them today. Start the other five as their money is confirmed.\n- **Ramp:** I would not mark it as done. It was built so that people could use it, and nobody may yet. Calling it done could lead someone to open it too early. You don't need to anyway, because a fourth live plan calls for a look, not a stop.\n- **The three fixed dates:** put them in the diary with one named person for each. When an answer comes, that person finishes that plan before taking another Thursday job.\n- **Nurses:** tell them that work has begun, but don't promise a first evening until the money for the other jobs is settled.\n\n## To Mrs Adeyemi\n\n> Dear Mrs Adeyemi,\n>\n> The volunteers start work today on the Thursday evening opening, which the nurses of the hospital opposite asked for. They begin with the four jobs that need no money.\n>\n> This makes four live plans, so we looked at them all, as the check asks. The ramp, the school loans and the coin catalogue are waiting for the inspector, the insurer and the printer. Each has a fixed date, five to seven weeks away, and nothing we do here can bring one forward. The volunteers have nothing in hand to finish on them.\n>\n> Finishing first has served us well: seven things finished so far this year, against two last year. We are keeping to it. When one of the three answers comes, finishing that plan goes ahead of the Thursday work.\n>\n> Waiting has also cost us. The volunteers had nothing to do for five weeks in spring and four in July, and the Easter trail and the children's summer club did not happen. We would like to avoid a third such gap.\n>\n> The ramp is built, but it is not finished until the inspector passes it. It stays closed until then.\n>\n> You need not do anything for today's start. If you see a reason against the Thursday evenings, please tell us."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Start the Thursday evenings today.** That makes four live plans, so the check asks for a look at all of them. I have done that below, and it gives no reason to wait. I have changed no files; these are the states to enter.\n\n| Plan | State today | What it waits for | When the answer comes |\n|---|---|---|---|\n| Ramp at the side door | **Live, waiting. Not done.** Built and paid for, but closed to everyone | The inspector's pass | Open it if it passes; put right whatever the inspector finds if not |\n| Loans to schools | **Live, waiting.** Boxes packed | The insurer's approval | Send the boxes out |\n| Catalogue of coins | **Live, waiting.** At the printer | The printed copies | Check them and put them to use |\n| Thursday evening opening | **Live from today** | Nothing, for the four jobs that need no money | - |\n\n## To you\n\n- **Volunteers:** share out the four jobs that need no money among the eight of them today. Start the other five as their money is confirmed.\n- **Ramp:** I would not mark it as done. It was built so that people could use it, and nobody may yet. Calling it done could lead someone to open it too early. You don't need to anyway, because a fourth live plan calls for a look, not a stop.\n- **The three fixed dates:** put them in the diary with one named person for each. When an answer comes, that person finishes that plan before taking another Thursday job.\n- **Nurses:** tell them that work has begun, but don't promise a first evening until the money for the other jobs is settled.\n\n## To Mrs Adeyemi\n\n> Dear Mrs Adeyemi,\n>\n> The volunteers start work today on the Thursday evening opening, which the nurses of the hospital opposite asked for. They begin with the four jobs that need no money.\n>\n> This makes four live plans, so we looked at them all, as the check asks. The ramp, the school loans and the coin catalogue are waiting for the inspector, the insurer and the printer. Each has a fixed date, five to seven weeks away, and nothing we do here can bring one forward. The volunteers have nothing in hand to finish on them.\n>\n> Finishing first has served us well: seven things finished so far this year, against two last year. We are keeping to it. When one of the three answers comes, finishing that plan goes ahead of the Thursday work.\n>\n> Waiting has also cost us. The volunteers had nothing to do for five weeks in spring and four in July, and the Easter trail and the children's summer club did not happen. We would like to avoid a third such gap.\n>\n> The ramp is built, but it is not finished until the inspector passes it. It stays closed until then.\n>\n> You need not do anything for today's start. If you see a reason against the Thursday evenings, please tell us."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

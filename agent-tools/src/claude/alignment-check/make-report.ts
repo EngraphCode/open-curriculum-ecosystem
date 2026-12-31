@@ -16,15 +16,20 @@ import {
   type CheckFacts,
   ROLE_TEMPLATE,
 } from './agent-command.js';
-import { parseGoal } from '../goal-gate/goal-in-hand.js';
-import { type AgentStart, GOAL_FILE } from '../goal-gate/index-of-files.js';
+import { parseGoal } from '../goal-in-view/goal-in-hand.js';
+import { type AgentStart, GOAL_FILE } from '../goal-in-view/index-of-files.js';
 import type { Project } from './clones.js';
-import { recordDrift } from './drift.js';
 import type { CheckInput, CheckPorts } from './ports.js';
 import type { PushedLook } from './pushed-work.js';
-import { readReport, reportMessage, reportName, reportsToRemove } from './report.js';
+import {
+  readReport,
+  reportMessage,
+  reportName,
+  REPORTS_FOLDER,
+  reportsToRemove,
+} from './report.js';
 import { afterReport, CHECK_LIMIT_MS, type CheckState, looksSince } from './schedule.js';
-import { type CheckSettings, FOLDER } from './settings.js';
+import type { CheckSettings } from './settings.js';
 import { writeState } from './state-file.js';
 import type { WorktreeLook } from './worktrees.js';
 
@@ -76,10 +81,9 @@ export async function makeReport(
     return report;
   }
   const keptIn = keepReport(input.checkout, beganAt, `${report.value}\n`, ports);
-  const drift = recordDrift(input.checkout, { text: report.value, keptIn }, ports);
   const seen = { branches: pushed.branches, worktrees: worktrees.marks };
   writeState(input.checkout, afterReport(beganAt, seen, settings.minimumWaitMs), ports);
-  return ok(reportMessage(report.value, keptIn, worktrees.unreadable, drift, count));
+  return ok(reportMessage(report.value, keptIn, worktrees.unreadable, count));
 }
 
 /** The folders of the worktrees that moved, which the agent may read. */
@@ -111,11 +115,10 @@ async function askAgent(
 
 /** Keep a report and remove the oldest; the answer is its path from the checkout's root. */
 function keepReport(checkout: string, beganAt: Date, text: string, ports: CheckPorts): string {
-  const folder = posix.join(FOLDER, 'reports');
-  const keptIn = posix.join(folder, reportName(beganAt));
+  const keptIn = posix.join(REPORTS_FOLDER, reportName(beganAt));
   ports.writeText(posix.join(checkout, keptIn), text);
-  for (const name of reportsToRemove(ports.list(posix.join(checkout, folder)))) {
-    ports.remove(posix.join(checkout, folder, name));
+  for (const name of reportsToRemove(ports.list(posix.join(checkout, REPORTS_FOLDER)))) {
+    ports.remove(posix.join(checkout, REPORTS_FOLDER, name));
   }
   return keptIn;
 }

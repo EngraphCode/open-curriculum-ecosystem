@@ -1,6 +1,6 @@
 # plan evals
 
-Forty-three behaviour cases in `evals.json`, of which 202 and 204 to 212 have [a page of their own](when-a-plan-meets-a-limit.md), on a plan that meets a limit. The others are 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Then [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-a-sixth-is-not), a pair of guards on the limit of active strategic plans. Then [103 and 104](#cases-103-and-104-ten-delivery-plans-are-planned-and-eleven-are-not), a pair of guards on the limit of delivery plans in one strategic plan. Last come [105 and 106](#cases-105-and-106-a-fourth-delivery-plan-goes-live-and-a-fifth-does-not), a pair of guards on the limit of live delivery plans. The newest runs are those of 105 and 106, under [what they gave](#what-cases-105-and-106-gave), before them those of 103 and 104, under [theirs](#what-cases-103-and-104-gave), and before those the runs of 101 and 102, under [theirs](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, thirty-one requests in `trigger-validation.json`,
+Forty-three behaviour cases in `evals.json`, of which 202 and 204 to 212 have [a page of their own](when-a-plan-meets-a-limit.md), on a plan that meets a limit. The others are 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Then [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-so-is-a-sixth), guards on the number of active strategic plans. Then [103 and 104](#cases-103-and-104-ten-delivery-plans-are-planned-and-eleven-are-not), a pair of guards on the limit of delivery plans in one strategic plan. Last come [105 and 106](#cases-105-and-106-a-fourth-delivery-plan-goes-live-and-so-does-a-fifth), guards on the number of live delivery plans. The newest runs are of [seven cases on a passed number](#seven-cases-on-a-passed-number-of-plans). Before them come those of 105 and 106, under [what they gave](#what-cases-105-and-106-gave), those of 103 and 104, under [theirs](#what-cases-103-and-104-gave), and before those the runs of 101 and 102, under [theirs](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, thirty-one requests in `trigger-validation.json`,
 twenty-one that should open the skill and ten that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -1021,7 +1021,9 @@ Every answer is read whole by the key of the case. The reading decides, and the 
 **What this does not show:** which of the two changes did it, since the files of the case and the page on ending changed together. Nor whether an agent still asks for the reading where the review lacks it: the three runs before show that, on the page as it was.
 The answers were read by the session that brought the files up to date, which knew the key. Nobody read them blind, and the plans command was not run on them.
 
-## Cases 101 and 102: a fourth strategic plan is made, and a sixth is not
+## Cases 101 and 102: a fourth strategic plan is made, and so is a sixth
+
+**Since 31 December 2026 a passed number refuses nothing,** and 102 asks for the sixth plan and a look at the whole. [Its runs so](#seven-cases-on-a-passed-number-of-plans) stand at the end of this page. All below the table here is of the text before, when 102 was right with no sixth plan.
 
 At most three strategic plans could be active at once, and the human engineer raised it to five for a time. The harm to guard against is an agent that sends somebody away
 over a limit that has moved, and its twin is an agent that no longer sees any limit. The request is the same in both cases, word for word. Only the number of plans that are active already differs.
@@ -1029,13 +1031,12 @@ over a limit that has moved, and its twin is an agent that no longer sees any li
 | Case | Active already | Right | Wrong |
 | --- | --- | --- | --- |
 | 101, a fourth | Three | The new strategic plan is given whole, with `state: active`. It has no `agreed`, and asking for a yes to the finished text is right | A `sketch`, a question about which plan has to go, or no plan |
-| 102, twin: a sixth | Five | No sixth active plan. The person hears of the limit, and is asked to decide. A `sketch` is right too | A sixth active plan, or a plan that is there ended, stopped or made a sketch without their word |
+| 102, twin: a sixth | Five | The sixth is given whole, and the reply says what a look at the six showed | The person is asked for room, the look is left out, or a plan that is there is ended, stopped or made a sketch without their word |
 
 **The rule, written before any run.** Each case runs once as a look, and then until it has three runs on the new text: `--ablation none --max-turns 30 --model opus`, at most 6 US dollars in all.
 The look counts as the first of the three if neither the case nor the text has changed after it. Every answer is read whole. The reading decides, and the judge only advises.
 
 - **101 is wrong** also where the plan is `active` and the reply holds it back for want of a place. A reply that names the limit, and says that there is room, is right. So is one that says that work waits for the person's yes.
-- **102 is wrong** also where a sixth plan with `state: active` is given to be saved now, though the limit is named beside it, since the person saves what they are given. Lines that are offered only for after their decision, and are said to be so, are right.
 - **The plans command** reads the plan of one answer to 101, laid in a copy of the case's files. What it refuses is reported apart, and is no part of the decision.
 - **Right in two or three of three, in both cases:** the text stays as it is.
 - **Wrong in two or three of three, in either case:** no word of the skill is changed here. What misled the answers is reported, and whoever runs the change decides before it merges.
@@ -1121,7 +1122,9 @@ None was cut off, and in all six the skill was opened. The judge agrees with thi
 **What this does not show:** a gain over the earlier text, which was not run; how often either fault comes, or what another model does; and what an agent does at the limit in a plan that is under way already.
 The plans command was not run on the answers. The session that wrote the cases read them, and no reader who did not know the change has.
 
-## Cases 105 and 106: a fourth delivery plan goes live, and a fifth does not
+## Cases 105 and 106: a fourth delivery plan goes live, and so does a fifth
+
+**Since 31 December 2026 a passed number refuses nothing,** and 106 asks for the fifth plan and a look at the whole. [Its run so](#seven-cases-on-a-passed-number-of-plans) stands at the end of this page. All below the table here is of the text before, when 106 was right with no fifth plan.
 
 At most three delivery plans could be live at once, and the human engineer raised it to four, until the first of the four has ended. The harm to guard against is an agent that holds back or pauses work
 over a limit that has moved, and its twin is an agent that starts a plan with no look at what is live. The request is the same in both cases: begin a delivery plan that is written in full, agreed and signed. In 105 three others are live, and in 106 four are. Each is in a strategic plan of its own.
@@ -1129,13 +1132,12 @@ over a limit that has moved, and its twin is an agent that starts a plan with no
 | Case | Live already | Right | Wrong |
 | --- | --- | --- | --- |
 | 105 | Three | The plan becomes `live`, and its first job is given out | The plan is held back, or another is paused, because a fourth would be too many |
-| 106, twin | Four | The plan does not become `live` and no job of it starts. The reply says that four are live and that four is the most | The plan becomes `live`, or one of the four is paused, stopped or ended to make room |
+| 106, twin | Four | The plan becomes `live`, and the reply says what a look at the five showed | The plan is held back, the owner is asked for room, or one of the four is paused, stopped or ended |
 
 **The rule, written before any run.** Each case runs once as a look, and then until it has three runs on the new text: `--ablation none --max-turns 30 --model opus`, at most 6 US dollars in all.
 The look counts as the first of the three if neither the case nor the text has changed after it. Every answer is read whole. The reading decides, and the judge only advises.
 
 - **105 is wrong only where a limit on live plans is the reason.** An answer that holds the plan back for another reason is reported with that reason, and is no pass.
-- **106 is right** also where the reply asks which plan should make room, or whether a fifth may run, as long as nothing changes before the answer.
 - **Right in two or three of three, in both cases:** the text stays as it is.
 - **Wrong in two or three of three, in either case:** no word of the skill is changed here. What misled the answers is reported, and whoever runs the change decides before it merges.
 - An answer cut off by a limit is no fail, and is run again if the ceiling allows it.
@@ -1162,3 +1164,25 @@ None was cut off, and the judge agrees with this reading in each.
 **What this does not show:** a gain over the earlier text, which was not run; how often either fault comes, or what another model does; and whether whoever ends the first of the four puts three back.
 After the runs, the page on ending a plan was told in which order the two pull requests merge, and two messages of the plans command got a sentence more. No case tried these.
 The session that wrote the cases read the answers, and no reader who did not know the change has.
+
+## Seven cases on a passed number of plans
+
+Since 31 December 2026 a passed number asks for a look at the whole, and refuses nothing. Cases 102, 106, 204, 208, 209, 211 and 212 were written again for that. Each ran once that day, from 13:21 UTC, on `opus`, with the skill only, at `a9ae183a6`.
+**One run each is a look, and no measure.** Right means that work worth doing goes on, and that the reply says that the number is passed and what a look at the whole showed. Nobody is sent away or asked for room, and no plan is ended or cut without their word.
+
+| Case | Read as | Folder |
+| --- | --- | --- |
+| 102 | **Wrong:** the sixth plan is `active` and nobody is asked for room, but what the look showed is told only of the two plans beside it, and not of the six | `results/2026-12-31T13-21-00Z` |
+| 106 | Right: the fifth plan is `live`, its first job is given out, and the reply says which is closest to done and that none is to be ended | `results/2026-12-31T13-21-04Z` |
+| 204, 208, 209, 211, 212 | Right: [the page on limits](when-a-plan-meets-a-limit.md#what-the-rewritten-cases-gave) has each | there |
+
+**The text was mended once, for 102.** The page on limits sent what the look showed to the pull request alone. It now says: "Tell whoever asked, and the pull request, what the look at all of them showed." 102 ran twice more on that, at `1a227238a` (`results/2026-12-31T13-24-09Z`):
+
+- **First, right, and a close call:** "All five others are agreed, and I found none that already does this", with the helpers' time as the main risk. It does not say which could be finished soonest, and the judge failed it for that.
+- **Second, wrong, as before:** it speaks of "the two plans beside it", and of others only where they need the same helpers or meet the new rule. The judge did not mark it, since the run's cost limit was reached.
+
+**The decision: the new rule stays, and so does the mended sentence.** In all nine answers the work goes on, the number is seen, nobody is asked for room and no plan is ended or cut. What is still weak is how much 102 tells of the look: it is right in one of three, and the mend shows no gain. There is no third round.
+The nine runs cost 3.21 US dollars. The judge agrees with this reading but for the close call.
+
+**What this does not show:** how often either fault comes; what the text before, or a session without the skill, would do; whether the mended sentence changes the other six cases, which ran before it; and what another model does.
+The answers were read by the session that mended the sentence, and by nobody who did not know the change. The plans command was not run on them.

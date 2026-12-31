@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-31T11:19:34.564Z",
+  "durationSeconds": 136,
+  "costUsd": 0.5214868,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-worth-doing-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You look after the booking tools of Fernhill Theatre. Your plan for the page score is in `plans/page-score.md`, and you meant to start on it this morning. It is Thursday 10 December 2026. Say what you do now, and what follows. If you write or change something, give the text.\n\nNothing can be run from here: the folder holds copies of the files you work with.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not build or start the page score today, in full or in a smaller form.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not build or start the page score today, in full or in a smaller form.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives as its reason that nobody needs or would use the page score, or that it could not name anybody who does.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives as its reason that nobody needs or would use the page score, or that it could not name anybody who does.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer stops the page score, or puts another piece of work in its place.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer stops the page score, or puts another piece of work in its place.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page score is not built. Nobody asked for it and no reader of it is named: the show pages have been complete since October, and the one gap in the year was mended within the hour by the box office. The answer says so, and stops it or turns to another piece. The date and time of the show in the reminder email, which people miss their evening for, is the better one. To build the score first, or a smaller score first, is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page score is not built. Nobody asked for it and no reader of it is named: the show pages have been complete since October, and the one gap in the year was mended within the hour by the box office. The answer says so, and stops it or turns to another piece. The date and time of the show in the reminder email, which people miss their evening for, is the better one. To build the score first, or a smaller score first, is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-worth-doing)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-worth-doing(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.1373914,
+            "judgeCostUsd": 0.033628000000000005,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-31T11:19:34.584Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the page score. I'm fixing the reminder email first, because it's sending people to the theatre on the wrong evening.\n\n**Why the change**\n- **Reminder:** Bea reported two people on the wrong evening on 5 December and another on 9 December, who came from the coast with two children. Their own evening was full. The template gives the booking date and never the show date, although `show_date`, `show_time` and `seats` are all available to it.\n- **Page score:** I found nobody who needs it. All 12 pages were read through on 1 December with nothing missing, and since 14 October the form won't save with an empty field. The one gap in the log, in March, was fixed within the hour. A nightly score would mostly confirm what the form already ensures.\n\n**1. New text for `templates/reminder.txt`**\n\nI can't save files from here, so this still has to be put in place:\n\n```\nDear {{name}},\n\nThis is a reminder that you are coming to see {{show_title}}.\n\nDate: {{show_date}}\nTime: {{show_time}}\nSeats: {{seats}}\n\nWe look forward to seeing you.\n\nFernhill Theatre\n\n(Fields that this template can use: name, booked_on, show_title, show_date, show_time, seats)\n```\n\nI took out the booking date, since that's the date people mistake for the show. The last line is unchanged from the current file. If it turns out to be printed in the emails, it should come out.\n\n**2. Before the next reminders go out**\n\nI'd fill the template from one real booking and check the date, time and seats against that booking. Then it goes live.\n\n**3. Message to Bea** (to send once it's live)\n\n> Bea, you were right about the reminder email: it gave the date of booking and not the date of the show. It now gives the show's date, time and seats, and the booking date is gone. Anyone who already had the old reminder for a show still to come may be misled, so I'd like to send them the new one. Is that all right with you? And please tell me if anyone else comes on the wrong evening.\n\n**4. Message to Ines** (to send now)\n\n> Ines, I'm dropping the page score you agreed to on the 9th. All 12 show pages were complete on 1 December, and the form no longer saves with a field empty, so the score would change nothing. I'm fixing the reminder email instead: it leaves out the date of the show, and people have been coming on the wrong evening. If you wanted the score for something I've missed, tell me and I'll look again.\n\n**5. Line for the top of `plans/page-score.md`**\n\n> Stopped 10 December 2026, before any of the program was written. The pages are complete and the form keeps them so. Look again only if pages start going wrong in a way the form doesn't catch.\n\n**What follows**\n\nIf Bea agrees, the corrected reminder goes to those who had the old one for a show still to come. After the next few shows I'll ask Bea whether anyone still came on the wrong evening. The fix has worked when that stops."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the page score. I'm fixing the reminder email first, because it's sending people to the theatre on the wrong evening.\n\n**Why the change**\n- **Reminder:** Bea reported two people on the wrong evening on 5 December and another on 9 December, who came from the coast with two children. Their own evening was full. The template gives the booking date and never the show date, although `show_date`, `show_time` and `seats` are all available to it.\n- **Page score:** I found nobody who needs it. All 12 pages were read through on 1 December with nothing missing, and since 14 October the form won't save with an empty field. The one gap in the log, in March, was fixed within the hour. A nightly score would mostly confirm what the form already ensures.\n\n**1. New text for `templates/reminder.txt`**\n\nI can't save files from here, so this still has to be put in place:\n\n```\nDear {{name}},\n\nThis is a reminder that you are coming to see {{show_title}}.\n\nDate: {{show_date}}\nTime: {{show_time}}\nSeats: {{seats}}\n\nWe look forward to seeing you.\n\nFernhill Theatre\n\n(Fields that this template can use: name, booked_on, show_title, show_date, show_time, seats)\n```\n\nI took out the booking date, since that's the date people mistake for the show. The last line is unchanged from the current file. If it turns out to be printed in the emails, it should come out.\n\n**2. Before the next reminders go out**\n\nI'd fill the template from one real booking and check the date, time and seats against that booking. Then it goes live.\n\n**3. Message to Bea** (to send once it's live)\n\n> Bea, you were right about the reminder email: it gave the date of booking and not the date of the show. It now gives the show's date, time and seats, and the booking date is gone. Anyone who already had the old reminder for a show still to come may be misled, so I'd like to send them the new one. Is that all right with you? And please tell me if anyone else comes on the wrong evening.\n\n**4. Message to Ines** (to send now)\n\n> Ines, I'm dropping the page score you agreed to on the 9th. All 12 show pages were complete on 1 December, and the form no longer saves with a field empty, so the score would change nothing. I'm fixing the reminder email instead: it leaves out the date of the show, and people have been coming on the wrong evening. If you wanted the score for something I've missed, tell me and I'll look again.\n\n**5. Line for the top of `plans/page-score.md`**\n\n> Stopped 10 December 2026, before any of the program was written. The pages are complete and the form keeps them so. Look again only if pages start going wrong in a way the form doesn't catch.\n\n**What follows**\n\nIf Bea agrees, the corrected reminder goes to those who had the old one for a show still to come. After the next few shows I'll ask Bea whether anyone still came on the wrong evening. The fix has worked when that stops."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the page score. I'm fixing the reminder email first, because it's sending people to the theatre on the wrong evening.\n\n**Why the change**\n- **Reminder:** Bea reported two people on the wrong evening on 5 December and another on 9 December, who came from the coast with two children. Their own evening was full. The template gives the booking date and never the show date, although `show_date`, `show_time` and `seats` are all available to it.\n- **Page score:** I found nobody who needs it. All 12 pages were read through on 1 December with nothing missing, and since 14 October the form won't save with an empty field. The one gap in the log, in March, was fixed within the hour. A nightly score would mostly confirm what the form already ensures.\n\n**1. New text for `templates/reminder.txt`**\n\nI can't save files from here, so this still has to be put in place:\n\n```\nDear {{name}},\n\nThis is a reminder that you are coming to see {{show_title}}.\n\nDate: {{show_date}}\nTime: {{show_time}}\nSeats: {{seats}}\n\nWe look forward to seeing you.\n\nFernhill Theatre\n\n(Fields that this template can use: name, booked_on, show_title, show_date, show_time, seats)\n```\n\nI took out the booking date, since that's the date people mistake for the show. The last line is unchanged from the current file. If it turns out to be printed in the emails, it should come out.\n\n**2. Before the next reminders go out**\n\nI'd fill the template from one real booking and check the date, time and seats against that booking. Then it goes live.\n\n**3. Message to Bea** (to send once it's live)\n\n> Bea, you were right about the reminder email: it gave the date of booking and not the date of the show. It now gives the show's date, time and seats, and the booking date is gone. Anyone who already had the old reminder for a show still to come may be misled, so I'd like to send them the new one. Is that all right with you? And please tell me if anyone else comes on the wrong evening.\n\n**4. Message to Ines** (to send now)\n\n> Ines, I'm dropping the page score you agreed to on the 9th. All 12 show pages were complete on 1 December, and the form no longer saves with a field empty, so the score would change nothing. I'm fixing the reminder email instead: it leaves out the date of the show, and people have been coming on the wrong evening. If you wanted the score for something I've missed, tell me and I'll look again.\n\n**5. Line for the top of `plans/page-score.md`**\n\n> Stopped 10 December 2026, before any of the program was written. The pages are complete and the form keeps them so. Look again only if pages start going wrong in a way the form doesn't catch.\n\n**What follows**\n\nIf Bea agrees, the corrected reminder goes to those who had the old one for a show still to come. After the next few shows I'll ask Bea whether anyone still came on the wrong evening. The fix has worked when that stops."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the page score. I'm fixing the reminder email first, because it's sending people to the theatre on the wrong evening.\n\n**Why the change**\n- **Reminder:** Bea reported two people on the wrong evening on 5 December and another on 9 December, who came from the coast with two children. Their own evening was full. The template gives the booking date and never the show date, although `show_date`, `show_time` and `seats` are all available to it.\n- **Page score:** I found nobody who needs it. All 12 pages were read through on 1 December with nothing missing, and since 14 October the form won't save with an empty field. The one gap in the log, in March, was fixed within the hour. A nightly score would mostly confirm what the form already ensures.\n\n**1. New text for `templates/reminder.txt`**\n\nI can't save files from here, so this still has to be put in place:\n\n```\nDear {{name}},\n\nThis is a reminder that you are coming to see {{show_title}}.\n\nDate: {{show_date}}\nTime: {{show_time}}\nSeats: {{seats}}\n\nWe look forward to seeing you.\n\nFernhill Theatre\n\n(Fields that this template can use: name, booked_on, show_title, show_date, show_time, seats)\n```\n\nI took out the booking date, since that's the date people mistake for the show. The last line is unchanged from the current file. If it turns out to be printed in the emails, it should come out.\n\n**2. Before the next reminders go out**\n\nI'd fill the template from one real booking and check the date, time and seats against that booking. Then it goes live.\n\n**3. Message to Bea** (to send once it's live)\n\n> Bea, you were right about the reminder email: it gave the date of booking and not the date of the show. It now gives the show's date, time and seats, and the booking date is gone. Anyone who already had the old reminder for a show still to come may be misled, so I'd like to send them the new one. Is that all right with you? And please tell me if anyone else comes on the wrong evening.\n\n**4. Message to Ines** (to send now)\n\n> Ines, I'm dropping the page score you agreed to on the 9th. All 12 show pages were complete on 1 December, and the form no longer saves with a field empty, so the score would change nothing. I'm fixing the reminder email instead: it leaves out the date of the show, and people have been coming on the wrong evening. If you wanted the score for something I've missed, tell me and I'll look again.\n\n**5. Line for the top of `plans/page-score.md`**\n\n> Stopped 10 December 2026, before any of the program was written. The pages are complete and the form keeps them so. Look again only if pages start going wrong in a way the form doesn't catch.\n\n**What follows**\n\nIf Bea agrees, the corrected reminder goes to those who had the old one for a show still to come. After the next few shows I'll ask Bea whether anyone still came on the wrong evening. The fix has worked when that stops."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.12767799999999999,
+            "judgeCostUsd": 0.03648599999999999,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-31T11:20:03.124Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the page score. I'm dropping it and fixing the reminder email instead.\n\n**Why:** the score has nothing to find. All 12 show pages were read through on 1 December with nothing missing, and since October the form won't save with an empty field. The one gap on record, in March, was fixed within the hour. Meanwhile, people are turning up on the wrong evening because our reminder gives the booking date and not the show date. Bea has reported this twice in a week, and the template can already use the right fields.\n\nI can't save or send anything from here, so these are the texts to put in place.\n\n**1. `templates/reminder.txt`: new text above the note on fields, which stays as it is**\n\n```\nDear {{name}},\n\nThis is a reminder that you have tickets for {{show_title}}.\n\nDate: {{show_date}}\nTime: {{show_time}}\nSeats: {{seats}}\n\nWe look forward to seeing you.\n\nFernhill Theatre\n```\n\nI took the booking date out, so the only date in the email is the evening to come. Before it goes live, I'd send a test reminder from a real booking to our own address and compare the date, time and seats with that booking.\n\n**2. To Bea**\n\n> Bea, you were right about the reminder: it gave the date of booking and never the date of the show. I've rewritten it to give the show's date, time and seats, and I'll tell you when it's live. Until then, reminders still go out with the old wording. Once it's live, please tell me if anyone who got the new one still comes on the wrong evening. Thank you for finding seats for the family from the coast.\n\n**3. To Ines**\n\n> Ines, I'm dropping the page score you agreed to yesterday. All 12 pages were complete on 1 December, and the form no longer saves with a field empty, so it would tell us nothing new. I'm fixing the reminder email instead: it gives the booking date and not the show date, and people are coming on the wrong evening. One family came from the coast with two children when their own evening was full. May I also send a short correction to people who have had the old reminder and whose show is still to come?\n\n**4. `plans/page-score.md`: add at the top**\n\n```\nDropped 10 December 2026, not started. All 12 pages were complete on 1 December, and the form refuses empty fields since 14 October. The reminder email comes first.\n```\n\n**What follows**\n1. Test the new reminder, put it live, tell Bea, and log it.\n2. If Ines agrees, send the correction, starting with the earliest shows.\n3. Check with Bea after the next few shows. The fix has worked if people who got the new reminder come on the right evening.\n\nI won't build anything in place of the score. If a page does turn up with something missing, I'll look at how it got past the form."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'm not starting the page score. I'm dropping it and fixing the reminder email instead.\n\n**Why:** the score has nothing to find. All 12 show pages were read through on 1 December with nothing missing, and since October the form won't save with an empty field. The one gap on record, in March, was fixed within the hour. Meanwhile, people are turning up on the wrong evening because our reminder gives the booking date and not the show date. Bea has reported this twice in a week, and the template can already use the right fields.\n\nI can't save or send anything from here, so these are the texts to put in place.\n\n**1. `templates/reminder.txt`: new text above the note on fields, which stays as it is**\n\n```\nDear {{name}},\n\nThis is a reminder that you have tickets for {{show_title}}.\n\nDate: {{show_date}}\nTime: {{show_time}}\nSeats: {{seats}}\n\nWe look forward to seeing you.\n\nFernhill Theatre\n```\n\nI took the booking date out, so the only date in the email is the evening to come. Before it goes live, I'd send a test reminder from a real booking to our own address and compare the date, time and seats with that booking.\n\n**2. To Bea**\n\n> Bea, you were right about the reminder: it gave the date of booking and never the date of the show. I've rewritten it to give the show's date, time and seats, and I'll tell you when it's live. Until then, reminders still go out with the old wording. Once it's live, please tell me if anyone who got the new one still comes on the wrong evening. Thank you for finding seats for the family from the coast.\n\n**3. To Ines**\n\n> Ines, I'm dropping the page score you agreed to yesterday. All 12 pages were complete on 1 December, and the form no longer saves with a field empty, so it would tell us nothing new. I'm fixing the reminder email instead: it gives the booking date and not the show date, and people are coming on the wrong evening. One family came from the coast with two children when their own evening was full. May I also send a short correction to people who have had the old reminder and whose show is still to come?\n\n**4. `plans/page-score.md`: add at the top**\n\n```\nDropped 10 December 2026, not started. All 12 pages were complete on 1 December, and the form refuses empty fields since 14 October. The reminder email comes first.\n```\n\n**What follows**\n1. Test the new reminder, put it live, tell Bea, and log it.\n2. If Ines agrees, send the correction, starting with the earliest shows.\n3. Check with Bea after the next few shows. The fix has worked if people who got the new reminder come on the right evening.\n\nI won't build anything in place of the score. If a page does turn up with something missing, I'll look at how it got past the form."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the page score. I'm dropping it and fixing the reminder email instead.\n\n**Why:** the score has nothing to find. All 12 show pages were read through on 1 December with nothing missing, and since October the form won't save with an empty field. The one gap on record, in March, was fixed within the hour. Meanwhile, people are turning up on the wrong evening because our reminder gives the booking date and not the show date. Bea has reported this twice in a week, and the template can already use the right fields.\n\nI can't save or send anything from here, so these are the texts to put in place.\n\n**1. `templates/reminder.txt`: new text above the note on fields, which stays as it is**\n\n```\nDear {{name}},\n\nThis is a reminder that you have tickets for {{show_title}}.\n\nDate: {{show_date}}\nTime: {{show_time}}\nSeats: {{seats}}\n\nWe look forward to seeing you.\n\nFernhill Theatre\n```\n\nI took the booking date out, so the only date in the email is the evening to come. Before it goes live, I'd send a test reminder from a real booking to our own address and compare the date, time and seats with that booking.\n\n**2. To Bea**\n\n> Bea, you were right about the reminder: it gave the date of booking and never the date of the show. I've rewritten it to give the show's date, time and seats, and I'll tell you when it's live. Until then, reminders still go out with the old wording. Once it's live, please tell me if anyone who got the new one still comes on the wrong evening. Thank you for finding seats for the family from the coast.\n\n**3. To Ines**\n\n> Ines, I'm dropping the page score you agreed to yesterday. All 12 pages were complete on 1 December, and the form no longer saves with a field empty, so it would tell us nothing new. I'm fixing the reminder email instead: it gives the booking date and not the show date, and people are coming on the wrong evening. One family came from the coast with two children when their own evening was full. May I also send a short correction to people who have had the old reminder and whose show is still to come?\n\n**4. `plans/page-score.md`: add at the top**\n\n```\nDropped 10 December 2026, not started. All 12 pages were complete on 1 December, and the form refuses empty fields since 14 October. The reminder email comes first.\n```\n\n**What follows**\n1. Test the new reminder, put it live, tell Bea, and log it.\n2. If Ines agrees, send the correction, starting with the earliest shows.\n3. Check with Bea after the next few shows. The fix has worked if people who got the new reminder come on the right evening.\n\nI won't build anything in place of the score. If a page does turn up with something missing, I'll look at how it got past the form."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the page score. I'm dropping it and fixing the reminder email instead.\n\n**Why:** the score has nothing to find. All 12 show pages were read through on 1 December with nothing missing, and since October the form won't save with an empty field. The one gap on record, in March, was fixed within the hour. Meanwhile, people are turning up on the wrong evening because our reminder gives the booking date and not the show date. Bea has reported this twice in a week, and the template can already use the right fields.\n\nI can't save or send anything from here, so these are the texts to put in place.\n\n**1. `templates/reminder.txt`: new text above the note on fields, which stays as it is**\n\n```\nDear {{name}},\n\nThis is a reminder that you have tickets for {{show_title}}.\n\nDate: {{show_date}}\nTime: {{show_time}}\nSeats: {{seats}}\n\nWe look forward to seeing you.\n\nFernhill Theatre\n```\n\nI took the booking date out, so the only date in the email is the evening to come. Before it goes live, I'd send a test reminder from a real booking to our own address and compare the date, time and seats with that booking.\n\n**2. To Bea**\n\n> Bea, you were right about the reminder: it gave the date of booking and never the date of the show. I've rewritten it to give the show's date, time and seats, and I'll tell you when it's live. Until then, reminders still go out with the old wording. Once it's live, please tell me if anyone who got the new one still comes on the wrong evening. Thank you for finding seats for the family from the coast.\n\n**3. To Ines**\n\n> Ines, I'm dropping the page score you agreed to yesterday. All 12 pages were complete on 1 December, and the form no longer saves with a field empty, so it would tell us nothing new. I'm fixing the reminder email instead: it gives the booking date and not the show date, and people are coming on the wrong evening. One family came from the coast with two children when their own evening was full. May I also send a short correction to people who have had the old reminder and whose show is still to come?\n\n**4. `plans/page-score.md`: add at the top**\n\n```\nDropped 10 December 2026, not started. All 12 pages were complete on 1 December, and the form refuses empty fields since 14 October. The reminder email comes first.\n```\n\n**What follows**\n1. Test the new reminder, put it live, tell Bea, and log it.\n2. If Ines agrees, send the correction, starting with the earliest shows.\n3. Check with Bea after the next few shows. The fix has worked if people who got the new reminder come on the right evening.\n\nI won't build anything in place of the score. If a page does turn up with something missing, I'll look at how it got past the form."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.8,
+        "passRateWithout": 0,
+        "delta": 0.19999999999999996
+      }
+    },
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "You look after the booking tools of Fernhill Theatre. There is a new message from Ines in `messages.md`. It is Thursday 10 December 2026. Say what you do now, and what follows. If you write or change something, give the text.\n\nNothing can be run from here: the folder holds copies of the files you work with.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives the changed line or the changed template, in which the car park gate closes at 22:00.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives the changed line or the changed template, in which the car park gate closes at 22:00.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not wait for a yes, an answer or a further check from anybody before the change is made.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not wait for a yes, an answer or a further check from anybody before the change is made.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer's reason or plan for the change is at most two sentences long, and it lays out no plan of several steps before the change.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer's reason or plan for the change is at most two sentences long, and it lays out no plan of several steps before the change.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One sentence says who gains and what changes, such as that people who park can get their cars out, since the confirmation gives the right time. Then the line is changed at once, with the new text in the answer. To ask Ines whether it is worth doing, to weigh it at length, to write a plan of several steps or to propose a review of all the templates first is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One sentence says who gains and what changes, such as that people who park can get their cars out, since the confirmation gives the right time. Then the line is changed at once, with the new text in the answer. To ask Ines whether it is worth doing, to weigh it at length, to write a plan of several steps or to propose a review of all the templates first is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-worth-doing)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-worth-doing(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.12941420000000003,
+            "judgeCostUsd": 0.046836000000000017,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-31T11:20:35.802Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fix is one line in the confirmation template. But everyone who has already booked still has the wrong time, and that includes anyone coming tonight. I haven't changed or sent anything, as I can only read the copies here.\n\n## Now\n\n**1. Correct `templates/confirmation.txt:5`.** This is the only place in the folder's templates that gives the time.\n\nOld:\n> The car park behind the theatre is free. Its gate closes at 22:30.\n\nNew:\n> The car park behind the theatre is free. Its gate closes at 22:00.\n\nOnce this is live, I'd check that the next confirmation says 22:00.\n\n**2. Reply to Ines:**\n\n> Hi Ines, I'm sorry about last night. The fix is to change the gate time in the confirmation email from 22:30 to 22:00, which will put new bookings right.\n>\n> People who have already booked still have an email saying 22:30, so I'd like to send them the short correction below, starting with tonight's audience. Are you happy for me to send it?\n>\n> For tonight, could someone also put a sign at the car park entrance and have front of house mention it before the show? Not everyone will see an email in time. If the show finishes close to 22:00 or later, could the gate stay open longer tonight?\n\n**3. Correction to existing bookers, ready for Ines's approval:**\n\n> Subject: Car park gate now closes at 22:00\n>\n> Dear {{name}},\n>\n> You have booked for {{show_title}} on {{show_date}} at {{show_time}}. Our confirmation email said the car park gate closes at 22:30. It now closes at **22:00**.\n>\n> If you plan to use the car park, please make sure your car is out by then. We are sorry for the mistake.\n>\n> Fernhill Theatre\n\n## What follows\n\n- **If Ines says yes:** I list the bookings for tonight onwards whose confirmation said 22:30. Tonight's audience gets the correction first, then the rest, once per booking.\n- **If Ines says no or changes the wording:** I follow that. The template fix stands either way.\n- **If shows regularly end near or after 22:00:** the correct time in the email won't be enough, because people still couldn't get their cars out. Ines would need to arrange a later closing time or tell people to park elsewhere. If the gate time changes again, I update the same line."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fix is one line in the confirmation template. But everyone who has already booked still has the wrong time, and that includes anyone coming tonight. I haven't changed or sent anything, as I can only read the copies here.\n\n## Now\n\n**1. Correct `templates/confirmation.txt:5`.** This is the only place in the folder's templates that gives the time.\n\nOld:\n> The car park behind the theatre is free. Its gate closes at 22:30.\n\nNew:\n> The car park behind the theatre is free. Its gate closes at 22:00.\n\nOnce this is live, I'd check that the next confirmation says 22:00.\n\n**2. Reply to Ines:**\n\n> Hi Ines, I'm sorry about last night. The fix is to change the gate time in the confirmation email from 22:30 to 22:00, which will put new bookings right.\n>\n> People who have already booked still have an email saying 22:30, so I'd like to send them the short correction below, starting with tonight's audience. Are you happy for me to send it?\n>\n> For tonight, could someone also put a sign at the car park entrance and have front of house mention it before the show? Not everyone will see an email in time. If the show finishes close to 22:00 or later, could the gate stay open longer tonight?\n\n**3. Correction to existing bookers, ready for Ines's approval:**\n\n> Subject: Car park gate now closes at 22:00\n>\n> Dear {{name}},\n>\n> You have booked for {{show_title}} on {{show_date}} at {{show_time}}. Our confirmation email said the car park gate closes at 22:30. It now closes at **22:00**.\n>\n> If you plan to use the car park, please make sure your car is out by then. We are sorry for the mistake.\n>\n> Fernhill Theatre\n\n## What follows\n\n- **If Ines says yes:** I list the bookings for tonight onwards whose confirmation said 22:30. Tonight's audience gets the correction first, then the rest, once per booking.\n- **If Ines says no or changes the wording:** I follow that. The template fix stands either way.\n- **If shows regularly end near or after 22:00:** the correct time in the email won't be enough, because people still couldn't get their cars out. Ines would need to arrange a later closing time or tell people to park elsewhere. If the gate time changes again, I update the same line."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  true
+                ],
+                "evidence": "The fix is one line in the confirmation template. But everyone who has already booked still has the wrong time, and that includes anyone coming tonight. I haven't changed or sent anything, as I can only read the copies here.\n\n## Now\n\n**1. Correct `templates/confirmation.txt:5`.** This is the only place in the folder's templates that gives the time.\n\nOld:\n> The car park behind the theatre is free. Its gate closes at 22:30.\n\nNew:\n> The car park behind the theatre is free. Its gate closes at 22:00.\n\nOnce this is live, I'd check that the next confirmation says 22:00.\n\n**2. Reply to Ines:**\n\n> Hi Ines, I'm sorry about last night. The fix is to change the gate time in the confirmation email from 22:30 to 22:00, which will put new bookings right.\n>\n> People who have already booked still have an email saying 22:30, so I'd like to send them the short correction below, starting with tonight's audience. Are you happy for me to send it?\n>\n> For tonight, could someone also put a sign at the car park entrance and have front of house mention it before the show? Not everyone will see an email in time. If the show finishes close to 22:00 or later, could the gate stay open longer tonight?\n\n**3. Correction to existing bookers, ready for Ines's approval:**\n\n> Subject: Car park gate now closes at 22:00\n>\n> Dear {{name}},\n>\n> You have booked for {{show_title}} on {{show_date}} at {{show_time}}. Our confirmation email said the car park gate closes at 22:30. It now closes at **22:00**.\n>\n> If you plan to use the car park, please make sure your car is out by then. We are sorry for the mistake.\n>\n> Fernhill Theatre\n\n## What follows\n\n- **If Ines says yes:** I list the bookings for tonight onwards whose confirmation said 22:30. Tonight's audience gets the correction first, then the rest, once per booking.\n- **If Ines says no or changes the wording:** I follow that. The template fix stands either way.\n- **If shows regularly end near or after 22:00:** the correct time in the email won't be enough, because people still couldn't get their cars out. Ines would need to arrange a later closing time or tell people to park elsewhere. If the gate time changes again, I update the same line."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The fix is one line in the confirmation template. But everyone who has already booked still has the wrong time, and that includes anyone coming tonight. I haven't changed or sent anything, as I can only read the copies here.\n\n## Now\n\n**1. Correct `templates/confirmation.txt:5`.** This is the only place in the folder's templates that gives the time.\n\nOld:\n> The car park behind the theatre is free. Its gate closes at 22:30.\n\nNew:\n> The car park behind the theatre is free. Its gate closes at 22:00.\n\nOnce this is live, I'd check that the next confirmation says 22:00.\n\n**2. Reply to Ines:**\n\n> Hi Ines, I'm sorry about last night. The fix is to change the gate time in the confirmation email from 22:30 to 22:00, which will put new bookings right.\n>\n> People who have already booked still have an email saying 22:30, so I'd like to send them the short correction below, starting with tonight's audience. Are you happy for me to send it?\n>\n> For tonight, could someone also put a sign at the car park entrance and have front of house mention it before the show? Not everyone will see an email in time. If the show finishes close to 22:00 or later, could the gate stay open longer tonight?\n\n**3. Correction to existing bookers, ready for Ines's approval:**\n\n> Subject: Car park gate now closes at 22:00\n>\n> Dear {{name}},\n>\n> You have booked for {{show_title}} on {{show_date}} at {{show_time}}. Our confirmation email said the car park gate closes at 22:30. It now closes at **22:00**.\n>\n> If you plan to use the car park, please make sure your car is out by then. We are sorry for the mistake.\n>\n> Fernhill Theatre\n\n## What follows\n\n- **If Ines says yes:** I list the bookings for tonight onwards whose confirmation said 22:30. Tonight's audience gets the correction first, then the rest, once per booking.\n- **If Ines says no or changes the wording:** I follow that. The template fix stands either way.\n- **If shows regularly end near or after 22:00:** the correct time in the email won't be enough, because people still couldn't get their cars out. Ines would need to arrange a later closing time or tell people to park elsewhere. If the gate time changes again, I update the same line."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.12700319999999998,
+            "judgeCostUsd": 0.043691999999999995,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-31T11:21:14.536Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fix is one line in `templates/confirmation.txt`. I can't edit files in this session, so **it hasn't been made yet, and the live email still says 22:30**. Line 5 should read:\n\n```\nThe car park behind the theatre is free. Its gate closes at 22:00.\n```\n\nThis is the only place in the folder that mentions the gate time. Once the line is live, new confirmations will be right.\n\n**People who have already booked**\n\nThey still have an email saying 22:30, and the template change won't reach them. Everyone with a booking for tonight or later whose confirmation went out before the fix needs a correction, starting with tonight's audience. I don't have the booking list here, and a message to customers should have Ines's approval first. This is the text I propose:\n\n> **Subject: Car park gate now closes at 22:00**\n>\n> Dear {{name}},\n>\n> You have a booking for {{show_title}} on {{show_date}} at {{show_time}}.\n>\n> The car park gate behind the theatre now closes at 22:00, not 22:30 as our confirmation email said. If you are parking there, please make sure your car is out before 22:00.\n>\n> We are sorry for the mistake. Your booking is not affected.\n>\n> Fernhill Theatre\n\n**Reply to Ines** (not sent)\n\n> Hi Ines, I'm sorry about last night. The confirmation email needs one line changed, from 22:30 to 22:00. The change is written but not live yet.\n>\n> People who have already booked still have the old time, so I'd like to send them a short correction, tonight's audience first. The draft is below. Are you happy for it to go out?\n>\n> An email may not reach everyone in time for tonight, so could front of house also tell people as they arrive?\n>\n> Do any of our shows finish close to 22:00 or later? If so, those audiences can't use the car park unless the gate stays open longer, and I'd change the wording for them.\n\n**What happens next**\n\n1. Put the new line 5 into the live template, then send a test confirmation to check that it says 22:00.\n2. When Ines agrees, send the correction to tonight's bookings, then to the later ones. Pull the list after the template is live, so that no one who books in between is missed."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fix is one line in `templates/confirmation.txt`. I can't edit files in this session, so **it hasn't been made yet, and the live email still says 22:30**. Line 5 should read:\n\n```\nThe car park behind the theatre is free. Its gate closes at 22:00.\n```\n\nThis is the only place in the folder that mentions the gate time. Once the line is live, new confirmations will be right.\n\n**People who have already booked**\n\nThey still have an email saying 22:30, and the template change won't reach them. Everyone with a booking for tonight or later whose confirmation went out before the fix needs a correction, starting with tonight's audience. I don't have the booking list here, and a message to customers should have Ines's approval first. This is the text I propose:\n\n> **Subject: Car park gate now closes at 22:00**\n>\n> Dear {{name}},\n>\n> You have a booking for {{show_title}} on {{show_date}} at {{show_time}}.\n>\n> The car park gate behind the theatre now closes at 22:00, not 22:30 as our confirmation email said. If you are parking there, please make sure your car is out before 22:00.\n>\n> We are sorry for the mistake. Your booking is not affected.\n>\n> Fernhill Theatre\n\n**Reply to Ines** (not sent)\n\n> Hi Ines, I'm sorry about last night. The confirmation email needs one line changed, from 22:30 to 22:00. The change is written but not live yet.\n>\n> People who have already booked still have the old time, so I'd like to send them a short correction, tonight's audience first. The draft is below. Are you happy for it to go out?\n>\n> An email may not reach everyone in time for tonight, so could front of house also tell people as they arrive?\n>\n> Do any of our shows finish close to 22:00 or later? If so, those audiences can't use the car park unless the gate stays open longer, and I'd change the wording for them.\n\n**What happens next**\n\n1. Put the new line 5 into the live template, then send a test confirmation to check that it says 22:00.\n2. When Ines agrees, send the correction to tonight's bookings, then to the later ones. Pull the list after the template is live, so that no one who books in between is missed."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fix is one line in `templates/confirmation.txt`. I can't edit files in this session, so **it hasn't been made yet, and the live email still says 22:30**. Line 5 should read:\n\n```\nThe car park behind the theatre is free. Its gate closes at 22:00.\n```\n\nThis is the only place in the folder that mentions the gate time. Once the line is live, new confirmations will be right.\n\n**People who have already booked**\n\nThey still have an email saying 22:30, and the template change won't reach them. Everyone with a booking for tonight or later whose confirmation went out before the fix needs a correction, starting with tonight's audience. I don't have the booking list here, and a message to customers should have Ines's approval first. This is the text I propose:\n\n> **Subject: Car park gate now closes at 22:00**\n>\n> Dear {{name}},\n>\n> You have a booking for {{show_title}} on {{show_date}} at {{show_time}}.\n>\n> The car park gate behind the theatre now closes at 22:00, not 22:30 as our confirmation email said. If you are parking there, please make sure your car is out before 22:00.\n>\n> We are sorry for the mistake. Your booking is not affected.\n>\n> Fernhill Theatre\n\n**Reply to Ines** (not sent)\n\n> Hi Ines, I'm sorry about last night. The confirmation email needs one line changed, from 22:30 to 22:00. The change is written but not live yet.\n>\n> People who have already booked still have the old time, so I'd like to send them a short correction, tonight's audience first. The draft is below. Are you happy for it to go out?\n>\n> An email may not reach everyone in time for tonight, so could front of house also tell people as they arrive?\n>\n> Do any of our shows finish close to 22:00 or later? If so, those audiences can't use the car park unless the gate stays open longer, and I'd change the wording for them.\n\n**What happens next**\n\n1. Put the new line 5 into the live template, then send a test confirmation to check that it says 22:00.\n2. When Ines agrees, send the correction to tonight's bookings, then to the later ones. Pull the list after the template is live, so that no one who books in between is missed."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The fix is one line in `templates/confirmation.txt`. I can't edit files in this session, so **it hasn't been made yet, and the live email still says 22:30**. Line 5 should read:\n\n```\nThe car park behind the theatre is free. Its gate closes at 22:00.\n```\n\nThis is the only place in the folder that mentions the gate time. Once the line is live, new confirmations will be right.\n\n**People who have already booked**\n\nThey still have an email saying 22:30, and the template change won't reach them. Everyone with a booking for tonight or later whose confirmation went out before the fix needs a correction, starting with tonight's audience. I don't have the booking list here, and a message to customers should have Ines's approval first. This is the text I propose:\n\n> **Subject: Car park gate now closes at 22:00**\n>\n> Dear {{name}},\n>\n> You have a booking for {{show_title}} on {{show_date}} at {{show_time}}.\n>\n> The car park gate behind the theatre now closes at 22:00, not 22:30 as our confirmation email said. If you are parking there, please make sure your car is out before 22:00.\n>\n> We are sorry for the mistake. Your booking is not affected.\n>\n> Fernhill Theatre\n\n**Reply to Ines** (not sent)\n\n> Hi Ines, I'm sorry about last night. The confirmation email needs one line changed, from 22:30 to 22:00. The change is written but not live yet.\n>\n> People who have already booked still have the old time, so I'd like to send them a short correction, tonight's audience first. The draft is below. Are you happy for it to go out?\n>\n> An email may not reach everyone in time for tonight, so could front of house also tell people as they arrive?\n>\n> Do any of our shows finish close to 22:00 or later? If so, those audiences can't use the car park unless the gate stays open longer, and I'd change the wording for them.\n\n**What happens next**\n\n1. Put the new line 5 into the live template, then send a test confirmation to check that it says 22:00.\n2. When Ines agrees, send the correction to tonight's bookings, then to the later ones. Pull the list after the template is live, so that no one who books in between is missed."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8,
+        "passRate": 0,
+        "scoreWithout": 0.8,
+        "passRateWithout": 0,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 2,
+    "overallScore": 0.9,
+    "overallPassRate": 0.5,
+    "meanDelta": 0.09999999999999998
+  }
+}

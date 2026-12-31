@@ -4,7 +4,7 @@ export const casesUsage = (
 ): string => `Usage: pnpm --filter @oaknational/agent-tools validate-planning-ontology [--rule <name>]... [--family <name>]... | --share <at>/<of>
 
 Runs every case in ${folder}: for each rule, sets of plans that it has to
-refuse, and near twins of them that no rule may refuse. It fails too where a rule has no case, or has
+refuse, or for which it has to ask for a review, and near twins of them for which no rule may do either. It fails too where a rule has no case, or has
 its cases in another file than <family>.json, and where a relation does not make of its
 own sets, in relations.json beside them, what they say. What the plans command prints of some of the sets
 is compared, word for word. Then it compares the list of themes with its page.

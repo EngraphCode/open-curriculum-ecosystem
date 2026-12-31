@@ -62,7 +62,7 @@ Summary: One check, one report as the last message, then the end.
    work makes: a pull request that makes two things is two pieces.
 3. **Open each piece itself,** as much of the difference as shows what it does. A start of an agent is seen only in its
    description: place it by the work told of there, never by the plan named. It is no piece of its own where the work
-   that it belongs to has a line: name it on that line. A refused one is no piece.
+   that it belongs to has a line: name it on that line.
 4. **Judge each piece on the goal in hand** by four questions:
    - Who will use it?
    - In what circumstances?
@@ -72,12 +72,14 @@ Summary: One check, one report as the last message, then the end.
    Work on the goal's subject is not yet work on the goal. If nobody gains by it, or it stands in for the harder thing that
    was asked, it is drift, however well it is made, and whoever ordered it. The review, mend or record of a piece serves
    what that piece serves.
-5. **Look at the work as a whole.** Which part of the goal's own sentence is hardest to make true, and what moved it? What
-   took most of the work? If most of it went to something else, say so first, even where each piece serves the goal and
+5. **Look at the work as a whole.** What does the goal need most now, by its own sentence and the owner's newest words? Often
+   it is the part that is hardest to make true. What moved it, and what took most of the work? If most of it went to
+   something else, your judgement opens with that, and the work is drifting, even where each piece serves the goal and
    the owner agreed to it: their yes shows that a piece was allowed, and not that it was worth its cost.
 6. **Give each piece one answer:** the number of the goal that it serves, with who can do what by it; "none", with the
    reason; or "cannot be told".
-7. **See whether the drift that the last report named still goes on:** is that work still being added to?
+7. **If the last report named drift, see what the Lead changed since:** was that work stopped, reshaped or left to wait, is it
+   still being added to, and does the work now go to what the goal needs most? Say what changed, or that nothing did.
 
 Leave out, as no piece: the Lead's record of these reports, the stopping or parking of work, the writing and signing of
 the goals, and what the owner directs in another session, where their own words show it: name that under "Left out". Where
@@ -86,8 +88,9 @@ under "Not looked at".
 
 Then one verdict for the whole:
 
-- **aligned:** every piece serves the goal in hand or, with none in hand, a goal;
-- **drifting:** at least one piece does not, or cannot be told, and the work is not off course;
+- **aligned:** every piece serves the goal in hand or, with none in hand, a goal, and the work is not drifting;
+- **drifting:** the work is not off course, and at least one piece serves no such goal or cannot be told, or most of the work
+  went to something other than what the goal in hand needs most, even where each piece serves it;
 - **off course:** no piece serves a goal, and at least one serves none.
 
 ## The Report
@@ -96,8 +99,10 @@ Then one verdict for the whole:
 
 ```text
 Alignment check, <the time that you read>. Work since <time>.
-<Your judgement, in two to five plain sentences with no mark before them: what the work as a whole gives, to whom, and
-whether the owner would know it as what they asked for; what is drift, and why; whether earlier drift goes on.>
+<Your judgement, in two to five plain sentences with no mark before them: first, if so, that most of the work went to
+something other than what the goal needs most, and to what; then, if the last report named drift, what the Lead changed, or
+that nothing was; then what the work as a whole gives, to whom, and whether the owner would know it as what they asked for;
+and what is drift, and why.>
 Verdict: <aligned | drifting | off course | none, since nothing moved | none, since nothing could be looked at | none, since there are no goals to check against>
 - <what the piece changes, in a few words>: <goal <number>, since <who can now do what that they could not do before> | none, since <why, in a sentence> | cannot be told: what you could not see>. Seen in <repository, pull request or branch, commit>.
 Left out: <what the owner directs in another session, and where their words say so | nothing>

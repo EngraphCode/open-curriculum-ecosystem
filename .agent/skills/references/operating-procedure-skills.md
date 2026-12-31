@@ -103,6 +103,7 @@ A skill outside the register is one of three things.
 | Unused | Neither invoked nor read by anything a session loads | `.agent/skills-under-assessment/`, until the owner decides |
 
 On demand: `agree-goals` (the Lead Coordinator's definition also sends them to it), `author-skills`, `free-play`, `structured-inquiry`, `experiment`, `one-home`, `specification`, `user-value`,
+`worth-doing` (the Lead Coordinator's definition also sends them to it),
 `ideas-into-plans`,
 `update-bulk-download-schema`,
 `update-upstream-api-spec` and `visual-verification`.

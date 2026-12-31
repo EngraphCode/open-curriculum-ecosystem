@@ -74,8 +74,8 @@ describe('the prompt', () => {
 });
 
 describe('the starts of agents in the prompt', () => {
-  it('stand there as data, one to a line, with whether each was refused', () => {
-    const start = { at: '2000-01-01T10:30:00.000Z', type: 'builder', named: 'one.ttl' };
+  it('stand there as data, one to a line', () => {
+    const start = { at: '2000-01-01T10:30:00.000Z', type: 'builder' };
     const prompt = agentPrompt(PROJECT, {
       goalsFile: 'aims/2000-01-01.md',
       goal: undefined,
@@ -83,14 +83,14 @@ describe('the starts of agents in the prompt', () => {
       pushed: [],
       worktrees: [],
       starts: [
-        { ...start, description: 'Paint the shed\nand the gate', allowed: true },
-        { ...start, description: 'Mow the lawn', allowed: false },
+        { ...start, description: 'Paint the shed\nand the gate' },
+        { ...start, description: 'Mow the lawn' },
       ],
     });
     const lines = prompt.split('\n');
-    const lineOf = (words: string) => lines.find((line) => line.includes(words));
-    expect(lineOf('Paint the shed')).toContain('"refused":false');
-    expect(lineOf('Mow the lawn')).toContain('"refused":true');
+    expect(lines.find((line) => line.includes('Paint the shed'))).toContain('and the gate');
+    expect(lines.some((line) => line.startsWith('{') && line.includes('Mow the lawn'))).toBe(true);
+    expect(prompt).not.toContain('refused is no piece');
   });
 });
 

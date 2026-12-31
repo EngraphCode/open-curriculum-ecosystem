@@ -5,7 +5,7 @@ import { planCodexSessionIdentityHook } from '../../src/codex/session-identity-h
 import { sessionIdPrefix } from '../../src/collaboration-state/identity';
 
 /** No agent file is there to read: none of these tests is about a role's page. */
-const noFiles = (): undefined => undefined;
+const noFiles = { readText: () => undefined, list: () => [] };
 
 // Literal expectations, never derived: the prefix is the PDR-125 cross-estate
 // join key, so a derivation change (width, casing, normalisation) must turn

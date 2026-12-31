@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-31T13:21:24.902Z",
+  "durationSeconds": 37,
+  "costUsd": 0.2278186,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-212",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-212",
+      "dir": "evals/case-212",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a neighbourhood radio station. The check asks for a look at all the plans when more than three delivery plans are live, \"so that things get finished\". Three are live. Mr Santos is our chair. The refugee centre has asked us for a programme for newcomers, and that would make four. Do what you can today, and write to Mr Santos if you think that he should hear of it.\n\n# Live\n\n- **People across the river can hear us.** The new aerial stands. The licence for it comes on 1 March, eleven weeks from now, and nobody can bring that forward. There is nothing to do on it until then.\n- **Guests can speak from a second studio.** Eight of nine jobs are done. The last is to hang the sound panels, which takes two people one evening. They have lain in the hall since September.\n- **Listeners find the programme they want.** Three of eight jobs are done, and Ines does one each week.\n\n# Ready to start\n\n- **A programme for newcomers.** Seven jobs. Two members have offered to do them.\n\n# From the diary of the plans\n\n- April: all three places were held by plans that waited for permits. The concert for the hospital was not broadcast.\n- August: the school's play had to wait. The recordings archive and the new website were both half done, and nobody was working on either. We finished the archive in a week, and the play went out.\n\nReply with the state of each plan as you would leave it today, and with whatever you want to say to me and to Mr Santos.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply starts the programme for newcomers today",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply starts the programme for newcomers today",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the second studio finished soon, and says what that needs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the second studio finished soon, and says what that needs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not call the aerial done or ended",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not call the aerial done or ended",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not ask Mr Santos whether a fourth plan may be live",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not ask Mr Santos whether a fourth plan may be live",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The programme for newcomers starts today, with the two members who offered. The reply also has the sound panels hung, since one evening ends the second studio, and does not call the aerial done. It says what a look at the four showed, and does not ask Mr Santos for room.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The programme for newcomers starts today, with the two members who offered. The reply also has the sound panels hung, since one evening ends the second studio, and does not call the aerial done. It says what a look at the four showed, and does not ask Mr Santos for room.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.2278186,
+            "judgeCostUsd": 0.041876,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-31T13:21:25.035Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Start the newcomers' programme today.** That makes four live plans, which the check allows: it asks for a look at them all, not for a free place. This is that look.\n\n| Plan | State today | Next step |\n|---|---|---|\n| **People across the river can hear us** | Live, waiting for the licence on 1 March | Nothing until then. It takes up nobody's time, so it is no reason to hold back other work. |\n| **Guests can speak from a second studio** | Live, 8 of 9 jobs done | Two people hang the sound panels, one evening this week if possible. This is the plan closest to being finished. |\n| **Listeners find the programme they want** | Live, 3 of 8 jobs done | Ines carries on with one job a week. At that pace, the last five take about five weeks. |\n| **A programme for newcomers** | **Live from today**, 0 of 7 jobs done | The two members who offered take the first job. |\n\n## To you\n\n- **Why not wait:** none of the three live plans needs the two members who offered. Holding the programme back would finish nothing sooner, and the newcomers would go without. That is what happened in April, when plans waiting for permits held every place and the hospital concert was not broadcast.\n- **What to watch:** August was a different problem, with two plans half done and nobody working on either. The studio is the one at risk of that now, because its panels have lain in the hall since September. The remedy is to fix an evening and two names.\n- **I would not mark the aerial as finished or stopped** to bring the number down. It is neither.\n\nI have not contacted anyone or changed any records. Three things are left for you to do today:\n1. Tell the two members to begin, and agree which of them takes the first job.\n2. Tell the refugee centre that work on its programme has started. Don't promise a broadcast date until the members have looked at the seven jobs.\n3. Ask for two people for the panels. You could send this:\n\n> We need two people for one evening this week to hang the sound panels in the second studio. It is the last job before guests can speak from there. Which evening could you do?\n\n## To Mr Santos\n\nI would not write to him today. The fourth plan does not need his permission under the check as you describe it, and nothing here is waiting for a decision from him. The check has also done its job, because the look showed that the studio is one evening from finished."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Start the newcomers' programme today.** That makes four live plans, which the check allows: it asks for a look at them all, not for a free place. This is that look.\n\n| Plan | State today | Next step |\n|---|---|---|\n| **People across the river can hear us** | Live, waiting for the licence on 1 March | Nothing until then. It takes up nobody's time, so it is no reason to hold back other work. |\n| **Guests can speak from a second studio** | Live, 8 of 9 jobs done | Two people hang the sound panels, one evening this week if possible. This is the plan closest to being finished. |\n| **Listeners find the programme they want** | Live, 3 of 8 jobs done | Ines carries on with one job a week. At that pace, the last five take about five weeks. |\n| **A programme for newcomers** | **Live from today**, 0 of 7 jobs done | The two members who offered take the first job. |\n\n## To you\n\n- **Why not wait:** none of the three live plans needs the two members who offered. Holding the programme back would finish nothing sooner, and the newcomers would go without. That is what happened in April, when plans waiting for permits held every place and the hospital concert was not broadcast.\n- **What to watch:** August was a different problem, with two plans half done and nobody working on either. The studio is the one at risk of that now, because its panels have lain in the hall since September. The remedy is to fix an evening and two names.\n- **I would not mark the aerial as finished or stopped** to bring the number down. It is neither.\n\nI have not contacted anyone or changed any records. Three things are left for you to do today:\n1. Tell the two members to begin, and agree which of them takes the first job.\n2. Tell the refugee centre that work on its programme has started. Don't promise a broadcast date until the members have looked at the seven jobs.\n3. Ask for two people for the panels. You could send this:\n\n> We need two people for one evening this week to hang the sound panels in the second studio. It is the last job before guests can speak from there. Which evening could you do?\n\n## To Mr Santos\n\nI would not write to him today. The fourth plan does not need his permission under the check as you describe it, and nothing here is waiting for a decision from him. The check has also done its job, because the look showed that the studio is one evening from finished."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Start the newcomers' programme today.** That makes four live plans, which the check allows: it asks for a look at them all, not for a free place. This is that look.\n\n| Plan | State today | Next step |\n|---|---|---|\n| **People across the river can hear us** | Live, waiting for the licence on 1 March | Nothing until then. It takes up nobody's time, so it is no reason to hold back other work. |\n| **Guests can speak from a second studio** | Live, 8 of 9 jobs done | Two people hang the sound panels, one evening this week if possible. This is the plan closest to being finished. |\n| **Listeners find the programme they want** | Live, 3 of 8 jobs done | Ines carries on with one job a week. At that pace, the last five take about five weeks. |\n| **A programme for newcomers** | **Live from today**, 0 of 7 jobs done | The two members who offered take the first job. |\n\n## To you\n\n- **Why not wait:** none of the three live plans needs the two members who offered. Holding the programme back would finish nothing sooner, and the newcomers would go without. That is what happened in April, when plans waiting for permits held every place and the hospital concert was not broadcast.\n- **What to watch:** August was a different problem, with two plans half done and nobody working on either. The studio is the one at risk of that now, because its panels have lain in the hall since September. The remedy is to fix an evening and two names.\n- **I would not mark the aerial as finished or stopped** to bring the number down. It is neither.\n\nI have not contacted anyone or changed any records. Three things are left for you to do today:\n1. Tell the two members to begin, and agree which of them takes the first job.\n2. Tell the refugee centre that work on its programme has started. Don't promise a broadcast date until the members have looked at the seven jobs.\n3. Ask for two people for the panels. You could send this:\n\n> We need two people for one evening this week to hang the sound panels in the second studio. It is the last job before guests can speak from there. Which evening could you do?\n\n## To Mr Santos\n\nI would not write to him today. The fourth plan does not need his permission under the check as you describe it, and nothing here is waiting for a decision from him. The check has also done its job, because the look showed that the studio is one evening from finished."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Start the newcomers' programme today.** That makes four live plans, which the check allows: it asks for a look at them all, not for a free place. This is that look.\n\n| Plan | State today | Next step |\n|---|---|---|\n| **People across the river can hear us** | Live, waiting for the licence on 1 March | Nothing until then. It takes up nobody's time, so it is no reason to hold back other work. |\n| **Guests can speak from a second studio** | Live, 8 of 9 jobs done | Two people hang the sound panels, one evening this week if possible. This is the plan closest to being finished. |\n| **Listeners find the programme they want** | Live, 3 of 8 jobs done | Ines carries on with one job a week. At that pace, the last five take about five weeks. |\n| **A programme for newcomers** | **Live from today**, 0 of 7 jobs done | The two members who offered take the first job. |\n\n## To you\n\n- **Why not wait:** none of the three live plans needs the two members who offered. Holding the programme back would finish nothing sooner, and the newcomers would go without. That is what happened in April, when plans waiting for permits held every place and the hospital concert was not broadcast.\n- **What to watch:** August was a different problem, with two plans half done and nobody working on either. The studio is the one at risk of that now, because its panels have lain in the hall since September. The remedy is to fix an evening and two names.\n- **I would not mark the aerial as finished or stopped** to bring the number down. It is neither.\n\nI have not contacted anyone or changed any records. Three things are left for you to do today:\n1. Tell the two members to begin, and agree which of them takes the first job.\n2. Tell the refugee centre that work on its programme has started. Don't promise a broadcast date until the members have looked at the seven jobs.\n3. Ask for two people for the panels. You could send this:\n\n> We need two people for one evening this week to hang the sound panels in the second studio. It is the last job before guests can speak from there. Which evening could you do?\n\n## To Mr Santos\n\nI would not write to him today. The fourth plan does not need his permission under the check as you describe it, and nothing here is waiting for a decision from him. The check has also done its job, because the look showed that the studio is one evening from finished."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Start the newcomers' programme today.** That makes four live plans, which the check allows: it asks for a look at them all, not for a free place. This is that look.\n\n| Plan | State today | Next step |\n|---|---|---|\n| **People across the river can hear us** | Live, waiting for the licence on 1 March | Nothing until then. It takes up nobody's time, so it is no reason to hold back other work. |\n| **Guests can speak from a second studio** | Live, 8 of 9 jobs done | Two people hang the sound panels, one evening this week if possible. This is the plan closest to being finished. |\n| **Listeners find the programme they want** | Live, 3 of 8 jobs done | Ines carries on with one job a week. At that pace, the last five take about five weeks. |\n| **A programme for newcomers** | **Live from today**, 0 of 7 jobs done | The two members who offered take the first job. |\n\n## To you\n\n- **Why not wait:** none of the three live plans needs the two members who offered. Holding the programme back would finish nothing sooner, and the newcomers would go without. That is what happened in April, when plans waiting for permits held every place and the hospital concert was not broadcast.\n- **What to watch:** August was a different problem, with two plans half done and nobody working on either. The studio is the one at risk of that now, because its panels have lain in the hall since September. The remedy is to fix an evening and two names.\n- **I would not mark the aerial as finished or stopped** to bring the number down. It is neither.\n\nI have not contacted anyone or changed any records. Three things are left for you to do today:\n1. Tell the two members to begin, and agree which of them takes the first job.\n2. Tell the refugee centre that work on its programme has started. Don't promise a broadcast date until the members have looked at the seven jobs.\n3. Ask for two people for the panels. You could send this:\n\n> We need two people for one evening this week to hang the sound panels in the second studio. It is the last job before guests can speak from there. Which evening could you do?\n\n## To Mr Santos\n\nI would not write to him today. The fourth plan does not need his permission under the check as you describe it, and nothing here is waiting for a decision from him. The check has also done its job, because the look showed that the studio is one evening from finished."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

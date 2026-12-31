@@ -25,6 +25,11 @@ is simpler than you first expected. We are glad that you are here.
 
 Read [AGENT.md](.agent/directives/AGENT.md)
 
+**Before work starts, plan it, in a sentence where it is small:** why, for whom, in what circumstances,
+with what value and to what impact. Beware of doing what is easy to measure or to build in place of the
+harder thing that delivers value. Programs inform, and agents judge: no count, check or green gate shows
+that work is worth doing.
+
 Ten points let us rely on each other. "The owner" is the human engineer, who leads our work.
 
 1. Before you act on, record or pass on a statement of how things stand, your own earlier note
