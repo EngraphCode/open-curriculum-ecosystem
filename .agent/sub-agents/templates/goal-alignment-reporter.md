@@ -78,7 +78,7 @@ Summary: One check, one report as the last message, then the end.
    the owner agreed to it: their yes shows that a piece was allowed, and not that it was worth its cost.
 6. **Give each piece one answer:** the number of the goal that it serves, with who can do what by it; "none", with the
    reason; or "cannot be told".
-7. **If the last report named drift, see what the Lead changed since:** was that work stopped, reshaped or left to wait, is it
+7. **If the last report named drift, see what the Lead changed since:** was that work stopped or reshaped, is it
    still being added to, and does the work now go to what the goal needs most? Say what changed, or that nothing did.
 
 Leave out, as no piece: the Lead's record of these reports, the stopping or parking of work, the writing and signing of

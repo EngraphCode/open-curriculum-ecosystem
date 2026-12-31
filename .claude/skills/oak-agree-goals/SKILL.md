@@ -44,7 +44,7 @@ The Lead does these steps, with the human engineer. Where your role lets you edi
 4. **Sign as the Lead.** Open the plans first. Your signature is your name, a time read from the clock, and this: agreed plans with criteria carry each goal, its progress can be judged by them, and you answer for it.
    - If you cannot sign, say so once, with the wording that you would sign, the old and the new side by side. The human engineer decides, also against you. Your signature then stands for the wording that you offered. If they keep the other, your objection stands in its place.
 5. **Ask the human engineer to sign, last.** Show them the whole set, with your signature or objection. Their plain yes to the wording that they were shown is their signature: write their name and the time of that message under it. **It alone puts the set in force:** no silence, no report of a yes and no signature of yours does, since all work is then steered by it.
-6. **Place the signed set in the goals file,** which the project's own records name, on the default branch: word for word, with both signatures. Until the new one is there, the old one holds. Read the file back on the default branch.
+6. **Place the signed set in the goals file,** which the project's own records name, on the default branch: word for word, with both signatures. Until the new one is there, the old one holds, and nothing starts under the new. Read the file back on the default branch.
 
 ## A Change
 
