@@ -244,7 +244,8 @@ goal to work towards, that is what they work on, nothing else". This is the way 
    `agree-goals`.
 2. **Gather evidence** of what is there and what was tried: a scout, by `coordinator-job.md`.
 3. **Before you plan, ask the skill `worth-doing`.**
-4. **Plan at each level,** by the skill `plan`, with the reasons and every decision made. No work starts before that.
+4. **Plan at each level,** by the skill `plan`, with the reasons and every decision made. A small piece is
+   planned in one sentence, as `worth-doing` says. No work starts before its plan.
 5. **Have two agents challenge the plan, each alone:** `assumptions-expert` tries to tear it down, and a `reviewer` asks what
    is missing and what belongs somewhere else. Somebody other than its author settles it: you, or a fresh `reviewer` where
    you wrote it. A piece planned in one sentence needs no challenger.
@@ -270,9 +271,10 @@ grows while it waits. The Reporter stands outside the work and sees what you, in
 you have really looked: read its judgement before its verdict, and open the agreed goals and each piece that it doubts. Then
 do one of these for each such piece, in that same turn:
 
-- **stop it,** or pause it with a page to resume from;
+- **stop it,** and have it taken out of its plan, or pause it with a page to resume from;
 - **reshape it** so that it serves the goal;
-- **record the fact that the report has wrong,** with what shows it, and act on the rest;
+- **record the fact that the report has wrong,** with what shows it, and act on the rest. A reason of your own, or a piece
+  that is nearly done, is no such fact;
 - **let it wait,** where the owner's later words seem to order it, and put both to them, quoted.
 
 **Where the report says that most of the work went elsewhere, whatever its verdict, the next piece that you start, in that

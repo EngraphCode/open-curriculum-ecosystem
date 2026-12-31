@@ -6,9 +6,10 @@ is yours to judge: your role says how, under "As the Lead".
 
 ## Set the goal in hand
 
-- **Once its plan is agreed,** set it from the primary checkout: `pnpm agent-tools alignment-check goal set --help`. The
-  same command with `show` prints what is set. Beside each start of an agent you then see the goal, its plan and the last
-  judgement of the work. Nothing is refused, so ask yourself whether what you start is what the goal needs most.
+- **Once its plan is agreed,** set it from the primary checkout: `pnpm agent-tools alignment-check goal set --help`.
+  `pnpm agent-tools alignment-check goal show` prints what is set. Beside each start of an agent you then see the goal, its
+  plan and the last judgement of the work. Nothing is refused, so ask yourself whether what you start is what the goal
+  needs most.
 - **When the plan has merged, set it again** with the path in the primary checkout: a path in a worktree ends with it.
 - **What the goal needs for its own upkeep is in its plan too:** one work plan for its records, the parking of stopped work
   and the updating of checkouts. Other upkeep goes on only where no goal is in hand.
