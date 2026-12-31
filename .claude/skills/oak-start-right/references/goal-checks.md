@@ -1,12 +1,13 @@
 # Start right: the Lead's goal in hand, and the checks on it
 
 Part of [the `start-right` skill](../SKILL.md). Read this when you are the Lead Coordinator: at the start of a
-session, after a compaction, and at each report of the Goal Alignment Reporter. These programs inform you, and what to do
-is yours to judge: your role says how, under "As the Lead".
+session, after a compaction, and at each report of the Goal Alignment Reporter. These programs inform you, and you judge
+what to do. A report of drift is always acted on. Your role says how, under "As the Lead".
 
 ## Set the goal in hand
 
-- **Once its plan is agreed,** set it from the primary checkout: `pnpm agent-tools alignment-check goal set --help`.
+- **Once the goal is signed and on the default branch, and its plan is agreed,** set it from the primary checkout:
+  `pnpm agent-tools alignment-check goal set --help`.
   `pnpm agent-tools alignment-check goal show` prints what is set. Beside each start of an agent you then see the goal, its
   plan and the last judgement of the work. Nothing is refused, so ask yourself whether what you start is what the goal
   needs most.
