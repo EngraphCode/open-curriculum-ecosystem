@@ -10,11 +10,13 @@
 import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { SKILL_COUNT_FILE } from './validate-skill-form-count.js';
 import { describeVerdict } from './validate-skill-form-verdict.js';
 
-/** Limits no count in these tests reaches, so the count adds no finding of its own. */
-const ROOMY = { ceiling: 100, cap: 100 };
+/** A number no count in these tests passes, so no review is asked for. */
+const ROOMY = 100;
+
+/** What opens the request for a review. */
+const REQUEST = 'To review:';
 
 describe('describeVerdict', () => {
   it('exits 0 with one line that carries both counts when nothing was found', () => {
@@ -62,23 +64,28 @@ describe('describeVerdict', () => {
     expect(printed).toContain('second-limit');
   });
 
-  it('exits 1 on the count alone when every skill is well formed but there are too many', () => {
-    const verdict = describeVerdict(ok({ skillCount: 12, evalsFolderCount: 0, findings: [] }), {
-      ceiling: 11,
-      cap: 11,
-    });
+  it('exits 0 and asks for a review when there is one skill more than the number', () => {
+    const verdict = describeVerdict(ok({ skillCount: 36, evalsFolderCount: 0, findings: [] }), 35);
 
-    const printed = verdict.errorLines.join('\n');
-    expect(verdict.exitCode).toBe(1);
-    expect(verdict.outputLines).toEqual([]);
-    expect(printed).toContain(SKILL_COUNT_FILE);
-    expect(printed).toContain('11');
+    const printed = verdict.outputLines.join('\n');
+    expect(verdict.exitCode).toBe(0);
+    expect(verdict.errorLines).toEqual([]);
+    expect(printed).toContain(REQUEST);
+    expect(printed).toContain('36');
+    expect(printed).toContain('35');
   });
 
-  it('prints the count finding after the findings on the skills', () => {
+  it('asks for no review when there are as many skills as the number', () => {
+    const verdict = describeVerdict(ok({ skillCount: 35, evalsFolderCount: 0, findings: [] }), 35);
+
+    expect(verdict.exitCode).toBe(0);
+    expect(verdict.outputLines.join('\n')).not.toContain(REQUEST);
+  });
+
+  it('exits 1 for a finding, and prints the request for a review beside it', () => {
     const verdict = describeVerdict(
       ok({
-        skillCount: 12,
+        skillCount: 36,
         evalsFolderCount: 0,
         findings: [
           {
@@ -89,16 +96,15 @@ describe('describeVerdict', () => {
           },
         ],
       }),
-      { ceiling: 11, cap: 11 },
+      35,
     );
 
-    const findingLines = verdict.errorLines.filter(
-      (line) => line.includes('a/SKILL-CANONICAL.md') || line.includes(SKILL_COUNT_FILE),
-    );
+    const printed = verdict.errorLines.join('\n');
     expect(verdict.exitCode).toBe(1);
-    expect(findingLines).toHaveLength(2);
-    expect(findingLines[0]).toContain('a/SKILL-CANONICAL.md');
-    expect(findingLines[1]).toContain(SKILL_COUNT_FILE);
+    expect(verdict.outputLines).toEqual([]);
+    expect(printed).toContain('1 finding(s)');
+    expect(printed).toContain('a/SKILL-CANONICAL.md');
+    expect(printed).toContain(REQUEST);
   });
 
   it('exits 2 and prints every reason when the scan could not be made', () => {

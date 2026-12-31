@@ -1,12 +1,12 @@
 /**
  * The verdict of the skill-form validator: the exit code and the lines to
- * print, as a pure function of the inspection's result and the limits on the
- * number of skills.
+ * print, as a pure function of the inspection's result and the number of skills
+ * at which to look.
  *
  * @remarks
- * Exit 0: every skill read meets every standard and the count is allowed. Exit
- * 1: at least one finding.
- * Exit 2: the scan could not be made. The entry file
+ * Exit 0: every skill read meets every standard. Exit 1: at least one finding.
+ * Exit 2: the scan could not be made. A passed number of skills adds a request
+ * for a review to either of the first two, and changes no exit code. The entry file
  * (`validate-skill-form.ts`) prints the lines and exits with the code; it
  * decides nothing.
  *
@@ -15,7 +15,7 @@
 
 import type { Result } from '@oaknational/result';
 
-import { findSkillCountFinding, type SkillCountLimits } from './validate-skill-form-count.js';
+import { skillCountReviewLines } from './validate-skill-form-count.js';
 import type { SkillEstateReport } from './validate-skill-form-estate.js';
 import { formatFinding } from './validate-skill-form-finding.js';
 
@@ -30,10 +30,8 @@ const GUIDANCE =
   "loads it under. The limits on `description` are the estate's own, since " +
   'a session chooses by it from one list of all skills: 250 characters, and 400 for a skill ' +
   'whose `metadata.modes` names two or more of its files; `evals/evals.json` is the eval home of ' +
-  '.agent/directives/validation-strategy.md. For a skill, edit its file until it is inside ' +
-  'the limit: this validator has no exemption. For the number of skills, do what the ' +
-  'finding says: the ceiling ratchets down to the cap and is not raised to fit ' +
-  '(validate-skill-form-count.ts says how).';
+  '.agent/directives/validation-strategy.md. Edit the file of the skill until it is ' +
+  'inside the limit: this validator has no exemption.';
 
 /** The exit code of a run and the lines it prints. */
 export interface SkillFormVerdict {
@@ -49,14 +47,14 @@ export interface SkillFormVerdict {
  * The verdict on one inspection of the estate.
  *
  * @param inspection - The report, or the reasons the scan could not be made.
- * @param skillCountLimits - The ceiling and the cap the number of skills is held to.
+ * @param lookAt - The number of skills at which to look.
  * @returns The exit code and the lines: one summary line on a pass, every
- * finding on a failure (the count's own finding last), every reason on a
- * refusal.
+ * finding on a failure, every reason on a refusal. On a pass and on a failure,
+ * the request for a review comes last, where the number is passed.
  */
 export function describeVerdict(
   inspection: Result<SkillEstateReport, readonly string[]>,
-  skillCountLimits: SkillCountLimits,
+  lookAt: number,
 ): SkillFormVerdict {
   if (!inspection.ok) {
     return {
@@ -68,17 +66,13 @@ export function describeVerdict(
       ],
     };
   }
-  const { skillCount, evalsFolderCount } = inspection.value;
-  const countFinding = findSkillCountFinding(skillCount, skillCountLimits);
-  const findings =
-    countFinding === undefined
-      ? inspection.value.findings
-      : [...inspection.value.findings, countFinding];
+  const { skillCount, evalsFolderCount, findings } = inspection.value;
+  const review = skillCountReviewLines(skillCount, lookAt);
   const scanned = `${String(skillCount)} skills, ${String(evalsFolderCount)} with an evals folder`;
   if (findings.length === 0) {
     return {
       exitCode: 0,
-      outputLines: [`✓ ${TOOL}: every skill meets the form standards (${scanned})`],
+      outputLines: [`✓ ${TOOL}: every skill meets the form standards (${scanned})`, ...review],
       errorLines: [],
     };
   }
@@ -90,6 +84,7 @@ export function describeVerdict(
       ...findings.map((finding) => `  ${formatFinding(finding)}`),
       '',
       GUIDANCE,
+      ...review,
     ],
   };
 }
