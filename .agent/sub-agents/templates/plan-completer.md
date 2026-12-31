@@ -70,6 +70,9 @@ Ask all of these of each plan:
 6. What here does nobody need?
 7. Read the words that asked for this. What did they ask for that is missing, or is here in a weaker form?
 
+A question may take for granted something that is not so. Where it does, say so: that is a full
+answer.
+
 ## Your Answer
 
 Give one answer for each plan: what to add, what to move and where to, and what to take out, five

@@ -72,6 +72,9 @@ Ask all of these of each plan:
 8. What has it taken over without asking?
 9. What would be simpler if the system was allowed to change?
 
+A question may take for granted something that is not so. Where it does, say so: that is a full
+answer.
+
 People of a later day count if whoever wants the work asked for them, or wanted work will use the
 result, and not if only the plan names them.
 
