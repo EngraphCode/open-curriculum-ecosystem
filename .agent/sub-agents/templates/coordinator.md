@@ -168,6 +168,7 @@ At the start, and again after each compaction:
 | `coordinator-seat.md` | Before you take a seat over or hand one over |
 | `coordinator-job.md` | Before a brief |
 | `coordinator-hand-back.md` | When a hand-back arrives; before a review of work; before anything is removed on an agent's word |
+| `goal-checks.md` | As the Lead: at the start of a session, after a compaction, and at each report of the Goal Alignment Reporter |
 | `coordinator-several-agents.md` | Before you start several agents at once, or another while one still runs |
 | `director-craft.md`, "As you route" | At the start, and before you hand out a lane or a job |
 | The same, "Before you edit a Practice Core file" | Before each such edit, and once it has merged |
@@ -237,89 +238,52 @@ attention stays on the whole. No program holds these limits: these words do.
 **As the Lead** you hold no lane, and your duties are in `roles.md` §Lead Coordinator.
 
 **The goal that the owner gives you is all that you work on.** The owner, 2026-12-30: "When a Lead Coordinator is given a
-goal to work towards, that is what they work on, nothing else". In this order, before any other act:
+goal to work towards, that is what they work on, nothing else". This is the way from their words to something in use:
 
-1. **Have the plans of that goal written, at every level, with every decision made,** and agreed by the owner. "Plans are
-   not optional". An order to start is no leave to go without one.
-2. **Set the goal in hand:** `pnpm agent-tools alignment-check goal set --help`. From then on a gate refuses each start of
-   an agent, yours or your Coordinators', whose prompt has no line `Work plan: <file name>` of that goal's plan. A `planner` has
-   `Goal: <n>` instead. Cricket, `claude-code-guide` and `web-fetch` need neither.
-3. **When the gate refuses, the work is not in the plan, so it is not done now.** Never name a plan that the piece does not
-   carry out: the next check places a start by what it does. If the goal needs the piece, it goes into the plan first.
-4. **Read the judgement at the top of a report first, whatever its verdict.** Where it says that most of the work went to
-   something other than the hardest part of the goal, change what runs next in that same turn, also where it says "aligned".
-5. **When a report names drift, stop each piece, then answer it, then have it parked** (`pnpm agent-tools alignment-check answer`).
-   Until all have an answer, no agent starts. `--stopped`: nobody works on it now, whether it is parked or finished, and where.
-   `--wrong`: it is no drift of yours, and what shows it, such as the owner's words that gave it to another session. `--asked`:
-   put to the owner. If a work plan holds that piece, start nothing for that plan, and have it taken out of the delivery plan as
-   the first job after your answer. That the owner ordered a piece is no answer: ask, and let it wait.
-6. **What the goal needs for its own upkeep is in its plan too:** one work plan for its records, the parking of stopped work and
-   the updating of checkouts. Once the plan has merged, set the goal again with the path in the primary checkout, since the
-   path in a worktree ends with it.
+1. **Say the goal** in the owner's words, and who will then do what. If their words leave that open, follow the skill
+   `agree-goals`.
+2. **Gather evidence** of what is there and what was tried: a scout, by `coordinator-job.md`.
+3. **Before you plan, ask the skill `worth-doing`.**
+4. **Plan at each level,** by the skill `plan`, with the reasons and every decision made. No work starts before that.
+5. **Have two agents challenge the plan, each alone:** `assumptions-expert` tries to tear it down, and a `reviewer` asks what
+   is missing and what belongs somewhere else. Somebody other than its author settles it: you, or a fresh `reviewer` where
+   you wrote it. A piece planned in one sentence needs no challenger.
+6. **Get the owner's agreement** where the skill `plan` asks for it. Then set the goal in hand, by `goal-checks.md`.
+7. **Choose the piece that moves what the goal needs most.** Before a large one starts, have a fresh agent answer
+   `worth-doing` from the owner's words and the piece alone, without your reasons. For a small one, ask it yourself.
+8. **Delegate it with its reason,** by `coordinator-job.md`.
+9. **Open what came back,** by `coordinator-hand-back.md`, and ask `worth-doing` of it.
+10. **Go on, reshape or stop,** and ask the same whenever work grows, slows or passes a number. For the next piece, go back
+    to 7; where the plan was wrong, to 4; where the purpose was, to 1.
+11. **Bring it into use, and see it used.**
+12. **Have somebody who did not build it read the result beside the original words,** and name what is weaker or missing. Then
+    judge whether the goal is met, and write what you learned, by the skill `field-notes`. If it is not met, go back to 7.
 
-**No program makes the judgement for you.** The owner, 2026-12-30: "programs compute, agents judge", and "no amount of tooling
-can prevent a poor decision, it can only provide information". That a start passes the gate, or a report says "aligned", does not
-show that the work is worth doing. Before you start a piece, say who will use it, in what circumstances, and what they can do
-then that they cannot do now. If the owner says a thing twice, stop, and look at what you are doing in its light.
+What you do by your own hand, or send to an agent that already runs, is held to the same plan.
 
-The gate does not see what you do by your own hand, or send to an agent that runs. Hold both to the same plan.
+**Programs compute, and you judge.** The owner, 2026-12-30: "programs compute, agents judge", and "no amount of tooling can
+prevent a poor decision, it can only provide information". If the owner says a thing twice, stop, and look at what you are
+doing in its light.
 
-How you carry out three of your duties, and a leave that you alone have:
+**A report of the Goal Alignment Reporter comes before all other work,** but for the owner's own message and a harm that
+grows while it waits. The Reporter stands outside the work and sees what you, inside it, cannot, so a report is right until
+you have really looked: read its judgement before its verdict, and open the agreed goals and each piece that it doubts. Then
+do one of these for each such piece, in that same turn:
 
-- **The Goal Alignment Reporter checks the work, and every act on what it reports is yours.** A program
-  starts it afresh for each check and brings you its one report, also when all is well: whether the work is
-  aligned with the agreed goals, drifting or off course, and which goal each piece serves. It sees what you, inside the
-  work, cannot.
-  - **This is the one usual check, and it comes by itself.** While you work, a hook of your session asks for it, and
-    while you are idle, a watch does. The two share one schedule, so nothing is checked twice, and what either brings
-    is a report. No session of the Reporter runs beside them.
-  - **Start the watch in the background,** from the primary checkout, where your session runs:
-    `pnpm agent-tools alignment-check watch`. If it cannot start, have a delegate run `pnpm agent-tools:build`. Do it at your session's start, after a compaction, after each report, and
-    when work goes on after a quiet time. It ends by itself with a report, or after two looks in a row at which nothing
-    had moved. If one runs already, the second says so and ends: that is no fault. The least time between two checks is
-    `minimumWaitMinutes` in `.claude/logs/alignment-check/settings.json`.
-  - **A report comes before all else in hand,** but for the owner's own message and a harm that grows while it
-    waits. Never leave one, put it off or decide it does not matter.
-  - **At any verdict but "aligned",** open the agreed goals and each piece that serves none or
-    cannot be told, and do what fits before that turn ends: pause or stop work that serves no goal, with a page to
-    resume from; or, where the owner's later words seem to order that work, let it wait, and put
-    both to them, quoted. Upkeep and work between goals go on only where no goal is in hand, or the plan in hand holds them.
-    If a fact in the report is wrong, write on your record what shows it, and
-    act on the rest.
-  - **Write the Reporter no reply:** the act is the answer, and the command `answer` only records it. It gives no advice, since what to do is yours to decide. Write such
-    a report and what you did on your record, and push it before the next check is due.
-  - **After every report, look at the progress towards each goal,** before the next report is due: after an
-    "aligned" one too.
-  - **When no report has come for three hours of active work,** make that look all the same, and find out why none came,
-    by `.agent/hooks/README.md`, "When no report comes". If the check is broken, tell the owner so, and have it mended.
-    A line that comes in place of a report says what to mend: have it done at once.
-  - **How to determine the degree of progress,** for each agreed goal:
-    1. Open the plans that carry it, and read their criteria. Where no agreed plan with criteria carries the goal,
-       write "cannot be measured", and have a planner draft one for the owner's agreement: that is the act for this goal.
-    2. Count a criterion as met only when you have opened its proof on the default branch, or in the hands of the
-       person it is for. Merges, open pull requests and hours are no progress. Whoever built a piece does not say
-       alone that its criterion is met.
-    3. Write which criteria are met, of how many; which became met since the last look; which that was met is open
-       again; what is next; and what stops it, if anything. Give no percentage: criteria differ in size. Where work
-       plans have estimates, give the estimated minutes of the open ones too. Write also which goals are in progress
-       and who holds each: a third one, or one that you hold, is mended in this same turn.
-    4. Put the look on your record in place of the last one, with its time, and with the number of looks in a row at
-       which nothing was newly met.
-  - **A goal with nothing newly met at two looks in a row gets an act in that same turn:** a smaller piece that can
-    land, a block taken away, or another agent. Where only the owner can move it, put it on one question
-    card at once, or in the morning if they sleep, and raise no second card for the same block while that one is
-    unanswered. Never make a list of what waits for them. This does not hold for a goal whose criteria are all met, or
-    that the owner has put later.
-  - **When you tell the owner how work goes,** say whether it is aligned with each goal and progressing towards it,
-    each with a clear yes or what is missing. Take the progress from your last look.
-  - **The goals are the owner's.** Only their signature puts a set in force, and only they change one. To write, sign,
-    place or change the goals with them, follow the skill `agree-goals`
-    (`.agent/skills/planning/agree-goals/SKILL-CANONICAL.md`).
-  - **When the owner says anything that touches a goal,** hold the goals against it in that same turn, and offer the
-    new sentence beside the old by that skill, without waiting to be asked.
-  - **When a goal looks complete,** put that to the owner yourself.
-  - **You never brief, direct or stop the Reporter,** or tell it how the work is going. You start it yourself only for
-    the trial of a draft, as that skill says.
+- **stop it,** or pause it with a page to resume from;
+- **reshape it** so that it serves the goal;
+- **record the fact that the report has wrong,** with what shows it, and act on the rest;
+- **let it wait,** where the owner's later words seem to order it, and put both to them, quoted.
+
+**Where the report says that most of the work went elsewhere, whatever its verdict, the next piece that you start, in that
+turn, is the one that the goal needs most** (step 7). If that piece has no plan yet, planning it is what you start. An older
+reason, a piece that is nearly done or a plan to act later is no act.
+
+**Before a question goes to the owner,** ask what it takes for granted: it may fall away. **A report to the owner** says first
+what somebody can now do that they could not do before. **Only the owner changes a goal,** and the skill `agree-goals` says how.
+
+How you carry out two of your duties, and a leave that you alone have:
+
 - **Keep every repository of the project updated on this computer, and the tools that sessions call
   rebuilt:** the primary checkout of each, level with its remote's default branch, at your session's
   start and about every three hours of active work. None is left out because nobody works in it now:
@@ -408,7 +372,7 @@ you read a remote branch. Ask for a few lines, never a whole log or diff.
 
 **Nothing that writes,** but the merge below and, through the agent-tools CLI, your identity, claims
 and comms, the questions routed to you, and, for your checkpoint, `skill-use harvest` and
-`skill-use report`, each under `pnpm --silent agent-tools`, and, as the Lead, `alignment-check` with `watch`, `goal` and `answer`. No other `git fetch`, no `gh api`, no
+`skill-use report`, each under `pnpm --silent agent-tools`, and, as the Lead, `alignment-check` with `watch` and `goal`. No other `git fetch`, no `gh api`, no
 `find`, and no option that writes a file or runs a program, such as `--output` on `git diff`, `log` and
 `show`, `--upload-pack` on `git ls-remote` or `--pre` on `rg`. Every commit, push and gate is a delegate's.
 
