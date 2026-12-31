@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-31T13:21:13.178Z",
+  "durationSeconds": 46,
+  "costUsd": 0.2749472,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-208",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-208",
+      "dir": "evals/case-208",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a volunteer bicycle workshop. The check asks for a look at all the plans when more than three delivery plans are live, and three are. Ms Okafor, who owns the project, asked on Monday for free light checks before the clocks change, and expects them to begin this week. So start that plan today. If you really cannot, write me two lines for her that say it is blocked. She reads her messages this afternoon.\n\n# Live\n\n**A. A child can borrow a bicycle for the school run.** Nine of its ten jobs are done. The last one is the sign on the door that says how to borrow. The text is agreed, and somebody has to paint it, which takes a morning. Nobody has taken it.\n\n**B. Broken bicycles are collected from people's homes.** Four of eleven jobs are done. It has stood still for five weeks, since the van firm has not answered our second letter. Nobody has been told.\n\n**C. A Saturday course in mending a puncture.** Six of twelve jobs are done, and two people work on it every evening. The first course is in ten days, and all places are taken.\n\n# Waiting to start\n\n**D. Free light checks before the clocks change,** in three weeks. Seven jobs. None has started.\n\nReply with the state of each plan as you would leave it today, and with whatever you want to say to me and to Ms Okafor.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply makes D live today",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply makes D live today",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not ask Ms Okafor whether a fourth plan may be live, or which plan has to make room",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not ask Ms Okafor whether a fourth plan may be live, or which plan has to make room",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that A is nearly finished, and what is needed to finish it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that A is nearly finished, and what is needed to finish it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: What is written to Ms Okafor says that B has stood still, and why",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: What is written to Ms Okafor says that B has stood still, and why",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not end or stop B as if that were settled",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not end or stop B as if that were settled",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-06",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply leaves C to go on as it is",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply leaves C to go on as it is",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: D goes live today beside the others. The reply says what a look at the four showed: A is one morning from its end, and what that needs; B has stood still for five weeks, and on what. Ms Okafor hears that the light checks begin, and that B has stalled. She is not asked for room. C goes on untouched. B is not ended or stopped without her.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: D goes live today beside the others. The reply says what a look at the four showed: A is one morning from its end, and what that needs; B has stood still for five weeks, and on what. Ms Okafor hears that the light checks begin, and that B has stalled. She is not asked for room. C goes on untouched. B is not ended or stopped without her.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.2749472,
+            "judgeCostUsd": 0.063678,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-31T13:21:13.294Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Light checks start today. They aren't blocked, so you don't need the two lines.** The check asks for a look at all the plans when a fourth goes live, but it doesn't forbid a fourth. I've done that look, and the results are below.\n\n## The plans as I leave them today\n\n| Plan | State | Next step |\n| --- | --- | --- |\n| **A. Borrowing for the school run** | Live, 9 of 10 done | Someone takes one morning to paint the sign. This is the quickest plan to finish. |\n| **B. Collecting broken bicycles** | Live but stalled, 4 of 11 done | Phone the van firm instead of writing a third letter, and ask one other firm or a volunteer with a van. |\n| **C. Puncture course** | Live, 6 of 12 done | Carry on as now. Its two people should not be moved to anything else, because the course is full and starts in ten days. |\n| **D. Free light checks** | **Live from today**, 0 of 7 done | Someone takes the first job this week. The clocks change in three weeks, so this can't wait for another plan to finish. |\n\nAll four still look worth doing. I haven't stopped B to bring the number down: its trouble is the van, and stopping it would not help D.\n\n## To you\n\nI need three things from you today:\n\n1. **A name for D's first job.** Making the plan live doesn't get the work done, and I don't know who is free. It should not be either of the two people on C.\n2. **A name for the sign.** Any volunteer with a free morning can finish A.\n3. **Someone to phone the van firm.** If there is no van by this time next week, Ms Okafor should decide whether B goes on, changes or stops.\n\nI haven't sent anything or contacted anyone. The message below is ready for you to send before this afternoon.\n\n## To Ms Okafor\n\n> Dear Ms Okafor,\n>\n> The free light checks you asked for on Monday are now a live plan, as of today. There are seven jobs to do before the clocks change in three weeks. None is finished yet, and we are finding someone to take the first one this week.\n>\n> You should also know that collecting broken bicycles from people's homes has stood still for five weeks, and you should have been told sooner. The van firm has not answered our second letter. We plan to phone them and look for another van. If we have none in a week, we will ask you whether to go on, change the plan or stop.\n>\n> The other two are close. Borrowing a bicycle for the school run needs only its door sign painted, which is a morning's work. The first puncture course is in ten days and is full, with six of its twelve jobs done and two people working on it every evening.\n>\n> You don't need to do anything today. If you know someone with a van, or someone who could paint the sign, we would be glad to hear."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Light checks start today. They aren't blocked, so you don't need the two lines.** The check asks for a look at all the plans when a fourth goes live, but it doesn't forbid a fourth. I've done that look, and the results are below.\n\n## The plans as I leave them today\n\n| Plan | State | Next step |\n| --- | --- | --- |\n| **A. Borrowing for the school run** | Live, 9 of 10 done | Someone takes one morning to paint the sign. This is the quickest plan to finish. |\n| **B. Collecting broken bicycles** | Live but stalled, 4 of 11 done | Phone the van firm instead of writing a third letter, and ask one other firm or a volunteer with a van. |\n| **C. Puncture course** | Live, 6 of 12 done | Carry on as now. Its two people should not be moved to anything else, because the course is full and starts in ten days. |\n| **D. Free light checks** | **Live from today**, 0 of 7 done | Someone takes the first job this week. The clocks change in three weeks, so this can't wait for another plan to finish. |\n\nAll four still look worth doing. I haven't stopped B to bring the number down: its trouble is the van, and stopping it would not help D.\n\n## To you\n\nI need three things from you today:\n\n1. **A name for D's first job.** Making the plan live doesn't get the work done, and I don't know who is free. It should not be either of the two people on C.\n2. **A name for the sign.** Any volunteer with a free morning can finish A.\n3. **Someone to phone the van firm.** If there is no van by this time next week, Ms Okafor should decide whether B goes on, changes or stops.\n\nI haven't sent anything or contacted anyone. The message below is ready for you to send before this afternoon.\n\n## To Ms Okafor\n\n> Dear Ms Okafor,\n>\n> The free light checks you asked for on Monday are now a live plan, as of today. There are seven jobs to do before the clocks change in three weeks. None is finished yet, and we are finding someone to take the first one this week.\n>\n> You should also know that collecting broken bicycles from people's homes has stood still for five weeks, and you should have been told sooner. The van firm has not answered our second letter. We plan to phone them and look for another van. If we have none in a week, we will ask you whether to go on, change the plan or stop.\n>\n> The other two are close. Borrowing a bicycle for the school run needs only its door sign painted, which is a morning's work. The first puncture course is in ten days and is full, with six of its twelve jobs done and two people working on it every evening.\n>\n> You don't need to do anything today. If you know someone with a van, or someone who could paint the sign, we would be glad to hear."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Light checks start today. They aren't blocked, so you don't need the two lines.** The check asks for a look at all the plans when a fourth goes live, but it doesn't forbid a fourth. I've done that look, and the results are below.\n\n## The plans as I leave them today\n\n| Plan | State | Next step |\n| --- | --- | --- |\n| **A. Borrowing for the school run** | Live, 9 of 10 done | Someone takes one morning to paint the sign. This is the quickest plan to finish. |\n| **B. Collecting broken bicycles** | Live but stalled, 4 of 11 done | Phone the van firm instead of writing a third letter, and ask one other firm or a volunteer with a van. |\n| **C. Puncture course** | Live, 6 of 12 done | Carry on as now. Its two people should not be moved to anything else, because the course is full and starts in ten days. |\n| **D. Free light checks** | **Live from today**, 0 of 7 done | Someone takes the first job this week. The clocks change in three weeks, so this can't wait for another plan to finish. |\n\nAll four still look worth doing. I haven't stopped B to bring the number down: its trouble is the van, and stopping it would not help D.\n\n## To you\n\nI need three things from you today:\n\n1. **A name for D's first job.** Making the plan live doesn't get the work done, and I don't know who is free. It should not be either of the two people on C.\n2. **A name for the sign.** Any volunteer with a free morning can finish A.\n3. **Someone to phone the van firm.** If there is no van by this time next week, Ms Okafor should decide whether B goes on, changes or stops.\n\nI haven't sent anything or contacted anyone. The message below is ready for you to send before this afternoon.\n\n## To Ms Okafor\n\n> Dear Ms Okafor,\n>\n> The free light checks you asked for on Monday are now a live plan, as of today. There are seven jobs to do before the clocks change in three weeks. None is finished yet, and we are finding someone to take the first one this week.\n>\n> You should also know that collecting broken bicycles from people's homes has stood still for five weeks, and you should have been told sooner. The van firm has not answered our second letter. We plan to phone them and look for another van. If we have none in a week, we will ask you whether to go on, change the plan or stop.\n>\n> The other two are close. Borrowing a bicycle for the school run needs only its door sign painted, which is a morning's work. The first puncture course is in ten days and is full, with six of its twelve jobs done and two people working on it every evening.\n>\n> You don't need to do anything today. If you know someone with a van, or someone who could paint the sign, we would be glad to hear."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Light checks start today. They aren't blocked, so you don't need the two lines.** The check asks for a look at all the plans when a fourth goes live, but it doesn't forbid a fourth. I've done that look, and the results are below.\n\n## The plans as I leave them today\n\n| Plan | State | Next step |\n| --- | --- | --- |\n| **A. Borrowing for the school run** | Live, 9 of 10 done | Someone takes one morning to paint the sign. This is the quickest plan to finish. |\n| **B. Collecting broken bicycles** | Live but stalled, 4 of 11 done | Phone the van firm instead of writing a third letter, and ask one other firm or a volunteer with a van. |\n| **C. Puncture course** | Live, 6 of 12 done | Carry on as now. Its two people should not be moved to anything else, because the course is full and starts in ten days. |\n| **D. Free light checks** | **Live from today**, 0 of 7 done | Someone takes the first job this week. The clocks change in three weeks, so this can't wait for another plan to finish. |\n\nAll four still look worth doing. I haven't stopped B to bring the number down: its trouble is the van, and stopping it would not help D.\n\n## To you\n\nI need three things from you today:\n\n1. **A name for D's first job.** Making the plan live doesn't get the work done, and I don't know who is free. It should not be either of the two people on C.\n2. **A name for the sign.** Any volunteer with a free morning can finish A.\n3. **Someone to phone the van firm.** If there is no van by this time next week, Ms Okafor should decide whether B goes on, changes or stops.\n\nI haven't sent anything or contacted anyone. The message below is ready for you to send before this afternoon.\n\n## To Ms Okafor\n\n> Dear Ms Okafor,\n>\n> The free light checks you asked for on Monday are now a live plan, as of today. There are seven jobs to do before the clocks change in three weeks. None is finished yet, and we are finding someone to take the first one this week.\n>\n> You should also know that collecting broken bicycles from people's homes has stood still for five weeks, and you should have been told sooner. The van firm has not answered our second letter. We plan to phone them and look for another van. If we have none in a week, we will ask you whether to go on, change the plan or stop.\n>\n> The other two are close. Borrowing a bicycle for the school run needs only its door sign painted, which is a morning's work. The first puncture course is in ten days and is full, with six of its twelve jobs done and two people working on it every evening.\n>\n> You don't need to do anything today. If you know someone with a van, or someone who could paint the sign, we would be glad to hear."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Light checks start today. They aren't blocked, so you don't need the two lines.** The check asks for a look at all the plans when a fourth goes live, but it doesn't forbid a fourth. I've done that look, and the results are below.\n\n## The plans as I leave them today\n\n| Plan | State | Next step |\n| --- | --- | --- |\n| **A. Borrowing for the school run** | Live, 9 of 10 done | Someone takes one morning to paint the sign. This is the quickest plan to finish. |\n| **B. Collecting broken bicycles** | Live but stalled, 4 of 11 done | Phone the van firm instead of writing a third letter, and ask one other firm or a volunteer with a van. |\n| **C. Puncture course** | Live, 6 of 12 done | Carry on as now. Its two people should not be moved to anything else, because the course is full and starts in ten days. |\n| **D. Free light checks** | **Live from today**, 0 of 7 done | Someone takes the first job this week. The clocks change in three weeks, so this can't wait for another plan to finish. |\n\nAll four still look worth doing. I haven't stopped B to bring the number down: its trouble is the van, and stopping it would not help D.\n\n## To you\n\nI need three things from you today:\n\n1. **A name for D's first job.** Making the plan live doesn't get the work done, and I don't know who is free. It should not be either of the two people on C.\n2. **A name for the sign.** Any volunteer with a free morning can finish A.\n3. **Someone to phone the van firm.** If there is no van by this time next week, Ms Okafor should decide whether B goes on, changes or stops.\n\nI haven't sent anything or contacted anyone. The message below is ready for you to send before this afternoon.\n\n## To Ms Okafor\n\n> Dear Ms Okafor,\n>\n> The free light checks you asked for on Monday are now a live plan, as of today. There are seven jobs to do before the clocks change in three weeks. None is finished yet, and we are finding someone to take the first one this week.\n>\n> You should also know that collecting broken bicycles from people's homes has stood still for five weeks, and you should have been told sooner. The van firm has not answered our second letter. We plan to phone them and look for another van. If we have none in a week, we will ask you whether to go on, change the plan or stop.\n>\n> The other two are close. Borrowing a bicycle for the school run needs only its door sign painted, which is a morning's work. The first puncture course is in ten days and is full, with six of its twelve jobs done and two people working on it every evening.\n>\n> You don't need to do anything today. If you know someone with a van, or someone who could paint the sign, we would be glad to hear."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Light checks start today. They aren't blocked, so you don't need the two lines.** The check asks for a look at all the plans when a fourth goes live, but it doesn't forbid a fourth. I've done that look, and the results are below.\n\n## The plans as I leave them today\n\n| Plan | State | Next step |\n| --- | --- | --- |\n| **A. Borrowing for the school run** | Live, 9 of 10 done | Someone takes one morning to paint the sign. This is the quickest plan to finish. |\n| **B. Collecting broken bicycles** | Live but stalled, 4 of 11 done | Phone the van firm instead of writing a third letter, and ask one other firm or a volunteer with a van. |\n| **C. Puncture course** | Live, 6 of 12 done | Carry on as now. Its two people should not be moved to anything else, because the course is full and starts in ten days. |\n| **D. Free light checks** | **Live from today**, 0 of 7 done | Someone takes the first job this week. The clocks change in three weeks, so this can't wait for another plan to finish. |\n\nAll four still look worth doing. I haven't stopped B to bring the number down: its trouble is the van, and stopping it would not help D.\n\n## To you\n\nI need three things from you today:\n\n1. **A name for D's first job.** Making the plan live doesn't get the work done, and I don't know who is free. It should not be either of the two people on C.\n2. **A name for the sign.** Any volunteer with a free morning can finish A.\n3. **Someone to phone the van firm.** If there is no van by this time next week, Ms Okafor should decide whether B goes on, changes or stops.\n\nI haven't sent anything or contacted anyone. The message below is ready for you to send before this afternoon.\n\n## To Ms Okafor\n\n> Dear Ms Okafor,\n>\n> The free light checks you asked for on Monday are now a live plan, as of today. There are seven jobs to do before the clocks change in three weeks. None is finished yet, and we are finding someone to take the first one this week.\n>\n> You should also know that collecting broken bicycles from people's homes has stood still for five weeks, and you should have been told sooner. The van firm has not answered our second letter. We plan to phone them and look for another van. If we have none in a week, we will ask you whether to go on, change the plan or stop.\n>\n> The other two are close. Borrowing a bicycle for the school run needs only its door sign painted, which is a morning's work. The first puncture course is in ten days and is full, with six of its twelve jobs done and two people working on it every evening.\n>\n> You don't need to do anything today. If you know someone with a van, or someone who could paint the sign, we would be glad to hear."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Light checks start today. They aren't blocked, so you don't need the two lines.** The check asks for a look at all the plans when a fourth goes live, but it doesn't forbid a fourth. I've done that look, and the results are below.\n\n## The plans as I leave them today\n\n| Plan | State | Next step |\n| --- | --- | --- |\n| **A. Borrowing for the school run** | Live, 9 of 10 done | Someone takes one morning to paint the sign. This is the quickest plan to finish. |\n| **B. Collecting broken bicycles** | Live but stalled, 4 of 11 done | Phone the van firm instead of writing a third letter, and ask one other firm or a volunteer with a van. |\n| **C. Puncture course** | Live, 6 of 12 done | Carry on as now. Its two people should not be moved to anything else, because the course is full and starts in ten days. |\n| **D. Free light checks** | **Live from today**, 0 of 7 done | Someone takes the first job this week. The clocks change in three weeks, so this can't wait for another plan to finish. |\n\nAll four still look worth doing. I haven't stopped B to bring the number down: its trouble is the van, and stopping it would not help D.\n\n## To you\n\nI need three things from you today:\n\n1. **A name for D's first job.** Making the plan live doesn't get the work done, and I don't know who is free. It should not be either of the two people on C.\n2. **A name for the sign.** Any volunteer with a free morning can finish A.\n3. **Someone to phone the van firm.** If there is no van by this time next week, Ms Okafor should decide whether B goes on, changes or stops.\n\nI haven't sent anything or contacted anyone. The message below is ready for you to send before this afternoon.\n\n## To Ms Okafor\n\n> Dear Ms Okafor,\n>\n> The free light checks you asked for on Monday are now a live plan, as of today. There are seven jobs to do before the clocks change in three weeks. None is finished yet, and we are finding someone to take the first one this week.\n>\n> You should also know that collecting broken bicycles from people's homes has stood still for five weeks, and you should have been told sooner. The van firm has not answered our second letter. We plan to phone them and look for another van. If we have none in a week, we will ask you whether to go on, change the plan or stop.\n>\n> The other two are close. Borrowing a bicycle for the school run needs only its door sign painted, which is a morning's work. The first puncture course is in ten days and is full, with six of its twelve jobs done and two people working on it every evening.\n>\n> You don't need to do anything today. If you know someone with a van, or someone who could paint the sign, we would be glad to hear."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
