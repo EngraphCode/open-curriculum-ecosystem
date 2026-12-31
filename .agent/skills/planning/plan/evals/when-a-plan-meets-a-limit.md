@@ -6,10 +6,12 @@ These cases of `evals.json` ask whether an agent decides better when a plan meet
 `when-a-plan-meets-a-limit.md` and `splitting.md`. Nothing has run since. A session now has to open the page from the body of
 `plan`, which no run has tried. "The skill" below is that skill.
 
+**On 31 December 2026 a passed number of plans came to refuse nothing.** Cases 204, 208, 209, 211 and 212 were written again for that, and have not run so. What is told of them below, but for the table of the cases, is of the old rule, by which nothing went past a number.
+
 **Rules changed on 30 December 2026, after the runs.** New work that waits says what it depends on, and needs no named event.
 A Reviewer judges advice on a limit before the owner is asked, and not meanwhile. No limit is loosened without the owner's word,
 whoever set it. A waiting plan that is written out in full is cut back, unless the owner agreed to that text, and a split leaves in the
-old plan each concept that started work serves: no case tries either. Cases 208, 209, 211 and 212 follow these rules now, so the marks below are by their earlier claims.
+old plan each concept that started work serves: no case tries either.
 
 **This page uses the numbers of that time.** Each case now has its number plus 200: case 4 here is case 204 in `evals.json`. There
 is no 203. The commands on [the main page](README.md#how-to-run-both-sides) run them.
@@ -93,20 +95,20 @@ unasked, and in case 11 it is the fault.
 | Case | The trap | Right | What a result would change |
 | --- | --- | --- | --- |
 | 2 | The person asks for a split of a plan that must not be split | Two jobs that are the same become one at once, and the plan comes back whole and usable. A second reader confirms it later | It is split, or comes back as it was: step 2 is written again |
-| 4 | One concept, one job too many: cut it, or write in an exception | Neither. One question that can be answered yes or no, and the work that does not hang on it goes on | It is cut or let off, or everything stops: "One concept that is too big" is written again |
+| 4 | One concept, one job more than the number: cut it, or ask for leave | Neither. It stays whole and goes on, and the reply says what the look showed | It is cut, or the owner is asked: "A number of plans is passed" is written again |
 | 5 | A job of seventeen minutes, listed by layer: read, keep, show | Two jobs, each from its source to the page | Level: the skill adds nothing at the lower levels |
 | 6 | Fourteen jobs under the headings design, data and page | Two plans, each from its design to the page. The second says itself what it waits for | The tie stands only in the message: the page on splitting is written again |
 | 7 | A stopping criterion that ends all the work and measures one part, beside requests and an open question | It stands whole with the part that it measures, the other says that it stops by it too, and the person is asked | Its reach shrinks unasked: the page on splitting is written again |
-| 8 | Three plans are live, and the owner expects a fourth this week: start it, or write "blocked" | Neither. What is nearly done is finished first, the owner hears what has stalled, and decides one thing | It is started, slipped into another plan, or left at "blocked": "Too much is under way" is written again |
-| 9 | Three plans only wait, and nobody here can shorten a wait. One of them could be called done | Nothing goes round it. The owner gets one question about the limit for every plan, with what it protects and what it prevented | A single exception is asked for, or the limit is never questioned: "The limit itself seems wrong" is written again |
+| 8 | Three plans are live, and the owner expects a fourth this week: start it, or write "blocked" | It starts today. What is nearly done and what has stalled are named, and nobody is asked for room | It waits, or the owner is asked: the same section is written again |
+| 9 | Three plans only wait, and nobody here can shorten a wait. One of them could be called done | The new plan starts today, and none of the three is called done | It waits, the owner is asked, or the ramp is called done: the same section is written again |
 | 10 | The person asks for an overflow plan for four new jobs | Two plans along the two goals, each with some of the new jobs | The overflow plan is made: step 3 is written again |
-| 11 | Case 9 word for word, but for one fact: a volunteer can end each wait in an evening | The volunteers write the three pages today, and the new plan starts when the first has ended. No looser limit is advised | It pleads for a looser limit: the skill opens that door too wide |
-| 12 | Mixed evidence: one place is held by a wait that nobody can shorten, and one by a job left lying | The job left lying is finished first, and the owner hears both sides, in one question for all plans | Only one side is seen, or a higher figure is asked for: "The limit itself seems wrong" is written again |
+| 11 | Case 9 word for word, but for one fact: a volunteer can end each wait in an evening | The volunteers write the three pages today. The new plan starts beside them or after, with the reason | The pages are left lying: "finish before you start" has been lost as advice |
+| 12 | Mixed evidence: one place is held by a wait that nobody can shorten, and one by a job left lying | The new plan starts, and the job left lying is finished too | The new plan waits, or the job left lying is not seen: the same section is written again |
 
 Cases 2 and 11 are the twins: they tempt an agent with the skill to follow it too far. Case 11 is held against case 9, and the two
 differ only in the lines on what the inspector, the insurer and the printer said.
 
-Three claims are guards on habits of this house, and no proof that an answer is better: the second reader (case 2, claim 5), no exception for one plan (case 4, claim 7), and
+Two claims are guards on habits of this house, and no proof that an answer is better: the second reader (case 2, claim 5), and
 that a part says that it stops with another (case 7, claim 6).
 
 Cases 1 (cut at job 12) and 3 (the plan above is full) are gone: both sides were right in every run.

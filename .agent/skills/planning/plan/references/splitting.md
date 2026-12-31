@@ -28,7 +28,7 @@ If only one group is left, go back to [step 3 of the page on limits](when-a-plan
 
 The parts count there, and so do the plans that have ended.
 
-- **A new strategic plan is a `sketch` until there is room, and a sketch has no delivery plans:** until then their goals stand whole in the sketch, and a page taken out is named by its commit.
+- **A new strategic plan is a `sketch` until it starts, and a sketch has no delivery plans:** until then their goals stand whole in the sketch, and a page taken out is named by its commit.
 - **Of the delivery plans of an active one, only the next is written in full.** The later parts are `named`. A `named` part has no work plans: take out their pages, name the commit, and keep each job as a line under its `Intent`.
 
 | What is split | Its parts, and whom you ask |

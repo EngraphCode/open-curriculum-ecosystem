@@ -2,7 +2,7 @@
 
 Part of [the `plan` skill](../SKILL-CANONICAL.md). Read the first part when the framework is new to you, and the rest before you run the work under a plan.
 
-Plans form one graph. Its terms, its shapes and its rule queries, in `.agent/ontologies/planning/`, are the one source of what a program holds a plan to: where this page, or the table of tiers in the skill, differs from them, they are right. Every rule refuses. A plan, and each thing in it, such as a criterion, a step or a link, has an `id` of its own that never changes, and a plan has a new `version` whenever its text changes.
+Plans form one graph. Its terms, its shapes and its rule queries, in `.agent/ontologies/planning/`, are the one source of what a program holds a plan to: where this page, or the table of tiers in the skill, differs from them, they are right. Every rule refuses, but for those on a number of plans. A plan, and each thing in it, such as a criterion, a step or a link, has an `id` of its own that never changes, and a plan has a new `version` whenever its text changes.
 
 Before the first plan of a new repository can be checked, that repository needs three things. `.agent/ontologies/planning/README.md` names them, under "Writing a plan".
 
@@ -59,17 +59,18 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 ## A strategic plan and its limits
 
 - **Appetite:** at most ten delivery plans, fixed when the strategic plan is written. It may be set lower, and is never raised. The ten is for a time, until the owner has reviewed the planning limits, and it was four before. Those that are live, yielded, done or stopped count, and none of them is taken out or goes over to another strategic plan.
-- **At most three initiatives are `active`,** and at most five strategic plans are active across all of them. The five is for a time, until the owner has reviewed the planning limits, and it was three before. Wherever either limit comes into play, the owner decides. Until then a new strategic plan stays a `sketch`, and a new initiative `inactive`, within the limit of two.
-- **At most four delivery plans are `live`** over all the repositories that are read together, and at most one in each strategic plan. The four is for a time, and it was three before. It is three again when the first of the four has ended: whoever ends that plan [puts three back](ending-a-plan.md#the-limit-of-four-live-plans-goes-back-to-three), in the same piece of work. No program tells them. Upkeep for which another plan yielded is none of the four: when it ends, that plan takes its place back, and the four goes on.
+- **The other numbers stop nothing.** When one is passed, [look at the whole, and go on](when-a-plan-meets-a-limit.md#a-number-of-plans-is-passed).
+- **Three `active` initiatives,** and five active strategic plans across all of them. The five is for a time, until the owner has reviewed the planning limits, and it was three before. Only the owner starts an initiative.
+- **Four `live` delivery plans** over all the repositories that are read together, and one in each strategic plan. The four is for a time, and it was three before. It is three again when the first of the four has ended: whoever ends that plan [puts three back](ending-a-plan.md#the-number-of-live-plans-goes-back-to-three), in the same piece of work. No program tells them. Upkeep for which another plan yielded is none of the four: when it ends, that plan takes its place back, and the four goes on.
 
 ## Plans that are not active yet
 
 - **A `sketch` is a strategic plan that is not active.** It has no delivery plans until it is, and holds everything else that an active one must have.
 - **An active initiative may hold any number of sketches,** its next bets in order. When it is next planned, each that nobody now means to carry out and that the owner never agreed is taken out, and the owner is told. One that the owner agreed stays, and the owner is asked whether to stop it: only that yes makes it `stopped`.
-- **At most two initiatives are `inactive`.** Such a one holds only sketches. No initiative that is not active holds more than two.
+- **Two `inactive` initiatives,** and two sketches in one that is not active, are numbers of the same kind. An `inactive` one holds only sketches.
 
 ## A plan over its limit
 
-Twelve work plans in a delivery plan is a ceiling and not a target. Every committed version is held to it, changes during a run included.
+Twelve work plans in a delivery plan is such a number too, and not a target.
 
-What to do when a plan at any tier is over a limit, when too much is under way, or when a limit itself seems wrong, is on [the page on limits](when-a-plan-meets-a-limit.md).
+What to do when a plan at any tier is over a limit, when a number is passed, or when a limit itself seems wrong, is on [the page on limits](when-a-plan-meets-a-limit.md).

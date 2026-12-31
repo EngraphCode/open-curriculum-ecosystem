@@ -41,7 +41,7 @@ Green checks do not show that pages, messages and other repositories' plans stil
    - For a limit, search for the figure, the word, and the number above it. Look also for reasons that the change makes
      untrue.
 4. **Give each rule its cases,** in `cases/rules/`: for each way of breaking it, a change to the base set of plans that
-   this very rule refuses, and a near twin that passes every rule. For a limit, the twin is the plan exactly at it. The
+   this very rule finds, and a near twin that passes every rule. For a limit, the twin is the plan exactly at it. The
    check fails where a rule has no case. Give a new term or rule a UUIDv7 of its own, in `dcterms:identifier`.
 5. **Read each message as the author who meets it, with nothing else open.** The cases never compare its words.
    - It says what to do next in every situation that sets it off, and not only what is wrong.

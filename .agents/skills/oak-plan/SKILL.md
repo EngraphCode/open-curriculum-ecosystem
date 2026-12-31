@@ -33,7 +33,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 - **Is anybody being harmed now?** End that before any plan. Whoever must approve a change to the live thing still does.
 - **New to the framework?** Read the first part of [the planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md).
 - **Running a plan?** Read [the page on it](../../../.agent/skills/planning/plan/references/running-a-plan.md).
-- **Is a limit passed, would the next work pass it, or does one seem in the way?** Go by [the page on limits](../../../.agent/skills/planning/plan/references/when-a-plan-meets-a-limit.md), and split by [its own](../../../.agent/skills/planning/plan/references/splitting.md). Nothing goes round a limit.
+- **Is a limit or a number of plans passed, or does one seem in the way?** Go by [the page on limits](../../../.agent/skills/planning/plan/references/when-a-plan-meets-a-limit.md), and split by [its own](../../../.agent/skills/planning/plan/references/splitting.md). A number stops nothing. Nothing goes round a limit.
 - **In another repository,** read its own rules first, in its `AGENTS.md` or `CLAUDE.md`: they say whether and how you may write there.
 - **Changing a term, a field, a limit, a check, a message or a template of the planning framework itself?** Plan it like any other work, by [its own page](../../../.agent/skills/planning/plan/references/changing-the-framework.md). What the owner set or agreed changes only on the owner's word. For a fault you find there, read [its first part](../../../.agent/skills/planning/plan/references/changing-the-framework.md#a-fault-that-you-find).
 
@@ -77,7 +77,7 @@ A job card asks for one thing to be recognised, never for a choice. Only its `re
 
 Where a request could mean two tiers, say which you take, and why: never the higher by default.
 
-**Is there room?** Where the delivery plan has twelve work plans, ended ones too, add none: stop, tell its Coordinator, and go by the page on limits. A fix or rerun in a work plan is not counted.
+**Does it pass twelve work plans in the delivery plan,** ended ones too? Add it, tell its Coordinator, and go by the page on limits. A fix or rerun is not counted.
 
 ### 3. Make the file
 
@@ -132,7 +132,7 @@ When a decision changes a plan, change it in the decision's own pull request, ne
 - **Written or changed:** it is committed, and its check names no error in it: the plans command, or for an older node the estate validator.
 - **Made live:** its `state` says so, and the Goal lets its work start.
 - **Ended:** its `state` says how.
-- **No file:** whoever asked knows where it is settled, the Coordinator knows the plan is full, or the owner has the question of its place.
+- **No file:** whoever asked knows where it is settled, or the owner has the question of its place.
 
 ## Only in this repository
 
