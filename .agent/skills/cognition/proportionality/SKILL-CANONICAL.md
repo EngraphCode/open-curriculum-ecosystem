@@ -13,6 +13,8 @@ description: "Size the work and the instrument before shaping either: too big, t
 
 Size the work and the instrument before shaping either. A pre-decision gate, sibling to concept-exploration, asking whether this is the right SIZE of question and the right LEVEL to answer it — four findings (too big, too small, wrong instrument weight, wrong level) under a non-override clause that keeps it from becoming an expediency door. Use before the decision lenses; when a loop's own checkpoint calls it, or a loop whose domain has no instrument stops converging; when adjacent findings are being absorbed rather than homed; or when a decision is about to route to the wrong seat.
 
+**Whether to do the work at all is the question of the skill `worth-doing`:** ask it first.
+
 **Governance**: the pre-decision sizing gate that runs alongside
 [`concept-exploration`](../concept-exploration/SKILL-CANONICAL.md) and ahead of the
 [decision lenses](../reason/references/decision-lenses.md) of the skill `reason`.

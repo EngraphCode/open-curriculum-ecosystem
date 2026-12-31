@@ -9,7 +9,7 @@ description: "State, implement and assess what a service, product, API or compon
 ## Applicability
 
 - **Use when**: it is not settled who a service, product, tool, API or component is useful to, or for what; or a backlog, stories, journeys or research leave that unclear.
-- **Not for**: building what is already settled; what a thing must do or can promise (`specification`); the order of the work (`plan`); the design of research or an experiment (`structured-inquiry`).
+- **Not for**: whether to do the work at all (`worth-doing`); building what is already settled; what a thing must do or can promise (`specification`); the order of the work (`plan`); the design of research or an experiment (`structured-inquiry`).
 - **Right looks like**: a named user, a bounded use, and evidence that fits the claim.
 - **Wrong looks like**: features renamed as needs; correct parts taken as proof of benefit; papers that change no decision.
 
