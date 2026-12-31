@@ -73,7 +73,7 @@ async function foundBy(
 ): Promise<readonly string[]> {
   const ontology = ontologyWith(withQuery(body));
   const graph = await graphOf(plans, main, ontology);
-  return unwrap(await findFaults(graph, ontology, NOW)).map(
+  return unwrap(await findFaults(graph, ontology, NOW)).faults.map(
     ({ rule, place }) => `${rule} ${place}`,
   );
 }
@@ -167,7 +167,7 @@ describe('what main held', () => {
     const today = await graphOf(plansOf(), wrong, ontology);
     const alone = await graphOf(plansOf(), [], ontology);
 
-    expect(unwrap(await findFaults(today, ontology, NOW))).toStrictEqual([]);
+    expect(unwrap(await findFaults(today, ontology, NOW)).faults).toStrictEqual([]);
     expect(today.quads).toStrictEqual(alone.quads);
     expect(
       await foundBy('?subject plan:title "Write the terms"', retitled, plansOf()),

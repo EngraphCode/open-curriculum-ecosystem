@@ -1,6 +1,6 @@
 /**
- * The form of the cases: for each rule, changes to a set of plans that it refuses, and near
- * twins of those changes that no rule refuses.
+ * The form of the cases: for each rule, changes to a set of plans that it refuses, or for which it
+ * asks for a review, and near twins of those changes for which no rule does either.
  *
  * @packageDocumentation
  */
@@ -66,18 +66,30 @@ const step = z.union([change, z.strictObject({ do: z.string() })]);
 
 export type Step = z.output<typeof step>;
 
+const places = z.array(z.string());
+
 const refusal = z.strictObject({
   /**
-   * Where the rule refuses: a file, `all plans`, or the address of a part of the ontology. For a
+   * Where the rule refuses, with an error: a file, `all plans`, or the address of a part of the ontology. For a
    * plan that is gone, `{id of <file>}` stands for the id that it had, which a stamp may have made.
    */
-  at: z.array(z.string()).min(1),
+  at: places.default([]),
+  /** Where the rule asks for a review, and refuses nothing. A place is written as in `at`. */
+  asksAt: places.default([]),
   changes: z.array(step).min(1),
   /** What else is refused, as `<rule> at <place>`, since one fault can break two rules. */
-  also: z.array(z.string()).default([]),
+  also: places.default([]),
+  /** For what else a review is asked, as `<rule> at <place>`. */
+  alsoAsks: places.default([]),
   /** For a place, the message of the rule there, word for word. Without it, the message is not looked at. */
   says: z.record(z.string(), z.string()).default({}),
 });
+
+/** A case in which the rule finds something: an error, or a number that asks for a review. */
+const finding = refusal.refine(
+  ({ at, asksAt }) => at.length + asksAt.length > 0,
+  'the case has no place in `at` or `asksAt`',
+);
 
 export const caseFile = z.strictObject({
   /** A name for each text that many cases share, for use in a change as `{{name}}`. */
@@ -87,7 +99,7 @@ export const caseFile = z.strictObject({
   cases: z.array(
     z.strictObject({
       rule: z.string(),
-      refused: z.array(refusal).min(1),
+      refused: z.array(finding).min(1),
       twins: z.array(z.array(step)).min(1),
     }),
   ),
@@ -98,7 +110,7 @@ export type CaseFile = z.output<typeof caseFile>;
 /** The cases of a rule, with every block that they share typed out. */
 export interface RuleCases {
   readonly rule: string;
-  readonly refused: readonly (Omit<z.output<typeof refusal>, 'changes'> & {
+  readonly refused: readonly (Omit<z.output<typeof finding>, 'changes'> & {
     readonly changes: readonly Change[];
   })[];
   readonly twins: readonly (readonly Change[])[];

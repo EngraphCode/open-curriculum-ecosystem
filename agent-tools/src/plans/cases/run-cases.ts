@@ -1,5 +1,6 @@
 /**
- * The run of the cases: each rule is seen to refuse what it is for, and nothing near it.
+ * The run of the cases: each rule is seen to refuse what it is for, or to ask for a review of it, and
+ * to do neither for anything near it.
  *
  * @packageDocumentation
  */
@@ -9,11 +10,11 @@ import { err, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
 import { askAnswers, type AnswerQueries } from '../answer-queries.js';
-import { checkPlans, type PlanCheck, type PlanFault } from '../check-plans.js';
+import { checkPlans, type PlanCheck } from '../check-plans.js';
 import type { CouldNotRunError } from '../command-result.js';
-import { inOrder } from '../in-order.js';
 import { isListName, LIST_NAMES } from '../own-lists.js';
 import { printAnswers } from '../print-answers.js';
+import { NOTHING, otherwiseThan, type Wanted } from './case-differences.js';
 import type { Change, PrintCase, RelationCases, RuleCases } from './case-form.js';
 import { chooseCases, familiesOf, type Choice, type PlacedCases } from './choose-cases.js';
 import { layCase, type Ground } from './lay-case.js';
@@ -22,8 +23,6 @@ import { Ontologies } from './ontologies.js';
 import { readMain } from './read-main.js';
 import { judgeRelations } from './relation-cases.js';
 import type { CasesRun, Judged, Share } from './share-cases.js';
-
-const nameOf = ({ rule, place }: PlanFault): string => `${rule} at ${place}`;
 
 /** What a check found, and the plans of the set as they were stamped, those of main after those of today. */
 interface CheckedSet extends PlanCheck {
@@ -60,36 +59,11 @@ async function checkSet(
     : err(checked.error.message);
 }
 
-/** What is wrong with what a set was refused for, as lines, or nothing. */
-function differences(found: ReadonlySet<string>, wanted: ReadonlySet<string>): readonly string[] {
-  return [
-    ...[...wanted].filter((name) => !found.has(name)).map((name) => `is not refused by ${name}`),
-    ...[...found].filter((name) => !wanted.has(name)).map((name) => `is refused by ${name}`),
-  ].toSorted(inOrder);
-}
-
-/** What a set has to be refused for, and what the messages have to hold. */
-interface Wanted {
-  readonly faults: readonly string[];
-  /** For a fault, by its name, its message. */
-  readonly says: Readonly<Record<string, string>>;
-}
-
-const NOTHING: Wanted = { faults: [], says: {} };
-
-/** Each message that is not as the case has it, as a line. */
-const saidOtherwise = (faults: readonly PlanFault[], says: Wanted['says']): readonly string[] =>
-  typeSafeEntries(says).flatMap(([name, wanted]) =>
-    faults
-      .filter((fault) => nameOf(fault) === name && fault.message !== wanted)
-      .map(({ message }) => `is told by ${name}: ${message}`),
-  );
-
-/** Lay one set and say, under its name, how what is refused differs from what is wanted. */
+/** Lay one set and say, under its name, how what is found differs from what is wanted. */
 async function judge(
   name: string,
   changes: readonly Change[],
-  { faults, says }: Wanted,
+  { faults, toReview, says }: Wanted,
   ground: Ground,
   ontologies: Ontologies,
 ): Promise<readonly string[]> {
@@ -97,12 +71,14 @@ async function judge(
   if (!checked.ok) {
     return [`${name} cannot be run: ${checked.error}`];
   }
-  const { faults: found, laid } = checked.value;
-  const wanted = faults.map((fault) => putIdsOfFiles(fault, laid));
-  const wrong = [
-    ...differences(new Set(found.map(nameOf)), new Set(wanted)),
-    ...saidOtherwise(found, says),
-  ];
+  const { laid, ...found } = checked.value;
+  const withIdsOfFiles = (names: readonly string[]): readonly string[] =>
+    names.map((one) => putIdsOfFiles(one, laid));
+  const wrong = otherwiseThan(found, {
+    faults: withIdsOfFiles(faults),
+    toReview: withIdsOfFiles(toReview),
+    says,
+  });
   return wrong.map((line) => `${name} ${line}`);
 }
 
@@ -116,9 +92,10 @@ function judgesOfRule(
 ): readonly Judge[] {
   const nameAt = (place: string): string => `${rule} at ${place}`;
   return [
-    ...refused.map(({ at, changes, also, says }, index): Judge => {
+    ...refused.map(({ at, asksAt, changes, also, alsoAsks, says }, index): Judge => {
       const wanted = {
         faults: [...at.map(nameAt), ...also],
+        toReview: [...asksAt.map(nameAt), ...alsoAsks],
         says: Object.fromEntries(
           typeSafeEntries(says).map(([place, message]) => [nameAt(place), message]),
         ),
@@ -145,9 +122,10 @@ async function runPrint(
   if (!checked.ok) {
     return [`${name} cannot be made: ${checked.error}`];
   }
-  const { faults, graph } = checked.value;
-  if (faults.length > 0 || graph === undefined) {
-    return faults.map((fault) => `${name} is refused by ${nameOf(fault)}`);
+  const { graph } = checked.value;
+  const found = otherwiseThan(checked.value, NOTHING);
+  if (found.length > 0 || graph === undefined) {
+    return found.map((line) => `${name} ${line}`);
   }
   const answers = askAnswers(graph, queries, LIST_NAMES);
   if (!answers.ok) {

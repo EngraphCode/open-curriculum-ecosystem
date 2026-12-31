@@ -55,7 +55,7 @@ export function toFound(
   };
 }
 
-/** What a case changes, and the places where its rule refuses it. */
+/** What a case changes, and the places where its rule finds something, an error or not. */
 interface CaseSet {
   readonly name: string;
   readonly changes: readonly Change[];
@@ -68,12 +68,15 @@ interface CaseSet {
 function setsOf({ rule, refused, twins }: RuleCases): readonly CaseSet[] {
   const start = `${rule} at `;
   return [
-    ...refused.map(({ at, changes, also, says }, index) => ({
+    ...refused.map(({ at, asksAt, changes, also, alsoAsks, says }, index) => ({
       name: `${rule}, refused ${String(index + 1)},`,
       changes,
       wanted: new Set([
         ...at,
-        ...also.filter((one) => one.startsWith(start)).map((one) => one.slice(start.length)),
+        ...asksAt,
+        ...[...also, ...alsoAsks]
+          .filter((one) => one.startsWith(start))
+          .map((one) => one.slice(start.length)),
       ]),
       says,
     })),

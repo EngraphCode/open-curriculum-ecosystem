@@ -65,7 +65,7 @@ program holds them to. To change anything here, follow
 | `queries/answers/`   | The queries that the command prints the answers of                                                  |
 | `themes.ttl`         | The themes of this repository                                                                       |
 | `version.ttl`        | The version, of the text of every file above but the answers and the themes                         |
-| `cases/`             | For each rule, sets of plans that it refuses, and near twins that pass. In `made-up-project/`, a whole example to read, from a vision to a job card, which no rule's cases use. Two things there are laid out as cases are: in a repository, an ended plan stays in its folder, and requests stand in the register, not in pages. |
+| `cases/`             | For each rule, sets of plans that it refuses, or for which it asks for a review, and near twins that pass. In `made-up-project/`, a whole example to read, from a vision to a job card, which no rule's cases use. Two things there are laid out as cases are: in a repository, an ended plan stays in its folder, and requests stand in the register, not in pages. |
 
 All that a plan names, and each term, rule, shape and theme that the ontology names, has a UUIDv7, and the rule
 `ontology-ids` refuses one of the ontology's without it. A term borrowed from another vocabulary keeps its own name, and a note on an
@@ -79,12 +79,18 @@ cases are in `cases/rules/<family>.json`. The rules that are shapes are in a fam
 file in `shapes/`, and the faults that stop a page from being read are in the family `reading`. A rule whose cases are
 in the file of another family is refused by name.
 
+**A rule refuses, or it asks for a review.** Its severity says which, in its query and in what is said of it: `sh:Violation` is an
+error, and `sh:Warning` is printed under "To review" and changes no exit code. The nine rules of `caps` that hold a count
+of plans against a number of our own ask: a passed number is a reason to look at the plans as a whole, and stops nothing.
+`cap-appetite`, `appetite-raised`, `cap-yielded`, `yielded-with-a-place-free`, `new-work-while-yielded` and `over-size`
+refuse.
+
 The families of the rules that are queries:
 
 | Family         | What its rules speak of                                              |
 | -------------- | -------------------------------------------------------------------- |
 | `agreed`       | What an agreement covers, and what needs one                         |
-| `caps`         | How many there may be, and how long a page may be                    |
+| `caps`         | How many there are, and how long a page may be                       |
 | `delivery`     | The stages, the pull requests and the checkpoints of a delivery plan |
 | `ends`         | What holds of a plan when it ends, and from then on                  |
 | `fields`       | What one plan says: its level, its values, its proofs and its page   |
@@ -503,7 +509,10 @@ file does not have is refused, and so are a block that no case uses and a text t
 wanted for the second time, move it to the head of the file. `cases/rules/agreed.json` is written so, with each
 change on a line of its own.
 
-A refusal is compared by its rule and its place alone. Where a part of the rule is there for what the message says, `says`
+`at` names the places where the rule refuses, and `asksAt` those where it asks for a review. What other rules find in the
+same set stands in `also` and in `alsoAsks`. So a rule that goes back to refusing is seen.
+
+Each is compared by its rule and its place alone. Where a part of the rule is there for what the message says, `says`
 gives for a place the message of the rule there, word for word. The program that takes out parts compares it too.
 
 ## Speaking of the human engineer

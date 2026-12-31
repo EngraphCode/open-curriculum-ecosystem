@@ -258,7 +258,7 @@ plan:Wording a owl:Class ;
 plan:Rule a owl:Class ;
   dcterms:identifier "01a2ae99-3b94-7a4a-a76d-615a3d29d12e" ;
   rdfs:label "Rule"@en ;
-  skos:definition "A calculation over the graph that refuses what breaks it."@en .
+  skos:definition "A calculation over the graph that refuses what breaks it, or asks for a review where a number is passed."@en .
 
 # ---------------- the closed lists
 

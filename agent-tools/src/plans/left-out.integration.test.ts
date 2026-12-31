@@ -44,7 +44,7 @@ SELECT ?subject (sh:Violation AS ?severity) ("found" AS ?message) WHERE { ${body
   const held = unwrap(await loadFrontMatter(main, { ...formsOf(ontology), asFarAsItGoes: true }));
   const set = { repositories: ['alpha'], plans, records: [], main: [held], lists: NO_LISTS };
   const graph = unwrap(await buildGraph(set, ontology, NO_PLACES));
-  return unwrap(await findFaults(graph, ontology, NOW)).map(({ place }) => place);
+  return unwrap(await findFaults(graph, ontology, NOW)).faults.map(({ place }) => place);
 }
 
 const WORK = ['alpha/work/work-plan.md'];

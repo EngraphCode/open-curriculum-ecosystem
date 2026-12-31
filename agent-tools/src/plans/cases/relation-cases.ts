@@ -15,9 +15,9 @@ import type { Result } from '@oaknational/result';
 
 import type { PlanningOntology } from '../build-graph.js';
 import type { PlanCheck } from '../check-plans.js';
-import { inOrder } from '../in-order.js';
 import { QUERY_ENDING } from '../read-ontology.js';
 import { PLAN, PLAN_BASE } from '../vocabulary.js';
+import { NOTHING, otherwiseThan } from './case-differences.js';
 import { putIds, type Change, type RelationCases, type RelationSet } from './case-form.js';
 
 /** The name of a relation, from that of its file. */
@@ -119,9 +119,8 @@ function judgeSet(
     return [`cannot be run: ${why}`];
   }
   // A set is plans that may stand, as a twin of a rule is, so that a relation is held to nothing else.
-  const refusals = new Set(faults.map(({ rule, place }) => `is refused by ${rule} at ${place}`));
   return [
-    ...[...refusals].toSorted(inOrder),
+    ...otherwiseThan(laid.value, NOTHING),
     ...relationDifferences(set, statementsOf(madeIn(graph.derived, relation)), ids),
   ];
 }

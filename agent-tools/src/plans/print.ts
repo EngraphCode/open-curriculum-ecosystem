@@ -71,10 +71,18 @@ export const printDerived = (derived: PlanningGraph['derived']): readonly string
 
 const NO_RULE_RUN = 'No rule was run, and which work is ready is not known.';
 
-/** The errors of a check, under a heading with their count. With no graph no plan is known to be above another. */
-export function printCheck({ rulesRan, faults, graph }: PlanCheck): readonly string[] {
-  const sorted =
-    graph === undefined ? faults.toSorted(byPlace) : inPrintOrder(faults, graph, faultLine);
-  const errors = section('Errors', sorted.map(faultLine));
-  return rulesRan ? errors : [...errors, '', NO_RULE_RUN];
+/**
+ * The errors of a check, and under them what asks for a review, each under a heading with their
+ * count. With no graph no plan is known to be above another. With no rule run nothing is known to
+ * ask for a review.
+ */
+export function printCheck({ rulesRan, faults, toReview, graph }: PlanCheck): readonly string[] {
+  const linesOf = (found: readonly PlanFault[]): readonly string[] =>
+    (graph === undefined ? found.toSorted(byPlace) : inPrintOrder(found, graph, faultLine)).map(
+      faultLine,
+    );
+  const errors = section('Errors', linesOf(faults));
+  return rulesRan
+    ? [...errors, '', ...section('To review', linesOf(toReview))]
+    : [...errors, '', NO_RULE_RUN];
 }

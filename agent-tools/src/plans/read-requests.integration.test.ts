@@ -154,6 +154,9 @@ describe('the register of requests', () => {
     expect(exitCode).toBe(1);
     expect(output.slice(output.indexOf('Errors (1)') + 2)).toStrictEqual([
       '',
+      'To review (0)',
+      'none',
+      '',
       'Requests (1)',
       '- alpha: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 0 are settled',
       '',

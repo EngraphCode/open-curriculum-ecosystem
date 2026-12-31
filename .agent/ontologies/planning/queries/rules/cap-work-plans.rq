@@ -14,6 +14,6 @@ WHERE {
     GROUP BY ?subject
   }
   FILTER(?count > 12)
-  BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("There are ", STR(?count), " work plans in this delivery plan, those that have ended among them, and the most is 12. Split it along its concepts into at least two. Before you mend this, open `references/when-a-plan-meets-a-limit.md` of the skill `plan` and look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
+  BIND(sh:Warning AS ?severity)
+  BIND(CONCAT("There are ", STR(?count), " work plans in this delivery plan, those that have ended among them, and the number at which to look is 12. This stops nothing. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`, and say in the pull request what came of it, or at which event the review is made.") AS ?message)
 }

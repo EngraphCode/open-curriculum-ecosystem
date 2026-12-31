@@ -41,7 +41,8 @@ sd:Graph a plan:BorrowedTerm ; rdfs:comment "The type of a graph that stands bes
 sh:IRI a plan:BorrowedTerm ; rdfs:comment "The kind of a value that is an address." .
 sh:NodeShape a plan:BorrowedTerm ; rdfs:comment "A rule on a node." .
 sh:PropertyShape a plan:BorrowedTerm ; rdfs:comment "A rule on the values of a property." .
-sh:Violation a plan:BorrowedTerm ; rdfs:comment "The one severity of a rule: a refusal." .
+sh:Violation a plan:BorrowedTerm ; rdfs:comment "The severity of a rule that refuses: what it finds is an error." .
+sh:Warning a plan:BorrowedTerm ; rdfs:comment "The severity of a rule that asks for a review: what it finds refuses nothing." .
 sh:class a plan:BorrowedTerm ; rdfs:comment "The class of each value." .
 sh:closed a plan:BorrowedTerm ; rdfs:comment "Whether a node may have no other property." .
 sh:hasValue a plan:BorrowedTerm ; rdfs:comment "A value that has to be among the others." .

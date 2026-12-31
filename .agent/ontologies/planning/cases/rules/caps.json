@@ -490,7 +490,7 @@
       "rule": "cap-delivery-plans",
       "refused": [
         {
-          "at": [
+          "asksAt": [
             "example/strategic-plans/first-loans.md"
           ],
           "changes": [
@@ -522,7 +522,7 @@
       "rule": "cap-live-in-strategic-plan",
       "refused": [
         {
-          "at": [
+          "asksAt": [
             "example/strategic-plans/first-loans.md"
           ],
           "changes": [
@@ -532,7 +532,7 @@
           ]
         },
         {
-          "at": [
+          "asksAt": [
             "example/strategic-plans/first-loans.md"
           ],
           "changes": [
@@ -646,7 +646,7 @@
       "rule": "cap-written-ahead",
       "refused": [
         {
-          "at": [
+          "asksAt": [
             "example/strategic-plans/first-loans.md"
           ],
           "changes": [
@@ -1327,11 +1327,11 @@
       "rule": "cap-work-plans",
       "refused": [
         {
-          "at": [
+          "asksAt": [
             "example/delivery-plans/shelf.md"
           ],
           "says": {
-            "example/delivery-plans/shelf.md": "There are 13 work plans in this delivery plan, those that have ended among them, and the most is 12. Split it along its concepts into at least two. Before you mend this, open `references/when-a-plan-meets-a-limit.md` of the skill `plan` and look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides."
+            "example/delivery-plans/shelf.md": "There are 13 work plans in this delivery plan, those that have ended among them, and the number at which to look is 12. This stops nothing. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`, and say in the pull request what came of it, or at which event the review is made."
           },
           "changes": [
             {
@@ -1378,7 +1378,7 @@
       "rule": "cap-live-in-all",
       "refused": [
         {
-          "at": [
+          "asksAt": [
             "all plans"
           ],
           "changes": [
@@ -1876,7 +1876,7 @@
       "rule": "cap-active-strategic-plans",
       "refused": [
         {
-          "at": [
+          "asksAt": [
             "all plans"
           ],
           "changes": [
@@ -2060,7 +2060,7 @@
           ]
         },
         {
-          "at": [
+          "asksAt": [
             "all plans"
           ],
           "changes": [
@@ -2435,7 +2435,7 @@
       "rule": "cap-active-initiatives",
       "refused": [
         {
-          "at": [
+          "asksAt": [
             "all plans"
           ],
           "changes": [
@@ -2523,7 +2523,7 @@
       "rule": "cap-inactive-initiatives",
       "refused": [
         {
-          "at": [
+          "asksAt": [
             "all plans"
           ],
           "changes": [
@@ -2624,7 +2624,7 @@
       "rule": "cap-idle-sketches",
       "refused": [
         {
-          "at": [
+          "asksAt": [
             "example/initiatives/more-1.md"
           ],
           "changes": [

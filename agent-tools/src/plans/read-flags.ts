@@ -24,7 +24,9 @@ export const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder
        pnpm agent-tools:plans --ids <number>
 
 Prints which folder each repository's plans are read from. Then it checks the plan files against the
-rules of the planning ontology, and prints every error. With none, it prints what has happened,
+rules of the planning ontology, and prints every error. Under them, "To review" names each number of
+plans that is passed. That asks for a look at the plans as a whole, and refuses nothing. With no
+error, it prints what has happened,
 which refuses nothing: an appetite used up, an initiative that has ended, and one thing repaired for
 the third time, also while that repair is in hand; what is in progress;
 which work plans are ready, in the order in which to take them up; what each of the others waits
@@ -77,7 +79,7 @@ Options (none is required):
   --ids <number>                   Print as many new ids, and do nothing else.
   --help                           Print this.
 
-Exit codes: 0 with no error in a plan, 1 with one or with a plan that was not stamped, 2 when the
+Exit codes: 0 with no error in a plan, also with something to review, 1 with one or with a plan that was not stamped, 2 when the
 command could not do its work.
 
 Examples:
