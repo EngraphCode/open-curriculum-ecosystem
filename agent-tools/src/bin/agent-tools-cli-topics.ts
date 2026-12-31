@@ -192,12 +192,12 @@ export async function runMergeBotTopic(
   return { exitCode, stdout: stdoutBuffer.text(), stderr: stderrBuffer.text() };
 }
 
-export function runSpawnTopic(
+export async function runSpawnTopic(
   input: AgentToolsCliInput,
   args: readonly string[],
-): AgentToolsCliResult {
+): Promise<AgentToolsCliResult> {
   const stdout = new OutputBuffer();
   const stderr = new OutputBuffer();
-  const exitCode = runSpawnCli({ args, cwd: input.cwd, stdout, stderr });
+  const exitCode = await runSpawnCli({ args, cwd: input.cwd, stdout, stderr });
   return { exitCode, stdout: stdout.text(), stderr: stderr.text() };
 }

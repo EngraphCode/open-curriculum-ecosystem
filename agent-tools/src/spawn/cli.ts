@@ -11,6 +11,7 @@ import {
   type CreateSpawnWorktreeOptions,
   type SpawnedWorktree,
 } from './create.js';
+import { judgeSpawnBranch, type JudgeBranch } from './judge-branch.js';
 import { formatLaunchCommand } from './launch-command.js';
 
 /**
@@ -26,6 +27,8 @@ export interface SpawnCliInput {
   readonly stderr?: Pick<NodeJS.WriteStream, 'write'>;
   /** Coordination-home resolver seam (defaults to {@link defaultResolveHome}). */
   readonly resolveHome?: (cwd: string) => Result<string, Error>;
+  /** Whether the branch may be made (defaults to {@link judgeSpawnBranch}). */
+  readonly judgeBranch?: JudgeBranch;
   /** Worktree-creation seam (defaults to {@link createSpawnWorktree}). */
   readonly createWorktree?: (options: CreateSpawnWorktreeOptions) => Result<SpawnedWorktree, Error>;
   /** Worktree-build seam (defaults to {@link buildWorktree}). */
@@ -45,17 +48,36 @@ function defaultResolveHome(cwd: string): Result<string, Error> {
   }
 }
 
+/** Resolve the home, and ask whether the branch may be made there; what is to be said of a yes goes to stderr. */
+async function homeForBranch(
+  input: SpawnCliInput,
+  { type, slug }: ParsedSpawnArgs,
+  stderr: Pick<NodeJS.WriteStream, 'write'>,
+): Promise<Result<string, Error>> {
+  const home = (input.resolveHome ?? defaultResolveHome)(input.cwd);
+  if (isErr(home)) {
+    return home;
+  }
+  const judged = await (input.judgeBranch ?? judgeSpawnBranch)(`${type}/${slug}`, home.value);
+  if (isErr(judged)) {
+    return judged;
+  }
+  if (judged.value !== undefined) {
+    stderr.write(`${judged.value}\n`);
+  }
+  return home;
+}
+
 /** Resolve the home, create + prepare the worktree, and report it. Returns the exit code. */
-function executeSpawn(
+async function executeSpawn(
   input: SpawnCliInput,
   parsed: ParsedSpawnArgs,
   stdout: Pick<NodeJS.WriteStream, 'write'>,
   stderr: Pick<NodeJS.WriteStream, 'write'>,
-): number {
-  const resolveHome = input.resolveHome ?? defaultResolveHome;
+): Promise<number> {
   const create = input.createWorktree ?? createSpawnWorktree;
 
-  const home = resolveHome(input.cwd);
+  const home = await homeForBranch(input, parsed, stderr);
   if (isErr(home)) {
     stderr.write(`${home.error.message}\n`);
     return 2;
@@ -100,7 +122,7 @@ function prepareWorktree(input: SpawnCliInput, created: SpawnedWorktree): Result
 }
 
 /** Execute the spawn CLI. Returns the process exit code (0 success, 2 on error). */
-export function runSpawnCli(input: SpawnCliInput): number {
+export async function runSpawnCli(input: SpawnCliInput): Promise<number> {
   const stdout = input.stdout ?? process.stdout;
   const stderr = input.stderr ?? process.stderr;
 
