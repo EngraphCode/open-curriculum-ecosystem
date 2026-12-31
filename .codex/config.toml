@@ -143,6 +143,14 @@ config_file = "agents/mcp-expert.toml"
 description = "Onboarding documentation quality reviewer."
 config_file = "agents/onboarding-expert.toml"
 
+[agents."plan-challenger"]
+description = "A critic of plans with no stake in them, who asks of each plan why it should not be done, by the same questions every time, and answers that it should not be done, be done but changed, or be done. Start it to hear about a plan from somebody outside the work, before that work starts or while it runs. Its prompt names the plans to judge, the plans above them, the audiences, the goals, the own words of whoever wants the work, and the one file for the answer. Not for a plan's assumptions, proportion and blocking relationships in detail, which go to assumptions-expert."
+config_file = "agents/plan-challenger.toml"
+
+[agents."plan-completer"]
+description = "A critic of plans with no stake in them, who asks of each plan what else should be in it and what belongs elsewhere, by the same questions every time, and answers with what to add, move or take out, five things at most, or with nothing. Start it to hear about a plan from somebody outside the work, before that work starts or while it runs. Its prompt names the plans to judge, the plans above them, the audiences, the goals, the own words of whoever wants the work, and the one file for the answer. Not for a plan's assumptions, proportion and blocking relationships in detail, which go to assumptions-expert."
+config_file = "agents/plan-completer.toml"
+
 [agents."planner"]
 description = "Only when started with a brief. A planner (.agent/sub-agents/roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. It starts no agent but job-card runners and Cricket suites. Not for volume reading, records work, pushes or pull requests, which go to implementer, nor for exploratory building, a check before reliance or a review, which go to builder, adjudicator and reviewer."
 config_file = "agents/planner.toml"

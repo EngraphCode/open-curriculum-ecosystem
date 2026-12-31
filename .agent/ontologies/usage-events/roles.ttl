@@ -84,6 +84,8 @@ usage:reviewer a usage:Role ;
     "ground-truth-designer" ,
     "mcp-expert" ,
     "onboarding-expert" ,
+    "plan-challenger" ,
+    "plan-completer" ,
     "prose-expert" ,
     "react-component-expert" ,
     "release-readiness-expert" ,

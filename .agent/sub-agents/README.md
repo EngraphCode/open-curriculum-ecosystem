@@ -179,6 +179,12 @@ host's triggers and paths:
   settings (Codex's subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read
   2026-12-19): the main session is started workspace-write for `implementer`, `planner` and
   `builder` to write.
+- The critics of a plan, the same in every instance, for whoever has a plan and doubts it: `plan-challenger` (why
+  should this not be done?) and `plan-completer` (what else should be here, and what belongs elsewhere?).
+  Each comes from outside the work and asks the same questions every time. The prompt names what to
+  read, which is the plans to judge, the plans above them, the audiences, the goals and the own words of whoever wants
+  the work, and the one file for the answer. On Codex the critic hands the answer back, and whoever
+  started it puts it into that file word for word.
 - The job-card runner, the same in every instance: `runner` (the `runner-haiku-medium`,
   `runner-sonnet-low` and `runner-sonnet-medium` variants, on Claude alone), which any session or
   agent may start. Its whole prompt is the full path of the card, and the root of each other repository that it names. It carries out the card's steps,
@@ -203,7 +209,8 @@ this host's register of which role each instantiates:
 - **Planner**: `planner`.
 - **Implementer**: `implementer`, and `builder` as its builder variant.
 - **Reviewer**, one judgement on its caller's work, in review or before action: `reviewer`,
-  and `adjudicator` as its adjudicator variant; every
+  and `adjudicator` as its adjudicator variant; the critics of a plan, `plan-challenger` and
+  `plan-completer`; every
   general reviewer and domain specialist of the Roster (`accessibility-expert`,
   `architecture-expert` and its four variants, `assumptions-expert`, `clerk-expert`,
   `code-expert`, `config-expert`, `design-system-expert`, `docs-adr-expert`,

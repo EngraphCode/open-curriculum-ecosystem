@@ -56,11 +56,18 @@ const CLOSED_TASKS = [
   'runner',
 ];
 
+/**
+ * The critics of a plan. Each asks its own fixed questions, and writes one file: the answer that its
+ * prompt names.
+ */
+const PLAN_CRITICS = ['plan-challenger', 'plan-completer'];
+
 /** The definitions that judge no change, and so carry neither of the reviewers' own texts. */
 const NOT_REVIEWERS = [
   'adjudicator',
   'coordinator',
   'goal-alignment-reporter',
+  ...PLAN_CRITICS,
   ...EDITING_SUBAGENTS,
   ...CLOSED_TASKS,
 ];
@@ -143,10 +150,11 @@ export const COMPONENT_RULES: ComponentRules = {
     everyBrowserHolder: true,
   },
   // The coordinator goes without, since it may edit the foundational set. The runner
-  // says it in its own words, since it stops there, and does not go on and report.
+  // says it in its own words, since it stops there, and does not go on and report. A critic of
+  // a plan writes the one file that its prompt names, and changes nothing else.
   'behaviours/foundational-files': {
     carriedBy: 'only',
     definitions: EDITING_SUBAGENTS,
-    everyEditorBut: ['coordinator', 'runner'],
+    everyEditorBut: ['coordinator', 'runner', ...PLAN_CRITICS],
   },
 };
