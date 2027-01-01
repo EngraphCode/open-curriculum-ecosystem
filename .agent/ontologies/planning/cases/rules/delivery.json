@@ -7,6 +7,18 @@
         "to": "      - id: {pr2}\n        place: 2\n"
       }
     ],
+    "the shelf has one stage, with a pull request for the label alone, and none for the list and the sign": [
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "          - id: {pr1w2}\n            plan: {list}\n  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n        work_plans:\n          - id: {pr2w}\n            plan: {sign}\n",
+        "to": ""
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "  - id: {k5}\n    when: before pull request\n    before:\n      id: {k5b}\n      pull_request: {pr2}\n",
+        "to": ""
+      }
+    ],
     "the list has a pull request of its own, between the two": [
       {
         "in": "example/delivery-plans/shelf.md",
@@ -211,9 +223,30 @@
               "do": "the midpoint of the shelf is after the label"
             }
           ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "do": "the shelf has one stage, with a pull request for the label alone, and none for the list and the sign"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {k3}\n    when: midpoint\n",
+              "to": ""
+            }
+          ]
         }
       ],
       "twins": [
+        [
+          {
+            "do": "the shelf has one stage, with a pull request for the label alone, and none for the list and the sign"
+          },
+          {
+            "do": "the midpoint of the shelf is after the label"
+          }
+        ],
         [
           {
             "in": "example/delivery-plans/shelf.md",

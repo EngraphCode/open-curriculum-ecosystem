@@ -15,5 +15,5 @@ WHERE {
     plan:state ?now .
   FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:StartedState }
   BIND(sh:Violation AS ?severity)
-  BIND("This delivery plan has started, and its strategic plan has not. Make the strategic plan `active` once the human engineer has agreed to it, or take this one back to the `state` that it has on the main branch." AS ?message)
+  BIND("This delivery plan has started, and its strategic plan has not. Make the strategic plan `active` once the human engineer has agreed to it, or take this one back to the `state` that it has on the main branch, or to `named` if it is new." AS ?message)
 }
