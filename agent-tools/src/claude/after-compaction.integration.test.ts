@@ -24,7 +24,7 @@ function contextFor(
 ): string {
   const plan = planClaudeSessionIdentityHook(
     { stdinText: JSON.stringify({ session_id: 'a-session', ...payload }), environment },
-    { readText: (path) => FILES.get(path), list: () => [] },
+    { readText: (path) => FILES.get(path) },
   );
   return plan.hookOutput.hookSpecificOutput?.additionalContext ?? '';
 }

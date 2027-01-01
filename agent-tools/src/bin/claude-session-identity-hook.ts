@@ -9,8 +9,7 @@
  * it, and prints a `hookSpecificOutput` JSON object with `additionalContext`
  * carrying the identity row. After a compaction it adds the text of
  * `../claude/after-compaction.ts`, for which it reads agent files, and it tells the
- * Lead's session the goal in hand, its plan and the last judgement of the work
- * (`../claude/goal-words.ts`). The hook
+ * Lead's session where the current goal stands (`../claude/goal-words.ts`). The hook
  * is a soft surface: any failure path emits an empty `{}` object so the
  * harness never disrupts the session.
  *
@@ -19,7 +18,7 @@
 
 import { appendFileSync, readFileSync } from 'node:fs';
 
-import { nodeCheckPorts } from '../claude/alignment-check/node-io.js';
+import { nodeFilePorts } from '../claude/node-files.js';
 import {
   claudeSessionIdentityHookEnvironmentFromProcessEnv,
   planClaudeSessionIdentityHook,
@@ -31,7 +30,7 @@ function emit(): void {
   const stdinText = readStdin();
   const plan = planClaudeSessionIdentityHook(
     { stdinText, environment: claudeSessionIdentityHookEnvironmentFromProcessEnv(process.env) },
-    nodeCheckPorts,
+    nodeFilePorts,
   );
 
   if (plan.envFileWrite !== undefined) {

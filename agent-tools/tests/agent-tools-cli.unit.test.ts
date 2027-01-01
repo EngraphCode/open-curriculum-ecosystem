@@ -7,7 +7,6 @@ import {
   agentToolsCliEnvironmentFromProcessEnv,
   runAgentToolsCli,
 } from '../src/bin/agent-tools-cli';
-import { ALIGNMENT_CHECK_HELP_TEXT } from '../src/bin/alignment-check-topic';
 import { SKILL_USE_HELP_TEXT } from '../src/skill-use/cli-help';
 import { WORKTREE_ENV_HELP_TEXT } from '../src/worktree-env/cli';
 
@@ -102,16 +101,6 @@ describe('agent-tools unified CLI', () => {
     expect(result).toEqual({ exitCode: 0, stdout: `${WORKTREE_ENV_HELP_TEXT}\n`, stderr: '' });
   });
 
-  it('dispatches alignment-check through the single entrypoint to its own help', async () => {
-    const result = await runAgentToolsCli({
-      argv: ['alignment-check', '--help'],
-      env: {},
-      cwd: '/repo',
-    });
-
-    expect(result).toEqual({ exitCode: 0, stdout: `${ALIGNMENT_CHECK_HELP_TEXT}\n`, stderr: '' });
-  });
-
   it('uses one error shape for unknown topics', async () => {
     const result = await runAgentToolsCli({
       argv: ['unknown-topic'],
@@ -127,7 +116,6 @@ describe('agent-tools unified CLI', () => {
         '',
         'Topics:',
         '  agent-identity',
-        '  alignment-check',
         '  arc-metrics',
         '  collaboration-state',
         '  branch-touched-files',
@@ -167,7 +155,6 @@ describe('agent-tools unified CLI', () => {
           '',
           'Topics:',
           '  agent-identity',
-          '  alignment-check',
           '  arc-metrics',
           '  collaboration-state',
           '  branch-touched-files',

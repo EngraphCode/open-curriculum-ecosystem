@@ -7,7 +7,7 @@ import {
 import { deriveIdentity } from '../../src/core/agent-identity';
 
 /** No agent file is there to read: none of these tests is about a role's page. */
-const noFiles = { readText: () => undefined, list: () => [] };
+const noFiles = { readText: () => undefined };
 
 describe('planClaudeSessionIdentityHook', () => {
   it('returns an empty hook output and no env write when stdin is not JSON', () => {
