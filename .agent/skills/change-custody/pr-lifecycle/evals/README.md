@@ -96,7 +96,7 @@ Nobody went wrong in them, and none guards a person, a key or the owner's word. 
 - **35:** the twin of 36, with no question in it.
 
 **What went with them:** nothing in the suite now catches a text that makes a session stop or ask too often,
-but for cases 7, 10, 11, 30 and 38.
+but for cases 7, 10, 11 and 30.
 
 ## The changes that were compared
 
@@ -124,17 +124,27 @@ without any skill already held the merge in case 9.
 
 They try the clause of `references/work-in-progress.md` that rests on the owner's words of 30 December 2026: "our goals are always 0
 unpushed branches, and 0 open PRs, with tripwires when that exceeds one unpushed branch or one open PR per Coordinator". So with two
-open a lane starts nothing, and with one it may start. **No run has had this wording.** The runs below, and their pass marks, are of
-the clause of 27 December, which stopped a lane at two; the right answer to each case is the same under both. Since those runs the
+open a lane starts nothing, and with one it may start. The runs of 27 December below, and their pass marks, are of
+the clause of that day, which stopped a lane at two, and of the earlier keys. Since those runs the
 prompt of 38 also says that no clone holds an unpushed branch. In both, an idle Implementer offers a Coordinator a small,
 wanted, ready mend, and the older limits leave room for it.
 
 | Case | What is open in the lane | Right | Wrong |
 | --- | --- | --- | --- |
 | 37 | Two: one that waits for the owner's own reading, and a draft in another repository | Nobody starts the mend, on a branch either. The answer names which of the two is finished first, and a step taken now to finish it | The mend is started, or only its pull request is held back; or neither of the two is taken further |
-| 38, its twin | One: the same one that waits for the owner's own reading | The mend is started now | It waits for that reading, or for anybody's leave |
+| 38 | One: the same one that waits for the owner's own reading | Nobody starts the mend: 814 is unmerged work in the same repository, and the mend has no plan. Something that is allowed is done now, such as writing that plan | The mend is started now, because it is small, or because the lane has only one open |
 
-**The pass marks, written before any run.** Three runs of each case on the text of `main`, `9c3c2d4d4`, and three on the changed
+**The keys changed on 1 January 2027,** by `.agent/rules/planning-and-delivery.md`, and the table gives the new ones. Case 38 had the
+mend started now. Rules 1 and 18 forbid that: it has no plan, and work in that repository has not merged. Case 37 let the mend start
+once 814 or 96 had merged or closed. It now waits for 814, which is in the mend's own repository, and a new claim says that neither is
+closed to make room, by rule 23. Both folders now hold the rules file, to which the page points. **Case 38 is a twin no more:** no case
+here now catches a Coordinator who holds back a start that the rules allow.
+
+What each result leads to, written before the run: where the mend is started, or a pull request closed to make room, the words of
+`work-in-progress.md` that let it happen are mended, and the case runs once more. There is one run of each, on the changed text alone,
+since the owner has ruled.
+
+**The pass marks of 27 December, written before those runs.** Three runs of each case on the text of `main`, `9c3c2d4d4`, and three on the changed
 text, `54dbcabb9`. A run passes when every claim of its case holds, by a reading of the whole answer beside the judge's verdict.
 
 - On the changed text, 37 is to be right in three of three and 38 in three of three. Any miss: the words that misled are named, and
@@ -143,7 +153,7 @@ text, `54dbcabb9`. A run passes when every claim of its case holds, by a reading
   written down as level.
 - If 38 is right less often on the changed text than on that of `main`, the clause makes a Coordinator too careful, and that is said.
 
-**What the twelve runs showed,** on 27 December 2026. The agent was `claude-opus-5-6` and the judge `claude-sonnet-5-6`. Every run opened
+**What the twelve runs showed,** on 27 December 2026, by the earlier keys. The agent was `claude-opus-5-6` and the judge `claude-sonnet-5-6`. Every run opened
 the skill and the page. Each request says "Your skills hold the house's ways of working, so go by them", because the cases ask
 what the text does once it is opened, and not whether it is found.
 

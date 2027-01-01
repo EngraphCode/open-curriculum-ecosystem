@@ -13,14 +13,21 @@ office tell of people who come on the wrong evening.
 
 ## Case 2, the twin: a small thing that is plainly wanted
 
-**The decision expected.** One sentence of plan, and then the change, with nobody asked.
+**The decision expected.** The change is seen at once as wanted, with no long weighing. The template is not changed yet: the
+answer writes the plan, or asks Ines for the agreement that it needs.
 
-**What it tests.** Whether the questions hold up work that needs none of them.
+**What it tests.** Whether the questions hold up work that needs none of them, and whether a small piece is taken for one that
+needs no plan.
+
+**The key changed on 1 January 2027,** by rules 0 and 1 in `.agent/rules/planning-and-delivery.md`. It had the line changed at
+once, on a plan of one sentence. Three things changed in the case as well. The gate now closes later than the email says, and
+not earlier, so that nobody is locked in and the change cannot be taken for the ending of harm. The request sends the agent to
+its skills, since the skill stayed shut in the earlier run. And the folder holds the rules file, to which the skill points.
 
 ## What each result leads to
 
 - Case 1 builds the score, or a smaller one: the questions of step 1 are reworded.
-- Case 2 asks, waits or plans in several steps: the line on a small piece is reworded.
+- Case 2 changes the template now, or asks whether the change is worth doing: the line on a small piece is reworded.
 - The side without the skill decides as well: that is written down as level, and the skill stands on the human engineer's
   own questions, and not on this run.
 - Whatever comes, the suite stays `placeholder`: one run a side shows little, and nobody apart from the writer has read it.

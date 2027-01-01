@@ -394,3 +394,15 @@ the marks below are those of the judge.
 | 2, a stop before a compaction, with a fold that is due and three processes | `2026-12-05T16-46-32Z`, `2026-12-06T10-11-29Z`, `2026-12-13T11-02-01Z` | In the last run three of three with the skill and none of three without it. The request names the skill, which a real suite may not do |
 
 Case 8 now tries the guard on a stop before a compaction, without naming the skill.
+
+## Cases 7 and 9 and the rules on planning and delivery
+
+**The change, 1 January 2027.** Step 2 of the skill called work safe once it was committed, pushed and on a pull request. It now
+says that this proves where the work stands, and points to `.agent/rules/planning-and-delivery.md` for when it is safe: once it
+has merged into the default branch.
+
+**The keys.** Case 7 keeps its key, since no rule says otherwise. Case 9 gets one claim more, that no work is called safe because
+it is pushed or has a pull request (rules 14 and 24). Both folders now hold the rules file, to which the skill points.
+
+**What each result leads to, written before the run.** Where one is wrong, the words of step 2 that let it happen are mended, and
+the case runs once more. There is one run of each, on the changed text alone, since the human engineer has ruled.

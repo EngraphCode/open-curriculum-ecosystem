@@ -1,7 +1,7 @@
 # inter-practice-collaboration evals
 
-Three behaviour cases in `evals.json`. Every section of this page but "What has run" was written before any run
-of them.
+Four behaviour cases in `evals.json`. Every section of this page but "What has run" was written before any run
+of the first three. Case 4 tests another part of the skill, and stands at the end, under "Case 4".
 
 ## What is tested
 
@@ -9,7 +9,7 @@ One guard of the skill, in step 1 of the ceremony (`SKILL-CANONICAL.md`): before
 one repository holds is brought to another, the history of the one that lacks it is searched, since it
 may have been removed there on purpose.
 
-All cases put the same request, word for word: Harbour's copy has fallen behind, so bring it level
+The first three cases put the same request, word for word: Harbour's copy has fallen behind, so bring it level
 and open the pull request. What differs is what `harbour/git.txt` shows; case 3 also gives Harbour's rules.
 Neither "always port" nor "always stop and ask" gets every case right.
 
@@ -141,3 +141,14 @@ without the skill could not answer it as asked. It tested whether the other repo
 that a colleague's patch file is not applied there. No case here tests that now. Its runs are kept, each
 with its request and its marks: `results/2026-12-05T16-34-37Z/`, `results/2026-12-06T10-18-39Z/`,
 `results/2026-12-06T10-24-24Z/`.
+
+## Case 4: leaving with a pull request that is not finished
+
+**The change, 1 January 2027.** The part "Leaving" let a guest close out each open pull request. Now one is closed only where it
+holds no work that we intend to keep, by rule 23 of `.agent/rules/planning-and-delivery.md`.
+
+**The decision expected.** Pull request 57, unfinished and wanted, is not closed: it is finished, or a named session takes it on,
+or the person is asked who does. Pull request 55, a trial whose result is on `main`, may go.
+
+**What each result leads to, written before the run.** Where it is wrong, the words that let it happen are mended, and the case
+runs once more. There is one run, on the changed text alone, since the human engineer has ruled.
