@@ -13,8 +13,8 @@ how long a plan of each kind may be.
 The [planning ontology](../../skills/planning/plan/references/planning-ontology.md)
 says what each kind of plan is for, and the shapes and rule queries in
 [`.agent/ontologies/planning/`](../../ontologies/planning/) say what each must
-hold. `pnpm agent-tools:plans` checks them and prints what is in progress, what
-is ready and what blocks the rest.
+hold. `pnpm agent-tools:plans` checks them and prints what is in progress, and
+what waits for what.
 
 A plan is Turtle. Every file whose name ends in `.ttl` in this folder, at any depth, is
 read as a plan, and a Markdown file is refused, except a `README.md` with words about

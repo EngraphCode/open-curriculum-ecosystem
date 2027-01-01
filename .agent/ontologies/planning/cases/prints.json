@@ -182,6 +182,32 @@
       }
     },
     {
+      "says": "two jobs wait under a delivery plan that is written out and not live",
+      "changes": [
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "state: live\n",
+          "to": "state: written\n"
+        },
+        {
+          "in": "example/work-plans/label.md",
+          "from": "state: done\n",
+          "to": "state: open\n"
+        }
+      ],
+      "sections": {
+        "inProgress": ["In progress (0)", "none"],
+        "blocked": [
+          "Waits for another, or conflicts with it (2)",
+          "- List the tools (example/work-plans/list.md)",
+          "  - waits for Label the shelf (example/work-plans/label.md)",
+          "- Put up the sign (example/work-plans/sign.md)",
+          "  - waits for Label the shelf (example/work-plans/label.md)",
+          "  - waits for List the tools (example/work-plans/list.md)"
+        ]
+      }
+    },
+    {
       "says": "a job waits where its delivery plan waits, and the plan that is waited for is named once",
       "changes": [
         {
@@ -764,6 +790,34 @@
           "  - settled, since 01a2b0de-6d9b-7edc-841a-d65c3f4129fa took its place"
         ]
       }
+    },
+    {
+      "says": "an open repair of an accepted criterion, in no delivery plan, stands under the strategic plan that has the criterion",
+      "changes": [
+        {
+          "write": "example/job-cards/ladder-line.md",
+          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
+        }
+      ],
+      "sections": {
+        "map": [
+          "What serves what (13)",
+          "- The vision of the tool library (example/planning-vision.md)",
+          "  - Neighbours borrow before they buy (example/initiatives/borrowing.md): active",
+          "    - The first loans (example/strategic-plans/first-loans.md): active",
+          "      - The loans book (example/delivery-plans/book.md): named",
+          "      - The shelf and its list (example/delivery-plans/shelf.md): live",
+          "        - Label the shelf (example/work-plans/label.md): done",
+          "        - List the tools (example/work-plans/list.md): open",
+          "          - Find which tools have two names (example/job-cards/which-names.md)",
+          "        - Put up the sign (example/work-plans/sign.md): open",
+          "    - The ladder for everybody (example/strategic-plans/yard.md): done",
+          "      - Put back the line on the ladder (example/job-cards/ladder-line.md): open",
+          "      - The ladder on its rail (example/delivery-plans/ladder.md): done",
+          "        - Write how to take the ladder (example/work-plans/rail.md): done"
+        ]
+      },
+      "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
     },
     {
       "says": "a plan has yielded, and this repository is read alone",

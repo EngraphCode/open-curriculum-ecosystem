@@ -80,7 +80,7 @@ The Coordinator and the reviewer read the list, and look for new work in it, and
 Upkeep is real work, however often it comes back. **Every item takes a live place, a small one too,** until it ends. The number at which to look is four, [for a time](planning-ontology.md#a-strategic-plan-and-its-limits), and it was three before.
 
 - **An item the size of a delivery plan** takes its place by being `live`.
-- **A work plan or a job card that is upkeep by itself** takes a place that the command does not count, so the Coordinator counts it. It has two fixes and reruns of its own. Maintenance that a live plan needs is no item by itself: it is one of that plan's twelve.
+- **A work plan or a job card that is upkeep by itself** takes a place that the command does not count, so the Coordinator counts it. With `--map` the command names it, with its state, under `What serves what`. It has two fixes and reruns of its own. Maintenance that a live plan needs is no item by itself: it is one of that plan's twelve.
 - **Whether the upkeep may start beside live work** is in `.agent/rules/planning-and-delivery.md`. Where other work is paused for it, that is the lowest-priority live work, at the end of the work plan or job card in hand. For upkeep the size of a delivery plan, the paused plan becomes `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. For a smaller item the paused plan stays `live`, since the command refuses `yielded` there, and starts no job until the item has ended. It may say so in `p:hasPause`, where a record paused it.
 - But for the batch of maintenance, upkeep counts against no initiative's limits and no strategic plan's appetite.
 

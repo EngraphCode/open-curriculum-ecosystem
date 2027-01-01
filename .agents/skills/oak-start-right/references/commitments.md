@@ -65,7 +65,8 @@ Only active harm comes before a plan, as that file says.
 
 This order is for work that nobody gave you. Take work in the order of the planning ontology,
 ["The order of priority"](../../../../.agent/skills/planning/plan/references/upkeep.md#the-order-of-priority).
-`pnpm agent-tools:plans` prints what is in progress, and what waits for what.
+`pnpm agent-tools:plans --map` prints what is in progress, what waits for what and, under
+`What serves what`, each job with its state.
 
 Before new work starts, read the work-in-progress count:
 [the work-in-progress limit](../../../../.agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md), the bullet **The work-in-progress limit**.
