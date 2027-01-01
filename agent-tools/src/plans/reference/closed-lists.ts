@@ -36,9 +36,7 @@ export interface ListedValue {
 
 /** What the template says of one value. */
 export interface ValueEntry {
-  /** The address of the value. */
-  readonly term: string;
-  /** What the messages of the check call it. */
+  /** What an author types. */
   readonly word: string;
   readonly definition: string;
 }
@@ -60,7 +58,7 @@ export function valueEntries(
 ): readonly ValueEntry[] {
   return typeSafeEntries(words).flatMap(([word, said]) =>
     listed.flatMap(({ value, definition }) =>
-      value === said && definition !== undefined ? [{ term: value, word, definition }] : [],
+      value === said && definition !== undefined ? [{ word, definition }] : [],
     ),
   );
 }

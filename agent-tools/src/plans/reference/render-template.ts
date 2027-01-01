@@ -1,163 +1,135 @@
 /**
- * The text of a tier's template: a plan of the made-up project, with the words of the ontology over
- * each thing that it states.
+ * The text of a tier's template, from its entries.
  *
- * The plan is typed by hand in the template itself, and is checked like any other. The comments are
- * made: what an author is told of a field is the ontology's, so words that do not make it clear are
- * mended there, and never here. Every field of the tier is told once, where the plan first has it, or
- * at the end where the plan has no use for it.
+ * Every value is left empty, since the loader refuses an empty value and names its line, where a
+ * sample would pass and stay. What an author is told of a field or a section is the ontology's: words
+ * that do not make it clear are mended there, and never here. The words of the opening are here, since
+ * they are the same for every tier, but for the first paragraph of a vision, and for an open question
+ * on a level whose pages are agreed before there is a plan that could hold it.
  *
  * @packageDocumentation
  */
 
-import { PLAN } from '../vocabulary.js';
-import type { FieldEntry, TemplateEntry, TemplateWords, TierEntries } from './template-entries.js';
-import { headOf, summaryWords } from './template-head.js';
-import { blocksOf, thingsIn, valueOf, withoutComments, type Block } from './turtle-blocks.js';
+import type { FieldEntry, PartEntry, TemplateEntry, TierEntries } from './template-entries.js';
+import type { SizeLimits } from './tier-facts.js';
 
-const ENTRY = 'p:Entry';
-const SUMMARY = `${PLAN}summary`;
-/** In Turtle those who gain stand as data, by a property of its own, and not as a text. */
-const WHO_GAINS = `${PLAN}whoGains`;
-const SAID_IN_ITS_PLACE: ReadonlyMap<string, string> = new Map([[`${PLAN}hasGain`, WHO_GAINS]]);
+const HEAD = [
+  'Fill in every value left empty, or take out the field, the entry or the heading where its words let you.',
+  'Then take out these comments and those of the page.',
+  'Put a value that holds a colon and a space in quotes.',
+  'Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.',
+  'Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.',
+];
+/** What the first paragraph of a vision holds, by what an author writes as its `type`. */
+const VISION = 'Vision';
+const SUMMARY_OF_VISION =
+  'what the repository holds, and whom it is for. The vision itself stands under `## The vision`.';
+const SUMMARY_OF_OTHERS =
+  'the change, then how it will be done. Why it matters stands under `## Why`.';
 
-type Entry = TemplateEntry & Partial<Pick<FieldEntry, 'values' | 'part'>>;
+/** The levels above those whose pages hold open questions, by what an author writes as `type`. */
+const ABOVE_THE_QUESTIONS: ReadonlySet<string> = new Set([VISION, 'Initiative']);
+const OPEN_QUESTION =
+  'Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it.';
+const NO_PLAN_YET =
+  ' Until there is such a plan, write the question in the description of the pull request that brings this page, and put it to the owner when they are asked to agree to the page.';
 
-/** What may be said of a thing of the plan: the fields of the tier, or those of one of its parts. */
-interface Scope {
-  /** The terms that lead to it from the plan, each with a space after it. */
-  readonly path: string;
-  readonly entries: readonly Entry[];
-}
+/** The title and the summary. The heading is left empty, so a template that nobody filled in is refused. */
+const opening = (type: string, answers: string | undefined): readonly string[] => [
+  '',
+  '#',
+  '',
+  '<!--',
+  'The title, the same as `title` above, letter for letter.',
+  `Under it, one paragraph with no labels, about 80 words: ${type === VISION ? SUMMARY_OF_VISION : SUMMARY_OF_OTHERS} Write it for somebody who has nothing else open. No section below repeats it.`,
+  `${OPEN_QUESTION}${ABOVE_THE_QUESTIONS.has(type) ? NO_PLAN_YET : ''}`,
+  ...(answers === undefined ? [] : [answers]),
+  '-->',
+];
 
-/** A template that is being made. */
-interface Making {
-  readonly tier: TierEntries;
-  readonly definitions: TemplateWords['definitions'];
-  /** What each thing of the file is, as far as the file has led to it. */
-  readonly scopes: Map<string, Scope>;
-  /** Each field that has its words already, by its path. */
-  readonly told: Set<string>;
-}
+const COUNT = new Intl.NumberFormat('en-GB');
 
-const shortOf = (term: string): string => term.replace(PLAN, 'p:');
-const termOf = (typed: string): string => typed.replace(/^p:/u, PLAN);
+const limitsLine = ({ lines, characters, frontMatter }: SizeLimits): string =>
+  `The front matter has at most ${COUNT.format(frontMatter)} characters, and the page below it at most ${COUNT.format(lines)} lines and ${COUNT.format(characters)} characters.`;
+
+const fileLine = (file: string): string =>
+  `The file lies at \`${file}\` in the folder of its repository's plans. To check it, run \`pnpm agent-tools:plans\` with \`--root <repository>=<that folder>\` for its repository, and for each that its plans are read with.`;
+
+const INDENT = '  ';
+const ITEM = '- ';
 
 /** A comment ends with its line, so words of more than one line are put on one. */
 const comment = (words: string): string => `# ${words.replaceAll(/\s+/gu, ' ')}`;
 
-/** A term, with what the messages of the check call it where that is another word. */
-const nameOf = (path: string, { term, word }: Entry): string => {
-  const name = path + shortOf(term);
-  return term === PLAN + word ? name : `${name} (\`${word}\`)`;
-};
-
-/** What is said of a field: a line for each, and a line for each value that it allows. */
-const wordsOf = (path: string, entry: Entry): readonly string[] => [
-  `${nameOf(path, entry)}: ${entry.definition}`,
-  ...(entry.message === undefined ? [] : [entry.message]),
-  ...(entry.values ?? []).map(({ term, definition }) => `\`${shortOf(term)}\`: ${definition}`),
-];
-
-/** By what a field is known that has its words. */
-const keyOf = ({ path }: Scope, { term }: Entry): string => `${path}> ${term}`;
-
-const insideOf = ({ path }: Scope, { term, part }: Entry): Scope => ({
-  path: `${path}${shortOf(term)} `,
-  entries: part?.fields ?? [],
-});
-
-/** The words of a field at its first use in a scope. A term that is no field there has its definition, once in the file. */
-function tell(term: string, scope: Scope, { definitions, told }: Making): readonly string[] {
-  const entry = scope.entries.find((one) => one.term === term);
-  const key = entry === undefined ? term : keyOf(scope, entry);
-  if (told.has(key)) {
-    return [];
-  }
-  told.add(key);
-  if (entry !== undefined) {
-    return wordsOf('', entry);
-  }
-  const definition = definitions.get(term);
-  return definition === undefined ? [] : [`${shortOf(term)}: ${definition}`];
-}
-
-/** What an entry of prose is the first to fill, in the thing that holds it. */
-function wordsOfProse(block: Block, making: Making): readonly string[] {
-  const scope = making.scopes.get(valueOf(block, 'p:entryOf') ?? '') ?? NOWHERE;
-  const term = termOf(valueOf(block, 'p:ofField') ?? '');
-  const isToldSummary = making.told.has(SUMMARY);
-  const words = tell(term, scope, making);
-  return term === SUMMARY && !isToldSummary ? summaryWords(making.tier) : words;
-}
-
-/** A thing that no field of the tier leads to, such as somebody who gains. */
-const NOWHERE: Scope = { path: '', entries: [] };
-
-/** The lines of one thing, with the words over each statement that is the first of its kind. */
-function blockLines(block: Block, making: Making): readonly string[] {
-  const { subject, statements } = block;
-  const type = valueOf(block, 'a');
-  const isProse = type === ENTRY;
-  const scope = making.scopes.get(subject) ?? NOWHERE;
-  const lines = statements.flatMap((statement) => {
-    const { predicate } = statement;
-    const stated = termOf(predicate === 'a' ? (type ?? '') : predicate);
-    const term = SAID_IN_ITS_PLACE.get(stated) ?? stated;
-    const entry = scope.entries.find((one) => one.term === term);
-    if (entry?.part !== undefined) {
-      for (const thing of thingsIn(statement)) {
-        making.scopes.set(thing, insideOf(scope, entry));
-      }
-    }
-    return [...tell(term, scope, making).map((words) => `  ${comment(words)}`), ...statement.lines];
-  });
-  const over = isProse ? wordsOfProse(block, making).map(comment) : [];
-  return ['', ...over, subject, ...lines];
-}
-
-/** What is said of a field that the plan does not use, with an example where that is one value as Turtle has it. */
-const unusedWords = (path: string, entry: Entry): readonly string[] => [
-  ...wordsOf(path, entry),
-  ...(entry.example === undefined || entry.example.startsWith('- ')
-    ? []
-    : [`Such as \`${entry.example}\`.`]),
-];
-
-/** The words of each field that the plan does not use, those of a part under those of what holds it. */
-const unusedIn = (scope: Scope, told: ReadonlySet<string>): readonly string[] =>
-  scope.entries.flatMap((entry) => [
-    ...(told.has(keyOf(scope, entry)) ? [] : unusedWords(scope.path, entry)),
-    ...unusedIn(insideOf(scope, entry), told),
-  ]);
-
-/** Write the template of a tier from its plan, whatever comments the text has. */
-export function renderTemplate(
-  tier: TierEntries,
-  definitions: TemplateWords['definitions'],
-  text: string,
-): string {
-  const [prefixes, ...blocks] = blocksOf(withoutComments(text));
-  const top: Scope = { path: '', entries: [...tier.fields, ...tier.headings] };
-  const plan = blocks.find((block) => valueOf(block, 'a') === `p:${tier.type}`);
-  const making: Making = {
-    tier,
-    definitions,
-    scopes: new Map([[plan?.subject ?? '', top]]),
-    told: new Set(),
-  };
-  const lines = blocks.flatMap((block) => blockLines(block, making));
-  const unused = unusedIn(top, making.told);
+/** What is said of a field or a heading, a line for each, and a line for each value that a field allows. */
+function wordsOf(
+  { definition, message, example }: TemplateEntry,
+  values: FieldEntry['values'] = [],
+): readonly string[] {
   return [
-    ...headOf(tier).map(comment),
-    '',
-    ...(prefixes === undefined
-      ? []
-      : [prefixes.subject, ...prefixes.statements.flatMap((one) => one.lines)]),
-    ...lines,
-    ...(unused.length === 0
-      ? []
-      : ['', comment('What this example has no use for:'), ...unused.map(comment)]),
-    '',
-  ].join('\n');
+    definition,
+    ...(message === undefined ? [] : [message]),
+    ...values.map((value) => `\`${value.word}\`: ${value.definition}`),
+    ...(example === undefined ? [] : [`Such as \`${example}\`.`]),
+  ];
+}
+
+const indented = (lines: readonly string[]): readonly string[] =>
+  lines.map((line) => `${INDENT}${line}`);
+
+/** Make lines the one entry of a list, whose mark stands before the first that is no comment. */
+function asItem(lines: readonly string[]): readonly string[] {
+  const first = lines.findIndex((line) => !line.startsWith('#'));
+  return lines.map((line, index) => {
+    if (index < first) {
+      return line;
+    }
+    return `${index === first ? ITEM : INDENT}${line}`;
+  });
+}
+
+const ID_LINE = 'id: new';
+
+const partLines = ({ fields }: PartEntry): readonly string[] => [
+  ID_LINE,
+  ...fields.flatMap(fieldLines),
+];
+
+/** What stands under the key of a field: its part, the mark of an empty entry, or nothing. */
+function valueLines({ many, part }: FieldEntry): readonly string[] {
+  if (part === undefined) {
+    return many ? [ITEM.trimEnd()] : [];
+  }
+  return many ? asItem(partLines(part)) : partLines(part);
+}
+
+function fieldLines(field: FieldEntry): readonly string[] {
+  const words = wordsOf(field, field.values).map(comment);
+  return [...words, `${field.word}:`, ...indented(valueLines(field))];
+}
+
+function headingLines(heading: TemplateEntry): readonly string[] {
+  return ['', `## ${heading.word}`, '', '<!--', ...wordsOf(heading), '-->'];
+}
+
+/** Write the template of a tier: its front matter, with the words of each field above it, its opening, and its headings. */
+export function renderTemplate(tier: TierEntries): string {
+  const { type, note, limits, file, answers, fields, headings } = tier;
+  const head = [
+    ...HEAD,
+    ...(limits === undefined ? [] : [limitsLine(limits)]),
+    ...(file === undefined ? [] : [fileLine(file)]),
+    ...(note === undefined ? [] : [note]),
+  ];
+  const lines = [
+    '---',
+    ...head.map(comment),
+    ID_LINE,
+    `type: ${type}`,
+    ...fields.flatMap(fieldLines),
+    '---',
+    ...opening(type, answers),
+    ...headings.flatMap(headingLines),
+  ];
+  return `${lines.join('\n')}\n`;
 }

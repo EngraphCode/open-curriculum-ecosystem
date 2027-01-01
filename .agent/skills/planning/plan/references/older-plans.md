@@ -66,8 +66,8 @@ Each uses its own terms, and a node that meets one of the framework's says so. N
 | Strategic plan | Long-lived, and serves a published strategic choice | Can be finished, and serves an initiative        |
 | Delivery plan  | One step of a lane                                  | Steers a set of work plans                       |
 | Types it lacks | An initiative, a theme, a work plan and a job card  | A runbook                                        |
-| Order          | `depends_on`                                        | `p:waitsFor`, on a delivery plan and a work plan |
-| Agreement      | The stamp                                           | `p:hasAgreement`                                 |
+| Order          | `depends_on`                                        | `waits_for`, on a delivery plan and a work plan |
+| Agreement      | The stamp                                           | `agreed`                                         |
 | Ending         | Moved to `archive/`                                 | Stays where it is                                |
 
 `PDR-121-planning-vocabulary.md` defines the older words: plan (strategic or executable), thread, arc, programme, phase, workstream, cycle and the lifecycle states. For a plan under `tiers/`, it puts the framework's tiers and states in place of strategic, executable, phase, workstream and the lifecycle states.

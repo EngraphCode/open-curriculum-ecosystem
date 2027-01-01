@@ -49,12 +49,15 @@ const QUESTIONS = {
     OPTIONAL { ?term skos:example ?example }
     BIND(EXISTS { ?term rdfs:subPropertyOf plan:section } AS ?isSection)
   }`,
-  /** What every term and every class of the ontology is. */
-  definitions: `SELECT ?term ?definition { ?term skos:definition ?definition . FILTER(isIRI(?term)) }`,
   /** Each rule that is a shape, with its message. */
   rules: `SELECT DISTINCT ?rule ?message {
     ?rule ?says ?what . FILTER(STRSTARTS(STR(?rule), "${RULE_BASE}"))
     OPTIONAL { ?rule sh:message ?message }
+  }`,
+  /** The terms that a rule holds to one value, at any depth. What `sh:not` holds is left out. */
+  single: `SELECT DISTINCT ?rule ?term {
+    ?inner sh:path ?term ; sh:maxCount 1 .
+    ?rule (sh:property|sh:node|sh:or|sh:xone|sh:and|rdf:rest|rdf:first)* ?inner
   }`,
   values: VALUES_QUESTION,
   /** The closed shape of what stands inside a field, by the class of the parts that the field holds. */
@@ -87,6 +90,8 @@ interface TermFacts {
 /** What the ontology says of a rule. */
 export interface RuleFacts {
   readonly message: string | undefined;
+  /** The addresses of the terms that it holds to one value. */
+  readonly single: ReadonlySet<string>;
   /** Every value of a closed list that it allows, whichever term takes it. */
   readonly values: readonly ListedValue[];
 }
@@ -100,8 +105,6 @@ export interface OntologyFacts {
   readonly members: ReadonlyMap<string, readonly string[]>;
   readonly terms: ReadonlyMap<string, TermFacts>;
   readonly rules: ReadonlyMap<string, RuleFacts>;
-  /** What each term and each class is, whether a tier has it or not. */
-  readonly definitions: ReadonlyMap<string, string>;
   /** The closed shape of what stands inside a field, by the field. */
   readonly parts: ReadonlyMap<string, string>;
 }
@@ -167,6 +170,7 @@ function readAnswers(
   rowsOf: (question: Question) => readonly Row[],
   made: ReadonlySet<string>,
 ): Omit<OntologyFacts, 'words'> {
+  const single = groupsOf(rowsOf('single'), 'rule', 'term');
   const listed = rowsOf('values').map(readListed);
   return {
     tiers: rowsOf('tiers').map(readTierFacts),
@@ -177,14 +181,12 @@ function readAnswers(
       'term',
     ),
     terms: new Map(rowsOf('terms').map((row) => [givenIn(row, 'term'), readTerm(row)])),
-    definitions: new Map(
-      rowsOf('definitions').map((row) => [givenIn(row, 'term'), givenIn(row, 'definition')]),
-    ),
     rules: new Map(
       rowsOf('rules').map((row) => {
         const rule = givenIn(row, 'rule');
         const facts = {
           message: textOf(row, 'message'),
+          single: new Set(single.get(rule)),
           values: listed.filter((value) => value.rule === rule),
         };
         return [ruleName(rule), facts];

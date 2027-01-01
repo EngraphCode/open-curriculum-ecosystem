@@ -6,21 +6,21 @@ The plans command prints a work plan as ready when nothing that it states holds 
 
 ## What a plan can say of another
 
-Each of the three names a plan of the same level, by its id, through a link with `p:toPlan`. What a delivery plan says holds for every work plan that serves it.
+Each of the three names a plan of the same level, by its `id`. What a delivery plan says holds for every work plan that serves it.
 
-| Term                    | What it says                                                                     |
+| Field                   | What it says                                                                     |
 | ----------------------- | -------------------------------------------------------------------------------- |
-| `p:waitsFor`            | The other has to be `done` before this one starts                                |
-| `p:conflictsWith`       | Both change one place, so they cannot run at once. One of the two states it      |
-| `p:sharesInterfaceWith` | Both keep to one contract, and neither waits. It excuses no change to one place  |
+| `waits_for`             | The other has to be `done` before this one starts                                |
+| `conflicts_with`        | Both change one place, so they cannot run at once. One of the two states it      |
+| `shares_interface_with` | Both keep to one contract, and neither waits. It excuses no change to one place  |
 
 - **Name nothing that is only near it.** A wait for an earlier work plan, because that one has a file, is met too soon: the command then prints the work as ready while what it needs is not there.
 - **Stopped work never meets a wait,** and the command refuses one for it. Whatever waited needs another plan to wait for, or a decision on whether it is still wanted.
 - **Two open work plans that write one place** say how they stand to each other, or the command refuses them.
-- **A decision that a measurement settles** names the work plan that measures in `p:measuredBy`. That is a wait by itself, with no `p:waitsFor`.
-- **A job of the second stage** waits for every job of the first, with no `p:waitsFor`. A job that was stopped meets that too.
-- **The command refuses a step out of turn:** a change that makes a delivery plan `live` for the first time, or calls it or a work plan `done`, before what it waits for has ended, one that makes a delivery plan `live` beside a `live` one that it conflicts with, and a delivery plan that is `live` while one before it, by `p:place`, is still `named` or `written`.
+- **A decision that a measurement settles** names the work plan that measures in `measured_by`. That is a wait by itself, with no `waits_for`.
+- **A job of the second stage** waits for every job of the first, with no `waits_for`. A job that was stopped meets that too.
+- **The command refuses a step out of turn:** a change that makes a delivery plan `live` for the first time, or calls it or a work plan `done`, before what it waits for has ended, one that makes a delivery plan `live` beside a `live` one that it conflicts with, and a delivery plan that is `live` while one before it, by `place`, is still `named` or `written`.
 
 ## Work that waits for something with no plan
 
-Such work has no file, whether it waits for a person's yes, for a pull request of others, or for a work plan that is not written yet. It is an entry of `p:intent` in its delivery plan, which says what the work is and what it waits for.
+Such work has no file, whether it waits for a person's yes, for a pull request of others, or for a work plan that is not written yet. It is a line under Intent on its delivery plan's page, which says what the work is and what it waits for.

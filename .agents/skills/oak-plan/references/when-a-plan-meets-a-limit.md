@@ -7,11 +7,11 @@ Part of [the `plan` skill](../SKILL.md). Read this whole when a plan at any leve
 
 ## What it is for
 
-Plans fit their limits because they hold the right work, and more is finished than started. Nothing that the owner agreed is lost or thinned. A plan's goals are its criteria; a delivery plan's jobs are work plans.
+Plans fit their limits because they hold the right work, and more is finished than started. Nothing that the owner agreed is lost or thinned. A plan's goals are its `criteria`; a delivery plan's jobs are work plans.
 
 ## Before You Start
 
-- **Has the command named a number of plans, or an appetite that is passed, under "To review"?** Passing it is allowed, and needs nobody's yes. [Look at the whole](#a-number-of-plans-is-passed) before more work starts. Only the owner raises an appetite. What this page says of a limit is about size and the ten minutes.
+- **Has the command named a number of plans under "To review"?** Passing it is allowed, and needs nobody's yes. [Look at the whole, and go on](#a-number-of-plans-is-passed). What this page says of a limit is about size, the ten minutes and the appetite.
 - **Is anybody being harmed now?** End that first, as [the skill says](../SKILL.md#before-you-start).
 - **Do you run this plan?** If not, tell its Coordinator which limit was met, and leave it.
 - **In a plan over its limit, no further job starts** until step 1 is written down and your draft fits, or the owner has the question. Never start a job to make it stay. What has started goes on.
@@ -38,9 +38,9 @@ A limit is there to make you do this.
 
 Only jobs that have not started:
 
-- **Two that are plainly the same become one, now, in the draft.** It keeps every word that only one had, and names the job it took in. In a plan that is too long, what is said twice goes the same way.
+- **Two that are plainly the same become one, now, in the draft.** It keeps every word that only one had, and names the job it took in. On a page that is too long, what is said twice goes the same way.
 - **One that no goal would miss** goes too, if you know that nobody asked for it. If not, it stays, with your advice. Only the owner lets go of what they agreed to or asked for.
-- **Before the draft lands, or a job that this touched starts, a Reviewer who wrote none of the plan agrees** to what was joined or taken out, and after a split, that each part is one concept and nothing of the old plan is lost or thinner. Cutting a mere repeat in the plan needs no Reviewer. The draft does not wait.
+- **Before the draft lands, or a job that this touched starts, a Reviewer who wrote none of the plan agrees** to what was joined or taken out, and after a split, that each part is one concept and nothing of the old plan is lost or thinner. Cutting a mere repeat on the page needs no Reviewer. The draft does not wait.
 
 ## 3. Choose
 
@@ -117,4 +117,4 @@ Do this too where what has started keeps a plan over its limit.
 
 ## Only in this repository
 
-- **The limits by size** are in [the skill's table of tiers](../SKILL.md#2-find-where-the-work-belongs). `.agent/ontologies/planning/` has the numbers of plans in `queries/rules/cap-*.rq`, and `p:appetite` and minutes in `shapes/`. It is right where they differ.
+- **The limits by size** are in [the skill's table of tiers](../SKILL.md#2-find-where-the-work-belongs). `.agent/ontologies/planning/` has the numbers of plans in `queries/rules/cap-*.rq`, and `appetite` and minutes in `shapes/`. It is right where they differ.

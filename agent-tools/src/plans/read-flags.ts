@@ -40,7 +40,8 @@ A root is a folder of plans. A plan is a file in it, at any depth, whose name en
 since a plan is Turtle. A README.md with words about the plans is passed over, and so is a .DS_Store. Any
 other file in a root is refused, and so is a plan in Markdown, wherever it lies. A Turtle file
 elsewhere in the same checkout is a plan too where its type is a level of plan. Markdown is taken for a
-plan where it says at its head that it is one, or has there what only a plan has. A symbolic link that could lead to a plan is refused.
+plan where its front matter, also one with something before it, outside a code fence, gives a level of
+plan or a field that only a plan has. A symbolic link that could lead to a plan is refused.
 Old plans in Markdown under records/non-compliant-plans/ are passed over, and the print says how many
 they are. A plan in Turtle there is refused, as anywhere outside the folder of plans.
 Each repository says in .agent/plans/repositories.json which repositories its plans are read with.
