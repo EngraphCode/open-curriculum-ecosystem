@@ -55,7 +55,7 @@ program holds them to. To change anything here, follow
 | `planning.ttl`       | The terms, in OWL: classes, properties, listed values and sizes                                     |
 | `borrowed-terms.ttl` | Every term of another vocabulary that a query or a shape may name, with its reason                  |
 | `states-meant.ttl`   | The states that a shape, an answer or a relation means by name, and why                             |
-| `context.jsonld`     | The word that an author types for each term                                                         |
+| `context.jsonld`     | The short word for each term, which the messages and the pages of the cases use                     |
 | `shapes/`            | The rules that are shapes, in SHACL, a file for each level, and what is said of each                |
 | `queries/rules/`     | The rules that are queries, in SPARQL, a file for each rule                                         |
 | `queries/relations/` | The relations that are derived before the rules run, a `CONSTRUCT` for each                         |
@@ -135,9 +135,9 @@ No initiative, strategic plan or delivery plan ends in the change that brings it
 
 ## A plan whose work is paused
 
-`plan:hasPause`, which an author types as `paused`, says of a strategic plan or a delivery plan that its work is paused,
+`plan:hasPause` says of a strategic plan or a delivery plan that its work is paused,
 with `plan:pausedOn`, the day from which it is paused, and the `plan:path` of the record that paused it. It is no state,
-and lets nothing off: no rule on states and no limit reads it, and the plan counts by its `state` as before. An agreement
+and lets nothing off: no rule on states and no limit reads it, and the plan counts by its `plan:state` as before. An agreement
 does not cover it. It is taken out when the work goes on, and when the plan ends.
 
 In a plan in Turtle, with a new id for the pause from `--ids`:
@@ -156,7 +156,7 @@ In a plan in Turtle, with a new id for the pause from `--ids`:
 
 ## From when a property stays
 
-For each property of a plan, a criterion or a proof, and for the `request` of an entry of `requests`, a `plan:Staying`
+For each property of a plan, a criterion or a proof, and for the `plan:toRequest` of each `plan:answersRequest`, a `plan:Staying`
 in `planning.ttl` says from when it stays as the main branch has it, with the reason:
 
 | Moment             | It is compared                                                                 |
@@ -167,7 +167,7 @@ in `planning.ttl` says from when it stays as the main branch has it, with the re
 | `plan:never`       | Not by this. The reason names another rule where one holds it to something     |
 
 The one rule `stays-as-main-has-it` compares them all, and its message says the `plan:whenLate` of the line. Of a link it
-compares where the link leads, and not its `id`. Where the line says `plan:growsUntilEnded`, something may be added until
+compares where the link leads, and not its id. Where the line says `plan:growsUntilEnded`, something may be added until
 the plan ends, and nothing taken away. A work plan that is opened again is `reopened`, which counts as started, so what
 stays once it has started stays then too. Where the line says `plan:followsFile`, the path may be another once the file is
 no longer where the main branch has it. The rule `ontology-stays` refuses a property that has no line, so whoever
@@ -176,7 +176,7 @@ rule for one property that stays: change its line.
 
 Three things are no matter of one property and one moment, and have a rule of their own. `accepted-stays` holds a plan, in
 the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to new work, in
-whatever state it is, stopped too, and not to upkeep. Work that the main branch has as new work does not become upkeep by another `kind`.
+whatever state it is, stopped too, and not to upkeep. Work that the main branch has as new work does not become upkeep by another `plan:workKind`.
 `started-left-main` keeps the plan itself.
 
 ## The goals above the plans
@@ -217,10 +217,10 @@ dated before the human engineer signed the set, so a set with an acceptance is n
 Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:textMark`. It is worked out from what is
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
 comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
-which is of all but the `state`, the `requests` and the `paused`. The mark of a delivery plan carries a `plan:outlineMark` too, which no rule reads.
+which is of all but its `plan:state`, `plan:answersRequest` and `plan:hasPause`. The mark of a delivery plan carries a `plan:outlineMark` too, which no rule reads.
 `--stamp` writes both.
 
-A term is in a mark by its two names: the word that an author types for it, and its own name, which is what follows the
+A term is in a mark by its two names: the short word that `context.jsonld` has for it, and its own name, which is what follows the
 last `#` or `/` of its address. The rest of the address is not. So the ontology can move to another address, whole or in part, and every agreement stands. **A
 renamed term, a renamed heading, or a word that is given to another term ends every agreement to a plan that has it,**
 but for the state, the requests, the pause, the version and the agreement itself, which it does not cover. The human engineer is
@@ -267,7 +267,7 @@ many facts each relation made.
 `plan:mustEndBefore` reads from the earlier plan to the later: `?earlier plan:mustEndBefore ?later` says that the first
 has to end before the second can start. It is derived once, by `queries/relations/must-end-before.rq`, from four things:
 
-- what a plan names in `waits_for`, and in the `measured_by` of a decision, which is a wait with no `waits_for` written;
+- what a plan names in `plan:waitsFor`, and in the `plan:measuredBy` of a decision, which is a wait with no `plan:waitsFor` written;
 - a wait of a delivery plan, which holds for each work plan under it and its job cards;
 - a wait for a delivery plan, which is one for each of its work plans too;
 - the stages: each job of a stage waits for every job of the stages before it.
@@ -280,8 +280,8 @@ It does not say:
 - **what meets it.** A wait is met by `done` alone, and the boundary between two stages by a job that was stopped too.
   `starts-too-early` holds this for each plan that has started or is done, also where `main` has it so already;
 - **whether a plan is named, or follows from its delivery plan or a stage.** `waits-for-dropped` and
-  `one-relation-each` ask for what is named, so they read `waits_for` and `measured_by` themselves;
-- **the order by `place`** of delivery plans, or of the pull requests of one stage. `wait-cycle` compares it with both.
+  `one-relation-each` ask for what is named, so they read `plan:waitsFor` and `plan:measuredBy` themselves;
+- **the order by `plan:place`** of delivery plans, or of the pull requests of one stage. `wait-cycle` compares it with both.
   `written-out-of-turn` holds the turn of delivery plans.
 
 ## Comparing two places
@@ -298,37 +298,35 @@ that looks for the place passes over a path that is wrong, so that a person is t
 ## A plan names only plans that are in the folder of plans
 
 `plan-not-in-folder` refuses a field of any plan, also of one that has ended, that leads to a plan which is not in the
-folder of plans of a repository that is read. It looks at each `path`, `runs`, `script` and `writes`, at each link to a
+folder of plans of a repository that is read. It looks at each `plan:path`, `plan:runs`, `plan:script` and `plan:writes`, at each link to a
 plan or to a criterion, and at the addresses in a wait that an entry tells, and its message says the field and where it leads.
 
 - **By a path,** a plan is known to lie elsewhere where the place holds a plan that was not read, in whichever folder and of whichever
   repository whose files are looked in, which the program says as `plan:holdsPlanNotRead`; where the path leads into a folder of
   `.agent/plans/` that is not the folder of plans; or where it leads to a plan that was read from another place. So a file that is gone is
   refused too, and so is a page in such a folder that is no plan. A file at the top of `.agent/plans/`, such as its README, is let pass.
-- **By an `id`,** a link to a plan that was not read is refused before the rules run, as `links-nowhere`. This rule refuses a
-  link to a plan that was read from elsewhere, and an `id` in `plan:firstThing` or `plan:thenThing` that nothing has.
+- **By an id,** a link to a plan that was not read is refused before the rules run, as `links-nowhere`. This rule refuses a
+  link to a plan that was read from elsewhere, and an id in `plan:firstThing` or `plan:thenThing` that nothing has.
 
 `plan:readsPlansIn` says which folders of plans were read, in the form of a `plan:placeKey`. What the rule does not see is
 a plan that is only spoken of in the words of an entry, or in a command.
 
 ## Who gains, when, and what they can then do
 
-A plan of any of the six levels says why, who, when, impact and value in the text of its page, and in no field. So does the first vision of a new repository. `plan:why` and `plan:impact`
-are the texts under `## Why` and `## Impact`. Under `## Who gains` the program reads each entry as a `plan:Gain`, which the plan
-has by `plan:hasGain`, today and in `plan:onMain`. A gain has its `plan:who`, `plan:when` and `plan:value`, and one of `plan:happened` and `plan:notYet`.
+A plan of any of the six levels says why, who, when, impact and value. So does the first vision of a new repository. Why and impact stand in the entries of
+`plan:why` and `plan:impact`. Each who is a `plan:Gain`, which the plan has by `plan:hasGain`, today and in `plan:onMain`.
+A gain has its `plan:who`, `plan:when` and `plan:value`, and one of `plan:happened` and `plan:notYet`.
 
 A part that is missing is left out of the gain, and one that stands twice is given twice, so that a shape can say which. A text that shows its reader nothing,
-such as `&nbsp;` or a picture alone, is given empty, as that of a section is. Each line
-that belongs to no entry is a `plan:gainNotRead` of the plan, and `plan-gain-not-read` refuses and quotes it: prose, a list of another form, a block of code, or a part out of
-its order. The address of a gain that is read from a page ends in its place there, so a message that says `gain/2` speaks of the second entry.
+such as `&nbsp;` or a picture alone, is given empty, as that of a section is.
 
-A plan in Turtle may hold its gains as data, in place of the text of `plan:whoGains`. The plan has each by `plan:hasGain`. Each is a `plan:Gain` with an address of
+Each gain has an address of
 its own, which it keeps in the graph, today and in `plan:onMain`, and a `plan:place` from 1, which orders them and is not passed on. Its texts may stand in entries, by `plan:entryOf` the gain.
-The program makes the entries of the page from them, one line for each text, so the rules and the marks are the same for both forms. It refuses a file
-that has both forms, a gain that no plan has or that two have, places in no one order, and a text that would be read as something else on a page, such as one with a line break.
+The program refuses a file
+that also has a text of `plan:whoGains`, a gain that no plan has or that two have, places in no one order, and a text that holds layout, such as a line break.
 
-Each level asks for its why, for its impact, and for an entry under `Who gains`, of every plan, in whatever state, and also where the main branch has it without them.
-`section-who-gains` of each level counts the entries, so a page with no such heading, with nothing under it, or with a text of another form there is told once what an entry looks like. `plan-gain-not-read` quotes the lines beside an entry that is read. A repair is held by its level as any other plan is.
+Each level asks for its why, for its impact, and for a gain, of every plan, in whatever state, and also where the main branch has it without them.
+`section-who-gains` of each level counts the gains, so a plan with none is told once what one holds. A repair is held by its level as any other plan is.
 
 Why is asked in the words of the level. `plan-why` asks it of a delivery plan, a work plan and a job card. An initiative and a strategic plan last longer, so theirs ask what goes on for as long as nothing changes. That of a vision asks what people would have to live with, or go without, if nobody worked on the repository, since a vision may take up a chance and mend no fault. Its answer also stays true once much is done.
 
@@ -336,12 +334,12 @@ Why is asked in the words of the level. `plan-why` asks it of a delivery plan, a
 keeps its spelling: `` `- **When:** the situation in which they need it` ``, or a sentence that opens with ``Under `## Why`, write``. A case goes red when the words can no longer be found.
 Its list of words and phrases is matched over the whole text: `TBD, TODO`, `Not known yet.` and `See the plan above.` are refused, and one word that is not on the list lets a text pass. A number is such a word.
 
-`five-say-five` compares the five with each other, and `five-say-other-text` compares each of them, and `Happened` and `Not yet`, with the title, with the paragraph under it, with the `text` and the `shows` of each criterion, and with `The vision`, `Outcome`, `Intent` or `Job`. All three leave out the words `Our own reading:` that open a text, and judge what follows. `five-not-answered` reads the `text` and the `shows` of each criterion too.
+`five-say-five` compares the five with each other, and `five-say-other-text` compares each of them, and `plan:happened` and `plan:notYet`, with the title, with `plan:summary`, with the `plan:text` and the `plan:shows` of each criterion, and with `plan:theVision`, `plan:outcome`, `plan:intent` or `plan:job`. All three leave out the words `Our own reading:` that open a text, and judge what follows. `five-not-answered` reads the `plan:text` and the `plan:shows` of each criterion too.
 
 ## The entries of a plan's prose
 
 `planning.ttl` declares how the prose of a plan is held as data, one statement at a time. `context.jsonld` has no word
-for these terms, so they are for Turtle alone.
+for these terms.
 
 | Class             | What it holds                                                                               |
 | ----------------- | ------------------------------------------------------------------------------------------- |
@@ -400,7 +398,7 @@ text whether it is prose. `ontology-prose` refuses a field of a plan, a part or 
 cannot be forgotten. Three rules hold the plans to it:
 
 - `prose-not-in-entries` refuses a text in a field of prose with no entry beside it, also a text of one sentence. The
-  text of `plan:whoGains` becomes gains, whose `when`, `value`, `happened` and `notYet` are prose, and whose `who` is a name.
+  text of `plan:whoGains` becomes gains, whose `plan:when`, `plan:value`, `plan:happened` and `plan:notYet` are prose, and whose `plan:who` is a name.
   A gain may have any address, also the one that the program would make, such as `<plan>/gain/1`. If no gain of the plan has an entry, `plan:whoGains` is refused, once for all of them.
 - `entry-holds-more` refuses an entry whose own text has a paragraph break, a heading beside a text, a list, a line that is a rule, two rows of a table, or its line of dashes, also inside a quotation.
   The same forms are refused in a name, which needs no entry:
@@ -463,9 +461,9 @@ request there the command reads its `id`; its `wordings`, each with an `id`, the
 is made up. One that was replaced is `settled` there, and has its `plan:replacedBy`. What else the file holds is not
 read. A register that is named and is not there, or cannot be read, stops the run.
 
-A public repository names no register where the requests are private. Its plans still name a request by its `id`. The
+A public repository names no register where the requests are private. Its plans still name a request by its id. The
 program says as `plan:readsRequestsOf` of which repositories the register was read. Where one was, a plan that names a
-request which is in none is refused. Where none was, the print gives each `id` that could not be looked up, with its plan.
+request which is in none is refused. Where none was, the print gives each id that could not be looked up, with its plan.
 
 The print says how many requests each register holds, and first how many of the open ones no plan that was read names, or
 only plans that were stopped or retired, also where a plan breaks a rule. A decision record counts as a plan here. That
@@ -491,7 +489,7 @@ and `plan:leftOutWord` gives the word of a field that has no property today.
 
 So a rule on something that was taken out asks three things of main: that it had it, that `plan:leftOut` names its
 property, and that there is any `plan:leftOutWord`. The word cannot be told to be another thing's: a field that was
-renamed since gives only its old word, and a second front matter only "something under no field". This finds each plan
+renamed since gives only its old word. This finds each plan
 that had an agreement on main, or may have had one, and has none today:
 
 ```sparql

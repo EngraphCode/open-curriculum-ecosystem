@@ -8,7 +8,7 @@ WHERE {
   {
     ?subject a ?class .
     BIND(STRAFTER(STR(?subject), "/planning/") AS ?id)
-    BIND("Write `id: new` in its place and run `pnpm agent-tools:plans --stamp` with the same roots, then name the new `id` wherever the old one is named." AS ?mend)
+    BIND("Take a new one from `pnpm agent-tools:plans --ids 1`, and write it in every place that names the old one. The `id` of a job card is its version, so for that run `pnpm agent-tools:plans --stamp` with the same roots." AS ?mend)
   } UNION {
     ?subject dcterms:identifier ?id .
     BIND("Give it a newly made one. The ontology is at fault, and no plan." AS ?mend)
