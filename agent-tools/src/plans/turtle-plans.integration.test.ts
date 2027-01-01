@@ -312,6 +312,30 @@ describe('a plan in Turtle', () => {
     expect(unreadIn(result)[0]).toContain(`Not read as written: <${PLAN}${property}> `);
   });
 
+  it('is refused with each property that would be read as another, however many they are', async () => {
+    const result = await run({
+      ...everyLevel,
+      [`${PLANS}/a.ttl`]: planTurtle({
+        version: 'p:agreesTo',
+        kind: 'p:workKind',
+        agreement: 'p:saidAt "2026-01-01T09:00:00Z"^^xsd:dateTime ; p:hasVersion :nine',
+      }),
+    });
+    const [notRead = ''] = unreadIn(result)[0]?.split(' Read, and not written: ') ?? [];
+    const each = ['agreesTo', 'workKind', 'saidAt', 'hasVersion'];
+
+    expect(each.filter((name) => notRead.includes(`<${PLAN}${name}> `))).toStrictEqual(each);
+  });
+
+  it('is refused with the whole of a text that is not read as written', async () => {
+    const said = `Nobody stated it, ${'and nobody knows of it, '.repeat(9)}to this day.`;
+    const result = await run({
+      [`${PLANS}/a.ttl`]: workPlanTurtle('test', String.raw`Written.\n\n## Intent\n\n${said}`),
+    });
+
+    expect(unreadIn(result)[0]).toContain(`<${PLAN}intent> "${said}" of <`);
+  });
+
   it.each([
     ['a term with no word', 'p:colour "red"', 'colour is not a field here'],
     [

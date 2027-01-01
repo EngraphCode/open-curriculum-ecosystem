@@ -18,10 +18,6 @@ import { OF_THE_FILE, PLAN, XSD_INTEGER } from './vocabulary.js';
 /** What the loader works out of a page. Where the file states one, the loader refuses it. */
 const WORKED_OUT: ReadonlySet<string> = new Set([...OF_THE_FILE, `${PLAN}pageHeading`]);
 
-/** How many differences are told, and how much of a text. */
-const TOLD = 3;
-const SHOWN = 60;
-
 const CURE =
   'A page has one word for some two properties, and what it stands for depends on what it is said of: look at whether each property belongs there. Take out of the prose each heading of the first or second level and each comment, and give each section by its own property.';
 
@@ -30,8 +26,7 @@ function told({ subject, predicate, object }: Quad, text: string): readonly [str
   const type = object.termType === 'Literal' ? object.datatype.value : object.termType;
   // A whole number is the same with a sign or a nought before it.
   const value = type === XSD_INTEGER ? String(Number(text)) : text;
-  const shown =
-    object.termType === 'Literal' ? JSON.stringify(value.slice(0, SHOWN)) : `<${value}>`;
+  const shown = object.termType === 'Literal' ? JSON.stringify(value) : `<${value}>`;
   return [
     JSON.stringify([subject.value, predicate.value, type, value]),
     `<${predicate.value}> ${shown} of <${subject.value}>`,
@@ -67,18 +62,18 @@ function statementsIn(
   );
 }
 
-/** Tell the first statements that one side has and the other has not. */
+/** Tell each statement that one side has and the other has not, whole. */
 function onlyIn(
   one: ReadonlyMap<string, string>,
   other: ReadonlyMap<string, string>,
   what: string,
 ): readonly string[] {
   const only = [...one].flatMap(([key, shown]) => (other.has(key) ? [] : [shown]));
-  return only.length === 0 ? [] : [`${what}: ${only.slice(0, TOLD).join(', ')}.`];
+  return only.length === 0 ? [] : [`${what}: ${only.join(', ')}.`];
 }
 
 /**
- * Name the first statements of a file that its page is not read as, and those that it is read as and
+ * Name each statement of a file that its page is not read as, and each that it is read as and
  * that nobody wrote. A page that the loader refuses is left to it, since it has the words for that.
  */
 export async function misreadIn(
