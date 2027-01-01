@@ -350,10 +350,10 @@ describe('a plan in Turtle', () => {
   });
 
   it('is refused behind a symbolic link', async () => {
-    const { exitCode, errors } = await run({}, [], ['/alpha/docs/a.ttl']);
+    const { exitCode, output } = await run({}, [], ['/alpha/docs/a.ttl']);
 
-    expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(/^link: .*\/alpha\/docs\/a\.ttl/u);
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toMatch(/^- alpha\/docs\/a\.ttl: link: /mu);
   });
 });
 

@@ -14,8 +14,6 @@ import type { CouldNotRunError } from './command-result.js';
 import type { PlanWithEntries } from './entry-facts.js';
 import {
   LEFT_BY_MACOS,
-  readFolder,
-  readTree,
   type PlanFile,
   type PlanFileSystem,
   type ReadError,
@@ -24,6 +22,7 @@ import {
 import { isGoalFile } from './goals/goal-files.js';
 import type { GoalFile } from './goals/read-goals.js';
 import type { PageTerms } from './page-terms.js';
+import { readTreeInPart } from './read-tree.js';
 import { isTurtle, pageAsRead } from './turtle-page.js';
 import type { FolderRead, ReadFiles, Unread, UnreadIn } from './unread.js';
 
@@ -70,8 +69,10 @@ export interface PlanSet {
   readonly unread?: readonly UnreadIn[];
   /** Those of main. Each may be a plan that can be read today. */
   readonly unreadOnMain?: readonly UnreadIn[];
-  /** True where some plans are left out, so that a link which leads to none of these may be right. */
+  /** True where the links were looked up before, with files that are now left out. */
   readonly isPartOfSet?: boolean;
+  /** The ids that stand in files which are left out, to which a link may lead. */
+  readonly idsElsewhere?: ReadonlySet<string>;
 }
 
 /** Letters, digits, hyphens, dots and underscores, starting with a letter or a digit. */
@@ -135,10 +136,10 @@ async function asPages(
     const place = path.join(folder, file.path);
     const page = isTurtle(file.path) ? await pageAsRead(file, terms, place) : ok(file);
     if (!page.ok) {
-      unread.push({ path: file.path, error: page.error });
+      unread.push({ ...file, error: page.error });
     } else if (page.value === undefined) {
       const message = `${place}: It holds no plan, and lies in the folder of plans. Say in it of which level its plan is, or move it out of the root.`;
-      unread.push({ path: file.path, error: { name: 'bad-plan', message } });
+      unread.push({ ...file, error: { name: 'bad-plan', message } });
     } else {
       pages.push(page.value);
     }
@@ -151,20 +152,18 @@ async function readRoot(
   fileSystem: PlanFileSystem,
   terms: PageTerms,
 ): Promise<Result<FolderRead, CouldNotRunError>> {
-  const there = await readFolder(fileSystem, folder);
-  if (!there.ok && there.error.name === 'missing-file' && inCheckout !== undefined) {
+  const read = await readTreeInPart(fileSystem, folder, isPlanFile, whyNoPlan);
+  if (!read.ok && read.error.name === 'missing-file' && inCheckout !== undefined) {
     return ok({ files: [], unread: [], goals: [] });
   }
-  if (!there.ok) {
-    return err(asRootError(repository, there.error));
+  if (!read.ok) {
+    return err(asRootError(repository, read.error));
   }
-  const files = await readTree(fileSystem, folder, isPlanFile, whyNoPlan);
-  if (!files.ok) {
-    return files;
-  }
-  const goals = files.value.filter(({ path: file }) => isGoalFile(file));
-  const plans = files.value.filter(({ path: file }) => !isGoalFile(file));
-  return ok({ ...(await asPages(folder, plans, terms)), goals });
+  const { files } = read.value;
+  const goals = files.filter(({ path: file }) => isGoalFile(file));
+  const plans = files.filter(({ path: file }) => !isGoalFile(file));
+  const pages = await asPages(folder, plans, terms);
+  return ok({ files: pages.files, unread: [...read.value.unread, ...pages.unread], goals });
 }
 
 /** The plans under some roots, and what cannot be read as one there. */
@@ -178,13 +177,12 @@ interface PlansOfRoots extends Pick<PlanSet, 'plans' | 'repositories'> {
  * Read every plan under each root: each file, at any depth, whose name ends in `.ttl`, which is given
  * as its page. One that ends in `.md`, in any capitals, is given as it stands, and whoever surveys the
  * checkout refuses it with every other plan in Markdown, a `README.md` among them where it is one. A
- * `.DS_Store` is passed over, and anything else is refused, since it may be a plan saved under another
- * ending.
+ * `.DS_Store` is passed over, and anything else is given as unread, since it may be a plan saved under
+ * another ending.
  *
- * The names of the roots are judged before anything is read. The first root or
- * file that the disk does not give ends the reading, since a part of the plans would be
- * judged as if it were all of them. Each file of Turtle that cannot be read as a plan is given
- * with why, and is an error beside what is found in the others.
+ * The names of the roots are judged before anything is read. The first root that the disk does not give
+ * ends the reading. Each thing in one that cannot be read as a plan is given with why, and is an error
+ * beside what is found in the others.
  */
 export async function readRoots(
   roots: readonly Root[],

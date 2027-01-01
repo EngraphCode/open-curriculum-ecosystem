@@ -11,7 +11,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import type { CouldNotRunError } from './command-result.js';
-import { readOne, type PlanFileSystem } from './file-system.js';
+import { readOneUnlinked, type PlanFileSystem } from './file-system.js';
 import { REPOSITORY_NAME } from './read-roots.js';
 import { readJson } from './read-json.js';
 import { isTurtle } from './turtle-page.js';
@@ -95,7 +95,7 @@ export async function listsOf(
   { repository, checkout }: WhoseLists,
   fileSystem: PlanFileSystem,
 ): Promise<Result<PlanLists, CouldNotRunError>> {
-  const file = await readOne(fileSystem, checkout, LIST_PATH);
+  const file = await readOneUnlinked(fileSystem, checkout, LIST_PATH);
   if (!file.ok) {
     return file.error.name === 'missing-file'
       ? err({

@@ -17,7 +17,7 @@ import { readOne, type PlanFile, type PlanFileSystem, type TextFile } from './fi
 import type { PageTerms } from './page-terms.js';
 import type { PlanWords } from './plan-words.js';
 import { isTurtle, pageAsRead, speaksOfPlans, typesFromTurtle } from './turtle-page.js';
-import type { ReadFiles, Unread } from './unread.js';
+import { asUnread, type ReadFiles, type Unread } from './unread.js';
 
 /** The types of what a plan links to by its id, and that is no plan. */
 const RECORDS: ReadonlySet<string> = new Set(['DecisionRecord', 'ThingInUse']);
@@ -186,15 +186,15 @@ async function asPage(
 
 /**
  * Read each Markdown file of these as it stands, and each file of Turtle that holds a plan as the page
- * of the plan. One that git lists and that is gone is taken out by this change. Each that is no good Turtle,
- * or no plan as it stands, is given with why.
+ * of the plan. One that git lists and that is gone is taken out by this change. Each that the disk does not
+ * give, that is no UTF-8 or no good Turtle, or that is no plan as it stands, is given with why.
  */
 export async function readTexts(
   checkout: string,
   files: readonly string[],
   fileSystem: PlanFileSystem,
   terms: PageTerms,
-): Promise<Result<ReadFiles, CouldNotRunError>> {
+): Promise<ReadFiles> {
   const texts: PlanFile[] = [];
   const unread: Unread[] = [];
   for (const file of files.filter((one) => isMarkdown(one) || isTurtle(one))) {
@@ -203,14 +203,15 @@ export async function readTexts(
       continue;
     }
     if (!read.ok) {
-      return read;
+      unread.push(asUnread(file, read.error));
+      continue;
     }
     const page = await asPage(checkout, read.value, terms);
     if (!page.ok) {
-      unread.push({ path: file, error: page.error });
+      unread.push({ ...read.value, error: page.error });
     } else if (page.value !== undefined) {
       texts.push(page.value);
     }
   }
-  return ok({ files: texts, unread });
+  return { files: texts, unread };
 }

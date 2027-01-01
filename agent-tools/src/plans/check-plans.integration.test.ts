@@ -35,6 +35,28 @@ const errorsOf = async (delivery: string, work: string): Promise<readonly string
 };
 const late = workPlanText({ agreedAt: '2026-01-03T09:00:00Z' });
 
+/** What is found in the work plan, where the delivery plan is left out with this as its text. */
+const besideUnread = async (text: string | undefined, work: string) => {
+  const error = { name: 'bad-turtle', message: 'It is not Turtle.' };
+  const unread = [
+    {
+      repository: 'alpha',
+      path: 'delivery-plan.ttl',
+      error,
+      ...(text !== undefined && { text }),
+    },
+  ];
+  const plans = [{ repository: 'alpha', path: 'work/work-plan.md', text: work }];
+  const result = await checkPlans(
+    { repositories: ['alpha'], plans, records: [], main: [], lists: NO_LISTS, unread },
+    ontology,
+    NO_PLACES,
+    NOW,
+  );
+  const { faults, linkedWithUnread } = unwrapOrThrow(result);
+  return { rules: faults.map(({ rule }) => rule), linkedWithUnread };
+};
+
 describe('a check of plans', () => {
   it('cannot be made under a repository name that the loader refuses, and names it', async () => {
     const plans = plansOf().map((plan) => ({ ...plan, repository: 'al pha' }));
@@ -73,6 +95,33 @@ describe('a check of plans', () => {
       'unknown-key at alpha/delivery-plan.md',
       'agreed-later at alpha/work/work-plan.md',
     ]);
+  });
+
+  it('tells a broken link also while a file is left out, and not one that leads to that file', async () => {
+    const text = `:${DELIVERY_PLAN} a p:DeliveryPlan ; .`;
+    const broken = late.replace(`serves: ${DELIVERY_PLAN}`, `serves: ${PROOF.replace('4', '9')}`);
+
+    expect((await besideUnread(text, late)).rules).toStrictEqual(['bad-turtle', 'agreed-later']);
+    expect((await besideUnread(text, broken)).rules).toStrictEqual([
+      'bad-turtle',
+      'links-nowhere',
+      'agreed-later',
+    ]);
+  });
+
+  it.each([
+    ['it leads to that file', `:${DELIVERY_PLAN} a p:DeliveryPlan ; .`],
+    ['that file leads to a part of it', `p:waitsFor :${PROOF} .`],
+  ])('names a plan that is linked with a file that is left out, where %s', async (_, text) => {
+    expect((await besideUnread(text, late)).linkedWithUnread).toStrictEqual([
+      { place: 'alpha/work/work-plan.md', title: 'Write the terms' },
+    ]);
+  });
+
+  it('names no plan that has no link with a file that is left out', async () => {
+    const alone = late.replace(`serves: ${DELIVERY_PLAN}\n`, '');
+
+    expect((await besideUnread('It is empty.', alone)).linkedWithUnread).toStrictEqual([]);
   });
 
   it('tells a file of goals once that cannot be read today nor on main, and says both', async () => {

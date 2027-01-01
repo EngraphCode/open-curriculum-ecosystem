@@ -189,7 +189,7 @@ describe('what the command writes', () => {
     ['the check', '/plans/a.ttl', []],
     ['the stamp', '/plans/a.ttl', ['--stamp']],
     ['the stamp, elsewhere in the checkout', '/docs/a.ttl', ['--stamp']],
-  ])('is nothing where a file is not UTF-8, which %s names', async (_, latin, flags) => {
+  ])('leaves alone a file that is not UTF-8, which %s names', async (_, latin, flags) => {
     const text = newPlan(1);
     const files = { ...lists, ...ontologyTree, ...plans, [latin]: text };
     const tree = treeOf(files);
@@ -202,10 +202,11 @@ describe('what the command writes', () => {
     };
     const argv = [...flags, '--root', 'alpha=/plans'];
 
-    const { exitCode, errors, written } = await runWith(fileSystem, noPlansBefore(files), argv);
+    const { exitCode, output, written } = await runWith(fileSystem, noPlansBefore(files), argv);
 
-    expect({ exitCode, written }).toStrictEqual({ exitCode: 2, written: {} });
-    expect(errors.join('\n')).toContain(`not-utf-8: ${latin} is not saved as UTF-8`);
+    expect(exitCode).toBe(1);
+    expect(Object.keys(written)).not.toContain(latin);
+    expect(withSlashes(output.join('\n'))).toContain(`not-utf-8: ${latin} is not saved as UTF-8`);
   });
 
   it('keeps every letter of a plan that is UTF-8', async () => {

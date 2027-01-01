@@ -24,6 +24,7 @@ import type { Asked } from './read-flags.js';
 import type { Sources as TodaysSources } from './read-lists.js';
 import { readRecords } from './read-records.js';
 import { readRequests, type RequestsRead } from './read-requests.js';
+import { fileOf } from './places.js';
 import { planIn, type PlanSet, type Root } from './read-roots.js';
 import type { UnreadIn } from './unread.js';
 
@@ -78,7 +79,7 @@ async function withMain(
   });
   const unread = found.unread.map((one) => {
     // A page that took the place of Turtle, or that was moved, is known by the id that stands in it.
-    const idBefore = ids.get(one.path) ?? idsGivenIn(texts.get(one.path) ?? '')[0];
+    const idBefore = ids.get(one.path) ?? idsGivenIn(one.text ?? '')[0];
     return { repository, ...one, ...(idBefore !== undefined && { idBefore }) };
   });
   return ok({
@@ -111,6 +112,15 @@ const unreadOf = (all: readonly Read[]): Pick<PlanSet, 'unread' | 'unreadOnMain'
   ),
 });
 
+/** What cannot be read in the folders of records, but for what was found in a checkout of plans before. */
+function unreadRecords(
+  { unread }: Pick<PlanSet, 'unread'>,
+  ofRecords: readonly UnreadIn[],
+): readonly UnreadIn[] {
+  const known = new Set((unread ?? []).map(fileOf));
+  return ofRecords.filter((one) => !known.has(fileOf(one)));
+}
+
 /** The plans of every repository as one set, with the records, and with what main held of them. */
 const planSetOf = (
   all: readonly Read[],
@@ -130,7 +140,7 @@ const planSetOf = (
 
 /**
  * Read all that is asked for. A file that cannot be read as a plan is given with why, beside the others.
- * Nothing is judged while the disk or git does not give something.
+ * Nothing is judged while a list of repositories, a register of requests or git does not give what it holds.
  */
 export async function gather(
   asked: Pick<Asked, 'files' | 'records'> & { readonly roots: readonly Root[] },
@@ -161,8 +171,10 @@ export async function gather(
     ...all.map(({ repository, top }) => [repository, top] as const),
     ...asked.files.map(({ repository, folder }) => [repository, folder] as const),
   ]);
+  const plans = planSetOf(all, records.value.records, onMain.value);
+  const unread = [...(plans.unread ?? []), ...unreadRecords(plans, records.value.unread)];
   return ok({
-    plans: planSetOf(all, records.value, onMain.value),
+    plans: { ...plans, unread },
     places: placesIn(checkouts, fileSystem, sources.words, sources.runGit),
     lists: all.map(({ lists }) => lists),
     registers: all.flatMap(({ asked: { register } }) => register ?? []),

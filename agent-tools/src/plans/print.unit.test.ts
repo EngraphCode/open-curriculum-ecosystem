@@ -87,6 +87,26 @@ describe('printCheck', () => {
     );
   });
 
+  it('names each plan that is linked with a file that could not be read, and changes no count', () => {
+    const unread = { place: 'alpha/b.md', rule: 'plan-not-turtle', message: 'it is Markdown' };
+    const linkedWithUnread = [
+      { place: 'alpha/c.ttl', title: 'The\nshelf' },
+      { place: 'alpha/d.ttl' },
+    ];
+    const checked = { rulesRan: true, faults: [unread], ofReading: [unread], toReview: [] };
+
+    expect(printCheck({ ...checked, linkedWithUnread })).toStrictEqual([
+      'Errors (1)',
+      '- alpha/b.md: plan-not-turtle: it is Markdown',
+      '',
+      'Mend first what is told by plan-not-turtle. No rule sees what could not be read, so an error of another plan may follow from it.',
+      'Each of these is linked with a file that could not be read, so it may have errors that are not its own, and may lack some that are:',
+      String.raw`- The\nshelf (alpha/c.ttl)`,
+      '- alpha/d.ttl',
+      ...NONE_TO_REVIEW,
+    ]);
+  });
+
   it('says that no rule was run', () => {
     expect(printCheck({ rulesRan: false, faults: [fault], toReview: [] })).toStrictEqual([
       'Errors (1)',

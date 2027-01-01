@@ -78,16 +78,21 @@ describe('a plan', () => {
     expect(output.join('\n')).toContain('(alpha/docs/a.ttl) at ');
   });
 
-  it('may be there and be closed to the check, which then ends and names the file', async () => {
-    const files = { '/alpha/docs/a.ttl': faulty };
+  it('may be there and be closed to the check, which names the file and judges the others', async () => {
+    const files = { '/alpha/docs/a.ttl': '' };
     const readFile: PlanFileSystem['readFile'] = async (file) =>
       withSlashes(file) in files
         ? Promise.reject(Object.assign(new Error('permission denied'), { code: 'EACCES' }))
-        : treeOf(alpha).readFile(file);
-    const { exitCode, output, errors } = await run(files, { disk: { readFile } });
+        : treeOf({ ...alpha, '/alpha/docs/b.ttl': faulty }).readFile(file);
+    const { exitCode, output } = await run(
+      { ...files, '/alpha/docs/b.ttl': faulty },
+      { disk: { readFile } },
+    );
 
-    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
-    expect(errors.join('\n')).toMatch(/^unreadable: .*\/alpha\/docs\/a\.ttl/u);
+    expect(exitCode).toBe(1);
+    expect(output).toContain('Errors (2)');
+    expect(output.join('\n')).toMatch(/^- alpha\/docs\/a\.ttl: unreadable: .*\(EACCES\)/mu);
+    expect(output.join('\n')).toContain('(alpha/docs/b.ttl) at ');
   });
 
   it('is read once where the disk and git spell a letter of its name in two ways', async () => {
@@ -269,18 +274,57 @@ describe('a symbolic link in a checkout', () => {
   it.each([
     ['to a folder', { '/alpha/docs/far/a.txt': '' }, '/alpha/docs/far'],
     ['to a Markdown file', {}, '/alpha/docs/a.md'],
-  ])('is refused where it leads %s', async (_, more, link) => {
-    const { exitCode, errors } = await run(more, { links: [link] });
+  ])(
+    'is one error where it leads %s, beside what is found in the others',
+    async (_, more, link) => {
+      const files = { ...more, '/alpha/docs/b.ttl': faulty };
+      const { exitCode, output } = await run(files, { links: [link] });
+
+      expect(exitCode).toBe(1);
+      expect(output).toContain('Errors (2)');
+      expect(output.join('\n')).toMatch(
+        /^- alpha\/docs\/(?:far|a\.md): link: .* is a symbolic link/mu,
+      );
+      expect(output.join('\n')).toContain('(alpha/docs/b.ttl) at ');
+    },
+  );
+
+  it('is told once where it lies in the folder of plans, and is not followed', async () => {
+    const link = `${PLANS}/work-plan.ttl`;
+    const tree = treeOf(alpha, [link]);
+    const readFile: PlanFileSystem['readFile'] = async (file) =>
+      withSlashes(file) === link ? new TextEncoder().encode(faulty) : tree.readFile(file);
+    const { output } = await run({}, { links: [link], disk: { readFile } });
+
+    expect(output).toContain('Errors (1)');
+    expect(output.join('\n')).toMatch(/^- alpha\/.*\/work-plan\.ttl: link: /mu);
+  });
+
+  it('stops the check where the list of repositories is one', async () => {
+    const tree = treeOf(alpha);
+    const { exitCode, errors } = await run(
+      {},
+      {
+        disk: {
+          readdir: async (folder) =>
+            (await tree.readdir(folder)).map((entry) =>
+              entry.name === 'repositories.json'
+                ? { ...entry, isFile: false, isLink: true }
+                : entry,
+            ),
+        },
+      },
+    );
 
     expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(/^link: .*\/docs\/(?:far|a\.md) is a symbolic link/u);
+    expect(errors.join('\n')).toMatch(/^link: .*repositories\.json is a symbolic link/u);
   });
 
   it('is an error where what it leads to cannot be read, and not taken for no folder', async () => {
     const link = '/alpha/docs/closed';
     const tree = treeOf({ ...alpha }, [link]);
     const closed = Object.assign(new Error('permission denied'), { code: 'EACCES' });
-    const { exitCode, errors } = await run(
+    const { exitCode, output } = await run(
       {},
       {
         links: [link],
@@ -291,9 +335,9 @@ describe('a symbolic link in a checkout', () => {
       },
     );
 
-    expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(
-      /^unreadable: .*\/docs\/closed could not be read \(EACCES\)/u,
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toMatch(
+      /^- alpha\/docs\/closed: unreadable: .* could not be read \(EACCES\)/mu,
     );
   });
 

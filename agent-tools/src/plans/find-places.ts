@@ -7,7 +7,7 @@
 import path from 'node:path';
 
 import type { GitRunner } from '../coordination/git.js';
-import { readOne, type FolderEntry, type PlanFileSystem } from './file-system.js';
+import { readOneUnlinked, type FolderEntry, type PlanFileSystem } from './file-system.js';
 import { holdsPlan, isMarkdown } from './find-plans.js';
 import { PASSED_OVER } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
@@ -61,7 +61,7 @@ function plansIn(
     if (top === undefined || !(isMarkdown(place) || isTurtle(place))) {
       return false;
     }
-    const file = await readOne(fileSystem, top, place.slice(at + 1));
+    const file = await readOneUnlinked(fileSystem, top, place.slice(at + 1));
     // A file that is there and cannot be read may hold a plan, and is not passed over in silence.
     return file.ok ? holdsPlan(file.value, words) : file.error.name !== 'missing-file';
   };

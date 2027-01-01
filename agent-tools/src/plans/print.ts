@@ -7,7 +7,7 @@
 import type { PlanningGraph } from './build-graph.js';
 import type { PlanCheck, PlanFault } from './check-plans.js';
 import { inOrder } from './in-order.js';
-import { placeName } from './places.js';
+import { placeName, type Place } from './places.js';
 import { inPrintOrder } from './print-order.js';
 
 /** What breaks a line, moves the cursor, or turns the text after it round. */
@@ -33,11 +33,15 @@ export function onOneLine(text: string): string {
   );
 }
 
+/** A file by the title of its plan, where it has one. */
+const titled = (title: string | undefined, place: string): string =>
+  title === undefined ? place : `${title} (${place})`;
+
 /** One fault on one line. */
 function faultLine(fault: PlanFault): string {
   const { part, title, heldBy, rule, message, field } = fault;
   const place = fault.inWords ?? fault.place;
-  const named = title === undefined ? place : `${title} (${place})`;
+  const named = titled(title, place);
   const inFile = part === undefined ? '' : ` at ${part}`;
   const plan = placeName({
     place: `${named}${inFile}`,
@@ -84,6 +88,15 @@ function mendFirst(ofReading: readonly PlanFault[]): readonly string[] {
       ];
 }
 
+/** Name what is linked with a file that could not be read, since what is found in it may follow from that. */
+const linkedLines = (linked: readonly Place[]): readonly string[] =>
+  linked.length === 0
+    ? []
+    : [
+        'Each of these is linked with a file that could not be read, so it may have errors that are not its own, and may lack some that are:',
+        ...linked.map(({ title, place }) => onOneLine(`- ${titled(title, place)}`)),
+      ];
+
 /**
  * The errors of a check, and under them what asks for a review, each under a heading with their
  * count. With no graph no plan is known to be above another. With no rule run nothing is known to
@@ -93,6 +106,7 @@ export function printCheck({
   rulesRan,
   faults,
   ofReading = [],
+  linkedWithUnread = [],
   toReview,
   graph,
 }: PlanCheck): readonly string[] {
@@ -102,6 +116,12 @@ export function printCheck({
     );
   const errors = section('Errors', linesOf(faults));
   return rulesRan
-    ? [...errors, ...mendFirst(ofReading), '', ...section('To review', linesOf(toReview))]
+    ? [
+        ...errors,
+        ...mendFirst(ofReading),
+        ...linkedLines(linkedWithUnread),
+        '',
+        ...section('To review', linesOf(toReview)),
+      ]
     : [...errors, '', NO_RULE_RUN];
 }

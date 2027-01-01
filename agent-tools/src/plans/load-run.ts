@@ -24,7 +24,8 @@ export interface GoalsOfRun {
 }
 
 /** The files of a run. */
-interface FilesOfRun extends Pick<PlanSet, 'plans' | 'records' | 'isPartOfSet'>, GoalsOfRun {}
+interface FilesOfRun
+  extends Pick<PlanSet, 'plans' | 'records' | 'isPartOfSet' | 'idsElsewhere'>, GoalsOfRun {}
 
 /** What of the ontology the files are read by. */
 interface OntologyOfRun {
@@ -35,12 +36,13 @@ interface OntologyOfRun {
 
 /** Load the pages of a run, and refuse an address of an entry or a gain that another file has too. */
 async function loadPages(
-  { plans, records, isPartOfSet = false }: FilesOfRun,
+  { plans, records, isPartOfSet = false, idsElsewhere = new Set() }: FilesOfRun,
   ontology: OntologyOfRun,
 ): Promise<Result<FrontMatterGraph, readonly FrontMatterError[]>> {
   const loaded = await loadPlans([...plans, ...records], {
     ...formsOf(ontology),
     isPartOfSet,
+    idsElsewhere,
   });
   const twice = loaded.ok ? entriesTwice(plans, loaded.value) : [];
   return twice.length > 0 ? err(twice) : loaded;

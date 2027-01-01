@@ -23,6 +23,7 @@ import { dataOf } from './main-facts.js';
 import type { PlaceFinder } from './find-places.js';
 import type { GoalFault } from './goals/read-goals.js';
 import { inWords } from './in-words.js';
+import { linkedWithLeftOut, withoutUnread } from './linked-with-unread.js';
 import { fileOf, placesOf, type Place } from './places.js';
 import type { NoTermError } from './run-facts.js';
 import { toldOnce, type OfReading } from './told-once.js';
@@ -56,6 +57,8 @@ export interface PlanCheck extends Found {
   readonly rulesRan: boolean;
   /** Those of the errors that were found in reading the files, before any rule was run. */
   readonly ofReading?: readonly PlanFault[];
+  /** Each file that is linked with one that could not be read, so that what the rules find in it may be wrong. */
+  readonly linkedWithUnread?: readonly Place[];
   /** What the rules ran over. None when no rule was run. */
   readonly graph?: PlanningGraph;
 }
@@ -123,14 +126,16 @@ const toUnreadOnMain = (file: UnreadIn): OfReading<PlanFault> => ({
 /** One graph of all that can be read, and what is wrong with the files that it was made without. */
 interface Built {
   readonly ofReading: readonly OfReading<PlanFault>[];
+  /** The run with only the files that can be read. */
+  readonly run: RunSet;
   /** None where a fault is told of no file that the run has, so that none can be left out. */
   readonly graph?: PlanningGraph;
 }
 
 /**
  * Make the graph of a run, and then without each file that has a fault, until all that are left can
- * be read. A plan whose link leads nowhere can itself be read, so it stays. Each time there are fewer
- * files, or the links are no longer looked up, so this ends.
+ * be read. A plan whose link leads nowhere can itself be read, so it stays. Links are looked up the first
+ * time alone, and after that there are fewer files each time, so this ends.
  */
 async function buildFromReadable(
   run: RunSet,
@@ -140,7 +145,7 @@ async function buildFromReadable(
 ): Promise<Result<Built, RulesError>> {
   const graph = await buildGraph(run, ontology, places);
   if (graph.ok) {
-    return ok({ ofReading: told, graph: graph.value });
+    return ok({ ofReading: told, run, graph: graph.value });
   }
   const faults = faultsOfFiles(graph.error);
   if (!faults.ok) {
@@ -150,7 +155,7 @@ async function buildFromReadable(
   const out = faults.value.filter(({ name }) => name !== 'links-nowhere');
   const rest = { ...withoutFiles(run, out), isPartOfSet: true };
   const isSame = run.isPartOfSet === true && countOfFiles(rest) === countOfFiles(run);
-  return isSame ? ok({ ofReading }) : buildFromReadable(rest, ontology, places, ofReading);
+  return isSame ? ok({ ofReading, run }) : buildFromReadable(rest, ontology, places, ofReading);
 }
 
 function toRuleFaults(finding: Finding, graph: PlanningGraph): readonly PlanFault[] {
@@ -205,7 +210,7 @@ export async function findFaults(
  *
  * A file that cannot be read is an error, one also where main has it so too, and the rules are run over
  * all the others. A rule that looks at several plans then judges a part of them, so an error of another
- * plan may follow from that file.
+ * plan may follow from that file. Each plan that is linked with one is therefore named.
  *
  * @param places - Where the places that the plans name are looked for.
  * @param now - The time that a rule may ask for, as an `xsd:dateTime`. A rule
@@ -218,13 +223,11 @@ export async function checkPlans(
   now?: string,
 ): Promise<Result<PlanCheck, RulesError>> {
   const { unread = [], unreadOnMain = [] } = runSet;
-  const readable =
-    unread.length === 0 ? runSet : { ...withoutFiles(runSet, unread), isPartOfSet: true };
   const told = [
     ...unread.map((file) => ({ fault: toUnreadFault(file) })),
     ...unreadOnMain.map(toUnreadOnMain),
   ];
-  const built = await buildFromReadable(readable, ontology, places, told);
+  const built = await buildFromReadable(withoutUnread(runSet), ontology, places, told);
   if (!built.ok) {
     return built;
   }
@@ -239,6 +242,7 @@ export async function checkPlans(
         rulesRan: true,
         faults: [...ofReading, ...found.value.faults],
         ofReading,
+        linkedWithUnread: linkedWithLeftOut(runSet, built.value.run, graph),
         toReview: found.value.toReview,
         graph,
       })

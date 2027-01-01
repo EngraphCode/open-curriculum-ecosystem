@@ -90,8 +90,9 @@ function survey({ inFolder, others }: Files, plansFolder: string, words: PlanWor
 }
 
 /** Say of a page that is taken for a plan what to do with it. */
-const notTurtle = ({ path }: PlanFile): Unread => ({
+const notTurtle = ({ path, text }: PlanFile): Unread => ({
   path,
+  text,
   error: {
     name: 'plan-not-turtle',
     message:
