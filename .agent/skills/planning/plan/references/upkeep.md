@@ -88,7 +88,7 @@ Upkeep is real work, however often it comes back. **Every item takes a live plac
 
 Rules 21 and 30 in `.agent/rules/planning-and-delivery.md` give the order, the active path and what overrides it. Removing the exposure of a critical advisory ends harm, and comes before the order. What is left of its answer is a critical fix, and a bug fix is a fix. Inward-facing work counts as features.
 
-The order guides judgement. Work in hand finishes the work plan or job card that it is on, then yields.
+Take work in that order. Work in hand finishes the work plan or job card that it is on, then yields.
 
 ## When the cause is not known
 
