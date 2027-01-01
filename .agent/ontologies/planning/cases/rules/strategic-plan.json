@@ -18,9 +18,7 @@
       "rule": "strategic-plan-serves",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -39,9 +37,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -65,9 +61,7 @@
       "rule": "strategic-plan-agreed",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -91,9 +85,7 @@
       "rule": "strategic-plan-state",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -103,9 +95,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -129,9 +119,7 @@
       "rule": "strategic-plan-place",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -141,9 +129,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -167,9 +153,7 @@
       "rule": "strategic-plan-appetite",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -179,9 +163,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -191,9 +173,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -201,9 +181,7 @@
               "to": "appetite: 0\n"
             }
           ],
-          "also": [
-            "cap-appetite at example/strategic-plans/first-loans.md"
-          ]
+          "also": ["cap-appetite at example/strategic-plans/first-loans.md"]
         }
       ],
       "twins": [
@@ -220,9 +198,7 @@
       "rule": "strategic-plan-criteria",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/more-1.md"
-          ],
+          "at": ["example/strategic-plans/more-1.md"],
           "changes": [
             {
               "copy": "example/strategic-plans/first-loans.md",
@@ -256,9 +232,7 @@
       "rule": "strategic-plan-section-why",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -268,9 +242,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -280,9 +252,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -292,9 +262,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -304,9 +272,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -316,9 +282,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -331,14 +295,10 @@
               "to": ""
             }
           ],
-          "also": [
-            "plan-impact at example/strategic-plans/first-loans.md"
-          ]
+          "also": ["plan-impact at example/strategic-plans/first-loans.md"]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -351,9 +311,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "do": "the strategic plan has none of the five"
@@ -368,9 +326,7 @@
           }
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -390,9 +346,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "do": "the strategic plan has none of the five"
@@ -421,9 +375,7 @@
       "rule": "strategic-plan-section-outcome",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -433,9 +385,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -445,9 +395,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -471,9 +419,7 @@
       "rule": "strategic-plan-section-who-gains",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -483,9 +429,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -495,9 +439,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -507,9 +449,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -519,9 +459,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -555,9 +493,7 @@
       "rule": "strategic-plan-no-other",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -567,9 +503,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -579,9 +513,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -591,9 +523,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",

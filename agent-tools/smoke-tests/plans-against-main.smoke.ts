@@ -36,7 +36,7 @@ WHERE {
   FILTER(?is != ?was)
 }
 `;
-const LISTS = { read_with: ['alpha'], left_to_another_check: [], not_real: [] };
+const LISTS = { read_with: ['alpha'] };
 
 const root = mkdtempSync(join(tmpdir(), 'plans-against-main-smoke-'));
 

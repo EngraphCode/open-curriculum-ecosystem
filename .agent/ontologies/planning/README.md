@@ -42,7 +42,7 @@ For the plans of another repository, add `--root <its name>=<whole path of its f
 
 **A new repository first needs three things,** before the first stamp: a git checkout, as `git init -b main` makes; the
 list of the repositories that its plans are read with, in `.agent/plans/repositories.json`, which for a repository by
-itself is `{ "read_with": ["<its name>"], "left_to_another_check": [], "not_real": [] }`; and a first commit on `main`
+itself is `{ "read_with": ["<its name>"] }`; and a first commit on `main`
 with that list in it, since the check compares the plans with those of main. While it has no remote, add
 `--against main` to the check.
 
@@ -52,19 +52,19 @@ The six levels of plan, the goals that stand above them, what each holds, how th
 program holds them to. To change anything here, follow
 [changing the framework](../../skills/planning/plan/references/changing-the-framework.md).
 
-| File or folder       | What it holds                                                                                       |
-| -------------------- | --------------------------------------------------------------------------------------------------- |
-| `planning.ttl`       | The terms, in OWL: classes, properties, listed values and sizes                                     |
-| `borrowed-terms.ttl` | Every term of another vocabulary that a query or a shape may name, with its reason                  |
-| `states-meant.ttl`   | The states that a shape, an answer or a relation means by name, and why                             |
-| `context.jsonld`     | The word that an author types for each term                                                         |
-| `shapes/`            | The rules that are shapes, in SHACL, a file for each level, and what is said of each                |
-| `queries/rules/`     | The rules that are queries, in SPARQL, a file for each rule                                         |
-| `queries/relations/` | The relations that are derived before the rules run, a `CONSTRUCT` for each                         |
-| `rules/`             | What each rule of `queries/rules/` calculates, a file for each family                               |
-| `queries/answers/`   | The queries that the command prints the answers of                                                  |
-| `themes.ttl`         | The themes of this repository                                                                       |
-| `version.ttl`        | The version, of the text of every file above but the answers and the themes                         |
+| File or folder       | What it holds                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `planning.ttl`       | The terms, in OWL: classes, properties, listed values and sizes                                                                                                                                                                                                                                                                                                      |
+| `borrowed-terms.ttl` | Every term of another vocabulary that a query or a shape may name, with its reason                                                                                                                                                                                                                                                                                   |
+| `states-meant.ttl`   | The states that a shape, an answer or a relation means by name, and why                                                                                                                                                                                                                                                                                              |
+| `context.jsonld`     | The word that an author types for each term                                                                                                                                                                                                                                                                                                                          |
+| `shapes/`            | The rules that are shapes, in SHACL, a file for each level, and what is said of each                                                                                                                                                                                                                                                                                 |
+| `queries/rules/`     | The rules that are queries, in SPARQL, a file for each rule                                                                                                                                                                                                                                                                                                          |
+| `queries/relations/` | The relations that are derived before the rules run, a `CONSTRUCT` for each                                                                                                                                                                                                                                                                                          |
+| `rules/`             | What each rule of `queries/rules/` calculates, a file for each family                                                                                                                                                                                                                                                                                                |
+| `queries/answers/`   | The queries that the command prints the answers of                                                                                                                                                                                                                                                                                                                   |
+| `themes.ttl`         | The themes of this repository                                                                                                                                                                                                                                                                                                                                        |
+| `version.ttl`        | The version, of the text of every file above but the answers and the themes                                                                                                                                                                                                                                                                                          |
 | `cases/`             | For each rule, sets of plans that it refuses, or for which it asks for a review, and near twins that pass. In `made-up-project/`, a whole example to read, from a vision to a job card, which no rule's cases use. Two things there are laid out as cases are: in a repository, an ended plan stays in its folder, and requests stand in the register, not in pages. |
 
 All that a plan names, and each term, rule, shape and theme that the ontology names, has a UUIDv7, and the rule
@@ -79,11 +79,13 @@ cases are in `cases/rules/<family>.json`. The rules that are shapes are in a fam
 file in `shapes/`, and the faults that stop a page from being read are in the family `reading`. A rule whose cases are
 in the file of another family is refused by name.
 
-**A rule refuses, or it asks for a review.** Its severity says which, in its query and in what is said of it: `sh:Violation` is an
-error, and `sh:Warning` is printed under "To review" and changes no exit code. The nine rules of `caps` that hold a count
-of plans against a number of our own ask: a passed number is a reason to look at the plans as a whole, and stops nothing.
-`cap-appetite`, `appetite-raised`, `cap-yielded`, `yielded-with-a-place-free`, `new-work-while-yielded` and `over-size`
-refuse.
+**A broken rule is always an error.** The severity of each rule is `sh:Violation`, in its query and in what is said of it, and
+`ontology-rules` refuses any other.
+
+**One folder of plans is passed over,** in every repository: `records/non-compliant-plans/`. No list can name another.
+
+**A plan that is a Markdown page is refused,** by `prose-not-in-entries`, since a page has no word for an entry. The templates and
+the cases are still pages.
 
 The families of the rules that are queries:
 
@@ -151,12 +153,12 @@ In a plan in Turtle, with a new id for the pause from `--ids`:
 For each property of a plan, a criterion or a proof, and for the `request` of an entry of `requests`, a `plan:Staying`
 in `planning.ttl` says from when it stays as the main branch has it, with the reason:
 
-| Moment             | It is compared                                                                 |
-| ------------------ | ------------------------------------------------------------------------------ |
-| `plan:always`      | From when the main branch has it                                               |
-| `plan:onceStarted` | Where the main branch has the plan as started, also where it is opened again   |
-| `plan:onceEnded`   | Where the plan has ended with what it promised, both there and here            |
-| `plan:never`       | Not by this. The reason names another rule where one holds it to something     |
+| Moment             | It is compared                                                               |
+| ------------------ | ---------------------------------------------------------------------------- |
+| `plan:always`      | From when the main branch has it                                             |
+| `plan:onceStarted` | Where the main branch has the plan as started, also where it is opened again |
+| `plan:onceEnded`   | Where the plan has ended with what it promised, both there and here          |
+| `plan:never`       | Not by this. The reason names another rule where one holds it to something   |
 
 The one rule `stays-as-main-has-it` compares them all, and its message says the `plan:whenLate` of the line. Of a link it
 compares where the link leads, and not its `id`. Where the line says `plan:growsUntilEnded`, something may be added until
@@ -422,8 +424,7 @@ So `cap-yielded` and `yielded-with-a-place-free` refuse only in a run that reads
 says so of each plan that has yielded. The print names each plan that has yielded in a run over several too, since no
 rule can tell which of the live plans should have yielded.
 
-Each list is a `plan:RepositoryList`, with a `plan:listOf`, a `plan:readWith` for each name and a `plan:leavesFolder` for
-each folder in `left_to_another_check`, today and in `plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no
+Each list is a `plan:RepositoryList`, with a `plan:listOf`, and a `plan:readWith` for each name, today and in `plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no
 plan under way in it, nor on its main branch: a plan that ends there is merged first. An initiative that is inactive there is not under way, so
 the name may go, and the limit on inactive initiatives is then counted without it. The `--root` for it goes in a later change, once the list on main no longer names it.
 
@@ -448,8 +449,8 @@ request which is in none is refused. Where none was, the print gives each `id` t
 
 The print says how many requests each register holds, and first how many of the open ones no plan that was read names, or
 only plans that were stopped or retired, also where a plan breaks a rule. A decision record counts as a plan here. That
-one names a request does not say that it does all of it, and a plan may do one that it does not name. A plan in a folder
-of `left_to_another_check` is not read, so the print names those folders under the requests, as "Folders of plans not
+one names a request does not say that it does all of it, and a plan may do one that it does not name. A plan in
+`records/non-compliant-plans/` is not read, so the print names that folder under the requests, as "Folders of plans not
 read here".
 
 ## What main held

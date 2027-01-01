@@ -17,7 +17,7 @@ import type { PlanningOntology } from '../build-graph.js';
 import type { PlanCheck } from '../check-plans.js';
 import { QUERY_ENDING } from '../read-ontology.js';
 import { PLAN, PLAN_BASE } from '../vocabulary.js';
-import { NOTHING, otherwiseThan } from './case-differences.js';
+import { notOfPages, otherwiseThan } from './case-differences.js';
 import { putIds, type Change, type RelationCases, type RelationSet } from './case-form.js';
 
 /** The name of a relation, from that of its file. */
@@ -118,9 +118,9 @@ function judgeSet(
     const why = faults.map(({ place, message }) => `${place} ${message}`).join(' ');
     return [`cannot be run: ${why}`];
   }
-  // A set is plans that may stand, as a twin of a rule is, so that a relation is held to nothing else.
+  // A set is plans that may stand, as a twin of a rule is, but for what the case itself names.
   return [
-    ...otherwiseThan(laid.value, NOTHING),
+    ...otherwiseThan({ faults: notOfPages(faults, set.also) }, { faults: set.also, says: {} }),
     ...relationDifferences(set, statementsOf(madeIn(graph.derived, relation)), ids),
   ];
 }

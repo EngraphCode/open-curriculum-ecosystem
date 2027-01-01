@@ -27,8 +27,6 @@ const DELIVERY_FILE = `${TIERS}/delivery-plan.md`;
 const WORK_FILE = `${TIERS}/work-plan.md`;
 const lists = JSON.stringify({
   read_with: ['alpha', 'beta'],
-  left_to_another_check: [],
-  not_real: [],
 });
 const alpha: Tree = {
   [LISTS]: lists,

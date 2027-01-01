@@ -12,9 +12,7 @@
       "rule": "wrong-place",
       "refused": [
         {
-          "at": [
-            "example/vision.md"
-          ],
+          "at": ["example/vision.md"],
           "changes": [
             {
               "move": "example/planning-vision.md",
@@ -26,9 +24,7 @@
           }
         },
         {
-          "at": [
-            "example/strategic-plans/list.md"
-          ],
+          "at": ["example/strategic-plans/list.md"],
           "changes": [
             {
               "move": "example/work-plans/list.md",
@@ -40,9 +36,7 @@
           }
         },
         {
-          "at": [
-            "example/work-plans/shelf/list.md"
-          ],
+          "at": ["example/work-plans/shelf/list.md"],
           "changes": [
             {
               "move": "example/work-plans/list.md",
@@ -163,7 +157,8 @@
             "example/work-plans/list.md",
             "example/work-plans/sign.md",
             "example/job-cards/which-names.md",
-            "example/opening-hours.md"
+            "example/opening-hours.md",
+            "example/work-plans/label.md"
           ],
           "changes": [
             {
@@ -175,9 +170,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -187,9 +180,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -202,14 +193,10 @@
               "to": "title: Put up the sign\ndocuments:\n  - id: {new2}\n    path: guide.md\n"
             }
           ],
-          "also": [
-            "path-form at example/work-plans/sign.md"
-          ]
+          "also": ["path-form at example/work-plans/sign.md"]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -227,9 +214,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -247,9 +232,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-labels.md"
-          ],
+          "at": ["example/job-cards/which-labels.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -272,14 +255,114 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "state: live\n",
               "to": "state: live\npaused:\n  - id: {new1}\n    on: 2026-01-09\n    path: another/docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/job-cards/which-names.md"],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": "        runs: another/tests/pairs.test.ts\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "{{stopped, with the reason}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/job-cards/which-names.md"],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": "        runs: another/tests/pairs.test.ts\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{{what the proof runs}}",
+              "to": "        runs: another/tests/page.test.ts\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "{{stopped, with the reason}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{what the proof runs}}",
+              "to": "        runs: another/tests/page.test.ts\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md",
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "unread": "example"
+            },
+            {
+              "remove": "example/opening-hours.md"
+            },
+            {
+              "remove": "example/job-cards/which-names.md"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
             }
           ]
         }
@@ -296,97 +379,11 @@
           },
           {
             "listOf": "example",
-            "readWith": [
-              "example",
-              "another"
-            ]
+            "readWith": ["example", "another"]
           },
           {
             "write": "another/planning-vision.md",
             "text": "---\nid: {new1}\nversion: 01a2b941-3aee-7653-80f2-0bdd7d9760f2\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-7585-80f2-0bdd7d9760f2\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
-          }
-        ],
-        [
-          {
-            "unread": "example"
-          },
-          {
-            "remove": "example/opening-hours.md"
-          },
-          {
-            "remove": "example/job-cards/which-names.md"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "mainHeldThis": true
-          }
-        ],
-        [
-          {
-            "in": "example/work-plans/list.md",
-            "from": "{{what the proof runs}}",
-            "to": "        runs: another/tests/page.test.ts\n"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "mainHeldThis": true
-          }
-        ],
-        [
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "{{what the proof runs}}",
-            "to": "        runs: another/tests/page.test.ts\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "{{stopped, with the reason}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
-          }
-        ],
-        [
-          {
-            "in": "example/job-cards/which-names.md",
-            "from": "        runs: example/scripts/pairs.ts\n",
-            "to": "        runs: another/tests/pairs.test.ts\n"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "mainHeldThis": true
-          }
-        ],
-        [
-          {
-            "in": "example/job-cards/which-names.md",
-            "from": "        runs: example/scripts/pairs.ts\n",
-            "to": "        runs: another/tests/pairs.test.ts\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-            "to": ""
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "{{stopped, with the reason}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
           }
         ]
       ]
@@ -407,9 +404,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -424,9 +419,7 @@
           ]
         },
         {
-          "at": [
-            "example/opening-hours.md"
-          ],
+          "at": ["example/opening-hours.md"],
           "changes": [
             {
               "in": "example/opening-hours.md",
@@ -436,9 +429,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -448,9 +439,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -465,9 +454,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -480,14 +467,10 @@
               "to": "title: Put up the sign\ndocuments:\n  - id: {new2}\n    path: example/docs/*\n"
             }
           ],
-          "also": [
-            "path-form at example/work-plans/sign.md"
-          ]
+          "also": ["path-form at example/work-plans/sign.md"]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/label.md",
@@ -502,9 +485,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/label.md",
@@ -539,9 +520,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -578,9 +557,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -600,9 +577,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/work-plans/label.md",
@@ -640,9 +615,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "do": "a test that is not there proves the shelf"
@@ -650,9 +623,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "in": "example/work-plans/label.md",
@@ -678,9 +649,7 @@
           }
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/label.md",
@@ -703,14 +672,10 @@
               "to": "        runs: example/tests/loans.test.ts\n"
             }
           ],
-          "also": [
-            "starts-too-early at example/work-plans/list.md"
-          ]
+          "also": ["starts-too-early at example/work-plans/list.md"]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -723,9 +688,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/more.md"
-          ],
+          "at": ["example/initiatives/more.md"],
           "changes": [
             {
               "do": "a test that is not there proves a second initiative"
@@ -749,12 +712,11 @@
             {
               "agree": "example/initiatives/more.md"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -769,9 +731,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -792,9 +752,7 @@
           }
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -804,9 +762,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-labels.md"
-          ],
+          "at": ["example/job-cards/which-labels.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -829,14 +785,142 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "state: live\n",
               "to": "state: live\npaused:\n  - id: {new1}\n    on: 2026-01-09\n    path: example/docs/gone.md\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/job-cards/which-names.md"],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": "{{what a test that is not there runs}}"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "{{the script of the step}}",
+              "to": "    script: example/scripts/none.ts\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/none.ts\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node tests/loans.test.ts\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "{{stopped, with the reason}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/job-cards/which-names.md"],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "{{the script of the step}}",
+              "to": "    script: example/scripts/none.ts\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/none.ts\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/job-cards/which-names.md"],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": "{{what a test that is not there runs}}"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "{{the script of the step}}",
+              "to": "    script: example/scripts/none.ts\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/none.ts\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node tests/loans.test.ts\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/label.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "title: Label the shelf\n",
+              "to": "title: Label the shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/gone.md\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/initiatives/more.md"],
+          "changes": [
+            {
+              "do": "a test that is not there proves a second initiative"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: met\n"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/label.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "{{what the proof runs}}",
+              "to": "        runs: example/tests/loans.test.ts\n"
+            },
+            {
+              "mainHeldThis": true
             }
           ]
         }
@@ -887,68 +971,71 @@
             "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/shelf/list.md\n"
           }
         ],
-        [
-          {
-            "copy": "example/delivery-plans/book.md",
-            "to": "example/delivery-plans/more-1.md",
-            "title": "More of it 1"
-          },
-          {
-            "copy": "example/work-plans/label.md",
-            "to": "example/work-plans/more-1.md",
-            "title": "The job of more-1"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "state: named\nkind: new work\nplace: 2",
-            "to": "state: live\nkind: bug fix"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "kind: bug fix\nserves:\n  - id: b0000009-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b0000009-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "after two open mornings.\n",
-            "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "plan: {shelf}",
-            "to": "plan: b0000009-0000-7000-8000-00000000002a"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/more-1.md\n  - example/docs/guide.md"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "state: done",
-            "to": "state: open"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "kind: new work",
-            "to": "kind: bug fix"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "title: More of it 1\n",
-            "to": "title: More of it 1\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "state: live\nkind: bug fix",
-            "to": "state: written\nkind: bug fix"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "title: The job of more-1\n",
-            "to": "title: The job of more-1\ndocuments:\n  - id: {new2}\n    path: example/shelf/list.md\n"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more-1.md",
+              "title": "More of it 1"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more-1.md",
+              "title": "The job of more-1"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "state: named\nkind: new work\nplace: 2",
+              "to": "state: live\nkind: bug fix"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "kind: bug fix\nserves:\n  - id: b0000009-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b0000009-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "after two open mornings.\n",
+              "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "plan: {shelf}",
+              "to": "plan: b0000009-0000-7000-8000-00000000002a"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more-1.md\n  - example/docs/guide.md"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "state: done",
+              "to": "state: open"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "kind: new work",
+              "to": "kind: bug fix"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "title: More of it 1\n",
+              "to": "title: More of it 1\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "state: live\nkind: bug fix",
+              "to": "state: written\nkind: bug fix"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "title: The job of more-1\n",
+              "to": "title: The job of more-1\ndocuments:\n  - id: {new2}\n    path: example/shelf/list.md\n"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
         [
           {
             "in": "example/work-plans/list.md",
@@ -1053,16 +1140,6 @@
         ],
         [
           {
-            "in": "example/work-plans/label.md",
-            "from": "{{what the proof runs}}",
-            "to": "        runs: example/tests/loans.test.ts\n"
-          },
-          {
-            "mainHeldThis": true
-          }
-        ],
-        [
-          {
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
             "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
@@ -1078,53 +1155,36 @@
             "do": "a test that is not there proves a second initiative"
           }
         ],
-        [
-          {
-            "do": "a test that is not there proves a second initiative"
-          },
-          {
-            "do": "the ladder serves the second initiative"
-          },
-          {
-            "place": "example/tests/loans.test.ts"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
-            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "state: active\n",
-            "to": "state: met\n"
-          },
-          {
-            "agree": "example/initiatives/more.md"
-          }
-        ],
-        [
-          {
-            "do": "a test that is not there proves a second initiative"
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "state: active\n",
-            "to": "state: met\n"
-          },
-          {
-            "mainHeldThis": true
-          }
-        ],
-        [
-          {
-            "in": "example/work-plans/label.md",
-            "from": "title: Label the shelf\n",
-            "to": "title: Label the shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/gone.md\n"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "do": "a test that is not there proves a second initiative"
+            },
+            {
+              "do": "the ladder serves the second initiative"
+            },
+            {
+              "place": "example/tests/loans.test.ts"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: met\n"
+            },
+            {
+              "agree": "example/initiatives/more.md"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
         [
           {
             "in": "example/work-plans/list.md",
@@ -1209,115 +1269,36 @@
             "to": "state: done\n"
           }
         ],
-        [
-          {
-            "place": "example/tests/loans.test.ts"
-          },
-          {
-            "do": "a test that is not there proves a second initiative"
-          },
-          {
-            "do": "the ladder serves the second initiative"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "state: active\n",
-            "to": "state: met\n"
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
-            "to": "  - id: {new9}\n    at: 2026-03-09T09:00:00Z\n"
-          },
-          {
-            "agree": "example/initiatives/more.md"
-          }
-        ],
-        [
-          {
-            "in": "example/job-cards/which-names.md",
-            "from": "        runs: example/scripts/pairs.ts\n",
-            "to": "{{what a test that is not there runs}}"
-          },
-          {
-            "in": "example/job-cards/which-names.md",
-            "from": "{{the script of the step}}",
-            "to": "    script: example/scripts/none.ts\n"
-          },
-          {
-            "in": "example/job-cards/which-names.md",
-            "from": "    command: node scripts/pairs.ts\n",
-            "to": "    command: node scripts/none.ts\n"
-          },
-          {
-            "in": "example/job-cards/which-names.md",
-            "from": "        command: node scripts/pairs.ts --count shelf\n",
-            "to": "        command: node tests/loans.test.ts\n"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "mainHeldThis": true
-          }
-        ],
-        [
-          {
-            "in": "example/job-cards/which-names.md",
-            "from": "{{the script of the step}}",
-            "to": "    script: example/scripts/none.ts\n"
-          },
-          {
-            "in": "example/job-cards/which-names.md",
-            "from": "    command: node scripts/pairs.ts\n",
-            "to": "    command: node scripts/none.ts\n"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          }
-        ],
-        [
-          {
-            "in": "example/job-cards/which-names.md",
-            "from": "        runs: example/scripts/pairs.ts\n",
-            "to": "{{what a test that is not there runs}}"
-          },
-          {
-            "in": "example/job-cards/which-names.md",
-            "from": "{{the script of the step}}",
-            "to": "    script: example/scripts/none.ts\n"
-          },
-          {
-            "in": "example/job-cards/which-names.md",
-            "from": "    command: node scripts/pairs.ts\n",
-            "to": "    command: node scripts/none.ts\n"
-          },
-          {
-            "in": "example/job-cards/which-names.md",
-            "from": "        command: node scripts/pairs.ts --count shelf\n",
-            "to": "        command: node tests/loans.test.ts\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-            "to": ""
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "{{stopped, with the reason}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "place": "example/tests/loans.test.ts"
+            },
+            {
+              "do": "a test that is not there proves a second initiative"
+            },
+            {
+              "do": "the ladder serves the second initiative"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: met\n"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-03-09T09:00:00Z\n"
+            },
+            {
+              "agree": "example/initiatives/more.md"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
         [
           {
             "mainHeldThis": true
@@ -1344,9 +1325,7 @@
       "rule": "path-form",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1356,9 +1335,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1373,9 +1350,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1385,9 +1360,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1397,9 +1370,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1409,9 +1380,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1421,9 +1390,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1433,9 +1400,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1445,9 +1410,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1457,9 +1420,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1469,9 +1430,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "place": "example/tests/"
@@ -1484,9 +1443,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1501,9 +1458,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1513,9 +1468,7 @@
           ]
         },
         {
-          "at": [
-            "example/opening-hours.md"
-          ],
+          "at": ["example/opening-hours.md"],
           "changes": [
             {
               "in": "example/opening-hours.md",
@@ -1525,9 +1478,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1535,14 +1486,10 @@
               "to": "estimate_minutes: 2\nwrites:\n  - example/\n"
             }
           ],
-          "also": [
-            "card-writes-within at example/job-cards/which-names.md"
-          ]
+          "also": ["card-writes-within at example/job-cards/which-names.md"]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1552,9 +1499,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1604,9 +1549,7 @@
       "rule": "command-runs-script",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1616,9 +1559,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1626,14 +1567,10 @@
               "to": "    command: node example/scripts/pairs.ts\n"
             }
           ],
-          "also": [
-            "path-not-named at example/job-cards/which-names.md"
-          ]
+          "also": ["path-not-named at example/job-cards/which-names.md"]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1669,9 +1606,7 @@
       "rule": "path-not-named",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1681,9 +1616,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1693,9 +1626,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1705,9 +1636,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "place": "example/shelf/"
@@ -1725,9 +1654,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "place": "example/shelf/"
@@ -1745,9 +1672,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1757,9 +1682,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1769,9 +1692,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1786,9 +1707,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1803,9 +1722,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1820,9 +1737,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1832,9 +1747,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1844,9 +1757,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1856,9 +1767,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1868,9 +1777,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1885,9 +1792,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1897,9 +1802,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",

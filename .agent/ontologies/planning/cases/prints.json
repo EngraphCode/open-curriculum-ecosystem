@@ -12,19 +12,13 @@
           "In progress (1)",
           "- The shelf and its list (example/delivery-plans/shelf.md): 2 open, 1 done, 0 stopped"
         ],
-        "ready": [
-          "Ready (1)",
-          "- List the tools (example/work-plans/list.md)"
-        ],
+        "ready": ["Ready (1)", "- List the tools (example/work-plans/list.md)"],
         "notReady": [
           "Not ready (1)",
           "- Put up the sign (example/work-plans/sign.md)",
           "  - waits for List the tools (example/work-plans/list.md)"
         ],
-        "nobodyActing": [
-          "Stated with nobody acting (0)",
-          "none"
-        ],
+        "nobodyActing": ["Stated with nobody acting (0)", "none"],
         "map": [
           "What serves what (9)",
           "- The vision of the tool library (example/planning-vision.md)",
@@ -37,10 +31,7 @@
           "        - Put up the sign (example/work-plans/sign.md): open",
           "      - The loans book (example/delivery-plans/book.md): named"
         ],
-        "withoutAgreement": [
-          "Goes ahead without an agreement of its own (0)",
-          "none"
-        ]
+        "withoutAgreement": ["Goes ahead without an agreement of its own (0)", "none"]
       }
     },
     {
@@ -66,10 +57,7 @@
         }
       ],
       "sections": {
-        "ready": [
-          "Ready (1)",
-          "- List the tools (example/work-plans/list.md)"
-        ],
+        "ready": ["Ready (1)", "- List the tools (example/work-plans/list.md)"],
         "notReady": [
           "Not ready (1)",
           "- Put up the sign (example/work-plans/sign.md)",
@@ -141,10 +129,7 @@
           "In progress (1)",
           "- The shelf and its list (example/delivery-plans/shelf.md): 0 open, 3 done, 0 stopped"
         ],
-        "ready": [
-          "Ready (0)",
-          "none"
-        ],
+        "ready": ["Ready (0)", "none"],
         "nobodyActing": [
           "Stated with nobody acting (1)",
           "- The shelf and its list (example/delivery-plans/shelf.md): its work has all ended, and it is still live"
@@ -178,10 +163,7 @@
         }
       ],
       "sections": {
-        "inProgress": [
-          "In progress (0)",
-          "none"
-        ],
+        "inProgress": ["In progress (0)", "none"],
         "nobodyActing": [
           "Stated with nobody acting (1)",
           "- The first loans (example/strategic-plans/first-loans.md): is active and has no live delivery plan"
@@ -198,10 +180,7 @@
         }
       ],
       "sections": {
-        "ready": [
-          "Ready (1)",
-          "- List the tools (example/work-plans/list.md)"
-        ],
+        "ready": ["Ready (1)", "- List the tools (example/work-plans/list.md)"],
         "notReady": [
           "Not ready (1)",
           "- Put up the sign (example/work-plans/sign.md)",
@@ -274,7 +253,11 @@
           "- Put up the sign (example/work-plans/sign.md)",
           "  - waits for List the tools (example/work-plans/list.md)"
         ]
-      }
+      },
+      "also": [
+        "ended-with-unmet at example/strategic-plans/yard.md",
+        "starts-too-early at example/delivery-plans/more-1.md"
+      ]
     },
     {
       "says": "an agreed plan has a proof that nobody writes yet",
@@ -313,10 +296,7 @@
         }
       ],
       "sections": {
-        "unwrittenProofs": [
-          "Proofs that nobody writes yet (0)",
-          "none"
-        ]
+        "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"]
       }
     },
     {
@@ -397,10 +377,7 @@
         }
       ],
       "sections": {
-        "unwrittenProofs": [
-          "Proofs that nobody writes yet (0)",
-          "none"
-        ]
+        "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"]
       }
     },
     {
@@ -426,11 +403,9 @@
         }
       ],
       "sections": {
-        "unwrittenProofs": [
-          "Proofs that nobody writes yet (0)",
-          "none"
-        ]
-      }
+        "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"]
+      },
+      "also": ["place-not-found at example/work-plans/label.md"]
     },
     {
       "says": "the proof of an initiative and that of a strategic plan name no file yet",
@@ -489,10 +464,7 @@
         }
       ],
       "sections": {
-        "unwrittenProofs": [
-          "Proofs that nobody writes yet (0)",
-          "none"
-        ]
+        "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"]
       }
     },
     {
@@ -819,7 +791,8 @@
           "- Put back the line on the ladder (example/job-cards/ladder-line.md)",
           "- List the tools (example/work-plans/list.md)"
         ]
-      }
+      },
+      "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
     },
     {
       "says": "a plan has yielded, and this repository is read alone",
@@ -838,10 +811,7 @@
         }
       ],
       "sections": {
-        "inProgress": [
-          "In progress (0)",
-          "none"
-        ],
+        "inProgress": ["In progress (0)", "none"],
         "yielded": [
           "Yielded (1)",
           "- The shelf and its list (example/delivery-plans/shelf.md): has yielded its live place, and this run reads one repository alone. The plan of upkeep that took the place may be in another, so only a run that reads all the repositories of the project can refuse this"
@@ -860,17 +830,11 @@
         },
         {
           "listOf": "example",
-          "readWith": [
-            "example",
-            "another"
-          ]
+          "readWith": ["example", "another"]
         },
         {
           "listOf": "another",
-          "readWith": [
-            "another",
-            "example"
-          ]
+          "readWith": ["another", "example"]
         },
         {
           "write": "example/delivery-plans/upkeep.md",
@@ -974,11 +938,9 @@
         }
       ],
       "sections": {
-        "withoutAgreement": [
-          "Goes ahead without an agreement of its own (0)",
-          "none"
-        ]
-      }
+        "withoutAgreement": ["Goes ahead without an agreement of its own (0)", "none"]
+      },
+      "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
     },
     {
       "says": "a bug fix that nobody agreed to was stopped",
@@ -994,10 +956,7 @@
         }
       ],
       "sections": {
-        "withoutAgreement": [
-          "Goes ahead without an agreement of its own (0)",
-          "none"
-        ]
+        "withoutAgreement": ["Goes ahead without an agreement of its own (0)", "none"]
       }
     },
     {
@@ -1075,7 +1034,8 @@
           "- Mend the list (example/work-plans/alone.md): maintenance, open. It restores The ladder for everybody (example/strategic-plans/yard.md), under the agreement to that",
           "- Put back the line on the ladder (example/job-cards/ladder-line.md): maintenance, open. It restores The ladder for everybody (example/strategic-plans/yard.md), under the agreement to that"
         ]
-      }
+      },
+      "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
     },
     {
       "says": "maintenance that is one work plan was stopped, and a delivery plan of maintenance was dropped before it started",
@@ -1124,7 +1084,8 @@
           "Goes ahead without an agreement of its own (1)",
           "- Mend the list (example/work-plans/alone.md): maintenance, stopped. It restores The notice of opening hours (example/opening-hours.md)"
         ]
-      }
+      },
+      "also": ["place-not-found at example/work-plans/alone.md"]
     },
     {
       "says": "maintenance inside a live delivery plan is the work of that plan",
@@ -1136,10 +1097,7 @@
         }
       ],
       "sections": {
-        "withoutAgreement": [
-          "Goes ahead without an agreement of its own (0)",
-          "none"
-        ]
+        "withoutAgreement": ["Goes ahead without an agreement of its own (0)", "none"]
       }
     },
     {
@@ -1252,7 +1210,8 @@
           "What has happened (1)",
           "- The ladder for everybody (example/strategic-plans/yard.md): its criterion \"Every household can take the ladder from the yard.\" was repaired 3 times. Whoever repairs it next steps back, and looks for the cause"
         ]
-      }
+      },
+      "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
     },
     {
       "says": "a strategic plan has one start left, and one thing was repaired twice, with a third repair open and maintenance done",
@@ -1403,7 +1362,8 @@
           "What has happened (1)",
           "- The ladder for everybody (example/strategic-plans/yard.md): its criterion \"Every household can take the ladder from the yard.\" has 1 repair done and 3 in hand. What is in hand goes on. Whoever runs it steps back now, and looks for the cause"
         ]
-      }
+      },
+      "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
     },
     {
       "says": "of four repairs of one criterion two are done, one is only written and one is only named",
@@ -1442,7 +1402,8 @@
       ],
       "sections": {
         "events": []
-      }
+      },
+      "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
     },
     {
       "says": "a strategic plan has ended with its appetite used up",

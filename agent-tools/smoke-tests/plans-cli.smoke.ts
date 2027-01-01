@@ -43,8 +43,6 @@ const CASE_FILE = '.agent/ontologies/planning/cases/rules/proofs.json';
 
 const LISTS = {
   read_with: ['alpha', 'open-curriculum-ecosystem'],
-  left_to_another_check: [],
-  not_real: [{ folder: '.agent/ontologies/planning/cases/', reason: 'the cases of the rules' }],
 };
 
 const NEW_PLAN = '---\nid: new\ntype: WorkPlan\n---\n';
@@ -111,7 +109,7 @@ function layPlans(): void {
   put('plans/delivery-plan.md', deliveryPlanText);
   put('plans/work-plan.md', workPlanText({ proofKind: 'reading' }));
   put('../new/plans/plan.md', NEW_PLAN);
-  put('../new/.agent/plans/repositories.json', JSON.stringify({ ...LISTS, not_real: [] }));
+  put('../new/.agent/plans/repositories.json', JSON.stringify(LISTS));
   git('init', '--quiet', '../new');
   symlinkSync(join(root, 'plans'), join(base, 'linked-root'));
   put('../with-link/delivery-plan.md', deliveryPlanText);

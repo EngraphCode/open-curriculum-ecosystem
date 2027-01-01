@@ -4,9 +4,7 @@
       "rule": "request-wordings",
       "refused": [
         {
-          "at": [
-            "example/find-by-number.md"
-          ],
+          "at": ["example/find-by-number.md"],
           "changes": [
             {
               "in": "example/find-by-number.md",
@@ -30,9 +28,7 @@
       "rule": "request-standing",
       "refused": [
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -42,9 +38,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -54,9 +48,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -64,9 +56,7 @@
               "to": "standing: done\n"
             }
           ],
-          "also": [
-            "relationship-range at example/find-by-name.md"
-          ]
+          "also": ["relationship-range at example/find-by-name.md"]
         }
       ],
       "twins": [
@@ -90,9 +80,7 @@
       "rule": "request-replaced-by",
       "refused": [
         {
-          "at": [
-            "example/find-by-number.md"
-          ],
+          "at": ["example/find-by-number.md"],
           "changes": [
             {
               "in": "example/find-by-number.md",
@@ -100,9 +88,7 @@
               "to": "replaced_by: [{request}, {request-old}]\n"
             }
           ],
-          "also": [
-            "request-replaced-later at example/find-by-number.md"
-          ]
+          "also": ["request-replaced-later at example/find-by-number.md"]
         }
       ],
       "twins": [
@@ -126,9 +112,7 @@
       "rule": "request-no-other",
       "refused": [
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -138,9 +122,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -150,9 +132,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -176,9 +156,7 @@
       "rule": "wording-text",
       "refused": [
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -188,9 +166,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -214,9 +190,7 @@
       "rule": "wording-at",
       "refused": [
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -226,9 +200,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -238,9 +210,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -250,9 +220,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -262,9 +230,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -295,9 +261,7 @@
       "rule": "wording-no-other",
       "refused": [
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",

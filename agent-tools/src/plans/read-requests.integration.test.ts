@@ -13,7 +13,7 @@ import { PLAN } from './vocabulary.js';
 type Tree = Readonly<Record<string, string>>;
 
 const REGISTER = 'asked/requests.json';
-const NO_REGISTER = { read_with: ['alpha'], left_to_another_check: [], not_real: [] };
+const NO_REGISTER = { read_with: ['alpha'] };
 const LISTS = { ...NO_REGISTER, register_of_requests: REGISTER };
 const id = (end: number): string => `01900000-0000-7000-8000-0000000001${String(end)}`;
 const wording = (end: number, words: string): object => ({
@@ -154,9 +154,6 @@ describe('the register of requests', () => {
     expect(exitCode).toBe(1);
     expect(output.slice(output.indexOf('Errors (1)') + 2)).toStrictEqual([
       '',
-      'To review (0)',
-      'none',
-      '',
       'Requests (1)',
       '- alpha: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 0 are settled',
       '',
@@ -196,30 +193,25 @@ describe('the register of requests', () => {
     ['is counted', [], '\n\nIn progress', 'test'],
     ['is listed', ['--requests'], '\n\nIn progress', 'test'],
     ['is counted under errors', [], '\n\nGoes ahead', 'reading'],
-  ])(
-    'names each folder that was left to another check, where it %s',
-    async (_, argv, next, proofKind) => {
-      const naming = `title: Lend one tool\nrequests:\n  - id: ${id(50)}\n    request: ${id(10)}\n`;
+  ])('names the folder that is passed over, where it %s', async (_, argv, next, proofKind) => {
+    const naming = `title: Lend one tool\nrequests:\n  - id: ${id(50)}\n    request: ${id(10)}\n`;
 
-      const { output } = await runWith(registerOf(byName), {
-        lists: {
-          ...LISTS,
-          left_to_another_check: [{ folder: 'plans/older/', check: 'the check of last year' }],
-        },
-        more: {
-          '/alpha/.agent/plans/tiers/work-plan.md': workPlanText({ proofKind }),
-          '/alpha/plans/older/a.md': `---\ntype: WorkPlan\n${naming}---\n`,
-        },
-        argv,
-      });
+    const { output } = await runWith(registerOf(byName), {
+      more: {
+        '/alpha/.agent/plans/tiers/work-plan.md': workPlanText({ proofKind }),
+        '/alpha/records/non-compliant-plans/a.md': `---\ntype: WorkPlan\n${naming}---\n`,
+      },
+      argv,
+    });
 
-      const said = output.join('\n');
-      expect(said).toContain(
-        '- alpha: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 0 are settled\nFolders of plans not read here: alpha/plans/older/',
-      );
-      expect(said).toContain(`Folders of plans not read here: alpha/plans/older/${next}`);
-    },
-  );
+    const said = output.join('\n');
+    expect(said).toContain(
+      '- alpha: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 0 are settled\nFolders of plans not read here: alpha/records/non-compliant-plans/',
+    );
+    expect(said).toContain(
+      `Folders of plans not read here: alpha/records/non-compliant-plans/${next}`,
+    );
+  });
 
   it('is not spoken of where the lists name none', async () => {
     const { exitCode, output } = await runWith(undefined, { lists: NO_REGISTER });

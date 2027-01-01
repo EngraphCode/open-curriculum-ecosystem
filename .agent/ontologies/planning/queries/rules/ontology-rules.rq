@@ -14,8 +14,8 @@ WHERE {
   FILTER(
     ?said != 1
     || NOT EXISTS { ?subject rdfs:comment ?text . FILTER(isLiteral(?text) && REGEX(STR(?text), "\\S")) }
-    || NOT EXISTS { ?subject sh:severity ?grave . FILTER(?grave IN (sh:Violation, sh:Warning)) }
+    || NOT EXISTS { ?subject sh:severity ?grave . FILTER(?grave = sh:Violation) }
   )
   BIND(sh:Violation AS ?severity)
-  BIND("Each rule has one `rdfs:comment`, which says in words what it calculates, and from what, and the severity `sh:Violation`, which refuses, or `sh:Warning`, which asks for a review. The ontology is at fault, and no plan." AS ?message)
+  BIND("Each rule has one `rdfs:comment`, which says in words what it calculates, and from what, and the severity `sh:Violation`, since a broken rule is always an error. The ontology is at fault, and no plan." AS ?message)
 }

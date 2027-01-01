@@ -10,17 +10,11 @@
       },
       {
         "listOf": "example",
-        "readWith": [
-          "example",
-          "another"
-        ]
+        "readWith": ["example", "another"]
       },
       {
         "listOf": "another",
-        "readWith": [
-          "another",
-          "example"
-        ]
+        "readWith": ["another", "example"]
       }
     ],
     "the strategic plan is agreed again": [
@@ -490,9 +484,6 @@
       "rule": "cap-delivery-plans",
       "refused": [
         {
-          "asksAt": [
-            "example/strategic-plans/first-loans.md"
-          ],
           "changes": [
             {
               "do": "the first strategic plan has ten delivery plans"
@@ -507,7 +498,8 @@
               "from": "place: 2",
               "to": "place: 11"
             }
-          ]
+          ],
+          "at": ["example/strategic-plans/first-loans.md"]
         }
       ],
       "twins": [
@@ -522,19 +514,14 @@
       "rule": "cap-live-in-strategic-plan",
       "refused": [
         {
-          "asksAt": [
-            "example/strategic-plans/first-loans.md"
-          ],
           "changes": [
             {
               "do": "a second delivery plan of the strategic plan is live"
             }
-          ]
+          ],
+          "at": ["example/strategic-plans/first-loans.md"]
         },
         {
-          "asksAt": [
-            "example/strategic-plans/first-loans.md"
-          ],
           "changes": [
             {
               "do": "a second delivery plan of the strategic plan is live"
@@ -544,7 +531,8 @@
               "from": "state: live\n",
               "to": "state: live\npaused:\n  - id: {new1}\n    on: 2026-01-09\n    path: example/docs/guide.md\n"
             }
-          ]
+          ],
+          "at": ["example/strategic-plans/first-loans.md"]
         }
       ],
       "twins": [
@@ -595,60 +583,60 @@
             "to": "place: 3\n"
           }
         ],
-        [
-          {
-            "copy": "example/delivery-plans/book.md",
-            "to": "example/delivery-plans/more-1.md",
-            "title": "More of it 1"
-          },
-          {
-            "copy": "example/work-plans/label.md",
-            "to": "example/work-plans/more-1.md",
-            "title": "The job of more-1"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "state: named\nkind: new work\nplace: 2",
-            "to": "state: live\nkind: new work\nplace: 3"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "after two open mornings.\n",
-            "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "plan: {shelf}",
-            "to": "plan: b0000009-0000-7000-8000-00000000002a"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/more-1.md"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
-            "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "state: live\n",
-            "to": "state: done\n"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more-1.md",
+              "title": "More of it 1"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more-1.md",
+              "title": "The job of more-1"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "state: named\nkind: new work\nplace: 2",
+              "to": "state: live\nkind: new work\nplace: 3"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "after two open mornings.\n",
+              "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "plan: {shelf}",
+              "to": "plan: b0000009-0000-7000-8000-00000000002a"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more-1.md"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            }
+          ],
+          "also": ["place-not-found at example/work-plans/more-1.md"]
+        }
       ]
     },
     {
       "rule": "cap-written-ahead",
       "refused": [
         {
-          "asksAt": [
-            "example/strategic-plans/first-loans.md"
-          ],
           "changes": [
             {
               "copy": "example/delivery-plans/book.md",
@@ -735,7 +723,8 @@
               "from": "place: 2\n",
               "to": "place: 5\n"
             }
-          ]
+          ],
+          "at": ["example/strategic-plans/first-loans.md"]
         }
       ],
       "twins": [
@@ -786,127 +775,128 @@
             "to": "place: 3\n"
           }
         ],
-        [
-          {
-            "copy": "example/delivery-plans/book.md",
-            "to": "example/delivery-plans/more-1.md",
-            "title": "More of it 1"
-          },
-          {
-            "copy": "example/work-plans/label.md",
-            "to": "example/work-plans/more-1.md",
-            "title": "The job of more-1"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "state: named\nkind: new work\nplace: 2",
-            "to": "state: written\nkind: new work\nplace: 2"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "after two open mornings.\n",
-            "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "plan: {shelf}",
-            "to": "plan: b0000009-0000-7000-8000-00000000002a"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/more-1.md"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
-            "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "state: done",
-            "to": "state: open"
-          },
-          {
-            "copy": "example/delivery-plans/book.md",
-            "to": "example/delivery-plans/more-2.md",
-            "title": "More of it 2"
-          },
-          {
-            "copy": "example/work-plans/label.md",
-            "to": "example/work-plans/more-2.md",
-            "title": "The job of more-2"
-          },
-          {
-            "in": "example/delivery-plans/more-2.md",
-            "from": "state: named\nkind: new work\nplace: 2",
-            "to": "state: live\nkind: bug fix"
-          },
-          {
-            "in": "example/delivery-plans/more-2.md",
-            "from": "kind: bug fix\nserves:\n  - id: b000000b-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b000000b-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
-            "to": "kind: bug fix\nrestores:\n  - id: b000000b-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
-          },
-          {
-            "in": "example/delivery-plans/more-2.md",
-            "from": "after two open mornings.\n",
-            "to": "after two open mornings.\ncheckpoints:\n  - id: c0000002-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000002-0000-7000-8000-000000000002\n      plan: b000000c-0000-7000-8000-000000000018\n  - id: c0000002-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000002-0000-7000-8000-000000000004\n      stopping_criterion: b000000b-0000-7000-8000-00000000002f\n  - id: c0000002-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000002-0000-7000-8000-000000000006\n      pull_request: c0000002-0000-7000-8000-000000000007\nstages:\n  - id: c0000002-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000002-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000002-0000-7000-8000-000000000009\n            plan: b000000c-0000-7000-8000-000000000018\n"
-          },
-          {
-            "in": "example/work-plans/more-2.md",
-            "from": "plan: {shelf}",
-            "to": "plan: b000000b-0000-7000-8000-00000000002a"
-          },
-          {
-            "in": "example/work-plans/more-2.md",
-            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/more-2.md"
-          },
-          {
-            "in": "example/work-plans/more-2.md",
-            "from": "b000000c-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
-            "to": "b000000c-0000-7000-8000-000000000035\n    path: example/shelf/more-2.md"
-          },
-          {
-            "in": "example/work-plans/more-2.md",
-            "from": "state: done",
-            "to": "state: open"
-          },
-          {
-            "in": "example/work-plans/more-2.md",
-            "from": "kind: new work",
-            "to": "kind: bug fix"
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "place: 2\n",
-            "to": "place: 3\n"
-          },
-          {
-            "do": "another repository is read with this one, and each names the other"
-          },
-          {
-            "do": "the garden tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the kitchen tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the painting tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the shelf has yielded"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more-1.md",
+              "title": "More of it 1"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more-1.md",
+              "title": "The job of more-1"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "state: named\nkind: new work\nplace: 2",
+              "to": "state: written\nkind: new work\nplace: 2"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "after two open mornings.\n",
+              "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "plan: {shelf}",
+              "to": "plan: b0000009-0000-7000-8000-00000000002a"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more-1.md"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "state: done",
+              "to": "state: open"
+            },
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more-2.md",
+              "title": "More of it 2"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more-2.md",
+              "title": "The job of more-2"
+            },
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "state: named\nkind: new work\nplace: 2",
+              "to": "state: live\nkind: bug fix"
+            },
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "kind: bug fix\nserves:\n  - id: b000000b-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b000000b-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000b-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
+            },
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "after two open mornings.\n",
+              "to": "after two open mornings.\ncheckpoints:\n  - id: c0000002-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000002-0000-7000-8000-000000000002\n      plan: b000000c-0000-7000-8000-000000000018\n  - id: c0000002-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000002-0000-7000-8000-000000000004\n      stopping_criterion: b000000b-0000-7000-8000-00000000002f\n  - id: c0000002-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000002-0000-7000-8000-000000000006\n      pull_request: c0000002-0000-7000-8000-000000000007\nstages:\n  - id: c0000002-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000002-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000002-0000-7000-8000-000000000009\n            plan: b000000c-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/more-2.md",
+              "from": "plan: {shelf}",
+              "to": "plan: b000000b-0000-7000-8000-00000000002a"
+            },
+            {
+              "in": "example/work-plans/more-2.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more-2.md"
+            },
+            {
+              "in": "example/work-plans/more-2.md",
+              "from": "b000000c-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b000000c-0000-7000-8000-000000000035\n    path: example/shelf/more-2.md"
+            },
+            {
+              "in": "example/work-plans/more-2.md",
+              "from": "state: done",
+              "to": "state: open"
+            },
+            {
+              "in": "example/work-plans/more-2.md",
+              "from": "kind: new work",
+              "to": "kind: bug fix"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "place: 2\n",
+              "to": "place: 3\n"
+            },
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the painting tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the shelf has yielded"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        }
       ]
     },
     {
       "rule": "cap-appetite",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -956,12 +946,11 @@
               "from": "state: live\n",
               "to": "state: done\n"
             }
-          ]
+          ],
+          "also": ["place-not-found at example/work-plans/more-1.md"]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -1003,12 +992,11 @@
               "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
               "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
             }
-          ]
+          ],
+          "also": ["place-not-found at example/work-plans/more-1.md"]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -1111,60 +1099,67 @@
               "from": "kind: new work",
               "to": "kind: bug fix"
             }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "place-not-found at example/work-plans/more-1.md"
           ]
         }
       ],
       "twins": [
-        [
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "appetite: 3\n",
-            "to": "appetite: 2\n"
-          },
-          {
-            "copy": "example/delivery-plans/book.md",
-            "to": "example/delivery-plans/more-1.md",
-            "title": "More of it 1"
-          },
-          {
-            "copy": "example/work-plans/label.md",
-            "to": "example/work-plans/more-1.md",
-            "title": "The job of more-1"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "state: named\nkind: new work\nplace: 2",
-            "to": "state: live\nkind: new work\nplace: 3"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "after two open mornings.\n",
-            "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "plan: {shelf}",
-            "to": "plan: b0000009-0000-7000-8000-00000000002a"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/more-1.md"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
-            "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "state: live\n",
-            "to": "state: done\n"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "appetite: 3\n",
+              "to": "appetite: 2\n"
+            },
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more-1.md",
+              "title": "More of it 1"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more-1.md",
+              "title": "The job of more-1"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "state: named\nkind: new work\nplace: 2",
+              "to": "state: live\nkind: new work\nplace: 3"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "after two open mornings.\n",
+              "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "plan: {shelf}",
+              "to": "plan: b0000009-0000-7000-8000-00000000002a"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more-1.md"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            }
+          ],
+          "also": ["place-not-found at example/work-plans/more-1.md"]
+        },
         [
           {
             "in": "example/strategic-plans/first-loans.md",
@@ -1271,9 +1266,7 @@
       "rule": "appetite-raised",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -1327,11 +1320,8 @@
       "rule": "cap-work-plans",
       "refused": [
         {
-          "asksAt": [
-            "example/delivery-plans/shelf.md"
-          ],
           "says": {
-            "example/delivery-plans/shelf.md": "There are 13 work plans in this delivery plan, those that have ended among them, and the number at which to look is 12. This stops nothing. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`, and say in the pull request what came of it, or at which event the review is made."
+            "example/delivery-plans/shelf.md": "There are 13 work plans in this delivery plan, those that have ended among them, and the most that there may be is 12. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`, and bring the number down."
           },
           "changes": [
             {
@@ -1360,27 +1350,69 @@
             {
               "mainHeldThis": true
             }
+          ],
+          "at": ["example/delivery-plans/shelf.md"],
+          "also": [
+            "place-not-found at example/work-plans/more-0.md",
+            "place-not-found at example/work-plans/more-1.md",
+            "place-not-found at example/work-plans/more-2.md",
+            "place-not-found at example/work-plans/more-3.md",
+            "place-not-found at example/work-plans/more-4.md",
+            "place-not-found at example/work-plans/more-5.md",
+            "place-not-found at example/work-plans/more-6.md",
+            "place-not-found at example/work-plans/more-7.md",
+            "place-not-found at example/work-plans/more-8.md",
+            "place-not-found at example/work-plans/more-9.md",
+            "starts-too-early at example/work-plans/more-0.md",
+            "starts-too-early at example/work-plans/more-1.md",
+            "starts-too-early at example/work-plans/more-2.md",
+            "starts-too-early at example/work-plans/more-3.md",
+            "starts-too-early at example/work-plans/more-4.md",
+            "starts-too-early at example/work-plans/more-5.md",
+            "starts-too-early at example/work-plans/more-6.md",
+            "starts-too-early at example/work-plans/more-7.md",
+            "starts-too-early at example/work-plans/more-8.md",
+            "starts-too-early at example/work-plans/more-9.md"
           ]
         }
       ],
       "twins": [
-        [
-          {
-            "do": "the shelf has twelve work plans"
-          },
-          {
-            "mainHeldThis": true
-          }
-        ]
+        {
+          "changes": [
+            {
+              "do": "the shelf has twelve work plans"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ],
+          "also": [
+            "place-not-found at example/work-plans/more-0.md",
+            "place-not-found at example/work-plans/more-1.md",
+            "place-not-found at example/work-plans/more-2.md",
+            "place-not-found at example/work-plans/more-3.md",
+            "place-not-found at example/work-plans/more-4.md",
+            "place-not-found at example/work-plans/more-5.md",
+            "place-not-found at example/work-plans/more-6.md",
+            "place-not-found at example/work-plans/more-7.md",
+            "place-not-found at example/work-plans/more-8.md",
+            "starts-too-early at example/work-plans/more-0.md",
+            "starts-too-early at example/work-plans/more-1.md",
+            "starts-too-early at example/work-plans/more-2.md",
+            "starts-too-early at example/work-plans/more-3.md",
+            "starts-too-early at example/work-plans/more-4.md",
+            "starts-too-early at example/work-plans/more-5.md",
+            "starts-too-early at example/work-plans/more-6.md",
+            "starts-too-early at example/work-plans/more-7.md",
+            "starts-too-early at example/work-plans/more-8.md"
+          ]
+        }
       ]
     },
     {
       "rule": "cap-live-in-all",
       "refused": [
         {
-          "asksAt": [
-            "all plans"
-          ],
           "changes": [
             {
               "copy": "example/initiatives/borrowing.md",
@@ -1659,7 +1691,8 @@
               "move": "example/delivery-plans/more-4.md",
               "to": "another/delivery-plans/more-4.md"
             }
-          ]
+          ],
+          "at": ["all plans"]
         }
       ],
       "twins": [
@@ -1876,9 +1909,6 @@
       "rule": "cap-active-strategic-plans",
       "refused": [
         {
-          "asksAt": [
-            "all plans"
-          ],
           "changes": [
             {
               "copy": "example/initiatives/borrowing.md",
@@ -2057,12 +2087,10 @@
               "move": "example/strategic-plans/more-9.md",
               "to": "another/strategic-plans/more-9.md"
             }
-          ]
+          ],
+          "at": ["all plans"]
         },
         {
-          "asksAt": [
-            "all plans"
-          ],
           "changes": [
             {
               "copy": "example/initiatives/borrowing.md",
@@ -2246,7 +2274,8 @@
               "from": "state: active\n",
               "to": "state: active\npaused:\n  - id: {new9}\n    on: 2026-01-09\n    path: example/docs/guide.md\n"
             }
-          ]
+          ],
+          "at": ["all plans"]
         }
       ],
       "twins": [
@@ -2435,9 +2464,6 @@
       "rule": "cap-active-initiatives",
       "refused": [
         {
-          "asksAt": [
-            "all plans"
-          ],
           "changes": [
             {
               "copy": "example/initiatives/borrowing.md",
@@ -2481,7 +2507,8 @@
               "from": "plan: {vision}",
               "to": "plan: {new1}"
             }
-          ]
+          ],
+          "at": ["all plans"]
         }
       ],
       "twins": [
@@ -2523,9 +2550,6 @@
       "rule": "cap-inactive-initiatives",
       "refused": [
         {
-          "asksAt": [
-            "all plans"
-          ],
           "changes": [
             {
               "copy": "example/initiatives/borrowing.md",
@@ -2569,7 +2593,8 @@
               "from": "plan: {vision}",
               "to": "plan: {new1}"
             }
-          ]
+          ],
+          "at": ["all plans"]
         }
       ],
       "twins": [
@@ -2624,9 +2649,6 @@
       "rule": "cap-idle-sketches",
       "refused": [
         {
-          "asksAt": [
-            "example/initiatives/more-1.md"
-          ],
           "changes": [
             {
               "copy": "example/initiatives/borrowing.md",
@@ -2683,7 +2705,8 @@
               "from": "plan: {init}",
               "to": "plan: b0000009-0000-7000-8000-000000000004"
             }
-          ]
+          ],
+          "at": ["example/initiatives/more-1.md"]
         }
       ],
       "twins": [
@@ -2792,9 +2815,7 @@
       "rule": "cap-yielded",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "do": "another repository is read with this one, and each names the other"
@@ -2803,15 +2824,10 @@
               "do": "the shelf has yielded"
             }
           ],
-          "also": [
-            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
-          ]
+          "also": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md",
-            "example/delivery-plans/mend-2.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md", "example/delivery-plans/mend-2.md"],
           "changes": [
             {
               "do": "another repository is read with this one, and each names the other"
@@ -2842,12 +2858,11 @@
               "from": "state: live\n",
               "to": "state: yielded\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/kitchen.md"
-          ],
+          "at": ["example/delivery-plans/kitchen.md"],
           "changes": [
             {
               "do": "another repository is read with this one, and each names the other"
@@ -2868,79 +2883,86 @@
               "do": "the kitchen tools have yielded"
             }
           ],
-          "also": [
-            "yielded-with-a-place-free at example/delivery-plans/kitchen.md"
-          ]
+          "also": ["yielded-with-a-place-free at example/delivery-plans/kitchen.md"]
         }
       ],
       "twins": [
+        {
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the painting tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "the second repair is live"
+            },
+            {
+              "do": "the third repair is live"
+            },
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "do": "the garden tools have yielded"
+            },
+            {
+              "do": "the kitchen tools have yielded"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
         [
           {
-            "do": "another repository is read with this one, and each names the other"
-          },
-          {
-            "do": "the garden tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the kitchen tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the painting tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the first repair is live"
-          },
-          {
-            "do": "the second repair is live"
-          },
-          {
-            "do": "the third repair is live"
-          },
-          {
-            "do": "the shelf has yielded"
-          },
-          {
-            "do": "the garden tools have yielded"
-          },
-          {
-            "do": "the kitchen tools have yielded"
-          }
-        ],
-        [
-          {
             "do": "the shelf has yielded"
           }
         ],
-        [
-          {
-            "do": "another repository is read with this one, and each names the other"
-          },
-          {
-            "do": "the garden tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the garden tools and the shelf conflict"
-          },
-          {
-            "do": "the first repair is live"
-          },
-          {
-            "do": "the shelf has yielded"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/work-plans/mend-1.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/delivery-plans/mend-1.md",
-            "from": "state: live\n",
-            "to": "state: done\n"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the garden tools and the shelf conflict"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/mend-1.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/delivery-plans/mend-1.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "place-not-found at example/work-plans/mend-1.md"
+          ]
+        },
         [
           {
             "do": "another repository is read with this one, and each names the other"
@@ -2972,9 +2994,7 @@
       "rule": "new-work-while-yielded",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/beside.md"
-          ],
+          "at": ["example/delivery-plans/beside.md"],
           "changes": [
             {
               "do": "the shelf has yielded"
@@ -2985,12 +3005,11 @@
             {
               "do": "the same strategic plan has more new work that is live"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/garden.md"
-          ],
+          "at": ["example/delivery-plans/garden.md"],
           "changes": [
             {
               "do": "the garden tools have a strategic plan, with new work that is live"
@@ -3014,12 +3033,11 @@
               "from": "state: written\n",
               "to": "state: live\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/garden.md"
-          ],
+          "at": ["example/delivery-plans/garden.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -3033,12 +3051,11 @@
             {
               "do": "the garden tools have a strategic plan, with new work that is live"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/garden.md"
-          ],
+          "at": ["example/delivery-plans/garden.md"],
           "changes": [
             {
               "do": "the garden tools have a strategic plan, with new work that is live"
@@ -3065,12 +3082,11 @@
               "from": "state: written\n",
               "to": "state: live\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/garden.md"
-          ],
+          "at": ["example/delivery-plans/garden.md"],
           "changes": [
             {
               "do": "another repository is read with this one, and each names the other"
@@ -3092,99 +3108,109 @@
               "from": "state: live\n",
               "to": "state: live\nconflicts_with:\n  - id: {new9}\n    plan: {shelf}\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ],
       "twins": [
-        [
-          {
-            "do": "another repository is read with this one, and each names the other"
-          },
-          {
-            "do": "the garden tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the kitchen tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the painting tools have a strategic plan, with new work that is live"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the shelf has yielded"
-          },
-          {
-            "do": "the first repair is live"
-          }
-        ],
-        [
-          {
-            "do": "another repository is read with this one, and each names the other"
-          },
-          {
-            "do": "the garden tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the kitchen tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the painting tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the first repair is live"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the garden tools have yielded"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the shelf has yielded"
-          },
-          {
-            "in": "example/delivery-plans/garden.md",
-            "from": "state: yielded\n",
-            "to": "state: live\n"
-          }
-        ],
-        [
-          {
-            "do": "another repository is read with this one, and each names the other"
-          },
-          {
-            "do": "the garden tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the kitchen tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the painting tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the first repair is live"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the shelf has yielded"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the second repair is live"
-          },
-          {
-            "do": "the garden tools have yielded"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the painting tools have a strategic plan, with new work that is live"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "do": "the first repair is live"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the painting tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the garden tools have yielded"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "in": "example/delivery-plans/garden.md",
+              "from": "state: yielded\n",
+              "to": "state: live\n"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the painting tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the second repair is live"
+            },
+            {
+              "do": "the garden tools have yielded"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
         [
           {
             "do": "another repository is read with this one, and each names the other"
@@ -3213,49 +3239,53 @@
             "do": "the garden tools have a strategic plan, with new work that is live"
           }
         ],
-        [
-          {
-            "do": "another repository is read with this one, and each names the other"
-          },
-          {
-            "do": "the shelf has yielded"
-          },
-          {
-            "do": "the second repair is live"
-          },
-          {
-            "do": "the second repair and the shelf conflict"
-          },
-          {
-            "do": "the garden tools have a strategic plan, with new work that is live"
-          }
-        ],
-        [
-          {
-            "do": "another repository is read with this one, and each names the other"
-          },
-          {
-            "do": "the shelf has yielded"
-          },
-          {
-            "do": "the second repair is live"
-          },
-          {
-            "do": "the second repair and the shelf conflict"
-          },
-          {
-            "do": "the same strategic plan has more new work that is live"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "do": "the second repair is live"
+            },
+            {
+              "do": "the second repair and the shelf conflict"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "do": "the second repair is live"
+            },
+            {
+              "do": "the second repair and the shelf conflict"
+            },
+            {
+              "do": "the same strategic plan has more new work that is live"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        }
       ]
     },
     {
       "rule": "over-size",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -3265,9 +3295,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -3277,9 +3305,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -3317,9 +3343,7 @@
       "rule": "yielded-with-a-place-free",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "do": "another repository is read with this one, and each names the other"
@@ -3336,12 +3360,11 @@
             {
               "do": "the third repair is live"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "do": "another repository is read with this one, and each names the other"
@@ -3358,30 +3381,34 @@
             {
               "do": "the shelf has yielded"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ],
       "twins": [
-        [
-          {
-            "do": "another repository is read with this one, and each names the other"
-          },
-          {
-            "do": "the first repair is live"
-          },
-          {
-            "do": "the garden tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the kitchen tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the painting tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the shelf has yielded"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the painting tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the shelf has yielded"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
         [
           {
             "do": "another repository is read with this one, and each names the other"
@@ -3393,28 +3420,34 @@
             "do": "the same strategic plan has maintenance that is live"
           }
         ],
-        [
-          {
-            "do": "the shelf has yielded"
-          },
-          {
-            "do": "the first repair is live"
-          }
-        ],
-        [
-          {
-            "do": "another repository is read with this one, and each names the other"
-          },
-          {
-            "do": "the shelf has yielded"
-          },
-          {
-            "do": "the second repair is live"
-          },
-          {
-            "do": "the second repair and the shelf conflict"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "do": "the first repair is live"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "do": "the second repair is live"
+            },
+            {
+              "do": "the second repair and the shelf conflict"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        }
       ]
     }
   ]

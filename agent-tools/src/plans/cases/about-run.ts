@@ -28,8 +28,8 @@ export function aboutRun(laying: RunOfCase, change: Change): void {
   } else if ('repository' in change) {
     laying.repositories.add(change.repository);
   } else if ('listOf' in change) {
-    const { listOf: repository, readWith, leaves } = change;
-    laying.lists.set(repository, { repository, readWith, leaves });
+    const { listOf: repository, readWith } = change;
+    laying.lists.set(repository, { repository, readWith });
   } else if ('before' in change) {
     laying.before.set(change.before, change.id);
   } else if ('keep' in change) {

@@ -1,4 +1,4 @@
-# Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. It passes over the file of a proof that nobody can be asked to write yet: that of an initiative or a strategic plan, and that of a delivery plan whose jobs are not written or of which one was stopped. A plan that has ended with what it promised has the file of each of its proofs, where the main branch does not have it as ended already. A job card that is a step of a work plan has ended as that work plan has.
+# Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. It passes over the file of a proof that nobody can be asked to write: that of an initiative or a strategic plan, that of a delivery plan whose jobs are not written or of which one was stopped, and that of a plan that was dropped. A plan that has ended with what it promised has the file of each of its proofs. A job card that is a step of a work plan has ended as that work plan has.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -24,17 +24,10 @@ WHERE {
   BIND(COALESCE(?job, ?subject) AS ?whose)
   BIND(EXISTS { ?subject plan:hasCriterion/plan:hasProof ?holder } AS ?isProof)
   BIND(EXISTS { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:EndedState } AS ?hasEnded)
-  BIND(
-    ?isProof && ?hasEnded
-    && NOT EXISTS { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
-    && NOT EXISTS {
-      # A card that is new there is looked at, whenever its job ended.
-      GRAPH plan:onMain { ?whose plan:state ?was . ?subject plan:title ?title }
-      ?was rdf:type/rdfs:subClassOf* plan:EndedState .
-    }
-    AS ?endsNow)
+  BIND(EXISTS { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState } AS ?isDropped)
+  BIND(?isProof && ?hasEnded && !?isDropped AS ?endsNow)
   # Each `IF` asks the cheap question first. Filters side by side, and the sides of `&&` and `||`, are asked in an order that changes by chance.
-  FILTER(IF(?hasEnded && !?endsNow, false,
+  FILTER(IF(?isProof && ?isDropped, false,
     IF(EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }, false,
     IF(?endsNow, true,
     # A proof whose file nobody can be asked to write yet. The answer `unwritten-proofs` names it.

@@ -14,6 +14,6 @@ WHERE {
     GROUP BY ?subject
   }
   FILTER(?count > 12)
-  BIND(sh:Warning AS ?severity)
-  BIND(CONCAT("There are ", STR(?count), " work plans in this delivery plan, those that have ended among them, and the number at which to look is 12. This stops nothing. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`, and say in the pull request what came of it, or at which event the review is made.") AS ?message)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("There are ", STR(?count), " work plans in this delivery plan, those that have ended among them, and the most that there may be is 12. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`, and bring the number down.") AS ?message)
 }

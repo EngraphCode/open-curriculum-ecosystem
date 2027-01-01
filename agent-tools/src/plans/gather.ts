@@ -16,7 +16,7 @@ import type { GoalsOfRun } from './load-run.js';
 import { readMain, type Reading } from './main-plans.js';
 import type { OnMain } from './on-main.js';
 import { eachIdOnce } from './one-id-on-main.js';
-import { foldersNotRead } from './plan-lists.js';
+import { PASSED_OVER } from './plan-lists.js';
 import type { ReadRegisters } from './plan-line.js';
 import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
@@ -66,18 +66,15 @@ async function withMain(
     return asked;
   }
   const { ids } = main.value;
-  const then = main.value.lists;
-  const folders = new Set(then === undefined ? [] : foldersNotRead(then));
   const plans = found.plans.map((file) => {
     const plan = planIn(repository, checkout, file);
     const idBefore = ids.get(plan.path);
     return idBefore === undefined ? plan : { ...plan, idBefore };
   });
-  const read = { ...lists, onMain: folders, leftOnMain: main.value.leftToAnother };
   return ok({
     repository,
     top,
-    lists: read,
+    lists,
     plans,
     asked: asked.value,
     main: main.value,
@@ -85,9 +82,9 @@ async function withMain(
   });
 }
 
-/** Each folder of plans of a repository that is left to another check, with the repository before it. */
-const leftOutOf = ({ repository, lists: { lists } }: Read): readonly string[] =>
-  lists.left_to_another_check.map(({ folder }) => `${repository}/${folder}`);
+/** The folder of plans of a repository that is passed over, where it holds any, with the repository before it. */
+const leftOutOf = ({ repository, lists: { passedOver } }: Read): readonly string[] =>
+  (passedOver.get(PASSED_OVER) ?? 0) === 0 ? [] : [`${repository}/${PASSED_OVER}`];
 
 /** The files of goals of every repository, today and on main. */
 const goalsOf = (all: readonly Read[]): GoalsOfRun => ({

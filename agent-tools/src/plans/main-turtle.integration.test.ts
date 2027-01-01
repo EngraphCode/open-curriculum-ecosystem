@@ -109,12 +109,7 @@ ${isWrittenOut === true ? `:${id} p:hasStage :${STAGE} . :${STAGE} p:title "The 
 `,
 };
 
-const listsWith = (...folders: readonly string[]): string =>
-  JSON.stringify({
-    read_with: ['alpha'],
-    left_to_another_check: [],
-    not_real: folders.map((folder) => ({ folder, reason: 'examples' })),
-  });
+const LISTED = JSON.stringify({ read_with: ['alpha'] });
 
 const planAt = (form: Form, said?: Said, place = `${TIERS}/plan`): Tree => ({
   [`${place}.${form}`]: inForm[form](said),
@@ -122,7 +117,7 @@ const planAt = (form: Form, said?: Said, place = `${TIERS}/plan`): Tree => ({
 
 /** Run over `alpha`, with these files on main and those today. Git says of none that it was moved, unless it is told. */
 async function run(onMain: Tree, today: Tree, moved: Tree = {}): Promise<CommandResult> {
-  const lists = { [LISTS]: listsWith(), [`${TIERS}/README.md`]: 'Words about plans.' };
+  const lists = { [LISTS]: LISTED, [`${TIERS}/README.md`]: 'Words about plans.' };
   const there = Object.entries({ ...lists, ...today });
   const files = {
     ...ontology,
@@ -183,17 +178,6 @@ describe.each(FORMS)('an agreed plan that is .%s on main and .%s today', (before
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain('another-id: it had another id');
-  });
-
-  it('is refused where its folder is put on a list, since nothing would say that it went', async () => {
-    const { exitCode, errors } = await run(planAt(before, {}, 'docs/plan'), {
-      ...planAt(now, {}, 'docs/plan'),
-      [LISTS]: listsWith('docs/'),
-    });
-
-    expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toContain(`hidden-plan: alpha: `);
-    expect(errors.join('\n')).toContain(`docs/plan.${now}`);
   });
 });
 
@@ -294,35 +278,14 @@ describe('a plan in Turtle on main', () => {
     expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
   });
 
-  describe('in a folder that is left to another check', () => {
-    const lists = {
-      [LISTS]: JSON.stringify({
-        read_with: ['alpha'],
-        left_to_another_check: [{ folder: 'docs/', check: 'another' }],
-        not_real: [],
-      }),
+  it('is counted in the folder that is passed over, where what holds no plan is not', async () => {
+    const left = planAt('ttl', {}, 'records/non-compliant-plans/plan');
+    const noPlan = {
+      'records/non-compliant-plans/a.ttl': `<${PLAN_BASE}a> <${PLAN}title> "A" .`,
     };
+    const { output, errors } = await run({ ...left, ...noPlan }, left);
 
-    it('is counted, and what holds no plan is not', async () => {
-      const left = planAt('ttl', {}, 'docs/plan');
-      const noPlan = { 'docs/a.ttl': `<${PLAN_BASE}a> <${PLAN}title> "A" .` };
-      const other = { 'docs/b.ttl': 'a b' };
-      const onMain = { ...lists, ...left, ...noPlan, ...other };
-      const { output, errors } = await run(onMain, { ...lists, ...left });
-
-      expect(errors).toStrictEqual([]);
-      expect(output).toContain('alpha: left to another check, 1 in docs/ (1 on main): another');
-    });
-
-    it('is refused by its path where it names the ontology and is no Turtle', async () => {
-      const bad = { 'docs/a.ttl': `@prefix p: <${PLAN}> . a b` };
-      const { exitCode, errors } = await run(
-        { ...lists, ...bad },
-        { ...lists, ...planAt('ttl', {}, 'docs/plan') },
-      );
-
-      expect(exitCode).toBe(2);
-      expect(errors.join('\n')).toMatch(/^unreadable-on-main: .*docs\/a\.ttl: /u);
-    });
+    expect(errors).toStrictEqual([]);
+    expect(output).toContain('alpha: passed over, 1 in records/non-compliant-plans/');
   });
 });

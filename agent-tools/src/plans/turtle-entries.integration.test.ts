@@ -129,8 +129,6 @@ const answers = async (text: string, more: Readonly<Record<string, string>> = {}
       [`/repo/${ONTOLOGY}/shapes/${ENTRY_SHAPE.path}`]: ENTRY_SHAPE.text,
       '/alpha/.agent/plans/repositories.json': JSON.stringify({
         read_with: ['alpha'],
-        left_to_another_check: [],
-        not_real: [],
       }),
       [`${PLANS}/delivery-plan.md`]: deliveryPlanText,
       [`${PLANS}/work-plan.ttl`]: text,

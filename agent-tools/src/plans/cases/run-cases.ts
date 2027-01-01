@@ -1,6 +1,6 @@
 /**
- * The run of the cases: each rule is seen to refuse what it is for, or to ask for a review of it, and
- * to do neither for anything near it.
+ * The run of the cases: each rule is seen to refuse what it is for, and
+ * nothing near it.
  *
  * @packageDocumentation
  */
@@ -14,7 +14,7 @@ import { checkPlans, type PlanCheck } from '../check-plans.js';
 import type { CouldNotRunError } from '../command-result.js';
 import { isListName, LIST_NAMES } from '../own-lists.js';
 import { printAnswers } from '../print-answers.js';
-import { NOTHING, otherwiseThan, type Wanted } from './case-differences.js';
+import { NOTHING, notOfPages, otherwiseThan, type Wanted } from './case-differences.js';
 import type { Change, PrintCase, RelationCases, RuleCases } from './case-form.js';
 import { chooseCases, familiesOf, type Choice, type PlacedCases } from './choose-cases.js';
 import { layCase, type Ground } from './lay-case.js';
@@ -63,7 +63,7 @@ async function checkSet(
 async function judge(
   name: string,
   changes: readonly Change[],
-  { faults, toReview, says }: Wanted,
+  { faults, says }: Wanted,
   ground: Ground,
   ontologies: Ontologies,
 ): Promise<readonly string[]> {
@@ -74,11 +74,9 @@ async function judge(
   const { laid, ...found } = checked.value;
   const withIdsOfFiles = (names: readonly string[]): readonly string[] =>
     names.map((one) => putIdsOfFiles(one, laid));
-  const wrong = otherwiseThan(found, {
-    faults: withIdsOfFiles(faults),
-    toReview: withIdsOfFiles(toReview),
-    says,
-  });
+  const wanted = withIdsOfFiles(faults);
+  const held = notOfPages(found.faults, wanted);
+  const wrong = otherwiseThan({ faults: held }, { faults: wanted, says });
   return wrong.map((line) => `${name} ${line}`);
 }
 
@@ -92,10 +90,9 @@ function judgesOfRule(
 ): readonly Judge[] {
   const nameAt = (place: string): string => `${rule} at ${place}`;
   return [
-    ...refused.map(({ at, asksAt, changes, also, alsoAsks, says }, index): Judge => {
+    ...refused.map(({ at, changes, also, says }, index): Judge => {
       const wanted = {
         faults: [...at.map(nameAt), ...also],
-        toReview: [...asksAt.map(nameAt), ...alsoAsks],
         says: Object.fromEntries(
           typeSafeEntries(says).map(([place, message]) => [nameAt(place), message]),
         ),
@@ -103,16 +100,16 @@ function judgesOfRule(
       const name = `${rule}, refused ${String(index + 1)},`;
       return async () => judge(name, changes, wanted, ground, ontologies);
     }),
-    ...twins.map((changes, index): Judge => {
+    ...twins.map(({ changes, also }, index): Judge => {
       const name = `${rule}, twin ${String(index + 1)},`;
-      return async () => judge(name, changes, NOTHING, ground, ontologies);
+      return async () => judge(name, changes, { faults: also, says: {} }, ground, ontologies);
     }),
   ];
 }
 
 /** Say how what is printed of a set differs from what the case says. */
 async function runPrint(
-  { says, changes, sections }: PrintCase,
+  { says, changes, also, sections }: PrintCase,
   ground: Ground,
   queries: AnswerQueries,
   ontologies: Ontologies,
@@ -123,7 +120,8 @@ async function runPrint(
     return [`${name} cannot be made: ${checked.error}`];
   }
   const { graph } = checked.value;
-  const found = otherwiseThan(checked.value, NOTHING);
+  const faults = notOfPages(checked.value.faults, also);
+  const found = otherwiseThan({ faults }, { faults: also, says: {} });
   if (found.length > 0 || graph === undefined) {
     return found.map((line) => `${name} ${line}`);
   }

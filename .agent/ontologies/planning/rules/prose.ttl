@@ -8,7 +8,7 @@
 
 rule:entry-holds-more a plan:Rule ;
   dcterms:identifier "01a2c3c4-536f-7e3b-8d9c-0c822a3e403e" ;
-  rdfs:comment "Looks in the text of each entry, and in each name of a plan in Turtle, such as its title, a who and a question, for a paragraph break, a heading beside a text, a list, a rule, more of a table than one row, and the line of dashes of a table. An entry that is one block of code, and nothing else, is passed over. Two statements in one paragraph are not seen." ;
+  rdfs:comment "Looks in the text of each entry, and in each name of a plan, such as its title, a who and a question, for a paragraph break, a heading beside a text, a list, a rule, more of a table than one row, and the line of dashes of a table. An entry that is one block of code, and nothing else, is passed over. Two statements in one paragraph are not seen." ;
   sh:severity sh:Violation .
 
 rule:layout-holds-words a plan:Rule ;
@@ -18,5 +18,5 @@ rule:layout-holds-words a plan:Rule ;
 
 rule:prose-not-in-entries a plan:Rule ;
   dcterms:identifier "01a2c3c4-536f-7469-8274-18706225c423" ;
-  rdfs:comment "Looks for each text of a plan in Turtle, of its parts and of its gains, in a field that `plan:isProse` marks, with no entry of that field beside it. A plan that is a page is passed over, since a page has no word for an entry." ;
+  rdfs:comment "Looks for each text of a plan, of its parts and of its gains, in a field that `plan:isProse` marks, with no entry of that field beside it. A plan that is a Markdown page is refused by this, since a page has no word for an entry." ;
   sh:severity sh:Violation .

@@ -90,16 +90,11 @@ const workPlanTurtle = (proofKind = 'test', summary = 'They are written down.'):
 :01900000-0000-7000-8000-000000000004 p:proofKind p:${proofKind} .
 `;
 
-const listsWith = (...folders: readonly string[]): string =>
-  JSON.stringify({
-    read_with: ['alpha'],
-    left_to_another_check: [],
-    not_real: folders.map((folder) => ({ folder, reason: 'examples' })),
-  });
+const LISTED = JSON.stringify({ read_with: ['alpha'] });
 
 const alpha: Tree = {
   ...ontologyTree,
-  [LISTS]: listsWith(),
+  [LISTS]: LISTED,
   [DELIVERY]: deliveryPlanText,
 };
 
@@ -349,26 +344,24 @@ describe('a plan in Turtle', () => {
     expect(loaded.quads.map(({ object }) => object.value)).toContain('The terms load');
   });
 
-  it('is counted, and not judged, in a folder of plans that are not real', async () => {
+  it('is counted, and not judged, in the folder that is passed over', async () => {
     const two = `${workPlanTurtle()} :two a p:DeliveryPlan ; p:colour "red" .`;
     const { exitCode, output } = await run({
-      [LISTS]: listsWith('docs/tries/'),
-      '/alpha/docs/tries/a.ttl': two,
+      '/alpha/records/non-compliant-plans/a.ttl': two,
     });
 
     expect(exitCode).toBe(0);
-    expect(output.join('\n')).toContain('not real, and passed over, 1 in docs/tries/');
+    expect(output.join('\n')).toContain('passed over, 1 in records/non-compliant-plans/');
   });
 
-  it('is named where it cannot be read, though its folder is left out, and the folder is not called empty', async () => {
+  it('is named where it cannot be read, though its folder is passed over', async () => {
     const { exitCode, output, errors } = await run({
-      [LISTS]: listsWith('docs/tries/'),
-      '/alpha/docs/tries/a.ttl': `<${PLAN_BASE}a> a <${PLAN}WorkPlan>`,
+      '/alpha/records/non-compliant-plans/a.ttl': `<${PLAN_BASE}a> a <${PLAN}WorkPlan>`,
     });
 
     expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
     expect(errors.join('\n').split('\n')).toStrictEqual([
-      expect.stringMatching(/^bad-turtle: .*\/docs\/tries\/a\.ttl: .*on line 1/u),
+      expect.stringMatching(/^bad-turtle: .*\/records\/non-compliant-plans\/a\.ttl: .*on line 1/u),
     ]);
   });
 

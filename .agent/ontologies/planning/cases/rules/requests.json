@@ -4,9 +4,7 @@
       "rule": "request-replaced-later",
       "refused": [
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -16,9 +14,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-name.md"
-          ],
+          "at": ["example/find-by-name.md"],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -33,9 +29,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-number.md"
-          ],
+          "at": ["example/find-by-number.md"],
           "changes": [
             {
               "in": "example/find-by-number.md",
@@ -45,9 +39,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-number.md"
-          ],
+          "at": ["example/find-by-number.md"],
           "changes": [
             {
               "in": "example/find-by-number.md",
@@ -57,9 +49,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-number.md"
-          ],
+          "at": ["example/find-by-number.md"],
           "changes": [
             {
               "in": "example/find-by-number.md",
@@ -79,9 +69,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-number.md"
-          ],
+          "at": ["example/find-by-number.md"],
           "changes": [
             {
               "in": "example/find-by-number.md",
@@ -101,9 +89,7 @@
           ]
         },
         {
-          "at": [
-            "example/find-by-number.md"
-          ],
+          "at": ["example/find-by-number.md"],
           "changes": [
             {
               "in": "example/find-by-number.md",

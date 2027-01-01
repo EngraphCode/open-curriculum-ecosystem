@@ -138,12 +138,10 @@ describe('what the command writes', () => {
     const files = {
       ...ontologyTree,
       '/docs/a.md': plan,
-      '/old/b.md': plan,
+      '/records/non-compliant-plans/b.md': plan,
       '/plans/README.md': 'Words.',
       '/.agent/plans/repositories.json': JSON.stringify({
         read_with: ['alpha'],
-        left_to_another_check: [],
-        not_real: [{ folder: 'old/', reason: 'They are examples.' }],
       }),
     };
 
@@ -160,7 +158,7 @@ describe('what the command writes', () => {
     });
     expect(output).toStrictEqual([
       'alpha: read with alpha',
-      'alpha: not real, and passed over, 1 in old/: They are examples.',
+      'alpha: passed over, 1 in records/non-compliant-plans/',
       'Stamped 1 of 1 plans',
       '- alpha/docs/a.md',
     ]);

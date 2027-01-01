@@ -49,8 +49,6 @@ plan:hasAgreement rdfs:subPropertyOf plan:holds .
 `,
   '/.agent/plans/repositories.json': JSON.stringify({
     read_with: ['alpha'],
-    left_to_another_check: [],
-    not_real: [],
   }),
 };
 

@@ -1422,13 +1422,6 @@ plan:readWith a owl:DatatypeProperty ;
   rdfs:domain plan:RepositoryList ;
   rdfs:range xsd:string .
 
-plan:leavesFolder a owl:DatatypeProperty ;
-  dcterms:identifier "01a2b0a6-6381-7d85-8c09-0a9f26b84597" ;
-  rdfs:label "leaves folder"@en ;
-  skos:definition "A folder of the repository whose plans are left to another check, as its path from the top. It ends in a slash."@en ;
-  rdfs:domain plan:RepositoryList ;
-  rdfs:range xsd:string .
-
 plan:Place a owl:Class ;
   dcterms:identifier "01a2b068-cd55-7b80-9e5f-9a4bdf6d18f1" ;
   rdfs:label "Place"@en ;

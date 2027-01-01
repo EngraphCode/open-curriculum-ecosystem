@@ -29,8 +29,6 @@ import { PLAN, PLAN_BASE, VERSION_BASE } from './vocabulary.js';
 const PLANS = '/alpha/.agent/plans/tiers';
 const LISTS = JSON.stringify({
   read_with: ['alpha'],
-  left_to_another_check: [],
-  not_real: [],
 });
 const OTHER_PLAN = '01900000-0000-7000-8000-0000000000b2';
 

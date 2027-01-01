@@ -15,7 +15,6 @@ import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
 import { readOne, type ReadError, type TextFile } from './file-system.js';
 import { stampGoals } from './goals/stamp-goals.js';
 import { inOrder } from './in-order.js';
-import { foldersNotRead } from './plan-lists.js';
 import { fileOf } from './places.js';
 import { printLists } from './print-lists.js';
 import { onOneLine, section } from './print.js';
@@ -57,15 +56,9 @@ const notStamped = (
   lines: faults.map(({ name, message }) => onOneLine(`- ${fileOf(plan)}: ${name}: ${message}`)),
 });
 
-/** What the lists say. What is new to the main branch is for the check to say, which reads it. */
+/** What the lists say. */
 const listLines = (all: readonly Pick<PlansOfRepository, 'lists'>[]): readonly string[] =>
-  printLists(
-    all.map(({ lists }) => ({
-      ...lists,
-      onMain: new Set(foldersNotRead(lists.lists)),
-      leftOnMain: new Map(),
-    })),
-  );
+  printLists(all.map(({ lists }) => lists));
 
 /** A plan that was found, and where its file is. What is judged of one in Turtle is its page. */
 interface Found {

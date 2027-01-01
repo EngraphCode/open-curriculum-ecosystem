@@ -20,12 +20,7 @@ const SHAPES = '/repo/.agent/ontologies/planning/shapes';
 const RULES = '/repo/.agent/ontologies/planning/queries/rules';
 const OTHER_ID = '01900000-0000-7000-8000-0000000000aa';
 
-const listsWith = (notReal: readonly string[]): string =>
-  JSON.stringify({
-    read_with: ['alpha'],
-    left_to_another_check: [],
-    not_real: notReal.map((folder) => ({ folder, reason: 'invented for a guide' })),
-  });
+const LISTED = JSON.stringify({ read_with: ['alpha'] });
 
 /** A rule that is broken wherever the id that a plan had is known, and says which it was. */
 const TELLS_ID = `@prefix sh: <http://www.w3.org/ns/shacl#> .
@@ -37,7 +32,7 @@ rule:had-this-id a sh:PropertyShape ; sh:path plan:idBefore ;
 `;
 
 const asOnMain: Tree = {
-  [LISTS]: listsWith([]),
+  [LISTS]: LISTED,
   [`${TIERS}/delivery-plan.md`]: deliveryPlanText,
   [`${TIERS}/work-plan.md`]: workPlanText(),
 };
@@ -422,47 +417,30 @@ describe('a plan on main', () => {
     expect(errors).toStrictEqual([]);
   });
 
-  it('is not read where the lists of main left its folder out, whatever today says', async () => {
-    const drawn = { 'docs/drawn/a.md': '---\ntype: WorkPlan\n' };
+  it('is read whatever folders the lists of main left out, since those of today leave out none', async () => {
+    const then = JSON.stringify({
+      read_with: ['alpha'],
+      left_to_another_check: [],
+      not_real: [{ folder: 'docs/drawn/', reason: 'invented for a guide' }],
+    });
     const { errors } = await run({
-      onMain: { ...asOnMain, ...drawn, [LISTS]: listsWith(['docs/drawn/']) },
+      onMain: { ...asOnMain, 'docs/drawn/a.md': '---\ntype: WorkPlan\n', [LISTS]: then },
+    });
+
+    expect(errors.join('\n')).toMatch(/^unreadable-on-main: .*docs\/drawn\/a\.md/u);
+  });
+
+  it('is missed nowhere where it now lies in the one folder that is passed over', async () => {
+    const old = 'records/non-compliant-plans/a.md';
+    const { output, errors } = await run({
+      today: { ...asOnMain, [old]: withOtherIds() },
+      onMain: { ...asOnMain, 'docs/a.md': withOtherIds() },
+      moved: { 'docs/a.md': old },
     });
 
     expect(errors).toStrictEqual([]);
-  });
-
-  it('is not read where main has no lists yet and those of today leave its folder out', async () => {
-    const drawn = { 'docs/drawn/a.md': '---\ntype: WorkPlan\n' };
-    const { errors, output } = await run({
-      today: { ...asOnMain, ...drawn, [LISTS]: listsWith(['docs/drawn/']) },
-      onMain: { ...mainWithout(LISTS), ...drawn },
-    });
-
-    expect(errors).toStrictEqual([]);
-    expect(output.join('\n')).toContain('docs/drawn/: invented for a guide (main does not have');
-  });
-
-  it.each<[string, Setting]>([
-    [
-      'its folder is put on a list',
-      {
-        today: { ...asOnMain, 'docs/a.md': withOtherIds(), [LISTS]: listsWith(['docs/']) },
-        onMain: { ...asOnMain, 'docs/a.md': withOtherIds() },
-      },
-    ],
-    [
-      'it is moved to a folder that was on one',
-      {
-        today: { ...asOnMain, 'docs/a.md': withOtherIds(), [LISTS]: listsWith(['docs/']) },
-        onMain: { ...asOnMain, 'a.md': withOtherIds(), [LISTS]: listsWith(['docs/']) },
-        moved: { 'a.md': 'docs/a.md' },
-      },
-    ],
-  ])('is refused where %s, since nothing would say that it went', async (_, setting) => {
-    const { exitCode, errors } = await run(setting);
-
-    expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(/^hidden-plan: alpha: .*docs\/a\.md.*Take the entry out/u);
+    expect(output).toContain('alpha: passed over, 1 in records/non-compliant-plans/');
+    expect(output.join('\n')).not.toContain(OTHER_ID);
   });
 
   it.each(['{}', '{'])('is refused where the lists on main are %s', async (text) => {

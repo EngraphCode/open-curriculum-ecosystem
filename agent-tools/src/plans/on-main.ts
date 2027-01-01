@@ -18,8 +18,6 @@ export interface OnMain {
   readonly isMainItself: boolean;
   /** Its lists, or nothing where main had none there, and those of today are used. */
   readonly lists: PlanLists | undefined;
-  /** How many plans lay there in each folder that is left to another check today, by the folder. */
-  readonly leftToAnother: ReadonlyMap<string, number>;
   /** The id that a file had there, by its path now from the folder of plans, also where it was moved. */
   readonly ids: ReadonlyMap<string, string>;
   /** What its plans say, as far as today's form can hold it. */

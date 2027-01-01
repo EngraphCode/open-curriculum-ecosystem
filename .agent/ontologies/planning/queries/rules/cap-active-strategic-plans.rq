@@ -14,6 +14,6 @@ WHERE {
     GROUP BY ?subject
   }
   FILTER(?count > 5)
-  BIND(sh:Warning AS ?severity)
-  BIND(CONCAT("There are ", STR(?count), " active strategic plans over every repository read, and the number at which to look is 5. This stops nothing. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`, and say in the pull request what came of it, or at which event the review is made.") AS ?message)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("There are ", STR(?count), " active strategic plans over every repository read, and the most that there may be is 5. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`, and bring the number down.") AS ?message)
 }

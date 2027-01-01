@@ -43,8 +43,6 @@ const files: Readonly<Record<string, string>> = {
   [`${IN}/queries/rules/carries-none.rq`]: CARRIES_NONE,
   '/.agent/plans/repositories.json': JSON.stringify({
     read_with: ['alpha'],
-    left_to_another_check: [],
-    not_real: [],
   }),
   '/plans/delivery-plan.md': deliveryPlanText,
   '/plans/work-plan.md': workPlanText(),

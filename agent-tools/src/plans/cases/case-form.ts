@@ -31,11 +31,10 @@ const change = z.union([
   z.strictObject({ repository: z.string() }),
   /** Say in which folder of its repository the plans lie, as `.agent/plans/tiers/`. Without it, they lie at its top. A fault then names a file by its path from there. */
   z.strictObject({ plansOf: z.string(), lieIn: z.string().endsWith('/') }),
-  /** Say with which others the plans of a repository are read, and which folders are left to another check. Without it, they are read by themselves, and none is. */
+  /** Say with which others the plans of a repository are read. Without it, they are read by themselves. */
   z.strictObject({
     listOf: z.string(),
     readWith: z.array(z.string()),
-    leaves: z.array(z.string()).default([]),
   }),
   /** Change a file of the ontology itself. */
   z.strictObject({ ontology: z.string(), from: z.string(), to: z.string() }),
@@ -74,22 +73,21 @@ const refusal = z.strictObject({
    * plan that is gone, `{id of <file>}` stands for the id that it had, which a stamp may have made.
    */
   at: places.default([]),
-  /** Where the rule asks for a review, and refuses nothing. A place is written as in `at`. */
-  asksAt: places.default([]),
   changes: z.array(step).min(1),
   /** What else is refused, as `<rule> at <place>`, since one fault can break two rules. */
   also: places.default([]),
-  /** For what else a review is asked, as `<rule> at <place>`. */
-  alsoAsks: places.default([]),
   /** For a place, the message of the rule there, word for word. Without it, the message is not looked at. */
   says: z.record(z.string(), z.string()).default({}),
 });
 
-/** A case in which the rule finds something: an error, or a number that asks for a review. */
-const finding = refusal.refine(
-  ({ at, asksAt }) => at.length + asksAt.length > 0,
-  'the case has no place in `at` or `asksAt`',
-);
+/** A case in which the rule finds something. */
+const finding = refusal.refine(({ at }) => at.length > 0, 'the case has no place in `at`');
+
+/** A near twin, which the rule lets pass. Where another rule refuses it, `also` names that, and then `changes` holds the steps. */
+const twin = z.union([
+  z.array(step).transform((changes) => ({ changes, also: Array<string>() })),
+  z.strictObject({ changes: z.array(step), also: places.min(1) }),
+]);
 
 export const caseFile = z.strictObject({
   /** A name for each text that many cases share, for use in a change as `{{name}}`. */
@@ -100,7 +98,7 @@ export const caseFile = z.strictObject({
     z.strictObject({
       rule: z.string(),
       refused: z.array(finding).min(1),
-      twins: z.array(z.array(step)).min(1),
+      twins: z.array(twin).min(1),
     }),
   ),
 });
@@ -113,7 +111,11 @@ export interface RuleCases {
   readonly refused: readonly (Omit<z.output<typeof finding>, 'changes'> & {
     readonly changes: readonly Change[];
   })[];
-  readonly twins: readonly (readonly Change[])[];
+  readonly twins: readonly {
+    readonly changes: readonly Change[];
+    /** What another rule refuses in it, as `<rule> at <place>`. */
+    readonly also: readonly string[];
+  }[];
 }
 
 const statements = z.array(z.string()).default([]);
@@ -123,6 +125,8 @@ const relationSet = z.strictObject({
   changes: z.array(change).default([]),
   makes: statements,
   makesNot: statements,
+  /** What a rule refuses in the set, as `<rule> at <place>`. */
+  also: z.array(z.string()).default([]),
 });
 
 export type RelationSet = z.output<typeof relationSet>;
@@ -144,12 +148,14 @@ export type RelationCases = z.output<typeof relationFile>['cases'][number];
 
 const lines = z.array(z.string()).optional();
 
-/** What the command prints of a set that breaks no rule: each section named, word for word. */
+/** What the command prints of a set: each section named, word for word. */
 export const printFile = z.strictObject({
   prints: z.array(
     z.strictObject({
       says: z.string(),
       changes: z.array(change),
+      /** What a rule refuses in the set, as `<rule> at <place>`. */
+      also: z.array(z.string()).default([]),
       sections: z.strictObject({
         requests: lines,
         requestsNotLookedUp: lines,

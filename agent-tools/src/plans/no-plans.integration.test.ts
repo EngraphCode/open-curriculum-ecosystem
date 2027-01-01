@@ -20,8 +20,6 @@ const PLANS: Tree = {
 
 const LISTS = JSON.stringify({
   read_with: ['open-curriculum-ecosystem'],
-  left_to_another_check: [],
-  not_real: [],
 });
 
 /** A rule that is broken by each plan that main has and that is gone here. */

@@ -17,7 +17,7 @@ const PLANS = '/alpha/.agent/plans/tiers';
 
 const alpha: Tree = {
   ...ontologyTree,
-  [LISTS]: JSON.stringify({ read_with: ['alpha'], left_to_another_check: [], not_real: [] }),
+  [LISTS]: JSON.stringify({ read_with: ['alpha'] }),
   [`${PLANS}/delivery-plan.md`]: deliveryPlanText,
 };
 
@@ -125,7 +125,7 @@ describe('a plan', () => {
 
     expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
     expect(errors.join('\n')).toMatch(
-      /^no-known-type: alpha: .*docs\/a\.md \(`criteria`, with the type "WorkPaln"\); docs\/b\.md \(`criteria`, with no type\).*DeliveryPlan, WorkPlan.*another name.*`not_real`/u,
+      /^no-known-type: alpha: .*docs\/a\.md \(`criteria`, with the type "WorkPaln"\); docs\/b\.md \(`criteria`, with no type\).*DeliveryPlan, WorkPlan.*another name/u,
     );
   });
 });

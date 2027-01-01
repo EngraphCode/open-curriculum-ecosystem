@@ -17,13 +17,9 @@ const MINT = { now: Date.parse(NOW), digits: (count: number): string => '0'.repe
 export const lists = {
   '/repo/.agent/plans/repositories.json': JSON.stringify({
     read_with: ['open-curriculum-ecosystem'],
-    left_to_another_check: [],
-    not_real: [],
   }),
   '/.agent/plans/repositories.json': JSON.stringify({
     read_with: ['alpha', 'beta'],
-    left_to_another_check: [],
-    not_real: [],
   }),
 };
 

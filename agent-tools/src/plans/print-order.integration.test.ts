@@ -73,8 +73,6 @@ async function errorsOf(...plans: readonly string[]): Promise<readonly string[]>
     ...ontologyTree,
     '/.agent/plans/repositories.json': JSON.stringify({
       read_with: ['alpha'],
-      left_to_another_check: [],
-      not_real: [],
     }),
     [CONTEXT_FILE]: withLinks,
     ...Object.fromEntries(
