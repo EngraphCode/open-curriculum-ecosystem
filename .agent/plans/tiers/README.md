@@ -22,5 +22,5 @@ the plans. Notes go elsewhere.
 
 A file elsewhere in the repository is a plan too, where its type is one of the six
 kinds: one in Turtle is refused for its place, and one in Markdown for its form. A template
-ends in `.md.template`, and is read as no plan. Only old plans in Markdown under
+ends in `.ttl.template`, and is read as no plan of this repository. Only old plans in Markdown under
 `records/non-compliant-plans/` are passed over.
