@@ -32,7 +32,8 @@ reads no file and prints nothing.
     nothing that is derived.
 - **A number or a time may come back in another spelling.** The query engine
   holds the value and not how it was written, so `"01"^^xsd:integer` comes back
-  as `"1"^^xsd:integer`.
+  as `"1"^^xsd:integer`. So two statements that differ only in the spelling of a number, as `1.10`
+  and `1.1`, are one to a query, and the ids of both stand for that one.
 - **A statement may have ids of its own**, as the annotation `~` of RDF 1.2 gives it in Turtle:
   `ex:a ex:title "A" ~ ex:id .` says `ex:a ex:title "A"`, and `ex:id rdf:reifies` that statement.
   - A query finds the statement of an id by `?id rdf:reifies <<( ?s ?p ?o )>>`. A whole statement
@@ -40,8 +41,8 @@ reads no file and prints nothing.
     that reports on one, by `sh:targetObjectsOf rdf:reifies`, ends the check with an error, and a
     rule query that returns one as its subject gives a finding with `notFilled`.
   - In a check only `rdf:reifies` may have a whole statement as its value, since the SHACL engine's
-    `sh:nodeKind` passes one whatever kind it asks for. So do not ask for the `sh:nodeKind` of what
-    `rdf:reifies` points to: it would always pass.
+    `sh:nodeKind` passes one whatever kind it asks for. So a shape that asks for the `sh:nodeKind`
+    of what `rdf:reifies` points to is refused, in a shape inside it too.
   - A query or a shape that asks for the statement itself finds it as it does with no id. One that
     asks for everything, as `?s ?p ?o` does, also finds the `rdf:reifies` of each id.
   - A text with a base direction is refused, in such a statement too.
@@ -102,6 +103,10 @@ A graph comes in as an array of `graph-core` quads.
 | Closing           | `sh:closed`, `sh:ignoredProperties`                                                                                                                |
 | Reporting         | `sh:message`, `sh:severity`                                                                                                                        |
 | Path              | a property, `sh:inversePath` of one, or a list of those, in which `sh:zeroOrMorePath` of a property may stand                                      |
+
+A list in a shape may have an address for each of its cells, so that each can have an id:
+`sh:in ex:cell . ex:cell rdf:first ex:live ; rdf:rest () .` is `sh:in ( ex:live )`. A step of a path,
+such as `[ sh:inversePath ex:p ]`, may not have one.
 
 The members of a list are reached by
 `sh:path ( ex:items [ sh:zeroOrMorePath rdf:rest ] rdf:first )`.

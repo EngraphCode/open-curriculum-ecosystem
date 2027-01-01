@@ -17,6 +17,9 @@ const node = (name: string) => namedNode(ex(name));
 const titleOf = (plan: string, title: string) =>
   tripleTerm(node(plan), node('title'), literal(title));
 
+const decimal = (value: string) =>
+  literal(value, namedNode('http://www.w3.org/2001/XMLSchema#decimal'));
+
 /** The rows of a query, each as a plain object. */
 function ask(data: readonly Quad[], query: string): unknown {
   const text = `PREFIX ex: <${ex('')}> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> ${query}`;
@@ -62,6 +65,33 @@ describe('a query of statements that have ids', () => {
       FILTER NOT EXISTS { ?id rdf:reifies <<( ?s ?p ?o )>> } }`;
 
     expect(ask(data, query)).toStrictEqual([{ p: node('size'), o: literal('small') }]);
+  });
+
+  it('finds every id where a number, and a statement of a list, have ids', () => {
+    const data = turtle(`ex:a ex:size 1.5 ~ ex:id1 ~ ex:id2 ; ex:items ex:cell ~ ex:id3 .
+      ex:cell rdf:first ex:b ~ ex:id4 ; rdf:rest () ~ ex:id5 .`);
+    const query = `SELECT ?s ?o (GROUP_CONCAT(REPLACE(STR(?id), ".*/", "") ; separator=" ") AS ?ids) {
+      { SELECT * { ?s ?p ?o . ?id rdf:reifies <<( ?s ?p ?o )>> } ORDER BY ?id }
+    } GROUP BY ?s ?p ?o ORDER BY ?ids`;
+    const nil = namedNode('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil');
+
+    expect(ask(data, query)).toStrictEqual([
+      { s: node('a'), o: decimal('1.5'), ids: literal('id1 id2') },
+      { s: node('a'), o: node('cell'), ids: literal('id3') },
+      { s: node('cell'), o: node('b'), ids: literal('id4') },
+      { s: node('cell'), o: nil, ids: literal('id5') },
+    ]);
+  });
+
+  it('takes two statements for one where their numbers are spelt in two ways', () => {
+    const data = turtle('ex:a ex:size 1.10 ~ ex:id1 . ex:a ex:size 1.1 ~ ex:id2 .');
+
+    expect(ask(data, 'SELECT ?size { ex:a ex:size ?size }')).toStrictEqual([
+      { size: decimal('1.1') },
+    ]);
+    expect(
+      ask(data, 'SELECT ?id { ?id rdf:reifies <<( ex:a ex:size 1.10 )>> } ORDER BY ?id'),
+    ).toStrictEqual([{ id: node('id1') }, { id: node('id2') }]);
   });
 
   it('gives back a statement about a statement about a statement', () => {
@@ -128,6 +158,51 @@ describe('a check of statements that have ids', () => {
 
     expect(result).toMatchObject({ ok: false, error: { name: 'bad-term' } });
     expect(!result.ok && result.error.message).toContain(ex('part'));
+  });
+
+  it.each([
+    ['on the values of a path', 'sh:path rdf:reifies ; sh:nodeKind sh:IRI .'],
+    ['at the end of a longer path', 'sh:path ( ex:id rdf:reifies ) ; sh:nodeKind sh:IRI .'],
+    ['in sh:node', 'sh:path rdf:reifies ; sh:node [ sh:nodeKind sh:IRI ] .'],
+    ['in sh:not', 'sh:path rdf:reifies ; sh:not [ sh:nodeKind sh:IRI ] .'],
+    ['in a list', 'sh:path rdf:reifies ; sh:or ( [ sh:class ex:C ] [ sh:nodeKind sh:IRI ] ) .'],
+    [
+      'in a named list, two shapes down',
+      `sh:path rdf:reifies ; sh:node [ sh:or ex:l ] .
+        ex:l rdf:first [ sh:nodeKind sh:IRI ] ; rdf:rest () .`,
+    ],
+    [
+      'in a shape that is counted',
+      'sh:path rdf:reifies ; sh:qualifiedMinCount 1 ; sh:qualifiedValueShape [ sh:nodeKind sh:IRI ] .',
+    ],
+    ['below sh:node', 'sh:node [ sh:property [ sh:path rdf:reifies ; sh:nodeKind sh:IRI ] ] .'],
+    ['on a target', 'sh:targetObjectsOf rdf:reifies ; sh:nodeKind sh:IRI .'],
+  ])('refuses sh:nodeKind for what an id stands for, %s', async (_, use) => {
+    const shapes = turtle(`rule:x sh:targetSubjectsOf rdf:reifies ; sh:message "x" ; ${use}`);
+    const result = await checkShapes({ data: turtle('ex:a ex:title "A" ~ ex:id1 .'), shapes });
+
+    expect(result).toMatchObject({ ok: false, error: { name: 'unchecked-shape' } });
+    expect(!result.ok && result.error.message).toMatch(/\/rules\/x .*sh:nodeKind.*rdf:reifies/u);
+  });
+
+  it.each([
+    ['the id', 'sh:nodeKind sh:IRI ; sh:node [ sh:path rdf:reifies ; sh:minCount 1 ] .'],
+    ['what has the id', 'sh:path [ sh:inversePath rdf:reifies ] ; sh:nodeKind sh:IRI .'],
+    ['a part of the id', 'sh:path ( rdf:reifies ex:part ) ; sh:nodeKind sh:IRI .'],
+  ])('takes sh:nodeKind for %s', async (_, use) => {
+    const shapes = turtle(`rule:x sh:targetSubjectsOf rdf:reifies ; sh:message "x" ; ${use}`);
+    const data = turtle('ex:a ex:title "A" ~ ex:id1 .');
+
+    expect(await checkShapes({ data, shapes })).toStrictEqual(ok([]));
+  });
+
+  it('ends in an error that names the shape, where one reports on a whole statement', async () => {
+    const shapes = turtle(`
+      rule:x sh:targetObjectsOf rdf:reifies ; sh:message "x" ; sh:class ex:None .`);
+    const result = await checkShapes({ data: turtle('ex:a ex:title "A" ~ ex:id1 .'), shapes });
+
+    expect(result).toMatchObject({ ok: false, error: { name: 'engine-failed' } });
+    expect(!result.ok && result.error.message).toContain(ex('rules/x'));
   });
 
   it('gives a finding, and no error, for a rule query that has a statement as its subject', async () => {

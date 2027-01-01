@@ -96,8 +96,19 @@ describe('the shapes that the engine would accept and not check', () => {
     ['an empty list', 'sh:and () .'],
     ['a list with no end', 'sh:in _:l . _:l rdf:first ex:a .'],
     ['a list with two ends', 'sh:in _:l . _:l rdf:first ex:a ; rdf:rest () , ( ex:b ) .'],
-    ['a list with an address', 'sh:in ex:l . ex:l rdf:first ex:a ; rdf:rest () .'],
     ['a list that comes back to itself', 'sh:in _:l . _:l rdf:first ex:a ; rdf:rest _:l .'],
+    ['an address that is no list', 'sh:in ex:l .'],
+    ['a named list with no end', 'sh:in ex:l . ex:l rdf:first ex:a .'],
+    ['a named list with two ends', 'sh:in ex:l . ex:l rdf:first ex:a ; rdf:rest () , ( ex:b ) .'],
+    [
+      'a named list with two at one place',
+      'sh:in ex:l . ex:l rdf:first ex:a , ex:b ; rdf:rest () .',
+    ],
+    ['a named list that ends in a text', 'sh:in ex:l . ex:l rdf:first ex:a ; rdf:rest "end" .'],
+    [
+      'a named list that comes back to itself',
+      'sh:in ex:l . ex:l rdf:first ex:a ; rdf:rest ex:l .',
+    ],
   ])('refuses %s where a list has to be', async (_, use) => {
     expect(await refusal(`${NODE_RULE} ; ${use}`)).toMatch(/^unchecked-shape: .*list/u);
   });
@@ -110,9 +121,9 @@ describe('the shapes that the engine would accept and not check', () => {
     ['a step that goes nowhere', '[ sh:inversePath [] ]'],
     ['a step that is not supported', '( ex:p [ sh:zeroOrOnePath ex:q ] )'],
     ['sh:zeroOrMorePath outside a sequence', '[ sh:zeroOrMorePath ex:p ]'],
-    ['a list with an address', 'ex:l . ex:l rdf:first ex:name ; rdf:rest ()'],
-    ['the rest of a list with an address', 'ex:l . ex:l rdf:rest ( ex:name )'],
-    ['a list with an address inside another', '( ex:l ) . ex:l rdf:first ex:p ; rdf:rest ()'],
+    ['a named list with no end', 'ex:l . ex:l rdf:first ex:name'],
+    ['the rest of a named list', 'ex:l . ex:l rdf:rest ( ex:name )'],
+    ['a named list inside another', '( ex:l ) . ex:l rdf:first ex:p ; rdf:rest ()'],
     ['a path that comes back to itself', '_:p . _:p sh:inversePath _:p'],
   ])('refuses %s as a path', async (_, path) => {
     const shapes = `${TARGETED} ; sh:minCount 1 ; sh:path ${path} .`;
@@ -161,6 +172,20 @@ describe('the shapes that the engine would accept and not check', () => {
     expect(said).toContain('/rules/x');
     expect(said).toContain('demands nothing');
     expect(said).toContain('sh:ignoredProperties');
+  });
+
+  it('refuses a step of a path that has an address', async () => {
+    const said = await refusal(`${TARGETED} ; sh:minCount 1 ; sh:path ( ex:s ) .
+      ex:s sh:inversePath ex:p .`);
+
+    expect(said).toMatch(/^unchecked-shape: .*\/s says .*#inversePath/u);
+  });
+
+  it('says which shape a fault is in, and not which cell of a named list', async () => {
+    const said = await refusal(`${NODE_RULE} ; sh:or ex:l .
+      ex:l rdf:first [ sh:nodeKnd sh:IRI ] ; rdf:rest () .`);
+
+    expect(said).toContain('inside https://example.test/rules/x');
   });
 
   it('says that a shape is not there, apart from one that demands nothing', async () => {

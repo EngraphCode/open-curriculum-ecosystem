@@ -182,6 +182,39 @@ describe('parseTurtle, of a statement that has an id of its own', () => {
     ).toStrictEqual([quad(ex('a'), ex('says'), tripleTerm(ex('b'), ex('says'), inner))]);
   });
 
+  it('gives each id of a number, and of the statements of a list', () => {
+    const rdf = (name: string) => namedNode(`http://www.w3.org/1999/02/22-rdf-syntax-ns#${name}`);
+    const size = literal('1.10', namedNode('http://www.w3.org/2001/XMLSchema#decimal'));
+    const statements = statementsOf(`ex:plan ex:size 1.10 ~ ex:id1 ~ ex:id2 .
+      <https://example.test/cell> <${rdf('first').value}> ex:b ~ ex:id3 .`);
+
+    expect(statements).toStrictEqual([
+      quad(plan, ex('size'), size),
+      quad(ex('id1'), reifies, tripleTerm(plan, ex('size'), size)),
+      quad(ex('id2'), reifies, tripleTerm(plan, ex('size'), size)),
+      quad(ex('cell'), rdf('first'), ex('b')),
+      quad(ex('id3'), reifies, tripleTerm(ex('cell'), rdf('first'), ex('b'))),
+    ]);
+  });
+
+  it.each([
+    ['as a value', '<urn:a> <urn:p> "x"@ar--rtl .'],
+    [
+      'beside the same text with none',
+      '<urn:a> <urn:p> "x"@ar ~ <urn:i> , "x"@ar--rtl ~ <urn:j> .',
+    ],
+    ['inside a statement as a term', '<urn:a> <urn:p> <<( <urn:b> <urn:p> "x"@ar--ltr )>> .'],
+  ])('refuses a text with a base direction, %s', (_, turtle) => {
+    expect(parseTurtle(turtle)).toStrictEqual({
+      ok: false,
+      error: {
+        kind: 'unsupported-term',
+        position: 'object',
+        termType: 'Literal with a base direction',
+      },
+    });
+  });
+
   it('has a place in the source map for the statement and for its id', () => {
     const result = parseTurtle('<urn:a> <urn:p> "x"\n  ~ <urn:id> .');
 

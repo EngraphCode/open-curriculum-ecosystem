@@ -9,7 +9,7 @@ import type { ObjectTerm, Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 import { DataFactory, Store, type Quad as EngineQuad } from 'n3';
 
-import { isHeldTerm, unsupportedObject } from './terms.js';
+import { isHeldTerm, REIFIES, unsupportedObject } from './terms.js';
 import type { GraphError } from './types.js';
 
 /** What may be an object in the engine. The type that `n3` itself gives leaves out a statement. */
@@ -46,8 +46,6 @@ function toEngineStatement({
     toEngineObject(object),
   );
 }
-
-const REIFIES = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies';
 
 /** The error for a statement that the engine cannot check, or nothing. */
 function refuseStatement(quad: Quad): GraphError | undefined {

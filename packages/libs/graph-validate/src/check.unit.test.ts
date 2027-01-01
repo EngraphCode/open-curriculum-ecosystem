@@ -210,14 +210,23 @@ describe('check, with shapes', () => {
     expect(!result.ok && result.error.cause).toBeInstanceOf(Error);
   });
 
-  it('refuses a text with a base direction, in a statement as a term too', async () => {
-    const node = namedNode(ex('a'));
-    const text = { ...literal('x', 'ar'), direction: 'rtl' as const };
-    const data = [quad(node, node, tripleTerm(node, node, text))];
+  const node = namedNode(ex('a'));
+  const directed = { ...literal('x', 'ar'), direction: 'rtl' as const };
 
-    expect(await checkShapes({ data, shapes: [] })).toMatchObject({
-      ok: false,
-      error: { name: 'bad-term' },
-    });
+  it.each([
+    ['as a value', quad(node, node, directed)],
+    [
+      'in a statement that has an id',
+      quad(
+        node,
+        namedNode('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'),
+        tripleTerm(node, node, directed),
+      ),
+    ],
+  ])('refuses a text with a base direction %s', async (_, statement) => {
+    const result = await checkShapes({ data: [statement], shapes: [] });
+
+    expect(result).toMatchObject({ ok: false, error: { name: 'bad-term' } });
+    expect(!result.ok && result.error.message).toContain('base direction');
   });
 });

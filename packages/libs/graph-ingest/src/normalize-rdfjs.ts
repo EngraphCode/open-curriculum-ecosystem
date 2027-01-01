@@ -12,11 +12,11 @@
  * `Literal.direction` is typed as `string | null`, while graph-core's
  * `Literal.direction` is the narrower union `'' | 'ltr' | 'rtl'`.
  * Passing n3 literals directly into a `DatasetCore` would silently
- * widen the type through structural assignment. The narrower direction
- * union is the RDF 1.1 surface graph-core commits to; n3's wider
- * surface is collapsed to `''` here per `principles.md` §"NEVER create
- * compatibility layers" — when RDF 1.2 base-direction support lands
- * the discriminator change is at this boundary, not scattered through
+ * widen the type through structural assignment. A text with a base
+ * direction is refused here: graph-core can hold one, but it can neither
+ * make nor canonicalise one, and without its direction it would be another
+ * text, so that two statements became one. When RDF 1.2 base-direction
+ * support lands, the change is at this boundary, not scattered through
  * downstream code.
  *
  * @packageDocumentation
@@ -49,6 +49,8 @@ interface ParsedTerm {
   readonly termType: string;
   readonly value: string;
   readonly language?: string;
+  /** The base direction of a text. n3.js gives an empty one where there is none. */
+  readonly direction?: string | null;
   readonly datatype?: { readonly value: string };
   readonly subject?: ParsedTerm;
   readonly predicate?: ParsedTerm;
@@ -71,7 +73,8 @@ interface ParsedQuad {
  * `unsupported-term` fires only if a Variable or other unexpected
  * termType reaches this boundary (Variables are not produced by
  * parsing a serialised RDF document but are admissible in the n3 Term
- * union, so the check is defensive).
+ * union, so the check is defensive), or for a text with a base direction,
+ * which `termType` then says.
  */
 export interface NormalizeError {
   readonly kind: 'unsupported-term';
@@ -134,9 +137,16 @@ function toTripleTerm(term: ParsedTerm): TripleTerm | NormalizeError {
  * (RDF/JS language-tagged literals carry both: the language string and
  * the implicit `rdf:langString` datatype). graph-core's `literal()`
  * helper handles the discrimination at its language-vs-datatype
- * parameter.
+ * parameter. A text with a base direction is refused.
  */
 function toLiteral(term: ParsedTerm): Literal | NormalizeError {
+  if (term.direction) {
+    return {
+      kind: 'unsupported-term',
+      position: 'object',
+      termType: 'Literal with a base direction',
+    };
+  }
   if (term.language !== undefined && term.language.length > 0) {
     return literal(term.value, term.language);
   }

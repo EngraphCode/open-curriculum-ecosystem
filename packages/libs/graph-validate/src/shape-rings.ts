@@ -10,7 +10,7 @@ import type { ShapeNode } from './shape-names.js';
 import { rowOf } from './shape-table.js';
 
 /** The shapes that a shape uses. */
-function usedBy(shapes: Store, shape: Term): readonly Term[] {
+export function usedBy(shapes: Store, shape: Term): readonly Term[] {
   return shapes.getQuads(shape, null, null, null).flatMap(({ predicate, object }) => {
     const row = rowOf(predicate.value);
     if (row?.value !== 'shape') {

@@ -15,6 +15,9 @@ import type {
 
 import type { GraphError } from './types.js';
 
+/** The property by which an id points to the statement that it stands for. */
+export const REIFIES = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies';
+
 /**
  * A term that is no statement.
  */
