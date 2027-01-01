@@ -68,7 +68,7 @@ Only jobs that have not started:
 
 - What does each plan let somebody do, which could be finished soonest, and what is worth ending? When a new delivery plan may start is in `.agent/rules/planning-and-delivery.md`.
 - **Then go on, reshape or stop, by the skill `worth-doing`. Tell whoever asked, and the pull request, what the look at all of them showed.** Do not ask the owner for room.
-- **What you cut back:** a plan cut back to `named`, without its work plans, needs nobody's word unless the owner agreed to its full text. Name the commit that holds what went. Tell the owner which sketches went, and why; ask first about one that they agreed to.
+- **What you cut back:** a plan cut back to `named` needs nobody's word unless the owner agreed to its full text. Name the commit that holds what went. Tell the owner which sketches went, and why; ask first about one that they agreed to.
 - **Upkeep** goes by [the page on it](upkeep.md#what-it-takes).
 - **An initiative** is still started and ended by the owner alone.
 
