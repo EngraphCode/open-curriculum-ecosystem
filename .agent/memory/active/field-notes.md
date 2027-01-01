@@ -1363,3 +1363,15 @@ Each was seen once, but where a count is given. The first three were met by the 
   author knew of, so the check could not weigh them, and they were told to the human engineer only at the close. What it
   changes: the brief of an independent check gives the goal's words and no exception; a known one is put to whoever set the
   goal. What would show it wrong: a checker who weighs such an exception although the brief sets it aside.
+
+## 2027-01-01: two things seen in taking a rule out of the check of plans (an Implementer for 4cc331)
+
+Each was seen once.
+
+- **The rule `written-out-of-turn` was taken out on purpose, and is not to be built again.** With half of `wait-cycle` it
+  refused a delivery plan for a number that it stated, and so refused correct plans. The human engineer agreed to the
+  correction on 1 January 2027. What holds a delivery plan back now is what it waits for and what it conflicts with.
+- **A script that wrote the case files of the ontology again spread every short list over several lines, and no check said so.**
+  The formatter passes over `.agent/ontologies/`, so the change showed 768 changed lines where 447 were meant. What it
+  changes: after a script has written one of these files, give its text to the formatter on standard input under another
+  name, such as `x.json`, since the committed files are in exactly that form, and read the difference before the commit.
