@@ -43,12 +43,12 @@
       },
       {
         "in": "another/work-plans/alone.md",
-        "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-        "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        "from": "b000000b-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+        "to": "b000000b-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
       },
       {
         "in": "another/work-plans/alone.md",
-        "from": "waits_for:\n  - id: b000000a-0000-7000-8000-00000000003d\n    plan: {label}\n",
+        "from": "waits_for:\n  - id: b000000b-0000-7000-8000-00000000003d\n    plan: {label}\n",
         "to": ""
       }
     ],
@@ -366,7 +366,7 @@
             },
             {
               "in": "another/initiatives/lending.md",
-              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2d349-6980-7695-8b34-38b0db34e2ff\n",
+              "from": "  - id: b000000b-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2d349-6980-7695-8b34-38b0db34e2ff\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]
@@ -519,8 +519,8 @@
             },
             {
               "in": "another/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+              "from": "kind: new work\nserves:\n  - id: b000000b-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: maintenance\nrestores:\n  - id: b000000b-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
             }
           ]
         },
@@ -539,8 +539,8 @@
             },
             {
               "in": "another/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+              "from": "kind: new work\nserves:\n  - id: b000000b-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: maintenance\nrestores:\n  - id: b000000b-0000-7000-8000-000000000037\n    criterion: {yard-c}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
             }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]

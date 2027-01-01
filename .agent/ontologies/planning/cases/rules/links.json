@@ -1,5 +1,20 @@
 {
+"texts": {
+"the stages that the book has": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\nstages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n"
+},
   "steps": {
+"the book is only named, with no stages and no work plan": [{
+"in": "example/delivery-plans/book.md",
+"from": "state: written\n",
+"to": "state: named\n"
+},{
+"in": "example/delivery-plans/book.md",
+"from": "{{the stages that the book has}}",
+"to": ""
+},{
+"remove": "example/work-plans/loans.md"
+}],
+
     "another repository is read, and has its vision": [
       {
         "repository": "another"
@@ -21,8 +36,8 @@
       },
       {
         "in": "example/work-plans/alone.md",
-        "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-        "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+        "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+        "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
       },
       {
         "in": "example/work-plans/alone.md",
@@ -31,8 +46,8 @@
       },
       {
         "in": "example/work-plans/alone.md",
-        "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-        "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+        "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
       }
     ]
   },
@@ -143,6 +158,9 @@
           "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
               "in": "example/initiatives/borrowing.md",
               "from": "    plan: {vision}\n",
               "to": "    plan: {strat}\n"
@@ -285,7 +303,7 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "    criterion: {strat-c}\n",
-              "to": "    criterion: b0000009-0000-7000-8000-00000000000b\n"
+              "to": "    criterion: b000000a-0000-7000-8000-00000000000b\n"
             }
           ]
         }

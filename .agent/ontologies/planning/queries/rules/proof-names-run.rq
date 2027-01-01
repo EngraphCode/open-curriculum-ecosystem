@@ -12,15 +12,20 @@ WHERE {
   ?proof plan:proofKind ?kind .
   ?kind rdfs:label ?word .
   BIND(?kind IN (plan:test, plan:lint, plan:tool) AS ?run)
-  BIND(EXISTS { ?proof plan:runs ?file } AS ?given)
-  BIND(EXISTS { ?proof plan:command ?line } AS ?told)
-  BIND(EXISTS { ?subject a plan:WorkPlan } AS ?isJob)
-  BIND(EXISTS { ?subject a plan:JobCard } AS ?isCard)
-  FILTER(!?isCard)
-  FILTER(((?given || ?told) && !?run) || (?run && !?given && (?isJob || EXISTS {
+  # Each question is worked out once for all proofs, by `OPTIONAL` or `MINUS`. `EXISTS` would work it out again for every proof.
+  OPTIONAL { ?proof plan:runs ?file }
+  OPTIONAL { ?proof plan:command ?line }
+  OPTIONAL { ?subject a ?job . FILTER(?job = plan:WorkPlan) }
+  OPTIONAL {
     ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState .
-    FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
-  })))
+    MINUS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+    BIND(true AS ?ended)
+  }
+  MINUS { ?subject a plan:JobCard }
+  BIND(BOUND(?file) AS ?given)
+  BIND(BOUND(?line) AS ?told)
+  BIND(BOUND(?job) AS ?isJob)
+  FILTER(((?given || ?told) && !?run) || (?run && !?given && (?isJob || BOUND(?ended))))
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("The criterion \"", ?text, "\" has a proof of kind `", STR(?word), "`", IF(!?run,
     CONCAT(" with `", IF(?given, "runs", "command"), "`, and somebody makes that proof by looking, so nothing is run for it. Take that field out, or where a program gives the answer, give the `kind` of that program: `test`, `lint` or `tool`."),

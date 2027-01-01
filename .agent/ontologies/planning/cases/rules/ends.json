@@ -1,13 +1,30 @@
 {
   "texts": {
+"the stages that the book has": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\nstages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n",
+
     "a second criterion": "  - id: {new5}\n    text: Each tool has a label.\n    proofs:\n      - id: {new6}\n        kind: observation\n        shows: Somebody reads the labels.\n",
     "why it was dropped": "why_dropped: Nobody came.\nreconsider_when: Three households ask for it.\n"
   },
   "steps": {
+"the book is only named, with no stages and no work plan": [{
+"in": "example/delivery-plans/book.md",
+"from": "state: written\n",
+"to": "state: named\n"
+},{
+"in": "example/delivery-plans/book.md",
+"from": "{{the stages that the book has}}",
+"to": ""
+},{
+"remove": "example/work-plans/loans.md"
+}],
+
     "all the work under the first loans is done": [
       {
         "remove": "example/delivery-plans/book.md"
       },
+{
+"remove": "example/work-plans/loans.md"
+},
       {
         "in": "example/work-plans/list.md",
         "from": "state: open\n",
@@ -42,7 +59,7 @@
       {
         "in": "example/strategic-plans/yard.md",
         "from": "plan: {init}",
-        "to": "plan: b0000009-0000-7000-8000-000000000004"
+        "to": "plan: b000000a-0000-7000-8000-000000000004"
       }
     ],
     "the second initiative is met": [
@@ -53,7 +70,7 @@
       },
       {
         "in": "example/initiatives/more.md",
-        "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+        "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
         "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
       },
       {
@@ -69,12 +86,12 @@
       {
         "in": "example/strategic-plans/more.md",
         "from": "plan: {init}",
-        "to": "plan: b0000009-0000-7000-8000-000000000004"
+        "to": "plan: b000000a-0000-7000-8000-000000000004"
       },
       {
         "in": "example/strategic-plans/more.md",
         "from": "state: active\n",
-        "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: b000000a-0000-7000-8000-00000000000b\n"
+        "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: b000000b-0000-7000-8000-00000000000b\n"
       },
       {
         "agree": "example/strategic-plans/more.md"
@@ -209,6 +226,9 @@
         {
           "changes": [
             {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
               "mainHeldThis": true
             },
             {
@@ -233,6 +253,9 @@
         {
           "changes": [
             {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
               "mainHeldThis": true
             },
             {
@@ -418,6 +441,9 @@
             {
               "remove": "example/delivery-plans/book.md"
             },
+{
+"remove": "example/work-plans/loans.md"
+},
             {
               "in": "example/work-plans/list.md",
               "from": "state: open\n",
@@ -462,6 +488,9 @@
             {
               "remove": "example/delivery-plans/book.md"
             },
+{
+"remove": "example/work-plans/loans.md"
+},
             {
               "in": "example/strategic-plans/first-loans.md",
               "from": "state: active\n",
@@ -553,8 +582,8 @@
             }
           ],
           "also": [
-            "started-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)",
-            "agreement-replaced at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
+            "started-left-main at in no plan (https://example.org/oce/planning/b000000b-0000-7000-8000-000000000009)",
+            "agreement-replaced at in no plan (https://example.org/oce/planning/b000000b-0000-7000-8000-000000000009)"
           ]
         },
         {
@@ -742,9 +771,14 @@
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
-              "from": "state: named\n",
+              "from": "state: written\n",
               "to": "state: stopped\n{{why it was dropped}}"
             },
+{
+"in": "example/work-plans/loans.md",
+"from": "state: open\n",
+"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+},
             {
               "in": "example/delivery-plans/book.md",
               "from": "\ncriteria:\n",
@@ -761,6 +795,9 @@
             {
               "remove": "example/delivery-plans/book.md"
             },
+{
+"remove": "example/work-plans/loans.md"
+},
             {
               "in": "example/work-plans/list.md",
               "from": "state: open\n",
@@ -841,9 +878,14 @@
         [
           {
             "in": "example/delivery-plans/book.md",
-            "from": "state: named\n",
+            "from": "state: written\n",
             "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
           },
+{
+"in": "example/work-plans/loans.md",
+"from": "state: open\n",
+"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+},
           {
             "in": "example/delivery-plans/book.md",
             "from": "\ncriteria:\n",
@@ -857,6 +899,9 @@
           {
             "remove": "example/delivery-plans/book.md"
           },
+{
+"remove": "example/work-plans/loans.md"
+},
           {
             "in": "example/work-plans/list.md",
             "from": "state: open\n",
@@ -905,7 +950,7 @@
           },
           {
             "in": "example/initiatives/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
           },
           {
@@ -965,9 +1010,14 @@
             },
             {
               "in": "example/delivery-plans/book.md",
-              "from": "state: named\n",
+              "from": "state: written\n",
               "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
             },
+{
+"in": "example/work-plans/loans.md",
+"from": "state: open\n",
+"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+},
             {
               "mainHeldThis": true
             },
@@ -1063,6 +1113,9 @@
           {
             "remove": "example/delivery-plans/book.md"
           },
+{
+"remove": "example/work-plans/loans.md"
+},
           {
             "in": "example/work-plans/list.md",
             "from": "state: open\n",

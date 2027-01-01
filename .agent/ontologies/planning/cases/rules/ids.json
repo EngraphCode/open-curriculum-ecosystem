@@ -26,12 +26,12 @@
     "its id is another": [
       {
         "in": "example/strategic-plans/more.md",
-        "from": "id: b0000009-0000-7000-8000-000000000009\nversion",
+        "from": "id: b000000a-0000-7000-8000-000000000009\nversion",
         "to": "id: {new1}\nversion"
       },
       {
         "in": "example/strategic-plans/more.md",
-        "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+        "from": "  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
         "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
       }
     ],
@@ -313,8 +313,8 @@
             },
             {
               "in": "example/strategic-plans/anew.md",
-              "from": "serves:\n  - id: b000000a-",
-              "to": "serves:\n  - id: b0000009-"
+              "from": "serves:\n  - id: b000000b-",
+              "to": "serves:\n  - id: b000000a-"
             }
           ]
         }
@@ -357,8 +357,8 @@
           },
           {
             "in": "example/strategic-plans/anew.md",
-            "from": "serves:\n  - id: b000000a-",
-            "to": "serves:\n  - id: b0000009-"
+            "from": "serves:\n  - id: b000000b-",
+            "to": "serves:\n  - id: b000000a-"
           }
         ],
         [
@@ -369,7 +369,27 @@
             "copy": "example/delivery-plans/book.md",
             "to": "example/delivery-plans/more.md",
             "title": "The loans book"
-          }
+          },
+{
+"copy": "example/work-plans/loans.md",
+"to": "example/work-plans/more.md",
+"title": "The job of more"
+},
+{
+"in": "example/work-plans/more.md",
+"from": "plan: {book}",
+"to": "plan: b000000a-0000-7000-8000-00000000002a"
+},
+{
+"in": "example/delivery-plans/more.md",
+"from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+"to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-00000000005b\n"
+},
+{
+"in": "example/delivery-plans/more.md",
+"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-00000000005b\n"
+}
         ],
         [
           {
@@ -457,7 +477,10 @@
           },
           {
             "remove": "example/delivery-plans/book.md"
-          }
+          },
+{
+"remove": "example/work-plans/loans.md"
+}
         ]
       ]
     },
@@ -616,6 +639,9 @@
             {
               "remove": "example/delivery-plans/book.md"
             },
+{
+"remove": "example/work-plans/loans.md"
+},
             {
               "copy": "example/strategic-plans/first-loans.md",
               "to": "example/strategic-plans/book.md",
@@ -695,6 +721,35 @@
               "in": "example/work-plans/names.md",
               "from": "writes:\n  - example/shelf/names.md\n",
               "to": "writes:\n  - example/shelf/names.md\n  - example/docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/names.md"],
+          "changes": [
+            { "in": "example/work-plans/list.md", "from": "type: WorkPlan\n", "to": "" },
+            { "mainHeldThis": true },
+            { "remove": "example/work-plans/list.md" },
+            {
+              "write": "example/work-plans/names.md",
+              "text": "{{a work plan with the id of the list}}"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "copy": "example/work-plans/sign.md",
+              "to": "example/work-plans/more.md",
+              "title": "More hooks"
+            },
+            { "mainHeldThis": true },
+            { "remove": "example/work-plans/more.md" },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "\ncriteria:\n",
+              "to": "\ncriteria:\n  - id: b000000a-0000-7000-8000-000000000028\n    text: Each hook has a number.\n    proofs:\n      - id: {new1}\n        kind: tool\n        shows: No two hooks have one number.\n        runs: example/scripts/pairs.ts\n"
             }
           ]
         }

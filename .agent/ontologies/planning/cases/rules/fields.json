@@ -4,6 +4,9 @@
       {
         "remove": "example/delivery-plans/book.md"
       },
+{
+"remove": "example/work-plans/loans.md"
+},
       {
         "in": "example/work-plans/list.md",
         "from": "state: open\n",

@@ -25,12 +25,13 @@ WHERE {
     ?part ?within ?subject .
   } UNION {
     ?plan plan:hasGain ?subject .
-    FILTER EXISTS { ?plan plan:hasGain/^plan:entryOf ?ofGain }
+    { SELECT DISTINCT ?plan WHERE { ?plan plan:hasGain/^plan:entryOf ?ofGain } }
   }
   ?field plan:isProse true .
   ?subject ?field ?text .
-  FILTER NOT EXISTS { ?entry plan:entryOf ?subject ; plan:ofField ?field }
-  FILTER(?field != plan:whoGains || NOT EXISTS { ?plan plan:hasGain/^plan:entryOf ?ofGain })
+  # `MINUS` works out once what has entries. `NOT EXISTS` would work it out again for every field of every plan.
+  MINUS { ?entry plan:entryOf ?subject ; plan:ofField ?field }
+  MINUS { ?plan plan:hasGain/^plan:entryOf ?ofGain . BIND(plan:whoGains AS ?field) }
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("`plan:", REPLACE(STR(?field), "^.*#", ""), "`") AS ?name)
   BIND(CONCAT(?name, " holds a block of prose, whose statements no program can tell apart. ", IF(?field = plan:whoGains,

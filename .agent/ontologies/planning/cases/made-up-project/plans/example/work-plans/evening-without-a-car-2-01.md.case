@@ -1,0 +1,56 @@
+---
+id: 01a2d380-8071-7780-8f93-aa7409d8d4a5
+version: 01a2d380-85cb-727c-83a1-4d5040f72b19
+type: WorkPlan
+title: Draw two streets on one page
+state: open
+kind: new work
+serves:
+  - id: 01a2d380-8071-752d-894f-fe0dab9855fe
+    plan: 01a2b1d5-c776-717b-8780-18c4eeebe65e
+estimate_minutes: 8
+writes:
+  - example/map/two-streets.ts
+  - example/docs/guide.md
+decisions:
+  - id: 01a2d380-8071-7751-8cc6-980356ace9ef
+    question: From what hour are the twenty minutes counted?
+    answer: From the hour that the reader chooses, and the same one for both streets.
+find_first:
+  - id: 01a2d380-8071-7344-888e-e613ceefe383
+    path: example/docs/guide.md
+update_after:
+  - id: 01a2d380-8071-7301-82b8-40e2a2950056
+    path: example/docs/guide.md
+criteria:
+  - id: 01a2d380-8071-723c-8938-d7b7fd72f4c9
+    text: Two streets stand side by side, each with the places that it can reach in twenty minutes at the same hour, and with their number.
+    proofs:
+      - id: 01a2d380-8071-7574-84d3-47dda305c638
+        kind: test
+        shows: From two made-up streets and five made-up places, the test finds three places under one street and two under the other, and a mark on the one that only the bus reaches.
+        runs: example/tests/minuteabouts.test.ts
+---
+
+# Draw two streets on one page
+
+The map of the stop shows what one stop can reach. Two streets differ most in the evening, and nobody can see it while each has a page of its own. This job draws both on one page, for the same hour.
+
+## Why
+
+Whoever wants to compare two streets has to open two maps, and keep the first one in mind.
+
+## Job
+
+Write `map/two-streets.ts`. For two streets and one hour, it draws the places that each street reaches in twenty minutes, side by side, with their number under each. It marks a place that only the bus reaches. The address of the page names both streets and the hour, so that it can be sent on. Then say in the guide how to open the page.
+
+## Who gains
+
+- **A person who compares two streets**
+  - **When:** They have looked at the map of their own stop, and wonder how the next street does.
+  - **Value:** See both at once, at the same hour.
+  - **Not yet:** The page opens when this job is done.
+
+## Impact
+
+People show the page to others, and talk about what a bus makes possible.

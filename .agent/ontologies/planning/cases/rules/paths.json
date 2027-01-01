@@ -1,5 +1,7 @@
 {
   "texts": {
+"the stages that the book has": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\nstages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n",
+
     "the page that the list writes": "  - example/shelf/list.md\n",
     "what the proof runs": "        runs: example/tests/page.test.ts\n",
     "the title of the list": "title: List the tools\n",
@@ -162,6 +164,9 @@
           ],
           "changes": [
             {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
               "mainHeldThis": true
             },
             {
@@ -343,6 +348,9 @@
           ],
           "changes": [
             {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
               "unread": "example"
             },
             {
@@ -596,8 +604,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -606,8 +614,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             },
             {
               "move": "example/strategic-plans/yard.md",
@@ -723,6 +731,9 @@
           ],
           "changes": [
             {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
               "noPlace": "example/tests/page.test.ts"
             }
           ]
@@ -1025,7 +1036,7 @@
             },
             {
               "in": "example/initiatives/more.md",
-              "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
             },
             {
@@ -1391,23 +1402,28 @@
             },
             {
               "in": "example/delivery-plans/more-1.md",
-              "from": "state: named\nkind: new work",
+              "from": "state: written\nkind: new work",
               "to": "state: live\nkind: bug fix"
             },
             {
               "in": "example/delivery-plans/more-1.md",
-              "from": "kind: bug fix\nserves:\n  - id: b0000009-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b0000009-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
+              "from": "kind: bug fix\nserves:\n  - id: b000000a-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b000000a-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
             },
             {
               "in": "example/delivery-plans/more-1.md",
-              "from": "after two open mornings.\n",
-              "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+              "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+              "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
             },
+{
+"in": "example/delivery-plans/more-1.md",
+"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+},
             {
               "in": "example/work-plans/more-1.md",
               "from": "plan: {shelf}",
-              "to": "plan: b0000009-0000-7000-8000-00000000002a"
+              "to": "plan: b000000a-0000-7000-8000-00000000002a"
             },
             {
               "in": "example/work-plans/more-1.md",
@@ -1529,7 +1545,7 @@
             },
             {
               "in": "example/initiatives/more.md",
-              "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
             },
             {
@@ -1594,6 +1610,9 @@
           {
             "remove": "example/delivery-plans/book.md"
           },
+{
+"remove": "example/work-plans/loans.md"
+},
           {
             "mainHeldThis": true
           },
@@ -1648,7 +1667,7 @@
             },
             {
               "in": "example/initiatives/more.md",
-              "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
               "to": "  - id: {new9}\n    at: 2026-03-09T09:00:00Z\n"
             },
             {
@@ -2443,6 +2462,18 @@
     }
   ],
   "steps": {
+"the book is only named, with no stages and no work plan": [{
+"in": "example/delivery-plans/book.md",
+"from": "state: written\n",
+"to": "state: named\n"
+},{
+"in": "example/delivery-plans/book.md",
+"from": "{{the stages that the book has}}",
+"to": ""
+},{
+"remove": "example/work-plans/loans.md"
+}],
+
     "a test that is not there proves the first loans": [
       {
         "in": "example/strategic-plans/first-loans.md",
@@ -2514,7 +2545,7 @@
       {
         "in": "example/strategic-plans/yard.md",
         "from": "plan: {init}",
-        "to": "plan: b0000009-0000-7000-8000-000000000004"
+        "to": "plan: b000000a-0000-7000-8000-000000000004"
       }
     ]
   }

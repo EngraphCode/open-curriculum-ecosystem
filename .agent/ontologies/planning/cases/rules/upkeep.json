@@ -8,8 +8,8 @@
       },
       {
         "in": "example/work-plans/alone.md",
-        "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-        "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}"
+        "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+        "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {strat-c}"
       },
       {
         "in": "example/work-plans/alone.md",
@@ -18,8 +18,8 @@
       },
       {
         "in": "example/work-plans/alone.md",
-        "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-        "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+        "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
       }
     ],
     "the shelf is delivered": [
@@ -57,7 +57,7 @@
       {
         "in": "example/strategic-plans/yard.md",
         "from": "plan: {init}",
-        "to": "plan: b0000009-0000-7000-8000-000000000004"
+        "to": "plan: b000000a-0000-7000-8000-000000000004"
       }
     ],
     "the initiative of the ladder is pursued": [
@@ -69,7 +69,7 @@
       {
         "in": "example/strategic-plans/yard.md",
         "from": "plan: {init}",
-        "to": "plan: b0000009-0000-7000-8000-000000000004"
+        "to": "plan: b000000a-0000-7000-8000-000000000004"
       }
     ],
     "the ladder is repaired by a work plan": [
@@ -80,8 +80,8 @@
       },
       {
         "in": "example/work-plans/alone.md",
-        "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-        "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+        "from": "kind: new work\nserves:\n  - id: b000000b-0000-7000-8000-000000000037\n    plan: {shelf}",
+        "to": "kind: bug fix\nrestores:\n  - id: b000000b-0000-7000-8000-000000000037\n    criterion: {yard-c}"
       },
       {
         "in": "example/work-plans/alone.md",
@@ -90,8 +90,8 @@
       },
       {
         "in": "example/work-plans/alone.md",
-        "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-        "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        "from": "b000000b-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+        "to": "b000000b-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
       }
     ],
     "the initiative of the ladder is paused later, by a new agreement": [
@@ -102,7 +102,7 @@
       },
       {
         "in": "example/initiatives/ladders.md",
-        "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+        "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
         "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
       }
     ],
@@ -137,9 +137,14 @@
             },
             {
               "in": "example/delivery-plans/book.md",
-              "from": "state: named\n",
+              "from": "state: written\n",
               "to": "state: stopped\nwhy_dropped: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
             },
+{
+"in": "example/work-plans/loans.md",
+"from": "state: open\n",
+"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+},
             {
               "copy": "example/work-plans/list.md",
               "to": "example/work-plans/alone.md",
@@ -147,8 +152,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c2}"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {strat-c2}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -157,8 +162,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ]
         },
@@ -183,8 +188,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c2}"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {strat-c2}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -193,8 +198,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             },
             {
               "do": "the shelf is delivered"
@@ -208,7 +213,12 @@
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\n"
-            }
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: maintenance\n"
+}
           ]
         },
         {
@@ -252,8 +262,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {strat-c}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -262,8 +272,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -370,7 +380,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "state: open\n",
-              "to": "state: stopped\nwhy_dropped: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {list-n}\n    criterion: b0000009-0000-7000-8000-00000000003e\n"
+              "to": "state: stopped\nwhy_dropped: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {list-n}\n    criterion: b000000a-0000-7000-8000-00000000003e\n"
             }
           ],
           "also": [
@@ -400,8 +410,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -410,8 +420,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
@@ -425,8 +435,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c2}"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c2}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -435,8 +445,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
@@ -447,7 +457,12 @@
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
-            }
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: maintenance\n"
+}
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
@@ -464,8 +479,8 @@
           },
           {
             "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}"
+            "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {strat-c}"
           },
           {
             "in": "example/work-plans/alone.md",
@@ -474,8 +489,8 @@
           },
           {
             "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
           },
           {
             "in": "example/work-plans/alone.md",
@@ -613,7 +628,12 @@
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
-            }
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: maintenance\n"
+}
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
@@ -723,7 +743,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "state: open\n",
-              "to": "state: stopped\nwhy_dropped: The initiative was paused.\nreconsider_when: It is taken up again.\nunmet:\n  - id: {list-n}\n    criterion: b000000a-0000-7000-8000-00000000003e\n"
+              "to": "state: stopped\nwhy_dropped: The initiative was paused.\nreconsider_when: It is taken up again.\nunmet:\n  - id: {list-n}\n    criterion: b000000b-0000-7000-8000-00000000003e\n"
             }
           ],
           "also": [
@@ -745,7 +765,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "state: open\n",
-              "to": "state: stopped\nwhy_dropped: The initiative was paused.\nreconsider_when: It is taken up again.\nunmet:\n  - id: {list-n}\n    criterion: b000000a-0000-7000-8000-00000000003e\n"
+              "to": "state: stopped\nwhy_dropped: The initiative was paused.\nreconsider_when: It is taken up again.\nunmet:\n  - id: {list-n}\n    criterion: b000000b-0000-7000-8000-00000000003e\n"
             }
           ],
           "also": [

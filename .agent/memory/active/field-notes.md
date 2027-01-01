@@ -1433,3 +1433,27 @@ Each was seen once.
   body of `plan` had 14069 characters, and 14000 is the most. The commit hook does not measure it, and the two checks that
   were run by hand before the push, on the templates and on the plans' own tests, do not either. What it changes: after an
   edit to a skill, run `pnpm --filter @oaknational/agent-tools validate-skill-form` before the commit. It takes seconds.
+
+## 2027-01-01: the sample plans of the cases have stages (an Implementer for 4cc331)
+
+Each was seen once.
+
+- **A new plan in the base set of the planning cases changes the ids of every copy that a case makes.** The first eight
+  digits of a copied id count the plans of the set, so `b0000009` became `b000000a` in most rows that copy a plan, but not in
+  a row that takes out a plan first. What it changes: before you add a plan to `cases/plans/`, work out by a script which
+  number each copy has before and after, row by row, and do not replace the number everywhere.
+- **The shapes refused the very plan that the brief asked for.** A delivery plan that says `named` may not have stages, so a
+  sample that gets them has to say `written` too. What it changes: try one sample by hand against the rules as they stand,
+  before the script for the other rows is written.
+
+## 2027-01-01: the slow rules of the planning check (an Implementer for 4cc331)
+
+Each was seen once.
+
+- **A case reads the plans of main by another way than the command does.** The command drops a `type` on main that is not
+  known. A case keeps it, as an address of its own, so a case with a made-up `type` on main was refused by the old query too,
+  and proved nothing. What it changes: to lay a plan of main with no level that is known, take its `type` line out, and see
+  the case fail on the old query before you trust it.
+- **No formatter looks after the files of cases.** Prettier passes over them, and when it was made to format one, it also
+  changed 26 lines that were not part of the work. What it changes: type a new case in the form of its neighbours, and read
+  the difference before the commit.

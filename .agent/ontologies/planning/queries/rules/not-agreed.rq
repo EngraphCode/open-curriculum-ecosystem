@@ -25,7 +25,8 @@ WHERE {
     ?subject a plan:DeliveryPlan ; plan:workKind plan:criticalAdvisory ; plan:state ?now .
     BIND("Ask the human engineer before it starts." AS ?next)
   }
-  FILTER NOT EXISTS {
+  # `MINUS` works out once which plans stand under an agreement. `NOT EXISTS` would work it out again for every plan.
+  MINUS {
     VALUES ?level { plan:WorkPlan plan:DeliveryPlan plan:StrategicPlan }
     ?subject ((plan:serves/plan:toPlan)|(plan:restores/plan:toCriterion/^plan:hasCriterion))* ?above .
     ?above a ?level ;
