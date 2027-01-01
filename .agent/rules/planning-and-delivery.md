@@ -39,7 +39,7 @@ In their words, or in words that they agreed to, where "I" and "me" are the huma
 15. Do not push any work that is not intended to be merged into the default branch. Record the results and conclusions of a trial in version control; its raw data need not be.
 16. Pushed work must be in a draft or open PR.
 17. There is a WIP limit on PRs, draft and open. The default value is 3 per human engineer per repo. Local settings may override this. The maximum value is 6 per human engineer per repo, this limit may not be exceeded by any setting. At the limit, put a fix in an open PR, or finish one first.
-18. Do not start a new delivery plan before existing work in progress has been merged into the default branch and is considered safe.
+18. Do not start a new delivery plan in a repo before existing work in progress in that repo has been merged into the default branch and is considered safe.
 19. Stop starting, start finishing.
 20. A delivery plan is one PR, and a work plan is a part of that PR. Divide work so that each delivery plan can merge by itself, complete and with every check green.
 21. Take work in this order of importance: critical fixes, fixes, maintenance, new features.
