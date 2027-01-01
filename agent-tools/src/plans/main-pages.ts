@@ -5,12 +5,12 @@
  * @packageDocumentation
  */
 
-import { err, map, ok, type Result } from '@oaknational/result';
+import { err, ok, type Result } from '@oaknational/result';
 
 import type { TextFile, WithEntries } from './file-system.js';
-import { isMarkdown, tellPlan } from './find-plans.js';
+import { isMarkdown } from './find-plans.js';
 import type { PlanWords } from './plan-words.js';
-import { isTurtle, pageFromTurtle, speaksOfPlans, typesFromTurtle } from './turtle-page.js';
+import { isTurtle, pageFromTurtle, speaksOfPlans } from './turtle-page.js';
 
 /** A file of main as a page, with the statements by which its plan has the gains of the file. */
 type PageThen = TextFile & Required<Pick<WithEntries, 'gains'>>;
@@ -71,27 +71,6 @@ export const pagesThen = (
   words: PlanWords,
 ): Result<ReadonlyMap<string, PageThen>, readonly string[]> =>
   eachThen(held, (file) => pageThen(file, isInFolder(file.path), words));
-
-/**
- * Name the files that are plans in a folder that is left to another check, where they are counted
- * and not judged. One that speaks of a plan and is no Turtle is named as a fault, as it is today.
- */
-export const plansThere = (
-  held: ReadonlyMap<string, string>,
-  words: PlanWords,
-): Result<readonly string[], readonly string[]> =>
-  map(
-    eachThen(held, (file) => {
-      if (!isTurtle(file.path)) {
-        return ok(tellPlan(file.text, words) === undefined ? undefined : file.text);
-      }
-      const types = speaksOfPlans(file.text)
-        ? typesFromTurtle(file, words.page, file.path)
-        : ok(undefined);
-      return types.ok ? ok(types.value?.text) : err(types.error.message);
-    }),
-    (plans) => [...plans.keys()],
-  );
 
 /** The path of a file without its ending. */
 const withoutEnding = (file: string): string => file.slice(0, file.lastIndexOf('.'));
