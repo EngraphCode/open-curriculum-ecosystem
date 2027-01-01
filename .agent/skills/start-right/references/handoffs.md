@@ -60,7 +60,7 @@ SKILL names the protocol shape and points at it):
    live recipient, the transport exception applies (PDR-063 ruling
    3): a BROADCAST pending-handoff announcement instead, and pickup
    via claim adoption. An open pull request does not wait for adoption:
-   it is merged or closed out first (`pr-lifecycle`). Either event body carries the claim
+   it is merged first, or closed out only where it holds no work that we intend to keep (`pr-lifecycle`). Either event body carries the claim
    identifier, a pointer to the handoff record, a ≤200-word human
    summary, and the retiring agent's identity tuple per PDR-027.
 5. **Retire** with a final retirement broadcast on the existing

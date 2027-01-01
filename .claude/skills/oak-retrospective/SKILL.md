@@ -81,7 +81,7 @@ seat-scoped conservation.
    its harvest routes separately under its own contract.
 8. **Land the record safe.** The output is a dated report under
    `.agent/reports/agentic-engineering/`, committed, pushed, and on a
-   PR — WORK IS NOT SAFE until all three. New understanding later is
+   PR. When it is safe is in `.agent/rules/planning-and-delivery.md`. New understanding later is
    added as an addendum, never a rewrite, and a statement found false
    keeps its words, with a dated correction beside it. New understanding
    can come within the hour, and the record is more valuable for showing

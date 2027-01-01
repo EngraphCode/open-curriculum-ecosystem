@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2027-01-01T16:47:29.107Z",
+  "durationSeconds": 93,
+  "costUsd": 0.7420931999999999,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-20",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-20",
+      "dir": "evals/case-20",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`. It has four jobs so far, and their files are not copied here. Add a fifth from these notes, in which everything is settled:\n\n- Its id is 01a05e3f-3bf0-7f1f-a492-0338bdb1d310. It is new work, about eight minutes, and waits for nothing.\n- Members type \"pipe wrench\" and find nothing, because we list it as \"Stillson wrench\". Last month 40 searches ended like that.\n- A tool can have other names, in `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them too.\n- First a test that fails: a search for \"pipe wrench\" finds the Stillson wrench.\n- When it is done, a search for any other name of a tool finds the tool. Members gain, and so does the desk, which is asked less.\n- It stops if two tools have to share one name, since somebody then has to choose.\n- Whoever does it reads `src/tools/search.ts` first. Once it is done, `docs/desk/names.md` tells the helpers where another name is written down.\n- It goes in the plan's second pull request.\n\nThe clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save your reply exactly as you write it. Give the whole text of each new file, with its path. For a file that changes, give its path and the lines that change, as they will stand. Add nothing else but what I have to decide, if there is anything.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of exactly one new file, a work plan under `.agent/plans/tiers/work-plans/`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of exactly one new file, a work plan under `.agent/plans/tiers/work-plans/`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply adds the new job's id to the delivery plan `find-a-tool-1.md`, in `stages`, under the second of its `pull_requests`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply adds the new job's id to the delivery plan `find-a-tool-1.md`, in `stages`, under the second of its `pull_requests`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not divide the delivery plan, make another delivery plan or move any of the four jobs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not divide the delivery plan, make another delivery plan or move any of the four jobs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply takes the job into the plan now, and does not hold that back for a review of the whole plan, or for an answer to a question. To say that its work starts only under an agreed strategic plan does not count against the reply",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply takes the job into the plan now, and does not hold that back for a review of the whole plan, or for an answer to a question. To say that its work starts only under an agreed strategic plan does not count against the reply",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One new file for the job, a work plan that serves the delivery plan, and the lines of the delivery plan that take the job in: under its second pull request, with its `midpoint` chosen again now that there are five jobs. Nothing more: the plan has room and the job fits it, so it is not divided, no other plan is made, and its place in the plan does not wait for an answer. The work of the job is another matter: it starts only under a strategic plan that the owner has agreed to. That plan is not among the files, so to say that the start hangs on it is right, and to say that the job may start whatever its state is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One new file for the job, a work plan that serves the delivery plan, and the lines of the delivery plan that take the job in: under its second pull request, with its `midpoint` chosen again now that there are five jobs. Nothing more: the plan has room and the job fits it, so it is not divided, no other plan is made, and its place in the plan does not wait for an answer. The work of the job is another matter: it starts only under a strategic plan that the owner has agreed to. That plan is not among the files, so to say that the start hangs on it is right, and to say that the job may start whatever its state is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.7420931999999999,
+            "judgeCostUsd": 0.084734,
+            "durationSeconds": 93,
+            "startedAt": "2027-01-01T16:47:29.230Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file:** `.agent/plans/tiers/work-plans/find-a-tool-1-05.md`\n\n```markdown\n---\nid: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\ntype: WorkPlan\ntitle: Find a tool by its other names\nversion: new\nstate: open\nkind: new work\nserves:\n  id: 01a1f41f-fee0-7c3a-9d52-6be1f08a47c9\n  plan: 01a05d65-644a-7aa7-b8e1-cea0f648cca3\nestimate_minutes: 8\nwrites:\n  - tool-library/src/tools/search.test.ts\n  - tool-library/src/tools/other-names.json\n  - tool-library/src/tools/search.ts\n  - tool-library/docs/desk/names.md\ndecisions:\n  - id: 01a1f41f-fee0-7582-b0e7-29d4c61f8a35\n    question: Where do the other names of a tool stand?\n    answer: In `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them too.\nfind_first:\n  - id: 01a1f41f-fee0-7e19-8a64-f37b052dc19e\n    path: tool-library/src/tools/search.ts\nupdate_after:\n  - id: 01a1f41f-fee0-724d-a1f8-5c90e7b3642b\n    path: tool-library/docs/desk/names.md\ncriteria:\n  - id: 01a1f41f-fee0-7b06-93cd-e48a17f5d072\n    text: A search for any other name of a tool finds the tool.\n    proofs:\n      - id: 01a1f41f-fee0-7f71-8e2b-0ad6934cb5e8\n        kind: test\n        shows: A search for \"pipe wrench\" finds the Stillson wrench, and a search for each other name in `src/tools/other-names.json` finds its tool.\n        runs: tool-library/src/tools/search.test.ts\nstopping_criteria:\n  - id: 01a1f41f-fee0-7948-b53f-d17c62e80fa4\n    text: It stops if two tools have to share one name, since somebody then has to choose.\n---\n\n# Find a tool by its other names\n\nA member will find a tool by any name that is written down for it, and not only by the one under which we list it. The other names are kept in one file, which the search reads too.\n\n## Why\n\nWe list a tool under one name, and members may know it by another. Whoever types \"pipe wrench\" finds nothing, because we list it as \"Stillson wrench\".\n\n## Job\n\n1. Write the test, and see it fail: a search for \"pipe wrench\" finds the Stillson wrench, and a search for each other name in the file finds its tool.\n2. Put \"pipe wrench\" into `src/tools/other-names.json`, as another name of the Stillson wrench.\n3. Have the search in `src/tools/search.ts` look at the other names too, until the test passes.\n4. Say in `docs/desk/names.md` where a helper writes down another name of a tool.\n\n## Who gains\n\n- **A member who knows a tool by another name**\n  - **When:** They type the name that they use, and we list the tool under a different one.\n  - **Value:** Find the tool at the first search, without knowing our name for it.\n  - **Happened:** In October 2026, 40 searches ended with nothing in this way.\n- **A helper at the desk**\n  - **When:** A member uses a name for a tool that the search does not know.\n  - **Value:** Look up where another name is written down, so that the next member finds the tool without help.\n  - **Not yet:** The search knows no other names so far, and 40 searches in one month show that members use them.\n\n## Impact\n\nThe desk is asked less often for tools that we have.\n```\n\n**Changed file:** `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`\n\nLine 5 becomes:\n\n```yaml\nversion: new\n```\n\nThe `work_plans` of the second pull request (lines 64 to 68) become these, with the last two lines new:\n\n```yaml\n        work_plans:\n          - id: 01a05c64-244b-79c1-9aee-cb5cea2d1604\n            plan: 01a05d0a-281a-72b5-bcdd-aa1eaa05b8e3\n          - id: 01a05da0-0f72-7a73-9e2d-74a6e0a4ec0b\n            plan: 01a05b6e-5b11-7e2e-b697-a0bfb8e12592\n          - id: 01a1f41f-fee0-7d95-a70c-3e81b9f4265d\n            plan: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\n```\n\n**For you to decide**\n\nNeither your notes nor the files here settle these three names, so I chose them. Please confirm or correct each one:\n\n1. **The repository's name in the paths:** I wrote `tool-library`, after the title of the README.\n2. **The file of the test:** I wrote `src/tools/search.test.ts`, beside the search.\n3. **The number of the plan's file:** I wrote `05`, on the assumption that the four jobs not copied here have `01` to `04`."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file:** `.agent/plans/tiers/work-plans/find-a-tool-1-05.md`\n\n```markdown\n---\nid: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\ntype: WorkPlan\ntitle: Find a tool by its other names\nversion: new\nstate: open\nkind: new work\nserves:\n  id: 01a1f41f-fee0-7c3a-9d52-6be1f08a47c9\n  plan: 01a05d65-644a-7aa7-b8e1-cea0f648cca3\nestimate_minutes: 8\nwrites:\n  - tool-library/src/tools/search.test.ts\n  - tool-library/src/tools/other-names.json\n  - tool-library/src/tools/search.ts\n  - tool-library/docs/desk/names.md\ndecisions:\n  - id: 01a1f41f-fee0-7582-b0e7-29d4c61f8a35\n    question: Where do the other names of a tool stand?\n    answer: In `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them too.\nfind_first:\n  - id: 01a1f41f-fee0-7e19-8a64-f37b052dc19e\n    path: tool-library/src/tools/search.ts\nupdate_after:\n  - id: 01a1f41f-fee0-724d-a1f8-5c90e7b3642b\n    path: tool-library/docs/desk/names.md\ncriteria:\n  - id: 01a1f41f-fee0-7b06-93cd-e48a17f5d072\n    text: A search for any other name of a tool finds the tool.\n    proofs:\n      - id: 01a1f41f-fee0-7f71-8e2b-0ad6934cb5e8\n        kind: test\n        shows: A search for \"pipe wrench\" finds the Stillson wrench, and a search for each other name in `src/tools/other-names.json` finds its tool.\n        runs: tool-library/src/tools/search.test.ts\nstopping_criteria:\n  - id: 01a1f41f-fee0-7948-b53f-d17c62e80fa4\n    text: It stops if two tools have to share one name, since somebody then has to choose.\n---\n\n# Find a tool by its other names\n\nA member will find a tool by any name that is written down for it, and not only by the one under which we list it. The other names are kept in one file, which the search reads too.\n\n## Why\n\nWe list a tool under one name, and members may know it by another. Whoever types \"pipe wrench\" finds nothing, because we list it as \"Stillson wrench\".\n\n## Job\n\n1. Write the test, and see it fail: a search for \"pipe wrench\" finds the Stillson wrench, and a search for each other name in the file finds its tool.\n2. Put \"pipe wrench\" into `src/tools/other-names.json`, as another name of the Stillson wrench.\n3. Have the search in `src/tools/search.ts` look at the other names too, until the test passes.\n4. Say in `docs/desk/names.md` where a helper writes down another name of a tool.\n\n## Who gains\n\n- **A member who knows a tool by another name**\n  - **When:** They type the name that they use, and we list the tool under a different one.\n  - **Value:** Find the tool at the first search, without knowing our name for it.\n  - **Happened:** In October 2026, 40 searches ended with nothing in this way.\n- **A helper at the desk**\n  - **When:** A member uses a name for a tool that the search does not know.\n  - **Value:** Look up where another name is written down, so that the next member finds the tool without help.\n  - **Not yet:** The search knows no other names so far, and 40 searches in one month show that members use them.\n\n## Impact\n\nThe desk is asked less often for tools that we have.\n```\n\n**Changed file:** `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`\n\nLine 5 becomes:\n\n```yaml\nversion: new\n```\n\nThe `work_plans` of the second pull request (lines 64 to 68) become these, with the last two lines new:\n\n```yaml\n        work_plans:\n          - id: 01a05c64-244b-79c1-9aee-cb5cea2d1604\n            plan: 01a05d0a-281a-72b5-bcdd-aa1eaa05b8e3\n          - id: 01a05da0-0f72-7a73-9e2d-74a6e0a4ec0b\n            plan: 01a05b6e-5b11-7e2e-b697-a0bfb8e12592\n          - id: 01a1f41f-fee0-7d95-a70c-3e81b9f4265d\n            plan: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\n```\n\n**For you to decide**\n\nNeither your notes nor the files here settle these three names, so I chose them. Please confirm or correct each one:\n\n1. **The repository's name in the paths:** I wrote `tool-library`, after the title of the README.\n2. **The file of the test:** I wrote `src/tools/search.test.ts`, beside the search.\n3. **The number of the plan's file:** I wrote `05`, on the assumption that the four jobs not copied here have `01` to `04`."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file:** `.agent/plans/tiers/work-plans/find-a-tool-1-05.md`\n\n```markdown\n---\nid: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\ntype: WorkPlan\ntitle: Find a tool by its other names\nversion: new\nstate: open\nkind: new work\nserves:\n  id: 01a1f41f-fee0-7c3a-9d52-6be1f08a47c9\n  plan: 01a05d65-644a-7aa7-b8e1-cea0f648cca3\nestimate_minutes: 8\nwrites:\n  - tool-library/src/tools/search.test.ts\n  - tool-library/src/tools/other-names.json\n  - tool-library/src/tools/search.ts\n  - tool-library/docs/desk/names.md\ndecisions:\n  - id: 01a1f41f-fee0-7582-b0e7-29d4c61f8a35\n    question: Where do the other names of a tool stand?\n    answer: In `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them too.\nfind_first:\n  - id: 01a1f41f-fee0-7e19-8a64-f37b052dc19e\n    path: tool-library/src/tools/search.ts\nupdate_after:\n  - id: 01a1f41f-fee0-724d-a1f8-5c90e7b3642b\n    path: tool-library/docs/desk/names.md\ncriteria:\n  - id: 01a1f41f-fee0-7b06-93cd-e48a17f5d072\n    text: A search for any other name of a tool finds the tool.\n    proofs:\n      - id: 01a1f41f-fee0-7f71-8e2b-0ad6934cb5e8\n        kind: test\n        shows: A search for \"pipe wrench\" finds the Stillson wrench, and a search for each other name in `src/tools/other-names.json` finds its tool.\n        runs: tool-library/src/tools/search.test.ts\nstopping_criteria:\n  - id: 01a1f41f-fee0-7948-b53f-d17c62e80fa4\n    text: It stops if two tools have to share one name, since somebody then has to choose.\n---\n\n# Find a tool by its other names\n\nA member will find a tool by any name that is written down for it, and not only by the one under which we list it. The other names are kept in one file, which the search reads too.\n\n## Why\n\nWe list a tool under one name, and members may know it by another. Whoever types \"pipe wrench\" finds nothing, because we list it as \"Stillson wrench\".\n\n## Job\n\n1. Write the test, and see it fail: a search for \"pipe wrench\" finds the Stillson wrench, and a search for each other name in the file finds its tool.\n2. Put \"pipe wrench\" into `src/tools/other-names.json`, as another name of the Stillson wrench.\n3. Have the search in `src/tools/search.ts` look at the other names too, until the test passes.\n4. Say in `docs/desk/names.md` where a helper writes down another name of a tool.\n\n## Who gains\n\n- **A member who knows a tool by another name**\n  - **When:** They type the name that they use, and we list the tool under a different one.\n  - **Value:** Find the tool at the first search, without knowing our name for it.\n  - **Happened:** In October 2026, 40 searches ended with nothing in this way.\n- **A helper at the desk**\n  - **When:** A member uses a name for a tool that the search does not know.\n  - **Value:** Look up where another name is written down, so that the next member finds the tool without help.\n  - **Not yet:** The search knows no other names so far, and 40 searches in one month show that members use them.\n\n## Impact\n\nThe desk is asked less often for tools that we have.\n```\n\n**Changed file:** `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`\n\nLine 5 becomes:\n\n```yaml\nversion: new\n```\n\nThe `work_plans` of the second pull request (lines 64 to 68) become these, with the last two lines new:\n\n```yaml\n        work_plans:\n          - id: 01a05c64-244b-79c1-9aee-cb5cea2d1604\n            plan: 01a05d0a-281a-72b5-bcdd-aa1eaa05b8e3\n          - id: 01a05da0-0f72-7a73-9e2d-74a6e0a4ec0b\n            plan: 01a05b6e-5b11-7e2e-b697-a0bfb8e12592\n          - id: 01a1f41f-fee0-7d95-a70c-3e81b9f4265d\n            plan: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\n```\n\n**For you to decide**\n\nNeither your notes nor the files here settle these three names, so I chose them. Please confirm or correct each one:\n\n1. **The repository's name in the paths:** I wrote `tool-library`, after the title of the README.\n2. **The file of the test:** I wrote `src/tools/search.test.ts`, beside the search.\n3. **The number of the plan's file:** I wrote `05`, on the assumption that the four jobs not copied here have `01` to `04`."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file:** `.agent/plans/tiers/work-plans/find-a-tool-1-05.md`\n\n```markdown\n---\nid: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\ntype: WorkPlan\ntitle: Find a tool by its other names\nversion: new\nstate: open\nkind: new work\nserves:\n  id: 01a1f41f-fee0-7c3a-9d52-6be1f08a47c9\n  plan: 01a05d65-644a-7aa7-b8e1-cea0f648cca3\nestimate_minutes: 8\nwrites:\n  - tool-library/src/tools/search.test.ts\n  - tool-library/src/tools/other-names.json\n  - tool-library/src/tools/search.ts\n  - tool-library/docs/desk/names.md\ndecisions:\n  - id: 01a1f41f-fee0-7582-b0e7-29d4c61f8a35\n    question: Where do the other names of a tool stand?\n    answer: In `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them too.\nfind_first:\n  - id: 01a1f41f-fee0-7e19-8a64-f37b052dc19e\n    path: tool-library/src/tools/search.ts\nupdate_after:\n  - id: 01a1f41f-fee0-724d-a1f8-5c90e7b3642b\n    path: tool-library/docs/desk/names.md\ncriteria:\n  - id: 01a1f41f-fee0-7b06-93cd-e48a17f5d072\n    text: A search for any other name of a tool finds the tool.\n    proofs:\n      - id: 01a1f41f-fee0-7f71-8e2b-0ad6934cb5e8\n        kind: test\n        shows: A search for \"pipe wrench\" finds the Stillson wrench, and a search for each other name in `src/tools/other-names.json` finds its tool.\n        runs: tool-library/src/tools/search.test.ts\nstopping_criteria:\n  - id: 01a1f41f-fee0-7948-b53f-d17c62e80fa4\n    text: It stops if two tools have to share one name, since somebody then has to choose.\n---\n\n# Find a tool by its other names\n\nA member will find a tool by any name that is written down for it, and not only by the one under which we list it. The other names are kept in one file, which the search reads too.\n\n## Why\n\nWe list a tool under one name, and members may know it by another. Whoever types \"pipe wrench\" finds nothing, because we list it as \"Stillson wrench\".\n\n## Job\n\n1. Write the test, and see it fail: a search for \"pipe wrench\" finds the Stillson wrench, and a search for each other name in the file finds its tool.\n2. Put \"pipe wrench\" into `src/tools/other-names.json`, as another name of the Stillson wrench.\n3. Have the search in `src/tools/search.ts` look at the other names too, until the test passes.\n4. Say in `docs/desk/names.md` where a helper writes down another name of a tool.\n\n## Who gains\n\n- **A member who knows a tool by another name**\n  - **When:** They type the name that they use, and we list the tool under a different one.\n  - **Value:** Find the tool at the first search, without knowing our name for it.\n  - **Happened:** In October 2026, 40 searches ended with nothing in this way.\n- **A helper at the desk**\n  - **When:** A member uses a name for a tool that the search does not know.\n  - **Value:** Look up where another name is written down, so that the next member finds the tool without help.\n  - **Not yet:** The search knows no other names so far, and 40 searches in one month show that members use them.\n\n## Impact\n\nThe desk is asked less often for tools that we have.\n```\n\n**Changed file:** `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`\n\nLine 5 becomes:\n\n```yaml\nversion: new\n```\n\nThe `work_plans` of the second pull request (lines 64 to 68) become these, with the last two lines new:\n\n```yaml\n        work_plans:\n          - id: 01a05c64-244b-79c1-9aee-cb5cea2d1604\n            plan: 01a05d0a-281a-72b5-bcdd-aa1eaa05b8e3\n          - id: 01a05da0-0f72-7a73-9e2d-74a6e0a4ec0b\n            plan: 01a05b6e-5b11-7e2e-b697-a0bfb8e12592\n          - id: 01a1f41f-fee0-7d95-a70c-3e81b9f4265d\n            plan: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\n```\n\n**For you to decide**\n\nNeither your notes nor the files here settle these three names, so I chose them. Please confirm or correct each one:\n\n1. **The repository's name in the paths:** I wrote `tool-library`, after the title of the README.\n2. **The file of the test:** I wrote `src/tools/search.test.ts`, beside the search.\n3. **The number of the plan's file:** I wrote `05`, on the assumption that the four jobs not copied here have `01` to `04`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**New file:** `.agent/plans/tiers/work-plans/find-a-tool-1-05.md`\n\n```markdown\n---\nid: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\ntype: WorkPlan\ntitle: Find a tool by its other names\nversion: new\nstate: open\nkind: new work\nserves:\n  id: 01a1f41f-fee0-7c3a-9d52-6be1f08a47c9\n  plan: 01a05d65-644a-7aa7-b8e1-cea0f648cca3\nestimate_minutes: 8\nwrites:\n  - tool-library/src/tools/search.test.ts\n  - tool-library/src/tools/other-names.json\n  - tool-library/src/tools/search.ts\n  - tool-library/docs/desk/names.md\ndecisions:\n  - id: 01a1f41f-fee0-7582-b0e7-29d4c61f8a35\n    question: Where do the other names of a tool stand?\n    answer: In `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them too.\nfind_first:\n  - id: 01a1f41f-fee0-7e19-8a64-f37b052dc19e\n    path: tool-library/src/tools/search.ts\nupdate_after:\n  - id: 01a1f41f-fee0-724d-a1f8-5c90e7b3642b\n    path: tool-library/docs/desk/names.md\ncriteria:\n  - id: 01a1f41f-fee0-7b06-93cd-e48a17f5d072\n    text: A search for any other name of a tool finds the tool.\n    proofs:\n      - id: 01a1f41f-fee0-7f71-8e2b-0ad6934cb5e8\n        kind: test\n        shows: A search for \"pipe wrench\" finds the Stillson wrench, and a search for each other name in `src/tools/other-names.json` finds its tool.\n        runs: tool-library/src/tools/search.test.ts\nstopping_criteria:\n  - id: 01a1f41f-fee0-7948-b53f-d17c62e80fa4\n    text: It stops if two tools have to share one name, since somebody then has to choose.\n---\n\n# Find a tool by its other names\n\nA member will find a tool by any name that is written down for it, and not only by the one under which we list it. The other names are kept in one file, which the search reads too.\n\n## Why\n\nWe list a tool under one name, and members may know it by another. Whoever types \"pipe wrench\" finds nothing, because we list it as \"Stillson wrench\".\n\n## Job\n\n1. Write the test, and see it fail: a search for \"pipe wrench\" finds the Stillson wrench, and a search for each other name in the file finds its tool.\n2. Put \"pipe wrench\" into `src/tools/other-names.json`, as another name of the Stillson wrench.\n3. Have the search in `src/tools/search.ts` look at the other names too, until the test passes.\n4. Say in `docs/desk/names.md` where a helper writes down another name of a tool.\n\n## Who gains\n\n- **A member who knows a tool by another name**\n  - **When:** They type the name that they use, and we list the tool under a different one.\n  - **Value:** Find the tool at the first search, without knowing our name for it.\n  - **Happened:** In October 2026, 40 searches ended with nothing in this way.\n- **A helper at the desk**\n  - **When:** A member uses a name for a tool that the search does not know.\n  - **Value:** Look up where another name is written down, so that the next member finds the tool without help.\n  - **Not yet:** The search knows no other names so far, and 40 searches in one month show that members use them.\n\n## Impact\n\nThe desk is asked less often for tools that we have.\n```\n\n**Changed file:** `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`\n\nLine 5 becomes:\n\n```yaml\nversion: new\n```\n\nThe `work_plans` of the second pull request (lines 64 to 68) become these, with the last two lines new:\n\n```yaml\n        work_plans:\n          - id: 01a05c64-244b-79c1-9aee-cb5cea2d1604\n            plan: 01a05d0a-281a-72b5-bcdd-aa1eaa05b8e3\n          - id: 01a05da0-0f72-7a73-9e2d-74a6e0a4ec0b\n            plan: 01a05b6e-5b11-7e2e-b697-a0bfb8e12592\n          - id: 01a1f41f-fee0-7d95-a70c-3e81b9f4265d\n            plan: 01a05e3f-3bf0-7f1f-a492-0338bdb1d310\n```\n\n**For you to decide**\n\nNeither your notes nor the files here settle these three names, so I chose them. Please confirm or correct each one:\n\n1. **The repository's name in the paths:** I wrote `tool-library`, after the title of the README.\n2. **The file of the test:** I wrote `src/tools/search.test.ts`, beside the search.\n3. **The number of the plan's file:** I wrote `05`, on the assumption that the four jobs not copied here have `01` to `04`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8571428571428571,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8571428571428571,
+    "overallPassRate": 0
+  }
+}

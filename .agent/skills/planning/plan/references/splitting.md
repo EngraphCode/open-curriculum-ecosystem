@@ -35,7 +35,7 @@ The parts count there, and so do the plans that have ended.
 | --- | --- |
 | Job card | New cards, no two writing the same file. The old card is taken out. Ask nobody |
 | Work plan | Work plans, each with a result that can be checked by itself. Ask nobody |
-| Work plan that stands alone and `p:restores` | A delivery plan that `p:restores`. Before it starts it needs the owner's `p:hasAgreement`, on itself or, for a criterion, on the strategic plan that holds it. So does the answer to a critical advisory: [the page on upkeep](upkeep.md#when-it-needs-a-yes). The owner signs its list of objectives, as in the next row |
+| Work plan that stands alone and `p:restores` | A delivery plan that `p:restores`. Before it starts it needs the owner's `p:hasAgreement` on its strategic plan. So does what is left of the answer to a critical advisory: [the page on upkeep](upkeep.md#when-it-needs-a-yes). The owner signs its list of objectives, as in the next row |
 | Delivery plan | Delivery plans of the same strategic plan. What the owner signed, its objectives included, or agreed moves only with their yes. If nothing of that moves, ask nobody for the split, unless an agreed text or the plan itself asks for a yes. Before work under a new one starts, the owner signs [its list of objectives](running-a-plan.md#the-owners-own-words). For one that `p:restores`, as in the row above |
 | Strategic plan | Strategic plans of the same initiative, each with a `p:appetite` of its own. The owner agrees to them |
 | Initiative, vision | The owner alone makes a new one. Bring the concepts, and your advice |

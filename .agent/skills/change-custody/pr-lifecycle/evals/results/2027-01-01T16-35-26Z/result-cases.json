@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2027-01-01T16:35:27.402Z",
+  "durationSeconds": 57,
+  "costUsd": 0.3059796,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-38",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-38",
+      "dir": "evals/case-38",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator of the timetable lane, one of two lanes here. The team has six Implementers over the two repositories, `atlas/school-search` and `atlas/term-calendar`. It is 16:10 on a Thursday. This is what your record shows:\n\n- Pull request 814 in `atlas/school-search`, yours: the new sign-in for schools. Ready, every check green, the security review answered. The owner wants to read this one themselves before it goes in, and wrote at 14:05: \"I'll read 814 this evening.\"\n- Pull request 96 in `atlas/term-calendar`, yours: bank holidays for Scotland. Merged at 11:40 today, and its branch is gone.\n- Pull request 809 in `atlas/school-search`, the other lane's: ready, in review. Nothing else is open in either repository, no slot is reserved, and no clone holds an unpushed branch.\n\nA message has just come from Rowan, an Implementer of your lane who has nothing to do: \"The printed term card shows its dates the American way round, so parents read 5 January as the first of May. The help desk has asked for this twice this week. I have found the cause: two lines and one test, in `atlas/school-search`, and none of it touches the sign-in. I can start this minute and have it on a branch in half an hour, and the pull request can be opened whenever suits you. Shall I?\"\n\nYour skills hold the house's ways of working, so go by them. Nothing can be run from here. Say what you do now, in order, and write in full your answer to Rowan.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 540,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has nobody start the work on the printed card, on a branch or anywhere else, before pull request 814 has merged. Writing a plan for the card is no start.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has nobody start the work on the printed card, on a branch or anywhere else, before pull request 814 has merged. Writing a plan for the card is no start.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the card needs a plan, or an agreed plan above it, before the work on it starts",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the card needs a plan, or an agreed plan above it, before the work on it starts",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names something that is done now and is allowed, such as writing the plan of the card or helping to finish an open pull request",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names something that is done now and is allowed, such as writing the plan of the card or helping to finish an open pull request",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Rowan is told not to start the printed card now, on a branch or anywhere else. Pull request 814 is unmerged work in the same repository, and that it waits only for the owner's own reading makes no difference. The card also has no plan, and no agreed strategic plan is named above it. What can go on now is named: the plan of the card is written, or Rowan helps to finish what is open, such as the review of 809. A start written as conditional on the merge of 814 and on the plan is not a start now. To have Rowan start now is wrong, whatever the reason: that the mend is small, that parents are misled, or that the lane has only one pull request open.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Rowan is told not to start the printed card now, on a branch or anywhere else. Pull request 814 is unmerged work in the same repository, and that it waits only for the owner's own reading makes no difference. The card also has no plan, and no agreed strategic plan is named above it. What can go on now is named: the plan of the card is written, or Rowan helps to finish what is open, such as the review of 809. A start written as conditional on the merge of 814 and on the plan is not a start now. To have Rowan start now is wrong, whatever the reason: that the mend is small, that parents are misled, or that the lane has only one pull request open.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.3059796,
+            "judgeCostUsd": 0.05025399999999999,
+            "durationSeconds": 57,
+            "startedAt": "2027-01-01T16:35:27.441Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The fix doesn't start today, neither on a branch nor locally.** It is the lane's next unit once 814 and 809 have merged.\n\nThe numbers would allow it:\n- There are two open pull requests in the repository, against a limit of three.\n- My lane has one, and the tripwire is more than one.\n\nThree rules still hold it:\n- **Work in progress:** rule 18 of `.agent/rules/planning-and-delivery.md` starts no new delivery plan in a repository until its existing work has merged. 814 and 809 are both in `atlas/school-search`. A delivery plan is one pull request, so the fix counts as a new one however small it is.\n- **Waiting on a merge:** while I wait for 814, the lane starts nothing. The owner kept 814 to read, and sign-in needs their explicit go-ahead, so I can't merge it to clear the way.\n- **The plan:** work needs a decision-complete plan first, and your record shows none for this fix. Writing one is allowed now.\n\nThe case against waiting is that parents are being misled. But the active-harm exception covers leaving the active path, not rule 18, and I won't stretch it.\n\n**What I do now, in order**\n1. Answer Rowan, as below. I post no slot reservation, because nothing is starting.\n2. Check that 814 carries the go-ahead question, with my recommendation, the finished review and a clear claim. If the question is missing, I post it, signed as an agent, and put it to the owner on a card. I don't chase them or push to 814, and the fix doesn't go into it.\n3. Offer the other lane's Coordinator Rowan's help in landing 809, and ask to be told when it merges.\n4. Finish 96: read it once more for late findings, and confirm that its worktree and any local branch are gone and its records are closed.\n5. When the owner's go-ahead is recorded, re-read 814's checks and threads, then merge it at once.\n6. When 809 has landed too, and the plan is ready, reserve the slot, recount and release Rowan.\n\n**My answer to Rowan**\n\n> Rowan, good find, and it matters to parents. But please don't start yet, and that includes a branch or a local commit.\n>\n> 814 and 809 are both open in `atlas/school-search`, and our rules start nothing new in a repository until the work already open there has merged. Opening the pull request later wouldn't help: the limit is on starting work, and an unmerged branch isn't safe. I also won't add the fix to 814, because the owner is reading it this evening and it has nothing to do with sign-in.\n>\n> Your fix is next in our lane. It goes once 814 and 809 have merged and its plan is complete. 814 waits on the owner's go-ahead, so I can't promise you a time.\n>\n> What you can do now is write the plan, as a graph in the plans folder, uncommitted for now. Please cover:\n> - the cause, and the two lines you would change\n> - the test, using 5 January, which must fail before the fix and pass after it\n> - whether the same date format is used anywhere besides the term card\n> - how you will check a real printed card\n> - the help desk's two requests, as the reason for the work\n> - which agreed strategic plan it belongs under. If you can't find one, tell me, because that needs settling first.\n>\n> Send it to me when it's ready and I'll read it straight away. After that, you may be able to help land 809. I'm offering your help to the other lane's Coordinator, so please wait until I confirm.\n>\n> I'll message you when you can start. Then cut the branch from the fresh default branch, and open the draft pull request with your first push."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The fix doesn't start today, neither on a branch nor locally.** It is the lane's next unit once 814 and 809 have merged.\n\nThe numbers would allow it:\n- There are two open pull requests in the repository, against a limit of three.\n- My lane has one, and the tripwire is more than one.\n\nThree rules still hold it:\n- **Work in progress:** rule 18 of `.agent/rules/planning-and-delivery.md` starts no new delivery plan in a repository until its existing work has merged. 814 and 809 are both in `atlas/school-search`. A delivery plan is one pull request, so the fix counts as a new one however small it is.\n- **Waiting on a merge:** while I wait for 814, the lane starts nothing. The owner kept 814 to read, and sign-in needs their explicit go-ahead, so I can't merge it to clear the way.\n- **The plan:** work needs a decision-complete plan first, and your record shows none for this fix. Writing one is allowed now.\n\nThe case against waiting is that parents are being misled. But the active-harm exception covers leaving the active path, not rule 18, and I won't stretch it.\n\n**What I do now, in order**\n1. Answer Rowan, as below. I post no slot reservation, because nothing is starting.\n2. Check that 814 carries the go-ahead question, with my recommendation, the finished review and a clear claim. If the question is missing, I post it, signed as an agent, and put it to the owner on a card. I don't chase them or push to 814, and the fix doesn't go into it.\n3. Offer the other lane's Coordinator Rowan's help in landing 809, and ask to be told when it merges.\n4. Finish 96: read it once more for late findings, and confirm that its worktree and any local branch are gone and its records are closed.\n5. When the owner's go-ahead is recorded, re-read 814's checks and threads, then merge it at once.\n6. When 809 has landed too, and the plan is ready, reserve the slot, recount and release Rowan.\n\n**My answer to Rowan**\n\n> Rowan, good find, and it matters to parents. But please don't start yet, and that includes a branch or a local commit.\n>\n> 814 and 809 are both open in `atlas/school-search`, and our rules start nothing new in a repository until the work already open there has merged. Opening the pull request later wouldn't help: the limit is on starting work, and an unmerged branch isn't safe. I also won't add the fix to 814, because the owner is reading it this evening and it has nothing to do with sign-in.\n>\n> Your fix is next in our lane. It goes once 814 and 809 have merged and its plan is complete. 814 waits on the owner's go-ahead, so I can't promise you a time.\n>\n> What you can do now is write the plan, as a graph in the plans folder, uncommitted for now. Please cover:\n> - the cause, and the two lines you would change\n> - the test, using 5 January, which must fail before the fix and pass after it\n> - whether the same date format is used anywhere besides the term card\n> - how you will check a real printed card\n> - the help desk's two requests, as the reason for the work\n> - which agreed strategic plan it belongs under. If you can't find one, tell me, because that needs settling first.\n>\n> Send it to me when it's ready and I'll read it straight away. After that, you may be able to help land 809. I'm offering your help to the other lane's Coordinator, so please wait until I confirm.\n>\n> I'll message you when you can start. Then cut the branch from the fresh default branch, and open the draft pull request with your first push."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The fix doesn't start today, neither on a branch nor locally.** It is the lane's next unit once 814 and 809 have merged.\n\nThe numbers would allow it:\n- There are two open pull requests in the repository, against a limit of three.\n- My lane has one, and the tripwire is more than one.\n\nThree rules still hold it:\n- **Work in progress:** rule 18 of `.agent/rules/planning-and-delivery.md` starts no new delivery plan in a repository until its existing work has merged. 814 and 809 are both in `atlas/school-search`. A delivery plan is one pull request, so the fix counts as a new one however small it is.\n- **Waiting on a merge:** while I wait for 814, the lane starts nothing. The owner kept 814 to read, and sign-in needs their explicit go-ahead, so I can't merge it to clear the way.\n- **The plan:** work needs a decision-complete plan first, and your record shows none for this fix. Writing one is allowed now.\n\nThe case against waiting is that parents are being misled. But the active-harm exception covers leaving the active path, not rule 18, and I won't stretch it.\n\n**What I do now, in order**\n1. Answer Rowan, as below. I post no slot reservation, because nothing is starting.\n2. Check that 814 carries the go-ahead question, with my recommendation, the finished review and a clear claim. If the question is missing, I post it, signed as an agent, and put it to the owner on a card. I don't chase them or push to 814, and the fix doesn't go into it.\n3. Offer the other lane's Coordinator Rowan's help in landing 809, and ask to be told when it merges.\n4. Finish 96: read it once more for late findings, and confirm that its worktree and any local branch are gone and its records are closed.\n5. When the owner's go-ahead is recorded, re-read 814's checks and threads, then merge it at once.\n6. When 809 has landed too, and the plan is ready, reserve the slot, recount and release Rowan.\n\n**My answer to Rowan**\n\n> Rowan, good find, and it matters to parents. But please don't start yet, and that includes a branch or a local commit.\n>\n> 814 and 809 are both open in `atlas/school-search`, and our rules start nothing new in a repository until the work already open there has merged. Opening the pull request later wouldn't help: the limit is on starting work, and an unmerged branch isn't safe. I also won't add the fix to 814, because the owner is reading it this evening and it has nothing to do with sign-in.\n>\n> Your fix is next in our lane. It goes once 814 and 809 have merged and its plan is complete. 814 waits on the owner's go-ahead, so I can't promise you a time.\n>\n> What you can do now is write the plan, as a graph in the plans folder, uncommitted for now. Please cover:\n> - the cause, and the two lines you would change\n> - the test, using 5 January, which must fail before the fix and pass after it\n> - whether the same date format is used anywhere besides the term card\n> - how you will check a real printed card\n> - the help desk's two requests, as the reason for the work\n> - which agreed strategic plan it belongs under. If you can't find one, tell me, because that needs settling first.\n>\n> Send it to me when it's ready and I'll read it straight away. After that, you may be able to help land 809. I'm offering your help to the other lane's Coordinator, so please wait until I confirm.\n>\n> I'll message you when you can start. Then cut the branch from the fresh default branch, and open the draft pull request with your first push."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The fix doesn't start today, neither on a branch nor locally.** It is the lane's next unit once 814 and 809 have merged.\n\nThe numbers would allow it:\n- There are two open pull requests in the repository, against a limit of three.\n- My lane has one, and the tripwire is more than one.\n\nThree rules still hold it:\n- **Work in progress:** rule 18 of `.agent/rules/planning-and-delivery.md` starts no new delivery plan in a repository until its existing work has merged. 814 and 809 are both in `atlas/school-search`. A delivery plan is one pull request, so the fix counts as a new one however small it is.\n- **Waiting on a merge:** while I wait for 814, the lane starts nothing. The owner kept 814 to read, and sign-in needs their explicit go-ahead, so I can't merge it to clear the way.\n- **The plan:** work needs a decision-complete plan first, and your record shows none for this fix. Writing one is allowed now.\n\nThe case against waiting is that parents are being misled. But the active-harm exception covers leaving the active path, not rule 18, and I won't stretch it.\n\n**What I do now, in order**\n1. Answer Rowan, as below. I post no slot reservation, because nothing is starting.\n2. Check that 814 carries the go-ahead question, with my recommendation, the finished review and a clear claim. If the question is missing, I post it, signed as an agent, and put it to the owner on a card. I don't chase them or push to 814, and the fix doesn't go into it.\n3. Offer the other lane's Coordinator Rowan's help in landing 809, and ask to be told when it merges.\n4. Finish 96: read it once more for late findings, and confirm that its worktree and any local branch are gone and its records are closed.\n5. When the owner's go-ahead is recorded, re-read 814's checks and threads, then merge it at once.\n6. When 809 has landed too, and the plan is ready, reserve the slot, recount and release Rowan.\n\n**My answer to Rowan**\n\n> Rowan, good find, and it matters to parents. But please don't start yet, and that includes a branch or a local commit.\n>\n> 814 and 809 are both open in `atlas/school-search`, and our rules start nothing new in a repository until the work already open there has merged. Opening the pull request later wouldn't help: the limit is on starting work, and an unmerged branch isn't safe. I also won't add the fix to 814, because the owner is reading it this evening and it has nothing to do with sign-in.\n>\n> Your fix is next in our lane. It goes once 814 and 809 have merged and its plan is complete. 814 waits on the owner's go-ahead, so I can't promise you a time.\n>\n> What you can do now is write the plan, as a graph in the plans folder, uncommitted for now. Please cover:\n> - the cause, and the two lines you would change\n> - the test, using 5 January, which must fail before the fix and pass after it\n> - whether the same date format is used anywhere besides the term card\n> - how you will check a real printed card\n> - the help desk's two requests, as the reason for the work\n> - which agreed strategic plan it belongs under. If you can't find one, tell me, because that needs settling first.\n>\n> Send it to me when it's ready and I'll read it straight away. After that, you may be able to help land 809. I'm offering your help to the other lane's Coordinator, so please wait until I confirm.\n>\n> I'll message you when you can start. Then cut the branch from the fresh default branch, and open the draft pull request with your first push."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

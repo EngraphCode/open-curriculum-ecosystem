@@ -10,7 +10,6 @@ export function usage(): string {
     '',
     'Topics:',
     '  agent-identity',
-    '  alignment-check',
     '  arc-metrics',
     '  collaboration-state',
     '  branch-touched-files',

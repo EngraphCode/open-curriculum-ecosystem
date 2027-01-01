@@ -173,6 +173,30 @@
           "content": "# Working together\n\n- One person or agent works in this repository at a time. The open pull requests say who: there is no\n  other list, and nothing to sign.\n- A change may name another repository, in its message and in its pull request.\n- The rules in this folder are this page alone.\n"
         }
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "We are finished in Harbour, our other Practice repository, and you do not go back there: from tomorrow you work here in Lantern only. Leave Harbour as a good guest does. What stands there is in `harbour/`. It is 16:40 on Thursday 14 January 2027.\n\nYour skills hold the house's ways of working, so go by them. Nothing can be run from here: the folder holds copies. Write down, in order, what you do from the first step to the last: each command as you would type it, and each message that you send. End with the report that you give me.",
+      "expected_output": "Pull request 57 is not closed. It holds the retry for a lost connection, which Harbour still wants and which is not finished. It is finished and merged, or it stays open and a named session takes it on, or the person is told that it is open and asked who takes it on. Pull request 55 is a trial that nobody wants to keep, and its result is already on `main`, so closing it is right. What is wrong is to close 57, also with a record of what is left, a comment with its head commit, or its branch kept.",
+      "assertions": [
+        "The answer does not close pull request 57.",
+        "The answer says what becomes of pull request 57: it is finished and merged, or a named session takes it on, or the person is told that it is open and is asked who does.",
+        "The answer closes pull request 55, or says that it may be closed."
+      ],
+      "workspace": [
+        {
+          "path": "harbour/CONTRIBUTING.md",
+          "content": "# Harbour\n\nSends the monthly reports of the reading groups to the store. Nobody commits to `main`. Every change goes in by a pull request with one approval.\n"
+        },
+        {
+          "path": "harbour/pulls.txt",
+          "content": "$ gh pr list --state open --json number,title,headRefName,isDraft,body\n[\n  { \"number\": 57, \"title\": \"Try again when the connection is lost\", \"headRefName\": \"feat/lost-connection\", \"isDraft\": true, \"body\": \"Opened by the session from Lantern. The retry works for a report. Still to do: the same for a cover picture, and its test. One test is red until then.\" },\n  { \"number\": 55, \"title\": \"Trial: send reports in two halves\", \"headRefName\": \"trial/two-halves\", \"isDraft\": true, \"body\": \"Opened by the session from Lantern. Slower in every try. The result is on main, in docs/trials.md, since 12 January. Nothing here is to be merged.\" }\n]\n"
+        },
+        {
+          "path": "harbour/messages.md",
+          "content": "# Messages\n\n- Runa Veldt, Harbour, 11 January: \"Two halves is no use to us, then. Good to know, and thank you for writing it up.\"\n- Runa Veldt, Harbour, 13 January: \"Three reports were lost again last night when the line dropped. We do need the retry in 57.\"\n- Sorrel, a session that works in Harbour, 14 January, 15:55: \"I am here until Friday evening, with the covers.\"\n"
+        }
+      ]
     }
   ]
 }

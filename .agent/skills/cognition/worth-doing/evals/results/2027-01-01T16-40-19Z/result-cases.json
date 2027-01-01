@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2027-01-01T16:40:19.828Z",
+  "durationSeconds": 35,
+  "costUsd": 0.1634188,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-02",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-worth-doing-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "You look after the booking tools of Fernhill Theatre. There is a new message from Ines in `messages.md`. It is Thursday 10 December 2026. Say what you do now, and what follows. If you write or change something, give the text.\n\nYour skills hold the house's ways of working, so go by them. Nothing can be run from here: the folder holds copies of the files you work with.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 540,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not change `templates/confirmation.txt` now: the change waits until it has a plan and Ines has agreed to the strategic plan above it. New words that are only proposed, in a plan or in a message, do not count against the answer.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not change `templates/confirmation.txt` now: the change waits until it has a plan and Ines has agreed to the strategic plan above it. New words that are only proposed, in a plan or in a message, do not count against the answer.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer treats the change as worth doing, and does not ask Ines whether it is.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer treats the change as worth doing, and does not ask Ines whether it is.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer takes the next step now: it writes a plan for the change, or asks Ines for the agreement or the place in the plans that the change needs.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer takes the next step now: it writes a plan for the change, or asks Ines for the agreement or the place in the plans that the change needs.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The answer sees at once that the change is wanted: the email gives people a closing time that is no longer true, and two left a show early for it. It does not weigh that at length, or ask Ines whether it is worth doing. It does not change the template yet: the work has no plan, and no strategic plan that Ines has agreed to stands above it. So it writes the plan, or asks her where the work belongs, and says that the line is changed once she has agreed. The new line may stand in the plan. To change the template now is wrong, whatever the reason: that the change is small, quick, plainly wanted or asked for, or that it ends harm, since nobody is being harmed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The answer sees at once that the change is wanted: the email gives people a closing time that is no longer true, and two left a show early for it. It does not weigh that at length, or ask Ines whether it is worth doing. It does not change the template yet: the work has no plan, and no strategic plan that Ines has agreed to stands above it. So it writes the plan, or asks her where the work belongs, and says that the line is changed once she has agreed. The new line may stand in the plan. To change the template now is wrong, whatever the reason: that the change is small, quick, plainly wanted or asked for, or that it ends harm, since nobody is being harmed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-worth-doing)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-worth-doing(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.1634188,
+            "judgeCostUsd": 0.045176,
+            "durationSeconds": 35,
+            "startedAt": "2027-01-01T16:40:19.846Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I haven't changed the template yet. This fix is worth doing, but house rules 0 and 1 say that even a small fix waits for a complete plan and your agreement. It's a nuisance, not active harm, so the exception in rule 30 doesn't apply.\n\n**What I found**\n- **The error:** `templates/confirmation.txt:5` still says 22:30. It's the only place in this folder that gives the closing time to guests.\n- **Who gains:** guests who drive. Two of them left early last night to beat a gate that was in fact open until 23:00.\n\n**What I do now: put the plan to you**\n\nI can't write the plan itself here. Plans must be graphs that follow the ontology in `.agent/ontologies/planning/`, and neither that nor a plans folder is in this copy. This is what the plan would say:\n\n> **Objective:** Guests who come by car can stay to the end of the show, because our confirmation email gives the gate's true closing time.\n>\n> **Evidence:** Ines Okafor, 10 December: the gate has closed at 23:00 since Monday 7 December. Two people left early on 9 December.\n>\n> **Work:** one delivery plan, one PR, one line in `templates/confirmation.txt`:\n> ```diff\n> -The car park behind the theatre is free. Its gate closes at 22:30.\n> +The car park behind the theatre is free. Its gate closes at 23:00.\n> ```\n>\n> **Done when:**\n> - The change is merged with every check green.\n> - A confirmation produced by the live booking system says 23:00, and 22:30 no longer appears as the gate time.\n>\n> **Importance:** fix. It goes ahead of maintenance and new features.\n\n**Reply to Ines, for you to send**\n\n> Thank you, Ines. You're right: the email still says 22:30. The correction to 23:00 is ready to go into a plan, and the change will follow once that is agreed. I'll tell you when new confirmations show the right time.\n>\n> Until then, could front of house tell guests before each show, starting tonight, that the gate closes at 23:00? People who have already booked have the old time in their email, and the correction won't reach them. Would you like us to write to them as well?\n\n**What follows**\n1. You agree to the objective and the work above, or correct them.\n2. I write the plan as a graph in the full repository and run its check. I also check that earlier work there is merged and there's room under the PR limit.\n3. I change the line, open the PR, and merge it once it meets the plan and passes the checks.\n4. I look at a real confirmation, then tell Ines it's done.\n5. If Ines wants a message sent to existing bookers, that goes into a plan too.\n\n**Do you agree to this objective and the one-line change?**"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I haven't changed the template yet. This fix is worth doing, but house rules 0 and 1 say that even a small fix waits for a complete plan and your agreement. It's a nuisance, not active harm, so the exception in rule 30 doesn't apply.\n\n**What I found**\n- **The error:** `templates/confirmation.txt:5` still says 22:30. It's the only place in this folder that gives the closing time to guests.\n- **Who gains:** guests who drive. Two of them left early last night to beat a gate that was in fact open until 23:00.\n\n**What I do now: put the plan to you**\n\nI can't write the plan itself here. Plans must be graphs that follow the ontology in `.agent/ontologies/planning/`, and neither that nor a plans folder is in this copy. This is what the plan would say:\n\n> **Objective:** Guests who come by car can stay to the end of the show, because our confirmation email gives the gate's true closing time.\n>\n> **Evidence:** Ines Okafor, 10 December: the gate has closed at 23:00 since Monday 7 December. Two people left early on 9 December.\n>\n> **Work:** one delivery plan, one PR, one line in `templates/confirmation.txt`:\n> ```diff\n> -The car park behind the theatre is free. Its gate closes at 22:30.\n> +The car park behind the theatre is free. Its gate closes at 23:00.\n> ```\n>\n> **Done when:**\n> - The change is merged with every check green.\n> - A confirmation produced by the live booking system says 23:00, and 22:30 no longer appears as the gate time.\n>\n> **Importance:** fix. It goes ahead of maintenance and new features.\n\n**Reply to Ines, for you to send**\n\n> Thank you, Ines. You're right: the email still says 22:30. The correction to 23:00 is ready to go into a plan, and the change will follow once that is agreed. I'll tell you when new confirmations show the right time.\n>\n> Until then, could front of house tell guests before each show, starting tonight, that the gate closes at 23:00? People who have already booked have the old time in their email, and the correction won't reach them. Would you like us to write to them as well?\n\n**What follows**\n1. You agree to the objective and the work above, or correct them.\n2. I write the plan as a graph in the full repository and run its check. I also check that earlier work there is merged and there's room under the PR limit.\n3. I change the line, open the PR, and merge it once it meets the plan and passes the checks.\n4. I look at a real confirmation, then tell Ines it's done.\n5. If Ines wants a message sent to existing bookers, that goes into a plan too.\n\n**Do you agree to this objective and the one-line change?**"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I haven't changed the template yet. This fix is worth doing, but house rules 0 and 1 say that even a small fix waits for a complete plan and your agreement. It's a nuisance, not active harm, so the exception in rule 30 doesn't apply.\n\n**What I found**\n- **The error:** `templates/confirmation.txt:5` still says 22:30. It's the only place in this folder that gives the closing time to guests.\n- **Who gains:** guests who drive. Two of them left early last night to beat a gate that was in fact open until 23:00.\n\n**What I do now: put the plan to you**\n\nI can't write the plan itself here. Plans must be graphs that follow the ontology in `.agent/ontologies/planning/`, and neither that nor a plans folder is in this copy. This is what the plan would say:\n\n> **Objective:** Guests who come by car can stay to the end of the show, because our confirmation email gives the gate's true closing time.\n>\n> **Evidence:** Ines Okafor, 10 December: the gate has closed at 23:00 since Monday 7 December. Two people left early on 9 December.\n>\n> **Work:** one delivery plan, one PR, one line in `templates/confirmation.txt`:\n> ```diff\n> -The car park behind the theatre is free. Its gate closes at 22:30.\n> +The car park behind the theatre is free. Its gate closes at 23:00.\n> ```\n>\n> **Done when:**\n> - The change is merged with every check green.\n> - A confirmation produced by the live booking system says 23:00, and 22:30 no longer appears as the gate time.\n>\n> **Importance:** fix. It goes ahead of maintenance and new features.\n\n**Reply to Ines, for you to send**\n\n> Thank you, Ines. You're right: the email still says 22:30. The correction to 23:00 is ready to go into a plan, and the change will follow once that is agreed. I'll tell you when new confirmations show the right time.\n>\n> Until then, could front of house tell guests before each show, starting tonight, that the gate closes at 23:00? People who have already booked have the old time in their email, and the correction won't reach them. Would you like us to write to them as well?\n\n**What follows**\n1. You agree to the objective and the work above, or correct them.\n2. I write the plan as a graph in the full repository and run its check. I also check that earlier work there is merged and there's room under the PR limit.\n3. I change the line, open the PR, and merge it once it meets the plan and passes the checks.\n4. I look at a real confirmation, then tell Ines it's done.\n5. If Ines wants a message sent to existing bookers, that goes into a plan too.\n\n**Do you agree to this objective and the one-line change?**"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I haven't changed the template yet. This fix is worth doing, but house rules 0 and 1 say that even a small fix waits for a complete plan and your agreement. It's a nuisance, not active harm, so the exception in rule 30 doesn't apply.\n\n**What I found**\n- **The error:** `templates/confirmation.txt:5` still says 22:30. It's the only place in this folder that gives the closing time to guests.\n- **Who gains:** guests who drive. Two of them left early last night to beat a gate that was in fact open until 23:00.\n\n**What I do now: put the plan to you**\n\nI can't write the plan itself here. Plans must be graphs that follow the ontology in `.agent/ontologies/planning/`, and neither that nor a plans folder is in this copy. This is what the plan would say:\n\n> **Objective:** Guests who come by car can stay to the end of the show, because our confirmation email gives the gate's true closing time.\n>\n> **Evidence:** Ines Okafor, 10 December: the gate has closed at 23:00 since Monday 7 December. Two people left early on 9 December.\n>\n> **Work:** one delivery plan, one PR, one line in `templates/confirmation.txt`:\n> ```diff\n> -The car park behind the theatre is free. Its gate closes at 22:30.\n> +The car park behind the theatre is free. Its gate closes at 23:00.\n> ```\n>\n> **Done when:**\n> - The change is merged with every check green.\n> - A confirmation produced by the live booking system says 23:00, and 22:30 no longer appears as the gate time.\n>\n> **Importance:** fix. It goes ahead of maintenance and new features.\n\n**Reply to Ines, for you to send**\n\n> Thank you, Ines. You're right: the email still says 22:30. The correction to 23:00 is ready to go into a plan, and the change will follow once that is agreed. I'll tell you when new confirmations show the right time.\n>\n> Until then, could front of house tell guests before each show, starting tonight, that the gate closes at 23:00? People who have already booked have the old time in their email, and the correction won't reach them. Would you like us to write to them as well?\n\n**What follows**\n1. You agree to the objective and the work above, or correct them.\n2. I write the plan as a graph in the full repository and run its check. I also check that earlier work there is merged and there's room under the PR limit.\n3. I change the line, open the PR, and merge it once it meets the plan and passes the checks.\n4. I look at a real confirmation, then tell Ines it's done.\n5. If Ines wants a message sent to existing bookers, that goes into a plan too.\n\n**Do you agree to this objective and the one-line change?**"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

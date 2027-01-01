@@ -4,6 +4,15 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2027-01-01 — the Goal Alignment Reporter goes, and the goal is a view of the plans
+
+- **The change.** The role Goal Alignment Reporter is taken out, with its check and all that started it. The current
+  goal is a view of the plans: one path from the vision to the live delivery plan. No goal stands outside the plans.
+  The Lead looks at progress about every three hours of active work, and still acts on each finding of drift.
+- **Why.** The owner's words: "from now on we do not have goals outside the plans, we have a view of the plans that
+  defines the current goal".
+- **What a receiving repo does.** It stops its Reporter, removes what starts it, and reads its goal from its plans.
+
 ## [open-curriculum-ecosystem] 2026-12-30 — a program is the lowest tier, each type of subagent has its limit, and a Lead starts Coordinators
 
 - **The change.** `program` joins the tiers, below `light`: what a script can do goes to a script and not to an

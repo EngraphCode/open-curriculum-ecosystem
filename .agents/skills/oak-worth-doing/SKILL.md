@@ -11,7 +11,7 @@ description: "Decide whether work is worth doing: do it, reshape it, do somethin
 
 - **Use when**: you are about to plan or start a piece of work; a result or a report comes in; work grows, slows or passes a number; something is in use.
 - **Not for**: how big the work or its tools should be (`proportionality`), or working out in full who uses a thing and on what evidence (`user-value`).
-- **Right looks like**: a small piece that is plainly wanted is planned in one sentence and done at once; a piece that nobody needs ends while it is still an idea.
+- **Right looks like**: a piece that is plainly wanted is planned and started by the rules in `.agent/rules/planning-and-delivery.md`; a piece that nobody needs ends while it is still an idea.
 
 ## Goal
 
@@ -28,7 +28,7 @@ Your effort goes to what somebody needs most, for a reason that you have looked 
 5. **Is it still what was asked for,** whole, by the newest words?
 6. **What will you do differently now?**
 
-**For a small piece this takes one thought,** and the answer is its plan, in one sentence: who can then do what, and what you do for it. Then do it.
+**For a small piece this takes one thought.** The answer is no plan: what a piece needs before it starts is in `.agent/rules/planning-and-delivery.md`. That something is wrong, or a nuisance to people, until the piece is done does not make it active harm: it waits for its plan too.
 
 ### 2. Look at what the moment shows
 

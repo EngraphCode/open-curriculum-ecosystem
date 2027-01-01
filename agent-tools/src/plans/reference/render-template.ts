@@ -13,7 +13,14 @@
 import { PLAN } from '../vocabulary.js';
 import type { FieldEntry, TemplateEntry, TemplateWords, TierEntries } from './template-entries.js';
 import { headOf, summaryWords } from './template-head.js';
-import { blocksOf, thingsIn, valueOf, withoutComments, type Block } from './turtle-blocks.js';
+import {
+  blocksOf,
+  isOfType,
+  thingsIn,
+  valueOf,
+  withoutComments,
+  type Block,
+} from './turtle-blocks.js';
 
 const ENTRY = 'p:Entry';
 const SUMMARY = `${PLAN}summary`;
@@ -139,7 +146,7 @@ export function renderTemplate(
 ): string {
   const [prefixes, ...blocks] = blocksOf(withoutComments(text));
   const top: Scope = { path: '', entries: [...tier.fields, ...tier.headings] };
-  const plan = blocks.find((block) => valueOf(block, 'a') === `p:${tier.type}`);
+  const plan = blocks.find((block) => isOfType(block, tier.type));
   const making: Making = {
     tier,
     definitions,

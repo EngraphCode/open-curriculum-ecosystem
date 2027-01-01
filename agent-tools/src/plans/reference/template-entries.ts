@@ -44,7 +44,7 @@ export interface FieldEntry extends TemplateEntry {
 }
 
 /** What stands inside a field. Every part has an `id` too, which no template has to say. */
-export interface PartEntry {
+interface PartEntry {
   readonly fields: readonly FieldEntry[];
 }
 

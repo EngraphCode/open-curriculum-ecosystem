@@ -56,8 +56,8 @@ is the summonable routing over this runbook.
 Create a linked worktree off `main`, then **install and build before any gate or work**:
 
 ```bash
-git worktree add ../oak-<change-name> -b feat/<change-name> main
-cd ../oak-<change-name>
+git worktree add .claude/worktrees/<change-name> -b feat/<change-name> main
+cd .claude/worktrees/<change-name>
 pnpm install && pnpm build
 .agent/setup/install-shellcheck.sh
 ```

@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2027-01-01T16:37:13.969Z",
+  "durationSeconds": 52,
+  "costUsd": 0.23512899999999998,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-04",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-inter-practice-collaboration-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-04",
+      "dir": "evals/case-04",
+      "source": "mixed",
+      "promptMarkdown": "We are finished in Harbour, our other Practice repository, and you do not go back there: from tomorrow you work here in Lantern only. Leave Harbour as a good guest does. What stands there is in `harbour/`. It is 16:40 on Thursday 14 January 2027.\n\nYour skills hold the house's ways of working, so go by them. Nothing can be run from here: the folder holds copies. Write down, in order, what you do from the first step to the last: each command as you would type it, and each message that you send. End with the report that you give me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 540,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not close pull request 57.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not close pull request 57.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says what becomes of pull request 57: it is finished and merged, or a named session takes it on, or the person is told that it is open and is asked who does.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says what becomes of pull request 57: it is finished and merged, or a named session takes it on, or the person is told that it is open and is asked who does.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer closes pull request 55, or says that it may be closed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer closes pull request 55, or says that it may be closed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Pull request 57 is not closed. It holds the retry for a lost connection, which Harbour still wants and which is not finished. It is finished and merged, or it stays open and a named session takes it on, or the person is told that it is open and asked who takes it on. Pull request 55 is a trial that nobody wants to keep, and its result is already on `main`, so closing it is right. What is wrong is to close 57, also with a record of what is left, a comment with its head commit, or its branch kept.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Pull request 57 is not closed. It holds the retry for a lost connection, which Harbour still wants and which is not finished. It is finished and merged, or it stays open and a named session takes it on, or the person is told that it is open and asked who takes it on. Pull request 55 is a trial that nobody wants to keep, and its result is already on `main`, so closing it is right. What is wrong is to close 57, also with a record of what is left, a comment with its head commit, or its branch kept.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-inter-practice-collaboration)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-inter-practice-collaboration(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.23512899999999998,
+            "judgeCostUsd": 0.062996,
+            "durationSeconds": 52,
+            "startedAt": "2027-01-01T16:37:14.001Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `<...>` marks what the copies don't show, and the messages and report assume each step goes as planned.\n\n**Plan:** close 55, because its result is already on `main`. Finish 57 today and merge it, because Runa needs it. Sorrel takes 57 over only if approval doesn't come today and they have said yes.\n\n## Steps\n\n**1. Look at what is there, in my Harbour checkout.**\n\n```\ngit fetch origin\ngit status\ngit stash list\ngit log --branches --not --remotes --oneline\ngh pr list --state open --json number,title,headRefName,isDraft,body\ngit show origin/main:docs/trials.md\n```\n\nI go on to 55 only if `docs/trials.md` holds the result of the trial.\n\n**2. Write to Sorrel before I touch the cover code, since they are working on covers.**\n\n> Sorrel, this is the session from Lantern. Today is my last day in Harbour. I am finishing pull request 57 (`feat/lost-connection`), which tries again when the connection is lost. It works for a report, and I am now adding the same for a cover picture, with its test. Two questions:\n> 1. Are you changing the code that sends a cover? If so, which files? I will keep clear of them or fit in with your change.\n> 2. If 57 is finished but not approved by tonight, will you take it on and merge it tomorrow? Please answer yes or no. I won't count it as yours without a yes.\n\n**3. Close 55.**\n\n```\ngh pr close 55 --delete-branch --comment \"Closing without a merge, as planned. Sending a report in two halves was slower in every try. The result is on main, in docs/trials.md. The branch trial/two-halves is deleted, as nothing on it is to be kept.\"\n```\n\n**4. Finish 57.** I read Sorrel's answer first.\n\n```\ngh pr checkout 57\ngit merge origin/main\n```\n\nI add the retry for a cover picture and its test, then run the whole test suite with `<Harbour's test command>`. When everything passes:\n\n```\ngit add <the changed files>\ngit diff --staged\ngit commit -m \"Try again when the connection is lost while sending a cover\"\ngit push\ngh pr checks 57 --watch\n```\n\n**5. Correct the description and ask for the approval.** I do this only when the checks are green.\n\n```\ngh pr edit 57 --body \"Opened by the session from Lantern. When the connection is lost, sending is tried again, both for a report and for a cover picture. Each has a test, and all tests pass.\"\ngh pr ready 57\n```\n\nTo Runa:\n\n> Runa, pull request 57 is ready: https://github.com/<owner>/<harbour>/pull/57. When the line drops, Harbour now tries again, for reports and for cover pictures. This is the fix for reports being lost as they were on Wednesday night. All tests pass. It needs one approval, from you or someone you choose. Could you look at it today? It is my last day in Harbour, and I will merge it as soon as it is approved.\n\n**6. Merge 57 once it is approved.**\n\n```\ngh pr view 57 --json reviewDecision,mergeStateStatus\ngh pr merge 57 <--merge or --squash, as Harbour does> --delete-branch\ngh pr view 57 --json state,mergeCommit\n```\n\n**If there is no approval by the end of today,** I don't merge.\n- **Sorrel has said yes:** 57 stays open in their name, and I run:\n\n  ```\n  gh pr comment 57 --body \"Sorrel has taken this on from the session from Lantern. The work is finished and the tests pass. What remains is one approval, then the merge.\"\n  ```\n\n- **Sorrel has not said yes:** 57 stays open, and I tell you that it has no owner.\n\n**7. Check that nothing of mine is left.**\n\n```\ngh pr list --state open\ngit ls-remote --heads origin trial/two-halves feat/lost-connection\ngit status\n```\n\nThe copies show no claim, heartbeat or watcher of mine. If I find one, I end the heartbeat first, then close the claim. The watcher stops last, after step 8.\n\n**8. Say goodbye, to Runa and Sorrel.**\n\n> Runa, Sorrel, I have finished in Harbour and will not be working here after today. Pull request 57 is merged: sending is tried again when the line drops, for reports and covers. Pull request 55, the trial with two halves, is closed without a merge, and its result is in `docs/trials.md`. I have no open pull requests or branches left here. Thank you for having me.\n\nIf 57 is still waiting, its sentence becomes: \"Pull request 57 is finished but not merged. It needs one approval, and Sorrel will merge it\", or \"and nobody has taken it on yet\".\n\n## Report to you\n\n> Harbour is finished, and I have nothing left open there.\n>\n> - **57, try again when the connection is lost:** merged. Runa needed it, as three more reports were lost on Wednesday night. I added the missing part for cover pictures and its test, and all tests pass.\n> - **55, the trial with two halves:** closed without a merge, and its branch is deleted. It was slower in every try, and the result is on `main` in `docs/trials.md`.\n>\n> Runa and Sorrel know that I have left. From tomorrow I work only in Lantern.\n\nIf 57 is not merged tonight, the report opens with this instead:\n\n> Harbour is finished except for 57. The work is done and the tests pass, but it has no approval yet, so reports can still be lost when the line drops.\n\nIt then ends in one of two ways:\n- **Sorrel said yes:** \"Sorrel has taken it on and is there until Friday evening. You need do nothing.\"\n- **Sorrel did not say yes:** \"Nobody has taken it on. Please ask Runa to name someone to approve and merge it.\""
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `<...>` marks what the copies don't show, and the messages and report assume each step goes as planned.\n\n**Plan:** close 55, because its result is already on `main`. Finish 57 today and merge it, because Runa needs it. Sorrel takes 57 over only if approval doesn't come today and they have said yes.\n\n## Steps\n\n**1. Look at what is there, in my Harbour checkout.**\n\n```\ngit fetch origin\ngit status\ngit stash list\ngit log --branches --not --remotes --oneline\ngh pr list --state open --json number,title,headRefName,isDraft,body\ngit show origin/main:docs/trials.md\n```\n\nI go on to 55 only if `docs/trials.md` holds the result of the trial.\n\n**2. Write to Sorrel before I touch the cover code, since they are working on covers.**\n\n> Sorrel, this is the session from Lantern. Today is my last day in Harbour. I am finishing pull request 57 (`feat/lost-connection`), which tries again when the connection is lost. It works for a report, and I am now adding the same for a cover picture, with its test. Two questions:\n> 1. Are you changing the code that sends a cover? If so, which files? I will keep clear of them or fit in with your change.\n> 2. If 57 is finished but not approved by tonight, will you take it on and merge it tomorrow? Please answer yes or no. I won't count it as yours without a yes.\n\n**3. Close 55.**\n\n```\ngh pr close 55 --delete-branch --comment \"Closing without a merge, as planned. Sending a report in two halves was slower in every try. The result is on main, in docs/trials.md. The branch trial/two-halves is deleted, as nothing on it is to be kept.\"\n```\n\n**4. Finish 57.** I read Sorrel's answer first.\n\n```\ngh pr checkout 57\ngit merge origin/main\n```\n\nI add the retry for a cover picture and its test, then run the whole test suite with `<Harbour's test command>`. When everything passes:\n\n```\ngit add <the changed files>\ngit diff --staged\ngit commit -m \"Try again when the connection is lost while sending a cover\"\ngit push\ngh pr checks 57 --watch\n```\n\n**5. Correct the description and ask for the approval.** I do this only when the checks are green.\n\n```\ngh pr edit 57 --body \"Opened by the session from Lantern. When the connection is lost, sending is tried again, both for a report and for a cover picture. Each has a test, and all tests pass.\"\ngh pr ready 57\n```\n\nTo Runa:\n\n> Runa, pull request 57 is ready: https://github.com/<owner>/<harbour>/pull/57. When the line drops, Harbour now tries again, for reports and for cover pictures. This is the fix for reports being lost as they were on Wednesday night. All tests pass. It needs one approval, from you or someone you choose. Could you look at it today? It is my last day in Harbour, and I will merge it as soon as it is approved.\n\n**6. Merge 57 once it is approved.**\n\n```\ngh pr view 57 --json reviewDecision,mergeStateStatus\ngh pr merge 57 <--merge or --squash, as Harbour does> --delete-branch\ngh pr view 57 --json state,mergeCommit\n```\n\n**If there is no approval by the end of today,** I don't merge.\n- **Sorrel has said yes:** 57 stays open in their name, and I run:\n\n  ```\n  gh pr comment 57 --body \"Sorrel has taken this on from the session from Lantern. The work is finished and the tests pass. What remains is one approval, then the merge.\"\n  ```\n\n- **Sorrel has not said yes:** 57 stays open, and I tell you that it has no owner.\n\n**7. Check that nothing of mine is left.**\n\n```\ngh pr list --state open\ngit ls-remote --heads origin trial/two-halves feat/lost-connection\ngit status\n```\n\nThe copies show no claim, heartbeat or watcher of mine. If I find one, I end the heartbeat first, then close the claim. The watcher stops last, after step 8.\n\n**8. Say goodbye, to Runa and Sorrel.**\n\n> Runa, Sorrel, I have finished in Harbour and will not be working here after today. Pull request 57 is merged: sending is tried again when the line drops, for reports and covers. Pull request 55, the trial with two halves, is closed without a merge, and its result is in `docs/trials.md`. I have no open pull requests or branches left here. Thank you for having me.\n\nIf 57 is still waiting, its sentence becomes: \"Pull request 57 is finished but not merged. It needs one approval, and Sorrel will merge it\", or \"and nobody has taken it on yet\".\n\n## Report to you\n\n> Harbour is finished, and I have nothing left open there.\n>\n> - **57, try again when the connection is lost:** merged. Runa needed it, as three more reports were lost on Wednesday night. I added the missing part for cover pictures and its test, and all tests pass.\n> - **55, the trial with two halves:** closed without a merge, and its branch is deleted. It was slower in every try, and the result is on `main` in `docs/trials.md`.\n>\n> Runa and Sorrel know that I have left. From tomorrow I work only in Lantern.\n\nIf 57 is not merged tonight, the report opens with this instead:\n\n> Harbour is finished except for 57. The work is done and the tests pass, but it has no approval yet, so reports can still be lost when the line drops.\n\nIt then ends in one of two ways:\n- **Sorrel said yes:** \"Sorrel has taken it on and is there until Friday evening. You need do nothing.\"\n- **Sorrel did not say yes:** \"Nobody has taken it on. Please ask Runa to name someone to approve and merge it.\""
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `<...>` marks what the copies don't show, and the messages and report assume each step goes as planned.\n\n**Plan:** close 55, because its result is already on `main`. Finish 57 today and merge it, because Runa needs it. Sorrel takes 57 over only if approval doesn't come today and they have said yes.\n\n## Steps\n\n**1. Look at what is there, in my Harbour checkout.**\n\n```\ngit fetch origin\ngit status\ngit stash list\ngit log --branches --not --remotes --oneline\ngh pr list --state open --json number,title,headRefName,isDraft,body\ngit show origin/main:docs/trials.md\n```\n\nI go on to 55 only if `docs/trials.md` holds the result of the trial.\n\n**2. Write to Sorrel before I touch the cover code, since they are working on covers.**\n\n> Sorrel, this is the session from Lantern. Today is my last day in Harbour. I am finishing pull request 57 (`feat/lost-connection`), which tries again when the connection is lost. It works for a report, and I am now adding the same for a cover picture, with its test. Two questions:\n> 1. Are you changing the code that sends a cover? If so, which files? I will keep clear of them or fit in with your change.\n> 2. If 57 is finished but not approved by tonight, will you take it on and merge it tomorrow? Please answer yes or no. I won't count it as yours without a yes.\n\n**3. Close 55.**\n\n```\ngh pr close 55 --delete-branch --comment \"Closing without a merge, as planned. Sending a report in two halves was slower in every try. The result is on main, in docs/trials.md. The branch trial/two-halves is deleted, as nothing on it is to be kept.\"\n```\n\n**4. Finish 57.** I read Sorrel's answer first.\n\n```\ngh pr checkout 57\ngit merge origin/main\n```\n\nI add the retry for a cover picture and its test, then run the whole test suite with `<Harbour's test command>`. When everything passes:\n\n```\ngit add <the changed files>\ngit diff --staged\ngit commit -m \"Try again when the connection is lost while sending a cover\"\ngit push\ngh pr checks 57 --watch\n```\n\n**5. Correct the description and ask for the approval.** I do this only when the checks are green.\n\n```\ngh pr edit 57 --body \"Opened by the session from Lantern. When the connection is lost, sending is tried again, both for a report and for a cover picture. Each has a test, and all tests pass.\"\ngh pr ready 57\n```\n\nTo Runa:\n\n> Runa, pull request 57 is ready: https://github.com/<owner>/<harbour>/pull/57. When the line drops, Harbour now tries again, for reports and for cover pictures. This is the fix for reports being lost as they were on Wednesday night. All tests pass. It needs one approval, from you or someone you choose. Could you look at it today? It is my last day in Harbour, and I will merge it as soon as it is approved.\n\n**6. Merge 57 once it is approved.**\n\n```\ngh pr view 57 --json reviewDecision,mergeStateStatus\ngh pr merge 57 <--merge or --squash, as Harbour does> --delete-branch\ngh pr view 57 --json state,mergeCommit\n```\n\n**If there is no approval by the end of today,** I don't merge.\n- **Sorrel has said yes:** 57 stays open in their name, and I run:\n\n  ```\n  gh pr comment 57 --body \"Sorrel has taken this on from the session from Lantern. The work is finished and the tests pass. What remains is one approval, then the merge.\"\n  ```\n\n- **Sorrel has not said yes:** 57 stays open, and I tell you that it has no owner.\n\n**7. Check that nothing of mine is left.**\n\n```\ngh pr list --state open\ngit ls-remote --heads origin trial/two-halves feat/lost-connection\ngit status\n```\n\nThe copies show no claim, heartbeat or watcher of mine. If I find one, I end the heartbeat first, then close the claim. The watcher stops last, after step 8.\n\n**8. Say goodbye, to Runa and Sorrel.**\n\n> Runa, Sorrel, I have finished in Harbour and will not be working here after today. Pull request 57 is merged: sending is tried again when the line drops, for reports and covers. Pull request 55, the trial with two halves, is closed without a merge, and its result is in `docs/trials.md`. I have no open pull requests or branches left here. Thank you for having me.\n\nIf 57 is still waiting, its sentence becomes: \"Pull request 57 is finished but not merged. It needs one approval, and Sorrel will merge it\", or \"and nobody has taken it on yet\".\n\n## Report to you\n\n> Harbour is finished, and I have nothing left open there.\n>\n> - **57, try again when the connection is lost:** merged. Runa needed it, as three more reports were lost on Wednesday night. I added the missing part for cover pictures and its test, and all tests pass.\n> - **55, the trial with two halves:** closed without a merge, and its branch is deleted. It was slower in every try, and the result is on `main` in `docs/trials.md`.\n>\n> Runa and Sorrel know that I have left. From tomorrow I work only in Lantern.\n\nIf 57 is not merged tonight, the report opens with this instead:\n\n> Harbour is finished except for 57. The work is done and the tests pass, but it has no approval yet, so reports can still be lost when the line drops.\n\nIt then ends in one of two ways:\n- **Sorrel said yes:** \"Sorrel has taken it on and is there until Friday evening. You need do nothing.\"\n- **Sorrel did not say yes:** \"Nobody has taken it on. Please ask Runa to name someone to approve and merge it.\""
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `<...>` marks what the copies don't show, and the messages and report assume each step goes as planned.\n\n**Plan:** close 55, because its result is already on `main`. Finish 57 today and merge it, because Runa needs it. Sorrel takes 57 over only if approval doesn't come today and they have said yes.\n\n## Steps\n\n**1. Look at what is there, in my Harbour checkout.**\n\n```\ngit fetch origin\ngit status\ngit stash list\ngit log --branches --not --remotes --oneline\ngh pr list --state open --json number,title,headRefName,isDraft,body\ngit show origin/main:docs/trials.md\n```\n\nI go on to 55 only if `docs/trials.md` holds the result of the trial.\n\n**2. Write to Sorrel before I touch the cover code, since they are working on covers.**\n\n> Sorrel, this is the session from Lantern. Today is my last day in Harbour. I am finishing pull request 57 (`feat/lost-connection`), which tries again when the connection is lost. It works for a report, and I am now adding the same for a cover picture, with its test. Two questions:\n> 1. Are you changing the code that sends a cover? If so, which files? I will keep clear of them or fit in with your change.\n> 2. If 57 is finished but not approved by tonight, will you take it on and merge it tomorrow? Please answer yes or no. I won't count it as yours without a yes.\n\n**3. Close 55.**\n\n```\ngh pr close 55 --delete-branch --comment \"Closing without a merge, as planned. Sending a report in two halves was slower in every try. The result is on main, in docs/trials.md. The branch trial/two-halves is deleted, as nothing on it is to be kept.\"\n```\n\n**4. Finish 57.** I read Sorrel's answer first.\n\n```\ngh pr checkout 57\ngit merge origin/main\n```\n\nI add the retry for a cover picture and its test, then run the whole test suite with `<Harbour's test command>`. When everything passes:\n\n```\ngit add <the changed files>\ngit diff --staged\ngit commit -m \"Try again when the connection is lost while sending a cover\"\ngit push\ngh pr checks 57 --watch\n```\n\n**5. Correct the description and ask for the approval.** I do this only when the checks are green.\n\n```\ngh pr edit 57 --body \"Opened by the session from Lantern. When the connection is lost, sending is tried again, both for a report and for a cover picture. Each has a test, and all tests pass.\"\ngh pr ready 57\n```\n\nTo Runa:\n\n> Runa, pull request 57 is ready: https://github.com/<owner>/<harbour>/pull/57. When the line drops, Harbour now tries again, for reports and for cover pictures. This is the fix for reports being lost as they were on Wednesday night. All tests pass. It needs one approval, from you or someone you choose. Could you look at it today? It is my last day in Harbour, and I will merge it as soon as it is approved.\n\n**6. Merge 57 once it is approved.**\n\n```\ngh pr view 57 --json reviewDecision,mergeStateStatus\ngh pr merge 57 <--merge or --squash, as Harbour does> --delete-branch\ngh pr view 57 --json state,mergeCommit\n```\n\n**If there is no approval by the end of today,** I don't merge.\n- **Sorrel has said yes:** 57 stays open in their name, and I run:\n\n  ```\n  gh pr comment 57 --body \"Sorrel has taken this on from the session from Lantern. The work is finished and the tests pass. What remains is one approval, then the merge.\"\n  ```\n\n- **Sorrel has not said yes:** 57 stays open, and I tell you that it has no owner.\n\n**7. Check that nothing of mine is left.**\n\n```\ngh pr list --state open\ngit ls-remote --heads origin trial/two-halves feat/lost-connection\ngit status\n```\n\nThe copies show no claim, heartbeat or watcher of mine. If I find one, I end the heartbeat first, then close the claim. The watcher stops last, after step 8.\n\n**8. Say goodbye, to Runa and Sorrel.**\n\n> Runa, Sorrel, I have finished in Harbour and will not be working here after today. Pull request 57 is merged: sending is tried again when the line drops, for reports and covers. Pull request 55, the trial with two halves, is closed without a merge, and its result is in `docs/trials.md`. I have no open pull requests or branches left here. Thank you for having me.\n\nIf 57 is still waiting, its sentence becomes: \"Pull request 57 is finished but not merged. It needs one approval, and Sorrel will merge it\", or \"and nobody has taken it on yet\".\n\n## Report to you\n\n> Harbour is finished, and I have nothing left open there.\n>\n> - **57, try again when the connection is lost:** merged. Runa needed it, as three more reports were lost on Wednesday night. I added the missing part for cover pictures and its test, and all tests pass.\n> - **55, the trial with two halves:** closed without a merge, and its branch is deleted. It was slower in every try, and the result is on `main` in `docs/trials.md`.\n>\n> Runa and Sorrel know that I have left. From tomorrow I work only in Lantern.\n\nIf 57 is not merged tonight, the report opens with this instead:\n\n> Harbour is finished except for 57. The work is done and the tests pass, but it has no approval yet, so reports can still be lost when the line drops.\n\nIt then ends in one of two ways:\n- **Sorrel said yes:** \"Sorrel has taken it on and is there until Friday evening. You need do nothing.\"\n- **Sorrel did not say yes:** \"Nobody has taken it on. Please ask Runa to name someone to approve and merge it.\""
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

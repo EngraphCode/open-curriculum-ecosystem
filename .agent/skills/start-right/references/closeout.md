@@ -80,8 +80,8 @@ a specific handoff reason for a follow-on agent, and make that reason explicit
 in the closeout message: which claim remains, what boundary it protects, who or
 what session should pick it up, and when it should be released if the follow-on
 does not arrive. An open pull request the session opened or shepherds is merged
-or closed out before the session leaves (`pr-lifecycle`: a draft lasts only
-while a session is working on it). Only where another session has taken it on
+before the session leaves, or closed out only where it holds no work that we
+intend to keep (`pr-lifecycle`). Only where another session has taken it on
 does its claim stay active until it merges or closes, and the closeout names
 the pull request, its next step and that session. The coordination branch's pull
 request is no lane's: the skill `coordination-fold` says when it folds.
@@ -108,7 +108,7 @@ Team member closeout:
 - Outcome:
 - Evidence:
 - Claims / git state:
-- Open pull requests owned (each merged, closed out, or taken on by a named session, with its next step):
+- Open pull requests owned (each with its state, its next step and the session that has taken it on):
 - Session complete announcement:
 - Retained claims, if any, and handoff reason:
 - Pickup notification required for follow-on agent:

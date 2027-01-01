@@ -2,7 +2,7 @@
  * What the package gives back: findings, rows and errors.
  */
 
-import type { BlankNode, Literal, NamedNode } from '@oaknational/graph-core/term';
+import type { HeldTerm, PlainTerm } from './terms.js';
 
 /**
  * How serious a finding is: `sh:Violation` is an error, `sh:Warning` a warning.
@@ -19,15 +19,15 @@ export interface Finding {
   /**
    * What breaks the rule. A node with no address has the label that it has in the
    * data. It is a text or a number where a shape checks one. For a row that has no
-   * subject it is the rule itself: see `notFilled`.
+   * subject, or a whole statement as its subject, it is the rule itself: see `notFilled`.
    */
-  readonly subject: NamedNode | BlankNode | Literal;
+  readonly subject: PlainTerm;
   /** The rule's own message, as its author wrote it. */
   readonly message: string;
   /** The property at fault, where the shape's path is a single address. */
   readonly path?: string;
-  /** The value at fault, where the engine names one. */
-  readonly value?: NamedNode | BlankNode | Literal;
+  /** The value at fault, where the engine names one. It may be a whole statement. */
+  readonly value?: HeldTerm;
   /**
    * The rule's query gave a row that it could not fill, so the fault is in the
    * query, and not in the data. The severity is then always `error`, whatever the
@@ -40,7 +40,8 @@ export interface Finding {
  * Why a check or a query was refused, or could not finish.
  *
  * - `bad-term`: a term that an engine cannot hold, such as an address with a
- *   space in it, or a triple used as a term.
+ *   space in it, or a text with a base direction; or, in a check, a statement used as
+ *   a term by another property than `rdf:reifies`.
  * - `sparql-in-shape`: a shape holds `sh:sparql`, which the engine cannot run.
  * - `target-in-shape`: a shape holds `sh:target`, which the engine accepts and
  *   never runs.
@@ -61,7 +62,7 @@ export interface Finding {
  * - `unbound-value`: a query asks for a value that is not given, or misspells the
  *   address that asks for one.
  * - `unused-value`: a value is given that no query asks for.
- * - `bad-row`: a query returns a triple as a value; or a rule query returns
+ * - `bad-row`: a query returns what is no term of a graph; or a rule query returns
  *   other columns than its three; or an answer of a relation has no node where it needs one.
  * - `bad-relation`: a relation is no `CONSTRUCT` of statements between two variables that
  *   it asks for.

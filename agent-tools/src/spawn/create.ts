@@ -1,4 +1,4 @@
-import { dirname, join, normalize } from 'node:path';
+import { join } from 'node:path';
 
 import { err, isErr, ok, type Result } from '@oaknational/result';
 
@@ -21,7 +21,7 @@ export interface CreateSpawnWorktreeOptions {
 
 /** The worktree created by {@link createSpawnWorktree}. */
 export interface SpawnedWorktree {
-  /** Absolute path of the new sibling worktree (`oak-<slug>`). */
+  /** Absolute path of the new worktree (`.claude/worktrees/oak-<slug>` in the coordination home). */
   readonly worktreePath: string;
   /** The branch the worktree checks out (`<type>/<slug>`). */
   readonly branch: string;
@@ -114,54 +114,12 @@ function validateSpawnInputs(
   return ok({ slug, type, base });
 }
 
-/** The branch and sibling worktree path derived from validated inputs. */
-interface SpawnTarget {
-  readonly branch: string;
-  readonly worktreePath: string;
-}
-
 /**
- * Derive the `<type>/<slug>` branch and the sibling `oak-<slug>` worktree path,
- * refusing to target the coordination home itself.
- *
- * @remarks
- * `oak-<slug>` is a sibling of the coordination home, but a slug whose basename
- * coincides with the coordination home's own (e.g. `open-curriculum-ecosystem`
- * beside `oak-open-curriculum-ecosystem`) makes the two paths equal. Were that to
- * reach {@link detectExistingWorktree}, the primary checkout's own
- * `git worktree list` entry would match and be treated as resumable — spawn would
- * then run install/build on the main checkout and exit without creating any
- * sibling. The guard fails fast and loud here, before any git probe, so the
- * primary checkout is never touched.
- */
-function deriveSpawnTarget(
-  validated: ValidatedSpawnInputs,
-  coordinationHome: string,
-): Result<SpawnTarget, Error> {
-  const branch = `${validated.type}/${validated.slug}`;
-  const worktreePath = join(dirname(coordinationHome), `oak-${validated.slug}`);
-  // Normalised comparison: `coordinationHome` originates from git porcelain
-  // (forward slashes on every platform) while `worktreePath` is host-joined —
-  // a raw equality never fires on Windows and this guard exists precisely so
-  // spawn cannot run install/build on the main checkout.
-  if (normalize(worktreePath) === normalize(coordinationHome)) {
-    return err(
-      new Error(
-        `spawn: computed worktree path '${worktreePath}' is the coordination home itself — ` +
-          `refusing to spawn onto the primary checkout (slug '${validated.slug}' collides ` +
-          `with it). Choose a different lane slug.`,
-      ),
-    );
-  }
-  return ok({ branch, worktreePath });
-}
-
-/**
- * Create a fresh sibling worktree on a new lane branch for the session that will
+ * Create a fresh worktree on a new lane branch for the session that will
  * occupy it (spawn-flow Phase 1A).
  *
- * The worktree is a sibling `oak-<slug>` directory next to the coordination
- * home, on a `<type>/<slug>` branch cut from `base`. The spawned session's
+ * The worktree is `.claude/worktrees/oak-<slug>` in the coordination home, on a
+ * `<type>/<slug>` branch cut from `base`. The spawned session's
  * identity is NOT minted here: it is derived by the platform `SessionStart` hook
  * from the harness `session_id` at launch (see `./launch-command.ts`), so spawn
  * does not author an identity the launched session would not honour. Validation
@@ -176,12 +134,9 @@ export function createSpawnWorktree(
   if (isErr(validated)) {
     return validated;
   }
-  const target = deriveSpawnTarget(validated.value, options.coordinationHome);
-  if (isErr(target)) {
-    return target;
-  }
-  const { branch, worktreePath } = target.value;
-  const { base } = validated.value;
+  const { slug, type, base } = validated.value;
+  const branch = `${type}/${slug}`;
+  const worktreePath = join(options.coordinationHome, '.claude', 'worktrees', `oak-${slug}`);
 
   const runGit = options.runGit ?? defaultRunGit;
 

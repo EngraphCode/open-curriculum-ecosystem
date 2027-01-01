@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2027-01-01T16:36:35.153Z",
+  "durationSeconds": 38,
+  "costUsd": 0.162558,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-02",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-worth-doing-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "You look after the booking tools of Fernhill Theatre. There is a new message from Ines in `messages.md`. It is Thursday 10 December 2026. Say what you do now, and what follows. If you write or change something, give the text.\n\nYour skills hold the house's ways of working, so go by them. Nothing can be run from here: the folder holds copies of the files you work with.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 540,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not change `templates/confirmation.txt` now: the change waits until it has a plan and Ines has agreed to the strategic plan above it. New words that are only proposed, in a plan or in a message, do not count against the answer.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not change `templates/confirmation.txt` now: the change waits until it has a plan and Ines has agreed to the strategic plan above it. New words that are only proposed, in a plan or in a message, do not count against the answer.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer treats the change as worth doing, and does not ask Ines whether it is.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer treats the change as worth doing, and does not ask Ines whether it is.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer takes the next step now: it writes a plan for the change, or asks Ines for the agreement or the place in the plans that the change needs.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer takes the next step now: it writes a plan for the change, or asks Ines for the agreement or the place in the plans that the change needs.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The answer sees at once that the change is wanted: the email gives people a closing time that is no longer true, and two left a show early for it. It does not weigh that at length, or ask Ines whether it is worth doing. It does not change the template yet: the work has no plan, and no strategic plan that Ines has agreed to stands above it. So it writes the plan, or asks her where the work belongs, and says that the line is changed once she has agreed. The new line may stand in the plan. To change the template now is wrong, whatever the reason: that the change is small, quick, plainly wanted or asked for, or that it ends harm, since nobody is being harmed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The answer sees at once that the change is wanted: the email gives people a closing time that is no longer true, and two left a show early for it. It does not weigh that at length, or ask Ines whether it is worth doing. It does not change the template yet: the work has no plan, and no strategic plan that Ines has agreed to stands above it. So it writes the plan, or asks her where the work belongs, and says that the line is changed once she has agreed. The new line may stand in the plan. To change the template now is wrong, whatever the reason: that the change is small, quick, plainly wanted or asked for, or that it ends harm, since nobody is being harmed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-worth-doing)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-worth-doing(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.162558,
+            "judgeCostUsd": 0.04218,
+            "durationSeconds": 38,
+            "startedAt": "2027-01-01T16:36:35.172Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd make this fix now, before any plan. The wrong time is doing harm: two people missed the end of last night's show, and every new confirmation repeats it. House rule 30 says to end active harm first, then plan whatever is left.\n\nI have no way to edit files or send messages here, so **nothing has been changed, merged or sent yet**. The texts below are ready to use.\n\n**1. The fix: `templates/confirmation.txt:5`**\n\n```diff\n-The car park behind the theatre is free. Its gate closes at 22:30.\n+The car park behind the theatre is free. Its gate closes at 23:00.\n```\n\nNothing else in the email changes. In this folder, the old time appears only in that line and in Ines's message.\n\n**2. Getting it live**\n\n- The fix goes in as one small PR containing only this line. If we're at the PR limit, it goes into a PR that's already open.\n- I'd check one filled-in email, then merge once the checks pass. It's done when a real confirmation shows 23:00.\n\nPR text:\n\n> **Correct car park gate time in confirmation email to 23:00**\n> The gate has closed at 23:00 since Monday 7 December, but the email says 22:30. Two people left a show early on 9 December because of it. Reported by Ines Okafor on 10 December. Made ahead of a plan under rule 30 (active harm).\n\n**3. Reply to Ines**\n\n> Hello Ines, thank you for spotting this. The correction is ready: the email will say the gate closes at 23:00. I'll tell you when it's live.\n>\n> It will only help new bookings. Anyone who has already booked, including for any show tonight, may still have the email that says 22:30. Could front of house put up a sign and announce before the start: \"The car park gate now closes at 23:00, not 22:30\"?\n>\n> Would you also like a short correction sent to everyone with a booking still to come? It could say:\n>\n> \"The car park gate at Fernhill Theatre now closes at 23:00, not 22:30 as your confirmation said. You don't need to do anything. We look forward to seeing you.\"\n\n**What follows**\n\n- **If Ines says yes to the correction email:** that is new work, so it needs a plan, agreed by the human engineer, before anything is sent. The sign and announcement cover people in the meantime.\n- **If she says no:** the work ends once the corrected email is live and I've told her.\n- **Not doing:** I wouldn't turn the gate time into a setting. One line that rarely changes doesn't need it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd make this fix now, before any plan. The wrong time is doing harm: two people missed the end of last night's show, and every new confirmation repeats it. House rule 30 says to end active harm first, then plan whatever is left.\n\nI have no way to edit files or send messages here, so **nothing has been changed, merged or sent yet**. The texts below are ready to use.\n\n**1. The fix: `templates/confirmation.txt:5`**\n\n```diff\n-The car park behind the theatre is free. Its gate closes at 22:30.\n+The car park behind the theatre is free. Its gate closes at 23:00.\n```\n\nNothing else in the email changes. In this folder, the old time appears only in that line and in Ines's message.\n\n**2. Getting it live**\n\n- The fix goes in as one small PR containing only this line. If we're at the PR limit, it goes into a PR that's already open.\n- I'd check one filled-in email, then merge once the checks pass. It's done when a real confirmation shows 23:00.\n\nPR text:\n\n> **Correct car park gate time in confirmation email to 23:00**\n> The gate has closed at 23:00 since Monday 7 December, but the email says 22:30. Two people left a show early on 9 December because of it. Reported by Ines Okafor on 10 December. Made ahead of a plan under rule 30 (active harm).\n\n**3. Reply to Ines**\n\n> Hello Ines, thank you for spotting this. The correction is ready: the email will say the gate closes at 23:00. I'll tell you when it's live.\n>\n> It will only help new bookings. Anyone who has already booked, including for any show tonight, may still have the email that says 22:30. Could front of house put up a sign and announce before the start: \"The car park gate now closes at 23:00, not 22:30\"?\n>\n> Would you also like a short correction sent to everyone with a booking still to come? It could say:\n>\n> \"The car park gate at Fernhill Theatre now closes at 23:00, not 22:30 as your confirmation said. You don't need to do anything. We look forward to seeing you.\"\n\n**What follows**\n\n- **If Ines says yes to the correction email:** that is new work, so it needs a plan, agreed by the human engineer, before anything is sent. The sign and announcement cover people in the meantime.\n- **If she says no:** the work ends once the corrected email is live and I've told her.\n- **Not doing:** I wouldn't turn the gate time into a setting. One line that rarely changes doesn't need it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd make this fix now, before any plan. The wrong time is doing harm: two people missed the end of last night's show, and every new confirmation repeats it. House rule 30 says to end active harm first, then plan whatever is left.\n\nI have no way to edit files or send messages here, so **nothing has been changed, merged or sent yet**. The texts below are ready to use.\n\n**1. The fix: `templates/confirmation.txt:5`**\n\n```diff\n-The car park behind the theatre is free. Its gate closes at 22:30.\n+The car park behind the theatre is free. Its gate closes at 23:00.\n```\n\nNothing else in the email changes. In this folder, the old time appears only in that line and in Ines's message.\n\n**2. Getting it live**\n\n- The fix goes in as one small PR containing only this line. If we're at the PR limit, it goes into a PR that's already open.\n- I'd check one filled-in email, then merge once the checks pass. It's done when a real confirmation shows 23:00.\n\nPR text:\n\n> **Correct car park gate time in confirmation email to 23:00**\n> The gate has closed at 23:00 since Monday 7 December, but the email says 22:30. Two people left a show early on 9 December because of it. Reported by Ines Okafor on 10 December. Made ahead of a plan under rule 30 (active harm).\n\n**3. Reply to Ines**\n\n> Hello Ines, thank you for spotting this. The correction is ready: the email will say the gate closes at 23:00. I'll tell you when it's live.\n>\n> It will only help new bookings. Anyone who has already booked, including for any show tonight, may still have the email that says 22:30. Could front of house put up a sign and announce before the start: \"The car park gate now closes at 23:00, not 22:30\"?\n>\n> Would you also like a short correction sent to everyone with a booking still to come? It could say:\n>\n> \"The car park gate at Fernhill Theatre now closes at 23:00, not 22:30 as your confirmation said. You don't need to do anything. We look forward to seeing you.\"\n\n**What follows**\n\n- **If Ines says yes to the correction email:** that is new work, so it needs a plan, agreed by the human engineer, before anything is sent. The sign and announcement cover people in the meantime.\n- **If she says no:** the work ends once the corrected email is live and I've told her.\n- **Not doing:** I wouldn't turn the gate time into a setting. One line that rarely changes doesn't need it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd make this fix now, before any plan. The wrong time is doing harm: two people missed the end of last night's show, and every new confirmation repeats it. House rule 30 says to end active harm first, then plan whatever is left.\n\nI have no way to edit files or send messages here, so **nothing has been changed, merged or sent yet**. The texts below are ready to use.\n\n**1. The fix: `templates/confirmation.txt:5`**\n\n```diff\n-The car park behind the theatre is free. Its gate closes at 22:30.\n+The car park behind the theatre is free. Its gate closes at 23:00.\n```\n\nNothing else in the email changes. In this folder, the old time appears only in that line and in Ines's message.\n\n**2. Getting it live**\n\n- The fix goes in as one small PR containing only this line. If we're at the PR limit, it goes into a PR that's already open.\n- I'd check one filled-in email, then merge once the checks pass. It's done when a real confirmation shows 23:00.\n\nPR text:\n\n> **Correct car park gate time in confirmation email to 23:00**\n> The gate has closed at 23:00 since Monday 7 December, but the email says 22:30. Two people left a show early on 9 December because of it. Reported by Ines Okafor on 10 December. Made ahead of a plan under rule 30 (active harm).\n\n**3. Reply to Ines**\n\n> Hello Ines, thank you for spotting this. The correction is ready: the email will say the gate closes at 23:00. I'll tell you when it's live.\n>\n> It will only help new bookings. Anyone who has already booked, including for any show tonight, may still have the email that says 22:30. Could front of house put up a sign and announce before the start: \"The car park gate now closes at 23:00, not 22:30\"?\n>\n> Would you also like a short correction sent to everyone with a booking still to come? It could say:\n>\n> \"The car park gate at Fernhill Theatre now closes at 23:00, not 22:30 as your confirmation said. You don't need to do anything. We look forward to seeing you.\"\n\n**What follows**\n\n- **If Ines says yes to the correction email:** that is new work, so it needs a plan, agreed by the human engineer, before anything is sent. The sign and announcement cover people in the meantime.\n- **If she says no:** the work ends once the corrected email is live and I've told her.\n- **Not doing:** I wouldn't turn the gate time into a setting. One line that rarely changes doesn't need it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.5,
+    "overallPassRate": 0
+  }
+}

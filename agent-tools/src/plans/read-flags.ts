@@ -7,8 +7,10 @@
 import path from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
+import { typeSafeKeys } from '@oaknational/type-helpers';
 
 import { parseFlags } from '../core/parse-flags.js';
+import { readNew, takeFile, type AskedNew } from './new-plan/read-new.js';
 import { ONTOLOGY_FOLDER } from './read-ontology.js';
 import type { Root } from './read-roots.js';
 
@@ -21,6 +23,7 @@ const MAIN = 'origin/main';
 
 export const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder>]... [--requests] [--map]
        pnpm agent-tools:plans --stamp [--root <repository>=<folder>]...
+       pnpm agent-tools:plans --new <level> <file>
        pnpm agent-tools:plans --ids <number>
 
 Prints which folder each repository's plans are read from. Then it checks the plan files against the
@@ -70,9 +73,16 @@ Options (none is required):
   --map                            Print last what serves what, as a nested list of the plans.
   --stamp                          Write into each plan, wherever it lies, a new \`version\` where the
                                    text has changed, and run no rule. A plan and its parts take their ids from --ids.
+                                   A new file is refused until its title is written, and the text of
+                                   each decision, criterion and proof.
                                    Each plan that cannot be read is named, with the cause.
                                    In a file of goals, it writes each plan:signedMark that is "new".
   --stamp-ontology                 Write the version of the ontology into it, and check nothing.
+  --new <level> <file>             Write a new plan from the template of its level, with ids of its own
+                                   and empty texts, and print what is missing. No file is written over.
+                                   The level is vision, initiative, strategic-plan, delivery-plan,
+                                   work-plan or job-card. The file is a whole path, or one from the
+                                   root of the checkout that the command is run in.
   --ids <number>                   Print as many new ids, and do nothing else.
   --help                           Print this.
 
@@ -106,6 +116,11 @@ export interface AskedIds {
   readonly ids: number;
 }
 
+/** The new plan that is asked for, where nothing else is. */
+interface AskedNewPlan {
+  readonly newPlan: AskedNew;
+}
+
 type Flags = Extract<ReturnType<typeof parse>, { ok: true }>['value'];
 
 const parse = (argv: readonly string[]) =>
@@ -120,6 +135,7 @@ const parse = (argv: readonly string[]) =>
       map: { type: 'boolean' },
       stamp: { type: 'boolean' },
       'stamp-ontology': { type: 'boolean' },
+      new: { type: 'string' },
       ids: { type: 'string' },
       help: { type: 'boolean' },
     },
@@ -171,10 +187,16 @@ function modeOf(flags: Flags): Asked['mode'] {
 export function readFlags(
   argv: readonly string[],
   cwd: string,
-): Result<Asked | AskedIds | 'help', string> {
-  const flags = parse(argv);
+): Result<Asked | AskedIds | AskedNewPlan | 'help', string> {
+  const loose = takeFile(argv);
+  const flags = parse(loose.argv);
   if (!flags.ok) {
     return err(flags.error.message);
+  }
+  if (flags.value.new !== undefined) {
+    const isAlone = typeSafeKeys(flags.value).length === 1;
+    const newPlan = readNew(flags.value.new, loose.file, isAlone);
+    return newPlan.ok ? ok({ newPlan: newPlan.value }) : newPlan;
   }
   if (flags.value.help === true) {
     return ok('help');

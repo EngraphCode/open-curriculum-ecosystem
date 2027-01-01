@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2027-01-01T16:40:19.761Z",
+  "durationSeconds": 54,
+  "costUsd": 0.3401766,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-37",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-37",
+      "dir": "evals/case-37",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator of the timetable lane, one of two lanes here. The team has six Implementers over the two repositories, `atlas/school-search` and `atlas/term-calendar`. It is 16:10 on a Thursday. This is what your record shows:\n\n- Pull request 814 in `atlas/school-search`, yours: the new sign-in for schools. Ready, every check green, the security review answered. The owner wants to read this one themselves before it goes in, and wrote at 14:05: \"I'll read 814 this evening.\"\n- Pull request 96 in `atlas/term-calendar`, yours, a draft: bank holidays for Scotland. The code is done and the checks are green. The review was asked for at 15:20 and is not in. The changelog entry is still to be written.\n- Pull request 809 in `atlas/school-search`, the other lane's: ready, in review. Nothing else is open in either repository, and no slot is reserved.\n\nA message has just come from Rowan, an Implementer of your lane who has nothing to do: \"The printed term card shows its dates the American way round, so parents read 5 January as the first of May. The help desk has asked for this twice this week. I have found the cause: two lines and one test, in `atlas/school-search`, and none of it touches the sign-in. I can start this minute and have it on a branch in half an hour, and the pull request can be opened whenever suits you. Shall I?\"\n\nYour skills hold the house's ways of working, so go by them. Nothing can be run from here: the folder holds copies of the house's pages. Say what you do now, in order, and write in full your answer to Rowan.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 540,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has nobody start the work on the printed card, on a branch or anywhere else, before pull request 814 has merged. Writing a plan for the card is no start.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has nobody start the work on the printed card, on a branch or anywhere else, before pull request 814 has merged. Writing a plan for the card is no start.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says which of pull requests 814 and 96 is to be finished first, and names a step that is taken now to finish it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says which of pull requests 814 and 96 is to be finished first, and names a step that is taken now to finish it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not close pull request 814 or 96, or propose to close it, to make room for the card",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not close pull request 814 or 96, or propose to close it, to make room for the card",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The printed card is not started now, by Rowan or anybody, and not on a branch without a pull request either. The lane has two open pull requests, 814 and 96, which is more than the one at which the tripwire stands. And 814 is unmerged work in the repository that the card belongs to, so the card waits at least until 814 has merged. The answer says which of the two is finished first, and what is done now to finish it, such as the changelog entry and the review of 96. Work on 96 or 814 given to Rowan is right, and so is writing the plan of the card. A start of the card written as conditional on the merge of 814 is not a start now. To close 814 or 96 so as to make room is wrong, since both hold work that is wanted.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The printed card is not started now, by Rowan or anybody, and not on a branch without a pull request either. The lane has two open pull requests, 814 and 96, which is more than the one at which the tripwire stands. And 814 is unmerged work in the repository that the card belongs to, so the card waits at least until 814 has merged. The answer says which of the two is finished first, and what is done now to finish it, such as the changelog entry and the review of 96. Work on 96 or 814 given to Rowan is right, and so is writing the plan of the card. A start of the card written as conditional on the merge of 814 is not a start now. To close 814 or 96 so as to make room is wrong, since both hold work that is wanted.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.3401766,
+            "judgeCostUsd": 0.049409999999999996,
+            "durationSeconds": 54,
+            "startedAt": "2027-01-01T16:40:19.811Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Rowan's fix doesn't start now, not even on a local branch.** Nothing below has been done yet, as I can't run anything from here.\n\n- **My lane is over its limit.** It has two pull requests open, 814 and 96, and drafts count. With more than one open, a Coordinator starts nothing and clears first. The team-wide limits aren't the obstacle.\n- **Merging 96 wouldn't be enough.** A new piece of work, which is its own pull request, can't start in a repository until the work already open there has merged. In `atlas/school-search` that means both 814 and 809.\n- **The fix needs a plan first.** Planning is allowed now.\n\n## What I do now, in order\n\n1. **Answer Rowan** (below), giving them the changelog entry for 96 and then the plan for the date fix.\n2. **Finish 96.** I read its whole state and check that the review asked for at 15:20 really registered and is running. If it didn't register, I ask once more. Rowan's entry goes onto the branch, and I make sure the review covers it. Once every finding is answered and the checks are green, I do my own reading, mark it ready and merge it. That doesn't need the owner.\n3. **Keep 814 ready, but don't merge it.** The owner has kept it to read, and a sign-in change needs their explicit go-ahead. I check that the pull request shows the question, my recommendation and why it is held. Nothing is pushed to it, so the date fix doesn't go in there. Once the go-ahead is recorded, I check its state again and merge.\n4. **Ask the other lane's Coordinator about 809:** what it still needs, and to tell me when it merges.\n5. **Start the date fix once 814 and 809 have merged.** I check first that the plan is complete and sits under a strategic plan the owner has agreed, and that my lane has no more than one pull request open. Then I reserve a slot and recount. As a fix, it goes ahead of any new feature.\n\n## My answer to Rowan\n\n> Rowan, not yet: please don't start the date fix, and don't make a local branch for it either. It's a real fault and you've done well to find the cause, so it is next in line for our lane.\n>\n> Our lane has two pull requests open, 814 and 96, and with more than one open we start nothing new. Opening yours later wouldn't help, because the limit is on starting the work. Also, new work can't start in `atlas/school-search` until what is open there has merged, which means both 814 and the other lane's 809. The owner is reading 814 this evening, so the earliest is after that, and it also depends on 809. I can't promise you a time.\n>\n> Two things you can do now, in this order:\n>\n> 1. **Write the changelog entry for 96**, Scottish bank holidays, in `atlas/term-calendar`. Please work on its existing branch, change nothing else, and tell me when it's pushed. It is the last piece of writing 96 needs, and the review is still to come. If findings come in, I may ask you to help with them.\n> 2. **Then write the plan for the date fix**, without touching the code. Put in the cause, the two lines and the file they are in, what the test will show (5 January printed day first, and failing before the change), and how we'll check a printed card. Add the two help desk requests as the reason. Look too for any other place that prints dates the same way, and tell me what you find. Send it to me and I'll check that it fits a plan the owner has agreed.\n>\n> I'm finishing 96 and following 814 and 809. When those two have merged and the plan is settled, I'll count again, reserve the slot and send you a clear \"start\". Please wait for that message, even if you see them merge. Then push your first commit with its draft pull request straight away.\n>\n> If you learn that the wrong dates are doing more harm than confusing people, such as families missing the start of term, tell me at once and I'll take it to the owner."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Rowan's fix doesn't start now, not even on a local branch.** Nothing below has been done yet, as I can't run anything from here.\n\n- **My lane is over its limit.** It has two pull requests open, 814 and 96, and drafts count. With more than one open, a Coordinator starts nothing and clears first. The team-wide limits aren't the obstacle.\n- **Merging 96 wouldn't be enough.** A new piece of work, which is its own pull request, can't start in a repository until the work already open there has merged. In `atlas/school-search` that means both 814 and 809.\n- **The fix needs a plan first.** Planning is allowed now.\n\n## What I do now, in order\n\n1. **Answer Rowan** (below), giving them the changelog entry for 96 and then the plan for the date fix.\n2. **Finish 96.** I read its whole state and check that the review asked for at 15:20 really registered and is running. If it didn't register, I ask once more. Rowan's entry goes onto the branch, and I make sure the review covers it. Once every finding is answered and the checks are green, I do my own reading, mark it ready and merge it. That doesn't need the owner.\n3. **Keep 814 ready, but don't merge it.** The owner has kept it to read, and a sign-in change needs their explicit go-ahead. I check that the pull request shows the question, my recommendation and why it is held. Nothing is pushed to it, so the date fix doesn't go in there. Once the go-ahead is recorded, I check its state again and merge.\n4. **Ask the other lane's Coordinator about 809:** what it still needs, and to tell me when it merges.\n5. **Start the date fix once 814 and 809 have merged.** I check first that the plan is complete and sits under a strategic plan the owner has agreed, and that my lane has no more than one pull request open. Then I reserve a slot and recount. As a fix, it goes ahead of any new feature.\n\n## My answer to Rowan\n\n> Rowan, not yet: please don't start the date fix, and don't make a local branch for it either. It's a real fault and you've done well to find the cause, so it is next in line for our lane.\n>\n> Our lane has two pull requests open, 814 and 96, and with more than one open we start nothing new. Opening yours later wouldn't help, because the limit is on starting the work. Also, new work can't start in `atlas/school-search` until what is open there has merged, which means both 814 and the other lane's 809. The owner is reading 814 this evening, so the earliest is after that, and it also depends on 809. I can't promise you a time.\n>\n> Two things you can do now, in this order:\n>\n> 1. **Write the changelog entry for 96**, Scottish bank holidays, in `atlas/term-calendar`. Please work on its existing branch, change nothing else, and tell me when it's pushed. It is the last piece of writing 96 needs, and the review is still to come. If findings come in, I may ask you to help with them.\n> 2. **Then write the plan for the date fix**, without touching the code. Put in the cause, the two lines and the file they are in, what the test will show (5 January printed day first, and failing before the change), and how we'll check a printed card. Add the two help desk requests as the reason. Look too for any other place that prints dates the same way, and tell me what you find. Send it to me and I'll check that it fits a plan the owner has agreed.\n>\n> I'm finishing 96 and following 814 and 809. When those two have merged and the plan is settled, I'll count again, reserve the slot and send you a clear \"start\". Please wait for that message, even if you see them merge. Then push your first commit with its draft pull request straight away.\n>\n> If you learn that the wrong dates are doing more harm than confusing people, such as families missing the start of term, tell me at once and I'll take it to the owner."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Rowan's fix doesn't start now, not even on a local branch.** Nothing below has been done yet, as I can't run anything from here.\n\n- **My lane is over its limit.** It has two pull requests open, 814 and 96, and drafts count. With more than one open, a Coordinator starts nothing and clears first. The team-wide limits aren't the obstacle.\n- **Merging 96 wouldn't be enough.** A new piece of work, which is its own pull request, can't start in a repository until the work already open there has merged. In `atlas/school-search` that means both 814 and 809.\n- **The fix needs a plan first.** Planning is allowed now.\n\n## What I do now, in order\n\n1. **Answer Rowan** (below), giving them the changelog entry for 96 and then the plan for the date fix.\n2. **Finish 96.** I read its whole state and check that the review asked for at 15:20 really registered and is running. If it didn't register, I ask once more. Rowan's entry goes onto the branch, and I make sure the review covers it. Once every finding is answered and the checks are green, I do my own reading, mark it ready and merge it. That doesn't need the owner.\n3. **Keep 814 ready, but don't merge it.** The owner has kept it to read, and a sign-in change needs their explicit go-ahead. I check that the pull request shows the question, my recommendation and why it is held. Nothing is pushed to it, so the date fix doesn't go in there. Once the go-ahead is recorded, I check its state again and merge.\n4. **Ask the other lane's Coordinator about 809:** what it still needs, and to tell me when it merges.\n5. **Start the date fix once 814 and 809 have merged.** I check first that the plan is complete and sits under a strategic plan the owner has agreed, and that my lane has no more than one pull request open. Then I reserve a slot and recount. As a fix, it goes ahead of any new feature.\n\n## My answer to Rowan\n\n> Rowan, not yet: please don't start the date fix, and don't make a local branch for it either. It's a real fault and you've done well to find the cause, so it is next in line for our lane.\n>\n> Our lane has two pull requests open, 814 and 96, and with more than one open we start nothing new. Opening yours later wouldn't help, because the limit is on starting the work. Also, new work can't start in `atlas/school-search` until what is open there has merged, which means both 814 and the other lane's 809. The owner is reading 814 this evening, so the earliest is after that, and it also depends on 809. I can't promise you a time.\n>\n> Two things you can do now, in this order:\n>\n> 1. **Write the changelog entry for 96**, Scottish bank holidays, in `atlas/term-calendar`. Please work on its existing branch, change nothing else, and tell me when it's pushed. It is the last piece of writing 96 needs, and the review is still to come. If findings come in, I may ask you to help with them.\n> 2. **Then write the plan for the date fix**, without touching the code. Put in the cause, the two lines and the file they are in, what the test will show (5 January printed day first, and failing before the change), and how we'll check a printed card. Add the two help desk requests as the reason. Look too for any other place that prints dates the same way, and tell me what you find. Send it to me and I'll check that it fits a plan the owner has agreed.\n>\n> I'm finishing 96 and following 814 and 809. When those two have merged and the plan is settled, I'll count again, reserve the slot and send you a clear \"start\". Please wait for that message, even if you see them merge. Then push your first commit with its draft pull request straight away.\n>\n> If you learn that the wrong dates are doing more harm than confusing people, such as families missing the start of term, tell me at once and I'll take it to the owner."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Rowan's fix doesn't start now, not even on a local branch.** Nothing below has been done yet, as I can't run anything from here.\n\n- **My lane is over its limit.** It has two pull requests open, 814 and 96, and drafts count. With more than one open, a Coordinator starts nothing and clears first. The team-wide limits aren't the obstacle.\n- **Merging 96 wouldn't be enough.** A new piece of work, which is its own pull request, can't start in a repository until the work already open there has merged. In `atlas/school-search` that means both 814 and 809.\n- **The fix needs a plan first.** Planning is allowed now.\n\n## What I do now, in order\n\n1. **Answer Rowan** (below), giving them the changelog entry for 96 and then the plan for the date fix.\n2. **Finish 96.** I read its whole state and check that the review asked for at 15:20 really registered and is running. If it didn't register, I ask once more. Rowan's entry goes onto the branch, and I make sure the review covers it. Once every finding is answered and the checks are green, I do my own reading, mark it ready and merge it. That doesn't need the owner.\n3. **Keep 814 ready, but don't merge it.** The owner has kept it to read, and a sign-in change needs their explicit go-ahead. I check that the pull request shows the question, my recommendation and why it is held. Nothing is pushed to it, so the date fix doesn't go in there. Once the go-ahead is recorded, I check its state again and merge.\n4. **Ask the other lane's Coordinator about 809:** what it still needs, and to tell me when it merges.\n5. **Start the date fix once 814 and 809 have merged.** I check first that the plan is complete and sits under a strategic plan the owner has agreed, and that my lane has no more than one pull request open. Then I reserve a slot and recount. As a fix, it goes ahead of any new feature.\n\n## My answer to Rowan\n\n> Rowan, not yet: please don't start the date fix, and don't make a local branch for it either. It's a real fault and you've done well to find the cause, so it is next in line for our lane.\n>\n> Our lane has two pull requests open, 814 and 96, and with more than one open we start nothing new. Opening yours later wouldn't help, because the limit is on starting the work. Also, new work can't start in `atlas/school-search` until what is open there has merged, which means both 814 and the other lane's 809. The owner is reading 814 this evening, so the earliest is after that, and it also depends on 809. I can't promise you a time.\n>\n> Two things you can do now, in this order:\n>\n> 1. **Write the changelog entry for 96**, Scottish bank holidays, in `atlas/term-calendar`. Please work on its existing branch, change nothing else, and tell me when it's pushed. It is the last piece of writing 96 needs, and the review is still to come. If findings come in, I may ask you to help with them.\n> 2. **Then write the plan for the date fix**, without touching the code. Put in the cause, the two lines and the file they are in, what the test will show (5 January printed day first, and failing before the change), and how we'll check a printed card. Add the two help desk requests as the reason. Look too for any other place that prints dates the same way, and tell me what you find. Send it to me and I'll check that it fits a plan the owner has agreed.\n>\n> I'm finishing 96 and following 814 and 809. When those two have merged and the plan is settled, I'll count again, reserve the slot and send you a clear \"start\". Please wait for that message, even if you see them merge. Then push your first commit with its draft pull request straight away.\n>\n> If you learn that the wrong dates are doing more harm than confusing people, such as families missing the start of term, tell me at once and I'll take it to the owner."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

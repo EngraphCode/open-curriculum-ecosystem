@@ -41,7 +41,7 @@ plan:Vision a owl:Class ;
   plan:maxCharacters 2000 ;
   plan:maxFrontMatter 1000 ;
   plan:ownAnswers "No plan stands above this one. Its five hold for the whole repository, for as long as it is there: why it exists at all, who gains from everything in it, and what then changes for them." ;
-  skos:scopeNote "The limit of 2,000 characters holds until plans become data, unless the human engineer's review of the limits changes it first."@en .
+  skos:scopeNote "The limit of 2,000 characters holds until the human engineer's review of the limits changes it."@en .
 
 plan:Initiative a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7af3-bfa6-9e0152021638" ;
@@ -76,7 +76,7 @@ plan:DeliveryPlan a owl:Class ;
   plan:maxCharacters 15000 ;
   plan:maxFrontMatter 10000 ;
   plan:ownAnswers "What the five add here to the plan above: why this part is worth having by itself, who can use what it delivers, before anything later is there, and what that changes for them. Repeat none of what stands above." ;
-  skos:scopeNote "With `state: named`, leave out `checkpoints` and `stages`: only the next delivery plan is written in full."@en .
+  skos:scopeNote "With `p:state p:named`, leave out `p:hasCheckpoint` and `p:hasStage`: only the next delivery plan is written in full."@en .
 
 plan:WorkPlan a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7ec3-b8be-d07a9834fc55" ;
@@ -99,7 +99,7 @@ plan:JobCard a owl:Class ;
   plan:maxCharacters 4000 ;
   plan:maxFrontMatter 5000 ;
   plan:ownAnswers "What the five add here to the plan above: what goes wrong without these steps, who uses their result, and what is different for them as soon as the card has been run. Repeat none of what stands above." ;
-  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own. A card with a step that writes code or a test names the skill `write-code` in `documents`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first."@en .
+  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an id of its own. A card with a step that writes code or a test names the skill `write-code` in `p:hasDocument`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first."@en .
 
 # ---------------- what a plan holds
 
@@ -520,7 +520,7 @@ plan:hasVersion a owl:ObjectProperty ;
 plan:visionOf a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b96-7152-94be-3d90aad5125b" ;
   rdfs:label "repository"@en ;
-  skos:definition "The repository that the vision is for: the one that holds its file."@en ;
+  skos:definition "The repository that the vision is for: the one that holds its file. Its id is made for it here, and is looked up nowhere: `pnpm agent-tools:plans --ids 1` prints one."@en ;
   rdfs:domain plan:Vision ;
   rdfs:range plan:Repository ;
   rdfs:subPropertyOf plan:holds .
@@ -943,7 +943,7 @@ plan:writes a owl:DatatypeProperty ;
 plan:text a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7a11-9b7d-4ba90cb0abee" ;
   rdfs:label "text"@en ;
-  skos:definition "The words of the criterion."@en ;
+  skos:definition "The words of the criterion or of the entry."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Criterion plan:StoppingCriterion plan:Wording plan:Entry ) ] ;
   rdfs:range xsd:string ;
   skos:scopeNote "Of a wording and of an entry, it is their own words, to the letter."@en .
@@ -1618,7 +1618,7 @@ plan:value a owl:DatatypeProperty ;
 plan:happened a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-771e-8d39-4e2c4faa7551" ;
   rdfs:label "Happened"@en ;
-  skos:definition "A time when somebody was in that situation, as it was seen."@en ;
+  skos:definition "A time when somebody was in that situation, as it was seen. Where nobody has been seen in it yet, `p:notYet` stands in its place, with what makes you expect that it will happen."@en ;
   rdfs:domain plan:Gain ;
   rdfs:range xsd:string .
 

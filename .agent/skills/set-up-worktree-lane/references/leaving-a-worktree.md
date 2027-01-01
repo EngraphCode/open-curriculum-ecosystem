@@ -28,8 +28,8 @@ worktree or not. Worktrees must be deleted once they are no longer being used. A
   refs/heads/<branch>` must still show the branch, and `gh pr list --head <branch> --state open` its pull request; else it goes by the
   proofs below.
 
-A pushed branch is no safe place for work. Work is safe once it is pushed and in a pull request, and complete once it is merged. So
-work in a worktree or a branch is made safe in that way or, where it is of no use, deleted by the proofs on this page. Only the
+A pushed branch is no safe place for work, and neither is an open pull request: `.agent/rules/planning-and-delivery.md` says when work
+is safe. So work in a worktree or a branch is carried to its merge or, where it is of no use, deleted by the proofs on this page. Only the
 human engineer excuses a session from completing, by name, for that session, with his reason. A checkout that was only read holds no
 work and needs no pull request.
 

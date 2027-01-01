@@ -11,7 +11,7 @@ Plans fit their limits because they hold the right work, and more is finished th
 
 ## Before You Start
 
-- **Has the command named a number of plans, or an appetite that is passed, under "To review"?** Passing it is allowed, and needs nobody's yes. [Look at the whole](#a-number-of-plans-is-passed) before more work starts. Only the owner raises an appetite. What this page says of a limit is about size and the ten minutes.
+- **Has the command named a number of plans, or an appetite that is passed, under "To review"?** Passing it is no error, and needs nobody's yes, but the rules in `.agent/rules/planning-and-delivery.md` may still stop a start. [Look at the whole](#a-number-of-plans-is-passed) before more work starts. Only the owner raises an appetite. What this page says of a limit is about size and the ten minutes.
 - **Is anybody being harmed now?** End that first, as [the skill says](../SKILL.md#before-you-start).
 - **Do you run this plan?** If not, tell its Coordinator which limit was met, and leave it.
 - **In a plan over its limit, no further job starts** until step 1 is written down and your draft fits, or the owner has the question. Never start a job to make it stay. What has started goes on.
@@ -66,7 +66,7 @@ Only jobs that have not started:
 
 **This is the moment to look at the whole, and no wall.** Do step 1, also where another runs the plans:
 
-- What does each plan let somebody do, which could be finished soonest, and what is worth ending? To finish before you start is advice, and no order.
+- What does each plan let somebody do, which could be finished soonest, and what is worth ending? When a new delivery plan may start is in `.agent/rules/planning-and-delivery.md`.
 - **Then go on, reshape or stop, by the skill `worth-doing`. Tell whoever asked, and the pull request, what the look at all of them showed.** Do not ask the owner for room.
 - **What you cut back:** a plan cut back to `named`, without its work plans, needs nobody's word unless the owner agreed to its full text. Name the commit that holds what went. Tell the owner which sketches went, and why; ask first about one that they agreed to.
 - **Upkeep** goes by [the page on it](upkeep.md#what-it-takes).

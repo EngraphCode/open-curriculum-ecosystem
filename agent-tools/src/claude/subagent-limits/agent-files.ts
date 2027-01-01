@@ -12,7 +12,7 @@
 import { z } from 'zod';
 
 import { parseJsonLine } from '../../core/parse-json-line.js';
-import type { CheckPorts } from '../alignment-check/ports.js';
+import type { FilePorts } from '../node-files.js';
 
 /** What the host noted of an agent when it was started. Each part may be missing. */
 const metaSchema = z.object({
@@ -37,7 +37,7 @@ export function agentFolderOf(transcript: string): string {
 }
 
 /** The id of each agent that has a transcript in the folder. */
-export function agentIdsIn(folder: string, ports: Pick<CheckPorts, 'list'>): readonly string[] {
+export function agentIdsIn(folder: string, ports: Pick<FilePorts, 'list'>): readonly string[] {
   return ports.list(folder).flatMap((name) => AGENT_FILE.exec(name)?.[1] ?? []);
 }
 
@@ -47,7 +47,7 @@ export function transcriptOf(folder: string, id: string): string {
 }
 
 /** Read what the host noted of an agent: nothing where there is no such file, or it cannot be read. */
-export function metaOf(folder: string, id: string, ports: Pick<CheckPorts, 'readText'>): AgentMeta {
+export function metaOf(folder: string, id: string, ports: Pick<FilePorts, 'readText'>): AgentMeta {
   const text = ports.readText(`${folder}/agent-${id}.meta.json`);
   return metaSchema.safeParse(parseJsonLine(text ?? '')).data ?? {};
 }

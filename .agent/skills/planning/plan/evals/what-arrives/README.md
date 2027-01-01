@@ -12,6 +12,10 @@ The skill's own suite has a case 21 too, so a case of this one is always named w
 **Run these cases when you change what the skill or its page says about repairs, about how work ends, about
 a full plan, about a fault that is noted, about a small find, or about what counts as an advance.**
 
+**Cases 21, 29 and 30 are in the older form and cannot run as they stand, and their keys are of before the rules.** All three let something be
+put right with no plan. When they are brought over to the present form, their keys are to follow `.agent/rules/planning-and-delivery.md`:
+all work, small work and upkeep too, waits for a plan under an agreed strategic plan, and only active harm comes first.
+
 ## What the suite is worth
 
 `standing` is `real`: the cases are written to

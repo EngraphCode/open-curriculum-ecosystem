@@ -1167,8 +1167,8 @@ Director's landing record of 2026-09-06, event f05a54da).
   source path crashed `tsdoc/syntax`. Resolve the file's config with `calculateConfigForFile`
   and run the one rule with `Linter.verify` in memory (2026-12-11).
 - **A session isolated in a worktree cannot run git in the primary checkout**, read-only status
-  included. `git worktree add ../<name>` from inside the worktree, then `EnterWorktree`, works
-  (2026-12-11).
+  included. `git worktree add <primary checkout>/.claude/worktrees/<name>` from inside the worktree,
+  then `EnterWorktree`, works (2026-12-11).
 - **`merge-bot push` writes only under HEAD's own branch name**, so a records commit made in one
   worktree cannot be sent to a branch checked out in another; fast-forward that worktree and
   send from it (2026-12-11).

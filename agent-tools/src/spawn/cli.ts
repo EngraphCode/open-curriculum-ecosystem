@@ -16,7 +16,7 @@ import { formatLaunchCommand } from './launch-command.js';
 /**
  * CLI for `agent-tools spawn` (spawn-flow). Parses the lane slug, branch type, base
  * ref, and per-seat specifics, resolves the coordination home, creates a fresh
- * built sibling worktree, and emits its seat brief and launch command.
+ * built worktree, and emits its seat brief and launch command.
  * Argument parsing lives in `./cli-args`; brief rendering in `./brief`.
  */
 export interface SpawnCliInput {

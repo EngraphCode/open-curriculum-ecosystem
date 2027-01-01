@@ -6,6 +6,7 @@ import type { GitRunner } from '../../coordination/git.js';
 import type { CommandResult } from '../command-result.js';
 import { runPlansCommand } from '../command.js';
 import type { PlanFileSystem } from '../file-system.js';
+import type { Mint } from '../uuid-v7.js';
 import { gitOver } from './git.js';
 import { NOW } from './samples.js';
 import { deliveryPlanTurtle, workPlanTurtle } from './turtle-samples.js';
@@ -13,7 +14,8 @@ import { treeOf, withSlashes } from './tree.js';
 
 export type Tree = Readonly<Record<string, string>>;
 
-const MINT = { now: Date.parse(NOW), digits: (count: number): string => '0'.repeat(count) };
+/** The time of a run, and no chance at all: each id is the same. */
+const MINT: Mint = { now: Date.parse(NOW), digits: (count: number): string => '0'.repeat(count) };
 /** What each checkout says of itself: the one that holds the ontology, and the one that holds the roots. */
 export const lists = {
   '/repo/.agent/plans/repositories.json': JSON.stringify({
@@ -45,25 +47,52 @@ interface Run extends CommandResult {
   readonly written: Tree;
 }
 
+/** A mint whose ids all differ, from a first number on. */
+export function mintFrom(first: number): Mint {
+  let next = first;
+  return {
+    now: MINT.now,
+    digits: (count) => {
+      next += 1;
+      return next.toString(16).padStart(count, '0');
+    },
+  };
+}
+
 /** Run it with these arguments. A file of `closed` cannot be written. */
 export async function runWith(
   fileSystem: PlanFileSystem,
   runGit: GitRunner,
   argv: readonly string[],
   closed: readonly string[] = [],
+  mint: Mint = MINT,
 ): Promise<Run> {
   const written: Record<string, string> = {};
+  const refuseClosed = (file: string): void => {
+    if (closed.includes(withSlashes(file))) {
+      throw Object.assign(new Error('permission denied'), { code: 'EACCES' });
+    }
+  };
   const result = await runPlansCommand({
     argv,
     cwd: '/repo',
-    mint: MINT,
+    mint,
     runGit,
     fileSystem: {
       ...fileSystem,
       writeFile: async (file, text) => {
-        if (closed.includes(withSlashes(file))) {
-          throw Object.assign(new Error('permission denied'), { code: 'EACCES' });
+        refuseClosed(file);
+        written[withSlashes(file)] = text;
+      },
+      createFile: async (file, text) => {
+        const isThere = await fileSystem.readFile(file).then(
+          () => true,
+          () => false,
+        );
+        if (isThere) {
+          throw Object.assign(new Error('file already exists'), { code: 'EEXIST' });
         }
+        refuseClosed(file);
         written[withSlashes(file)] = text;
       },
     },

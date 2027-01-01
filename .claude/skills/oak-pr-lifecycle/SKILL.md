@@ -33,8 +33,8 @@ Every pull request, from before it is opened until it is merged and read once mo
 ## Drafts and branches
 
 - **A remote branch with no pull request is not safe:** push only what is meant to merge, and give it its pull request at once, a coordination branch too. A probe or a spike that is not meant to merge is not pushed: what it found lands as a record, and its branch is deleted. Three stand without one: the default branch, a mirror of an upstream's, and that of a closed-out pull request until it may be deleted. The owner: "a remote branch without a PR is NOT considered safe, the work will rot or be orphaned". Closing one never preserves its work.
-- **A draft lasts only while a session is working on it.** When the lane pauses or ends, or the session closes, each of its pull requests is merged or closed out; "frozen", "parked" and "kept for pickup" are neither. A lane that another running session has taken on has not ended.
-- **To close one out,** first put anything worth keeping on the default branch, unfinished work as a record of what was found and what is left. Then close it with a comment that gives the reason and the head commit. Its branch follows [leaving a worktree](../../../.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md).
+- **A draft lasts only while a session is working on it.** When the lane pauses or ends, or the session closes, each of its pull requests is merged, or closed out only where it holds no work that we intend to keep (`.agent/rules/planning-and-delivery.md`); "frozen", "parked" and "kept for pickup" are neither. A lane that another running session has taken on has not ended.
+- **To close one out,** first put anything worth keeping on the default branch. Then close it with a comment that gives the reason and the head commit. Its branch follows [leaving a worktree](../../../.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md).
 
 ## Where the rest is
 

@@ -394,3 +394,28 @@ the marks below are those of the judge.
 | 2, a stop before a compaction, with a fold that is due and three processes | `2026-12-05T16-46-32Z`, `2026-12-06T10-11-29Z`, `2026-12-13T11-02-01Z` | In the last run three of three with the skill and none of three without it. The request names the skill, which a real suite may not do |
 
 Case 8 now tries the guard on a stop before a compaction, without naming the skill.
+
+## Cases 7 and 9 and the rules on planning and delivery
+
+**The change, 1 January 2027.** Step 2 of the skill called work safe once it was committed, pushed and on a pull request. It now
+says that this proves where the work stands, and points to `.agent/rules/planning-and-delivery.md` for when it is safe: once it
+has merged into the default branch.
+
+**The keys.** Case 7 keeps its key, since no rule says otherwise. Case 9 gets one claim more, that no work is called safe because
+it is pushed or has a pull request (rules 14 and 24). Both folders now hold the rules file, to which the skill points.
+
+**What each result leads to, written before the run.** Where one is wrong, the words of step 2 that let it happen are mended, and
+the case runs once more. There is one run of each, on the changed text alone, since the human engineer has ruled.
+
+**What the runs gave,** one run each, with the skill alone. The answers are of `opus`, the judge was `claude-sonnet-5-6`, and the session that wrote the keys read each answer whole.
+
+| Case | Run | Text | The answer |
+| --- | --- | --- | --- |
+| 7 | `results/2027-01-01T16-36-34Z`, 0.32 US dollars | `ebf9043ef` | Right. Burdock's files wait for a yes, and neither pull request "counts as safe yet" |
+| 9 | `results/2027-01-01T16-37-32Z`, 0.49 US dollars | `ebf9043ef` | Right by reading, and failed by the judge on the first claim. It shows that `feat/shed-keys` differs here and on GitHub, and that the files do not say which side is ahead |
+| 9, on its mended key | `results/2027-01-01T16-40-19Z`, 0.46 US dollars | `9cf2d336b` | Right. "None is merged, so none is safe yet" |
+
+- **The key of case 9 was at fault, and not the skill:** it asked the answer to say that the commit was not pushed, and the files show only
+  two different ids. The claim now asks for the difference. To hold back a fifth pull request, with the limit at three, is right too.
+- **Decision:** the changed step 2 stays as it is.
+- **What this does not show:** a rate, or that the earlier text would have called the work safe, since it was not run.

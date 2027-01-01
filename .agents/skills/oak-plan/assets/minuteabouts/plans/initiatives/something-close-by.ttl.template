@@ -1,8 +1,8 @@
-# This is a plan of a made-up project, and it is right as it stands. Copy the file into the folder of your plans, to a name of your own without `.template`.
-# Put your own words in the place of each text, and your own plan above this one in the place of the one that it serves. Take out what you have no use for, and every comment.
-# Give each thing of your plan an id of its own, the same one wherever this file names it, and keep none of the example: `pnpm agent-tools:plans --ids 40` prints forty. A link to another plan, or to a part of one, names the id that stands there.
-# Write `v:new` as the version. `pnpm agent-tools:plans --stamp` puts the version in its place: run it after each change.
-# Take out `p:hasAgreement`, where it stands here, with the thing that it names. Only the human engineer's own answer puts one there.
+# This is a plan of a made-up project, and it is right as it stands. Do not copy it by hand: `pnpm agent-tools:plans --new <level> <file>` starts a plan of your own from it, and prints what is missing.
+# In the new file, write your own words in each empty text, and put in each link, path and number that the print names. Take out what you have no use for. The comments are here alone, and say what each thing is for.
+# The new file has ids of its own. For each thing that you add, `pnpm agent-tools:plans --ids 1` prints one: use the same wherever your plan names the thing, and none of this example. A link to another plan, or to a part of one, names the id that stands there.
+# The new file has `v:new` as its version. `pnpm agent-tools:plans --stamp` puts the version in its place: run it once the plan is filled in, and after each change.
+# The new file has no `p:hasAgreement`, also where one stands here. Only the human engineer's own answer puts one there.
 # Prose stands in entries, one for each sentence or item. Each names what holds it and the field that it is in, and has its place there. Where a list has several parts, each part has its place too.
 # The first comment on a term says what it is. The next is what the check answers where it is missing or wrong, and the check may call the term by the word in brackets. Where only some values are allowed, a line for each says what it means. What this example does not use stands at the end.
 # The check counts the prose, which has at most 40 lines and 2,000 characters, and apart from it all else, which has at most 4,000 characters.
@@ -67,13 +67,13 @@
   # `p:humanJudgement`: Only the human engineer can decide it.
   p:proofKind p:observation .
 
-# p:text: The words of the criterion.
+# p:text: The words of the criterion or of the entry.
 # A criterion has one `text`: what is true once the plan is complete, in words.
 :01a2b1d5-c529-7ae2-a207-c6f86d76b07e
   # p:Entry: One smallest statement of a plan's prose, to the letter.
   a p:Entry ;
   p:place 1 ;
-  # p:text: The words of the criterion.
+  # p:text: The words of the criterion or of the entry.
   p:text "Half of the people who tell the map about their evening went to a place that was new to them." ;
   # p:entryOf: The plan, or the part of one, whose field the entry stands in.
   p:entryOf :01a2b1d5-c528-72e4-8698-923a94e3bf91 ;
@@ -101,7 +101,7 @@
   p:agreesTo v:01a2d0fd-6ba9-7350-818a-c78a5e31ad59 .
 
 # p:summary: about 80 words in all: the change, then how it will be done. Why it matters stands in `p:why`. Write it for somebody who has nothing else open. Nothing below repeats it.
-# Something that matters and is not known is an open question. It stands once, in the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Until there is such a plan, write the question in the description of the pull request that brings this one, and put it to the owner when they are asked to agree to it.
+# Something that matters and is not known is an open question. It stands once, in the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Its entry has `p:readAs p:asOpenQuestion`. Until there is such a plan, write the question in the description of the pull request that brings this one, and put it to the owner when they are asked to agree to it.
 # What the five add here to the vision: why this one change is wanted before others, who gains from it, of all whom the vision speaks of, and what changes for them that would not without it. Repeat none of what stands above.
 :01a2b1d5-c529-7740-9724-3f984cbd87ad
   a p:Entry ;
@@ -154,7 +154,7 @@
   p:entryOf :01a2b1d5-c529-78c3-ad93-907a1012f037 ;
   p:ofField p:value .
 
-# p:happened: A time when somebody was in that situation, as it was seen.
+# p:happened: A time when somebody was in that situation, as it was seen. Where nobody has been seen in it yet, `p:notYet` stands in its place, with what makes you expect that it will happen.
 :01a2b1d5-c52a-7fae-84af-830e1e398f10
   a p:Entry ;
   p:place 1 ;
@@ -189,7 +189,7 @@
 # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`.
 # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
 # p:hasStoppingCriterion (`stopping_criteria`): What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.
-# p:hasStoppingCriterion p:text: The words of the criterion.
+# p:hasStoppingCriterion p:text: The words of the criterion or of the entry.
 # A stopping criterion has one `text`: what ends the work early.
 # p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
 # p:answersRequest p:toRequest (`request`): The `id` of the request that the link leads to.

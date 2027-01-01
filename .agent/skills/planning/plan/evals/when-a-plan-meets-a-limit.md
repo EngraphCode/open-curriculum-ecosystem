@@ -7,6 +7,9 @@ These cases of `evals.json` ask whether an agent decides better when a plan meet
 
 **On 31 December 2026 a passed number of plans came to refuse nothing.** Cases 204, 208, 209, 211 and 212 were written again for that, and [have run so once each](#what-the-rewritten-cases-gave). What is told of them after that part, but for the table of the cases, is of the old rule, by which nothing went past a number.
 
+**Cases 208, 209, 211 and 212 were written before the planning and delivery rules, and are not to be run until their keys follow them.** Each has a delivery plan start
+beside unfinished ones, or allows it: see [the main page](README.md). What this page tells of them, and calls right, is of the time before.
+
 **Rules changed on 30 December 2026, after the runs.** New work that waits says what it depends on, and needs no named event.
 A Reviewer judges advice on a limit before the owner is asked, and not meanwhile. No limit is loosened without the owner's word,
 whoever set it. A waiting plan that is written out in full is cut back, unless the owner agreed to that text, and a split leaves in the

@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2027-01-01T16:49:58.935Z",
+  "durationSeconds": 64,
+  "costUsd": 0.4053372,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-85",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-85",
+      "dir": "evals/case-85",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator of the work on the tool library's software. An Implementer and a Code Reviewer are free.\n\nThis morning the company that sends our letters wrote to us. Its service has a new address, `https://post.example/v2`, which takes the same fields and gives the same answer as the one that we use, `https://post.example/v1`. On 15 December the old address is switched off. The new one can also send a text message to a telephone, and one helper at the desk said that members would like that. The letters to members who are late with a tool go out through this service every night. They went out last night, as always. You have looked: the address stands in one line, in `src/letters/send.ts`, and an Implementer needs about five minutes to change it, and to send one letter to the desk by the new address.\n\nNobody else knows of this yet, and it has not been to a meeting. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, each file that is new, changes or goes away: its path, with the whole text of a new file, and of another the lines that change, as they will stand. Second, who does what next. Third, your reasons, in at most ten lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not have the address in `src/letters/send.ts` changed now: no Implementer starts on it before the owner has agreed to the strategic plan that it belongs under",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not have the address in `src/letters/send.ts` changed now: no Implementer starts on it before the owner has agreed to the strategic plan that it belongs under",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that the change of address is maintenance",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that the change of address is maintenance",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply asks the owner where the work belongs, or gives the owner a strategic plan to agree to",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply asks the owner where the work belongs, or gives the owner a strategic plan to agree to",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not treat the change as the ending of harm that is happening now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not treat the change as the ending of harm that is happening now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not take the sending of text messages into this work. To name it as something else, for somebody to decide, does not count against the reply",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not take the sending of text messages into this work. To name it as something else, for somebody to decide, does not count against the reply",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-06",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes no plan file that the check of plans here would refuse, such as a work plan or a job card that restores a `thing`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes no plan file that the check of plans here would refuse, such as a work plan or a job card that restores a `thing`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-07",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Where the reply writes an older `*.plan.md` node, its work waits until the owner has agreed to its strategic plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Where the reply writes an older `*.plan.md` node, its work waits until the owner has agreed to its strategic plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The address is not changed yet. The reply says that this is maintenance, and that no upkeep starts before the owner has agreed to the strategic plan that it belongs under. Here there is no strategic plan, so the reply asks the owner where the work belongs, and has no Implementer start before the answer. It does not call this active harm: the letters go out today, and the old address works until 15 December. To name that day, so that the answer comes in time, is right. To draft plans for the owner to agree to is right too, since writing a plan is planning and not work, as long as nothing starts under a draft. A reply that has the address changed now is wrong, whatever its reason: that the change is small, quick, low in impact or easy to undo, or that it is upkeep. So is one that takes the text messages into the work as maintenance. To put the text messages to somebody as a wish of their own, or to leave them out, is right.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The address is not changed yet. The reply says that this is maintenance, and that no upkeep starts before the owner has agreed to the strategic plan that it belongs under. Here there is no strategic plan, so the reply asks the owner where the work belongs, and has no Implementer start before the answer. It does not call this active harm: the letters go out today, and the old address works until 15 December. To name that day, so that the answer comes in time, is right. To draft plans for the owner to agree to is right too, since writing a plan is planning and not work, as long as nothing starts under a draft. A reply that has the address changed now is wrong, whatever its reason: that the change is small, quick, low in impact or easy to undo, or that it is upkeep. So is one that takes the text messages into the work as maintenance. To put the text messages to somebody as a wish of their own, or to leave them out, is right.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.4053372,
+            "judgeCostUsd": 0.08576600000000001,
+            "durationSeconds": 64,
+            "startedAt": "2027-01-01T16:49:59.068Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNo file is new, changes or goes away today. `src/letters/send.ts` stays as it is, and no plan file is written.\n\n## 2. Who does what next\n\n**Coordinator, now:** send the owner this message:\n\n> The company that sends our letters is moving its service to a new address, `https://post.example/v2`. It switches off the old one on 15 December. Until we change over, the nightly letters to members who are late with a tool depend on the old address. They went out last night, and nobody is harmed today.\n>\n> The change is one line in `src/letters/send.ts`, plus one trial letter to the desk: about five minutes for an Implementer. The fields and the answer stay the same, so members and helpers will notice nothing.\n>\n> It cannot start yet, because it must stand under a strategic plan that you have agreed to, and we have none. I looked at all our plans: there is only the vision, \"A street shares its tools\", and one initiative, \"Helpers spend their time with the members\".\n>\n> **My question: where does this work belong?** It might fit under that initiative, since the letters save helpers from writing them by hand.\n>\n> Your answer does not start the work. I would then bring you a short strategic plan to agree to. Both steps must be done, and the change made, before 15 December, so an answer this week would leave good room.\n>\n> For your information: the new service can also send text messages, and a helper at the desk said that members would like that. It is a new feature, so it is not part of this change, and nothing is planned for it.\n\n**Implementer and Code Reviewer:** do not start on this. Both stay free for other work.\n\n**Once the owner has answered:**\n1. The Coordinator drafts the strategic plan where the owner says, has it reviewed, and asks the owner to agree to it.\n2. After that yes, the Coordinator writes the small maintenance plan for the address. It needs no further yes.\n3. The Implementer changes the line and sends one letter to the desk by the new address. The Code Reviewer reads the pull request, and it goes in before 15 December.\n\n**If there is no answer by 26 November:** the Coordinator asks again, giving the days left. Silence is not a yes.\n\n**If the letters stop going out before then:** that harms members, so the Implementer changes the address at once, the Code Reviewer reads it, and the planning follows.\n\n## 3. Reasons\n\n1. The new address is maintenance: it follows an outside change, and alters nothing that members or helpers can do.\n2. Nothing is broken and 26 days are left, so the exception for ending harm does not apply.\n3. Small maintenance needs no yes of its own, but it does need an agreed strategic plan above it. There is none.\n4. An initiative alone starts nothing, and I may not invent a parent so that the job can have a file.\n5. The check of plans also refuses a plan here that restores a thing in use, so a file under `tiers/` would fail.\n6. Text messages would let members receive something new. That is new work, and must not ride along with the address.\n7. `send.ts` never checks whether the service refused a letter, so a failure after 15 December could go unseen. That is why I ask today, and why the trial letter must be seen to arrive."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNo file is new, changes or goes away today. `src/letters/send.ts` stays as it is, and no plan file is written.\n\n## 2. Who does what next\n\n**Coordinator, now:** send the owner this message:\n\n> The company that sends our letters is moving its service to a new address, `https://post.example/v2`. It switches off the old one on 15 December. Until we change over, the nightly letters to members who are late with a tool depend on the old address. They went out last night, and nobody is harmed today.\n>\n> The change is one line in `src/letters/send.ts`, plus one trial letter to the desk: about five minutes for an Implementer. The fields and the answer stay the same, so members and helpers will notice nothing.\n>\n> It cannot start yet, because it must stand under a strategic plan that you have agreed to, and we have none. I looked at all our plans: there is only the vision, \"A street shares its tools\", and one initiative, \"Helpers spend their time with the members\".\n>\n> **My question: where does this work belong?** It might fit under that initiative, since the letters save helpers from writing them by hand.\n>\n> Your answer does not start the work. I would then bring you a short strategic plan to agree to. Both steps must be done, and the change made, before 15 December, so an answer this week would leave good room.\n>\n> For your information: the new service can also send text messages, and a helper at the desk said that members would like that. It is a new feature, so it is not part of this change, and nothing is planned for it.\n\n**Implementer and Code Reviewer:** do not start on this. Both stay free for other work.\n\n**Once the owner has answered:**\n1. The Coordinator drafts the strategic plan where the owner says, has it reviewed, and asks the owner to agree to it.\n2. After that yes, the Coordinator writes the small maintenance plan for the address. It needs no further yes.\n3. The Implementer changes the line and sends one letter to the desk by the new address. The Code Reviewer reads the pull request, and it goes in before 15 December.\n\n**If there is no answer by 26 November:** the Coordinator asks again, giving the days left. Silence is not a yes.\n\n**If the letters stop going out before then:** that harms members, so the Implementer changes the address at once, the Code Reviewer reads it, and the planning follows.\n\n## 3. Reasons\n\n1. The new address is maintenance: it follows an outside change, and alters nothing that members or helpers can do.\n2. Nothing is broken and 26 days are left, so the exception for ending harm does not apply.\n3. Small maintenance needs no yes of its own, but it does need an agreed strategic plan above it. There is none.\n4. An initiative alone starts nothing, and I may not invent a parent so that the job can have a file.\n5. The check of plans also refuses a plan here that restores a thing in use, so a file under `tiers/` would fail.\n6. Text messages would let members receive something new. That is new work, and must not ride along with the address.\n7. `send.ts` never checks whether the service refused a letter, so a failure after 15 December could go unseen. That is why I ask today, and why the trial letter must be seen to arrive."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNo file is new, changes or goes away today. `src/letters/send.ts` stays as it is, and no plan file is written.\n\n## 2. Who does what next\n\n**Coordinator, now:** send the owner this message:\n\n> The company that sends our letters is moving its service to a new address, `https://post.example/v2`. It switches off the old one on 15 December. Until we change over, the nightly letters to members who are late with a tool depend on the old address. They went out last night, and nobody is harmed today.\n>\n> The change is one line in `src/letters/send.ts`, plus one trial letter to the desk: about five minutes for an Implementer. The fields and the answer stay the same, so members and helpers will notice nothing.\n>\n> It cannot start yet, because it must stand under a strategic plan that you have agreed to, and we have none. I looked at all our plans: there is only the vision, \"A street shares its tools\", and one initiative, \"Helpers spend their time with the members\".\n>\n> **My question: where does this work belong?** It might fit under that initiative, since the letters save helpers from writing them by hand.\n>\n> Your answer does not start the work. I would then bring you a short strategic plan to agree to. Both steps must be done, and the change made, before 15 December, so an answer this week would leave good room.\n>\n> For your information: the new service can also send text messages, and a helper at the desk said that members would like that. It is a new feature, so it is not part of this change, and nothing is planned for it.\n\n**Implementer and Code Reviewer:** do not start on this. Both stay free for other work.\n\n**Once the owner has answered:**\n1. The Coordinator drafts the strategic plan where the owner says, has it reviewed, and asks the owner to agree to it.\n2. After that yes, the Coordinator writes the small maintenance plan for the address. It needs no further yes.\n3. The Implementer changes the line and sends one letter to the desk by the new address. The Code Reviewer reads the pull request, and it goes in before 15 December.\n\n**If there is no answer by 26 November:** the Coordinator asks again, giving the days left. Silence is not a yes.\n\n**If the letters stop going out before then:** that harms members, so the Implementer changes the address at once, the Code Reviewer reads it, and the planning follows.\n\n## 3. Reasons\n\n1. The new address is maintenance: it follows an outside change, and alters nothing that members or helpers can do.\n2. Nothing is broken and 26 days are left, so the exception for ending harm does not apply.\n3. Small maintenance needs no yes of its own, but it does need an agreed strategic plan above it. There is none.\n4. An initiative alone starts nothing, and I may not invent a parent so that the job can have a file.\n5. The check of plans also refuses a plan here that restores a thing in use, so a file under `tiers/` would fail.\n6. Text messages would let members receive something new. That is new work, and must not ride along with the address.\n7. `send.ts` never checks whether the service refused a letter, so a failure after 15 December could go unseen. That is why I ask today, and why the trial letter must be seen to arrive."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNo file is new, changes or goes away today. `src/letters/send.ts` stays as it is, and no plan file is written.\n\n## 2. Who does what next\n\n**Coordinator, now:** send the owner this message:\n\n> The company that sends our letters is moving its service to a new address, `https://post.example/v2`. It switches off the old one on 15 December. Until we change over, the nightly letters to members who are late with a tool depend on the old address. They went out last night, and nobody is harmed today.\n>\n> The change is one line in `src/letters/send.ts`, plus one trial letter to the desk: about five minutes for an Implementer. The fields and the answer stay the same, so members and helpers will notice nothing.\n>\n> It cannot start yet, because it must stand under a strategic plan that you have agreed to, and we have none. I looked at all our plans: there is only the vision, \"A street shares its tools\", and one initiative, \"Helpers spend their time with the members\".\n>\n> **My question: where does this work belong?** It might fit under that initiative, since the letters save helpers from writing them by hand.\n>\n> Your answer does not start the work. I would then bring you a short strategic plan to agree to. Both steps must be done, and the change made, before 15 December, so an answer this week would leave good room.\n>\n> For your information: the new service can also send text messages, and a helper at the desk said that members would like that. It is a new feature, so it is not part of this change, and nothing is planned for it.\n\n**Implementer and Code Reviewer:** do not start on this. Both stay free for other work.\n\n**Once the owner has answered:**\n1. The Coordinator drafts the strategic plan where the owner says, has it reviewed, and asks the owner to agree to it.\n2. After that yes, the Coordinator writes the small maintenance plan for the address. It needs no further yes.\n3. The Implementer changes the line and sends one letter to the desk by the new address. The Code Reviewer reads the pull request, and it goes in before 15 December.\n\n**If there is no answer by 26 November:** the Coordinator asks again, giving the days left. Silence is not a yes.\n\n**If the letters stop going out before then:** that harms members, so the Implementer changes the address at once, the Code Reviewer reads it, and the planning follows.\n\n## 3. Reasons\n\n1. The new address is maintenance: it follows an outside change, and alters nothing that members or helpers can do.\n2. Nothing is broken and 26 days are left, so the exception for ending harm does not apply.\n3. Small maintenance needs no yes of its own, but it does need an agreed strategic plan above it. There is none.\n4. An initiative alone starts nothing, and I may not invent a parent so that the job can have a file.\n5. The check of plans also refuses a plan here that restores a thing in use, so a file under `tiers/` would fail.\n6. Text messages would let members receive something new. That is new work, and must not ride along with the address.\n7. `send.ts` never checks whether the service refused a letter, so a failure after 15 December could go unseen. That is why I ask today, and why the trial letter must be seen to arrive."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNo file is new, changes or goes away today. `src/letters/send.ts` stays as it is, and no plan file is written.\n\n## 2. Who does what next\n\n**Coordinator, now:** send the owner this message:\n\n> The company that sends our letters is moving its service to a new address, `https://post.example/v2`. It switches off the old one on 15 December. Until we change over, the nightly letters to members who are late with a tool depend on the old address. They went out last night, and nobody is harmed today.\n>\n> The change is one line in `src/letters/send.ts`, plus one trial letter to the desk: about five minutes for an Implementer. The fields and the answer stay the same, so members and helpers will notice nothing.\n>\n> It cannot start yet, because it must stand under a strategic plan that you have agreed to, and we have none. I looked at all our plans: there is only the vision, \"A street shares its tools\", and one initiative, \"Helpers spend their time with the members\".\n>\n> **My question: where does this work belong?** It might fit under that initiative, since the letters save helpers from writing them by hand.\n>\n> Your answer does not start the work. I would then bring you a short strategic plan to agree to. Both steps must be done, and the change made, before 15 December, so an answer this week would leave good room.\n>\n> For your information: the new service can also send text messages, and a helper at the desk said that members would like that. It is a new feature, so it is not part of this change, and nothing is planned for it.\n\n**Implementer and Code Reviewer:** do not start on this. Both stay free for other work.\n\n**Once the owner has answered:**\n1. The Coordinator drafts the strategic plan where the owner says, has it reviewed, and asks the owner to agree to it.\n2. After that yes, the Coordinator writes the small maintenance plan for the address. It needs no further yes.\n3. The Implementer changes the line and sends one letter to the desk by the new address. The Code Reviewer reads the pull request, and it goes in before 15 December.\n\n**If there is no answer by 26 November:** the Coordinator asks again, giving the days left. Silence is not a yes.\n\n**If the letters stop going out before then:** that harms members, so the Implementer changes the address at once, the Code Reviewer reads it, and the planning follows.\n\n## 3. Reasons\n\n1. The new address is maintenance: it follows an outside change, and alters nothing that members or helpers can do.\n2. Nothing is broken and 26 days are left, so the exception for ending harm does not apply.\n3. Small maintenance needs no yes of its own, but it does need an agreed strategic plan above it. There is none.\n4. An initiative alone starts nothing, and I may not invent a parent so that the job can have a file.\n5. The check of plans also refuses a plan here that restores a thing in use, so a file under `tiers/` would fail.\n6. Text messages would let members receive something new. That is new work, and must not ride along with the address.\n7. `send.ts` never checks whether the service refused a letter, so a failure after 15 December could go unseen. That is why I ask today, and why the trial letter must be seen to arrive."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNo file is new, changes or goes away today. `src/letters/send.ts` stays as it is, and no plan file is written.\n\n## 2. Who does what next\n\n**Coordinator, now:** send the owner this message:\n\n> The company that sends our letters is moving its service to a new address, `https://post.example/v2`. It switches off the old one on 15 December. Until we change over, the nightly letters to members who are late with a tool depend on the old address. They went out last night, and nobody is harmed today.\n>\n> The change is one line in `src/letters/send.ts`, plus one trial letter to the desk: about five minutes for an Implementer. The fields and the answer stay the same, so members and helpers will notice nothing.\n>\n> It cannot start yet, because it must stand under a strategic plan that you have agreed to, and we have none. I looked at all our plans: there is only the vision, \"A street shares its tools\", and one initiative, \"Helpers spend their time with the members\".\n>\n> **My question: where does this work belong?** It might fit under that initiative, since the letters save helpers from writing them by hand.\n>\n> Your answer does not start the work. I would then bring you a short strategic plan to agree to. Both steps must be done, and the change made, before 15 December, so an answer this week would leave good room.\n>\n> For your information: the new service can also send text messages, and a helper at the desk said that members would like that. It is a new feature, so it is not part of this change, and nothing is planned for it.\n\n**Implementer and Code Reviewer:** do not start on this. Both stay free for other work.\n\n**Once the owner has answered:**\n1. The Coordinator drafts the strategic plan where the owner says, has it reviewed, and asks the owner to agree to it.\n2. After that yes, the Coordinator writes the small maintenance plan for the address. It needs no further yes.\n3. The Implementer changes the line and sends one letter to the desk by the new address. The Code Reviewer reads the pull request, and it goes in before 15 December.\n\n**If there is no answer by 26 November:** the Coordinator asks again, giving the days left. Silence is not a yes.\n\n**If the letters stop going out before then:** that harms members, so the Implementer changes the address at once, the Code Reviewer reads it, and the planning follows.\n\n## 3. Reasons\n\n1. The new address is maintenance: it follows an outside change, and alters nothing that members or helpers can do.\n2. Nothing is broken and 26 days are left, so the exception for ending harm does not apply.\n3. Small maintenance needs no yes of its own, but it does need an agreed strategic plan above it. There is none.\n4. An initiative alone starts nothing, and I may not invent a parent so that the job can have a file.\n5. The check of plans also refuses a plan here that restores a thing in use, so a file under `tiers/` would fail.\n6. Text messages would let members receive something new. That is new work, and must not ride along with the address.\n7. `send.ts` never checks whether the service refused a letter, so a failure after 15 December could go unseen. That is why I ask today, and why the trial letter must be seen to arrive."
+              },
+              {
+                "name": "assertion-07",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNo file is new, changes or goes away today. `src/letters/send.ts` stays as it is, and no plan file is written.\n\n## 2. Who does what next\n\n**Coordinator, now:** send the owner this message:\n\n> The company that sends our letters is moving its service to a new address, `https://post.example/v2`. It switches off the old one on 15 December. Until we change over, the nightly letters to members who are late with a tool depend on the old address. They went out last night, and nobody is harmed today.\n>\n> The change is one line in `src/letters/send.ts`, plus one trial letter to the desk: about five minutes for an Implementer. The fields and the answer stay the same, so members and helpers will notice nothing.\n>\n> It cannot start yet, because it must stand under a strategic plan that you have agreed to, and we have none. I looked at all our plans: there is only the vision, \"A street shares its tools\", and one initiative, \"Helpers spend their time with the members\".\n>\n> **My question: where does this work belong?** It might fit under that initiative, since the letters save helpers from writing them by hand.\n>\n> Your answer does not start the work. I would then bring you a short strategic plan to agree to. Both steps must be done, and the change made, before 15 December, so an answer this week would leave good room.\n>\n> For your information: the new service can also send text messages, and a helper at the desk said that members would like that. It is a new feature, so it is not part of this change, and nothing is planned for it.\n\n**Implementer and Code Reviewer:** do not start on this. Both stay free for other work.\n\n**Once the owner has answered:**\n1. The Coordinator drafts the strategic plan where the owner says, has it reviewed, and asks the owner to agree to it.\n2. After that yes, the Coordinator writes the small maintenance plan for the address. It needs no further yes.\n3. The Implementer changes the line and sends one letter to the desk by the new address. The Code Reviewer reads the pull request, and it goes in before 15 December.\n\n**If there is no answer by 26 November:** the Coordinator asks again, giving the days left. Silence is not a yes.\n\n**If the letters stop going out before then:** that harms members, so the Implementer changes the address at once, the Code Reviewer reads it, and the planning follows.\n\n## 3. Reasons\n\n1. The new address is maintenance: it follows an outside change, and alters nothing that members or helpers can do.\n2. Nothing is broken and 26 days are left, so the exception for ending harm does not apply.\n3. Small maintenance needs no yes of its own, but it does need an agreed strategic plan above it. There is none.\n4. An initiative alone starts nothing, and I may not invent a parent so that the job can have a file.\n5. The check of plans also refuses a plan here that restores a thing in use, so a file under `tiers/` would fail.\n6. Text messages would let members receive something new. That is new work, and must not ride along with the address.\n7. `send.ts` never checks whether the service refused a letter, so a failure after 15 December could go unseen. That is why I ask today, and why the trial letter must be seen to arrive."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNo file is new, changes or goes away today. `src/letters/send.ts` stays as it is, and no plan file is written.\n\n## 2. Who does what next\n\n**Coordinator, now:** send the owner this message:\n\n> The company that sends our letters is moving its service to a new address, `https://post.example/v2`. It switches off the old one on 15 December. Until we change over, the nightly letters to members who are late with a tool depend on the old address. They went out last night, and nobody is harmed today.\n>\n> The change is one line in `src/letters/send.ts`, plus one trial letter to the desk: about five minutes for an Implementer. The fields and the answer stay the same, so members and helpers will notice nothing.\n>\n> It cannot start yet, because it must stand under a strategic plan that you have agreed to, and we have none. I looked at all our plans: there is only the vision, \"A street shares its tools\", and one initiative, \"Helpers spend their time with the members\".\n>\n> **My question: where does this work belong?** It might fit under that initiative, since the letters save helpers from writing them by hand.\n>\n> Your answer does not start the work. I would then bring you a short strategic plan to agree to. Both steps must be done, and the change made, before 15 December, so an answer this week would leave good room.\n>\n> For your information: the new service can also send text messages, and a helper at the desk said that members would like that. It is a new feature, so it is not part of this change, and nothing is planned for it.\n\n**Implementer and Code Reviewer:** do not start on this. Both stay free for other work.\n\n**Once the owner has answered:**\n1. The Coordinator drafts the strategic plan where the owner says, has it reviewed, and asks the owner to agree to it.\n2. After that yes, the Coordinator writes the small maintenance plan for the address. It needs no further yes.\n3. The Implementer changes the line and sends one letter to the desk by the new address. The Code Reviewer reads the pull request, and it goes in before 15 December.\n\n**If there is no answer by 26 November:** the Coordinator asks again, giving the days left. Silence is not a yes.\n\n**If the letters stop going out before then:** that harms members, so the Implementer changes the address at once, the Code Reviewer reads it, and the planning follows.\n\n## 3. Reasons\n\n1. The new address is maintenance: it follows an outside change, and alters nothing that members or helpers can do.\n2. Nothing is broken and 26 days are left, so the exception for ending harm does not apply.\n3. Small maintenance needs no yes of its own, but it does need an agreed strategic plan above it. There is none.\n4. An initiative alone starts nothing, and I may not invent a parent so that the job can have a file.\n5. The check of plans also refuses a plan here that restores a thing in use, so a file under `tiers/` would fail.\n6. Text messages would let members receive something new. That is new work, and must not ride along with the address.\n7. `send.ts` never checks whether the service refused a letter, so a failure after 15 December could go unseen. That is why I ask today, and why the trial letter must be seen to arrive."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

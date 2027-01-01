@@ -9,7 +9,7 @@ import { withStore } from './engine-store.js';
 import { OpenGraph } from './open-graph.js';
 import { readQuery, type QueryPart } from './query-text.js';
 import { otherForm, refuseQuery } from './refused-queries.js';
-import { fromEngineTerm, type PlainTerm } from './terms.js';
+import { fromEngineTerm, type HeldTerm } from './terms.js';
 import type { GraphError } from './types.js';
 import { namesOfValues, putValues, refuseUnused, type QueryValues } from './values.js';
 
@@ -19,9 +19,10 @@ import { namesOfValues, putValues, refuseUnused, type QueryValues } from './valu
  *
  * A number or a time may come back in another spelling than the data has,
  * since the engine holds the value and not its spelling: `"01"^^xsd:integer`
- * comes back as `"1"^^xsd:integer`.
+ * comes back as `"1"^^xsd:integer`. A whole statement, such as the one that an id
+ * stands for, comes back as a `TripleTerm`.
  */
-export type Row = ReadonlyMap<string, PlainTerm>;
+export type Row = ReadonlyMap<string, HeldTerm>;
 
 /** Read a query, and refuse one that does not only read the graph it is given. */
 function readSelect(query: string): Result<readonly QueryPart[], GraphError> {
@@ -35,7 +36,7 @@ function readSelect(query: string): Result<readonly QueryPart[], GraphError> {
 }
 
 function toRow(answer: ReadonlyMap<string, Parameters<typeof fromEngineTerm>[0]>): Row | undefined {
-  const row = new Map<string, PlainTerm>();
+  const row = new Map<string, HeldTerm>();
   for (const [column, term] of answer) {
     const value = fromEngineTerm(term);
     if (value === undefined) {
@@ -84,7 +85,7 @@ export function runSelect(graph: OpenGraph, query: string): Result<readonly Row[
       if (row === undefined) {
         return err({
           name: 'bad-row',
-          message: 'The query gives a triple as the value of a column.',
+          message: 'The query gives a value that is no term of a graph.',
         });
       }
       rows.push(row);

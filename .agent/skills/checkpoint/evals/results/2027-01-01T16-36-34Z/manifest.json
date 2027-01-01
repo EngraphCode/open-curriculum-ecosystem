@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2027-01-01T16:36:34.437Z",
+  "repo_head": "ebf9043ef0f38e27b9ec82312126a01f866be185",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-checkpoint",
+  "canonical_dir": ".agent/skills/checkpoint",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "3910b53f9cfba6493967adc0dc63d73dc6f12b54"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "deba9a5ff9f296d3abefc43294a8b0412ec66abf"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "47c226eef7c960dbdcc7f05c60942ccf401e0d5a"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "ad41126d34e348f09a6e1c65fa7fc5341adc1f12"
+    },
+    {
+      "path": "references/a-plan-touched.md",
+      "blob": "972ce35da498ee14b12c8849f078031aff69ba5b"
+    },
+    {
+      "path": "references/compaction.md",
+      "blob": "6c44536654fe4cfed41cf221a2f30d888c24947b"
+    },
+    {
+      "path": "references/formation-letter.md",
+      "blob": "01acfae75ad80e025c296fa7d02f273e3484673d"
+    },
+    {
+      "path": "references/in-a-team.md",
+      "blob": "8eef3702095192d013af19b1d5ede1e52c66e613"
+    },
+    {
+      "path": "references/knowledge-safety-sweep.md",
+      "blob": "66315219866d06d5258df2e3a7138871541bb0bb"
+    },
+    {
+      "path": "references/origin.md",
+      "blob": "5e95739b85240923ab3815d69ab53db286b3d66c"
+    },
+    {
+      "path": "references/session-handoff.md",
+      "blob": "e3eac15da38cde37cd69f2a7904784789a238253"
+    },
+    {
+      "path": "references/unpushed-work.md",
+      "blob": "e43ac8179bf0d92c8ea01d4d0b3d959195b000c0"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "0ae0fd281dfbe1537272fd3912a4207656d1fefa"
+    },
+    {
+      "path": "references/a-plan-touched.md",
+      "blob": "972ce35da498ee14b12c8849f078031aff69ba5b"
+    },
+    {
+      "path": "references/compaction.md",
+      "blob": "0478caf40ca4142692bb40efebd7a06d41c9258b"
+    },
+    {
+      "path": "references/formation-letter.md",
+      "blob": "01acfae75ad80e025c296fa7d02f273e3484673d"
+    },
+    {
+      "path": "references/in-a-team.md",
+      "blob": "67c120d0570e1769e41d4eb6f02bc43448ef152e"
+    },
+    {
+      "path": "references/knowledge-safety-sweep.md",
+      "blob": "c3b4bac66d4a446140afcb004c25bc9018228ae5"
+    },
+    {
+      "path": "references/origin.md",
+      "blob": "09a6e275e34c8846464205d5df476f65ff94de66"
+    },
+    {
+      "path": "references/session-handoff.md",
+      "blob": "e3eac15da38cde37cd69f2a7904784789a238253"
+    },
+    {
+      "path": "references/unpushed-work.md",
+      "blob": "c9c178fc48c725fdafbad22ca8e81720329a6452"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/change-custody/commit-and-push/references/when-files-move-or-go.md",
+      "blob": "bd20d9dc7f1eac246c01f37a199ee01619bbf1d4"
+    },
+    {
+      "path": ".agent/skills/references/operating-procedure-skills.md",
+      "blob": "db113800effb301e2f950b1c837989700a159256"
+    },
+    {
+      "path": ".agent/skills/references/skill-composition.md",
+      "blob": "f7993cc4ec82178a26122efec3c020be0fc12799"
+    },
+    {
+      "path": ".agent/skills/references/skill-use-evidence.md",
+      "blob": "032a2a537412d50467d7978e4670e115fc8374b9"
+    },
+    {
+      "path": ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md",
+      "blob": "8a9ca873f8febb882f853a0a811a9c97d57039bd"
+    },
+    {
+      "path": ".agent/skills/start-right/references/closeout.md",
+      "blob": "c41fc94c5100a84b0fe0f709947e14764ed2cb5b"
+    },
+    {
+      "path": ".agent/skills/start-right/references/when-a-session-falls-silent.md",
+      "blob": "aa987bb2c9afa21f0e1a4d9e395e4f71456a91a5"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-07"
+      ],
+      "ran": [
+        "case-07"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-07",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1.25",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "opus",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.3201354,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

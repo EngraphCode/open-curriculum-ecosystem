@@ -13,9 +13,9 @@ const NIL = `${RDF}nil`;
 const NOWHERE = DataFactory.namedNode(NIL);
 
 /**
- * The members of a list, or `undefined` for one that is empty, is broken, has an
- * address or comes back to itself: the engine finds no fault for the first three,
- * and never ends on the last.
+ * The members of a list, or `undefined` for one that is empty, is broken or comes
+ * back to itself: the engine finds no fault for the first two, and never ends on the
+ * last. A cell of a list may have an address, which changes nothing in what the list is.
  */
 export function readList(shapes: Store, head: Term): readonly Term[] | undefined {
   const members: Term[] = [];
@@ -25,10 +25,10 @@ export function readList(shapes: Store, head: Term): readonly Term[] | undefined
     const firsts = shapes.getObjects(node, `${RDF}first`, null);
     const rests = shapes.getObjects(node, `${RDF}rest`, null);
     const [[first], [rest]] = [firsts, rests];
-    if (node.termType !== 'BlankNode' || seen.has(node.id)) {
+    if (seen.has(node.id) || first === undefined || rest === undefined) {
       return undefined;
     }
-    if (first === undefined || rest === undefined || firsts.length + rests.length !== 2) {
+    if (firsts.length + rests.length !== 2) {
       return undefined;
     }
     seen.add(node.id);
@@ -38,7 +38,8 @@ export function readList(shapes: Store, head: Term): readonly Term[] | undefined
   return members.length === 0 ? undefined : members;
 }
 
-function isList(shapes: Store, term: Term): boolean {
+/** Whether a term is a cell of a list, well formed or not. */
+export function isList(shapes: Store, term: Term): boolean {
   return ['first', 'rest'].some((part) => shapes.countQuads(term, RDF + part, null, null) > 0);
 }
 
@@ -71,4 +72,21 @@ export function readPath(shapes: Store, term: Term, read: Store): boolean {
   }
   const steps = readList(shapes, term) ?? [NOWHERE];
   return steps.every((step) => readStep(shapes, step, ['inversePath', 'zeroOrMorePath'], read));
+}
+
+/** One step of a path: the property that it takes, and how, where that is not straight on. */
+interface Step {
+  readonly property: string;
+  /** The address of `sh:inversePath` or `sh:zeroOrMorePath`. */
+  readonly way?: string;
+}
+
+/** The steps of a path that {@link readPath} has taken. */
+export function stepsOf(shapes: Store, path: Term): readonly Step[] {
+  return (readList(shapes, path) ?? [path]).map((term) => {
+    const [step] = term.termType === 'BlankNode' ? shapes.getQuads(term, null, null, null) : [];
+    return step === undefined
+      ? { property: term.value }
+      : { property: step.object.value, way: step.predicate.value };
+  });
 }

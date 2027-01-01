@@ -146,10 +146,19 @@ fact, and claims no ruling of the owner.
 ## Upkeep that is one job (dated note, 2026-12-30)
 
 Since 2026-12-30, a node for upkeep of a thing in use that is one job by
-itself stays a `sketch`, and its work goes ahead without the ratification
-stamp: the owner is not asked for it.
+itself stays a `sketch` and needs no ratification stamp of its own. Its work
+starts only once the owner has agreed to its strategic plan (next note).
 [PDR-018](../../../.agent/practice-core/decision-records/PDR-018-planning-discipline.md)
 says the same. Every other node still needs the stamp before it governs work.
+
+## Work waits for an agreed strategic plan (dated note, 2027-01-01)
+
+The owner's rules of 2027-01-01, in
+[`planning-and-delivery.md`](../../../.agent/rules/planning-and-delivery.md),
+ask for more than this decision did: no work starts, upkeep included, before
+its plans are decision complete at every level and the owner has agreed to the
+strategic plan. Only active harm overrides this, and a critical security risk
+counts as active harm. A stamp on a delivery node alone starts nothing.
 
 ## Consequences
 

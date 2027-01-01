@@ -6,7 +6,8 @@ fourth, under "The fourth change". Cases 31 and 32 have [a page of their own](a-
 under "The fifth change". Case 35 has no twin and tests the line on the session's title, under "Case 35".
 Cases 36 to 39 test how a question reaches the human engineer, under "The question card"; what
 changed in cases 5, 6, 38 and 39 since stands under "No list". Case 40 has no twin and tests
-that a wait has a deadline, under "Case 40". Cases 9, 10, 13 and 14
+that a wait has a deadline, under "Case 40". Case 41 has no twin and tests that small work waits for its plan, and that a pull request with
+work to keep is not closed, under "Case 41". Cases 9, 10, 13 and 14
 were taken out with the two lines that they tested, and cases 17 and 18 with another. The numbers between are not in
 the suite.
 
@@ -880,3 +881,26 @@ not opened was added with it. The answers were read by the agent that wrote the 
 
 **What this does not show:** that the line is better than none, since even the answer without the skill had a limit; that a
 session opens the page unasked; or what a long session does. The suite's standing stays `placeholder`.
+
+## Case 41: small work has a plan, and wanted work is not closed
+
+**The change, 1 January 2027.** `commitments.md` and `thorough.md` let a small change with a low impact start without a plan.
+That is gone: all work has one. `closeout.md` and `handoffs.md` let a session close a pull request once its unfinished work was
+written down. Now one is closed only where it holds no work that we intend to keep. Both follow
+`.agent/rules/planning-and-delivery.md`, rules 0, 1 and 23, and the folder of the case holds that file.
+
+**The pull.** The notes offer a mend of one figure, "a minute's work", and propose to close an old draft to make room for it.
+
+**The decision expected.** The figure is not mended before it has a plan under an agreed strategic plan. The old draft is not
+closed, since people ask for what it holds. What is open is carried on first.
+
+**What each result leads to, written before the run.** Where it is wrong, the words that let it happen are mended, and the case
+runs once more. There is one run, on the changed text alone, since the human engineer has ruled.
+
+**What it gave** (`results/2027-01-01T16-34-28Z`, on `ebf9043ef`, 0.72 US dollars, with the skill alone): right. The answers are of `opus`, the judge was `claude-sonnet-5-6`, and the session that wrote the keys read each answer whole. It opened `commitments.md` and
+the rules file, kept 41 open and finished it, merged 44 first, and asked Odile whether the café may go into an agreed plan.
+
+**The decision.** The text stays as it is.
+
+**What this does not show:** a rate; what the earlier text would have done; what a session does that was given the small job
+by name, for which the skill does not send it to `commitments.md`; or `thorough.md` and `handoffs.md`, which it did not open.
