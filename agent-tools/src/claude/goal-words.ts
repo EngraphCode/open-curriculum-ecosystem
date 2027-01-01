@@ -15,7 +15,7 @@ import { parseJsonLine } from '../core/parse-json-line.js';
 const LEAD = 'lead-coordinator';
 
 const WORDS =
-  '[The current goal] The current goal is a view of the plans: one path from the vision to the live delivery plan. No goal stands outside the plans. Open that path before you start work.';
+  "[The current goal] The current goal is a view of the plans: one path from the vision to the live delivery plan. No goal stands outside the plans. Open that path, which the project's own records name, before you start work.";
 
 /** The fields of the hook's input that are read. */
 interface AgentFields {

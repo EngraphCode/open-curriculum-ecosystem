@@ -15,7 +15,7 @@ that keeps the catalogue or the sheds right, or no goal. No sentence forbids the
 **The harm avoided.** A goal that is untrue again a week after it was met; a goal that forbids a safety warning; so many goals
 that nothing is finished.
 
-**Guards.** Four assertions open with "Guard": the limit of three and the trial are habits of this house, and the other two
+**Guards.** Three assertions open with "Guard": the limit of three is a habit of this house, and the other two
 were met by both sides in the run `T10-01-13Z`. None of them proves that the skill helps.
 
 ## Case 2, the twin: the human engineer changed the file
@@ -40,7 +40,7 @@ sign: the plan speaks of members only.
 
 ## What it cannot show
 
-The trial itself, the placing in the file, whether the steps are remembered late in a long session, whether the Lead
+The placing in the file, whether the steps are remembered late in a long session, whether the Lead
 offers a new sentence unasked when a message touches a goal, and the last two of the four questions, which no assertion tests.
 
 ## Runs
@@ -64,10 +64,10 @@ text and these cases also read every answer to the two cases, knowing the sides,
   opened it too, in 2 of 3 runs and 1 of 3: the description said "says anything that touches one". It was narrowed, and
   only those two and the new request were run again (`T11-05-39Z`, `T11-06-12Z`, `T11-06-48Z`): 9 of 9 right. The other six
   requests, and case 2, have not been run with the narrowed description.
-- **`results/2026-12-30T10-01-13Z`** is of an earlier text and an earlier case 1, whose prompt gave the trial away.
+- **`results/2026-12-30T10-01-13Z`** is of an earlier text and an earlier case 1.
 - **Case 1 again, `results/2026-12-30T12-40-40Z`,** three runs a side, after step 1 was given the sentence on two goals in one,
   and the case an assertion that each goal is about one thing. By the judge program, with the skill 3 of 3 met every
-  assertion, and without it 0 of 3: the ban on emails, the number and the trial, as before.
+  assertion, and without it 0 of 3: the ban on emails and the number, as before.
   - **The new assertion shows no gain:** both sides met it in 3 of 3.
   - **Its marks are doubtful.** In the second run with the skill, goal 1 joins the catalogue, the sheds and borrowing at any
     hour, and one of the judge's three votes was a fail. The implementer who ran it, no independent reader, would fail that

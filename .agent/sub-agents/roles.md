@@ -72,15 +72,11 @@ its brief states the limit; near the limit it saves what it may write, says what
 ends. **An agent that has fallen silent and has not handed back is looked at, and not taken for
 finished:** it may wait for something that never comes. A main session goes on (PDR-063).
 
-**How narrow a Coordinator's focus is: one goal.** The owner agreed on 2026-12-30 that a Coordinator
-works on one goal, and that at most two goals are in progress at once, each with
-one Coordinator. Fewer goals are started, so more are finished; the work inside a goal is not
-limited, since agents carry it out. A third goal waits until one is met, or is set down with a page
-to resume from; a short block sets nothing down. Two goals in progress do not depend on each other.
-Where one goal alone is worked on, two Coordinators may share it, each with a part of its own and no
-file in common (the owner, the same day: "I want the new Lead to start two Coordinators, both working
-on" one goal).
-The goals were then a signed set. Since 2027-01-01 the current goal is a view of the plans (§Lead Coordinator).
+**How narrow a Coordinator's focus is: one goal.** The current goal is a view of the plans, one path from the
+vision to the live delivery plan (§Lead Coordinator), and only one is in progress. This replaces the two
+that the owner agreed to on 2026-12-30. The work inside a goal is not limited, since agents carry it out. The next goal
+waits until this one is met, or is set down with a page to resume from; a short block sets nothing down.
+Several Coordinators may share it, each with a part of its own and no file in common.
 The Lead's one area is coordinating, and it holds no goal. Where the plans give a lane no goal, it is one
 area of work. The owner's exception of 2026-12-26 "for high risk issues" stands. What counts as one is the
 Lead's list, which the owner was shown that day: harm to people, a security or privacy fault, a live
@@ -150,11 +146,11 @@ Every role is written with the fields below, in this order, so that roles compar
   on, nothing else". The plans of that goal come first: they are "not optional", "must be written and decision complete
   before work starts" and "must exist at all levels". Useful work outside the plan waits, and a finding of drift is acted on, never explained away: that the
   owner once ordered a piece is no answer. How: the template, "As the Lead".
-  Among the Coordinators, two goals in progress at most, and a Coordinator's limits
+  Among the Coordinators, that one goal in progress, and a Coordinator's limits
   on unpushed branches and open pull requests. It answers for them in every clone of the project on its
   computer, for branches that no lane holds too, and counts them there by a program at each look at
-  progress. At each look at progress it writes down which goals are in progress and who
-  holds each, and mends at once a third one, or one that it holds itself.
+  progress. At each look at progress it writes down who holds each part of the goal, and mends at
+  once work outside the goal, or a part that it holds itself.
 - **Does not**: hold a lane, carry out work, change the owner's priorities or the current goal, or
   decide how a lane plans, builds and reviews.
 - **Started by**: the owner, or its predecessor's handover (§Handoff); always a session.

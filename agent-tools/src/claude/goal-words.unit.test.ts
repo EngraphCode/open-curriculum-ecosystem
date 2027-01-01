@@ -6,7 +6,9 @@ const wordsFor = (fields: object): string | undefined => goalWords(JSON.stringif
 
 describe('the words on the current goal', () => {
   it('send the Lead to the plans', () => {
-    expect(wordsFor({ agent_type: 'lead-coordinator' })).toContain('a view of the plans');
+    expect(wordsFor({ agent_type: 'lead-coordinator' })).toContain(
+      "which the project's own records name",
+    );
   });
 
   it.each([
