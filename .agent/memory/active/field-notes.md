@@ -1429,3 +1429,15 @@ Each was seen once.
   ontology by quoting a few words of it, and the words were those of the definition of `priority`. None of the rules that
   the change touched showed it: only the whole family `ontology` did, after the commit. What it changes: before a term
   goes, search `cases/` for the words of its label, its definition and its notes, and not for its name alone.
+
+## 2027-01-01: the sample plans of the cases have stages (an Implementer for 4cc331)
+
+Each was seen once.
+
+- **A new plan in the base set of the planning cases changes the ids of every copy that a case makes.** The first eight
+  digits of a copied id count the plans of the set, so `b0000009` became `b000000a` in most rows that copy a plan, but not in
+  a row that takes out a plan first. What it changes: before you add a plan to `cases/plans/`, work out by a script which
+  number each copy has before and after, row by row, and do not replace the number everywhere.
+- **The shapes refused the very plan that the brief asked for.** A delivery plan that says `named` may not have stages, so a
+  sample that gets them has to say `written` too. What it changes: try one sample by hand against the rules as they stand,
+  before the script for the other rows is written.
