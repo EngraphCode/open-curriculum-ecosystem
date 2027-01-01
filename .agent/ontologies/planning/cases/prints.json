@@ -1405,10 +1405,7 @@
           "text": "---\nid: d0000002-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the second tool\nstate: named\nkind: bug fix\nrestores:\n  - id: d0000002-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000002-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\n---\n\n# Mend the second tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
         }
       ],
-      "also": [
-        "ended-with-unmet at example/strategic-plans/yard.md",
-        "yielded-with-a-place-free at example/delivery-plans/mend-2.md"
-      ],
+      "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
       "sections": {
         "events": []
       }
