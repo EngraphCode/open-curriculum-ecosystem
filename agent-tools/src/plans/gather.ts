@@ -100,12 +100,15 @@ const goalsOf = (all: readonly Read[]): GoalsOfRun => ({
   goalsOnMain: all.flatMap(({ main }) => main.goals),
 });
 
-/** What cannot be read as a plan in every repository, today and on main. */
+/** What cannot be read as a plan in every repository, today and on main. A file that cannot be read on either is told once. */
 const unreadOf = (all: readonly Read[]): Pick<PlanSet, 'unread' | 'unreadOnMain'> => ({
   unread: all.flatMap(({ unread }) => unread),
-  unreadOnMain: all.flatMap(({ repository, main }) =>
-    main.unread.map((one) => ({ repository, ...one })),
-  ),
+  unreadOnMain: all.flatMap(({ repository, main, unread }) => {
+    const today = new Set(unread.map(({ path }) => path));
+    return main.unread
+      .filter(({ path }) => !today.has(path))
+      .map((one) => ({ repository, ...one }));
+  }),
 });
 
 /** The plans of every repository as one set, with the records, and with what main held of them. */

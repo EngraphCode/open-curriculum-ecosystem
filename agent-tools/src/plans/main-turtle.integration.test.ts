@@ -250,6 +250,14 @@ describe('a plan in Turtle on main', () => {
     expect(output.join('\n')).toContain(`- alpha/${TIERS}/two.ttl: unreadable-on-main: `);
   });
 
+  it('is told once where its file cannot be read today either', async () => {
+    const bad = { [`${TIERS}/plan.ttl`]: 'a b' };
+    const { output } = await run(bad, bad);
+
+    expect(output).toContain('Errors (1)');
+    expect(output.join('\n')).toContain(`- alpha/${TIERS}/plan.ttl: bad-turtle: `);
+  });
+
   it.each([
     ['no good Turtle', 'ttl', 'a b'],
     ['in Markdown', 'md', '---\ntype: DeliveryPlan\n---\n'],
