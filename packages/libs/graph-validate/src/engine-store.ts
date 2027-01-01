@@ -2,12 +2,20 @@
  * The query engine's store, held only while it is used.
  */
 
-import type { Quad as Statement } from '@oaknational/graph-core/term';
+import type { Quad, TripleTerm } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 import { Store } from 'oxigraph';
 
 import { engineFailure } from './engine-failure.js';
 import type { GraphError } from './types.js';
+
+/**
+ * A statement in the form that the engine reads. One that is the object of another has the same
+ * form, and stands in the default graph, since a statement used as a term is in no graph.
+ */
+export interface EngineStatement extends Omit<Quad, 'object'> {
+  readonly object: Exclude<Quad['object'], TripleTerm> | EngineStatement;
+}
 
 declare module 'oxigraph' {
   /** What the engine does, and leaves out of its types. */
@@ -16,7 +24,7 @@ declare module 'oxigraph' {
      * Take a statement whose terms are plain objects, and read what they hold. A term that the
      * engine makes for a caller stands in its memory, as a store does, so none is made.
      */
-    add(statement: Statement): void;
+    add(statement: EngineStatement): void;
     /** Give the store's memory back. */
     free(): void;
   }

@@ -28,20 +28,46 @@ import {
   literal,
   namedNode,
   quad,
+  tripleTerm,
 } from '@oaknational/graph-core/data-factory';
 import type {
   GraphTerm,
+  Literal,
   ObjectTerm,
   PredicateTerm,
   Quad,
   SubjectTerm,
+  TripleTerm,
 } from '@oaknational/graph-core/term';
-import type { Quad as N3Quad, Term as N3Term } from 'n3';
+
+/**
+ * What the terms of a parser have in common. n3.js gives a statement used as a term, such as the
+ * one that an annotation of RDF 1.2 names, as a term whose `termType` is `Quad`. Its published
+ * types leave that out, so the parts are read through this shape.
+ */
+interface ParsedTerm {
+  readonly termType: string;
+  readonly value: string;
+  readonly language?: string;
+  readonly datatype?: { readonly value: string };
+  readonly subject?: ParsedTerm;
+  readonly predicate?: ParsedTerm;
+  readonly object?: ParsedTerm;
+}
+
+/** A statement as a parser gives it. */
+interface ParsedQuad {
+  readonly subject: ParsedTerm;
+  readonly predicate: ParsedTerm;
+  readonly object: ParsedTerm;
+  readonly graph: ParsedTerm;
+}
 
 /**
  * Discriminated failure variants when an n3 Term cannot be mapped to a
  * graph-core Term. In practice every Term emitted by a Turtle or
- * N-Quads parser is a NamedNode / BlankNode / Literal / DefaultGraph;
+ * N-Quads parser is a NamedNode / BlankNode / Literal / DefaultGraph,
+ * or in object position a statement used as a term;
  * `unsupported-term` fires only if a Variable or other unexpected
  * termType reaches this boundary (Variables are not produced by
  * parsing a serialised RDF document but are admissible in the n3 Term
@@ -58,7 +84,7 @@ export interface NormalizeError {
  * NamedNode | BlankNode | Variable in subject position; Variable is
  * rejected here as not present in any Turtle/N-Quads document.
  */
-function toSubjectTerm(term: N3Term): SubjectTerm | NormalizeError {
+function toSubjectTerm(term: ParsedTerm): SubjectTerm | NormalizeError {
   if (term.termType === 'NamedNode') {
     return namedNode(term.value);
   }
@@ -74,7 +100,7 @@ function toSubjectTerm(term: N3Term): SubjectTerm | NormalizeError {
  * predicates by type; n3 admits Variable in predicate position so the
  * check is defensive.
  */
-function toPredicateTerm(term: N3Term): PredicateTerm | NormalizeError {
+function toPredicateTerm(term: ParsedTerm): PredicateTerm | NormalizeError {
   if (term.termType === 'NamedNode') {
     return namedNode(term.value);
   }
@@ -82,7 +108,27 @@ function toPredicateTerm(term: N3Term): PredicateTerm | NormalizeError {
 }
 
 /**
- * Map an n3 object Term to a graph-core ObjectTerm.
+ * Map a statement used as a term to a graph-core TripleTerm, its own
+ * object included, which may be such a statement too.
+ */
+function toTripleTerm(term: ParsedTerm): TripleTerm | NormalizeError {
+  if (term.subject === undefined || term.predicate === undefined || term.object === undefined) {
+    return { kind: 'unsupported-term', position: 'object', termType: term.termType };
+  }
+  const subject = toSubjectTerm(term.subject);
+  if (isNormalizeError(subject)) {
+    return subject;
+  }
+  const predicate = toPredicateTerm(term.predicate);
+  if (isNormalizeError(predicate)) {
+    return predicate;
+  }
+  const object = toObjectTerm(term.object);
+  return isNormalizeError(object) ? object : tripleTerm(subject, predicate, object);
+}
+
+/**
+ * Map a parsed Literal to a graph-core Literal.
  *
  * For `Literal`, `language` is preferred over `datatype` when present
  * (RDF/JS language-tagged literals carry both: the language string and
@@ -90,7 +136,19 @@ function toPredicateTerm(term: N3Term): PredicateTerm | NormalizeError {
  * helper handles the discrimination at its language-vs-datatype
  * parameter.
  */
-function toObjectTerm(term: N3Term): ObjectTerm | NormalizeError {
+function toLiteral(term: ParsedTerm): Literal | NormalizeError {
+  if (term.language !== undefined && term.language.length > 0) {
+    return literal(term.value, term.language);
+  }
+  return term.datatype === undefined
+    ? { kind: 'unsupported-term', position: 'object', termType: term.termType }
+    : literal(term.value, namedNode(term.datatype.value));
+}
+
+/**
+ * Map an n3 object Term to a graph-core ObjectTerm.
+ */
+function toObjectTerm(term: ParsedTerm): ObjectTerm | NormalizeError {
   if (term.termType === 'NamedNode') {
     return namedNode(term.value);
   }
@@ -98,11 +156,10 @@ function toObjectTerm(term: N3Term): ObjectTerm | NormalizeError {
     return blankNode(term.value);
   }
   if (term.termType === 'Literal') {
-    const lang = term.language;
-    if (typeof lang === 'string' && lang.length > 0) {
-      return literal(term.value, lang);
-    }
-    return literal(term.value, namedNode(term.datatype.value));
+    return toLiteral(term);
+  }
+  if (term.termType === 'Quad') {
+    return toTripleTerm(term);
   }
   return { kind: 'unsupported-term', position: 'object', termType: term.termType };
 }
@@ -110,7 +167,7 @@ function toObjectTerm(term: N3Term): ObjectTerm | NormalizeError {
 /**
  * Map an n3 graph Term to a graph-core GraphTerm.
  */
-function toGraphTerm(term: N3Term): GraphTerm | NormalizeError {
+function toGraphTerm(term: ParsedTerm): GraphTerm | NormalizeError {
   if (term.termType === 'DefaultGraph') {
     return defaultGraph();
   }
@@ -138,7 +195,7 @@ export function isNormalizeError(
  * normalisation error encountered (subject → predicate → object →
  * graph order).
  */
-export function normalizeQuad(input: N3Quad): Quad | NormalizeError {
+export function normalizeQuad(input: ParsedQuad): Quad | NormalizeError {
   const subject = toSubjectTerm(input.subject);
   if (isNormalizeError(subject)) {
     return subject;

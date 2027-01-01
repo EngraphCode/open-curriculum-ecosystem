@@ -30,7 +30,7 @@ function toFinding(result: EngineResult, rules: HeldRules): Result<Finding, Grap
   const address = result.sourceShape.value;
   const rule = rules.get(address);
   const subject = fromEngineTerm(result.focusNode);
-  if (rule === undefined || subject === undefined) {
+  if (rule === undefined || subject === undefined || subject.termType === 'TripleTerm') {
     return err({
       name: 'engine-failed',
       message: `The engine gave a result that has no rule, or a subject that no finding can hold: shape ${address}, subject ${result.focusNode.value}.`,

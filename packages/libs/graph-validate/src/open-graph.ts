@@ -2,8 +2,8 @@
  * A graph that is ready to be queried.
  */
 
-import { quad } from '@oaknational/graph-core/data-factory';
-import type { Literal as TextTerm, Quad } from '@oaknational/graph-core/term';
+import { defaultGraph } from '@oaknational/graph-core/data-factory';
+import type { Literal as TextTerm, ObjectTerm, Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 import {
   blankNode,
@@ -16,8 +16,8 @@ import {
 } from 'oxigraph';
 
 import { engineFailure } from './engine-failure.js';
-import { withStore } from './engine-store.js';
-import { isPlainTerm, unsupportedObject, type PlainTerm } from './terms.js';
+import { withStore, type EngineStatement } from './engine-store.js';
+import { isHeldTerm, unsupportedObject, type PlainTerm } from './terms.js';
 import type { GraphError } from './types.js';
 
 /**
@@ -55,10 +55,23 @@ export function toEngineTerm(term: PlainTerm): NamedNode | BlankNode | Literal {
   return term.termType === 'NamedNode' ? namedNode(term.value) : blankNode(term.value);
 }
 
+/** Turn the object of a statement into what the engine reads, which calls a statement a `Quad`. */
+function toEngineObject(term: ObjectTerm): EngineStatement['object'] {
+  return term.termType === 'TripleTerm'
+    ? {
+        termType: 'Quad',
+        subject: term.subject,
+        predicate: term.predicate,
+        object: toEngineObject(term.object),
+        graph: defaultGraph(),
+      }
+    : term;
+}
+
 /** Put a statement into the engine, in the graph that it belongs to. */
 function addTo(store: Store, { subject, predicate, object, graph }: Quad): GraphError | undefined {
   try {
-    store.add(quad(subject, predicate, object, graph));
+    store.add({ termType: 'Quad', subject, predicate, object: toEngineObject(object), graph });
     return undefined;
   } catch (error) {
     const place = `${predicate.value} on ${subject.value}`;
@@ -68,7 +81,7 @@ function addTo(store: Store, { subject, predicate, object, graph }: Quad): Graph
 
 function fillGraph(store: Store, data: readonly Quad[]): Result<OpenGraph, GraphError> {
   for (const statement of data) {
-    const refusal = isPlainTerm(statement.object)
+    const refusal = isHeldTerm(statement.object)
       ? addTo(store, statement)
       : unsupportedObject(statement);
     if (refusal !== undefined) {

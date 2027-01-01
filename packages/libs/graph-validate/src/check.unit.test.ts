@@ -210,9 +210,10 @@ describe('check, with shapes', () => {
     expect(!result.ok && result.error.cause).toBeInstanceOf(Error);
   });
 
-  it('refuses a triple used as a term', async () => {
+  it('refuses a text with a base direction, in a statement as a term too', async () => {
     const node = namedNode(ex('a'));
-    const data = [quad(node, node, tripleTerm(node, node, node))];
+    const text = { ...literal('x', 'ar'), direction: 'rtl' as const };
+    const data = [quad(node, node, tripleTerm(node, node, text))];
 
     expect(await checkShapes({ data, shapes: [] })).toMatchObject({
       ok: false,

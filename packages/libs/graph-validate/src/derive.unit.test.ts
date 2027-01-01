@@ -173,6 +173,12 @@ describe('a derived relation', () => {
       '?c',
     ],
     [
+      'gives a whole statement in the place of a node',
+      ['CONSTRUCT { ?a ex:after ?c } { ?a ex:waits ?b BIND(<<( ?a ex:waits ?b )>> AS ?c) }'],
+      'bad-row',
+      '?c',
+    ],
+    [
       'gives a text as what the relation is of',
       ['CONSTRUCT { ?c ex:after ?a } { ?a ex:title ?c }'],
       'bad-row',

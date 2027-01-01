@@ -33,6 +33,18 @@ reads no file and prints nothing.
 - **A number or a time may come back in another spelling.** The query engine
   holds the value and not how it was written, so `"01"^^xsd:integer` comes back
   as `"1"^^xsd:integer`.
+- **A statement may have ids of its own**, as the annotation `~` of RDF 1.2 gives it in Turtle:
+  `ex:a ex:title "A" ~ ex:id .` says `ex:a ex:title "A"`, and `ex:id rdf:reifies` that statement.
+  - A query finds the statement of an id by `?id rdf:reifies <<( ?s ?p ?o )>>`. A whole statement
+    may be a value in a row, and the value of a finding. It is never the subject of one: a shape
+    that reports on one, by `sh:targetObjectsOf rdf:reifies`, ends the check with an error, and a
+    rule query that returns one as its subject gives a finding with `notFilled`.
+  - In a check only `rdf:reifies` may have a whole statement as its value, since the SHACL engine's
+    `sh:nodeKind` passes one whatever kind it asks for. So do not ask for the `sh:nodeKind` of what
+    `rdf:reifies` points to: it would always pass.
+  - A query or a shape that asks for the statement itself finds it as it does with no id. One that
+    asks for everything, as `?s ?p ?o` does, also finds the `rdf:reifies` of each id.
+  - A text with a base direction is refused, in such a statement too.
 - **A constraint has one home.** What SHACL Core can say is a shape. What needs
   SPARQL is a query that returns the offenders. A rule with two homes is refused.
 - **A shape that can report says what it is.** It has an address, which is the
@@ -70,7 +82,6 @@ reads no file and prints nothing.
   `CONCAT("Mend ", ?title)` does where a title is a number. It is always an error,
   and its message names the column. Write `STR(?title)`, and test `isBlank` where
   a value may be a part with no address.
-  - A row that holds a triple is the exception: it ends the check with `bad-row`.
   - The message shows a number or a boolean in quotes, as it does a text.
   - A text in the place of a subject stands in the message whole and as it was
     written, line breaks included, so escape a message before you print it.

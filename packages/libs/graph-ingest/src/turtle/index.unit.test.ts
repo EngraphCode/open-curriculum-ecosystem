@@ -1,5 +1,12 @@
-import { namedNode, quad } from '@oaknational/graph-core/data-factory';
-import { unwrapOr } from '@oaknational/result';
+import {
+  blankNode,
+  literal,
+  namedNode,
+  quad,
+  tripleTerm,
+} from '@oaknational/graph-core/data-factory';
+import type { Quad } from '@oaknational/graph-core/term';
+import { unwrap, unwrapOr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { parseTurtle, turtleTokens } from './index.js';
@@ -115,6 +122,73 @@ describe('parseTurtle', () => {
     for (const location of sourceMap.values()) {
       expect(location.kind).toBe('turtle-location');
     }
+  });
+});
+
+/** The statements of a text, with the prefix `ex:` in place, or why it was refused. */
+function statementsOf(turtle: string): readonly Quad[] {
+  const result = parseTurtle(`@prefix ex: <https://example.test/> .\n${turtle}`);
+  return [...unwrap(result).dataset];
+}
+
+describe('parseTurtle, of a statement that has an id of its own', () => {
+  const ex = (name: string) => namedNode(`https://example.test/${name}`);
+  const reifies = namedNode('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies');
+  const [plan, title, text] = [ex('plan'), ex('title'), literal('A title', 'en')];
+
+  it('gives the statement as a plain file does, and its id beside it', () => {
+    const plain = statementsOf('ex:plan ex:title "A title"@en .');
+
+    expect(plain).toStrictEqual([quad(plan, title, text)]);
+    expect(statementsOf('ex:plan ex:title "A title"@en ~ ex:id .')).toStrictEqual([
+      ...plain,
+      quad(ex('id'), reifies, tripleTerm(plan, title, text)),
+    ]);
+  });
+
+  it('gives both ids of a statement that has two', () => {
+    const statement = tripleTerm(plan, title, text);
+
+    expect(statementsOf('ex:plan ex:title "A title"@en ~ ex:id ~ ex:other .')).toStrictEqual([
+      quad(plan, title, text),
+      quad(ex('id'), reifies, statement),
+      quad(ex('other'), reifies, statement),
+    ]);
+  });
+
+  it('gives the id of a statement inside a node with no address, and of the one that leads there', () => {
+    const statements = statementsOf(
+      'ex:plan ex:part [ ex:title "A title"@en ~ ex:inner ] ~ ex:outer .',
+    );
+    const part =
+      statements.map(({ subject }) => subject).find(({ termType }) => termType === 'BlankNode') ??
+      blankNode('no such node');
+
+    expect(new Set(statements)).toStrictEqual(
+      new Set([
+        quad(plan, ex('part'), part),
+        quad(ex('outer'), reifies, tripleTerm(plan, ex('part'), part)),
+        quad(part, title, text),
+        quad(ex('inner'), reifies, tripleTerm(part, title, text)),
+      ]),
+    );
+  });
+
+  it('gives a statement about a statement about a statement', () => {
+    const inner = tripleTerm(plan, title, text);
+
+    expect(
+      statementsOf('ex:a ex:says <<( ex:b ex:says <<( ex:plan ex:title "A title"@en )>> )>> .'),
+    ).toStrictEqual([quad(ex('a'), ex('says'), tripleTerm(ex('b'), ex('says'), inner))]);
+  });
+
+  it('has a place in the source map for the statement and for its id', () => {
+    const result = parseTurtle('<urn:a> <urn:p> "x"\n  ~ <urn:id> .');
+
+    expect(result.ok && [...result.value.sourceMap.values()]).toStrictEqual([
+      { kind: 'turtle-location', line: 1, column: null },
+      { kind: 'turtle-location', line: 2, column: null },
+    ]);
   });
 });
 
