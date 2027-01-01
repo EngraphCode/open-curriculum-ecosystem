@@ -1386,3 +1386,20 @@ Each was seen once.
   `is refused by ontology-version at all plans`, which hides what the change itself did. Six runs, of three minutes
   together, told nothing. What it changes: run `pnpm agent-tools:plans --stamp-ontology` after the last edit and before the
   first run of the cases, and not at the end.
+
+## 2027-01-01: three rules on the states of plans go or are narrowed (an Implementer for 4cc331)
+
+Each was seen once.
+
+- **Three rules were changed on purpose, and are not to be built again as they were.** `named-with-work-plans` refused the work
+  plans of a delivery plan that is not written in full, `cap-written-ahead` counted the word `written` and nothing else, and
+  `sketch-with-delivery-plans` refused every delivery plan of a strategic plan that has not started. The last one lives on as
+  `live-under-a-sketch`, for what has started there and was not stopped. The human engineer agreed to this on 1 January 2027.
+- **A rule that refused too much was also the only one that refused a true fault.** `named-with-work-plans` was the one rule that
+  refused a finished work plan under a delivery plan that is only `named`, and its name did not say so. What it changes:
+  before a rule goes, ask of each set that it refuses whether a true fault is in it that no other rule finds, and say in the
+  commit what passes until another rule holds it.
+- **A planted fault proved less after it was moved to another query.** The first query named its state once, and the second
+  names it twice, so one misspelt word left the other standing and the second rule that the case expected said nothing. The
+  run of the cases showed it. Misspelling both words gave the case its old strength, where dropping the expectation would
+  have passed too.
