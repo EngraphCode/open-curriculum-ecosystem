@@ -1391,7 +1391,7 @@
             },
             {
               "in": "example/delivery-plans/more-1.md",
-              "from": "state: named\nkind: new work\nplace: 2",
+              "from": "state: named\nkind: new work",
               "to": "state: live\nkind: bug fix"
             },
             {
@@ -2500,11 +2500,6 @@
         "copy": "example/initiatives/borrowing.md",
         "to": "example/initiatives/more.md",
         "title": "More neighbours"
-      },
-      {
-        "in": "example/initiatives/more.md",
-        "from": "priority: 1",
-        "to": "priority: 2"
       },
       {
         "in": "example/initiatives/more.md",

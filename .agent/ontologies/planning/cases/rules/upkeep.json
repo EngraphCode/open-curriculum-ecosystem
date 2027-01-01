@@ -51,8 +51,8 @@
       },
       {
         "in": "example/initiatives/ladders.md",
-        "from": "state: active\npriority: 1\n",
-        "to": "state: inactive\npriority: 2\n"
+        "from": "state: active\n",
+        "to": "state: inactive\n"
       },
       {
         "in": "example/strategic-plans/yard.md",
@@ -65,11 +65,6 @@
         "copy": "example/initiatives/borrowing.md",
         "to": "example/initiatives/ladders.md",
         "title": "Every household reaches its roof"
-      },
-      {
-        "in": "example/initiatives/ladders.md",
-        "from": "state: active\npriority: 1\n",
-        "to": "state: active\npriority: 2\n"
       },
       {
         "in": "example/strategic-plans/yard.md",
@@ -211,7 +206,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\n"
             }
           ]
@@ -247,7 +242,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
               "to": ""
             },
             {
@@ -450,7 +445,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
             }
           ],
@@ -459,7 +454,7 @@
         [
           {
             "in": "example/delivery-plans/shelf.md",
-            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
             "to": ""
           },
           {
@@ -616,7 +611,7 @@
             },
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
             }
           ],

@@ -105,11 +105,6 @@
             "in": "another/initiatives/lending.md",
             "from": "    plan: {vision}\n",
             "to": "    plan: {new1}\n"
-          },
-          {
-            "in": "another/initiatives/lending.md",
-            "from": "priority: 1\n",
-            "to": "priority: 2\n"
           }
         ]
       ]
@@ -284,8 +279,8 @@
             },
             {
               "in": "example/strategic-plans/second.md",
-              "from": "state: active\nplace: 1",
-              "to": "state: sketch\nplace: 2"
+              "from": "state: active",
+              "to": "state: sketch"
             },
             {
               "in": "example/delivery-plans/shelf.md",

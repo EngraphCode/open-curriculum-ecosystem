@@ -774,7 +774,7 @@
             {
               "in": "example/job-cards/which-names.md",
               "from": "title: Find which tools have two names\n",
-              "to": "title: Find which tools have two names\npriority: 2\n"
+              "to": "title: Find which tools have two names\nplace: 2\n"
             }
           ]
         },

@@ -160,40 +160,6 @@
       ]
     },
     {
-      "rule": "initiative-priority",
-      "refused": [
-        {
-          "at": ["example/initiatives/borrowing.md"],
-          "changes": [
-            {
-              "in": "example/initiatives/borrowing.md",
-              "from": "priority: 1\n",
-              "to": ""
-            }
-          ]
-        },
-        {
-          "at": ["example/initiatives/borrowing.md"],
-          "changes": [
-            {
-              "in": "example/initiatives/borrowing.md",
-              "from": "priority: 1\n",
-              "to": "priority: 0\n"
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/initiatives/borrowing.md",
-            "from": "priority: 1\n",
-            "to": "priority: 2\n"
-          }
-        ]
-      ]
-    },
-    {
       "rule": "initiative-section-why",
       "refused": [
         {
@@ -444,11 +410,6 @@
             },
             {
               "in": "example/initiatives/lending.md",
-              "from": "priority: 1\n",
-              "to": "priority: 2\n"
-            },
-            {
-              "in": "example/initiatives/lending.md",
               "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
               "to": ""
             },
@@ -467,11 +428,6 @@
               "copy": "example/initiatives/borrowing.md",
               "to": "example/initiatives/lending.md",
               "title": "Neighbours lend what they own"
-            },
-            {
-              "in": "example/initiatives/lending.md",
-              "from": "priority: 1\n",
-              "to": "priority: 2\n"
             },
             {
               "in": "example/initiatives/lending.md",

@@ -82,21 +82,6 @@ rule:delivery-plan-advisory a sh:NodeShape ;
   sh:severity sh:Violation ;
   sh:message "A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, and any other plan has none." .
 
-rule:delivery-plan-place a sh:NodeShape ;
-  dcterms:identifier "01a2ae9d-fa58-70d5-b13f-40a88f55bb16" ;
-  rdfs:comment "Compares whether the plan serves with whether it has a place." ;
-  sh:targetClass plan:DeliveryPlan ;
-  sh:or (
-    [ sh:property
-      [ sh:path plan:serves ; sh:minCount 1 ] ,
-      [ sh:path plan:place ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ] ]
-    [ sh:property
-      [ sh:path plan:serves ; sh:maxCount 0 ] ,
-      [ sh:path plan:place ; sh:maxCount 0 ] ]
-  ) ;
-  sh:severity sh:Violation ;
-  sh:message "A delivery plan with `serves` has one `place`, a whole number from 1, and one with `restores` has none." .
-
 rule:delivery-plan-advances a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa58-78e5-bf5b-c7738419090f" ;
   rdfs:comment "Compares whether the plan serves with the number of criteria that the plan advances." ;
@@ -211,7 +196,7 @@ rule:delivery-plan-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
-    plan:hasTheme plan:state plan:hasPause plan:whyDropped plan:reconsiderWhen plan:leavesUnmet plan:workKind plan:serves plan:restores plan:advisory plan:place plan:advances plan:hasCriterion plan:hasStoppingCriterion plan:hasCheckpoint plan:hasStage plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
+    plan:hasTheme plan:state plan:hasPause plan:whyDropped plan:reconsiderWhen plan:leavesUnmet plan:workKind plan:serves plan:restores plan:advisory plan:advances plan:hasCriterion plan:hasStoppingCriterion plan:hasCheckpoint plan:hasStage plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
     plan:why plan:intent plan:whoGains plan:impact plan:hasGain plan:gainNotRead
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath

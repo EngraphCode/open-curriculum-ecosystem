@@ -31,12 +31,7 @@ const PATHS: ReadonlySet<string> = new Set([
   'p:leftEmpty',
 ]);
 
-const NUMBERS: ReadonlySet<string> = new Set([
-  'p:priority',
-  'p:appetite',
-  'p:estimateMinutes',
-  'p:atMost',
-]);
+const NUMBERS: ReadonlySet<string> = new Set(['p:appetite', 'p:estimateMinutes', 'p:atMost']);
 
 const PLACE = 'p:place';
 
@@ -111,12 +106,12 @@ export function takeOut(blocks: readonly Block[], plan: string): Left {
     new Set([plan]),
   );
   const defined = subjectsOf(kept);
-  const kindOf = (statement: Statement, subject: string): TakenOut['kind'] | undefined => {
+  const kindOf = (statement: Statement): TakenOut['kind'] | undefined => {
     const { predicate } = statement;
     if (PATHS.has(predicate)) {
       return 'path';
     }
-    if (NUMBERS.has(predicate) || (predicate === PLACE && subject === plan)) {
+    if (NUMBERS.has(predicate)) {
       return 'number';
     }
     return thingsIn(statement).every((thing) => defined.has(thing)) ? undefined : 'link';
@@ -130,7 +125,7 @@ export function takeOut(blocks: readonly Block[], plan: string): Left {
   );
   const taken = kept.flatMap(({ subject, statements }) =>
     statements.flatMap((statement) => {
-      const kind = kindOf(statement, subject);
+      const kind = kindOf(statement);
       const within = subject === plan ? undefined : leadsTo.get(subject);
       return kind === undefined
         ? []
@@ -138,9 +133,7 @@ export function takeOut(blocks: readonly Block[], plan: string): Left {
     }),
   );
   const bare = kept.map((block) =>
-    without(block, (statement) =>
-      ['path', 'number'].includes(kindOf(statement, block.subject) ?? ''),
-    ),
+    without(block, (statement) => ['path', 'number'].includes(kindOf(statement) ?? '')),
   );
   return { blocks: settled(bare, plan), taken };
 }

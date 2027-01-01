@@ -1,10 +1,9 @@
 ---
 id: 01a2b0f0-7317-77f4-8bd9-28e205c89660
-version: 01a2b941-3e96-7156-89c0-0cdec415a5b7
+version: 01a2d349-6980-799e-8161-4c755fbb5e7a
 type: StrategicPlan
 title: The ladder for everybody
 state: done
-place: 9
 appetite: 1
 serves:
   - id: 01a2b0f0-7317-7a25-8a6d-b45678d16034
@@ -25,7 +24,7 @@ criteria:
 agreed:
   - id: 01a2b0f0-7317-7660-8100-b70100b7c1d4
     at: 2026-01-05T10:00:00Z
-    version: 01a2b941-3e96-77a2-87ee-c905adfd0d67
+    version: 01a2d349-6980-7b78-8503-c7ae3032f8a7
 ---
 
 # The ladder for everybody

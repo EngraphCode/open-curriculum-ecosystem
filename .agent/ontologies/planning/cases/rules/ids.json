@@ -11,12 +11,12 @@
       },
       {
         "in": "example/strategic-plans/more.md",
-        "from": "state: active\nplace: 1",
-        "to": "state: sketch\nplace: 2"
+        "from": "state: active",
+        "to": "state: sketch"
       },
       {
         "in": "example/strategic-plans/more.md",
-        "from": "    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
+        "from": "    version: 01a2d349-6980-7d2b-8068-183c633fa052\n",
         "to": ""
       },
       {
@@ -73,7 +73,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
+              "from": "    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
               "to": "    version: 7\n"
             },
             {
@@ -308,8 +308,8 @@
             },
             {
               "in": "example/strategic-plans/anew.md",
-              "from": "state: active\nplace: 1",
-              "to": "state: sketch\nplace: 2"
+              "from": "state: active",
+              "to": "state: sketch"
             },
             {
               "in": "example/strategic-plans/anew.md",
@@ -352,8 +352,8 @@
           },
           {
             "in": "example/strategic-plans/anew.md",
-            "from": "state: active\nplace: 1",
-            "to": "state: sketch\nplace: 2"
+            "from": "state: active",
+            "to": "state: sketch"
           },
           {
             "in": "example/strategic-plans/anew.md",
@@ -369,11 +369,6 @@
             "copy": "example/delivery-plans/book.md",
             "to": "example/delivery-plans/more.md",
             "title": "The loans book"
-          },
-          {
-            "in": "example/delivery-plans/more.md",
-            "from": "place: 2",
-            "to": "place: 3"
           }
         ],
         [
@@ -384,8 +379,8 @@
           },
           {
             "in": "example/strategic-plans/anew.md",
-            "from": "state: active\nplace: 1",
-            "to": "state: sketch\nplace: 3"
+            "from": "state: active",
+            "to": "state: sketch"
           },
           {
             "do": "main has a second strategic plan, a sketch"
@@ -442,7 +437,7 @@
           },
           {
             "in": "example/delivery-plans/shelf.md",
-            "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
+            "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
           }
         ],
@@ -457,8 +452,8 @@
           },
           {
             "in": "example/strategic-plans/anew.md",
-            "from": "state: active\nplace: 1",
-            "to": "state: sketch\nplace: 2"
+            "from": "state: active",
+            "to": "state: sketch"
           },
           {
             "remove": "example/delivery-plans/book.md"
@@ -633,8 +628,8 @@
             },
             {
               "in": "example/strategic-plans/book.md",
-              "from": "state: active\nplace: 1",
-              "to": "state: sketch\nplace: 2"
+              "from": "state: active",
+              "to": "state: sketch"
             }
           ]
         },
@@ -855,7 +850,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]
@@ -888,7 +883,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]

@@ -1,10 +1,9 @@
 ---
 id: 01a2b1d5-c9bb-7cfd-80e3-2e3d38a2e4a5
-version: 01a2b941-457c-7642-8797-01bf01dd9462
+version: 01a2d349-6980-72f2-8041-476b5e4cdebd
 type: StrategicPlan
 title: Bus times that anybody can use
 state: done
-place: 9
 appetite: 1
 serves:
   - id: 01a2b1d5-c9bb-7eab-8dca-fee962bd3a77
@@ -25,7 +24,7 @@ criteria:
 agreed:
   - id: 01a2b1d5-c9bb-7b3d-8b1f-274bfab57833
     at: 2026-01-05T10:00:00Z
-    version: 01a2b941-457c-7a03-808f-4590f297a509
+    version: 01a2d349-6980-7311-8773-e5666605fde9
 ---
 
 # Bus times that anybody can use

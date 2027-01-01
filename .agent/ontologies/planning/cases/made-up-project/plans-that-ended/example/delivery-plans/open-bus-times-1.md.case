@@ -1,11 +1,10 @@
 ---
 id: 01a2b1d5-c9bb-7c82-83ba-2beb1752fe2f
-version: 01a2b929-1605-7a16-8235-2ab68ef12942
+version: 01a2d349-6980-7155-8b0c-f7fb6b0dbcf3
 type: DeliveryPlan
 title: The timetable in one file
 state: done
 kind: new work
-place: 1
 serves:
   - id: 01a2b1d5-c9bb-7a0e-87b5-5810c32067e8
     plan: 01a2b1d5-c9bb-7cfd-80e3-2e3d38a2e4a5

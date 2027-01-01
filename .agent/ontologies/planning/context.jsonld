@@ -62,7 +62,6 @@
     },
     "why_dropped": "https://example.org/oce/planning#whyDropped",
     "reconsider_when": "https://example.org/oce/planning#reconsiderWhen",
-    "priority": "https://example.org/oce/planning#priority",
     "place": "https://example.org/oce/planning#place",
     "appetite": "https://example.org/oce/planning#appetite",
     "serves": {

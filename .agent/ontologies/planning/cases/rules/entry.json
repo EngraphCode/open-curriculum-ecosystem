@@ -204,7 +204,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:Entry a owl:Class ;",
-              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:priority 1 .\n\nplan:Entry a owl:Class ;"
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:appetite 1 .\n\nplan:Entry a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -628,7 +628,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:ToldWait a owl:Class ;",
-              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart ; plan:priority 1 .\n\nplan:ToldWait a owl:Class ;"
+              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart ; plan:appetite 1 .\n\nplan:ToldWait a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -1078,7 +1078,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:ListOrder a owl:Class ;",
-              "to": "plan:anOrder a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{book}> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:ranked ; plan:inOrder true ; plan:priority 1 .\n\nplan:ListOrder a owl:Class ;"
+              "to": "plan:anOrder a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{book}> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:ranked ; plan:inOrder true ; plan:appetite 1 .\n\nplan:ListOrder a owl:Class ;"
             },
             {
               "stampOntology": true

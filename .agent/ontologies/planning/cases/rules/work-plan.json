@@ -1008,16 +1008,6 @@
             {
               "in": "example/work-plans/list.md",
               "from": "title: List the tools\n",
-              "to": "title: List the tools\npriority: 1\n"
-            }
-          ]
-        },
-        {
-          "at": ["example/work-plans/list.md"],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "title: List the tools\n",
               "to": "title: List the tools\nappetite: 2\n"
             }
           ]

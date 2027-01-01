@@ -1,29 +1,16 @@
-# Compares the place of each plan, stage, pull request and step with those of the others beside it, and the priority of
-# each initiative with those of the others, ended or not, over every repository read.
+# Compares the place of each stage, pull request and step with those of the others beside it.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  {
-    ?subject a ?level ; plan:serves/plan:toPlan ?above ; plan:place ?place .
-    ?other a ?level ; plan:serves/plan:toPlan ?above ; plan:place ?place .
-    FILTER(?subject != ?other)
-  } UNION {
-    ?subject a plan:Initiative ; plan:priority ?priority .
-    ?other a plan:Initiative ; plan:priority ?priority .
-    FILTER(?subject != ?other)
-  } UNION {
-    ?subject (plan:hasStage?/plan:hasPullRequest?) ?holder .
-    ?subject plan:readFrom ?repository .
-    VALUES ?has { plan:hasStage plan:hasPullRequest plan:hasStep }
-    ?holder ?has ?one , ?two .
-    ?one plan:place ?place .
-    ?two plan:place ?place .
-    FILTER(?one != ?two)
-  }
+  ?subject (plan:hasStage?/plan:hasPullRequest?) ?holder .
+  ?subject plan:readFrom ?repository .
+  VALUES ?has { plan:hasStage plan:hasPullRequest plan:hasStep }
+  ?holder ?has ?one , ?two .
+  ?one plan:place ?place .
+  ?two plan:place ?place .
+  FILTER(?one != ?two)
   BIND(sh:Violation AS ?severity)
-  BIND(IF(BOUND(?priority),
-    CONCAT("The `priority` ", STR(?priority), " is taken twice. The initiatives stand in one order over all the repositories that are read together. Give each a `priority` of its own there. One that has ended keeps its number."),
-    CONCAT("The place ", STR(?place), " is taken twice. Give each its own `place`.")) AS ?message)
+  BIND(CONCAT("The place ", STR(?place), " is taken twice. Give each its own `place`.") AS ?message)
 }

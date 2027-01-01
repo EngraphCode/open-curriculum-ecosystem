@@ -94,7 +94,7 @@
             },
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
             },
             {

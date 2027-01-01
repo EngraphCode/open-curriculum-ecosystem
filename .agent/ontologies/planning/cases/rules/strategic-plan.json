@@ -116,40 +116,6 @@
       ]
     },
     {
-      "rule": "strategic-plan-place",
-      "refused": [
-        {
-          "at": ["example/strategic-plans/first-loans.md"],
-          "changes": [
-            {
-              "in": "example/strategic-plans/first-loans.md",
-              "from": "place: 1\n",
-              "to": ""
-            }
-          ]
-        },
-        {
-          "at": ["example/strategic-plans/first-loans.md"],
-          "changes": [
-            {
-              "in": "example/strategic-plans/first-loans.md",
-              "from": "place: 1\n",
-              "to": "place: 0\n"
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "place: 1\n",
-            "to": "place: 4\n"
-          }
-        ]
-      ]
-    },
-    {
       "rule": "strategic-plan-appetite",
       "refused": [
         {
@@ -240,8 +206,8 @@
             },
             {
               "in": "example/strategic-plans/more-1.md",
-              "from": "state: active\nplace: 1",
-              "to": "state: sketch\nplace: 2"
+              "from": "state: active",
+              "to": "state: sketch"
             },
             {
               "in": "example/strategic-plans/more-1.md",
@@ -540,8 +506,8 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "title: The first loans\n",
-              "to": "title: The first loans\npriority: 1\n"
+              "from": "state: active\n",
+              "to": "state: active\nplace: 1\n"
             }
           ]
         },

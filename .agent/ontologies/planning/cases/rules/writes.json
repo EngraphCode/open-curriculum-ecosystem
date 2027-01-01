@@ -38,7 +38,7 @@
       },
       {
         "in": "example/delivery-plans/more-1.md",
-        "from": "state: named\nkind: new work\nplace: 2",
+        "from": "state: named\nkind: new work",
         "to": "state: live\nkind: bug fix"
       },
       {

@@ -81,8 +81,8 @@
           },
           {
             "in": "example/strategic-plans/second.md",
-            "from": "state: active\nplace: 1",
-            "to": "state: sketch\nplace: 2"
+            "from": "state: active",
+            "to": "state: sketch"
           }
         ],
         [
@@ -199,13 +199,6 @@
           },
           {
             "remove": "example/job-cards/which-names.md"
-          }
-        ],
-        [
-          {
-            "in": "example/initiatives/borrowing.md",
-            "from": "priority: 1\n",
-            "to": "priority: 2\n"
           }
         ],
         [
@@ -394,7 +387,7 @@
             },
             {
               "in": "example/delivery-plans/more-1.md",
-              "from": "state: named\nkind: new work\nplace: 2",
+              "from": "state: named\nkind: new work",
               "to": "state: live\nkind: bug fix"
             },
             {
@@ -572,11 +565,6 @@
             },
             {
               "in": "example/initiatives/more.md",
-              "from": "priority: 1",
-              "to": "priority: 2"
-            },
-            {
-              "in": "example/initiatives/more.md",
               "from": "state: active\n",
               "to": "state: met\n"
             }
@@ -590,11 +578,6 @@
               "copy": "example/strategic-plans/first-loans.md",
               "to": "example/strategic-plans/more.md",
               "title": "More loans"
-            },
-            {
-              "in": "example/strategic-plans/more.md",
-              "from": "place: 1",
-              "to": "place: 2"
             },
             {
               "in": "example/strategic-plans/more.md",
@@ -614,11 +597,6 @@
               "copy": "example/strategic-plans/first-loans.md",
               "to": "example/strategic-plans/more.md",
               "title": "More loans"
-            },
-            {
-              "in": "example/strategic-plans/more.md",
-              "from": "place: 1",
-              "to": "place: 2"
             },
             {
               "in": "example/strategic-plans/more.md",
@@ -666,11 +644,6 @@
               "copy": "example/delivery-plans/book.md",
               "to": "example/delivery-plans/more-1.md",
               "title": "More of it 1"
-            },
-            {
-              "in": "example/delivery-plans/more-1.md",
-              "from": "place: 2",
-              "to": "place: 3"
             },
             {
               "mainHeldThis": true
@@ -925,11 +898,6 @@
               "title": "More neighbours"
             },
             {
-              "in": "example/initiatives/more.md",
-              "from": "priority: 1",
-              "to": "priority: 2"
-            },
-            {
               "mainHeldThis": true
             },
             {
@@ -985,11 +953,6 @@
           },
           {
             "in": "example/strategic-plans/more.md",
-            "from": "place: 1",
-            "to": "place: 2"
-          },
-          {
-            "in": "example/strategic-plans/more.md",
             "from": "state: active\n",
             "to": "state: sketch\n"
           },
@@ -1040,11 +1003,6 @@
               "copy": "example/delivery-plans/book.md",
               "to": "example/delivery-plans/more-1.md",
               "title": "More of it 1"
-            },
-            {
-              "in": "example/delivery-plans/more-1.md",
-              "from": "place: 2",
-              "to": "place: 3"
             },
             {
               "mainHeldThis": true

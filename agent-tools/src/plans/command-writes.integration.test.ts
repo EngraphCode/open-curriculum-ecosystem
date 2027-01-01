@@ -440,7 +440,7 @@ describe('a new plan from the template of its level', () => {
     expect(print).toMatch(/- `p:serves`, with `p:toPlan`: .*strategic plan/u);
     expect(print).toMatch(/- `p:advances`, with `p:toCriterion`: /u);
     expect(print).toMatch(/`p:hasCheckpoint` and `p:hasStage`/u);
-    expect(print).toContain('- `p:place`');
+    expect(print).not.toContain('`p:place`');
   });
 
   it('names the repository of a vision, and no plan above', async () => {

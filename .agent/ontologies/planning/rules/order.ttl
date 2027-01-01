@@ -14,7 +14,7 @@ rule:place-left-out a plan:Rule ;
 
 rule:place-taken-twice a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa73-7296-b32e-6876d734e5ad" ;
-  rdfs:comment "Compares the place of each plan, stage, pull request and step with those of the others beside it, and the priority of each initiative with those of the others, ended or not, over every repository read." ;
+  rdfs:comment "Compares the place of each stage, pull request and step with those of the others beside it." ;
   sh:severity sh:Violation .
 
 rule:wait-cycle a plan:Rule ;

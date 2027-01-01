@@ -18,7 +18,7 @@
   a p:Initiative ;
   # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
   # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
-  p:hasVersion v:01a2d0fd-6ba9-71b0-8508-625890a3e2b0 ;
+  p:hasVersion v:01a2d350-7cdb-77b0-838d-2bcf143b76f9 ;
   # p:title: The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
   # A plan has exactly one `title`, in words.
   p:title "People find something good close by" ;
@@ -29,9 +29,6 @@
   # `p:met`: Ended with the impact come about.
   # `p:retired`: Ended without the impact come about.
   p:state p:active ;
-  # p:priority: How early the work of the initiative is chosen among initiatives. 1 is first.
-  # `priority` is one whole number from 1, without quotes.
-  p:priority 1 ;
   # p:serves: The plan one level up, for the sake of which this plan exists.
   # `serves` has one entry, whose `plan` is the `id` of the vision of its repository.
   p:serves :01a2b1d5-c528-74ef-a3db-ae97d0eda82f ;
@@ -98,7 +95,7 @@
   p:agreedAt "2026-01-05T09:00:00Z"^^xsd:dateTime ;
   # p:agreesTo (`version`): The version of what was agreed to: the plan as it stood, without its `state`, its `requests` and, where it is paused, its `paused`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
   # `agreed` has one `version`: that of what was agreed to.
-  p:agreesTo v:01a2d0fd-6ba9-7350-818a-c78a5e31ad59 .
+  p:agreesTo v:01a2d351-195b-7dc4-868b-167edc5329bc .
 
 # p:summary: about 80 words in all: the change, then how it will be done. Why it matters stands in `p:why`. Write it for somebody who has nothing else open. Nothing below repeats it.
 # Something that matters and is not known is an open question. It stands once, in the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Its entry has `p:readAs p:asOpenQuestion`. Until there is such a plan, write the question in the description of the pull request that brings this one, and put it to the owner when they are asked to agree to it.

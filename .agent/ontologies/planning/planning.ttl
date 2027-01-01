@@ -879,20 +879,13 @@ plan:title a owl:DatatypeProperty ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Plan plan:DecisionRecord plan:ThingInUse ) ] ;
   rdfs:range xsd:string .
 
-plan:priority a owl:DatatypeProperty ;
-  dcterms:identifier "01a2ae99-3b9b-7bc5-bdf2-61a5dcf74f1a" ;
-  rdfs:label "priority"@en ;
-  skos:definition "How early the work of the initiative is chosen among initiatives. 1 is first."@en ;
-  rdfs:domain plan:Initiative ;
-  rdfs:range xsd:integer .
-
 plan:place a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-70bc-a509-3bfe43c2e82f" ;
   rdfs:label "place"@en ;
   skos:definition "The position in the order of its parent, counted from 1."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:Stage plan:PullRequest plan:Step plan:Entry ) ] ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Stage plan:PullRequest plan:Step plan:Entry ) ] ;
   rdfs:range xsd:integer ;
-  skos:scopeNote "Of an entry, it is the position among the entries of its field, counted from 1."@en .
+  skos:scopeNote "Of an entry, it is the position among the entries of its field, counted from 1. No plan has one: what comes before what follows from what each plan waits for."@en .
 
 plan:appetite a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7339-ad5c-27acb400e852" ;
@@ -2367,10 +2360,8 @@ plan:stateStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-73d2-a6d9-8f8
   plan:staysBecause "It is there to change. `step-not-declared` holds each change to the steps that are allowed." .
 plan:titleStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-775d-8cc8-4d39d911d857" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;
   plan:staysBecause "The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`." .
-plan:priorityStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7fa6-9a0a-e3792f094848" ; plan:ofProperty plan:priority ; plan:staysFrom plan:never ;
-  plan:staysBecause "It is one order over all initiatives, and is set again when one comes or ends." .
 plan:placeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7617-8be8-fb3ecaaa7028" ; plan:ofProperty plan:place ; plan:staysFrom plan:never ;
-  plan:staysBecause "It is set again when a plan comes, goes or is moved in the order." .
+  plan:staysBecause "It is set again when a stage, a pull request, a step or an entry comes, goes or is moved." .
 plan:appetiteStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-796b-8924-40019568d771" ; plan:ofProperty plan:appetite ; plan:staysFrom plan:never ;
   plan:staysBecause "It may be lowered at any time. `appetite-raised` shows one that is raised, and asks for a step back." .
 plan:whyDroppedStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7b4a-be5b-3b67102806fd" ; plan:ofProperty plan:whyDropped ; plan:staysFrom plan:never ;

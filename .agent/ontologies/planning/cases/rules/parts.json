@@ -547,7 +547,7 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
+              "from": "    at: 2026-01-06T09:00:00Z\n    version: 01a2d349-6980-7d2b-8068-183c633fa052\n",
               "to": "    at: 2026-01-06T09:00:00Z\n"
             }
           ]

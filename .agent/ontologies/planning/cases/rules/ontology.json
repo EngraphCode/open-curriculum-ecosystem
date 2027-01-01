@@ -501,7 +501,7 @@
             {
               "ontology": "vision.ttl",
               "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
-              "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:priority"
+              "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:appetite"
             },
             {
               "stampOntology": true
@@ -1446,7 +1446,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
-              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done ; plan:priority 1 .\n"
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done ; plan:appetite 1 .\n"
             },
             {
               "stampOntology": true
@@ -1860,7 +1860,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:MarkOfPart a owl:Class ;",
-              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:priority 1 .\n\nplan:MarkOfPart a owl:Class ;"
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:appetite 1 .\n\nplan:MarkOfPart a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -1955,7 +1955,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:Place a owl:Class ;",
-              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" ; plan:priority 1 .\n\nplan:Place a owl:Class ;"
+              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" ; plan:appetite 1 .\n\nplan:Place a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -2067,7 +2067,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" ; plan:priority 1 .\n\nplan:PlaceFault a owl:Class ;"
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" ; plan:appetite 1 .\n\nplan:PlaceFault a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -2272,7 +2272,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:SaidWord a owl:Class ;",
-              "to": "plan:aWord a plan:SaidWord ; plan:saidBy plan:Plan ; plan:saidIn plan:command ; plan:saidText \"x\" ; plan:isPath true ; plan:priority 1 .\n\nplan:SaidWord a owl:Class ;"
+              "to": "plan:aWord a plan:SaidWord ; plan:saidBy plan:Plan ; plan:saidIn plan:command ; plan:saidText \"x\" ; plan:isPath true ; plan:appetite 1 .\n\nplan:SaidWord a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -2341,7 +2341,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:RepositoryList a owl:Class ;",
-              "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" ; plan:readWith \"example\" ; plan:priority 1 .\n\nplan:RepositoryList a owl:Class ;"
+              "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" ; plan:readWith \"example\" ; plan:appetite 1 .\n\nplan:RepositoryList a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -2743,7 +2743,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
-              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ; plan:priority 1 ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ; plan:appetite 1 ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
             },
             {
               "stampOntology": true

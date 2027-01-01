@@ -1,10 +1,9 @@
 ---
 id: 01a2b1d5-c527-76b5-8129-d9fd40bed646
-version: 01a2b941-41ff-709f-8b38-308a56a6a9da
+version: 01a2d349-6980-7eb0-86ab-c0ecddc6197a
 type: StrategicPlan
 title: An evening out without a car
 state: active
-place: 1
 appetite: 3
 serves:
   - id: 01a2b1d5-c527-76cb-8d46-40ee1f4e8f14
@@ -25,7 +24,7 @@ criteria:
 agreed:
   - id: 01a2b1d5-c527-7a99-8324-0c4d330f4123
     at: 2026-01-06T09:00:00Z
-    version: 01a2b941-41ff-7a1e-8fe5-4cb8c28a5ac1
+    version: 01a2d349-6980-797c-8d02-62c656283aba
 ---
 
 # An evening out without a car

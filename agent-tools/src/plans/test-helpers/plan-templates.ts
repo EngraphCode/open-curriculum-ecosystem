@@ -49,7 +49,6 @@ const deliveryPlan = `${PREFIXES}
   p:title "A bed of beans" ;
   p:state p:live ;
   p:workKind p:newWork ;
-  p:place 1 ;
   p:serves :${id('12')} ;
   p:advances :${id('13')} ;
   p:hasStoppingCriterion :${id('14')} ;

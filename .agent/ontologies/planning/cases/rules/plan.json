@@ -225,11 +225,6 @@
             },
             {
               "in": "example/delivery-plans/more.md",
-              "from": "place: 2\n",
-              "to": "place: 3\n"
-            },
-            {
-              "in": "example/delivery-plans/more.md",
               "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
               "to": ""
             },
@@ -688,11 +683,6 @@
             "copy": "example/delivery-plans/book.md",
             "to": "example/delivery-plans/more.md",
             "title": "One more book"
-          },
-          {
-            "in": "example/delivery-plans/more.md",
-            "from": "place: 2\n",
-            "to": "place: 3\n"
           }
         ]
       ]
@@ -1247,7 +1237,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://example.org/news/1\n"
             }
           ],
@@ -1409,7 +1399,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             }
           ],

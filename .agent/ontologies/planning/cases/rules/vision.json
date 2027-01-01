@@ -446,7 +446,7 @@
             {
               "in": "example/planning-vision.md",
               "from": "title: The vision of the tool library\n",
-              "to": "title: The vision of the tool library\npriority: 1\n"
+              "to": "title: The vision of the tool library\nappetite: 1\n"
             }
           ]
         },

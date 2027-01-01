@@ -28,11 +28,6 @@
         "in": "another/initiatives/lending.md",
         "from": "plan: {vision}",
         "to": "plan: {new1}"
-      },
-      {
-        "in": "another/initiatives/lending.md",
-        "from": "priority: 1",
-        "to": "priority: 2"
       }
     ],
     "a repair of its own stands in the other repository": [
@@ -371,7 +366,7 @@
             },
             {
               "in": "another/initiatives/lending.md",
-              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2bce5-644b-7c9c-8e75-487223590216\n",
+              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2d349-6980-7695-8b34-38b0db34e2ff\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]

@@ -1,13 +1,13 @@
 {
   "texts": {
     "a second criterion": "  - id: {new5}\n    text: Each tool has a label.\n    proofs:\n      - id: {new6}\n        kind: observation\n        shows: Somebody reads the labels.\n",
-    "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n"
+    "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n"
   },
   "steps": {
     "the shelf has no agreement of its own": [
       {
         "in": "example/delivery-plans/shelf.md",
-        "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
+        "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
         "to": ""
       }
     ],
@@ -132,11 +132,6 @@
         "copy": "example/initiatives/borrowing.md",
         "to": "example/initiatives/more.md",
         "title": "More neighbours"
-      },
-      {
-        "in": "example/initiatives/more.md",
-        "from": "priority: 1",
-        "to": "priority: 2"
       }
     ],
     "the ladder serves the second initiative": [
@@ -308,7 +303,9 @@
             "in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
             "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)"
           ],
-          "also": ["agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)"],
+          "also": [
+            "agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)"
+          ],
           "changes": [
             {
               "do": "a second initiative"
@@ -339,7 +336,9 @@
             "in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
             "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)"
           ],
-          "also": ["agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)"],
+          "also": [
+            "agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -356,7 +355,9 @@
             "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)",
             "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
           ],
-          "also": ["agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)"],
+          "also": [
+            "agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)"
+          ],
           "changes": [
             {
               "do": "the ladder is repaired by a work plan"
@@ -465,11 +466,6 @@
             "title": "More loans"
           },
           {
-            "in": "example/strategic-plans/more.md",
-            "from": "place: 1",
-            "to": "place: 2"
-          },
-          {
             "agree": "example/strategic-plans/more.md"
           },
           {
@@ -484,11 +480,6 @@
             "in": "example/delivery-plans/book.md",
             "from": "    criterion: {strat-c2}\n",
             "to": "    criterion: b0000009-0000-7000-8000-00000000000d\n"
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "place: 2",
-            "to": "place: 1"
           }
         ]
       ]
@@ -501,7 +492,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
               "to": ""
             },
             {
@@ -547,7 +538,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
               "to": ""
             },
             {
@@ -572,11 +563,6 @@
             },
             {
               "mainHeldThis": true
-            },
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "place: 1\nserves",
-              "to": "serves"
             },
             {
               "in": "example/delivery-plans/shelf.md",
@@ -591,7 +577,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
               "to": ""
             },
             {
@@ -616,11 +602,6 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "place: 1\nserves",
-              "to": "serves"
-            },
-            {
-              "in": "example/delivery-plans/shelf.md",
               "from": "serves:\n  - id: {shelf-serves}\n    plan: {strat}\nadvances:\n  - id: {shelf-advances}\n    criterion: {strat-c}\n  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
               "to": "restores:\n  - id: {shelf-serves}\n    thing: {thing}\n"
             },
@@ -631,11 +612,6 @@
               "in": "example/delivery-plans/shelf.md",
               "from": "restores:\n  - id: {shelf-serves}\n    thing: {thing}\n",
               "to": "serves:\n  - id: {shelf-serves}\n    plan: {strat}\nadvances:\n  - id: {shelf-advances}\n    criterion: {strat-c}\n  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n"
-            },
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "serves:\n  - id: {shelf-serves}",
-              "to": "place: 1\nserves:\n  - id: {shelf-serves}"
             }
           ]
         },
@@ -644,18 +620,13 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
               "to": ""
             },
             {
               "copy": "example/strategic-plans/first-loans.md",
               "to": "example/strategic-plans/more.md",
               "title": "More loans"
-            },
-            {
-              "in": "example/strategic-plans/more.md",
-              "from": "place: 1",
-              "to": "place: 2"
             },
             {
               "agree": "example/strategic-plans/more.md"
@@ -1029,7 +1000,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
               "to": ""
             },
             {
@@ -1237,11 +1208,6 @@
               "title": "More neighbours"
             },
             {
-              "in": "example/initiatives/more.md",
-              "from": "priority: 1",
-              "to": "priority: 2"
-            },
-            {
               "mainHeldThis": true
             },
             {
@@ -1251,7 +1217,7 @@
             },
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
+              "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2d349-6980-7d2b-8068-183c633fa052\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]
@@ -1301,9 +1267,7 @@
           "also": ["delivery-plan-parent at example/delivery-plans/shelf.md"]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "place": "example/tests/loans.test.ts"
@@ -1349,7 +1313,7 @@
           },
           {
             "in": "example/delivery-plans/book.md",
-            "from": "place: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+            "from": "serves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
             "to": "restores:\n  - id: {book-serves}\n    thing: {thing}\n"
           }
         ],
@@ -1360,23 +1324,18 @@
             "title": "More neighbours"
           },
           {
-            "in": "example/initiatives/more.md",
-            "from": "priority: 1",
-            "to": "priority: 2"
-          },
-          {
             "copy": "example/strategic-plans/first-loans.md",
             "to": "example/strategic-plans/more.md",
             "title": "More loans"
           },
           {
             "in": "example/strategic-plans/more.md",
-            "from": "state: active\nplace: 1",
-            "to": "state: sketch\nplace: 2"
+            "from": "state: active",
+            "to": "state: sketch"
           },
           {
             "in": "example/strategic-plans/more.md",
-            "from": "agreed:\n  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
+            "from": "agreed:\n  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2d349-6980-7d2b-8068-183c633fa052\n",
             "to": ""
           },
           {

@@ -1,11 +1,10 @@
 ---
 id: 01a2b1d5-c776-717b-8780-18c4eeebe65e
-version: 01a2b929-12d1-7335-82ef-9c6f82008847
+version: 01a2d349-6980-77d0-87a5-9981749c45ff
 type: DeliveryPlan
 title: Two streets side by side
 state: named
 kind: new work
-place: 2
 serves:
   - id: 01a2b1d5-c776-722d-88e2-a9d30cb170f0
     plan: 01a2b1d5-c527-76b5-8129-d9fd40bed646

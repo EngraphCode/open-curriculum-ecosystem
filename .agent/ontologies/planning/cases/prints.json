@@ -222,7 +222,7 @@
         },
         {
           "in": "example/delivery-plans/more-1.md",
-          "from": "state: named\nkind: new work\nplace: 2",
+          "from": "state: named\nkind: new work",
           "to": "state: live\nkind: bug fix"
         },
         {
@@ -524,11 +524,6 @@
           "copy": "example/initiatives/borrowing.md",
           "to": "example/initiatives/more.md",
           "title": "More neighbours"
-        },
-        {
-          "in": "example/initiatives/more.md",
-          "from": "priority: 1",
-          "to": "priority: 2"
         },
         {
           "in": "example/initiatives/more.md",
@@ -867,16 +862,11 @@
         },
         {
           "write": "example/delivery-plans/upkeep.md",
-          "text": "---\nid: d0000007-0000-7000-8000-000000000010\nversion: new\ntype: DeliveryPlan\ntitle: Sharpen the tools\nstate: live\nkind: maintenance\nplace: 3\nserves:\n  - id: d0000007-0000-7000-8000-000000000011\n    plan: {strat}\nadvances:\n  - id: d0000007-0000-7000-8000-000000000012\n    criterion: {strat-c}\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000007-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000007-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000007-0000-7000-8000-000000000017\n      plan: d0000007-0000-7000-8000-000000000018\n  - id: d0000007-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000007-0000-7000-8000-00000000001a\n      stopping_criterion: d0000007-0000-7000-8000-000000000015\n  - id: d0000007-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000007-0000-7000-8000-00000000001d\n      pull_request: d0000007-0000-7000-8000-00000000001e\nstages:\n  - id: d0000007-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000007-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000007-0000-7000-8000-000000000023\n            plan: d0000007-0000-7000-8000-000000000018\n---\n\n# Sharpen the tools\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+          "text": "---\nid: d0000007-0000-7000-8000-000000000010\nversion: new\ntype: DeliveryPlan\ntitle: Sharpen the tools\nstate: live\nkind: maintenance\nserves:\n  - id: d0000007-0000-7000-8000-000000000011\n    plan: {strat}\nadvances:\n  - id: d0000007-0000-7000-8000-000000000012\n    criterion: {strat-c}\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000007-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000007-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000007-0000-7000-8000-000000000017\n      plan: d0000007-0000-7000-8000-000000000018\n  - id: d0000007-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000007-0000-7000-8000-00000000001a\n      stopping_criterion: d0000007-0000-7000-8000-000000000015\n  - id: d0000007-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000007-0000-7000-8000-00000000001d\n      pull_request: d0000007-0000-7000-8000-00000000001e\nstages:\n  - id: d0000007-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000007-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000007-0000-7000-8000-000000000023\n            plan: d0000007-0000-7000-8000-000000000018\n---\n\n# Sharpen the tools\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
         },
         {
           "write": "example/work-plans/upkeep.md",
           "text": "---\nid: d0000007-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Sharpen the tools, the job\nstate: open\nkind: maintenance\nserves:\n  - id: d0000007-0000-7000-8000-000000000030\n    plan: d0000007-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/upkeep.md\ndecisions:\n  - id: d0000007-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000007-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000007-0000-7000-8000-000000000035\n    path: example/shelf/upkeep.md\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Sharpen the tools, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
-        },
-        {
-          "in": "example/delivery-plans/book.md",
-          "from": "place: 2\n",
-          "to": "place: 4\n"
         },
         {
           "mainHeldThis": true
@@ -962,7 +952,7 @@
         },
         {
           "in": "example/delivery-plans/book.md",
-          "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+          "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
           "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n"
         }
       ],
@@ -1096,7 +1086,7 @@
         },
         {
           "in": "example/delivery-plans/book.md",
-          "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+          "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
           "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n"
         },
         {
@@ -1549,8 +1539,8 @@
         },
         {
           "in": "example/initiatives/repair.md",
-          "from": "state: active\npriority: 1\n",
-          "to": "state: retired\nwhy_dropped: Nobody came to mend.\nreconsider_when: Three households ask for it.\npriority: 2\n"
+          "from": "state: active\n",
+          "to": "state: retired\nwhy_dropped: Nobody came to mend.\nreconsider_when: Three households ask for it.\n"
         },
         {
           "copy": "example/initiatives/borrowing.md",
@@ -1559,8 +1549,8 @@
         },
         {
           "in": "example/initiatives/garden.md",
-          "from": "state: active\npriority: 1\n",
-          "to": "state: inactive\npriority: 3\n"
+          "from": "state: active\n",
+          "to": "state: inactive\n"
         }
       ],
       "sections": {

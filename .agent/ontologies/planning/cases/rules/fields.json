@@ -254,11 +254,12 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "place: 1\n",
-              "to": "place: \"1\"\n"
+              "from": "appetite: 3\n",
+              "to": "appetite: \"3\"\n"
             }
           ],
-          "also": ["strategic-plan-place at example/strategic-plans/first-loans.md"]
+          "also": ["strategic-plan-appetite at example/strategic-plans/first-loans.md"],
+          "alsoAsks": ["strategic-plan-appetite-size at example/strategic-plans/first-loans.md"]
         },
         {
           "at": ["example/strategic-plans/first-loans.md"],

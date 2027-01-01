@@ -19,7 +19,7 @@
   a p:DeliveryPlan ;
   # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
   # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
-  p:hasVersion v:01a2d0fd-6ba9-75f9-84d0-144f305d1d0e ;
+  p:hasVersion v:01a2d350-7cdb-76f2-85dd-6b04423059ca ;
   # p:title: The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
   # A plan has exactly one `title`, in words.
   p:title "What is near one stop" ;
@@ -39,9 +39,6 @@
   # `p:bugFix`: Upkeep that restores behaviour that worked before. Putting right the plan's own work is no bug fix.
   # `p:maintenance`: Upkeep that keeps a thing in use working while nothing is broken, such as following a change outside, other than a critical advisory, or removing what nothing uses. It changes nothing about what the thing is for or what its users can do: work that does is new work.
   p:workKind p:newWork ;
-  # p:place: The position in the order of its parent, counted from 1.
-  # A delivery plan with `serves` has one `place`, a whole number from 1, and one with `restores` has none.
-  p:place 1 ;
   # p:serves: The plan one level up, for the sake of which this plan exists.
   # `serves` has one entry, whose `plan` is the `id` of one strategic plan.
   p:serves :01a2b1d5-c52c-78ca-91c8-230de2257159 ;

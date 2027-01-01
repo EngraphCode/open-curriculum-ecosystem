@@ -488,7 +488,6 @@ id: ${WORK_PLAN}
 type: DeliveryPlan
 title: The terms
 state: named
-place: 1
 restores:
   - id: ${LINK}
     of: a list
@@ -518,7 +517,6 @@ They agree. ![The list](list.png)
 
   it.each([
     ['its intent', 'They agree.', 'They differ.'],
-    ['its place', 'place: 1', 'place: 2'],
     ['its parent', 'of: a list', 'of: a page'],
     ['its criterion', 'They load', 'They are read'],
     ['its summary', 'One list of them.', 'Two lists of them.'],

@@ -70,27 +70,7 @@
         "to": ""
       }
     ],
-    "the shelf, which is live, has its place after the book": [
-      {
-        "in": "example/delivery-plans/book.md",
-        "from": "place: 2\n",
-        "to": "place: 3\n"
-      },
-      {
-        "in": "example/delivery-plans/shelf.md",
-        "from": "state: live\nkind: new work\nplace: 1\n",
-        "to": "state: live\nkind: new work\nplace: 2\n"
-      },
-      {
-        "in": "example/delivery-plans/book.md",
-        "from": "place: 3\n",
-        "to": "place: 1\n"
-      },
-      {
-        "agree": "example/delivery-plans/shelf.md"
-      }
-    ],
-    "a further plan has its place after the book, and is written in full": [
+    "a further plan is written in full, while the book is only named": [
       {
         "copy": "example/delivery-plans/book.md",
         "to": "example/delivery-plans/more-1.md",
@@ -103,8 +83,8 @@
       },
       {
         "in": "example/delivery-plans/more-1.md",
-        "from": "state: named\nkind: new work\nplace: 2",
-        "to": "state: written\nkind: new work\nplace: 3"
+        "from": "state: named\nkind: new work",
+        "to": "state: written\nkind: new work"
       },
       {
         "in": "example/delivery-plans/more-1.md",
@@ -138,46 +118,6 @@
       "rule": "place-taken-twice",
       "refused": [
         {
-          "at": ["example/strategic-plans/first-loans.md", "example/strategic-plans/more-1.md"],
-          "changes": [
-            {
-              "copy": "example/strategic-plans/first-loans.md",
-              "to": "example/strategic-plans/more-1.md",
-              "title": "More loans 1"
-            },
-            {
-              "in": "example/strategic-plans/more-1.md",
-              "from": "state: active\nplace: 1",
-              "to": "state: sketch\nplace: 1"
-            }
-          ]
-        },
-        {
-          "at": ["example/initiatives/borrowing.md", "example/initiatives/more-1.md"],
-          "changes": [
-            {
-              "copy": "example/initiatives/borrowing.md",
-              "to": "example/initiatives/more-1.md",
-              "title": "Neighbours lend 1"
-            },
-            {
-              "in": "example/initiatives/more-1.md",
-              "from": "state: active\npriority: 1",
-              "to": "state: active\npriority: 1"
-            }
-          ]
-        },
-        {
-          "at": ["example/delivery-plans/shelf.md", "example/delivery-plans/book.md"],
-          "changes": [
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "place: 2\n",
-              "to": "place: 1\n"
-            }
-          ]
-        },
-        {
           "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
@@ -188,35 +128,28 @@
           ]
         },
         {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "do": "the sign and the list stand in one stage, in two pull requests"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      - id: {pr2}\n        place: 2\n",
+              "to": "      - id: {pr2}\n        place: 1\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            }
+          ]
+        },
+        {
           "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
               "from": "  - id: {card-2}\n    place: 2",
               "to": "  - id: {card-2}\n    place: 1"
-            }
-          ]
-        },
-        {
-          "at": ["example/initiatives/borrowing.md", "example/initiatives/more-1.md"],
-          "changes": [
-            {
-              "copy": "example/initiatives/borrowing.md",
-              "to": "example/initiatives/more-1.md",
-              "title": "Neighbours lend 1"
-            },
-            {
-              "in": "example/initiatives/more-1.md",
-              "from": "state: active\n",
-              "to": "state: retired\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\n"
-            },
-            {
-              "in": "example/initiatives/more-1.md",
-              "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
-              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
-            },
-            {
-              "agree": "example/initiatives/more-1.md"
             }
           ]
         }
@@ -230,15 +163,13 @@
           },
           {
             "in": "example/strategic-plans/more-1.md",
-            "from": "state: active\nplace: 1",
-            "to": "state: sketch\nplace: 2"
+            "from": "state: active",
+            "to": "state: sketch"
           }
         ],
         [
           {
-            "in": "example/delivery-plans/book.md",
-            "from": "place: 2\n",
-            "to": "place: 7\n"
+            "do": "the sign and the list stand in one stage, in two pull requests"
           }
         ]
       ]
@@ -383,16 +314,7 @@
               "in": "example/delivery-plans/book.md",
               "from": "title: The loans book\n",
               "to": "title: The loans book\nwaits_for:\n  - id: {new2}\n    plan: {shelf}\n"
-            },
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "place: 2\n",
-              "to": "place: 1\n"
             }
-          ],
-          "also": [
-            "place-taken-twice at example/delivery-plans/book.md",
-            "place-taken-twice at example/delivery-plans/shelf.md"
           ]
         },
         {
@@ -499,13 +421,13 @@
             },
             {
               "in": "example/delivery-plans/ladders.md",
-              "from": "place: 2\n",
-              "to": "place: 3\nwaits_for:\n  - id: {new1}\n    plan: {book}\n"
+              "from": "serves:\n",
+              "to": "waits_for:\n  - id: {new1}\n    plan: {book}\nserves:\n"
             },
             {
               "in": "example/delivery-plans/book.md",
-              "from": "place: 2\n",
-              "to": "place: 2\nwaits_for:\n  - id: {new2}\n    plan: {shelf}\n"
+              "from": "serves:\n",
+              "to": "waits_for:\n  - id: {new2}\n    plan: {shelf}\nserves:\n"
             },
             {
               "copy": "example/work-plans/sign.md",
@@ -598,11 +520,6 @@
             "copy": "example/delivery-plans/book.md",
             "to": "example/delivery-plans/more.md",
             "title": "More of it"
-          },
-          {
-            "in": "example/delivery-plans/more.md",
-            "from": "place: 2\n",
-            "to": "place: 3\n"
           },
           {
             "in": "example/delivery-plans/book.md",
@@ -1080,12 +997,7 @@
         ],
         [
           {
-            "do": "the shelf, which is live, has its place after the book"
-          }
-        ],
-        [
-          {
-            "do": "a further plan has its place after the book, and is written in full"
+            "do": "a further plan is written in full, while the book is only named"
           }
         ]
       ]

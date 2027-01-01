@@ -1,11 +1,10 @@
 ---
 id: 01a2b0f0-7317-7728-8492-8b6372b4f76a
-version: 01a2b929-0fc1-7018-884b-271ec4a209b3
+version: 01a2d349-6980-7605-807f-6ac0070b16b9
 type: DeliveryPlan
 title: The ladder on its rail
 state: done
 kind: new work
-place: 1
 serves:
   - id: 01a2b0f0-7317-7640-8afe-f92b3795e84e
     plan: 01a2b0f0-7317-77f4-8bd9-28e205c89660
