@@ -35,17 +35,18 @@ async function readPast(
   }
   const { lists, goals, plans } = files.value;
   const before = new Set(plans.texts.keys());
+  const now = new Set([...today.texts.keys(), ...today.unread]);
   // Where git says that a file was moved, that stands.
-  const moved = new Map([...nowTurtle(before, new Set(today.texts.keys())), ...past.moved]);
+  const moved = new Map([...nowTurtle(before, now), ...past.moved]);
   const loaded = await graphThen(past, today, plans, forms);
   if (!loaded.ok) {
     return loaded;
   }
   const { graph, unread } = loaded.value;
   const ids = idsIn(graph, forms);
-  const moves = [...moved].flatMap(([then, now]) => {
-    const id = ids.get(then);
-    return id === undefined ? [] : [[now, id] as const];
+  const moves = [...moved].flatMap(([from, to]) => {
+    const id = ids.get(from);
+    return id === undefined ? [] : [[to, id] as const];
   });
   return ok({
     repository: today.repository,
@@ -54,7 +55,10 @@ async function readPast(
     ids: new Map([...ids, ...moves]),
     graph,
     goals,
-    unread,
+    unread: unread.map((one) => {
+      const pathNow = moved.get(one.path);
+      return pathNow === undefined ? one : { ...one, pathNow };
+    }),
   });
 }
 

@@ -8,7 +8,7 @@ import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
 import { gitOver, type GitTree } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
-import { CRITERION, DELIVERY_PLAN, NOW, WORK_PLAN } from './test-helpers/samples.js';
+import { CRITERION, DELIVERY_PLAN, NOW, WORK_PLAN, workPlanText } from './test-helpers/samples.js';
 import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
 
@@ -118,6 +118,30 @@ describe('a plan that went from one repository to another, both merged', () => {
           { today: both, onMain: both },
         ),
       ).toMatchObject({ exitCode: 0, errors: [] });
+    },
+  );
+
+  const asPage = {
+    ...without(alpha, WORK_FILE),
+    [`${TIERS}/work-plan.md`]: workPlanText(),
+  };
+
+  it.each<[string, Tree, Tree]>([
+    ['is no good Turtle', alpha, { ...alpha, [WORK_FILE]: 'a b' }],
+    ['is a page', asPage, asPage],
+  ])(
+    'is refused where the first still has it in a file that cannot be read, since it %s',
+    async (_, onMain, today) => {
+      const both = { ...beta, [MOVED]: workPlanTurtle() };
+      const { exitCode, errors } = await runOver(
+        { today, onMain, says: ON_MAIN_ITSELF },
+        { today: both, onMain: both },
+      );
+
+      expect(exitCode).toBe(2);
+      expect(errors.join('\n')).toMatch(
+        /^one-id-twice-on-main: .*alpha\/\S+work-plan\.\S+ and beta\//u,
+      );
     },
   );
 

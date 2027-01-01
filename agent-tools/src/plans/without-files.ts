@@ -8,6 +8,7 @@ import type { Quad } from '@oaknational/graph-core/term';
 import type { FrontMatterGraph, PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 
 import type { RunSet } from './build-graph.js';
+import { idsGivenIn } from './find-plans.js';
 import { fileOf } from './places.js';
 import { PLAN_BASE } from './vocabulary.js';
 
@@ -35,16 +36,39 @@ export function withoutIds(graph: FrontMatterGraph, ids: ReadonlySet<string>): F
   };
 }
 
-/** What main held without each plan that has one of these ids, and without all that stands in its file. */
-function withoutPlans(graph: FrontMatterGraph, ids: ReadonlySet<string>): FrontMatterGraph {
+/** The address of each plan of main that has one of these ids, and of all that stands in its file. */
+export function addressesOf(
+  { origins }: Pick<FrontMatterGraph, 'origins'>,
+  ids: ReadonlySet<string>,
+): ReadonlySet<string> {
   const files = new Set(
     [...ids].flatMap((id) => {
-      const origin = graph.origins.get(`${PLAN_BASE}${id}`);
+      const origin = origins.get(`${PLAN_BASE}${id}`);
       return origin === undefined ? [] : [fileOf(origin)];
     }),
   );
-  const addresses = [...graph.origins].filter(([, origin]) => files.has(fileOf(origin)));
-  return withoutIds(graph, new Set(addresses.map(([address]) => address)));
+  return new Set(
+    [...origins].filter(([, origin]) => files.has(fileOf(origin))).map(([address]) => address),
+  );
+}
+
+/**
+ * The ids of the plans that are left out: those that main has for the files, and those that stand in
+ * them now. None that a plan which stays has now.
+ */
+function idsGone(
+  out: readonly (Pick<OutFile, 'idBefore'> & { readonly text?: string })[],
+  stay: RunSet['plans'],
+): ReadonlySet<string> {
+  const ids = new Set(
+    out.flatMap(({ idBefore, text = '' }) => [
+      ...(idBefore === undefined ? [] : [idBefore]),
+      ...idsGivenIn(text),
+    ]),
+  );
+  const now = ids.size === 0 ? [] : stay.flatMap(({ text }) => idsGivenIn(text));
+  const stands = new Set(now);
+  return new Set([...ids].filter((id) => !stands.has(id)));
 }
 
 /** A file that is left out of a run. */
@@ -57,23 +81,22 @@ export interface OutFile extends PlanOrigin {
 
 /**
  * Leave files out of a run. What main held of a plan of today that is left out goes with it, since the
- * plan would otherwise be taken for one that is gone.
+ * plan would otherwise be taken for one that is gone. It stays where another file has that plan now.
  */
 export function withoutFiles(run: RunSet, out: readonly OutFile[]): RunSet {
   const today = new Set(out.filter(({ isOnMain }) => isOnMain !== true).map(fileOf));
   const either = new Set(out.map(fileOf));
   const stays = (file: PlanOrigin): boolean => !today.has(fileOf(file));
-  const ids = new Set(
-    [...out, ...run.plans.filter((plan) => !stays(plan))].flatMap(({ idBefore }) => idBefore ?? []),
-  );
-  const { plans, records, main, goals = [], goalsOnMain = [] } = run;
+  const { records, main, goals = [], goalsOnMain = [] } = run;
+  const plans = run.plans.filter(stays);
+  const ids = idsGone([...out, ...run.plans.filter((plan) => !stays(plan))], plans);
   return {
     ...run,
-    plans: plans.filter(stays),
+    plans,
     records: records.filter(stays),
     goals: goals.filter(stays),
     goalsOnMain: goalsOnMain.filter((file) => !either.has(fileOf(file))),
-    main: ids.size === 0 ? main : main.map((graph) => withoutPlans(graph, ids)),
+    main: ids.size === 0 ? main : main.map((graph) => withoutIds(graph, addressesOf(graph, ids))),
   };
 }
 

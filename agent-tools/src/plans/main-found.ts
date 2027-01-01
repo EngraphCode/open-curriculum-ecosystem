@@ -32,6 +32,8 @@ export interface Today {
   readonly lists: PlanLists;
   /** The text of every Markdown file as it is now, and of the page of every plan in Turtle, by its path from the top. */
   readonly texts: ReadonlyMap<string, string>;
+  /** The path of every file that is there and cannot be read as a plan. */
+  readonly unread: readonly string[];
 }
 
 /** The lists of main, and those by which its plans are found, which are today's where main had none. */

@@ -11,6 +11,7 @@ import { ok, type Result } from '@oaknational/result';
 import type { CouldNotRunError } from './command-result.js';
 import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
 import { placesIn, type PlaceFinder } from './find-places.js';
+import { idsGivenIn } from './find-plans.js';
 import type { GoalFile } from './goals/read-goals.js';
 import type { GoalsOfRun } from './load-run.js';
 import { readMain, type Reading } from './main-plans.js';
@@ -58,7 +59,8 @@ async function withMain(
 ): Promise<Result<Read, CouldNotRunError>> {
   const { repository, checkout, lists } = found;
   const texts = new Map(found.texts.map(({ path, text }) => [path, text]));
-  const today = { repository, checkout, lists: lists.lists, texts };
+  const unreadToday = found.unread.map(({ path }) => path);
+  const today = { repository, checkout, lists: lists.lists, texts, unread: unreadToday };
   const main = await readMain(today, sources);
   if (!main.ok) {
     return main;
@@ -75,7 +77,8 @@ async function withMain(
     return idBefore === undefined ? plan : { ...plan, idBefore };
   });
   const unread = found.unread.map((one) => {
-    const idBefore = ids.get(one.path);
+    // A page that took the place of Turtle, or that was moved, is known by the id that stands in it.
+    const idBefore = ids.get(one.path) ?? idsGivenIn(texts.get(one.path) ?? '')[0];
     return { repository, ...one, ...(idBefore !== undefined && { idBefore }) };
   });
   return ok({
@@ -100,15 +103,12 @@ const goalsOf = (all: readonly Read[]): GoalsOfRun => ({
   goalsOnMain: all.flatMap(({ main }) => main.goals),
 });
 
-/** What cannot be read as a plan in every repository, today and on main. A file that cannot be read on either is told once. */
+/** What cannot be read as a plan in every repository, today and on main. */
 const unreadOf = (all: readonly Read[]): Pick<PlanSet, 'unread' | 'unreadOnMain'> => ({
   unread: all.flatMap(({ unread }) => unread),
-  unreadOnMain: all.flatMap(({ repository, main, unread }) => {
-    const today = new Set(unread.map(({ path }) => path));
-    return main.unread
-      .filter(({ path }) => !today.has(path))
-      .map((one) => ({ repository, ...one }));
-  }),
+  unreadOnMain: all.flatMap(({ repository, main }) =>
+    main.unread.map((one) => ({ repository, ...one })),
+  ),
 });
 
 /** The plans of every repository as one set, with the records, and with what main held of them. */

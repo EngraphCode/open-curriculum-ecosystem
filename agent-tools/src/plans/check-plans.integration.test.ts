@@ -75,6 +75,22 @@ describe('a check of plans', () => {
     ]);
   });
 
+  it('tells a file of goals once that cannot be read today nor on main, and says both', async () => {
+    const goals = [{ repository: 'alpha', path: 'goals/2026-01-01.ttl', text: 'a b' }];
+    const run = { repositories: ['alpha'], plans: plansOf(), records: [], main: [] };
+
+    const result = await checkPlans(
+      { ...run, lists: NO_LISTS, goals, goalsOnMain: goals },
+      ontology,
+      NO_PLACES,
+      NOW,
+    );
+
+    const { faults } = unwrapOrThrow(result);
+    expect(faults).toMatchObject([{ rule: 'bad-goals', place: 'alpha/goals/2026-01-01.ttl' }]);
+    expect(faults[0]?.message).toMatch(/^The file is not Turtle\. .*The main branch has it so: /u);
+  });
+
   it('runs the rules also over a plan that has a broken link', async () => {
     const work = late.replace(`serves: ${DELIVERY_PLAN}`, `serves: ${PROOF.replace('4', '9')}`);
 

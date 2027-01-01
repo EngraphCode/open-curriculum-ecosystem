@@ -67,6 +67,12 @@ function typesIn(fields: readonly Field[]): readonly string[] {
     .map((word) => word.slice(Math.max(word.lastIndexOf('#'), word.lastIndexOf('/')) + 1));
 }
 
+/** The ids that a text gives its plan, of which a good one has one. */
+export const idsGivenIn = (text: string): readonly string[] =>
+  readTop(text)
+    .filter(({ key }) => isScalar(key) && key.value === 'id')
+    .flatMap(({ value }) => (isScalar(value) ? [String(value.value)] : []));
+
 /** Whether a text gives one of these words as its `type`. */
 const isOfType = (fields: readonly Field[], words: ReadonlySet<string>): boolean =>
   typesIn(fields).some((word) => words.has(word));

@@ -109,6 +109,9 @@ ${isWrittenOut === true ? `:${id} p:hasStage :${STAGE} . :${STAGE} p:title "The 
 `,
 };
 
+/** The plan with a field that no plan has, so that it cannot be read. */
+const withFault = inForm.ttl().replace('p:title', 'p:colour "red" ; p:title');
+
 const LISTED = JSON.stringify({ read_with: ['alpha'] });
 
 const planAt = (form: Form, said?: Said, place = `${TIERS}/plan`): Tree => ({
@@ -255,7 +258,57 @@ describe('a plan in Turtle on main', () => {
     const { output } = await run(bad, bad);
 
     expect(output).toContain('Errors (1)');
-    expect(output.join('\n')).toContain(`- alpha/${TIERS}/plan.ttl: bad-turtle: `);
+    expect(output.join('\n')).toMatch(
+      /^- alpha\/\S+plan\.ttl: bad-turtle: .*Main at base .*--against/mu,
+    );
+  });
+
+  it('is told once where it was a page there, and is Turtle today that cannot be read', async () => {
+    const page = { [`${TIERS}/plan.md`]: '---\ntype: DeliveryPlan\n---\n' };
+    const { output } = await run(page, { [`${TIERS}/plan.ttl`]: 'a b' });
+
+    expect(output).toContain('Errors (1)');
+    expect(output.join('\n')).toMatch(/^- alpha\/\S+plan\.ttl: bad-turtle: .*Main at base /mu);
+  });
+
+  it('is told once for each of two files that have one id, today and on main', async () => {
+    const two = { ...planAt('ttl'), ...planAt('ttl', {}, `${TIERS}/copy`) };
+    const { output } = await run(two, two);
+
+    expect(output).toContain('Errors (2)');
+    expect(output.filter((line) => /: duplicate-id: .*Main at base /u.test(line))).toHaveLength(2);
+  });
+
+  it('is not missed where it was a page, and is Turtle today that cannot be read', async () => {
+    const { output } = await run(planAt('md'), { [`${TIERS}/plan.ttl`]: 'a b' });
+
+    expect(output).toContain('Errors (1)');
+    expect(output.join('\n')).not.toContain('it was agreed, and is gone');
+  });
+
+  it.each<[string, Form, Tree]>([
+    [
+      'its old page beside the Turtle that took its place, which has a fault',
+      'md',
+      { ...planAt('md'), [`${TIERS}/plan.ttl`]: withFault },
+    ],
+    ['a file at another place, which has a fault', 'ttl', { [`${TIERS}/other.ttl`]: withFault }],
+    ['a page that took the place of the Turtle', 'ttl', planAt('md')],
+  ])('is not missed where its id stands today in %s', async (_, form, today) => {
+    const { exitCode, output } = await run(planAt(form), today);
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toMatch(/: (?:unknown-key|plan-not-turtle): /u);
+    expect(output.join('\n')).not.toContain('it was agreed, and is gone');
+  });
+
+  it('is still compared where its old page stands beside the Turtle that took its place', async () => {
+    const today = { ...planAt('md'), ...planAt('ttl', { agreesTo: 'two' }) };
+    const { output } = await run(planAt('md'), today);
+
+    expect(output).toContain('Errors (2)');
+    expect(output.join('\n')).toContain(`- alpha/${TIERS}/plan.md: plan-not-turtle: `);
+    expect(output.join('\n')).toContain('its agreement is another');
   });
 
   it.each([

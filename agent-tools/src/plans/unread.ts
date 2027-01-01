@@ -12,12 +12,14 @@ import type { PlanFile, TextFile } from './file-system.js';
 export interface Unread {
   readonly path: string;
   readonly error: CouldNotRunError;
+  /** Where a file of main is today, where it was moved since. */
+  readonly pathNow?: string;
 }
 
 /** The same, with whose it is. */
 export interface UnreadIn extends Unread {
   readonly repository: string;
-  /** The id that the plan had on main, where that is known. */
+  /** The id that the plan had on main, or that stands in it now, where one is known. */
   readonly idBefore?: string;
 }
 

@@ -78,11 +78,10 @@ export async function loadRun(
     return pages;
   }
   const goals = readGoals(run.goals ?? [], ontology.terms);
-  if (!goals.ok) {
-    return goals;
-  }
   const then = readGoalsThen(run.goalsOnMain ?? [], ontology.terms);
-  return then.ok
-    ? ok({ pages: pages.value, goals: goals.value, goalsThen: then.value.quads })
-    : then;
+  if (goals.ok && then.ok) {
+    return ok({ pages: pages.value, goals: goals.value, goalsThen: then.value.quads });
+  }
+  // Those of main go with them, since a file that is left out today is then read on main no more.
+  return err([...(goals.ok ? [] : goals.error), ...(then.ok ? [] : then.error)]);
 }
