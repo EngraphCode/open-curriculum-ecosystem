@@ -1413,7 +1413,7 @@ Each was seen once.
   held more than its name says. What it changes: run each refused case of a rule that goes once more without the rule, give each
   that another rule still refuses to that rule, and look at each that now passes.
 
-## 2027-01-01: no plan states an order number or a priority (two Implementers for 4cc331)
+## 2027-01-01: no plan states an order number or a priority (three Implementers for 4cc331)
 
 Each was seen once.
 
@@ -1425,3 +1425,7 @@ Each was seen once.
   `reading.json`. `place` keeps its word, because stages have it, so the closed list of each level refuses a plan that states
   it. What it changes: before you write the case of a field that goes, look whether its word stays in the context, since
   that decides which rule has to refuse it.
+- **A term that goes can break a case of a rule that has nothing to do with it.** Two cases of `ontology-version` change the
+  ontology by quoting a few words of it, and the words were those of the definition of `priority`. None of the rules that
+  the change touched showed it: only the whole family `ontology` did, after the commit. What it changes: before a term
+  goes, search `cases/` for the words of its label, its definition and its notes, and not for its name alone.
