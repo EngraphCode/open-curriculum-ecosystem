@@ -1,0 +1,17 @@
+# Reads the last part of the address of each plan, and of each part that a file of Turtle holds by a relationship of the ontology, and whether each has an address at all.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    { ?subject plan:filePath ?file } UNION { ?field rdfs:subPropertyOf plan:holds . GRAPH plan:asWritten { ?holder ?field ?subject . ?subject ?property ?value } }
+    FILTER(isIRI(?subject) && !REGEX(STR(?subject), "^https://example[.]org/oce/planning/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"))
+  } UNION {
+    GRAPH plan:asWritten { ?subject ?property ?nameless }
+    FILTER(isIRI(?subject) && isBlank(?nameless))
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND("Each plan, and each part of one, has an address of its own, whose last part is a UUIDv7 in lower case. Here one has another, or none. Take one from `pnpm agent-tools:plans --ids 1`, which prints a new one, and write it wherever the old one is named." AS ?message)
+}

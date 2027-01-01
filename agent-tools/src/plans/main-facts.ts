@@ -101,11 +101,13 @@ export function mainFacts(
     : err({ ...derived.error, name: 'bad-relation' });
 }
 
-/** All that a query may ask for: what stands today, and what main held in a graph of its own. */
+/** All that a query may ask for: what stands today, and what main held and what the files say, each in a graph of its own. */
 export const dataOf = ({
   quads,
   onMain,
+  asWritten = [],
 }: {
   readonly quads: readonly Quad[];
   readonly onMain: readonly Quad[];
-}): readonly Quad[] => [...quads, ...onMain];
+  readonly asWritten?: readonly Quad[];
+}): readonly Quad[] => [...quads, ...onMain, ...asWritten];

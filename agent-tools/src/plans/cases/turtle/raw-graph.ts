@@ -1,6 +1,7 @@
 /**
  * The rules run over the statements of the Turtle themselves, with no page made of them and none of the
- * checks of the page's reader. So it shows what the ontology refuses by itself. The marks of a text
+ * checks of the page's reader. So it shows what the ontology refuses by itself. Beside them stands what each
+ * file says, as it is written, in a graph of its own. The marks of a text
  * are not made here, since they are made from a page: no finding about a version or an agreement
  * counts for anything.
  *
@@ -24,7 +25,7 @@ import { partFacts } from '../../run-facts.js';
 import { wholePlan } from '../../turtle-gains.js';
 import { givesPlace, PLACE } from '../../turtle-order.js';
 import { plansIn } from '../../turtle-subjects.js';
-import { PLAN } from '../../vocabulary.js';
+import { AS_WRITTEN, PLAN } from '../../vocabulary.js';
 import { wordsOf } from '../../words.js';
 
 type Laid = Omit<RunSet, 'main' | 'plans'> & {
@@ -35,6 +36,8 @@ type Laid = Omit<RunSet, 'main' | 'plans'> & {
 /** The plans of a run as statements, with what the file system says of each. */
 interface ReadPlans {
   readonly quads: Quad[];
+  /** Each statement of the files, as it is written. */
+  readonly written: Quad[];
   readonly origins: Map<string, PlanOrigin>;
   readonly wholes: Set<string>;
   readonly plans: PlanWithEntries[];
@@ -76,8 +79,9 @@ function readPlan(plan: PlanWithEntries, terms: PageTerms, read: ReadPlans): str
   }
   const { quads: joined, setAside, gains } = wholePlan(parsed.value, terms);
   const own = withoutPlaces(joined, terms);
-  for (const { subject } of own) {
+  for (const { subject, predicate, object } of parsed.value) {
     read.origins.set(subject.value, { repository, path });
+    read.written.push(quad(subject, predicate, object, namedNode(AS_WRITTEN)));
   }
   read.quads.push(...own);
   for (const address of plansIn(own, terms)) {
@@ -96,12 +100,18 @@ export async function judgeRaw(
   now: string,
 ): Promise<Found | string> {
   const { page: terms } = planWordsOf(ontology);
-  const read: ReadPlans = { quads: [], origins: new Map(), wholes: new Set(), plans: [] };
+  const read: ReadPlans = {
+    quads: [],
+    written: [],
+    origins: new Map(),
+    wholes: new Set(),
+    plans: [],
+  };
   const [why] = run.plans.flatMap((plan) => readPlan(plan, terms, read) ?? []);
   if (why !== undefined) {
     return why;
   }
-  const { quads, origins, wholes, plans } = read;
+  const { quads, written, origins, wholes, plans } = read;
   const pages = { quads, origins, typed: [], pages: new Map(), leftOut: [] };
   const found = await findOut(pages, { ...run, plans }, ontology, places);
   const stated = [
@@ -124,6 +134,7 @@ export async function judgeRaw(
       wholes,
       words: wordsOf(ontology.context),
       onMain: [],
+      asWritten: written,
     },
     ontology,
     now,

@@ -104,6 +104,11 @@ export const caseFile = z.strictObject({
   cases: z.array(
     z.strictObject({
       rule: z.string(),
+      /**
+       * True for a rule on what a file of Turtle says: its plans are written as Turtle, and it alone is held to what
+       * it finds in their statements, with no page read.
+       */
+      inTurtle: z.literal(true).optional(),
       refused: z.array(finding).min(1),
       twins: z.array(twin).min(1),
     }),
@@ -115,6 +120,8 @@ export type CaseFile = z.output<typeof caseFile>;
 /** The cases of a rule, with every block that they share typed out. */
 export interface RuleCases {
   readonly rule: string;
+  /** True where the rule is judged by itself, over the plans in Turtle. */
+  readonly inTurtle?: true | undefined;
   readonly refused: readonly (Omit<z.output<typeof finding>, 'changes'> & {
     readonly changes: readonly Change[];
   })[];

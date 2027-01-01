@@ -1,0 +1,511 @@
+{
+  "cases": [
+    {
+      "rule": "block-left-open",
+      "inTurtle": true,
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "```text\nA list.\n\n## Who gains"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Who gains",
+            "to": "```text\nA list.\n```\n\n## Who gains"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "heading-in-text",
+      "inTurtle": true,
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "Progress\n--------\n\nHalf is done.\n\n## Who gains"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    text: The page holds every tool.\n",
+              "to": "    text: |-\n      # Progress\n\n      Half is done.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Who gains",
+            "to": "Progress\n\n--------\n\nHalf is done.\n\n## Who gains"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Who gains",
+            "to": "### Progress\n\nHalf is done.\n\n## Who gains"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Who gains",
+            "to": "```text\n# Progress\n```\n\n## Who gains"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "html-in-text",
+      "inTurtle": true,
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "<p hidden>A list.</p>\n\n## Who gains"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "A <b>list</b>.\n\n## Who gains"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "<?log done?>\n\n## Who gains"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "<div>\n\nHalf is done.\n\n</div>\n\n## Who gains"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "<!-- A list.\n\n## Who gains"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Who gains",
+            "to": "A `<b>` list.\n\n## Who gains"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Who gains",
+            "to": "Fewer than 3 < 4, and <https://example.org/list>.\n\n## Who gains"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Who gains",
+            "to": "```html\n<p>A list.</p>\n```\n\n## Who gains"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "id-form",
+      "inTurtle": true,
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n",
+              "to": "  - id: d1\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n",
+              "to": "  - id: 10d08b81-8299-43fe-b03a-3dbfab1374af\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n",
+              "to": "  - id: 01A2B000-0000-7000-8000-00000000ABCD\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n    question",
+              "to": "  - question"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - id: {list-d}\n",
+            "to": "  - id: {new1}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "id-in-two-places",
+      "inTurtle": true,
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n",
+              "to": "  - id: {list-f}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n",
+              "to": "  - id: {sign-d}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - id: {list-d}\n",
+            "to": "  - id: {new1}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "row-too-long",
+      "inTurtle": true,
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "| Tool | Shelf |\n| ---- | ----- |\n| Saw | Top | Mended |\n\n## Who gains"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "| Tool | Shelf |\n| ---- | ----- |\n| Saw | Top |\n| Plane | Low | Mended |\n\n## Who gains"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Who gains",
+            "to": "| Tool | Shelf |\n| ---- | ----- |\n| Saw | Top \\| low |\n\n## Who gains"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Who gains",
+            "to": "| Tool | Shelf |\n| ---- | ----- |\n| Saw | Top |\n\n| Tool | Shelf | State |\n| ---- | ----- | ----- |\n| Plane | Low | Mended |\n\n## Who gains"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "text-shows-nothing",
+      "inTurtle": true,
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "<!-- to be written -->"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "&nbsp;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "[a]: https://example.org"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "​"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "..."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "***"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Write the page from the list of tools, by name.",
+            "to": "1"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Write the page from the list of tools, by name.",
+            "to": "Write it &amp; print it."
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "time-form",
+      "inTurtle": true,
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    at: 2026-01-06T09:00:00Z\n",
+              "to": "    at: 2026-02-30T09:00:00Z\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    at: 2026-01-06T09:00:00Z\n",
+              "to": "    at: 2026-01-06T09:00:00\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    at: 2026-01-06T09:00:00Z\n",
+              "to": "    at: 2026-01-06T09:00:00.1234567891Z\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "    at: 2026-01-06T09:00:00Z\n",
+            "to": "    at: 2026-01-06T10:00:00.123456789+01:00\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "written-by-program",
+      "inTurtle": true,
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nlines: 4\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    question: In which order do the tools stand?\n",
+              "to": "    question: In which order do the tools stand?\n    type: Decision\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the 4 lines of tools\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "# List the tools",
+            "to": "# List the 4 lines of tools"
+          }
+        ]
+      ]
+    }
+  ]
+}

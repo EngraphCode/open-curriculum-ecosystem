@@ -22,6 +22,7 @@ import { putIdsOfFiles } from './case-text.js';
 import { Ontologies } from './ontologies.js';
 import { readMain } from './read-main.js';
 import { judgeRelations } from './relation-cases.js';
+import { judgeAlone } from './turtle/judge-alone.js';
 import type { CasesRun, Judged, Share } from './share-cases.js';
 
 /** What a check found, and the plans of the set as they were stamped, those of main after those of today. */
@@ -83,15 +84,38 @@ async function judge(
   return wrong.map((line) => `${name} ${line}`);
 }
 
+/** Say, under the name of a set, how what its rule finds by itself in the plans in Turtle differs from what is wanted. */
+async function judgeInTurtle(
+  name: string,
+  rule: string,
+  changes: readonly Change[],
+  wanted: Wanted,
+  ground: Ground,
+  ontologies: Ontologies,
+): Promise<readonly string[]> {
+  const found = await judgeAlone(rule, changes, ground, ontologies);
+  return found.ok
+    ? otherwiseThan(found.value, wanted).map((line) => `${name} ${line}`)
+    : [`${name} cannot be run: ${found.error}`];
+}
+
 /** Judges one set, and says as lines what is wrong with it. */
 type Judge = () => Promise<readonly string[]>;
 
 function judgesOfRule(
-  { rule, refused, twins }: RuleCases,
+  { rule, inTurtle, refused, twins }: RuleCases,
   ground: Ground,
   ontologies: Ontologies,
 ): readonly Judge[] {
   const nameAt = (place: string): string => `${rule} at ${place}`;
+  const judgeOne = async (
+    name: string,
+    changes: readonly Change[],
+    wanted: Wanted,
+  ): Promise<readonly string[]> =>
+    inTurtle
+      ? judgeInTurtle(name, rule, changes, wanted, ground, ontologies)
+      : judge(name, changes, wanted, ground, ontologies);
   return [
     ...refused.map(({ at, asksAt, changes, also, alsoAsks, says }, index): Judge => {
       const wanted = {
@@ -102,11 +126,11 @@ function judgesOfRule(
         ),
       };
       const name = `${rule}, refused ${String(index + 1)},`;
-      return async () => judge(name, changes, wanted, ground, ontologies);
+      return async () => judgeOne(name, changes, wanted);
     }),
     ...twins.map(({ changes, also }, index): Judge => {
       const name = `${rule}, twin ${String(index + 1)},`;
-      return async () => judge(name, changes, { ...NOTHING, faults: also }, ground, ontologies);
+      return async () => judgeOne(name, changes, { ...NOTHING, faults: also });
     }),
   ];
 }

@@ -43,16 +43,20 @@ export function say(
   }
 }
 
-/** The address of an entry, the same in each run. */
-function entryAt(key: readonly string[]): string {
-  return `:entry-${createHash('sha256').update(JSON.stringify(key)).digest('hex').slice(0, 20)}`;
+/** How each id that is made here begins: with the time at which the ids of the base set say that they were made. */
+const MADE = '01a2b000-0000-7';
+
+/** The address of an entry or of a gain: an id made from what it is, and so the same in each run. */
+export function addressOf(key: readonly string[]): string {
+  const digest = createHash('sha256').update(JSON.stringify(key)).digest('hex');
+  return `:${MADE}${digest.slice(0, 3)}-8${digest.slice(3, 6)}-${digest.slice(6, 18)}`;
 }
 
 /** Say the text of a field of prose in entries. */
 export function sayProse(writing: Writing, holder: string, property: string, text: string): void {
   for (const [index, { before, text: words, after }] of cutProse(text).entries()) {
     const place = String(index + 1);
-    const entry = entryAt([writing.plan, holder, property, place]);
+    const entry = addressOf([writing.plan, holder, property, place]);
     say(writing, entry, 'a', ['p:Entry']);
     say(writing, entry, 'p:entryOf', [holder]);
     say(writing, entry, 'p:ofField', [typed(property)]);

@@ -97,6 +97,7 @@ The families of the rules that are queries:
 | Family         | What its rules speak of                                              |
 | -------------- | -------------------------------------------------------------------- |
 | `agreed`       | What an agreement covers, and what needs one                         |
+| `as-written`   | What a file of Turtle may say, and in what form, in place of the reader of pages |
 | `caps`         | How many there are, and how long a page may be                       |
 | `delivery`     | The stages, the pull requests and the checkpoints of a delivery plan |
 | `ends`         | What holds of a plan when it ends, and from then on                  |
@@ -116,6 +117,17 @@ The families of the rules that are queries:
 | `writes`       | What two plans change, and how they are related                      |
 
 A new file in `rules/` makes a new family, and is read with no other change.
+
+**What a file says stands by itself in `plan:asWritten`.** Each statement of a plan in Turtle is there as it is written, and
+nothing that the program works out, so a rule can refuse an id of a wrong form, a day that there is not, or a property with
+`plan:writtenByProgram`, which only the program may say. The command still judges a plan by way of its page, whose reader
+refuses the same faults, and leaves that graph empty. So the cases of `as-written` have `"inTurtle": true`: their plans are
+written as Turtle, and each rule is held to what it finds there by itself.
+
+**Faults that no graph can hold.** The reader of pages refuses these too, and no rule can, since none is left once a file is
+read as Turtle: no front matter, or a second one; front matter that YAML cannot read, or reads as less than was typed; a
+number such as `08`, which YAML may take for a text and Turtle reads as 8; and a comment in the front matter, of which a
+reader of Turtle keeps nothing.
 
 ## Asking for a state
 

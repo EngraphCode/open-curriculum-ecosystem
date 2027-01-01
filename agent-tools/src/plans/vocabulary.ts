@@ -17,6 +17,8 @@ export const PLANNING = ONTOLOGY;
 export const PLAN = `${ONTOLOGY}#`;
 /** The graph of what main held. */
 export const ON_MAIN = `${PLAN}onMain`;
+/** The graph of what the files of plans say, each statement as it is written. */
+export const AS_WRITTEN = `${PLAN}asWritten`;
 
 /** The address under which each plan, and each part of one, stands by its `id`. */
 export const PLAN_BASE = `${ONTOLOGY}/`;

@@ -1,0 +1,23 @@
+# Looks for each part or gain that is held twice, by two holders or by two fields of one, for each plan that is held as a part, and for each plan that two files give.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    GRAPH plan:asWritten { ?subject ?field ?thing . ?other ?otherField ?thing . ?thing ?property ?value }
+    FILTER(?subject != ?other || ?field != ?otherField)
+    FILTER(?field = plan:hasGain || EXISTS { ?field rdfs:subPropertyOf plan:holds })
+    FILTER(?otherField = plan:hasGain || EXISTS { ?otherField rdfs:subPropertyOf plan:holds })
+  } UNION {
+    GRAPH plan:asWritten { ?holder ?field ?subject }
+    FILTER(?field = plan:hasGain || EXISTS { ?field rdfs:subPropertyOf plan:holds })
+    ?subject plan:filePath ?file .
+  } UNION {
+    ?subject plan:readFrom ?repository , ?otherRepository ; plan:filePath ?file , ?otherFile .
+    FILTER(?file != ?otherFile || ?repository != ?otherRepository)
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND("An `id` stands in two places here, in one file or in two, so all that is said of the two would be read as one thing. Keep it where it was first, and give the other one of its own, from `pnpm agent-tools:plans --ids 1`." AS ?message)
+}

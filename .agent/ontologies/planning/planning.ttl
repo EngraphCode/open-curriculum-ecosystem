@@ -1923,6 +1923,39 @@ plan:cannotTell a plan:HeldPart , plan:WaitEnd , plan:OrderMeaning ;
   rdfs:label "cannot tell"@en ;
   skos:definition "It is not clear."@en .
 
+# ---------------- what the files say
+
+plan:asWritten a sd:Graph ;
+  dcterms:identifier "01a2d0fd-8b8b-7d63-86b8-64e3e70cfdf5" ;
+  rdfs:label "as written"@en ;
+  skos:definition "What the files of plans in Turtle say, each statement as it is written, in a graph of its own. Nothing that the program works out stands in it, so a rule can tell the two apart. Only a query that says `GRAPH plan:asWritten` finds anything of it. It is empty where the plans are judged by way of a page, since the reader of pages refuses there what its rules refuse."@en .
+
+plan:writtenByProgram a owl:DatatypeProperty ;
+  dcterms:identifier "01a2d0fd-8b8b-7e09-8780-3ff3c22b5142" ;
+  rdfs:label "written by program"@en ;
+  skos:definition "Whether only the program says this of a plan, a part or a file, so that no file may."@en ;
+  rdfs:domain rdf:Property ;
+  rdfs:range xsd:boolean .
+
+plan:lineCount plan:writtenByProgram true .
+plan:characterCount plan:writtenByProgram true .
+plan:frontMatterCount plan:writtenByProgram true .
+plan:frontMatterCommentCount plan:writtenByProgram true .
+plan:tickedBoxCount plan:writtenByProgram true .
+plan:pageHeading plan:writtenByProgram true .
+plan:readFrom plan:writtenByProgram true .
+plan:filePath plan:writtenByProgram true .
+plan:idBefore plan:writtenByProgram true .
+plan:gainNotRead plan:writtenByProgram true .
+plan:markOf plan:writtenByProgram true .
+plan:textMark plan:writtenByProgram true .
+plan:agreementMark plan:writtenByProgram true .
+plan:outlineMark plan:writtenByProgram true .
+plan:placeName plan:writtenByProgram true .
+plan:faultOf plan:writtenByProgram true .
+plan:saidBy plan:writtenByProgram true .
+plan:listOf plan:writtenByProgram true .
+
 # ---------------- what main held
 
 plan:onMain a sd:Graph ;

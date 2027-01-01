@@ -6,9 +6,9 @@
  */
 
 import { PART_LABELS, readGains, WHO_GAINS, type Gain } from '../../gain-facts.js';
-import { PLAN, PLAN_BASE } from '../../vocabulary.js';
+import { PLAN } from '../../vocabulary.js';
 import { typed, unknownTerm } from './turtle-names.js';
-import { say, sayProse, type Writing } from './writing.js';
+import { addressOf, say, sayProse, type Writing } from './writing.js';
 
 const SUMMARY = `${PLAN}summary`;
 const FENCE = /^ {0,3}(```|~~~)/u;
@@ -80,7 +80,7 @@ function sayGains(writing: Writing, plan: string, text: string): void {
   }
   const named = gains.map((gain, index) => {
     const place = index + 1;
-    return { gain, place, name: `<${PLAN_BASE}${writing.plan}/gain/${String(place)}>` };
+    return { gain, place, name: addressOf([writing.plan, 'gain', String(place)]) };
   });
   say(
     writing,
