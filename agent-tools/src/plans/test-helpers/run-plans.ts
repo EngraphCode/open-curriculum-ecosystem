@@ -71,6 +71,11 @@ export async function runWith(
   mint: Mint = MINT,
 ): Promise<Run> {
   const written: Record<string, string> = {};
+  const refuseClosed = (file: string): void => {
+    if (closed.includes(withSlashes(file))) {
+      throw Object.assign(new Error('permission denied'), { code: 'EACCES' });
+    }
+  };
   const result = await runPlansCommand({
     argv,
     cwd: '/repo',
@@ -79,9 +84,7 @@ export async function runWith(
     fileSystem: {
       ...fileSystem,
       writeFile: async (file, text) => {
-        if (closed.includes(withSlashes(file))) {
-          throw Object.assign(new Error('permission denied'), { code: 'EACCES' });
-        }
+        refuseClosed(file);
         written[withSlashes(file)] = text;
       },
       createFile: async (file, text) => {
@@ -92,6 +95,7 @@ export async function runWith(
         if (isThere) {
           throw Object.assign(new Error('file already exists'), { code: 'EEXIST' });
         }
+        refuseClosed(file);
         written[withSlashes(file)] = text;
       },
     },

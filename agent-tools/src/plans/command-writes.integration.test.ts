@@ -472,6 +472,20 @@ describe('a new plan from the template of its level', () => {
     expect(run.errors.join('\n')).toMatch(/^already-there: \/plans\/new\.ttl/u);
   });
 
+  it('may be there in part where the disk fails midway, and the message says so', async () => {
+    const run = await runWith(
+      treeOf(files),
+      noPlansBefore(files),
+      ['--new', 'work-plan', '/plans/new.ttl'],
+      ['/plans/new.ttl'],
+    );
+
+    expect(run).toMatchObject({ exitCode: 2, output: [], written: {} });
+    expect(run.errors.join('\n')).toMatch(
+      /^unwritable: \/plans\/new\.ttl: .*\(EACCES\), and may be there in part\..*take it out before you try again/u,
+    );
+  });
+
   it('is not made where there is no template of its level', async () => {
     const run = await start('job-card');
 
