@@ -77,10 +77,11 @@ class Blocks {
 /** Give the cases of a file with every block typed out, or say which name is wrong, or which block nobody uses. */
 export function withBlocks(file: CaseFile): Result<readonly RuleCases[], string> {
   const blocks = new Blocks(file);
-  const cases = file.cases.map(({ rule, refused, twins }) => ({
+  const cases = file.cases.map(({ rule, inTurtle, refused, twins }) => ({
     rule,
+    ...(inTurtle && { inTurtle }),
     refused: refused.map((one) => ({ ...one, changes: blocks.changesOf(one.changes) })),
-    twins: twins.map((steps) => blocks.changesOf(steps)),
+    twins: twins.map(({ changes, also }) => ({ changes: blocks.changesOf(changes), also })),
   }));
   const faults = blocks.faults();
   return faults.length === 0 ? ok(cases) : err(faults.join('; '));

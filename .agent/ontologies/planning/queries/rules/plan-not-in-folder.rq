@@ -1,0 +1,46 @@
+# Looks at each path that a plan names, and refuses one that leads to a plan which does not lie in a folder of plans that was read, wherever that plan lies and in whatever form, or to another folder where a repository keeps its plans. Follows each link to a plan or a criterion, and each address in a wait that an entry tells, to a plan that lies elsewhere, or to nothing that was read. It asks this of every plan, also of one that has ended.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    # The few places that can be at fault are found first, since what follows is slow to ask of every place.
+    {
+      SELECT ?where
+      WHERE {
+        ?place plan:placeName ?where ; plan:placeKey ?key .
+        # A key ends in a slash, that of a file too, so a file at the top of `.agent/plans/` is told by the dot in its name.
+        BIND(STRAFTER(?key, "/") AS ?path)
+        FILTER(IF(EXISTS { ?place plan:holdsPlanNotRead true }, true,
+          IF(EXISTS { ?place plan:fileOf/plan:filePath ?file . FILTER(STRSTARTS(?file, "../")) }, true,
+          IF(REGEX(?path, "^[.]agent/plans/([^/.]+|[^/]+/[^/]+)/"),
+            NOT EXISTS { ?run plan:readsPlansIn ?folder . FILTER(STRSTARTS(?key, ?folder)) },
+            false))))
+      }
+    }
+    VALUES ?field { plan:path plan:runs plan:script plan:writes }
+    ?subject ?field ?where .
+  } UNION {
+    ?other plan:filePath ?file .
+    FILTER(STRSTARTS(?file, "../"))
+    ?other plan:hasCriterion? ?linked .
+    VALUES ?field { plan:toPlan plan:toCriterion plan:firstWithin plan:thenWithin plan:firstThing plan:thenThing }
+    ?subject ?field ?linked .
+    BIND(?file AS ?where)
+  } UNION {
+    VALUES ?field { plan:firstThing plan:thenThing }
+    ?subject ?field ?other .
+    FILTER(STRSTARTS(STR(?other), "https://example.org/oce/planning/"))
+    FILTER NOT EXISTS { ?other a ?class }
+    BIND(STRAFTER(STR(?other), "https://example.org/oce/planning/") AS ?where)
+  }
+  ?field rdfs:label ?word .
+  OPTIONAL {
+    ?holds rdfs:subPropertyOf plan:holds ; rdfs:label ?part .
+    ?holder ?holds ?subject .
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("The field `", IF(BOUND(?part), CONCAT(REPLACE(?part, " ", "_"), ": "), ""), STR(?word), "` leads to `", ?where, "`, and that is no plan in the folder of plans of a repository that was read. A plan names only plans that are there. Name the one that holds this now, or take the field out.") AS ?message)
+}

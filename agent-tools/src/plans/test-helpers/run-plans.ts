@@ -7,7 +7,8 @@ import type { CommandResult } from '../command-result.js';
 import { runPlansCommand } from '../command.js';
 import type { PlanFileSystem } from '../file-system.js';
 import { gitOver } from './git.js';
-import { deliveryPlanText, NOW, workPlanText } from './samples.js';
+import { NOW } from './samples.js';
+import { deliveryPlanTurtle, workPlanTurtle } from './turtle-samples.js';
 import { treeOf, withSlashes } from './tree.js';
 
 export type Tree = Readonly<Record<string, string>>;
@@ -17,13 +18,9 @@ const MINT = { now: Date.parse(NOW), digits: (count: number): string => '0'.repe
 export const lists = {
   '/repo/.agent/plans/repositories.json': JSON.stringify({
     read_with: ['open-curriculum-ecosystem'],
-    left_to_another_check: [],
-    not_real: [],
   }),
   '/.agent/plans/repositories.json': JSON.stringify({
     read_with: ['alpha', 'beta'],
-    left_to_another_check: [],
-    not_real: [],
   }),
 };
 
@@ -39,8 +36,8 @@ export const noCommit =
 
 /** The two sample plans, in the folder of a root. */
 export const plans = {
-  '/plans/delivery-plan.md': deliveryPlanText,
-  '/plans/work-plan.md': workPlanText(),
+  '/plans/delivery-plan.ttl': deliveryPlanTurtle,
+  '/plans/work-plan.ttl': workPlanTurtle(),
 };
 
 /** What a run leaves behind, with the files that it wrote. */

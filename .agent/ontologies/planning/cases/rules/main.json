@@ -120,14 +120,45 @@
       },
       {
         "listOf": "example",
-        "readWith": [
-          "example",
-          "another"
-        ]
+        "readWith": ["example", "another"]
       },
       {
         "write": "another/planning-vision.md",
         "text": "---\nid: {new1}\nversion: 01a2b941-3aee-7653-80f2-0bdd7d9760f2\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-7585-80f2-0bdd7d9760f2\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
+      }
+    ],
+    "a second initiative": [
+      {
+        "copy": "example/initiatives/borrowing.md",
+        "to": "example/initiatives/more.md",
+        "title": "More neighbours"
+      },
+      {
+        "in": "example/initiatives/more.md",
+        "from": "priority: 1",
+        "to": "priority: 2"
+      }
+    ],
+    "the ladder serves the second initiative": [
+      {
+        "in": "example/strategic-plans/yard.md",
+        "from": "plan: {init}",
+        "to": "plan: b0000009-0000-7000-8000-000000000004"
+      }
+    ],
+    "the second initiative is met": [
+      {
+        "in": "example/initiatives/more.md",
+        "from": "state: active\n",
+        "to": "state: met\n"
+      },
+      {
+        "in": "example/initiatives/more.md",
+        "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+        "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+      },
+      {
+        "agree": "example/initiatives/more.md"
       }
     ]
   },
@@ -167,7 +198,8 @@
             {
               "remove": "example/work-plans/rail.md"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
           "at": [
@@ -188,7 +220,8 @@
             {
               "remove": "example/work-plans/alone.md"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
           "at": [
@@ -225,12 +258,11 @@
             {
               "remove": "example/job-cards/ladder-line.md"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -269,34 +301,108 @@
               "to": "    criterion: {strat-c2}\ncriteria:\n  - id: b0000009-0000-7000-8000-000000000025\n    text: The book lies on the table.\n    proofs:\n      - id: {new1}\n        kind: observation\n        shows: It lay there on an open morning.\n"
             }
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)"
+          ],
+          "also": ["agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)"],
+          "changes": [
+            {
+              "do": "a second initiative"
+            },
+            {
+              "do": "the ladder serves the second initiative"
+            },
+            {
+              "do": "the second initiative is met"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/strategic-plans/yard.md"
+            },
+            {
+              "remove": "example/delivery-plans/ladder.md"
+            },
+            {
+              "remove": "example/work-plans/rail.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)"
+          ],
+          "also": ["agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)"],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the strategic plan of the ladder is taken out with its work"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)",
+            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+          ],
+          "also": ["agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)"],
+          "changes": [
+            {
+              "do": "the ladder is repaired by a work plan"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the strategic plan of the ladder is taken out with its work"
+            },
+            {
+              "remove": "example/work-plans/alone.md"
+            }
+          ]
         }
       ],
       "twins": [
         [
           {
-            "mainHeldThis": true
+            "do": "a second initiative"
           },
           {
-            "do": "the strategic plan of the ladder is taken out with its work"
-          }
-        ],
-        [
-          {
-            "do": "the ladder is repaired by a work plan"
+            "do": "the ladder serves the second initiative"
           },
           {
-            "in": "example/work-plans/alone.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
+            "do": "the second initiative is met"
           },
           {
             "mainHeldThis": true
           },
           {
-            "do": "the strategic plan of the ladder is taken out with its work"
+            "remove": "example/strategic-plans/yard.md"
           },
           {
-            "remove": "example/work-plans/alone.md"
+            "remove": "example/delivery-plans/ladder.md"
+          },
+          {
+            "remove": "example/work-plans/rail.md"
+          },
+          {
+            "remove": "example/initiatives/more.md"
           }
         ],
         [
@@ -313,28 +419,34 @@
             "remove": "example/opening-hours.md"
           }
         ],
-        [
-          {
-            "do": "the ladder is repaired by a work plan"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "remove": "example/work-plans/alone.md"
-          }
-        ],
-        [
-          {
-            "do": "a line of the guide is put back by one job card"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "remove": "example/job-cards/ladder-line.md"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "do": "the ladder is repaired by a work plan"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/alone.md"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/job-cards/ladder-line.md"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
         [
           {
             "mainHeldThis": true
@@ -385,9 +497,7 @@
       "rule": "stays-as-main-has-it",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -420,9 +530,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -435,9 +543,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -478,14 +584,10 @@
               "to": "restores:\n  - id: {shelf-serves}\n    thing: {thing}\n"
             }
           ],
-          "also": [
-            "not-agreed at example/delivery-plans/shelf.md"
-          ]
+          "also": ["not-agreed at example/delivery-plans/shelf.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -538,9 +640,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -581,9 +681,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -618,12 +716,14 @@
               "from": "criterion: {yard-c}",
               "to": "criterion: 01a2b0f8-aeb2-7372-8c95-532538db634f"
             }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "place-not-found at example/work-plans/alone.md"
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -641,9 +741,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -661,9 +759,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -686,9 +782,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -704,9 +798,7 @@
           }
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "in": "example/work-plans/label.md",
@@ -727,9 +819,7 @@
           }
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -742,9 +832,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -757,9 +845,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -772,9 +858,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -787,9 +871,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "in": "example/work-plans/label.md",
@@ -807,9 +889,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -832,10 +912,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md",
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/label.md", "example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/label.md",
@@ -863,9 +940,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -878,9 +953,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "do": "all the work under the first loans is done"
@@ -914,12 +987,11 @@
             {
               "agree": "example/strategic-plans/first-loans.md"
             }
-          ]
+          ],
+          "also": ["proof-names-run at example/strategic-plans/first-loans.md"]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "do": "all the work under the first loans is done"
@@ -948,9 +1020,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1008,12 +1078,11 @@
           ],
           "says": {
             "example/delivery-plans/shelf.md": "On the main branch this plan has started. Here stands \"A tool that is lent can be found.\" as the `criterion` in `advances`, and the main branch does not have it so. A repair may restore a criterion that finished work advanced, so what the work was started for is not lost, and nothing is added once it has ended. Put back what the main branch has. If the work is to bring about another criterion of the same strategic plan too, add that beside those that are there, before the plan ends. If the plan has ended, write another delivery plan for it. If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are."
-          }
+          },
+          "also": ["place-not-found at example/work-plans/alone.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1031,9 +1100,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1064,9 +1131,7 @@
           }
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1087,14 +1152,10 @@
               "to": "text: The page holds each tool."
             }
           ],
-          "also": [
-            "part-id-changed at example/delivery-plans/shelf.md"
-          ]
+          "also": ["part-id-changed at example/delivery-plans/shelf.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1132,9 +1193,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "in": "example/work-plans/label.md",
@@ -1152,9 +1211,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -1172,9 +1229,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "copy": "example/initiatives/borrowing.md",
@@ -1202,9 +1257,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "do": "another repository is read, and has its vision"
@@ -1229,9 +1282,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1247,8 +1298,32 @@
               "to": "restores:\n  - id: {new1}\n    thing: {thing}\nadvances:\n"
             }
           ],
-          "also": [
-            "delivery-plan-parent at example/delivery-plans/shelf.md"
+          "also": ["delivery-plan-parent at example/delivery-plans/shelf.md"]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "place": "example/tests/loans.test.ts"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/tests/loans.test.ts\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "place": "example/tests/lending.test.ts"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "        runs: example/tests/loans.test.ts\n",
+              "to": "        runs: example/tests/lending.test.ts\n"
+            }
           ]
         }
       ],
@@ -1543,6 +1618,30 @@
             "in": "example/work-plans/label.md",
             "from": "state: reopened\n",
             "to": "state: done\n"
+          }
+        ],
+        [
+          {
+            "place": "example/tests/loans.test.ts"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": "        runs: example/tests/loans.test.ts\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "noPlace": "example/tests/loans.test.ts"
+          },
+          {
+            "place": "example/tests/lending.test.ts"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "        runs: example/tests/loans.test.ts\n",
+            "to": "        runs: example/tests/lending.test.ts\n"
           }
         ]
       ]

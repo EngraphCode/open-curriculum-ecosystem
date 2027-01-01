@@ -55,18 +55,18 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 Where a plan needs a parent, none exists that it can truly serve, and it restores nothing, **write no plan file, name no false parent, and ask the owner where it belongs.** Ask only that; say what you looked at and where it might fit. **Only a change that is quicker to make than its plan is to write, and that also has a low impact, needs no plan file.** Only a vision and a standing runbook need no parent. **A new vision or initiative is written only at the owner's word.**
 
-**While `tiers/planning-vision.md` is missing, only a vision goes there:** any other plan, even a repair, is an older node. With a vision there, a plan goes where the plan it serves is. An initiative, and a plan that `restores` something, go under `tiers/`. A work plan serves only a delivery plan under `tiers/`.
+**While `tiers/planning-vision.ttl` is missing, only a vision goes there:** any other plan, even a repair, is an older node. With a vision there, a plan goes where the plan it serves is. An initiative, and a plan that `restores` something, go under `tiers/`. A work plan serves only a delivery plan under `tiers/`.
 
 **For an older node, [its own page](references/older-plans.md) takes the place of steps 3, 6 and 7, and says how it ends.** For every other plan, the tier gives the folder under `tiers/`:
 
 | Tier | What it is | Folder, and a file name | Most |
 | --- | --- | --- | --- |
-| Vision | What the repository is for, changed by the owner | `planning-vision.md` itself | 30; 2,000 |
-| Initiative | One change that is wanted, for named people | `initiatives/library-hours.md` | 40; 2,000 |
-| Strategic plan | One bet that can be finished, for an initiative | `strategic-plans/library-hours.md` | 130; 10,000 |
-| Delivery plan | Steers work plans to a usable result or evidence | `delivery-plans/library-hours-2.md` | 120; 15,000 |
-| Work plan | One Implementer's ten minutes, nothing undecided | `work-plans/library-hours-2-03.md` | 40; 4,500 |
-| Job card | Closed steps for a small model | `job-cards/mark-tools.md` | 60; 4,000 |
+| Vision | What the repository is for, changed by the owner | `planning-vision.ttl` | 30; 2,000 |
+| Initiative | One change that is wanted, for named people | `initiatives/library-hours.ttl` | 40; 2,000 |
+| Strategic plan | One bet that can be finished, for an initiative | `strategic-plans/library-hours.ttl` | 130; 10,000 |
+| Delivery plan | Steers work plans to a usable result or evidence | `delivery-plans/library-hours-2.ttl` | 120; 15,000 |
+| Work plan | One Implementer's ten minutes, nothing undecided | `work-plans/library-hours-2-03.ttl` | 40; 4,500 |
+| Job card | Closed steps for a small model | `job-cards/mark-tools.ttl` | 60; 4,000 |
 
 A **bet** is an outcome pursued because it is expected to serve the initiative. Its `appetite` is how many delivery plans it may start, and is never raised.
 
@@ -80,7 +80,7 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 ### 3. Make the file
 
-1. Copy the tier's template from `assets/`, and fill it in by its comments. Add no field or heading. `--stamp` writes each `id: new` and the `version`: run it after each change. Never write an id by hand.
+1. Copy the tier's template from `assets/` to a name without `.template`, and fill it in by its comments. Add no field or heading. Replace each `id: new` only by an id that `pnpm agent-tools:plans --ids <number>` printed. `--stamp` writes the `version`: run it after each change.
 2. **A delivery plan stays `named`,** with no `checkpoints` and no `stages`, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan and its list of objectives with it. It is next to write when none before it, by `place`, is still `named`.
 3. **A work plan gets its file only when each thing that it waits for has one,** so that `waits_for` can name it. Until then, see [the page on waiting](references/waiting.md).
 4. **Where a new work plan `serves` a delivery plan, write its `id` there too,** in `stages`, under the pull request that carries it. With one stage, choose the `midpoint` again, near the middle, at each work plan added.
@@ -110,7 +110,7 @@ Before each commit that changes a plan, stage every change under that repository
 
 ### 7. Have it agreed
 
-**Ask for `agreed` only on a new strategic plan, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a changed text asks for a new one. Only `state`, `requests` and `paused` may change without one. An agreed outline on `main` may gain `checkpoints` and `stages`, and nothing else. A sketch that becomes `active`, and an `inactive` initiative that does, need a new yes: the earlier one started nothing. Work under a new strategic plan waits for it. Under an agreed strategic or delivery plan nothing needs its own `agreed`, but the owner signs each new delivery plan's list of objectives.
+**Ask for `agreed` only on an initiative or a strategic plan that becomes `active`, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a change needs a new one. Only `state`, `requests` and `paused` may change without one. An agreed outline on `main` may gain `checkpoints` and `stages`, and nothing else. A yes to a sketch, or to an `inactive` initiative, started nothing: ask again. Work under a new strategic plan waits for it. Under an agreed strategic or delivery plan nothing needs its own `agreed`, but the owner signs each new delivery plan's list of objectives.
 
 ### 8. Change it, and end it
 

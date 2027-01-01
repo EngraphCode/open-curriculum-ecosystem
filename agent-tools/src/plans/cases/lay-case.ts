@@ -8,7 +8,7 @@
 import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
-import type { PlaceFinder } from '../find-places.js';
+import { isOfOldPlans, type PlaceFinder } from '../find-places.js';
 import type { GoalFile } from '../goals/read-goals.js';
 import { NO_LISTS, type RepositoryLists } from '../list-facts.js';
 import type { OntologyFiles } from '../read-ontology.js';
@@ -171,6 +171,7 @@ function layingOver({ plans, records, ontology, facts }: Ground, ended: number):
     goals: new Map(),
     before: new Map(),
     places: new Set(facts.places),
+    withPlans: new Set(),
     unread: new Set(),
     repositories: new Set([...plans.keys()].map(repositoryOf)),
     kept: new Set(),
@@ -226,7 +227,8 @@ export async function layCase(
   if (!now.ok) {
     return now;
   }
-  const { records, before, places, unread, repositories, folders, main, ontology } = laying;
+  const { records, before, places, withPlans, unread, repositories, folders, main, ontology } =
+    laying;
   return ok({
     main: inFolders(main, folders),
     plans: inFolders(withIdsBefore(now.value, before), folders),
@@ -239,6 +241,7 @@ export async function layCase(
     places: {
       repositories: [...repositories].filter((repository) => !unread.has(repository)),
       isThere: async (place) => places.has(place),
+      plansAt: async (place) => (isOfOldPlans(place) || withPlans.has(place) ? [place] : []),
     },
     ontology,
   });

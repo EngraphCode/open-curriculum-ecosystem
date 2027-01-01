@@ -20,11 +20,9 @@ Green checks do not show that pages, messages and other repositories' plans stil
 2. **Edit the rule, and run it at once over the plans of every repository that uses the rules,** all in one run, since
    some limits count across them. Ask the Coordinator which they are.
    - A rule lands only in the change in which every current plan of this repository passes it. Those of other
-     repositories are brought into line as step 8 says. No new rule compares with the main branch in
-     order to let a plan pass. These still pass over what that branch already has: `conflicting-both-live`,
-     `ended-with-unmet`, `enters-with-nothing`, `new-work-while-yielded`, `place-not-found`, `proof-names-run`,
-     `repair-of-paused`, `repository-not-read`, `restores-accepted` and `starts-too-early` a plan that is live, started or
-     ended there, and `folder-left-out` a folder that it leaves to another check.
+     repositories are brought into line as step 8 says. No rule compares with the main branch in
+     order to let a plan pass. One reads from it when something happened: `new-work-while-yielded`, whether new work was live
+     before.
    - No rule lets a plan pass because it is old. A plan that no longer passes is brought into line, or taken out where it
      has ended and nothing in the folder links to it, since git holds it.
 3. **List every place that states the word or the number.** Change every one of them in this pull request, or say in it

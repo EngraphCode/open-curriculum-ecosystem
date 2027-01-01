@@ -130,10 +130,10 @@ describe('what is in progress, and what nobody acts on', () => {
 });
 
 describe('the proofs that nobody writes yet', () => {
-  it('names the file that is not there, or the criterion whose proof names no file', () => {
+  it('names the criterion whose proof names no file', () => {
     const { unwrittenProofs } = print({
       unwrittenProofs: [
-        planRow('b', { kind: 'test', criterion: 'It is lent.', file: 'alpha/b.test.ts' }),
+        planRow('b', { kind: 'test', criterion: 'It is lent.' }),
         planRow('a', { kind: 'lint', criterion: 'It is found.' }),
       ],
     });
@@ -141,7 +141,7 @@ describe('the proofs that nobody writes yet', () => {
     expect(unwrittenProofs).toStrictEqual([
       'Proofs that nobody writes yet (2)',
       '- The a (alpha/a.md): the `lint` of "It is found." names no file in `runs` yet',
-      '- The b (alpha/b.md): it is proved by `alpha/b.test.ts`, which is not there',
+      '- The b (alpha/b.md): the `test` of "It is lent." names no file in `runs` yet',
     ]);
   });
 });

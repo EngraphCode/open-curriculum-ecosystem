@@ -1,4 +1,4 @@
-/** Proves, from source and over a tree in memory, that a plan in Turtle on main is compared with that of today as its page is, whichever form either has. */
+/** Proves, from source and over a tree in memory, that a plan in Turtle on main is compared with that of today as its page is, whichever form that of main has. */
 
 import { describe, expect, it } from 'vitest';
 
@@ -109,12 +109,7 @@ ${isWrittenOut === true ? `:${id} p:hasStage :${STAGE} . :${STAGE} p:title "The 
 `,
 };
 
-const listsWith = (...folders: readonly string[]): string =>
-  JSON.stringify({
-    read_with: ['alpha'],
-    left_to_another_check: [],
-    not_real: folders.map((folder) => ({ folder, reason: 'examples' })),
-  });
+const LISTED = JSON.stringify({ read_with: ['alpha'] });
 
 const planAt = (form: Form, said?: Said, place = `${TIERS}/plan`): Tree => ({
   [`${place}.${form}`]: inForm[form](said),
@@ -122,7 +117,7 @@ const planAt = (form: Form, said?: Said, place = `${TIERS}/plan`): Tree => ({
 
 /** Run over `alpha`, with these files on main and those today. Git says of none that it was moved, unless it is told. */
 async function run(onMain: Tree, today: Tree, moved: Tree = {}): Promise<CommandResult> {
-  const lists = { [LISTS]: listsWith(), [`${TIERS}/README.md`]: 'Words about plans.' };
+  const lists = { [LISTS]: LISTED, [`${TIERS}/README.md`]: 'Words about plans.' };
   const there = Object.entries({ ...lists, ...today });
   const files = {
     ...ontology,
@@ -144,56 +139,40 @@ const inPageNames = ({ exitCode, output, errors }: CommandResult): CommandResult
   errors,
 });
 
-/** The form that a plan has on main, and the one that it has today. */
-const FORMS: readonly (readonly [Form, Form])[] = [
-  ['ttl', 'ttl'],
-  ['md', 'ttl'],
-  ['ttl', 'md'],
-];
-
-describe.each(FORMS)('an agreed plan that is .%s on main and .%s today', (before, now) => {
-  /** The run in these forms, once it was seen to say what it says where both are pages. */
-  async function asOnAPage(today?: Said): Promise<CommandResult> {
-    const result = await run(planAt(before), planAt(now, today));
-    expect(inPageNames(result)).toStrictEqual(await run(planAt('md'), planAt('md', today)));
+describe.each<Form>(['ttl', 'md'])('an agreed plan that was .%s on main', (before) => {
+  /** The run over main in this form, once it was seen to say what it says where main has Turtle. */
+  async function compared(today?: Said): Promise<CommandResult> {
+    const result = await run(planAt(before), planAt('ttl', today));
+    expect(inPageNames(result)).toStrictEqual(
+      inPageNames(await run(planAt('ttl'), planAt('ttl', today))),
+    );
     return result;
   }
 
   it('breaks no rule where it says the same', async () => {
-    const { exitCode, errors } = await asOnAPage();
+    const { exitCode, errors } = await compared();
 
     expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
   });
 
   it('is refused where its text was changed, and the mark of the agreement by hand', async () => {
-    const { exitCode, output } = await asOnAPage({ title: 'Other terms', agreesTo: 'two' });
+    const { exitCode, output } = await compared({ title: 'Other terms', agreesTo: 'two' });
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain('agreement-changed: its agreement is another');
   });
 
   it('keeps the agreement that it had when it was only named, once it is written out', async () => {
-    const { exitCode, errors } = await asOnAPage({ isWrittenOut: true });
+    const { exitCode, errors } = await compared({ isWrittenOut: true });
 
     expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
   });
 
   it('is refused under another id', async () => {
-    const { exitCode, output } = await asOnAPage({ id: OTHER_ID });
+    const { exitCode, output } = await compared({ id: OTHER_ID });
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain('another-id: it had another id');
-  });
-
-  it('is refused where its folder is put on a list, since nothing would say that it went', async () => {
-    const { exitCode, errors } = await run(planAt(before, {}, 'docs/plan'), {
-      ...planAt(now, {}, 'docs/plan'),
-      [LISTS]: listsWith('docs/'),
-    });
-
-    expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toContain(`hidden-plan: alpha: `);
-    expect(errors.join('\n')).toContain(`docs/plan.${now}`);
   });
 });
 
@@ -226,28 +205,19 @@ describe('a plan in Turtle on main', () => {
     expect(output.join('\n')).not.toContain('another-id');
   });
 
-  it('is no other form of a page that is still there', async () => {
-    const beside = inForm.ttl({ id: OTHER_ID }).replaceAll(AGREEMENT, OTHER_AGREEMENT);
-    const today = { ...planAt('md'), [`${TIERS}/plan.ttl`]: beside };
-    const { output, errors } = await run(planAt('md'), today);
-
-    expect(errors).toStrictEqual([]);
-    expect(output.join('\n')).not.toContain('another-id');
-  });
-
   it('is not taken for the page that git says was moved elsewhere', async () => {
     const beside = inForm.ttl({ id: THIRD_ID }).replaceAll(AGREEMENT, OTHER_AGREEMENT);
     const today = {
-      ...planAt('md', { id: OTHER_ID }, `${TIERS}/other`),
+      ...planAt('ttl', { id: OTHER_ID }, `${TIERS}/other`),
       [`${TIERS}/plan.ttl`]: beside,
     };
     const { output, errors } = await run(planAt('md'), today, {
-      [`${TIERS}/plan.md`]: `${TIERS}/other.md`,
+      [`${TIERS}/plan.md`]: `${TIERS}/other.ttl`,
     });
 
     expect(errors).toStrictEqual([]);
     expect(output.filter((line) => line.includes('another-id'))).toStrictEqual([
-      expect.stringContaining('other.md'),
+      expect.stringContaining('other.ttl'),
     ]);
   });
 
@@ -294,35 +264,18 @@ describe('a plan in Turtle on main', () => {
     expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
   });
 
-  describe('in a folder that is left to another check', () => {
-    const lists = {
-      [LISTS]: JSON.stringify({
-        read_with: ['alpha'],
-        left_to_another_check: [{ folder: 'docs/', check: 'another' }],
-        not_real: [],
-      }),
-    };
-
-    it('is counted, and what holds no plan is not', async () => {
-      const left = planAt('ttl', {}, 'docs/plan');
-      const noPlan = { 'docs/a.ttl': `<${PLAN_BASE}a> <${PLAN}title> "A" .` };
-      const other = { 'docs/b.ttl': 'a b' };
-      const onMain = { ...lists, ...left, ...noPlan, ...other };
-      const { output, errors } = await run(onMain, { ...lists, ...left });
-
-      expect(errors).toStrictEqual([]);
-      expect(output).toContain('alpha: left to another check, 1 in docs/ (1 on main): another');
+  it('is missed where it went to the folder of old pages, or became a page there', async () => {
+    const old = 'records/non-compliant-plans/plan';
+    const asTurtle = await run(planAt('ttl'), planAt('ttl', { id: OTHER_ID }, old), {
+      [`${TIERS}/plan.ttl`]: `${old}.ttl`,
     });
+    const asPage = await run(
+      planAt('ttl'),
+      { [`${old}.md`]: '---\ntype: DeliveryPlan\n---\n' },
+      { [`${TIERS}/plan.ttl`]: `${old}.md` },
+    );
 
-    it('is refused by its path where it names the ontology and is no Turtle', async () => {
-      const bad = { 'docs/a.ttl': `@prefix p: <${PLAN}> . a b` };
-      const { exitCode, errors } = await run(
-        { ...lists, ...bad },
-        { ...lists, ...planAt('ttl', {}, 'docs/plan') },
-      );
-
-      expect(exitCode).toBe(2);
-      expect(errors.join('\n')).toMatch(/^unreadable-on-main: .*docs\/a\.ttl: /u);
-    });
+    expect(asTurtle.output.join('\n')).toContain('it was agreed, and is gone');
+    expect(asPage.output.join('\n')).toContain('it was agreed, and is gone');
   });
 });

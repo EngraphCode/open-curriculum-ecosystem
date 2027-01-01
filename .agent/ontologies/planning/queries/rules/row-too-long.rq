@@ -1,0 +1,25 @@
+# Counts the cells of each entry that is a row of a table, and compares them with those of the line of dashes under the head of its table.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  # Both are found first and by themselves, since few entries are rows, and fewer stand under such a line.
+  { SELECT ?first ?dashes WHERE { ?first plan:layoutBefore ?dashes . FILTER(CONTAINS(?dashes, "|") && REGEX(?dashes, "(^|\n)[ \t]*[|]?[ \t]*:?-+:?[ \t]*([|][ \t]*:?-+:?[ \t]*)*[|]?[ \t]*\n$")) } }
+  { SELECT ?subject ?row WHERE { ?subject a plan:Entry ; plan:text ?row . FILTER(REGEX(?row, "^\\s*[|]")) } }
+  ?first plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?start .
+  ?subject plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?place .
+  FILTER(?place >= ?start)
+  # The table ends at the first entry that is no row, or that an empty line stands before.
+  FILTER NOT EXISTS {
+    ?end plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?there ; plan:text ?text ; plan:layoutBefore ?gap .
+    FILTER(?there > ?start && ?there <= ?place && (!REGEX(?text, "^\\s*[|]") || REGEX(?gap, "\n[ \t]*\n")))
+  }
+  BIND("^\\s*[|]|[|]\\s*$" AS ?edges)
+  BIND(REPLACE(?dashes, "^(.*\n)?([^\n]+)\n$", "$2", "s") AS ?line)
+  BIND(STRLEN(REPLACE(REPLACE(?line, ?edges, ""), "[^|]", "")) AS ?ofHead)
+  BIND(STRLEN(REPLACE(REPLACE(REPLACE(?row, "\\\\[|]", ""), ?edges, ""), "[^|]", "")) AS ?ofRow)
+  FILTER(?ofRow > ?ofHead)
+  BIND(sh:Violation AS ?severity)
+  BIND("This row of a table has more cells than its head, and a reader is not shown those that are over. Give the head and the line of dashes a cell for each, or take them out. Write a `|` that is part of a text with a backslash before it." AS ?message)
+}

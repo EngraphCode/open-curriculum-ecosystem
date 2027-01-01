@@ -1,0 +1,53 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What a file of Turtle may say, and in what form, whoever reads it: its ids, its times, what only the program says, and
+# the pieces of a text that a reader would not be shown as they were meant.
+
+rule:block-left-open a plan:Rule ;
+  dcterms:identifier "01a2d0fd-8b8b-79f0-8091-07942092de8f" ;
+  rdfs:comment "Looks in the text and the layout of each entry for a block of code that is opened and not closed in it." ;
+  sh:severity sh:Violation .
+
+rule:heading-in-text a plan:Rule ;
+  dcterms:identifier "01a2d0fd-8b8b-79f1-8664-e235b63a6216" ;
+  rdfs:comment "Reads the text of each entry, the layout before it and the layout that follows it for a heading of the first or the second level, with its signs before it or its line below it." ;
+  sh:severity sh:Violation .
+
+rule:html-in-text a plan:Rule ;
+  dcterms:identifier "01a2d0fd-8b8b-7f5d-8870-28d4f112dd82" ;
+  rdfs:comment "Reads the text and the layout of each entry, with all code left out, for a tag, a comment or another piece of HTML." ;
+  sh:severity sh:Violation .
+
+rule:id-form a plan:Rule ;
+  dcterms:identifier "01a2d0fd-8b8b-7e50-8ac4-ea72b6b2bfbf" ;
+  rdfs:comment "Reads the last part of the address of each plan, and of each part that a file of Turtle holds by a relationship of the ontology, and whether each has an address at all." ;
+  sh:severity sh:Violation .
+
+rule:id-in-two-places a plan:Rule ;
+  dcterms:identifier "01a2d0fd-8b8b-75dd-84ce-4dca3cad5705" ;
+  rdfs:comment "Looks for each part or gain that is held twice, by two holders or by two fields of one, for each plan that is held as a part, and for each plan that two files give." ;
+  sh:severity sh:Violation .
+
+rule:row-too-long a plan:Rule ;
+  dcterms:identifier "01a2d0fd-8b8b-788f-89b4-ed6d26165c65" ;
+  rdfs:comment "Counts the cells of each entry that is a row of a table, and compares them with those of the line of dashes under the head of its table." ;
+  sh:severity sh:Violation .
+
+rule:text-shows-nothing a plan:Rule ;
+  dcterms:identifier "01a2d105-4c79-7055-800f-f604cf66c855" ;
+  rdfs:comment "Looks in the text of each entry for a letter or a digit, with the comments, the signs written by a name or a number, and the addresses of links that stand below a text left out." ;
+  sh:severity sh:Violation .
+
+rule:time-form a plan:Rule ;
+  dcterms:identifier "01a2d0fd-8b8b-75be-80a6-75fdd98b4a18" ;
+  rdfs:comment "Reads each date and each time in a file of Turtle: whether there is such a day, and whether a time has a zone and nine digits after the point at most." ;
+  sh:severity sh:Violation .
+
+rule:written-by-program a plan:Rule ;
+  dcterms:identifier "01a2d0fd-8b8b-75ea-8257-626355ce3177" ;
+  rdfs:comment "Looks in each file of Turtle for a property that the ontology says only the program writes, and for the type of a part, which the program works out from the field that holds it." ;
+  sh:severity sh:Violation .

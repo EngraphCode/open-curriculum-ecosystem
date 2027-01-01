@@ -7,9 +7,11 @@
 
 import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
-import type { PlanOrigin, TypedFile } from '@oaknational/graph-ingest/front-matter';
+import type { PlanOrigin, PlanText, TypedFile } from '@oaknational/graph-ingest/front-matter';
 
 import type { PlaceFinder } from './find-places.js';
+import { keyOf } from './place-key.js';
+import { planNotReadAt } from './plan-not-read.js';
 import { PLAN, PLANNING, RDF_TYPE } from './vocabulary.js';
 
 /** The fields whose value is a file that is run. */
@@ -73,11 +75,23 @@ function faultOfText(text: string): string | undefined {
   return faultOfNames(repository, names) ?? inside;
 }
 
-/** The form in which two names of one place are the same, on a disk that tells no letter case apart too. */
-export function keyOf(text: string): string {
-  const names = text.normalize('NFC').toLowerCase().normalize('NFC').split('/');
-  return `${names.filter((name) => name !== '').join('/')}/`;
-}
+/** The folder of a file, ended by `/`, or nothing where it is in none. */
+const folderOf = (file: string): string => file.slice(0, file.lastIndexOf('/') + 1);
+
+/** Each folder in which a run found the plans of a repository, as the key of its place. A plan that lies elsewhere tells of none. */
+export const foldersOfPlans = (
+  plans: readonly Pick<PlanText, 'repository' | 'path' | 'pathInGraph'>[],
+): readonly string[] => [
+  ...new Set(
+    plans
+      .map(({ repository, path, pathInGraph = path }) => ({
+        folder: `${repository}/${folderOf(path)}`,
+        below: folderOf(pathInGraph),
+      }))
+      .filter(({ folder, below }) => folder.endsWith(`/${below}`))
+      .map(({ folder, below }) => keyOf(folder.slice(0, folder.length - below.length))),
+  ),
+];
 
 /**
  * Give the name under which a place is there: the one it has, or the same with the slash that a
@@ -136,11 +150,16 @@ export interface PlaceReading {
   readonly origins: ReadonlyMap<string, PlanOrigin>;
   /** The word that a plan has for a property. */
   readonly words: ReadonlyMap<string, string>;
+  /** The file of each proof on main, so that a rule can tell whether it is there still. */
+  readonly ranOnMain: readonly string[];
 }
 
-/** Every statement that names a place, by the name. */
-function namesIn(quads: readonly Quad[]): ReadonlyMap<string, readonly Quad[]> {
-  const names = new Map<string, Quad[]>();
+/** Every statement that names a place, by the name, with the names that stand in none. */
+function namesIn(
+  quads: readonly Quad[],
+  more: readonly string[],
+): ReadonlyMap<string, readonly Quad[]> {
+  const names = new Map<string, Quad[]>(more.map((text) => [text, []]));
   for (const one of quads.filter(({ predicate }) => PLACES.has(predicate.value))) {
     const text = one.object.value;
     names.set(text, [...(names.get(text) ?? []), one]);
@@ -191,7 +210,7 @@ export async function placeFacts(
 ): Promise<readonly Quad[]> {
   const facts: Quad[] = [];
   const owners = ownersIn(quads, reading.origins);
-  for (const [index, [text, statements]] of [...namesIn(quads)].entries()) {
+  for (const [index, [text, statements]] of [...namesIn(quads, reading.ranOnMain)].entries()) {
     const place = `${PLANNING}/place/${String(index + 1)}`;
     const named = await lookAt(text, reading.places);
     const owner = owners.get(keyOf(text));
@@ -203,6 +222,7 @@ export async function placeFacts(
       ...(owner === undefined
         ? []
         : [quad(namedNode(place), namedNode(`${PLAN}fileOf`), namedNode(owner))]),
+      ...(await planNotReadAt(place, named.found ?? text, reading)),
     );
     for (const [turn, statement] of statements.entries()) {
       const fault = faultIn(statement.predicate.value, named);

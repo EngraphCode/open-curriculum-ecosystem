@@ -63,7 +63,7 @@ export interface RulesError {
 
 /** Said after an id that is missing or wrong. The loader cannot say it, since it knows nothing of the command. */
 const HOW_TO_WRITE_AN_ID =
-  'Write `id: new` there and run `pnpm agent-tools:plans --stamp` with the same roots, which writes one. If the stamp refuses the file, mend first what it names, such as an `at` that is a date and has no time.';
+  'Take one from `pnpm agent-tools:plans --ids 1`, which prints a new one.';
 
 /** The faults of files that could not be read, or the one that belongs to no file. */
 function toLoaderFaults(errors: readonly GraphFault[]): Result<readonly PlanFault[], RulesError> {

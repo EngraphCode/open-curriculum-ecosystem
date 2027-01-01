@@ -28,7 +28,7 @@ export interface ReadRegisters {
   readonly registers: readonly RegisterRead[];
   /** The name of each repository that names no register. */
   readonly withoutRegister: readonly string[];
-  /** Each folder of plans that is left to another check, with its repository before it. */
+  /** Each folder of old plans that is passed over, with its repository before it. */
   readonly leftOut: readonly string[];
 }
 

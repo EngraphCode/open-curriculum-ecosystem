@@ -1,0 +1,27 @@
+# Reads the text of each entry, the layout before it and the layout that follows it for a heading of the first or the second level, with its signs before it or its line below it.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:Entry ; plan:text ?text ; plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?place .
+  OPTIONAL { ?subject plan:layoutBefore ?ownLayout }
+  BIND(COALESCE(?ownLayout, "") AS ?before)
+  OPTIONAL { ?subject plan:layoutAfter ?after }
+  OPTIONAL {
+    ?next plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?nextPlace ; plan:layoutBefore ?between .
+    FILTER(?nextPlace = ?place + 1 && REGEX(?between, "^[ \t]*\n {0,3}(=+|-+)[ \t]*\n"))
+  }
+  BIND(REPLACE(?text, "(```.*?```|~~~.*?~~~)", "", "s") AS ?outsideCode)
+  FILTER(
+    REGEX(CONCAT(?before, ?outsideCode), "(^|\n) {0,3}#{1,2}[ \t]+[^ \t\n]")
+    || REGEX(?outsideCode, "[^ \t\n][ \t]*\n {0,3}(=+|-+)[ \t]*(\n|$)")
+    || (
+      REGEX(?before, "(^|\n) {0,3}$")
+      && !REGEX(?text, "^\\s*([|]|```|~~~)")
+      && (BOUND(?between) || REGEX(COALESCE(?after, ""), "^[ \t]*\n {0,3}(=+|-+)[ \t]*(\n|$)"))
+    )
+  )
+  BIND(sh:Violation AS ?severity)
+  BIND("A text has a heading of the first or the second level in it. What stands under such a heading belongs to a field of its own. Give it by that field, or take the heading out. If a line of dashes is meant as a rule across the page, put an empty line before it." AS ?message)
+}

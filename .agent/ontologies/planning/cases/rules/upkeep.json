@@ -127,9 +127,7 @@
       "rule": "restores-accepted",
       "refused": [
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "do": "work on the first loans that is not done is repaired"
@@ -137,9 +135,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -172,9 +168,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -213,9 +207,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -225,9 +217,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "do": "work on the first loans that is not done is repaired"
@@ -240,12 +230,11 @@
               "from": "state: open\n",
               "to": "state: done\n"
             }
-          ]
+          ],
+          "also": ["place-not-found at example/work-plans/alone.md"]
         },
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "write": "example/job-cards/ladder-line.md",
@@ -254,9 +243,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -321,6 +308,43 @@
               "from": "state: done\n",
               "to": "state: reopened\n"
             }
+          ],
+          "also": ["starts-too-early at example/work-plans/sign.md"]
+        },
+        {
+          "at": ["example/work-plans/alone.md"],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "work on the first loans that is not done is repaired"
+            },
+            {
+              "do": "the shelf is delivered"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: done\n",
+              "to": "state: live\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: done\n",
+              "to": "state: reopened\n"
+            }
+          ],
+          "also": [
+            "place-not-found at example/work-plans/alone.md",
+            "starts-too-early at example/work-plans/sign.md"
           ]
         }
       ],
@@ -336,115 +360,101 @@
             "do": "the shelf is delivered"
           }
         ],
-        [
-          {
-            "copy": "example/work-plans/list.md",
-            "to": "example/work-plans/alone.md",
-            "title": "Mend the list"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/alone.md"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-          }
-        ],
-        [
-          {
-            "copy": "example/work-plans/list.md",
-            "to": "example/work-plans/alone.md",
-            "title": "Mend the list"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c2}"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/alone.md"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-          }
-        ],
-        [
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
-          }
-        ],
-        [
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "work on the first loans that is not done is repaired"
-          },
-          {
-            "do": "the shelf is delivered"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "state: done\n",
-            "to": "state: live\n"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: done\n",
-            "to": "state: reopened\n"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "state: open\n",
-            "to": "state: stopped\nwhy_dropped: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {list-n}\n    criterion: b0000009-0000-7000-8000-00000000003e\n"
-          }
-        ],
-        [
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "work on the first loans that is not done is repaired"
-          },
-          {
-            "do": "the shelf is delivered"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "state: done\n",
-            "to": "state: live\n"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: done\n",
-            "to": "state: reopened\n"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c2}"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "work on the first loans that is not done is repaired"
+            },
+            {
+              "do": "the shelf is delivered"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: done\n",
+              "to": "state: live\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: done\n",
+              "to": "state: reopened\n"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy_dropped: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {list-n}\n    criterion: b0000009-0000-7000-8000-00000000003e\n"
+            }
+          ],
+          "also": [
+            "place-not-found at example/work-plans/alone.md",
+            "starts-too-early at example/work-plans/sign.md"
+          ]
+        },
         [
           {
             "in": "example/delivery-plans/shelf.md",
@@ -506,9 +516,7 @@
       "rule": "repair-of-paused",
       "refused": [
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "do": "the initiative of the ladder is paused"
@@ -519,12 +527,11 @@
             {
               "do": "the ladder is repaired by a work plan"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "the initiative of the ladder is paused"
@@ -536,33 +543,11 @@
               "write": "example/job-cards/ladder-line.md",
               "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
-          "changes": [
-            {
-              "do": "the initiative of the ladder is paused"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "do": "the ladder is repaired by a work plan"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "do": "the initiative of the ladder is pursued"
@@ -576,12 +561,11 @@
             {
               "do": "the initiative of the ladder is paused later, by a new agreement"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/mend-1.md"
-          ],
+          "at": ["example/delivery-plans/mend-1.md"],
           "changes": [
             {
               "do": "the initiative of the ladder is paused"
@@ -592,12 +576,11 @@
             {
               "do": "a repair of the size of a delivery plan is live"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "do": "the initiative of the ladder is paused"
@@ -618,107 +601,164 @@
               "from": "state: done\n",
               "to": "state: reopened\n"
             }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "do": "the initiative of the ladder is paused"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "do": "the initiative of the ladder is paused"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the ladder is repaired by a work plan"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "place-not-found at example/work-plans/alone.md"
           ]
         }
       ],
       "twins": [
-        [
-          {
-            "do": "the initiative of the ladder is pursued"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the ladder is repaired by a work plan"
-          }
-        ],
-        [
-          {
-            "do": "the initiative of the ladder is paused"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
-          }
-        ],
-        [
-          {
-            "do": "the initiative of the ladder is pursued"
-          },
-          {
-            "do": "the ladder is repaired by a work plan"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the initiative of the ladder is paused later, by a new agreement"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          }
-        ],
-        [
-          {
-            "do": "the initiative of the ladder is pursued"
-          },
-          {
-            "do": "the ladder is repaired by a work plan"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "do": "the initiative of the ladder is paused later, by a new agreement"
-          },
-          {
-            "mainHeldThis": true
-          }
-        ],
-        [
-          {
-            "do": "the initiative of the ladder is pursued"
-          },
-          {
-            "do": "the ladder is repaired by a work plan"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the initiative of the ladder is paused later, by a new agreement"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "state: open\n",
-            "to": "state: stopped\nwhy_dropped: The initiative was paused.\nreconsider_when: It is taken up again.\nunmet:\n  - id: {list-n}\n    criterion: b000000a-0000-7000-8000-00000000003e\n"
-          }
-        ],
-        [
-          {
-            "do": "the initiative of the ladder is paused"
-          },
-          {
-            "do": "the ladder is repaired by a work plan"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "state: open\n",
-            "to": "state: stopped\nwhy_dropped: The initiative was paused.\nreconsider_when: It is taken up again.\nunmet:\n  - id: {list-n}\n    criterion: b000000a-0000-7000-8000-00000000003e\n"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "do": "the initiative of the ladder is pursued"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the ladder is repaired by a work plan"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "do": "the initiative of the ladder is pursued"
+            },
+            {
+              "do": "the ladder is repaired by a work plan"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the initiative of the ladder is paused later, by a new agreement"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "place-not-found at example/work-plans/alone.md"
+          ]
+        },
+        {
+          "changes": [
+            {
+              "do": "the initiative of the ladder is pursued"
+            },
+            {
+              "do": "the ladder is repaired by a work plan"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "do": "the initiative of the ladder is paused later, by a new agreement"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "place-not-found at example/work-plans/alone.md"
+          ]
+        },
+        {
+          "changes": [
+            {
+              "do": "the initiative of the ladder is pursued"
+            },
+            {
+              "do": "the ladder is repaired by a work plan"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the initiative of the ladder is paused later, by a new agreement"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy_dropped: The initiative was paused.\nreconsider_when: It is taken up again.\nunmet:\n  - id: {list-n}\n    criterion: b000000a-0000-7000-8000-00000000003e\n"
+            }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "place-not-found at example/work-plans/alone.md"
+          ]
+        },
+        {
+          "changes": [
+            {
+              "do": "the initiative of the ladder is paused"
+            },
+            {
+              "do": "the ladder is repaired by a work plan"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy_dropped: The initiative was paused.\nreconsider_when: It is taken up again.\nunmet:\n  - id: {list-n}\n    criterion: b000000a-0000-7000-8000-00000000003e\n"
+            }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "place-not-found at example/work-plans/alone.md"
+          ]
+        }
       ]
     }
   ]

@@ -6,6 +6,7 @@ import { runPlansCommand } from './command.js';
 import { gitOver } from './test-helpers/git.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
 import { NOW } from './test-helpers/samples.js';
+import { PLAN_PREFIXES } from './test-helpers/turtle-samples.js';
 import { treeOf } from './test-helpers/tree.js';
 import { PLAN } from './vocabulary.js';
 
@@ -48,16 +49,24 @@ interface Links {
 function planOf(digit: number, type: string, title: string, links: Links = {}): string {
   const { serves, restores } = links;
   const lines = [
+    `:${idOf(digit)} a p:${type} ; p:title "${title}" ; p:summary "It is one." .`,
     ...(serves === undefined
       ? []
-      : [`serves:\n  - id: ${idOf(digit + 10)}\n    plan: ${idOf(serves)}`]),
+      : [
+          `:${idOf(digit)} p:serves :${idOf(digit + 10)} . :${idOf(digit + 10)} p:toPlan :${idOf(serves)} .`,
+        ]),
     ...(restores === undefined
       ? []
-      : [`restores:\n  - id: ${idOf(digit + 20)}\n    criterion: ${idOf(restores)}`]),
-    ...(title === 'Two' ? [`criteria:\n  - id: ${idOf(CRITERION)}\n    text: It holds`] : []),
+      : [
+          `:${idOf(digit)} p:restores :${idOf(digit + 20)} . :${idOf(digit + 20)} p:toCriterion :${idOf(restores)} .`,
+        ]),
+    ...(title === 'Two'
+      ? [
+          `:${idOf(digit)} p:hasCriterion :${idOf(CRITERION)} . :${idOf(CRITERION)} p:text "It holds" .`,
+        ]
+      : []),
   ];
-  const fields = [`id: ${idOf(digit)}`, `type: ${type}`, `title: ${title}`, ...lines];
-  return `---\n${fields.join('\n')}\n---\n\n# ${title}\n\nIt is one.\n`;
+  return `${PLAN_PREFIXES}${lines.join('\n')}\n`;
 }
 
 const linkTo = (term: string, word: string, to: string): string =>
@@ -67,20 +76,25 @@ const withLinks = (ontologyTree[CONTEXT_FILE] ?? '').replace(
   `${linkTo('serves', 'plan', 'toPlan')},${linkTo('restores', 'criterion', 'toCriterion')}`,
 );
 
+const LINKS_HELD = `@prefix plan: <${PLAN}> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+plan:serves rdfs:subPropertyOf plan:holds .
+plan:restores rdfs:subPropertyOf plan:holds .
+`;
+
 /** The errors over some plans, of which the first has the first name. */
 async function errorsOf(...plans: readonly string[]): Promise<readonly string[]> {
   const files = {
     ...ontologyTree,
     '/.agent/plans/repositories.json': JSON.stringify({
       read_with: ['alpha'],
-      left_to_another_check: [],
-      not_real: [],
     }),
     [CONTEXT_FILE]: withLinks,
+    [`${IN}/rules/links.ttl`]: LINKS_HELD,
     ...Object.fromEntries(
       Object.entries(RULES).map(([name, text]) => [`${IN}/queries/rules/${name}`, text]),
     ),
-    ...Object.fromEntries(plans.map((text, index) => [`/plans/${String(index)}.md`, text])),
+    ...Object.fromEntries(plans.map((text, index) => [`/plans/${String(index)}.ttl`, text])),
   };
   const { output, errors } = await runPlansCommand({
     argv: ['--root', 'alpha=/plans'],
@@ -95,7 +109,7 @@ async function errorsOf(...plans: readonly string[]): Promise<readonly string[]>
 }
 
 const nowhere = (title: string, file: number): string =>
-  `- ${title} (alpha/plans/${String(file)}.md): leads-up: It leads nowhere`;
+  `- ${title} (alpha/plans/${String(file)}.ttl): leads-up: It leads nowhere`;
 
 describe('the order of the faults', () => {
   it('puts a plan at the top without its field before the plans that lose their way by it', async () => {
@@ -106,7 +120,7 @@ describe('the order of the faults', () => {
     );
 
     expect(errors).toStrictEqual([
-      '- Three (alpha/plans/2.md): agreed: It is not agreed',
+      '- Three (alpha/plans/2.ttl): agreed: It is not agreed',
       nowhere('Two', 1),
       nowhere('One', 0),
     ]);
@@ -120,7 +134,7 @@ describe('the order of the faults', () => {
 
     expect(errors).toStrictEqual([
       nowhere('Two', 1),
-      '- One (alpha/plans/0.md): agreed: It is not agreed',
+      '- One (alpha/plans/0.ttl): agreed: It is not agreed',
     ]);
   });
 
@@ -155,7 +169,7 @@ describe('the order of the faults', () => {
     );
 
     expect(errors).toStrictEqual([
-      '- Two (alpha/plans/1.md): agreed: It is not agreed',
+      '- Two (alpha/plans/1.ttl): agreed: It is not agreed',
       nowhere('One', 0),
       nowhere('Three', 2),
     ]);
@@ -163,7 +177,7 @@ describe('the order of the faults', () => {
 
   it('puts what is wrong in the fields of a plan before what follows from its links', async () => {
     expect(await errorsOf(planOf(11, 'WorkPlan', 'Odd'))).toStrictEqual([
-      '- Odd (alpha/plans/0.md): odd: It is odd',
+      '- Odd (alpha/plans/0.ttl): odd: It is odd',
       nowhere('Odd', 0),
     ]);
   });

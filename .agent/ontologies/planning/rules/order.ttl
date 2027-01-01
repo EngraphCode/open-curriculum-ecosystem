@@ -14,7 +14,7 @@ rule:place-left-out a plan:Rule ;
 
 rule:place-taken-twice a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa73-7296-b32e-6876d734e5ad" ;
-  rdfs:comment "Compares the place of each plan, stage, pull request and step with those of the others beside it, and the priority of each initiative that has not ended with those of the other such initiatives, over every repository read." ;
+  rdfs:comment "Compares the place of each plan, stage, pull request and step with those of the others beside it, and the priority of each initiative with those of the others, ended or not, over every repository read." ;
   sh:severity sh:Violation .
 
 rule:wait-cycle a plan:Rule ;
@@ -29,12 +29,15 @@ rule:waits-for-dropped a plan:Rule ;
 
 rule:starts-too-early a plan:Rule ;
   dcterms:identifier "01a2b379-5d9d-75cd-8ae7-affb63778c1c" ;
-  rdfs:comment "Finds each delivery plan that this change starts, and each plan that it calls done, and reads the states of what must end before it." ;
+  rdfs:comment "Finds each plan that has started or that is done, but for a job that is opened again and so is still to be carried out, and reads the states of what must end before it." ;
+  plan:meansState plan:reopened ;
   sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:starts-too-early ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:reopened ;
+  plan:meansStateBecause "A job that is `reopened` is to be carried out again, and has not begun again." .
 
 rule:conflicting-both-live a plan:Rule ;
   dcterms:identifier "01a2b379-5d9d-7f81-8a5b-858a29e2b02b" ;
-  rdfs:comment "Finds each delivery plan that this change makes live while one that it conflicts with is live." ;
+  rdfs:comment "Finds each delivery plan that is live while one that it conflicts with is live." ;
   plan:meansState plan:live ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:conflicting-both-live ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;

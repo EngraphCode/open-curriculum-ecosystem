@@ -1,4 +1,4 @@
-# Compares each property that the ontology says stays, always, once the plan has started or once it has ended, with what the main branch has for it: in a plan, in a criterion of it, in a proof of that, and in an entry that leads to a request.
+# Compares each property that the ontology says stays, always, once the plan has started or once it has ended, with what the main branch has for it: in a plan, in a criterion of it, in a proof of that, and in an entry that leads to a request. The path of a file that has moved may follow it, where the ontology says so.
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -58,6 +58,16 @@ WHERE {
     FILTER(NOT EXISTS { ?line plan:ofHolder ?some } || EXISTS { ?line plan:ofHolder ?class . ?holder a ?class })
   }
   FILTER(?lost || NOT EXISTS { ?line plan:growsUntilEnded true } || EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState })
+  # The path of a file that is no longer where the main branch has it may be another, and may not be left out.
+  FILTER NOT EXISTS {
+    ?line plan:followsFile true .
+    GRAPH plan:onMain { ?holder ?property ?before }
+    ?holder ?property ?follows .
+    ?gone plan:placeName ?before .
+    ?run plan:readsFilesOf ?repository .
+    FILTER(STRSTARTS(?before, CONCAT(?repository, "/")))
+    FILTER NOT EXISTS { ?gone plan:foundAs ?found }
+  }
   ?line plan:fieldName ?field ; plan:staysBecause ?because .
   OPTIONAL { GRAPH plan:onMain { ?value plan:title|plan:text|plan:shows ?said } }
   OPTIONAL { ?value plan:title|plan:text|plan:shows|rdfs:label ?says }

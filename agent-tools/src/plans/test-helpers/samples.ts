@@ -13,10 +13,10 @@ import { PLAN, PLANNING, RULE_BASE } from '../vocabulary.js';
 export const DELIVERY_PLAN = '01900000-0000-7000-8000-000000000001';
 export const WORK_PLAN = '01900000-0000-7000-8000-000000000002';
 export const CRITERION = '01900000-0000-7000-8000-000000000003';
-const PROOF = '01900000-0000-7000-8000-000000000004';
+export const PROOF = '01900000-0000-7000-8000-000000000004';
 
 /** The fields that a test changes. Each has a value that breaks no rule. */
-interface WorkPlanFields {
+export interface WorkPlanFields {
   readonly proofKind?: string;
   readonly agreedAt?: string;
 }
@@ -159,10 +159,10 @@ plan:requestForAllWork rdfs:label "holds for all work" .
 plan:readsRepository a owl:DatatypeProperty .
 plan:readsFilesOf a owl:DatatypeProperty .
 plan:readsRequestsOf a owl:DatatypeProperty .
+plan:readsPlansIn a owl:DatatypeProperty .
 plan:RepositoryList a owl:Class .
 plan:listOf a owl:DatatypeProperty .
 plan:readWith a owl:DatatypeProperty .
-plan:leavesFolder a owl:DatatypeProperty .
 plan:Place a owl:Class .
 plan:placeName a owl:DatatypeProperty .
 plan:placeKey a owl:DatatypeProperty .
@@ -237,4 +237,5 @@ export const NOW = '2026-01-02T09:00:00Z';
 export const NO_PLACES: PlaceFinder = {
   repositories: [],
   isThere: async () => false,
+  plansAt: async () => [],
 };

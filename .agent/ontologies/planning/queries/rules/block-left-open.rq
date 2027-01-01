@@ -1,0 +1,12 @@
+# Looks in the text and the layout of each entry for a block of code that is opened and not closed in it.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:Entry ; (plan:text|plan:layoutBefore|plan:layoutAfter) ?text .
+  BIND(REPLACE(?text, "(^|\n) {0,3}(```.*?\n {0,3}```|~~~.*?\n {0,3}~~~)`*~*", "", "s") AS ?outsideBlocks)
+  FILTER(REGEX(?outsideBlocks, "(^|\n) {0,3}(```|~~~)"))
+  BIND(sh:Violation AS ?severity)
+  BIND("A block of code is opened here and not closed in the same entry, so all that follows would be read as code. Close it with a line like the one that opens it, and keep the whole block in one entry." AS ?message)
+}

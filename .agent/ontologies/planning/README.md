@@ -3,34 +3,32 @@
 ## Writing a plan
 
 **First, look for a vision.** Every plan leads up to the vision of its repository, so as long as there is no
-`.agent/plans/tiers/planning-vision.md` in it, the check refuses the repository, and no other plan in it passes.
+`.agent/plans/tiers/planning-vision.ttl` in it, the check refuses the repository, and no other plan in it passes.
 So where there is none, first ask the owner for a vision: it stands only once they have agreed to it. Work that cannot
 wait for that goes in [an older node](../../skills/planning/plan/references/older-plans.md), which does not make the
 check pass.
 
 You need nothing else on this page to write a plan. A plan is one file, and a program checks it.
-The file is a Markdown page, whose name ends in `.md`, or it is Turtle, whose name ends in `.ttl`. The same rules hold for
-both. A plan stands in one form: a page and a Turtle file with the same `id`, both there together, are refused as
-`duplicate-id`. The templates below are pages.
+The file is Turtle, and its name ends in `.ttl`. A plan in Markdown is refused, as `plan-not-turtle`. The templates below are
+still pages: they say what each field and each section of a plan holds.
 
-1. **Choose the level, and copy its template** into the folder of that level, under a file name of your own. The
-   folders lie in the folder of plans of your repository, which is `.agent/plans/tiers/` here.
+1. **Choose the level, and read its template.** Write the plan as Turtle in the folder of that level, under a file name of
+   your own that ends in `.ttl`. The folders lie in the folder of plans of your repository, which is
+   `.agent/plans/tiers/` here.
 
    | Level          | What it is                                    | Template                                                                   | Where the plan goes         |
    | -------------- | --------------------------------------------- | -------------------------------------------------------------------------- | --------------------------- |
-   | Vision         | What the repository is for                    | [`vision.md`](../../skills/planning/plan/assets/vision.md)                 | `planning-vision.md`        |
-   | Initiative     | A change that is wanted, and for whom         | [`initiative.md`](../../skills/planning/plan/assets/initiative.md)         | `initiatives/<name>.md`     |
-   | Strategic plan | One bet on how to bring that change about     | [`strategic-plan.md`](../../skills/planning/plan/assets/strategic-plan.md) | `strategic-plans/<name>.md` |
-   | Delivery plan  | One result that people can use, and its jobs  | [`delivery-plan.md`](../../skills/planning/plan/assets/delivery-plan.md)   | `delivery-plans/<name>.md`  |
-   | Work plan      | One job of a few minutes for an agent         | [`work-plan.md`](../../skills/planning/plan/assets/work-plan.md)           | `work-plans/<name>.md`      |
-   | Job card       | A small piece of a job that leaves no choices | [`job-card.md`](../../skills/planning/plan/assets/job-card.md)             | `job-cards/<name>.md`       |
+   | Vision         | What the repository is for                    | [`vision.md.template`](../../skills/planning/plan/assets/vision.md.template)                 | `planning-vision.ttl`       |
+   | Initiative     | A change that is wanted, and for whom         | [`initiative.md.template`](../../skills/planning/plan/assets/initiative.md.template)         | `initiatives/<name>.ttl`    |
+   | Strategic plan | One bet on how to bring that change about     | [`strategic-plan.md.template`](../../skills/planning/plan/assets/strategic-plan.md.template) | `strategic-plans/<name>.ttl`|
+   | Delivery plan  | One result that people can use, and its jobs  | [`delivery-plan.md.template`](../../skills/planning/plan/assets/delivery-plan.md.template)   | `delivery-plans/<name>.ttl` |
+   | Work plan      | One job of a few minutes for an agent         | [`work-plan.md.template`](../../skills/planning/plan/assets/work-plan.md.template)           | `work-plans/<name>.ttl`     |
+   | Job card       | A small piece of a job that leaves no choices | [`job-card.md.template`](../../skills/planning/plan/assets/job-card.md.template)             | `job-cards/<name>.ttl`      |
 
-   In Turtle, the file has the same path but for its ending, `.ttl`.
-
-2. **Fill it in** as its comments say, and take the comments out. Each plan names the one above it by its `id`. Where
+2. **Fill it in** as the comments of the template say. Each plan names the one above it by its `id`. Where
    you write plans that name each other, get their ids first: `pnpm agent-tools:plans --ids 5` prints five.
-3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the other ids and the version. Do this after each change.
-   In Turtle it writes the version and, for a job card, whose id is its version, the address of the card: take every other id
+3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the version. Do this after each change.
+   It also writes, for a job card, whose id is its version, the address of the card. Take every other id
    from `--ids`.
 4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
    prints which work is ready.
@@ -42,7 +40,7 @@ For the plans of another repository, add `--root <its name>=<whole path of its f
 
 **A new repository first needs three things,** before the first stamp: a git checkout, as `git init -b main` makes; the
 list of the repositories that its plans are read with, in `.agent/plans/repositories.json`, which for a repository by
-itself is `{ "read_with": ["<its name>"], "left_to_another_check": [], "not_real": [] }`; and a first commit on `main`
+itself is `{ "read_with": ["<its name>"] }`; and a first commit on `main`
 with that list in it, since the check compares the plans with those of main. While it has no remote, add
 `--against main` to the check.
 
@@ -82,14 +80,24 @@ in the file of another family is refused by name.
 **A rule refuses, or it asks for a review.** Its severity says which, in its query and in what is said of it: `sh:Violation` is an
 error, and `sh:Warning` is printed under "To review" and changes no exit code. The nine rules of `caps` that hold a count
 of plans against a number of our own ask: a passed number is a reason to look at the plans as a whole, and stops nothing.
-`cap-appetite`, `appetite-raised`, `cap-yielded`, `yielded-with-a-place-free`, `new-work-while-yielded` and `over-size`
-refuse.
+Every other rule refuses, `cap-appetite`, `appetite-raised`, `cap-yielded`, `yielded-with-a-place-free`, `new-work-while-yielded`
+and `over-size` among them.
+
+**One folder of old plans is passed over,** in every repository: the Markdown in `records/non-compliant-plans/`. No list can name another.
+A plan in Turtle there is read, and refused for its place. One that `main` has as Turtle and that went there is not let off.
+The templates and the plans of the cases are no plans of a repository, and are known by their endings, `.md.template` and
+`.md.case`. A plan ends in `.ttl`, and a page in Markdown in `.md`, so neither is read as one. In the folder of plans a file with any other ending
+is refused, so a plan cannot be hidden there by its name. A case names a page without `.case`.
+
+**A plan that is a Markdown page is refused,** wherever it lies, by the one error `plan-not-turtle`, before any rule is run. The
+templates and the cases are still pages, and the rules are told the path of a case's page with the ending `.ttl`.
 
 The families of the rules that are queries:
 
 | Family         | What its rules speak of                                              |
 | -------------- | -------------------------------------------------------------------- |
 | `agreed`       | What an agreement covers, and what needs one                         |
+| `as-written`   | What a file of Turtle may say, and in what form, in place of the reader of pages |
 | `caps`         | How many there are, and how long a page may be                       |
 | `delivery`     | The stages, the pull requests and the checkpoints of a delivery plan |
 | `ends`         | What holds of a plan when it ends, and from then on                  |
@@ -109,6 +117,17 @@ The families of the rules that are queries:
 | `writes`       | What two plans change, and how they are related                      |
 
 A new file in `rules/` makes a new family, and is read with no other change.
+
+**What a file says stands by itself in `plan:asWritten`.** Each statement of a plan in Turtle is there as it is written, and
+nothing that the program works out, so a rule can refuse an id of a wrong form, a day that there is not, or a property with
+`plan:writtenByProgram`, which only the program may say. The command still judges a plan by way of its page, whose reader
+refuses the same faults, and leaves that graph empty. So the cases of `as-written` have `"inTurtle": true`: their plans are
+written as Turtle, and each rule is held to what it finds there by itself.
+
+**Faults that no graph can hold.** The reader of pages refuses these too, and no rule can, since none is left once a file is
+read as Turtle: no front matter, or a second one; front matter that YAML cannot read, or reads as less than was typed; a
+number such as `08`, which YAML may take for a text and Turtle reads as 8; and a comment in the front matter, of which a
+reader of Turtle keeps nothing.
 
 ## Asking for a state
 
@@ -161,13 +180,14 @@ in `planning.ttl` says from when it stays as the main branch has it, with the re
 The one rule `stays-as-main-has-it` compares them all, and its message says the `plan:whenLate` of the line. Of a link it
 compares where the link leads, and not its `id`. Where the line says `plan:growsUntilEnded`, something may be added until
 the plan ends, and nothing taken away. A work plan that is opened again is `reopened`, which counts as started, so what
-stays once it has started stays then too. The rule `ontology-stays` refuses a property that has no line, so whoever
+stays once it has started stays then too. Where the line says `plan:followsFile`, the path may be another once the file is
+no longer where the main branch has it. The rule `ontology-stays` refuses a property that has no line, so whoever
 adds one decides. A line that is not for every class that has the property names its classes with `plan:ofHolder`. Write no
 rule for one property that stays: change its line.
 
 Three things are no matter of one property and one moment, and have a rule of their own. `accepted-stays` holds a plan, in
-the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to work that is
-called the answer to an advisory, a bug fix or maintenance, and that the main branch has as work which needs it, also before it starts.
+the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to new work, in
+whatever state it is, stopped too, and not to upkeep. Work that the main branch has as new work does not become upkeep by another `kind`.
 `started-left-main` keeps the plan itself.
 
 ## The goals above the plans
@@ -200,16 +220,15 @@ goals of that branch are compared only in the folder of plans that the check is 
 goals are not compared, and that is for a reviewer to see.
 
 **Each part has one place.** `goal-part-held-once` refuses a goal, a statement, a carrier, a signature or an acceptance that
-two things hold, so one acceptance ends one goal or one set. `goal-accepted-after-signed` refuses a new acceptance that is
-dated before the human engineer signed the set. One that the main branch has may be older than a new signature, as long as
-the statements of what was accepted are the same there, each with its place and text. Each time gives its zone.
+two things hold, so one acceptance ends one goal or one set. `goal-accepted-after-signed` refuses an acceptance that is
+dated before the human engineer signed the set, so a set with an acceptance is not signed again. Each time gives its zone.
 
 ## Comparing two texts of a plan
 
 Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:textMark`. It is worked out from what is
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
 comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
-which is of all but the `state`, the `requests` and the `paused`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
+which is of all but the `state`, the `requests` and the `paused`. The mark of a delivery plan carries a `plan:outlineMark` too, which no rule reads.
 `--stamp` writes both.
 
 A term is in a mark by its two names: the word that an author types for it, and its own name, which is what follows the
@@ -270,7 +289,7 @@ plan that was dropped, since it never starts, so a chain ends there. A plan of a
 It does not say:
 
 - **what meets it.** A wait is met by `done` alone, and the boundary between two stages by a job that was stopped too.
-  `starts-too-early` holds this, for each step that a change makes and `main` does not hold yet;
+  `starts-too-early` holds this for each plan that has started or is done, also where `main` has it so already;
 - **whether a plan is named, or follows from its delivery plan or a stage.** `waits-for-dropped` and
   `one-relation-each` ask for what is named, so they read `waits_for` and `measured_by` themselves;
 - **the order by `place`** of delivery plans, or of the pull requests of one stage. `wait-cycle` compares it with both.
@@ -286,6 +305,22 @@ own file the place is. Never compare a place with `plan:filePath`, which starts 
 starts at the name of the repository. What is wrong with a path is said by
 the program, as a `plan:PlaceFault`, and refused by the one rule `path-form`, so no shape has a pattern for a path. A rule
 that looks for the place passes over a path that is wrong, so that a person is told the cause alone.
+
+## A plan names only plans that are in the folder of plans
+
+`plan-not-in-folder` refuses a field of any plan, also of one that has ended, that leads to a plan which is not in the
+folder of plans of a repository that is read. It looks at each `path`, `runs`, `script` and `writes`, at each link to a
+plan or to a criterion, and at the addresses in a wait that an entry tells, and its message says the field and where it leads.
+
+- **By a path,** a plan is known to lie elsewhere where the place holds a plan that was not read, in whichever folder and of whichever
+  repository whose files are looked in, which the program says as `plan:holdsPlanNotRead`; where the path leads into a folder of
+  `.agent/plans/` that is not the folder of plans; or where it leads to a plan that was read from another place. So a file that is gone is
+  refused too, and so is a page in such a folder that is no plan. A file at the top of `.agent/plans/`, such as its README, is let pass.
+- **By an `id`,** a link to a plan that was not read is refused before the rules run, as `links-nowhere`. This rule refuses a
+  link to a plan that was read from elsewhere, and an `id` in `plan:firstThing` or `plan:thenThing` that nothing has.
+
+`plan:readsPlansIn` says which folders of plans were read, in the form of a `plan:placeKey`. What the rule does not see is
+a plan that is only spoken of in the words of an entry, or in a command.
 
 ## Who gains, when, and what they can then do
 
@@ -359,7 +394,7 @@ or job card that the check reads, such as that of a criterion. A plan of another
 given that repository as a root.
 
 `told-end-declared` refuses a `plan:firstThing` or a `plan:thenThing` in the namespace of the ontology, `planning#`, that is
-no declared `plan:WaitEnd`, such as a misspelt one. No other address is looked up there, so an id that nothing has is let pass.
+no declared `plan:WaitEnd`, such as a misspelt one. An id that nothing has is refused by `plan-not-in-folder`.
 
 `plan:orderMeans` and `plan:inOrder` say what the order of a list means, and whether its items stand in it. Of a list in
 the prose the entry says it that leads in to the list, or the first item where nothing does. Of a list of parts a
@@ -391,8 +426,8 @@ cannot be forgotten. Three rules hold the plans to it:
   list, with its numbers.
 
 These things pass, and only a reader can see them: two statements in one paragraph or one sentence, a quotation beside a text with no empty line between them, and prose that is dressed as code.
-A plan that is a page is passed over, since a page has no word for an entry, so these
-rules do not say that every plan is free of blocks. The plans of the cases, and the vision of this repository, are pages. A record or a request is no plan, and is not looked at.
+Every plan of a repository is Turtle, and these rules look at it. The plans of the cases are pages, and a page has no word for an entry,
+so nothing in them is looked at but where a case writes entries itself. A record or a request is no plan, and is not looked at.
 
 ## Which files a job card speaks of
 
@@ -422,15 +457,12 @@ So `cap-yielded` and `yielded-with-a-place-free` refuse only in a run that reads
 says so of each plan that has yielded. The print names each plan that has yielded in a run over several too, since no
 rule can tell which of the live plans should have yielded.
 
-Each list is a `plan:RepositoryList`, with a `plan:listOf`, a `plan:readWith` for each name and a `plan:leavesFolder` for
-each folder in `left_to_another_check`, today and in `plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no
+Each list is a `plan:RepositoryList`, with a `plan:listOf`, and a `plan:readWith` for each name, today and in `plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no
 plan under way in it, nor on its main branch: a plan that ends there is merged first. An initiative that is inactive there is not under way, so
 the name may go, and the limit on inactive initiatives is then counted without it. The `--root` for it goes in a later change, once the list on main no longer names it.
 
 A plan links only to what is in a repository that its own list names, since who checks that repository by itself finds
-nothing at the end of any other link. The folders that are left to another check only get fewer: a folder may leave the
-list, or be cut down to one inside it, and none is added. The print gives how many plans each holds, and how many it held
-on the main branch, since no rule reads them.
+nothing at the end of any other link. No list names a folder that is not read.
 
 ## Where the requests are read from
 
@@ -448,8 +480,8 @@ request which is in none is refused. Where none was, the print gives each `id` t
 
 The print says how many requests each register holds, and first how many of the open ones no plan that was read names, or
 only plans that were stopped or retired, also where a plan breaks a rule. A decision record counts as a plan here. That
-one names a request does not say that it does all of it, and a plan may do one that it does not name. A plan in a folder
-of `left_to_another_check` is not read, so the print names those folders under the requests, as "Folders of plans not
+one names a request does not say that it does all of it, and a plan may do one that it does not name. A plan in
+`records/non-compliant-plans/` is not read, so the print names that folder under the requests, as "Folders of plans not
 read here".
 
 ## What main held

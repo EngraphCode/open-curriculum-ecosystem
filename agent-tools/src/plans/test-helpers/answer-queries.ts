@@ -36,7 +36,7 @@ SELECT ?plan ?title WHERE { ?plan a plan:StrategicPlan ; plan:title ?title }`,
   'yielded.rq': `${PREFIX}
 SELECT ?plan ?title ?alone WHERE { ?plan plan:yieldedPlace ?title BIND(true AS ?alone) }`,
   'unwritten-proofs.rq': `${PREFIX}
-SELECT ?plan ?title ("It is lent." AS ?criterion) ("test" AS ?kind) ("alpha/tests/a.test.ts" AS ?file) WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
+SELECT ?plan ?title ("It is lent." AS ?criterion) ("test" AS ?kind) WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
   'without-an-agreement.rq': `${PREFIX}
 SELECT ?plan ?title ("bug fix" AS ?kind) ("open" AS ?state) ?thing ?thingTitle (false AS ?covered) WHERE {
   ?plan plan:restores/plan:toThing ?thing ; plan:title ?title . ?thing plan:title ?thingTitle }`,

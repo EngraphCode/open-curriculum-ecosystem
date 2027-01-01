@@ -78,6 +78,7 @@ class Marker {
   /** Whether a statement says that a plan or a part holds a part, and not only an address, such as a version. */
   isHolding({ predicate, object }: Quad): boolean {
     return (
+      object.termType === 'NamedNode' &&
       this.#terms.holding.has(predicate.value) &&
       this.#statements.has(object.value) &&
       !this.wholes.has(object.value)

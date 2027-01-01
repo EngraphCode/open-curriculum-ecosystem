@@ -14,7 +14,7 @@ import { checkPlans, type PlanCheck } from '../check-plans.js';
 import type { CouldNotRunError } from '../command-result.js';
 import { isListName, LIST_NAMES } from '../own-lists.js';
 import { printAnswers } from '../print-answers.js';
-import { NOTHING, otherwiseThan, type Wanted } from './case-differences.js';
+import { NOTHING, notOfPages, otherwiseThan, type Wanted } from './case-differences.js';
 import type { Change, PrintCase, RelationCases, RuleCases } from './case-form.js';
 import { chooseCases, familiesOf, type Choice, type PlacedCases } from './choose-cases.js';
 import { layCase, type Ground } from './lay-case.js';
@@ -22,6 +22,7 @@ import { putIdsOfFiles } from './case-text.js';
 import { Ontologies } from './ontologies.js';
 import { readMain } from './read-main.js';
 import { judgeRelations } from './relation-cases.js';
+import { judgeAlone } from './turtle/judge-alone.js';
 import type { CasesRun, Judged, Share } from './share-cases.js';
 
 /** What a check found, and the plans of the set as they were stamped, those of main after those of today. */
@@ -74,23 +75,47 @@ async function judge(
   const { laid, ...found } = checked.value;
   const withIdsOfFiles = (names: readonly string[]): readonly string[] =>
     names.map((one) => putIdsOfFiles(one, laid));
-  const wrong = otherwiseThan(found, {
-    faults: withIdsOfFiles(faults),
-    toReview: withIdsOfFiles(toReview),
-    says,
-  });
+  const wanted = withIdsOfFiles(faults);
+  const held = notOfPages(found.faults, wanted);
+  const wrong = otherwiseThan(
+    { faults: held, toReview: found.toReview },
+    { faults: wanted, toReview: withIdsOfFiles(toReview), says },
+  );
   return wrong.map((line) => `${name} ${line}`);
+}
+
+/** Say, under the name of a set, how what its rule finds by itself in the plans in Turtle differs from what is wanted. */
+async function judgeInTurtle(
+  name: string,
+  rule: string,
+  changes: readonly Change[],
+  wanted: Wanted,
+  ground: Ground,
+  ontologies: Ontologies,
+): Promise<readonly string[]> {
+  const found = await judgeAlone(rule, changes, ground, ontologies);
+  return found.ok
+    ? otherwiseThan(found.value, wanted).map((line) => `${name} ${line}`)
+    : [`${name} cannot be run: ${found.error}`];
 }
 
 /** Judges one set, and says as lines what is wrong with it. */
 type Judge = () => Promise<readonly string[]>;
 
 function judgesOfRule(
-  { rule, refused, twins }: RuleCases,
+  { rule, inTurtle, refused, twins }: RuleCases,
   ground: Ground,
   ontologies: Ontologies,
 ): readonly Judge[] {
   const nameAt = (place: string): string => `${rule} at ${place}`;
+  const judgeOne = async (
+    name: string,
+    changes: readonly Change[],
+    wanted: Wanted,
+  ): Promise<readonly string[]> =>
+    inTurtle
+      ? judgeInTurtle(name, rule, changes, wanted, ground, ontologies)
+      : judge(name, changes, wanted, ground, ontologies);
   return [
     ...refused.map(({ at, asksAt, changes, also, alsoAsks, says }, index): Judge => {
       const wanted = {
@@ -101,18 +126,18 @@ function judgesOfRule(
         ),
       };
       const name = `${rule}, refused ${String(index + 1)},`;
-      return async () => judge(name, changes, wanted, ground, ontologies);
+      return async () => judgeOne(name, changes, wanted);
     }),
-    ...twins.map((changes, index): Judge => {
+    ...twins.map(({ changes, also }, index): Judge => {
       const name = `${rule}, twin ${String(index + 1)},`;
-      return async () => judge(name, changes, NOTHING, ground, ontologies);
+      return async () => judgeOne(name, changes, { ...NOTHING, faults: also });
     }),
   ];
 }
 
 /** Say how what is printed of a set differs from what the case says. */
 async function runPrint(
-  { says, changes, sections }: PrintCase,
+  { says, changes, also, sections }: PrintCase,
   ground: Ground,
   queries: AnswerQueries,
   ontologies: Ontologies,
@@ -122,8 +147,9 @@ async function runPrint(
   if (!checked.ok) {
     return [`${name} cannot be made: ${checked.error}`];
   }
-  const { graph } = checked.value;
-  const found = otherwiseThan(checked.value, NOTHING);
+  const { graph, toReview } = checked.value;
+  const faults = notOfPages(checked.value.faults, also);
+  const found = otherwiseThan({ faults, toReview }, { ...NOTHING, faults: also });
   if (found.length > 0 || graph === undefined) {
     return found.map((line) => `${name} ${line}`);
   }

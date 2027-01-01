@@ -19,8 +19,6 @@ const FILE = `${PLANS}/goals/2027-01-05.ttl`;
 const LISTS = {
   '.agent/plans/repositories.json': JSON.stringify({
     read_with: ['alpha'],
-    left_to_another_check: [],
-    not_real: [],
   }),
   [`${PLANS}/README.md`]: 'Words about plans.',
 };

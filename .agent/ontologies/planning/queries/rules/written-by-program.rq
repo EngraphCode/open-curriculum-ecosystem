@@ -1,0 +1,17 @@
+# Looks in each file of Turtle for a property that the ontology says only the program writes, and for the type of a part, which the program works out from the field that holds it.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    GRAPH plan:asWritten { ?subject ?property ?value }
+    ?property plan:writtenByProgram true .
+  } UNION {
+    GRAPH plan:asWritten { ?holder ?field ?subject . ?subject a ?type }
+    ?field rdfs:subPropertyOf plan:holds .
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND("This file says something that only the program says: a count of its lines, its path, a mark, or what kind of thing a part is, which the field that holds the part says already. Take it out." AS ?message)
+}

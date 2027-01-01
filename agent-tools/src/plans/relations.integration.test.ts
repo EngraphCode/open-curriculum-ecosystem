@@ -6,7 +6,8 @@ import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
 import { gitOver } from './test-helpers/git.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
-import { deliveryPlanText, NOW, workPlanText } from './test-helpers/samples.js';
+import { NOW } from './test-helpers/samples.js';
+import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
 import { treeOf } from './test-helpers/tree.js';
 import { PLAN, RULE_BASE } from './vocabulary.js';
 
@@ -43,11 +44,9 @@ const files: Readonly<Record<string, string>> = {
   [`${IN}/queries/rules/carries-none.rq`]: CARRIES_NONE,
   '/.agent/plans/repositories.json': JSON.stringify({
     read_with: ['alpha'],
-    left_to_another_check: [],
-    not_real: [],
   }),
-  '/plans/delivery-plan.md': deliveryPlanText,
-  '/plans/work-plan.md': workPlanText(),
+  '/plans/delivery-plan.ttl': deliveryPlanTurtle,
+  '/plans/work-plan.ttl': workPlanTurtle(),
 };
 
 async function run(
@@ -75,7 +74,7 @@ describe('a derived relation', () => {
     const { exitCode, output } = await run({ 'carries.rq': RELATION });
 
     expect(exitCode).toBe(1);
-    expect(output.join('\n')).toMatch(/alpha\/plans\/delivery-plan\.md.*it carries another/u);
+    expect(output.join('\n')).toMatch(/alpha\/plans\/delivery-plan\.ttl.*it carries another/u);
   });
 
   it('has the number of its facts printed, also where it made none', async () => {

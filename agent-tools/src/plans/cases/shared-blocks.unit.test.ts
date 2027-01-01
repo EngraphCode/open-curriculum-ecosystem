@@ -41,7 +41,7 @@ describe('the blocks that the cases of a file share', () => {
             ],
           },
         ],
-        twins: [[{ write: A, text: 'agreed: {yes}\n' }]],
+        twins: [{ changes: [{ write: A, text: 'agreed: {yes}\n' }], also: [] }],
       },
     ]);
   });

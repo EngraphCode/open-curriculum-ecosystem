@@ -25,9 +25,7 @@
       "rule": "prose-not-in-entries",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.ttl"
-          ],
+          "at": ["example/job-cards/which-names.ttl"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -46,9 +44,7 @@
           }
         },
         {
-          "at": [
-            "example/job-cards/which-names.ttl"
-          ],
+          "at": ["example/job-cards/which-names.ttl"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -67,9 +63,7 @@
           }
         },
         {
-          "at": [
-            "example/job-cards/which-names.ttl"
-          ],
+          "at": ["example/job-cards/which-names.ttl"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -88,9 +82,7 @@
           }
         },
         {
-          "at": [
-            "example/job-cards/which-names.ttl"
-          ],
+          "at": ["example/job-cards/which-names.ttl"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -109,9 +101,7 @@
           }
         },
         {
-          "at": [
-            "example/job-cards/which-names.ttl"
-          ],
+          "at": ["example/job-cards/which-names.ttl"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -130,9 +120,7 @@
           }
         },
         {
-          "at": [
-            "example/job-cards/which-names.ttl"
-          ],
+          "at": ["example/job-cards/which-names.ttl"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -151,9 +139,7 @@
           }
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aGain)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aGain)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -177,9 +163,7 @@
           }
         },
         {
-          "at": [
-            "example/job-cards/which-names.ttl"
-          ],
+          "at": ["example/job-cards/which-names.ttl"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -203,9 +187,7 @@
           }
         },
         {
-          "at": [
-            "example/job-cards/which-names.ttl"
-          ],
+          "at": ["example/job-cards/which-names.ttl"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -279,9 +261,7 @@
       "rule": "entry-holds-more",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -300,9 +280,7 @@
           }
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -318,9 +296,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -336,9 +312,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -354,9 +328,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -372,9 +344,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -390,9 +360,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -408,9 +376,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -426,9 +392,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -447,9 +411,7 @@
           }
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -465,9 +427,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#whyNext)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#whyNext)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -486,9 +446,7 @@
           }
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#whyNext)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#whyNext)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -504,9 +462,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#whyNext)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#whyNext)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -522,9 +478,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -540,9 +494,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -558,9 +510,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -576,9 +526,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -594,9 +542,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -612,9 +558,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -630,9 +574,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -648,9 +590,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -666,9 +606,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -684,9 +622,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -702,9 +638,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -720,9 +654,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -738,9 +670,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -756,9 +686,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -777,9 +705,7 @@
           }
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aGain)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aGain)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -803,9 +729,7 @@
           }
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aGain)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aGain)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -829,9 +753,7 @@
           }
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aGain)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aGain)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -855,9 +777,7 @@
           }
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -876,9 +796,7 @@
           }
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -894,9 +812,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -912,9 +828,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -933,9 +847,7 @@
           }
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aGain)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aGain)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -1218,9 +1130,7 @@
       "rule": "layout-holds-words",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -1239,9 +1149,7 @@
           }
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -1260,9 +1168,7 @@
           }
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -1278,9 +1184,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -1296,9 +1200,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -1314,9 +1216,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"
@@ -1332,9 +1232,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#cardWhy)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#cardWhy)"],
           "changes": [
             {
               "do": "the job card is Turtle, and its prose stands in entries"

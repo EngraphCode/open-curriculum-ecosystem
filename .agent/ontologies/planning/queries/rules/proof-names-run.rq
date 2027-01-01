@@ -1,4 +1,4 @@
-# Compares the kind of each proof with whether it names the file that is run. Each proof of a work plan that a program gives is in place before the rest of the work, so its file is what says which check comes first. A proof that somebody makes by looking has no command either. A job card is passed over, since `job-card-proof-kind` and `job-card-proof-command` hold its proofs. Any other plan that has ended with what it promised names the file too, where the main branch does not have it as ended already.
+# Compares the kind of each proof with whether it names the file that is run. Each proof of a work plan that a program gives is in place before the rest of the work, so its file is what says which check comes first. A proof that somebody makes by looking has no command either. A job card is passed over, since `job-card-proof-kind` and `job-card-proof-command` hold its proofs. Any other plan that has ended with what it promised names the file too.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -20,10 +20,6 @@ WHERE {
   FILTER(((?given || ?told) && !?run) || (?run && !?given && (?isJob || EXISTS {
     ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState .
     FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
-    FILTER NOT EXISTS {
-      GRAPH plan:onMain { ?subject plan:state ?was }
-      ?was rdf:type/rdfs:subClassOf* plan:EndedState .
-    }
   })))
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("The criterion \"", ?text, "\" has a proof of kind `", STR(?word), "`", IF(!?run,

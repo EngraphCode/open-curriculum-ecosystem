@@ -15,19 +15,16 @@ import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
 import { readOne, type ReadError, type TextFile } from './file-system.js';
 import { stampGoals } from './goals/stamp-goals.js';
 import { inOrder } from './in-order.js';
-import { foldersNotRead } from './plan-lists.js';
 import { fileOf } from './places.js';
 import { printLists } from './print-lists.js';
 import { onOneLine, section } from './print.js';
 import type { Sources } from './read-lists.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
 import { planIn, type Root } from './read-roots.js';
-import { stamp } from './stamp.js';
 import type { Fault } from './stamp-edit.js';
 import { stampedVersion } from './stamp-ontology.js';
 import { stampTurtle } from './stamp-turtle.js';
 import type { Mint } from './uuid-v7.js';
-import { isTurtle } from './turtle-page.js';
 import { writeOne, type PlanWriter } from './write-file.js';
 
 const said = (output: readonly string[]): CommandResult => ({ exitCode: 0, output, errors: [] });
@@ -57,17 +54,11 @@ const notStamped = (
   lines: faults.map(({ name, message }) => onOneLine(`- ${fileOf(plan)}: ${name}: ${message}`)),
 });
 
-/** What the lists say. What is new to the main branch is for the check to say, which reads it. */
+/** What the lists say. */
 const listLines = (all: readonly Pick<PlansOfRepository, 'lists'>[]): readonly string[] =>
-  printLists(
-    all.map(({ lists }) => ({
-      ...lists,
-      onMain: new Set(foldersNotRead(lists.lists)),
-      leftOnMain: new Map(),
-    })),
-  );
+  printLists(all.map(({ lists }) => lists));
 
-/** A plan that was found, and where its file is. What is judged of one in Turtle is its page. */
+/** A plan that was found, as its page, and where its file is. */
 interface Found {
   readonly top: string;
   readonly plan: PlanText;
@@ -78,14 +69,12 @@ async function stampFile(
   { top, plan }: Found,
   { fileSystem, mint, ontology }: Stamping,
 ): Promise<Result<boolean, readonly Fault[]>> {
-  const held = isTurtle(plan.path) ? await readOne(fileSystem, top, plan.path) : ok(plan);
+  const held = await readOne(fileSystem, top, plan.path);
   if (!held.ok) {
     return err([held.error]);
   }
   const { text } = held.value;
-  const stamped = isTurtle(plan.path)
-    ? await stampTurtle({ ...plan, text }, mint, ontology)
-    : await stamp(plan, mint, ontology);
+  const stamped = await stampTurtle({ ...plan, text }, mint, ontology);
   if (!stamped.ok || stamped.value === text) {
     return stamped.ok ? ok(false) : stamped;
   }
@@ -131,7 +120,7 @@ async function stampFilesOfGoals(
 }
 
 /**
- * Write an id for each `id: new` of a page, and a new version into each plan whose text has changed,
+ * Write a new version into each plan whose text has changed,
  * wherever the plan lies. A plan that cannot be read or written is named with why, the others are stamped,
  * and the run ends as a failure.
  */

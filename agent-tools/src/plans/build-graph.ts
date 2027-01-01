@@ -67,6 +67,11 @@ export interface PlanningGraph {
   readonly derived: readonly DerivedRelation[];
   /** What main held, in the graph that the vocabulary has for it. No other statement here is in it. */
   readonly onMain: readonly Quad[];
+  /**
+   * What the files of Turtle say, each statement as it is written, in the graph that the vocabulary has for it.
+   * None where the plans are judged by way of their pages, whose reader refuses what the rules on it refuse.
+   */
+  readonly asWritten?: readonly Quad[];
   /** The file of every plan, of every part of one and of every entry under `## Who gains`, by its value. */
   readonly origins: ReadonlyMap<string, PlanOrigin>;
   /** The address of each file's own plan or record, and of none of its parts. */

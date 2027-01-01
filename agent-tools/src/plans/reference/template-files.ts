@@ -43,10 +43,13 @@ export interface TemplatesFolder {
 
 const fileOf = (name: string): string => `${TEMPLATES_FOLDER}/${name}`;
 
-/** The file of a tier's template, by the tier's name. */
-export const templateFile = (tier: string): string => fileOf(`${tier}.md`);
+/** How the name of a template ends. No plan ends so, and a copy that keeps it is refused in the folder of plans. */
+const ENDING = '.md.template';
 
-const isPage = (file: string): boolean => file.endsWith('.md');
+/** The file of a tier's template, by the tier's name. */
+export const templateFile = (tier: string): string => fileOf(`${tier}${ENDING}`);
+
+const isPage = (file: string): boolean => file.endsWith(ENDING) || file.endsWith('.md');
 
 /** What stands in the folder, which need not be there, and which may be no link itself. */
 async function entriesOf(

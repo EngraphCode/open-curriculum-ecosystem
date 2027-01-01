@@ -9,7 +9,7 @@ import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
 import type { PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 
-import { keyOf } from './place-facts.js';
+import { keyOf } from './place-key.js';
 import { pathsInBackticks, wordsOfCommand, type SaidWord } from './said-words.js';
 import { PLAN, PLANNING, RDF_TYPE } from './vocabulary.js';
 

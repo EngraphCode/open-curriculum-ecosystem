@@ -58,7 +58,7 @@ export interface TierEntries {
   readonly note: string | undefined;
   /** The most that its file may hold. */
   readonly limits: SizeLimits | undefined;
-  /** Where its file lies in the folder of plans, such as `work-plans/<name>.md`. */
+  /** Where its file lies in the folder of plans, such as `work-plans/<name>.ttl`. */
   readonly file: string | undefined;
   /** What the five answers say at this tier, and the plan above does not. */
   readonly answers: string | undefined;
