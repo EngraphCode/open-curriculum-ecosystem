@@ -21,8 +21,6 @@ WHERE {
     ?subject (plan:conflictsWith/plan:toPlan)|(^plan:toPlan/^plan:conflictsWith) ?against .
     ?against plan:state plan:live .
   }
-  # What took the place may be in a repository that this run did not read. The print says so.
-  FILTER EXISTS { ?run plan:readsRepository ?read , ?another . FILTER(?read != ?another) }
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("This delivery plan has yielded its live place, and a live place is free: ", STR(?count), " of the 4 are taken over every repository read, and no other delivery plan of its strategic plan is live. A plan yields only while upkeep needs a place and none is free. The 4 is for a time: it is 3 again when the first of the four has ended. If that is why a place looks free, put 3 back in the rules, and leave this plan `yielded`. Otherwise make it `live`, or end it.") AS ?message)
 }

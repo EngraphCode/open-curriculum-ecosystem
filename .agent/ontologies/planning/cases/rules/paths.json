@@ -1686,18 +1686,6 @@
           {
             "in": "example/work-plans/sign.md",
             "from": "        runs: example/tests/page.test.ts\n",
-            "to": ""
-          }
-        ],
-        [
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "        runs: example/tests/page.test.ts\n",
             "to": "        runs: example/tests/loans.test.ts\n        at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
           },
           {

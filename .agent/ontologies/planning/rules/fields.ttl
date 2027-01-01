@@ -54,7 +54,7 @@ rule:plan-gain-not-read a plan:Rule ;
 
 rule:proof-names-run a plan:Rule ;
   dcterms:identifier "01a2aeb0-bc14-7884-891a-2c43f492197c" ;
-  rdfs:comment "Compares the kind of each proof with whether it names the file that is run. Each proof of a work plan that a program gives is in place before the rest of the work, so its file is what says which check comes first. A proof that somebody makes by looking has no command either. A job card is passed over, since `job-card-proof-kind` and `job-card-proof-command` hold its proofs. Any other plan that has ended with what it promised names the file too. The proof of a criterion that a stopped plan names in `unmet` needs no file, since none may have been made." ;
+  rdfs:comment "Compares the kind of each proof with whether it names the file that is run. Each proof of a work plan that a program gives is in place before the rest of the work, so its file is what says which check comes first. A proof that somebody makes by looking has no command either. A job card is passed over, since `job-card-proof-kind` and `job-card-proof-command` hold its proofs. Any other plan that has ended with what it promised names the file too." ;
   sh:severity sh:Violation .
 
 rule:relationship-range a plan:Rule ;

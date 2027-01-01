@@ -411,6 +411,22 @@
               "to": "title: Tools stand by name\nrequests:\n  - id: {new1}\n    request: {new2}\n"
             }
           ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "remove": "example/find-by-name.md"
+            },
+            {
+              "remove": "example/find-by-number.md"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -419,19 +435,6 @@
             "in": "example/work-plans/list.md",
             "from": "title: List the tools\n",
             "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
-          }
-        ],
-        [
-          {
-            "remove": "example/find-by-name.md"
-          },
-          {
-            "remove": "example/find-by-number.md"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "title: List the tools\n",
-            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
           }
         ],
         [

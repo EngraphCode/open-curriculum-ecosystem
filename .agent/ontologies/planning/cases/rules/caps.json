@@ -1102,7 +1102,8 @@
           ],
           "also": [
             "ended-with-unmet at example/strategic-plans/yard.md",
-            "place-not-found at example/work-plans/more-1.md"
+            "place-not-found at example/work-plans/more-1.md",
+            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
           ]
         }
       ],
@@ -2887,6 +2888,15 @@
             }
           ],
           "also": ["yielded-with-a-place-free at example/delivery-plans/kitchen.md"]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "do": "the shelf has yielded"
+            }
+          ],
+          "also": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"]
         }
       ],
       "twins": [
@@ -2925,11 +2935,6 @@
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
-        [
-          {
-            "do": "the shelf has yielded"
-          }
-        ],
         {
           "changes": [
             {
@@ -3037,7 +3042,10 @@
               "to": "state: live\n"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
+          ]
         },
         {
           "at": ["example/delivery-plans/garden.md"],
@@ -3055,7 +3063,10 @@
               "do": "the garden tools have a strategic plan, with new work that is live"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
+          ]
         },
         {
           "at": ["example/delivery-plans/garden.md"],
@@ -3086,7 +3097,10 @@
               "to": "state: live\n"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
+          ]
         },
         {
           "at": ["example/delivery-plans/garden.md"],
@@ -3386,6 +3400,18 @@
             }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "do": "the first repair is live"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ],
       "twins": [
@@ -3423,17 +3449,6 @@
             "do": "the same strategic plan has maintenance that is live"
           }
         ],
-        {
-          "changes": [
-            {
-              "do": "the shelf has yielded"
-            },
-            {
-              "do": "the first repair is live"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        },
         {
           "changes": [
             {

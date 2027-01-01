@@ -16,6 +16,8 @@ export interface MarkTerms {
   readonly holding: ReadonlySet<string>;
   /** The property of each section of the page, by the section's heading. */
   readonly sections: ReadonlyMap<string, string>;
+  /** The properties that an agreement to a plan leaves out. */
+  readonly outsideAgreement: ReadonlySet<string>;
   readonly names: MarkNames;
 }
 
@@ -35,6 +37,14 @@ export function markTermsOf(terms: readonly Quad[], contextText: string): MarkTe
   return {
     holding: partRelationships(terms),
     sections: new Map(labels.map(({ subject, object }) => [object.value, subject.value])),
+    outsideAgreement: new Set(
+      terms
+        .filter(
+          ({ predicate, object }) =>
+            predicate.value === `${PLAN}outsideAgreement` && object.value === 'true',
+        )
+        .map(({ subject }) => subject.value),
+    ),
     names: markNamesOf(contextText),
   };
 }

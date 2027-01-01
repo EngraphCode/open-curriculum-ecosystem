@@ -637,7 +637,10 @@
           "says": {
             "example/delivery-plans/mend-1.md": "This plan is now `live`, and what has to end before it has not: The shelf and its list (example/delivery-plans/shelf.md) is `yielded`. Put the `state` back to what it was, or make a new plan `written` or `open`, and a job that was `done` `reopened`, and go on when that one is `done`. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan."
           },
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
+          ]
         },
         {
           "at": ["example/delivery-plans/mend-1.md"],
@@ -876,7 +879,10 @@
               "of": "example/delivery-plans/shelf.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
+          ]
         },
         {
           "at": ["example/delivery-plans/mend-1.md"],

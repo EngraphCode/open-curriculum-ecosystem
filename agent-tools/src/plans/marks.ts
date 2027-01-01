@@ -26,9 +26,6 @@ const ofPlan = (...names: readonly string[]): ReadonlySet<string> =>
 
 /** Which text this is, and who agreed to it. The plan's own id is left out too, as an address. */
 const OF_THE_TEXT = ofPlan('hasVersion', 'hasAgreement');
-/** What may change in a plan that is agreed: its state, whether its work is paused, which requests it answers, and at which commit a file is meant. */
-const NOT_AGREED = ofPlan('state', 'hasPause', 'answersRequest', 'atCommit');
-const AT_COMMIT = `${PLAN}atCommit`;
 const TITLE = `${PLAN}pageHeading`;
 const SUMMARY = `${PLAN}summary`;
 /** What writing an agreed outline out adds to it. A plan that is only named has neither. */
@@ -98,7 +95,7 @@ class Marker {
         .map(([property, form]) => JSON.stringify([this.#terms.names.ofTerm(property), form]));
     // Each section stands under its own heading, so their order says nothing.
     const isSaidInPart = ({ predicate: { value } }: Quad): boolean =>
-      value !== AT_COMMIT || isWanted(value);
+      !this.#terms.outsideAgreement.has(value) || isWanted(value);
     return digestOf([
       this.#said(own, address, isSaidInPart),
       shown(above),
@@ -122,6 +119,11 @@ class Marker {
       [SUMMARY, summary],
     ];
     return { above: above.filter(([, form]) => form !== ''), sections: known };
+  }
+
+  /** Whether an agreement to a plan covers a property, as the ontology says it. */
+  isAgreed(property: string): boolean {
+    return isSaid(property) && !this.#terms.outsideAgreement.has(property);
   }
 
   /** Whether a plan is of a level. */
@@ -172,15 +174,13 @@ class Marker {
 const isSaid = (property: string): boolean =>
   !OF_THE_FILE.has(property) && !OF_THE_TEXT.has(property);
 
-/** Whether an agreement to a plan covers a property. */
-const isAgreed = (property: string): boolean => isSaid(property) && !NOT_AGREED.has(property);
-
 const JOB_CARD = `${PLAN}JobCard`;
 
 /** Give the marks of one plan or record, by what is left out of each. */
 function marksOfWhole(address: string, marker: Marker): Marks {
   // A job card is the same card when it is done, and its id is made from the mark of its text.
   const isCard = marker.isOf(address, JOB_CARD);
+  const isAgreed = (property: string): boolean => marker.isAgreed(property);
   return {
     text: marker.markOf(address, isCard ? isAgreed : isSaid),
     agreement: marker.markOf(address, isAgreed),

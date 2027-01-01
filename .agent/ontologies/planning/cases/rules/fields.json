@@ -350,19 +350,22 @@
             "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {record}\n"
           }
         ],
-        [
-          {
-            "remove": "example/find-by-name.md"
-          },
-          {
-            "remove": "example/find-by-number.md"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "title: List the tools\n",
-            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "remove": "example/find-by-name.md"
+            },
+            {
+              "remove": "example/find-by-number.md"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+            }
+          ],
+          "also": ["request-not-there at example/work-plans/list.md"]
+        }
       ]
     },
     {

@@ -586,6 +586,10 @@
               "keep": "agreement",
               "of": "example/delivery-plans/shelf.md"
             }
+          ],
+          "also": [
+            "cap-yielded at example/delivery-plans/shelf.md",
+            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
           ]
         },
         {
@@ -617,6 +621,10 @@
               "keep": "agreement",
               "of": "example/delivery-plans/shelf.md"
             }
+          ],
+          "also": [
+            "cap-yielded at example/delivery-plans/shelf.md",
+            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
           ]
         }
       ],

@@ -34,6 +34,7 @@ const FIELDS = JSON.stringify({
   requests: { '@id': `${PLAN}answersRequest`, '@context': { request: `${PLAN}toRequest` } },
   paused: { '@id': `${PLAN}hasPause`, '@context': { on: `${PLAN}on` } },
   place: `${PLAN}place`,
+  at_commit: `${PLAN}atCommit`,
   checkpoints: { '@id': `${PLAN}hasCheckpoint`, '@context': { when: `${PLAN}when` } },
   stages: { '@id': `${PLAN}hasStage` },
   writes: `${PLAN}writes`,
@@ -59,6 +60,10 @@ plan:hasCheckpoint rdfs:subPropertyOf plan:holds .
 plan:hasStage rdfs:subPropertyOf plan:holds .
 plan:whoGains rdfs:label "Who gains"@en ; rdfs:subPropertyOf plan:section .
 plan:gainNotRead a owl:DatatypeProperty .
+plan:state plan:outsideAgreement true .
+plan:answersRequest plan:outsideAgreement true .
+plan:hasPause plan:outsideAgreement true .
+plan:atCommit plan:outsideAgreement true .
 plan:Mark a owl:Class .
 plan:markOf a owl:ObjectProperty .
 plan:textMark a owl:DatatypeProperty .

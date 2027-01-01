@@ -1275,6 +1275,18 @@ plan:onlyInPlans a owl:DatatypeProperty ;
   rdfs:domain rdf:Property ;
   rdfs:range xsd:boolean .
 
+plan:outsideAgreement a owl:DatatypeProperty ;
+  dcterms:identifier "01a2d0fb-39bb-7ea2-a9fe-ac74e43ce78f" ;
+  rdfs:label "outside agreement"@en ;
+  skos:definition "Whether an agreement to a plan leaves this field out, in the plan and in every part of it, so that it may change without a new agreement. An agreement covers every field of which this is not said, but for the plan's own `version` and `agreed`."@en ;
+  rdfs:domain rdf:Property ;
+  rdfs:range xsd:boolean .
+
+plan:state plan:outsideAgreement true .
+plan:hasPause plan:outsideAgreement true .
+plan:answersRequest plan:outsideAgreement true .
+plan:atCommit plan:outsideAgreement true .
+
 plan:hasCriterion plan:onlyInPlans true .
 plan:hasStoppingCriterion plan:onlyInPlans true .
 plan:hasAgreement plan:onlyInPlans true .

@@ -86,8 +86,6 @@ export interface UnknownRequest {
 /** A delivery plan that has yielded its live place. */
 export interface YieldedPlan {
   readonly plan: PlanName;
-  /** Whether one repository was read alone, so that the rules on yielding were not asked. */
-  readonly isReadAlone: boolean;
 }
 
 export interface MapRow {
@@ -229,13 +227,7 @@ export function readUnknownRequest(
 
 export function readYielded(row: Row, origins: Origins): Result<YieldedPlan, AnswerError> {
   const plan = readName(row, origins, 'yielded.rq');
-  const alone = textOf(row, 'alone');
-  if (!plan.ok) {
-    return plan;
-  }
-  return alone === 'true' || alone === 'false'
-    ? ok({ plan: plan.value, isReadAlone: alone === 'true' })
-    : badRow('yielded.rq', 'no ?alone that is `true` or `false`');
+  return plan.ok ? ok({ plan: plan.value }) : plan;
 }
 
 export function readMapRow(row: Row, origins: Origins): Result<MapRow, AnswerError> {

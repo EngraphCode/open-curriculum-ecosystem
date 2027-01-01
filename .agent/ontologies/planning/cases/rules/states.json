@@ -106,6 +106,10 @@
               "keep": "agreement",
               "of": "example/delivery-plans/shelf.md"
             }
+          ],
+          "also": [
+            "cap-yielded at example/delivery-plans/shelf.md",
+            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
           ]
         }
       ],
@@ -423,7 +427,10 @@
               "to": "kind: bug fix"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
+          ]
         }
       ]
     },
@@ -478,6 +485,10 @@
               "from": "state: live\n",
               "to": "state: yielded\n"
             }
+          ],
+          "also": [
+            "cap-yielded at example/delivery-plans/shelf.md",
+            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
           ]
         },
         {
@@ -769,20 +780,26 @@
         }
       ],
       "twins": [
-        [
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "state: live\n",
-            "to": "state: yielded\n"
-          },
-          {
-            "keep": "agreement",
-            "of": "example/delivery-plans/shelf.md"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: yielded\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ],
+          "also": [
+            "cap-yielded at example/delivery-plans/shelf.md",
+            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
+          ]
+        },
         [
           {
             "agree": "example/delivery-plans/shelf.md"

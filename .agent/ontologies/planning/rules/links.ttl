@@ -38,7 +38,7 @@ rule:path-to-vision a plan:Rule ;
 
 rule:request-not-there a plan:Rule ;
   dcterms:identifier "01a2b10b-6091-7872-8615-cadcb36b193b" ;
-  rdfs:comment "Looks in the registers that were read for each request that a plan names. Where none was read it says nothing, and the answer `requests-not-looked-up` names each." ;
+  rdfs:comment "Looks in the registers that were read for each request that a plan names. Where none was read, none of them is there, and each is refused." ;
   sh:severity sh:Violation .
 
 rule:theme-not-listed a plan:Rule ;

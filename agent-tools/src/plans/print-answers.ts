@@ -31,9 +31,6 @@ const ACTING_WORDS = {
 const YIELDED_WORDS =
   'has yielded its live place to upkeep, and takes it back when that has ended. No program judges whether it was the lowest in the order of those that were live';
 
-const YIELDED_ALONE_WORDS =
-  'has yielded its live place, and this run reads one repository alone. The plan of upkeep that took the place may be in another, so only a run that reads all the repositories of the project can refuse this';
-
 const countOf = (nodes: readonly MapNode[]): number =>
   nodes.reduce((count, { under }) => count + 1 + countOf(under), 0);
 
@@ -50,8 +47,7 @@ const notReadyLines = ({ plan, blockers }: NotReady): readonly string[] => [
 
 const actingLine = ({ plan, why }: NobodyActing): string => lineOf(plan, ACTING_WORDS[why]);
 
-const yieldedLine = ({ plan, isReadAlone }: YieldedPlan): string =>
-  lineOf(plan, isReadAlone ? YIELDED_ALONE_WORDS : YIELDED_WORDS);
+const yieldedLine = ({ plan }: YieldedPlan): string => lineOf(plan, YIELDED_WORDS);
 
 const unwrittenLine = ({ plan, kind, criterion }: UnwrittenProof): string =>
   lineOf(plan, `the \`${kind}\` of "${criterion}" names no file in \`runs\` yet`);
