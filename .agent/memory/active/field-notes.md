@@ -1412,3 +1412,16 @@ Each was seen once.
   with the rule's cases, though `wait-cycle` still refuses it. With the entry above, this is the second rule that went and had
   held more than its name says. What it changes: run each refused case of a rule that goes once more without the rule, give each
   that another rule still refuses to that rule, and look at each that now passes.
+
+## 2027-01-01: no plan states an order number or a priority (two Implementers for 4cc331)
+
+Each was seen once.
+
+- **The `place` of a strategic plan and of a delivery plan, and the `priority` of an initiative, were taken out on purpose,
+  and are not to be built again.** What comes before what follows from what each plan waits for. The human engineer agreed to
+  this on 1 January 2027. A stage, a pull request, a step and an entry of a text keep their `place`.
+- **A field whose word leaves the top of `context.jsonld` never reaches the closed list of its level.** The reader no longer
+  knows the word, so `unknown-key` refuses it first. `priority` went altogether, so its case stands at `unknown-key`, in
+  `reading.json`. `place` keeps its word, because stages have it, so the closed list of each level refuses a plan that states
+  it. What it changes: before you write the case of a field that goes, look whether its word stays in the context, since
+  that decides which rule has to refuse it.
