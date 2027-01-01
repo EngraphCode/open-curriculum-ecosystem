@@ -28,7 +28,7 @@ rule:place-not-found a plan:Rule ;
 
 rule:plan-not-in-folder a plan:Rule ;
   dcterms:identifier "01a2d057-fac3-7b57-8445-4f967cc23e58" ;
-  rdfs:comment "Compares each path that a plan names with the folders in which the plans of each repository were read, and refuses one that leads into `records/non-compliant-plans/`, into another folder of `.agent/plans/`, or to a plan that lies elsewhere. Follows each link to a plan or a criterion, and each address in a wait that an entry tells, to a plan that lies elsewhere, or to nothing that was read. It asks this of every plan, also of one that has ended." ;
+  rdfs:comment "Looks at each path that a plan names, and refuses one that leads to a plan which does not lie in a folder of plans that was read, wherever that plan lies and in whatever form, or to another folder where a repository keeps its plans. Follows each link to a plan or a criterion, and each address in a wait that an entry tells, to a plan that lies elsewhere, or to nothing that was read. It asks this of every plan, also of one that has ended." ;
   sh:severity sh:Violation .
 
 rule:repository-not-read a plan:Rule ;

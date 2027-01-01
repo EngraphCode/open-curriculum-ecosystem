@@ -178,7 +178,7 @@
             }
           ],
           "says": {
-            "example/work-plans/list.md": "On the main branch this plan has the `id` 01a2b000-0000-7000-8000-000000000f01, and here it has another. A plan keeps its `id` when it is changed or moved. Put the old one back. If this is another plan, give it a title of its own, in a file where the main branch has no plan, write `id: new` for it and for each of its parts, and run `pnpm agent-tools:plans --stamp` with the same roots."
+            "example/work-plans/list.md": "On the main branch this plan has the `id` 01a2b000-0000-7000-8000-000000000f01, and here it has another. A plan keeps its `id` when it is changed or moved. Put the old one back. If this is another plan, give it a title of its own, in a file where the main branch has no plan, give it and each of its parts a new `id` from `pnpm agent-tools:plans --ids <number>`, and run `pnpm agent-tools:plans --stamp` with the same roots."
           }
         },
         {

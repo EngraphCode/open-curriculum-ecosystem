@@ -115,6 +115,19 @@ export const hasLatePlan = (text: string, { levels }: PlanWords, isAnyRefused: b
     return isAnyRefused ? types.length > 0 : types.some((type) => levels.has(type));
   });
 
+/** Whether a file holds a plan, in whatever form and with whatever fault, by what is in it. */
+export function holdsPlan({ path: file, text }: TextFile, words: PlanWords): boolean {
+  if (isMarkdown(file)) {
+    return tellPlan(text, words) !== undefined || hasLatePlan(text, words, false);
+  }
+  if (!isTurtle(file) || !speaksOfPlans(text)) {
+    return false;
+  }
+  const types = typesFromTurtle({ path: file, text }, words.page, file);
+  // One that speaks of plans and cannot be read is taken for a plan, so that it is not passed over in silence.
+  return !types.ok || types.value !== undefined;
+}
+
 export const isMarkdown = (file: string): boolean => MARKDOWN.test(file);
 
 /** The path of every file of a checkout, from its top: those that git has, and new ones that it does not ignore. */
@@ -149,18 +162,11 @@ export function asGitSpells<T extends Pick<TextFile, 'path'>>(
   );
 }
 
-/** How a file of Turtle is read as a page. */
-interface ReadingTurtle {
-  readonly terms: PageTerms;
-  /** Whether a file lies in a folder that is left out, where a plan is counted and not judged. */
-  readonly isOut: (file: string) => boolean;
-}
-
 /** The text that is judged of a file: that of the page, where it is Turtle. Nothing where that holds no plan. */
 async function asPage(
   checkout: string,
   file: TextFile,
-  { terms, isOut }: ReadingTurtle,
+  terms: PageTerms,
 ): Promise<Result<PlanFile | undefined, CouldNotRunError>> {
   if (!isTurtle(file.path)) {
     return ok(file);
@@ -169,8 +175,7 @@ async function asPage(
   if (!speaksOfPlans(file.text)) {
     return ok(undefined);
   }
-  const place = path.join(checkout, file.path);
-  return isOut(file.path) ? typesFromTurtle(file, terms, place) : pageAsRead(file, terms, place);
+  return pageAsRead(file, terms, path.join(checkout, file.path));
 }
 
 /**
@@ -182,7 +187,7 @@ export async function readTexts(
   checkout: string,
   files: readonly string[],
   fileSystem: PlanFileSystem,
-  turtle: ReadingTurtle,
+  terms: PageTerms,
 ): Promise<Result<ReadFiles, CouldNotRunError>> {
   const texts: PlanFile[] = [];
   const unread: Unread[] = [];
@@ -194,7 +199,7 @@ export async function readTexts(
     if (!read.ok) {
       return read;
     }
-    const page = await asPage(checkout, read.value, turtle);
+    const page = await asPage(checkout, read.value, terms);
     if (!page.ok) {
       unread.push({ path: file, error: page.error });
     } else if (page.value !== undefined) {

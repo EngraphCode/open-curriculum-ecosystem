@@ -92,6 +92,13 @@ export interface ReadError {
   readonly cause?: Error;
 }
 
+/** Read what a folder holds, links among it. It is a `missing-file` where it is no folder, or is gone. */
+export const entriesIn = async (
+  fileSystem: PlanFileSystem,
+  folder: string,
+): Promise<Result<readonly FolderEntry[], ReadError>> =>
+  attempt(folder, fileSystem.readdir(folder));
+
 async function attempt<T>(place: string, read: Promise<T>): Promise<Result<T, ReadError>> {
   try {
     return ok(await read);

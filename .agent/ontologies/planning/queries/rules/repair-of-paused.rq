@@ -1,4 +1,4 @@
-# Looks, for each repair of a criterion that has not ended, whether the initiative above the criterion is one that is not pursued now and has not ended.
+# Looks, for each repair of a criterion that is to be carried out, is under way or was carried out in this change, whether the initiative above the criterion is one that is not pursued now and has not ended.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -11,7 +11,19 @@ WHERE {
   ?initiative plan:title ?title ;
     plan:state ?paused .
   FILTER NOT EXISTS { ?paused rdf:type/rdfs:subClassOf* plan:StartedState }
-  FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
+  # To stop it is what this rule asks for.
+  FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:DroppedState }
+  # One that is done was carried out while the initiative was pursued, or had ended before this change.
+  FILTER NOT EXISTS {
+    ?now rdf:type/rdfs:subClassOf* plan:EndedState .
+    GRAPH plan:onMain { ?initiative plan:state ?then }
+    ?then rdf:type/rdfs:subClassOf* plan:StartedState .
+  }
+  FILTER NOT EXISTS {
+    ?now rdf:type/rdfs:subClassOf* plan:EndedState .
+    GRAPH plan:onMain { ?subject plan:state ?was }
+    ?was rdf:type/rdfs:subClassOf* plan:EndedState .
+  }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This repairs something of the initiative \"", ?title, "\", which is `", REPLACE(STR(?paused), "^.*#", ""), "`. Upkeep of what is paused waits until the initiative is `active` again. Until then, take a plan that has not started out again. If the work was started, end it: `done` where it is, and otherwise `stopped`, with the reason. If it cannot wait, ask the human engineer whether to make the initiative `active`.") AS ?message)
+  BIND(CONCAT("This repairs something of the initiative \"", ?title, "\", which is `", REPLACE(STR(?paused), "^.*#", ""), "`. Upkeep of what is paused waits until the initiative is `active` again. Until then, take a plan that has not started out again. If the work was started, make it `stopped`, with the reason. If it cannot wait, ask the human engineer whether to make the initiative `active`.") AS ?message)
 }

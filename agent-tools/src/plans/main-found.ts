@@ -23,6 +23,7 @@ import type { OnMain } from './on-main.js';
 import { isNotRead, LIST_PATH, readListsOnMain, type PlanLists } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import { isPlanFile, type Checkout } from './read-roots.js';
+import { isTurtle } from './turtle-page.js';
 
 /** A repository as it stands today, whose past is asked for. */
 export interface Today {
@@ -119,13 +120,14 @@ export function filesThen(
   if (!goals.ok) {
     return goals;
   }
-  // A plan that now lies where none is read is no plan of main either, so none is missed. Nor is a page
-  // outside the folder of plans that now has the ending of a template or a case, which no plan has.
+  // A page that now lies where none is read is no plan of main either, so none is missed. What main had as
+  // Turtle is a plan of today's form, and going there does not take it out. Nor is a page outside the
+  // folder of plans a plan that now has the ending of a template or a case, which no plan has.
   const isOut = (file: string): boolean => {
     const now = past.moved.get(file) ?? file;
     return (
       isGoalFile(file, plansFolder) ||
-      isNotRead(now) ||
+      (isNotRead(now) && !isTurtle(file)) ||
       (!mayHoldPlan(now) && !file.startsWith(plansFolder))
     );
   };

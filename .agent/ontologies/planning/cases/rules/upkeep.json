@@ -620,6 +620,31 @@
             }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "do": "the initiative of the ladder is paused"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the ladder is repaired by a work plan"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "place-not-found at example/work-plans/alone.md"
+          ]
         }
       ],
       "twins": [
@@ -727,28 +752,6 @@
               "in": "example/work-plans/alone.md",
               "from": "state: open\n",
               "to": "state: stopped\nwhy_dropped: The initiative was paused.\nreconsider_when: It is taken up again.\nunmet:\n  - id: {list-n}\n    criterion: b000000a-0000-7000-8000-00000000003e\n"
-            }
-          ],
-          "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md",
-            "place-not-found at example/work-plans/alone.md"
-          ]
-        },
-        {
-          "changes": [
-            {
-              "do": "the initiative of the ladder is paused"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "do": "the ladder is repaired by a work plan"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
             }
           ],
           "also": [

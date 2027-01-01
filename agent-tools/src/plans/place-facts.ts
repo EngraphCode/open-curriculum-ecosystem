@@ -10,6 +10,8 @@ import type { Quad } from '@oaknational/graph-core/term';
 import type { PlanOrigin, PlanText, TypedFile } from '@oaknational/graph-ingest/front-matter';
 
 import type { PlaceFinder } from './find-places.js';
+import { keyOf } from './place-key.js';
+import { planNotReadAt } from './plan-not-read.js';
 import { PLAN, PLANNING, RDF_TYPE } from './vocabulary.js';
 
 /** The fields whose value is a file that is run. */
@@ -91,12 +93,6 @@ export const foldersOfPlans = (
   ),
 ];
 
-/** The form in which two names of one place are the same, on a disk that tells no letter case apart too. */
-export function keyOf(text: string): string {
-  const names = text.normalize('NFC').toLowerCase().normalize('NFC').split('/');
-  return `${names.filter((name) => name !== '').join('/')}/`;
-}
-
 /**
  * Give the name under which a place is there: the one it has, or the same with the slash that a
  * folder ends in, or with another Unicode spelling.
@@ -154,11 +150,16 @@ export interface PlaceReading {
   readonly origins: ReadonlyMap<string, PlanOrigin>;
   /** The word that a plan has for a property. */
   readonly words: ReadonlyMap<string, string>;
+  /** The file of each proof on main, so that a rule can tell whether it is there still. */
+  readonly ranOnMain: readonly string[];
 }
 
-/** Every statement that names a place, by the name. */
-function namesIn(quads: readonly Quad[]): ReadonlyMap<string, readonly Quad[]> {
-  const names = new Map<string, Quad[]>();
+/** Every statement that names a place, by the name, with the names that stand in none. */
+function namesIn(
+  quads: readonly Quad[],
+  more: readonly string[],
+): ReadonlyMap<string, readonly Quad[]> {
+  const names = new Map<string, Quad[]>(more.map((text) => [text, []]));
   for (const one of quads.filter(({ predicate }) => PLACES.has(predicate.value))) {
     const text = one.object.value;
     names.set(text, [...(names.get(text) ?? []), one]);
@@ -209,7 +210,7 @@ export async function placeFacts(
 ): Promise<readonly Quad[]> {
   const facts: Quad[] = [];
   const owners = ownersIn(quads, reading.origins);
-  for (const [index, [text, statements]] of [...namesIn(quads)].entries()) {
+  for (const [index, [text, statements]] of [...namesIn(quads, reading.ranOnMain)].entries()) {
     const place = `${PLANNING}/place/${String(index + 1)}`;
     const named = await lookAt(text, reading.places);
     const owner = owners.get(keyOf(text));
@@ -221,6 +222,7 @@ export async function placeFacts(
       ...(owner === undefined
         ? []
         : [quad(namedNode(place), namedNode(`${PLAN}fileOf`), namedNode(owner))]),
+      ...(await planNotReadAt(place, named.found ?? text, reading)),
     );
     for (const [turn, statement] of statements.entries()) {
       const fault = faultIn(statement.predicate.value, named);

@@ -10,8 +10,8 @@ import { endedWith, gitOver, type GitTree } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
 import { DELIVERY_PLAN, NOW, WORK_PLAN, workPlanText } from './test-helpers/samples.js';
 import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
+import { PLAN, RULE_BASE } from './vocabulary.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
-import { RULE_BASE } from './vocabulary.js';
 
 type Tree = Readonly<Record<string, string>>;
 
@@ -30,6 +30,13 @@ const TELLS_ID = `@prefix sh: <http://www.w3.org/ns/shacl#> .
 rule:had-id a sh:NodeShape ; sh:targetClass plan:WorkPlan ; sh:property rule:had-this-id .
 rule:had-this-id a sh:PropertyShape ; sh:path plan:idBefore ;
   sh:not [ sh:hasValue "${WORK_PLAN}" ] ; sh:message "it had this id" .
+`;
+
+/** A rule that names each delivery plan that is read today and was on main. */
+const ON_BOTH = `PREFIX plan: <${PLAN}>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?subject (sh:Violation AS ?severity) ("it is on both sides" AS ?message)
+WHERE { ?subject a plan:DeliveryPlan . GRAPH plan:onMain { ?subject a plan:DeliveryPlan } }
 `;
 
 const asOnMain: Tree = {
@@ -458,17 +465,18 @@ describe('a plan on main', () => {
     expect(errors.join('\n')).toMatch(/^unreadable-on-main: .*docs\/drawn\/a\.md/u);
   });
 
-  it('is missed nowhere where it now lies in the one folder that is passed over', async () => {
+  it('is still read where it now lies in the folder of old pages, since only a page is passed over', async () => {
     const old = 'records/non-compliant-plans/a.ttl';
     const { output, errors } = await run({
       today: { ...asOnMain, [old]: withOtherIds() },
       onMain: { ...asOnMain, 'docs/a.ttl': withOtherIds() },
       moved: { 'docs/a.ttl': old },
+      rules: { 'on-both.rq': ON_BOTH },
     });
 
     expect(errors).toStrictEqual([]);
-    expect(output).toContain('alpha: passed over, 1 in records/non-compliant-plans/');
-    expect(output.join('\n')).not.toContain(OTHER_ID);
+    expect(output.join('\n')).not.toContain('passed over');
+    expect(output.join('\n')).toContain(`(alpha/${old}): on-both: it is on both sides`);
   });
 
   it.each(['docs/a.md.template', 'docs/a.md.case'])(

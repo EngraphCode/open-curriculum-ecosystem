@@ -37,7 +37,7 @@ const alpha: Tree = {
   ...ontologyTree,
   '/alpha/.agent/plans/tiers/delivery-plan.ttl': deliveryPlanTurtle,
   '/alpha/.agent/plans/tiers/work-plan.ttl': workPlanTurtle(),
-  [`/alpha/${OLD}/a.ttl`]: deliveryPlanTurtle,
+  [`/alpha/${OLD}/a.md`]: '---\ntype: DeliveryPlan\n---\n',
   [`/alpha/${OLD}/guide.md`]: '# How to draw',
   '/alpha/docs/pages/b.md': '# A page',
 };
@@ -79,17 +79,20 @@ describe('the lists of a repository', () => {
     ]);
   });
 
-  it.each(['records/non-compliant-plans-2/a.ttl', 'non-compliant-plans/a.ttl', 'docs/drawn/a.ttl'])(
-    'pass over no plan in another folder, as %s',
-    async (file) => {
-      const { exitCode, output } = await runWith(JSON.stringify(NO_ENTRY), {
-        more: { [`/alpha/${file}`]: deliveryPlanTurtle },
-      });
+  it.each([
+    'records/non-compliant-plans/a.ttl',
+    'records/non-compliant-plans/deep/A.TTL',
+    'records/non-compliant-plans-2/a.ttl',
+    'non-compliant-plans/a.ttl',
+    'docs/drawn/a.ttl',
+  ])('pass over no plan in Turtle, and none in another folder, as %s', async (file) => {
+    const { exitCode, output } = await runWith(JSON.stringify(NO_ENTRY), {
+      more: { [`/alpha/${file}`]: deliveryPlanTurtle },
+    });
 
-      expect(exitCode).toBe(1);
-      expect(output.join('\n')).toContain('duplicate-id');
-    },
-  );
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain('duplicate-id');
+  });
 
   it.each(['docs/plan.md.template', 'docs/plan.md.case'])(
     'read no template and no page of a case as a plan, such as %s',
@@ -115,7 +118,7 @@ describe('the lists of a repository', () => {
     const lists = JSON.stringify(NO_ENTRY);
     const { exitCode } = await runWith(lists, {
       onMain: lists,
-      moreOnMain: { [`${OLD}/a.ttl`]: deliveryPlanTurtle },
+      moreOnMain: { [`${OLD}/a.md`]: '---\ntype: DeliveryPlan\n---\n' },
     });
 
     expect(exitCode).toBe(0);

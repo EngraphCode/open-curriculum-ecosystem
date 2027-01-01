@@ -151,7 +151,7 @@ describe('what the command writes', () => {
     const files = {
       ...ontologyTree,
       '/docs/a.ttl': newPlan(1),
-      '/records/non-compliant-plans/b.ttl': newPlan(2),
+      '/records/non-compliant-plans/b.md': '---\ntype: WorkPlan\n---\n',
       '/plans/README.md': 'Words.',
       '/.agent/plans/repositories.json': JSON.stringify({
         read_with: ['alpha'],

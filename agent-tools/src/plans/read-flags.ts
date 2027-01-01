@@ -42,9 +42,10 @@ other file in a root is refused, and so is a plan in Markdown, wherever it lies.
 elsewhere in the same checkout is a plan too where its type is a level of plan. Markdown is taken for a
 plan where its front matter, also one with something before it, outside a code fence, gives a level of
 plan or a field that only a plan has. A symbolic link that could lead to a plan is refused.
-Each repository says in .agent/plans/repositories.json which repositories its plans are read with,
-which folders are left to another check, and which hold plans that are not real, such as templates.
-The print names each of those folders, with how many plans it holds. It may also name the register
+Old plans in Markdown under records/non-compliant-plans/ are passed over, and the print says how many
+they are. A plan in Turtle there is refused, as anywhere outside the folder of plans.
+Each repository says in .agent/plans/repositories.json which repositories its plans are read with.
+It cannot name a folder that is not read. It may also name the register
 of the requests that plans answer. The print then says how many of the open ones no plan that was
 read names, or only plans that were stopped or retired, and --requests prints them all.
 The rules and the queries are read from ${ONTOLOGY_FOLDER} in the repository that the

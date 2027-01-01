@@ -25,7 +25,7 @@ The day and the hands stand in git, and not in the plan.
 
 **The file stays where it is.** Main is the memory that every limit counts from, so the command refuses a plan that had started and is gone. An ended plan is taken out only together with its whole strategic plan and the initiative above it, once they have ended, and a finished repair only together with what it restored. What has not started, such as a sketch or an open job card, may be taken out.
 
-**What was accepted stays as it was accepted.** The criteria of a plan that main has as `done` or `met`, and their proofs, are not reworded, added to, taken out or moved to another plan. The path in `runs` stays too when its file moves or goes: git shows where it went. A slip of spelling stays as it is.
+**What was accepted stays as it was accepted.** The criteria of a plan that main has as `done` or `met`, and their proofs, are not reworded, added to, taken out or moved to another plan. The path in `runs` follows its file: whoever moves the file mends the path in the same change, and where the plan has an `agreed`, the owner is asked to agree to it again, since its text has changed. While the file is there the path stays, and the file is not taken out while the plan stands. A slip of spelling stays as it is.
 
 **Work called done that turns out to miss a criterion is opened again:** a work plan is `reopened`, and a delivery plan `live`. Both have started, so both keep their `kind` and what they serve or restore.
 

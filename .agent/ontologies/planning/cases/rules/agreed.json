@@ -2219,6 +2219,56 @@
               "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
             }
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)",
+            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+          ],
+          "changes": [
+            {
+              "do": "a second strategic plan, active, that is agreed"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    plan: {strat}\n",
+              "to": "    plan: b0000009-0000-7000-8000-000000000009\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "criterion: {strat-c2}",
+              "to": "criterion: b0000009-0000-7000-8000-00000000000d"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+            },
+            {
+              "agree": "example/delivery-plans/book.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/strategic-plans/more.md"
+            },
+            {
+              "remove": "example/delivery-plans/book.md"
+            }
+          ],
+          "also": [
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)",
+            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+          ]
         }
       ],
       "twins": [
@@ -2414,52 +2464,6 @@
             "remove": "example/strategic-plans/more.md"
           }
         ],
-        {
-          "changes": [
-            {
-              "do": "a second strategic plan, active, that is agreed"
-            },
-            {
-              "in": "example/strategic-plans/more.md",
-              "from": "state: active\n",
-              "to": "state: done\n"
-            },
-            {
-              "do": "the book is agreed while it is only named"
-            },
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "    plan: {strat}\n",
-              "to": "    plan: b0000009-0000-7000-8000-000000000009\n"
-            },
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "criterion: {strat-c2}",
-              "to": "criterion: b0000009-0000-7000-8000-00000000000d"
-            },
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "state: named\n",
-              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
-            },
-            {
-              "agree": "example/delivery-plans/book.md"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "remove": "example/strategic-plans/more.md"
-            },
-            {
-              "remove": "example/delivery-plans/book.md"
-            }
-          ],
-          "also": [
-            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)",
-            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
-          ]
-        },
         [
           {
             "do": "a second work plan like that of the list"
@@ -2778,7 +2782,7 @@
             }
           ],
           "says": {
-            "example/initiatives/more.md": "This plan is now `active`, and there is no new agreement of the human engineer to that. An initiative becomes active only by their word, and a yes that it had while it stood idle started nothing. An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
+            "example/initiatives/more.md": "This plan is now `active`, and there is no new agreement of the human engineer to that. An initiative becomes active only by their word, and a yes that it had while it stood idle started nothing. An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
           }
         },
         {
@@ -2800,7 +2804,7 @@
             }
           ],
           "says": {
-            "example/strategic-plans/more.md": "This plan is now `active`, and there is no new agreement of the human engineer to that. A strategic plan becomes active only by their word, and a yes to it as a sketch started nothing. An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
+            "example/strategic-plans/more.md": "This plan is now `active`, and there is no new agreement of the human engineer to that. A strategic plan becomes active only by their word, and a yes to it as a sketch started nothing. An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
           }
         },
         {
