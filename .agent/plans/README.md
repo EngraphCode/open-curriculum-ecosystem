@@ -27,7 +27,7 @@ its strategic plan has `agreed`. [The page on upkeep](../skills/planning/plan/re
 says when a repair needs a yes. **Every `*.plan.md` node is born `sketch`** and
 governs no work until it carries a
 complete owner-ratification stamp (`ratified_by` + `ratified_date` +
-`ratified_where`), but for [upkeep that needs no yes](../skills/planning/plan/references/upkeep.md#in-an-older-node). Executed is not ratified; the stamp is the
+`ratified_where`), but for [upkeep that needs no yes of its own](../skills/planning/plan/references/upkeep.md#in-an-older-node), once the owner has agreed to its strategic plan. Executed is not ratified; the stamp is the
 difference, and the estate validator enforces it.
 
 This corpus is the work surface (owner ruling 2026-09-08, verbatim: "we

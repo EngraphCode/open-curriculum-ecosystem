@@ -38,7 +38,7 @@ Before the first plan of a new repository can be checked, that repository needs 
     - **Happened:** Nine members came for a drill in October, and it was out.
   ```
 
-- **Upkeep needs no bet of its own.** A repair points to what it `restores`, a criterion of a strategic plan or a thing in use, in place of a parent that it would only pretend to serve. A thing in use belongs to a repository, and leads to its vision.
+- **Upkeep needs no bet of its own.** It still starts only under an agreed strategic plan; with none, ask the owner. A repair points to what it `restores`, a criterion of a strategic plan or a thing in use, in place of a parent that it would only pretend to serve. A thing in use belongs to a repository, and leads to its vision.
 - **The review rounds of a pull request** are PDR-132's, and bind when the plan is written. Its size is cut then too: [small by design](special-cases.md#small-by-design).
 - **A theme is no tier.** It is a label for finding plans, and nothing serves it.
 - **The front matter has a size limit of its own,** beside the lines and characters of the page in the skill's table. The command says when it is passed.
