@@ -20,6 +20,7 @@ import type { PlanFileSystem } from '../file-system.js';
 import { placesIn } from '../find-places.js';
 import { planWordsOf } from '../plan-words.js';
 import { planIn } from '../read-roots.js';
+import { readTurtle } from '../read-turtle.js';
 import { pageAsRead } from '../turtle-page.js';
 import {
   planPath,
@@ -56,7 +57,9 @@ export async function faultsOf(
   const unread: string[] = [];
   for (const { file, text } of templates) {
     const plan = { path: planPath(file), text: withoutComments(text) };
-    const page = await pageAsRead(plan, words.page, file);
+    // The whole text is read first, so that a fault in the Turtle is told by the line that a person finds it on.
+    const whole = readTurtle([{ path: file, text }]);
+    const page = whole.ok ? await pageAsRead(plan, words.page, file) : whole;
     if (!page.ok) {
       unread.push(page.error.message);
     } else if (page.value === undefined) {
