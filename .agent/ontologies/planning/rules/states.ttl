@@ -17,9 +17,9 @@ rule:idle-holds-more a plan:Rule ;
   rdfs:comment "Compares the state of each strategic plan with the state of the initiative that it serves." ;
   sh:severity sh:Violation .
 
-rule:sketch-with-delivery-plans a plan:Rule ;
+rule:live-under-a-sketch a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa76-79a7-b040-d1436521b8e4" ;
-  rdfs:comment "Reads the state of the strategic plan that each delivery plan serves." ;
+  rdfs:comment "Finds each delivery plan that has started and was not stopped, and reads the state of the strategic plan that it serves." ;
   sh:severity sh:Violation .
 
 rule:step-not-declared a plan:Rule ;

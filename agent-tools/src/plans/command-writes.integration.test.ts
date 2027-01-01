@@ -458,7 +458,10 @@ describe('a new plan from the template of its level', () => {
   });
 
   it.each([
-    ['strategic-plan', /^It starts as `p:state p:sketch`.* no delivery plans until .*`p:active`/mu],
+    [
+      'strategic-plan',
+      /^It starts as `p:state p:sketch`.* no delivery plan of it starts until .*`p:active`/mu,
+    ],
     ['delivery-plan', /^It starts as `p:state p:named`/mu],
     ['work-plan', /^It starts as `p:state p:open`/mu],
   ])('says in which state a %s starts', async (level, said) => {

@@ -28,7 +28,9 @@ const fieldWords = (field: string): string =>
 /** The state that a new plan has, and what that means for a strategic plan. */
 const stateWords = ({ type, state }: Level): readonly string[] => {
   const more =
-    type === 'StrategicPlan' ? ', and has no delivery plans until it is agreed and `p:active`' : '';
+    type === 'StrategicPlan'
+      ? ', and no delivery plan of it starts until it is agreed and `p:active`'
+      : '';
   return state === undefined ? [] : ['', `It starts as \`p:state p:${state}\`${more}.`];
 };
 

@@ -1,10 +1,10 @@
 {
   "cases": [
     {
-      "rule": "sketch-with-delivery-plans",
+      "rule": "live-under-a-sketch",
       "refused": [
         {
-          "at": ["example/delivery-plans/shelf.md", "example/delivery-plans/book.md"],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -14,7 +14,7 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/shelf.md", "example/delivery-plans/book.md"],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -38,6 +38,38 @@
             "cap-yielded at example/delivery-plans/shelf.md",
             "yielded-with-a-place-free at example/delivery-plans/shelf.md"
           ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: sketch\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
         }
       ],
       "twins": [
@@ -51,6 +83,53 @@
             "in": "example/strategic-plans/second.md",
             "from": "state: active\nplace: 1",
             "to": "state: sketch\nplace: 2"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: sketch\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: written\n"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: done\n",
+            "to": "state: open\n"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: sketch\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy_dropped: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy_dropped: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: stopped\nwhy_dropped: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {shelf-n}\n    criterion: {shelf-c}\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n",
+            "to": "  - id: {new3}\n    at: 2026-02-07T09:00:00Z\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
           }
         ]
       ]
