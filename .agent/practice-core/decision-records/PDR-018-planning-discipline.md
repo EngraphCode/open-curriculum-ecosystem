@@ -21,6 +21,14 @@ aspirations).
 
 ## Amendment Log
 
+- **2027-01-01 amendment — in this host, work starts only under an agreed strategic
+  plan.** The owner's rules of that day, in the host's
+  `.agent/rules/planning-and-delivery.md`, let no work start outside a plan, or before
+  the plans are decision complete at every level and the owner has agreed to the
+  strategic plan. They name no exception but active harm, so they cover upkeep and the
+  answer to a critical advisory too. The entries of 2026-12-24 and 2026-07-23 allowed
+  some work with less, and no longer hold where they do.
+
 - **2026-12-24 amendment — the entry of 2026-07-23 holds of the host's plan nodes
   alone.** The host's planning ontology now governs a second kind of plan. Plans
   of that kind state their own state, because such a plan holds current intent,
