@@ -6,6 +6,7 @@
 
 import path from 'node:path';
 
+import type { GitRunner } from '../coordination/git.js';
 import { readOne, type FolderEntry, type PlanFileSystem } from './file-system.js';
 import { holdsPlan, isMarkdown } from './find-plans.js';
 import { PASSED_OVER } from './plan-lists.js';
@@ -17,6 +18,8 @@ export interface PlaceFinder {
   readonly repositories: readonly string[];
   /** Whether `<repository>/<path>` is there: a folder where it ends in `/`, and a file where it does not. */
   readonly isThere: (place: string) => Promise<boolean>;
+  /** Whether git holds `<repository>/<path>` at a commit: a folder where it ends in `/`, and a file where it does not. */
+  readonly wasThere: (place: string, commit: string) => boolean;
   /**
    * The plans at a place, each as `<repository>/<path>`: the file itself, or those straight in the folder.
    * A place among the old plans that are passed over is given as it is, whether it is there or not.
@@ -85,6 +88,26 @@ function plansIn(
   };
 }
 
+/** The whole id of a commit. Anything else is no name that git is asked for. */
+const COMMIT = /^[0-9a-f]{40}$/u;
+
+/** Ask git whether it holds a place at a commit, in the checkout of its repository. */
+function heldIn(
+  checkouts: ReadonlyMap<string, string>,
+  runGit: GitRunner,
+): PlaceFinder['wasThere'] {
+  return (place, commit) => {
+    const at = place.indexOf('/');
+    const top = checkouts.get(place.slice(0, at));
+    const inside = place.slice(at + 1).replace(/\/$/u, '');
+    if (top === undefined || inside === '' || !COMMIT.test(commit)) {
+      return false;
+    }
+    const kind = runGit(['cat-file', '-t', `${commit}^{commit}:${inside}`], top);
+    return kind.ok && kind.value.trim() === (place.endsWith('/') ? 'tree' : 'blob');
+  };
+}
+
 /**
  * Look for places in the checkout of each repository.
  *
@@ -93,11 +116,13 @@ function plansIn(
  *
  * @param checkouts - the folder of each repository's checkout, by the repository's name
  * @param words - the words by which a file is known for a plan
+ * @param runGit - git, which is asked for a place at a commit
  */
 export function placesIn(
   checkouts: ReadonlyMap<string, string>,
   fileSystem: PlanFileSystem,
   words: PlanWords,
+  runGit: GitRunner,
 ): PlaceFinder {
   const read = new Map<string, Promise<readonly FolderEntry[]>>();
   const inFolder = async (folder: string): Promise<readonly FolderEntry[]> => {
@@ -108,6 +133,7 @@ export function placesIn(
   return {
     repositories: [...checkouts.keys()],
     plansAt: plansIn(checkouts, { fileSystem, inFolder, words }),
+    wasThere: heldIn(checkouts, runGit),
     isThere: async (place) => {
       const [repository = '', ...rest] = place.split('/');
       const names = rest.filter((name) => name !== '');

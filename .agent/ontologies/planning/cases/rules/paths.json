@@ -616,9 +616,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md"
-          ],
+          "at": ["example/work-plans/label.md"],
           "changes": [
             {
               "place": "example/docs/old-labels.md",
@@ -971,7 +969,7 @@
             }
           ],
           "says": {
-            "example/work-plans/label.md": "This plan has ended with what it promised, and one of its proofs runs `example/tests/loans.test.ts`, which is not there. Put the file there, or mend its path, the capital letters too. Until the file is there, leave the `state` as it was."
+            "example/work-plans/label.md": "This plan has ended with what it promised, and one of its proofs runs `example/tests/loans.test.ts`, which is not there. Put the file there, or mend its path, the capital letters too. If the file has moved or gone since, leave the path and add `at_commit` beside it, with the whole id of a commit at which git holds the file. Until the file is there, leave the `state` as it was."
           }
         },
         {
@@ -1074,7 +1072,7 @@
             }
           ],
           "says": {
-            "example/job-cards/which-names.md": "The job of this card has ended with what it promised, and one of the card's proofs runs `example/tests/loans.test.ts`, which is not there. Put the file there, or mend its path, the capital letters too. Until the file is there, leave the `state` of the job as it was."
+            "example/job-cards/which-names.md": "The job of this card has ended with what it promised, and one of the card's proofs runs `example/tests/loans.test.ts`, which is not there. Put the file there, or mend its path, the capital letters too. If the file has moved or gone since, leave the path and add `at_commit` beside it, with the whole id of a commit at which git holds the file. Until the file is there, leave the `state` of the job as it was."
           }
         },
         {
@@ -1301,6 +1299,36 @@
               "do": "a test that is not there proves a second initiative"
             }
           ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{{what the proof runs}}",
+              "to": "        runs: example/tests/loans.test.ts\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/label.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "writes:\n",
+              "to": "writes:\n  - example/shelf/late.md\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "title: Label the shelf\n",
+              "to": "title: Label the shelf\ndocuments:\n  - id: {new1}\n    path: example/shelf/late.md\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -1485,18 +1513,6 @@
             "to": "  - example/shelf/list.md\n  - example/tests/loans.test.ts\n"
           }
         ],
-        [
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "{{what the proof runs}}",
-            "to": "        runs: example/tests/loans.test.ts\n"
-          }
-        ],
         {
           "changes": [
             {
@@ -1659,6 +1675,34 @@
             "in": "example/job-cards/which-labels.md",
             "from": "        runs: example/scripts/pairs.ts\n",
             "to": "{{what the proof runs}}"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": "        runs: example/tests/loans.test.ts\n        at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+          },
+          {
+            "place": "example/tests/loans.test.ts",
+            "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
           }
         ]
       ]
@@ -2282,6 +2326,129 @@
             "in": "example/job-cards/which-names.md",
             "from": "        command: node scripts/pairs.ts --count shelf\n",
             "to": "        command: node scripts/pairs.ts --count shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "place-not-held-then",
+      "refused": [
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/old.md\n    at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n    at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/old.md\n    at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+            },
+            {
+              "place": "example/docs/old.md",
+              "atCommit": "0000000000000000000000000000000000000000"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/label.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/tests/loans.test.ts\n        at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/label.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/tests/loans.test.ts\n        at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+            },
+            {
+              "place": "example/tests/loans.test.ts/",
+              "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/old.md\n    at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+          },
+          {
+            "place": "example/docs/old.md",
+            "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/old\n    at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+          },
+          {
+            "place": "example/old/",
+            "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/label.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": "        runs: example/tests/loans.test.ts\n        at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+          },
+          {
+            "place": "example/tests/loans.test.ts",
+            "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "title: The shelf and its list\n",
+            "to": "title: The shelf and its list\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    path: example/docs/guide.md\n",
+            "to": "    path: example/docs/guide.md\n    at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+          },
+          {
+            "noPlace": "example/docs/guide.md"
+          },
+          {
+            "place": "example/docs/guide.md"
+          },
+          {
+            "place": "example/docs/guide.md",
+            "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
           }
         ]
       ]

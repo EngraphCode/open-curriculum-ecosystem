@@ -5,19 +5,15 @@
  * @packageDocumentation
  */
 
-import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
+import { namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
 import type { PlanOrigin, PlanText, TypedFile } from '@oaknational/graph-ingest/front-matter';
 
 import type { PlaceFinder } from './find-places.js';
 import { keyOf } from './place-key.js';
+import { factOf, pastPlaces, PLACES, RUN, spellingsOf, typeOf } from './past-places.js';
 import { planNotReadAt } from './plan-not-read.js';
-import { PLAN, PLANNING, RDF_TYPE } from './vocabulary.js';
-
-/** The fields whose value is a file that is run. */
-const RUN: ReadonlySet<string> = new Set([`${PLAN}runs`, `${PLAN}script`]);
-/** The fields whose value is a file or a folder. */
-const PLACES: ReadonlySet<string> = new Set([...RUN, `${PLAN}path`, `${PLAN}writes`]);
+import { PLAN, PLANNING } from './vocabulary.js';
 
 const REPOSITORY = /^[A-Za-z0-9][A-Za-z0-9._-]*$/u;
 /** What stands for other names in a pattern, and the stroke that Windows has for `/`. */
@@ -98,9 +94,7 @@ export const foldersOfPlans = (
  * folder ends in, or with another Unicode spelling.
  */
 async function foundAs(text: string, places: PlaceFinder): Promise<string | undefined> {
-  const names = [text, text.normalize('NFC'), text.normalize('NFD')];
-  const folders = text.endsWith('/') ? [] : names.map((name) => `${name}/`);
-  for (const name of new Set([...names, ...folders])) {
+  for (const name of spellingsOf(text)) {
     if (await places.isThere(name)) {
       return name;
     }
@@ -134,12 +128,6 @@ function faultIn(field: string, { text, found, fault }: Named): string | undefin
     ? 'is a folder, and what is run is a file. Name the file'
     : fault;
 }
-
-const factOf = (subject: string, property: string, value: string): Quad =>
-  quad(namedNode(subject), namedNode(`${PLAN}${property}`), literal(value));
-
-const typeOf = (subject: string, name: string): Quad =>
-  quad(namedNode(subject), namedNode(RDF_TYPE), namedNode(`${PLAN}${name}`));
 
 /** What the places that plans name are read with. */
 export interface PlaceReading {
@@ -208,7 +196,7 @@ export async function placeFacts(
   quads: readonly Quad[],
   reading: PlaceReading,
 ): Promise<readonly Quad[]> {
-  const facts: Quad[] = [];
+  const facts: Quad[] = [...pastPlaces(quads, reading.places)];
   const owners = ownersIn(quads, reading.origins);
   for (const [index, [text, statements]] of [...namesIn(quads, reading.ranOnMain)].entries()) {
     const place = `${PLANNING}/place/${String(index + 1)}`;

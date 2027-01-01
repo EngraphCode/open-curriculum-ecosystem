@@ -8,6 +8,7 @@ import { placesIn } from './find-places.js';
 import { inOrder } from './in-order.js';
 import { NO_LISTS } from './list-facts.js';
 import { planWordsOf } from './plan-words.js';
+import { gitOver } from './test-helpers/git.js';
 import { ontologyFiles, WORK_PLAN } from './test-helpers/samples.js';
 import { treeOf } from './test-helpers/tree.js';
 import { PLAN, PLAN_BASE } from './vocabulary.js';
@@ -38,6 +39,7 @@ const places = placesIn(
     '/work/alpha/lab/zoe\u0308.md': '',
   }),
   planWordsOf(ontology),
+  gitOver({ tops: ['/work/alpha/'], files: {} }),
 );
 
 /** The graph of one work plan with these lines in its front matter, the first of them on line 5. */

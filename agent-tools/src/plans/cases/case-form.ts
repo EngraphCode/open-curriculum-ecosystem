@@ -25,7 +25,12 @@ const change = z.union([
   /** Let main have held the plans, and the lists of the repositories, as they stand after the changes before this one. Without it, main held none. */
   z.strictObject({ mainHeldThis: z.literal(true) }),
   /** Say that a place is there, and that it holds a plan which was not read; that it is not there; or that none of a repository's files were looked in. */
-  z.strictObject({ place: z.string(), holdsPlan: z.literal(true).optional() }),
+  z.strictObject({
+    place: z.string(),
+    holdsPlan: z.literal(true).optional(),
+    /** Git holds the place at this commit, and it may be gone now. */
+    atCommit: z.string().optional(),
+  }),
   z.strictObject({ noPlace: z.string() }),
   z.strictObject({ unread: z.string() }),
   z.strictObject({ repository: z.string() }),

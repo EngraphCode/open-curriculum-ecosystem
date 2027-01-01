@@ -1,4 +1,4 @@
-# Compares the kind of each proof with whether it names the file that is run. Each proof of a work plan that a program gives is in place before the rest of the work, so its file is what says which check comes first. A proof that somebody makes by looking has no command either. A job card is passed over, since `job-card-proof-kind` and `job-card-proof-command` hold its proofs. Any other plan that has ended with what it promised names the file too.
+# Compares the kind of each proof with whether it names the file that is run. Each proof of a work plan that a program gives is in place before the rest of the work, so its file is what says which check comes first. A proof that somebody makes by looking has no command either. A job card is passed over, since `job-card-proof-kind` and `job-card-proof-command` hold its proofs. Any other plan that has ended with what it promised names the file too. The proof of a criterion that a stopped plan names in `unmet` needs no file, since none may have been made.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -17,7 +17,7 @@ WHERE {
   BIND(EXISTS { ?subject a plan:WorkPlan } AS ?isJob)
   BIND(EXISTS { ?subject a plan:JobCard } AS ?isCard)
   FILTER(!?isCard)
-  FILTER(((?given || ?told) && !?run) || (?run && !?given && (?isJob || EXISTS {
+  FILTER(((?given || ?told) && !?run) || (?run && !?given && NOT EXISTS { ?subject plan:leavesUnmet/plan:toCriterion ?criterion } && (?isJob || EXISTS {
     ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState .
     FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
   })))

@@ -1,0 +1,16 @@
+# Asks git, for each place that a plan names with a commit, whether it holds that place at that commit. It asks this of every plan alike, and of every field that names a file.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:atCommit ?commit ;
+    (plan:path|plan:runs|plan:script) ?where .
+  ?run plan:readsFilesOf ?repository .
+  FILTER(STRSTARTS(?where, CONCAT(?repository, "/")))
+  # A path in a wrong form is refused by its form.
+  FILTER NOT EXISTS { ?fault plan:faultOf ?subject }
+  FILTER NOT EXISTS { ?past plan:pastPlaceOf ?subject ; plan:foundThen ?then }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("Git does not hold `", ?where, "` at the commit `", ?commit, "`. Give in `at_commit` the whole id of a commit of that repository at which the file was there under this path, its capital letters too: `git log --format=%H -- <the path in the repository>` lists those that changed it, and the one before its removal still has it. If git does not know the commit, fetch the whole history first. If the file is meant as it is now, take `at_commit` out.") AS ?message)
+}

@@ -56,7 +56,8 @@
           "@id": "https://example.org/oce/planning#pausedOn",
           "@type": "http://www.w3.org/2001/XMLSchema#date"
         },
-        "path": "https://example.org/oce/planning#path"
+        "path": "https://example.org/oce/planning#path",
+        "at_commit": "https://example.org/oce/planning#atCommit"
       }
     },
     "why_dropped": "https://example.org/oce/planning#whyDropped",
@@ -135,6 +136,7 @@
             },
             "shows": "https://example.org/oce/planning#shows",
             "runs": "https://example.org/oce/planning#runs",
+            "at_commit": "https://example.org/oce/planning#atCommit",
             "command": "https://example.org/oce/planning#command"
           }
         }
@@ -210,20 +212,23 @@
     "documents": {
       "@id": "https://example.org/oce/planning#hasDocument",
       "@context": {
-        "path": "https://example.org/oce/planning#path"
+        "path": "https://example.org/oce/planning#path",
+        "at_commit": "https://example.org/oce/planning#atCommit"
       }
     },
     "path": "https://example.org/oce/planning#path",
     "find_first": {
       "@id": "https://example.org/oce/planning#findsFirst",
       "@context": {
-        "path": "https://example.org/oce/planning#path"
+        "path": "https://example.org/oce/planning#path",
+        "at_commit": "https://example.org/oce/planning#atCommit"
       }
     },
     "update_after": {
       "@id": "https://example.org/oce/planning#updatesAfter",
       "@context": {
-        "path": "https://example.org/oce/planning#path"
+        "path": "https://example.org/oce/planning#path",
+        "at_commit": "https://example.org/oce/planning#atCommit"
       }
     },
     "checkpoints": {
@@ -343,6 +348,7 @@
         "recognises": "https://example.org/oce/planning#recognises",
         "at_most": "https://example.org/oce/planning#atMost",
         "script": "https://example.org/oce/planning#script",
+        "at_commit": "https://example.org/oce/planning#atCommit",
         "command": "https://example.org/oce/planning#command",
         "expected": "https://example.org/oce/planning#expected",
         "evidence": "https://example.org/oce/planning#evidence"

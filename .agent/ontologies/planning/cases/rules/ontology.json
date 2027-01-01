@@ -534,8 +534,8 @@
             },
             {
               "ontology": "parts.ttl",
-              "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:command\n  ) ;\n",
-              "to": "    rdf:type plan:proofKind plan:shows plan:runs plan:command\n  ) ;\n  sh:property rule:proof-text ;\n"
+              "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:atCommit plan:command\n  ) ;\n",
+              "to": "    rdf:type plan:proofKind plan:shows plan:runs plan:atCommit plan:command\n  ) ;\n  sh:property rule:proof-text ;\n"
             },
             {
               "stampOntology": true
@@ -681,8 +681,8 @@
           },
           {
             "ontology": "parts.ttl",
-            "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:command\n  ) ;\n",
-            "to": "    rdf:type plan:proofKind plan:shows plan:command\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
+            "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:atCommit plan:command\n  ) ;\n",
+            "to": "    rdf:type plan:proofKind plan:shows plan:atCommit plan:command\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
           },
           {
             "stampOntology": true
@@ -1007,8 +1007,8 @@
           },
           {
             "ontology": "parts.ttl",
-            "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:command\n  ) ;\n",
-            "to": "    rdf:type plan:proofKind plan:shows plan:command\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
+            "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:atCommit plan:command\n  ) ;\n",
+            "to": "    rdf:type plan:proofKind plan:shows plan:atCommit plan:command\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
           },
           {
             "stampOntology": true
@@ -2099,6 +2099,62 @@
       ]
     },
     {
+      "rule": "past-place-whole",
+      "refused": [
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aPast)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PastPlace a owl:Class ;",
+              "to": "plan:aPast a plan:PastPlace ; plan:foundThen \"a/b\" .\n\nplan:PastPlace a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aPast)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PastPlace a owl:Class ;",
+              "to": "plan:aPast a plan:PastPlace ; plan:pastPlaceOf plan:Plan ; plan:foundThen \"a/b\" , \"a/c\" .\n\nplan:PastPlace a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aPast)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PastPlace a owl:Class ;",
+              "to": "plan:aPast a plan:PastPlace ; plan:pastPlaceOf plan:Plan ; plan:placeName \"a/b\" .\n\nplan:PastPlace a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:PastPlace a owl:Class ;",
+            "to": "plan:aPast a plan:PastPlace ; plan:pastPlaceOf plan:Plan .\n\nplan:PastPlace a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
       "rule": "said-word-whole",
       "refused": [
         {
@@ -2353,7 +2409,7 @@
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:runsStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7487-bcaf-3677f5a1f4a4\" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ; plan:followsFile true ;\n  plan:fieldName \"`runs` of a proof\" ;\n  plan:staysBecause \"The file was there when the plan was accepted.\" ;\n  plan:whenLate \"Where the file has moved, give the path that it has now. While the file is there, its path stays. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
+              "from": "plan:runsStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7487-bcaf-3677f5a1f4a4\" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ; plan:followsFile true ;\n  plan:fieldName \"`runs` of a proof\" ;\n  plan:staysBecause \"The file was there when the plan was accepted.\" ;\n  plan:whenLate \"Where the file has moved, give the path that it has now, or leave the path and say in `at_commit` at which commit it was there. While the file is there, its path stays. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
               "to": ""
             },
             {

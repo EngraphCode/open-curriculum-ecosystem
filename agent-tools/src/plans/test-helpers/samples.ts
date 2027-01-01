@@ -237,5 +237,6 @@ export const NOW = '2026-01-02T09:00:00Z';
 export const NO_PLACES: PlaceFinder = {
   repositories: [],
   isThere: async () => false,
+  wasThere: () => false,
   plansAt: async () => [],
 };

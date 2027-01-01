@@ -4,6 +4,7 @@
  * @packageDocumentation
  */
 
+import { isOfOldPlans, type PlaceFinder } from '../find-places.js';
 import type { RepositoryList } from '../list-facts.js';
 import type { Change } from './case-form.js';
 
@@ -11,6 +12,8 @@ import type { Change } from './case-form.js';
 export interface RunOfCase {
   readonly before: Map<string, string>;
   readonly places: Set<string>;
+  /** Each place that git holds at a commit, as the commit, a space and the place. */
+  readonly heldThen: Set<string>;
   /** The places that hold a plan which was not read. */
   readonly withPlans: Set<string>;
   readonly unread: Set<string>;
@@ -19,11 +22,29 @@ export interface RunOfCase {
   readonly kept: Set<string>;
 }
 
-/** Let a place be there, with a plan in it that was not read where the case says so. */
+/** What is there in the run of a case, and what git held. */
+export const finderOf = ({
+  places,
+  heldThen,
+  withPlans,
+  unread,
+  repositories,
+}: RunOfCase): PlaceFinder => ({
+  repositories: [...repositories].filter((repository) => !unread.has(repository)),
+  isThere: async (place) => places.has(place),
+  wasThere: (place, commit) => heldThen.has(`${commit} ${place}`),
+  plansAt: async (place) => (isOfOldPlans(place) || withPlans.has(place) ? [place] : []),
+});
+
+/** Let a place be there, or be held by git at a commit, with a plan in it that was not read where the case says so. */
 function addPlace(
-  { places, withPlans }: RunOfCase,
-  { place, holdsPlan }: Extract<Change, { place: string }>,
+  { places, heldThen, withPlans }: RunOfCase,
+  { place, holdsPlan, atCommit }: Extract<Change, { place: string }>,
 ): void {
+  if (atCommit !== undefined) {
+    heldThen.add(`${atCommit} ${place}`);
+    return;
+  }
   places.add(place);
   if (holdsPlan === true) {
     withPlans.add(place);

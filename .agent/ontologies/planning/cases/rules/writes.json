@@ -1176,6 +1176,56 @@
           "says": {
             "example/.agent/plans/tiers/work-plans/list.md": "`find_first` names what is read before the work starts. `example/.agent/plans/tiers/work-plans/list.md` is this work plan itself, which holds no answer that is still to be found. Name the file that does."
           }
+        },
+        {
+          "at": ["example/work-plans/label.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "{label-f}\n    path: example/docs/guide.md",
+              "to": "{label-f}\n    path: example/docs/old.md"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/docs/old.md"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/docs/old.md"
+            }
+          ]
         }
       ],
       "twins": [
@@ -1243,40 +1293,6 @@
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
-        [
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "{list-f}\n    path: example/docs/guide.md",
-            "to": "{list-f}\n    path: example/docs/old.md"
-          }
-        ],
-        [
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-            "to": ""
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "{list-f}\n    path: example/docs/guide.md",
-            "to": "{list-f}\n    path: example/docs/old.md"
-          }
-        ],
         [
           {
             "in": "example/work-plans/sign.md",
@@ -1358,6 +1374,17 @@
             "in": "example/work-plans/list.md",
             "from": "{list-f}\n    path: example/docs/guide.md",
             "to": "{list-f}\n    path: another/.agent/plans/tiers/work-plans/list.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/label.md",
+            "from": "{label-f}\n    path: example/docs/guide.md",
+            "to": "{label-f}\n    path: example/docs/old.md\n    at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\""
+          },
+          {
+            "place": "example/docs/old.md",
+            "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
           }
         ]
       ]

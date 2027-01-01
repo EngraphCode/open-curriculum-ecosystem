@@ -26,8 +26,9 @@ const ofPlan = (...names: readonly string[]): ReadonlySet<string> =>
 
 /** Which text this is, and who agreed to it. The plan's own id is left out too, as an address. */
 const OF_THE_TEXT = ofPlan('hasVersion', 'hasAgreement');
-/** What may change in a plan that is agreed: its state, whether its work is paused, and which requests it answers. */
-const NOT_AGREED = ofPlan('state', 'hasPause', 'answersRequest');
+/** What may change in a plan that is agreed: its state, whether its work is paused, which requests it answers, and at which commit a file is meant. */
+const NOT_AGREED = ofPlan('state', 'hasPause', 'answersRequest', 'atCommit');
+const AT_COMMIT = `${PLAN}atCommit`;
 const TITLE = `${PLAN}pageHeading`;
 const SUMMARY = `${PLAN}summary`;
 /** What writing an agreed outline out adds to it. A plan that is only named has neither. */
@@ -37,11 +38,11 @@ const WRITTEN_OUT = ofPlan('hasCheckpoint', 'hasStage');
 export interface Marks {
   /**
    * Of the text. That of a plan is of all but its own `id`, `version` and `agreed`, and that of a
-   * job card of all but its `state`, its `requests` and a `paused` too, which no card may have, the text of its parts included. That of a part is of what the part itself says, but for its own `id`: a part
+   * job card of all but its `state`, its `requests`, each `at_commit` and a `paused` too, which no card may have, the text of its parts included. That of a part is of what the part itself says, but for its own `id`: a part
    * that it holds is named there by its id, and has a mark of its own.
    */
   readonly text: string;
-  /** That of what an agreement to a plan covers: its text without its `state`, its `requests` and its `paused`. A part has none. */
+  /** That of what an agreement to a plan covers: its text without its `state`, its `requests`, its `paused` and each `at_commit`. A part has none. */
   readonly agreement?: string;
   /** That of what an agreement to a plan covers, without its `checkpoints` and its `stages`. A part has none. */
   readonly outline?: string;
@@ -96,7 +97,13 @@ class Marker {
         .filter(([property]) => isWanted(property))
         .map(([property, form]) => JSON.stringify([this.#terms.names.ofTerm(property), form]));
     // Each section stands under its own heading, so their order says nothing.
-    return digestOf([this.#said(own, address), shown(above), shown(sections).toSorted(inOrder)]);
+    const isSaidInPart = ({ predicate: { value } }: Quad): boolean =>
+      value !== AT_COMMIT || isWanted(value);
+    return digestOf([
+      this.#said(own, address, isSaidInPart),
+      shown(above),
+      shown(sections).toSorted(inOrder),
+    ]);
   }
 
   /** What stands above the sections of the page, and the sections. */
@@ -128,11 +135,22 @@ class Marker {
     return this.#statements.get(address) ?? [];
   }
 
-  #said(statements: readonly Quad[], root: string): readonly string[] {
-    return statements.map((one) => JSON.stringify(this.#saidIn(one, root))).toSorted(inOrder);
+  #said(
+    statements: readonly Quad[],
+    root: string,
+    isSaidInPart: (statement: Quad) => boolean,
+  ): readonly string[] {
+    return statements
+      .filter(isSaidInPart)
+      .map((one) => JSON.stringify(this.#saidIn(one, root, isSaidInPart)))
+      .toSorted(inOrder);
   }
 
-  #saidIn(statement: Quad, root: string): readonly unknown[] {
+  #saidIn(
+    statement: Quad,
+    root: string,
+    isSaidInPart: (statement: Quad) => boolean,
+  ): readonly unknown[] {
     const { predicate, object } = statement;
     const field = this.#terms.names.ofTerm(predicate.value);
     if (object.termType === 'Literal') {
@@ -141,11 +159,11 @@ class Marker {
     }
     if (object.termType === 'BlankNode') {
       // A nameless node, as in a list, has another name at each reading.
-      return [field, this.#said(this.#of(object.value), root)];
+      return [field, this.#said(this.#of(object.value), root, isSaidInPart)];
     }
     const id = this.#terms.names.ofObject(predicate.value, object.value);
     return this.isHolding(statement) && this.wholes.has(root)
-      ? [field, id, this.#said(this.#of(object.value), root)]
+      ? [field, id, this.#said(this.#of(object.value), root, isSaidInPart)]
       : [field, object.value === root ? '' : id];
   }
 }

@@ -1974,6 +1974,48 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "at-commit-form",
+      "refused": [
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n    at_commit: \"9ae1c4cf6\"\n"
+            }
+          ],
+          "also": ["place-not-held-then at example/work-plans/list.md"]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "        kind: observation\n        shows: A household uses it.\n",
+              "to": "        kind: observation\n        shows: A household uses it.\n        at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n    at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+          },
+          {
+            "place": "example/docs/guide.md",
+            "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
+          }
+        ]
+      ]
     }
   ]
 }

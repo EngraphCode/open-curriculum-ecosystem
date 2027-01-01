@@ -104,6 +104,18 @@ rule:place-fault-whole a sh:NodeShape ;
   sh:severity sh:Violation ;
   sh:message "A fault of a path has one `plan:faultOf`, one `plan:faultIn`, one `plan:placeFault`, and no other field. The ontology or the program is at fault, and no plan." .
 
+rule:past-place-whole a sh:NodeShape ;
+  dcterms:identifier "01a2d0f1-2801-7ac4-90df-a5ad73f517f7" ;
+  rdfs:comment "Counts what each past place is of and under which names it was found, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:PastPlace ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:pastPlaceOf plan:foundThen ) ;
+  sh:node [ sh:property
+    [ sh:path plan:pastPlaceOf ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:foundThen ; sh:maxCount 1 ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A past place has one `plan:pastPlaceOf`, one `plan:foundThen` at most, and no other field. The ontology or the program is at fault, and no plan." .
+
 rule:said-word-whole a sh:NodeShape ;
   dcterms:identifier "01a2b2c5-d850-768d-b86f-dfe340481626" ;
   rdfs:comment "Counts whose each word of a command or of a step is, where it stands and what it says, and compares each thing that is said of it with what may be said of one." ;

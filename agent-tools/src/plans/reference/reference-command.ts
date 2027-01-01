@@ -78,6 +78,7 @@ function endedComments({ name, headings }: TierEntries): readonly CouldNotRunErr
 const NO_FILES: PlaceFinder = {
   repositories: [],
   isThere: async () => false,
+  wasThere: () => false,
   plansAt: async () => [],
 };
 

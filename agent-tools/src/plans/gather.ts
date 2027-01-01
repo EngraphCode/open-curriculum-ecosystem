@@ -133,7 +133,7 @@ export async function gather(
       main: onMain.value,
       ...goalsOf(all),
     },
-    places: placesIn(checkouts, fileSystem, sources.words),
+    places: placesIn(checkouts, fileSystem, sources.words, sources.runGit),
     lists: all.map(({ lists }) => lists),
     registers: all.flatMap(({ asked: { register } }) => register ?? []),
     withoutRegister: all.flatMap(({ repository, asked: { register } }) =>

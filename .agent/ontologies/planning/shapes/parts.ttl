@@ -153,10 +153,10 @@ rule:proof-no-other a sh:NodeShape ;
   sh:targetClass plan:Proof ;
   sh:closed true ;
   sh:ignoredProperties (
-    rdf:type plan:proofKind plan:shows plan:runs plan:command
+    rdf:type plan:proofKind plan:shows plan:runs plan:atCommit plan:command
   ) ;
   sh:severity sh:Violation ;
-  sh:message "This proof has a field that belongs elsewhere. It has `id`, `kind`, `shows`, `runs`, `command` and no other." .
+  sh:message "This proof has a field that belongs elsewhere. It has `id`, `kind`, `shows`, `runs`, `at_commit`, `command` and no other." .
 
 rule:agreement-at a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa60-7adf-8acc-d69794dade7e" ;
@@ -201,10 +201,10 @@ rule:pause-no-other a sh:NodeShape ;
   sh:targetClass plan:Pause ;
   sh:closed true ;
   sh:ignoredProperties (
-    rdf:type plan:pausedOn plan:path
+    rdf:type plan:pausedOn plan:path plan:atCommit
   ) ;
   sh:severity sh:Violation ;
-  sh:message "This pause has a field that belongs elsewhere. It has `id`, `on`, `path` and no other." .
+  sh:message "This pause has a field that belongs elsewhere. It has `id`, `on`, `path`, `at_commit` and no other." .
 
 rule:checkpoint-moment a sh:NodeShape ;
   dcterms:identifier "01a2aea3-12ff-7506-be8f-5edf31fd0575" ;
@@ -420,10 +420,10 @@ rule:step-no-other a sh:NodeShape ;
   sh:targetClass plan:Step ;
   sh:closed true ;
   sh:ignoredProperties (
-    rdf:type plan:place plan:precondition plan:action plan:recognises plan:atMost plan:script plan:command plan:expected plan:evidence
+    rdf:type plan:place plan:precondition plan:action plan:recognises plan:atMost plan:script plan:atCommit plan:command plan:expected plan:evidence
   ) ;
   sh:severity sh:Violation ;
-  sh:message "This step has a field that belongs elsewhere. It has `id`, `place`, `precondition`, `action`, `recognises`, `at_most`, `script`, `command`, `expected`, `evidence` and no other." .
+  sh:message "This step has a field that belongs elsewhere. It has `id`, `place`, `precondition`, `action`, `recognises`, `at_most`, `script`, `at_commit`, `command`, `expected`, `evidence` and no other." .
 
 rule:plan-link-plan a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa64-7900-8b65-aad61cae9aab" ;
@@ -569,13 +569,27 @@ rule:file-link-path a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A link has one `path`: the repository, `/` and the path from there." .
 
+rule:at-commit-form a sh:NodeShape ;
+  dcterms:identifier "01a2d0ee-f57c-75b7-9788-e51e9a4a6c1d" ;
+  rdfs:comment "Reads the form of each commit at which a file is meant, counts them, and looks for the path beside it." ;
+  sh:targetClass plan:FileLink , plan:Pause , plan:Proof , plan:Step ;
+  sh:node [ sh:property [ sh:path plan:atCommit ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{40}$" ] ] ;
+  sh:or (
+    [ sh:property [ sh:path plan:atCommit ; sh:maxCount 0 ] ]
+    [ sh:property [ sh:path plan:path ; sh:minCount 1 ] ]
+    [ sh:property [ sh:path plan:runs ; sh:minCount 1 ] ]
+    [ sh:property [ sh:path plan:script ; sh:minCount 1 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "`at_commit` stands beside a `path`, a `runs` or a `script`, and is the one commit at which that file is meant: all forty digits, in quotes, as `git rev-parse <commit>` prints them. Where no file stands beside it, take it out." .
+
 rule:file-link-no-other a sh:NodeShape ;
   dcterms:identifier "01a2aea3-1301-7ae4-9c42-b9635fde73b2" ;
   rdfs:comment "Compares each field and heading of the file link with the ones that it may have." ;
   sh:targetClass plan:FileLink ;
   sh:closed true ;
   sh:ignoredProperties (
-    rdf:type plan:path
+    rdf:type plan:path plan:atCommit
   ) ;
   sh:severity sh:Violation ;
-  sh:message "This file link has a field that belongs elsewhere. It has `id`, `path` and no other." .
+  sh:message "This file link has a field that belongs elsewhere. It has `id`, `path`, `at_commit` and no other." .
