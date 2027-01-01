@@ -380,7 +380,7 @@ describe('a new plan from the template of its level', () => {
     expect(named).toStrictEqual([
       '- line 8: `p:title`',
       '- line 16: `p:question`',
-      '- line 28: `p:text`, of `p:shows`',
+      '- line 28: `p:text`, of `p:shows`, kept as `p:readAs p:asProof`, to confirm or to change',
       '- line 36: `p:who`',
       expect.stringMatching(/^- `p:serves`, with `p:toPlan`: .*delivery plan/u),
       '- `p:writes`',
@@ -390,6 +390,29 @@ describe('a new plan from the template of its level', () => {
       '- line 23: `p:proofKind p:test`',
       '- `pnpm agent-tools:plans --stamp`',
       '- `pnpm agent-tools:plans`',
+    ]);
+  });
+
+  it('says that each empty text has to be filled in, and that the check does not find every one', async () => {
+    const [first] = (await start('vision')).output;
+
+    expect(first).toBe(
+      'Wrote /plans/new.ttl, a new `p:Vision` with ids of its own. Each empty text named below has to be filled in or taken out, and the check does not find every one that is left empty.',
+    );
+  });
+
+  it('names beside an empty text the kind that it keeps, and none where it has none', async () => {
+    const ofDelivery = (await start('delivery-plan')).output;
+    const ofVision = (await start('vision')).output;
+
+    expect(ofDelivery.filter((line) => line.includes('`p:text`, of'))).toStrictEqual([
+      expect.stringMatching(
+        /, of `p:text`, kept as `p:readAs p:asStop`, to confirm or to change$/u,
+      ),
+    ]);
+    expect(ofVision.filter((line) => line.includes('`p:text`, of'))).toStrictEqual([
+      expect.stringMatching(/, of `p:theVision`$/u),
+      expect.stringMatching(/, of `p:theVision`$/u),
     ]);
   });
 

@@ -11,6 +11,7 @@ import type { TakenOut } from './take-out.js';
 
 const EMPTY = /^ {2}(p:\S+) "" [;.]$/u;
 const FIELD = /^ {2}p:ofField (p:\S+) [;.]$/u;
+const READ_AS = /^ {2}(p:readAs p:\S+) [;.]$/u;
 const KIND = /^ {2}(p:(?:workKind|proofKind) p:\S+) [;.]$/u;
 
 const STAGES_COME =
@@ -25,7 +26,7 @@ const linkWords = ({ above }: Level): ReadonlyMap<string, string> =>
     ['p:visionOf', 'the repository that this is the vision of'],
   ]);
 
-/** The line of each empty text, and for an entry the field that it is in. */
+/** The line of each empty text, and for an entry the field that it is in and the kind that it keeps. */
 function emptyTexts(lines: readonly string[]): readonly string[] {
   return lines.flatMap((line, index) => {
     const term = EMPTY.exec(line)?.[1];
@@ -35,7 +36,9 @@ function emptyTexts(lines: readonly string[]): readonly string[] {
     const below = lines.slice(index, lines.indexOf('', index));
     const field = below.flatMap((one) => FIELD.exec(one)?.[1] ?? [])[0];
     const of = field === undefined ? '' : `, of \`${field}\``;
-    return [`- line ${String(index + 1)}: \`${term}\`${of}`];
+    const readAs = below.flatMap((one) => READ_AS.exec(one)?.[1] ?? [])[0];
+    const kept = readAs === undefined ? '' : `, kept as \`${readAs}\`, to confirm or to change`;
+    return [`- line ${String(index + 1)}: \`${term}\`${of}${kept}`];
   });
 }
 
@@ -72,7 +75,7 @@ export function printMissing(
   ];
   const next = ['- `pnpm agent-tools:plans --stamp`', '- `pnpm agent-tools:plans`'];
   return [
-    `Wrote ${file}, a new \`p:${level.type}\` with ids of its own. The check refuses it until it is filled in.`,
+    `Wrote ${file}, a new \`p:${level.type}\` with ids of its own. Each empty text named below has to be filled in or taken out, and the check does not find every one that is left empty.`,
     ...sections.flatMap(([title, found]) =>
       found.length === 0 ? [] : ['', ...section(title, found)],
     ),
