@@ -25,8 +25,9 @@ aspirations).
   plan.** The owner's rules of that day, in the host's
   `.agent/rules/planning-and-delivery.md`, let no work start outside a plan, or before
   the plans are decision complete at every level and the owner has agreed to the
-  strategic plan. They name no exception but active harm, so they cover upkeep and the
-  answer to a critical advisory too. The entries of 2026-12-24 and 2026-07-23 allowed
+  strategic plan. Only active harm overrides them, and a critical security risk counts
+  as active harm: it is ended first, and whatever is left is planned. They cover all
+  other upkeep. The entries of 2026-12-24 and 2026-07-23 allowed
   some work with less, and no longer hold where they do.
 
 - **2026-12-24 amendment — the entry of 2026-07-23 holds of the host's plan nodes

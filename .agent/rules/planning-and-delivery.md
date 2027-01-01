@@ -63,3 +63,7 @@ In their words, or in words that they agreed to, where "I" and "me" are the huma
 30. Work only on the active path. Only active harm overrides this, and a critical security risk counts as active harm: end the harm first, then plan whatever is left.
 31. Each project checkout has one path lock, in its primary checkout and outside version control. Every worktree respects it.
 32. Put every worktree under `.<vendor name>/worktrees`, for example `.claude/worktrees`.
+
+## Checks
+
+33. Checks are required. Checks are not progress. Checks detect harm, they do not create value.
