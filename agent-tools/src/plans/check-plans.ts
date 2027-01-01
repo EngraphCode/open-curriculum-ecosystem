@@ -26,7 +26,7 @@ import type { NoTermError } from './run-facts.js';
 import { beginningOfId } from './uuid-v7.js';
 import { XSD_DATE_TIME } from './vocabulary.js';
 
-/** One place where a plan breaks a rule, or cannot be read. */
+/** One place where a plan breaks a rule, cannot be read, or passes a number that asks for a review. */
 export interface PlanFault extends Place {
   /** The rule's name, or the name of the loader's error. */
   readonly rule: string;
@@ -37,10 +37,12 @@ export interface PlanFault extends Place {
   readonly notFilled?: true;
 }
 
-/** What the rules find. */
+/** What the rules find, in its two kinds. */
 export interface Found {
-  /** The errors. Any one of them refuses the plans. */
+  /** The errors. They alone decide whether plans pass. */
   readonly faults: readonly PlanFault[];
+  /** What asks for a review and refuses nothing, found by a rule whose severity is `sh:Warning`. */
+  readonly toReview: readonly PlanFault[];
 }
 
 /** What a check of plans gives. */
@@ -123,13 +125,18 @@ export async function findFaults(
   if (!found.ok) {
     return found;
   }
-  return ok({ faults: found.value.flatMap((finding) => toRuleFaults(finding, graph)) });
+  const ofKind = (kind: Finding['severity']): readonly PlanFault[] =>
+    found.value
+      .filter(({ severity }) => severity === kind)
+      .flatMap((finding) => toRuleFaults(finding, graph));
+  return ok({ faults: ofKind('error'), toReview: ofKind('warning') });
 }
 
 /**
  * Check plans against every rule of the ontology.
  *
- * What a rule finds is an error, whatever its severity, and so is a rule whose query cannot be filled.
+ * What a rule finds is an error, or, where its severity is `sh:Warning`, a request for a review. A
+ * rule whose query cannot be filled is always an error.
  *
  * A file that cannot be read stops the rules from running, since a rule that
  * looks at several plans would then judge a part of them.
@@ -147,7 +154,7 @@ export async function checkPlans(
   const graph = await buildGraph(runSet, ontology, places);
   if (!graph.ok) {
     const faults = toLoaderFaults(graph.error);
-    return faults.ok ? ok({ rulesRan: false, faults: faults.value }) : faults;
+    return faults.ok ? ok({ rulesRan: false, faults: faults.value, toReview: [] }) : faults;
   }
   const found = await findFaults(graph.value, ontology, now);
   return found.ok ? ok({ rulesRan: true, ...found.value, graph: graph.value }) : found;

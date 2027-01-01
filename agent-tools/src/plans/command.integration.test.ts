@@ -59,6 +59,9 @@ describe('the check of plans', () => {
         'Errors (1)',
         '- Write the terms (alpha/plans/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]',
         '',
+        'To review (0)',
+        'none',
+        '',
         'Goes ahead without an agreement of its own (0)',
         'none',
         'A plan with an error may be missing from this list, or be on it although it is refused.',
@@ -101,6 +104,9 @@ WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
         ...comparedWithMain('alpha'),
         '',
         'Errors (0)',
+        'none',
+        '',
+        'To review (0)',
         'none',
         '',
         'In progress (1)',
@@ -174,6 +180,9 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       'Errors (2)',
       '- all plans: any-work: a class has a title [title]',
       '- in no plan (elsewhere): elsewhere: it is a text',
+      '',
+      'To review (0)',
+      'none',
       '',
       'Goes ahead without an agreement of its own (0)',
       'none',
@@ -256,19 +265,37 @@ describe('a passed number of plans', () => {
     ...plans,
     [`${IN}/queries/rules/cap-work-plans.rq`]: `PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
-SELECT ?subject (sh:Violation AS ?severity) (CONCAT("there are ", STR(?count), ", and 1 is the number at which to look") AS ?message)
+SELECT ?subject (sh:Warning AS ?severity) (CONCAT("there are ", STR(?count), ", and 1 is the number at which to look") AS ?message)
 WHERE {
   { SELECT ?subject (COUNT(?one) AS ?count) WHERE { ?one plan:serves ?subject } GROUP BY ?subject }
   FILTER(?count > 1)
 }`,
   };
-  it('is refused, as by any broken rule', async () => {
+  it('is let through with the review asked for, and every list is printed as with no error', async () => {
     const two = { ...plans, '/plans/read.md': anotherWorkPlan() };
     const { exitCode, output } = await runPlans({ ...asking, ...two }, '--root', 'alpha=/plans');
+    const notAsked = await runPlans({ ...ontologyTree, ...two }, '--root', 'alpha=/plans');
+
+    expect(exitCode).toBe(0);
+    expect(notAsked.output).toContain('Ready (2)');
+    expect(output.join('\n')).toBe(
+      notAsked.output.join('\n').replace('To review (0)\nnone', `To review (1)\n${ASKED}`),
+    );
+  });
+
+  it('is asked about beside a broken rule too, which alone ends the command with 1', async () => {
+    const { exitCode, output } = await runPlans(
+      { ...asking, '/plans/read.md': anotherWorkPlan({ proofKind: 'reading' }) },
+      '--root',
+      'alpha=/plans',
+    );
 
     expect(exitCode).toBe(1);
-    expect(output.slice(output.indexOf('Errors (1)')).slice(0, 2)).toStrictEqual([
+    expect(output.slice(output.indexOf('Errors (1)')).slice(0, 5)).toStrictEqual([
       'Errors (1)',
+      expect.stringContaining('proof-kind: the kind of a proof is test'),
+      '',
+      'To review (1)',
       ASKED,
     ]);
   });

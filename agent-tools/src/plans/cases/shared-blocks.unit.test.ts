@@ -30,7 +30,9 @@ describe('the blocks that the cases of a file share', () => {
         refused: [
           {
             at: [A],
+            asksAt: [],
             also: [],
+            alsoAsks: [],
             says: {},
             changes: [
               { in: A, from: 'xagreed: {yes}\n', to: '' },

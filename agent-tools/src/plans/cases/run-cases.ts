@@ -1,6 +1,6 @@
 /**
- * The run of the cases: each rule is seen to refuse what it is for, and
- * nothing near it.
+ * The run of the cases: each rule is seen to refuse what it is for, or to ask for a review of it, and
+ * to do neither for anything near it.
  *
  * @packageDocumentation
  */
@@ -63,7 +63,7 @@ async function checkSet(
 async function judge(
   name: string,
   changes: readonly Change[],
-  { faults, says }: Wanted,
+  { faults, toReview, says }: Wanted,
   ground: Ground,
   ontologies: Ontologies,
 ): Promise<readonly string[]> {
@@ -76,7 +76,10 @@ async function judge(
     names.map((one) => putIdsOfFiles(one, laid));
   const wanted = withIdsOfFiles(faults);
   const held = notOfPages(found.faults, wanted);
-  const wrong = otherwiseThan({ faults: held }, { faults: wanted, says });
+  const wrong = otherwiseThan(
+    { faults: held, toReview: found.toReview },
+    { faults: wanted, toReview: withIdsOfFiles(toReview), says },
+  );
   return wrong.map((line) => `${name} ${line}`);
 }
 
@@ -90,9 +93,10 @@ function judgesOfRule(
 ): readonly Judge[] {
   const nameAt = (place: string): string => `${rule} at ${place}`;
   return [
-    ...refused.map(({ at, changes, also, says }, index): Judge => {
+    ...refused.map(({ at, asksAt, changes, also, alsoAsks, says }, index): Judge => {
       const wanted = {
         faults: [...at.map(nameAt), ...also],
+        toReview: [...asksAt.map(nameAt), ...alsoAsks],
         says: Object.fromEntries(
           typeSafeEntries(says).map(([place, message]) => [nameAt(place), message]),
         ),
@@ -102,7 +106,7 @@ function judgesOfRule(
     }),
     ...twins.map(({ changes, also }, index): Judge => {
       const name = `${rule}, twin ${String(index + 1)},`;
-      return async () => judge(name, changes, { faults: also, says: {} }, ground, ontologies);
+      return async () => judge(name, changes, { ...NOTHING, faults: also }, ground, ontologies);
     }),
   ];
 }
@@ -119,9 +123,9 @@ async function runPrint(
   if (!checked.ok) {
     return [`${name} cannot be made: ${checked.error}`];
   }
-  const { graph } = checked.value;
+  const { graph, toReview } = checked.value;
   const faults = notOfPages(checked.value.faults, also);
-  const found = otherwiseThan({ faults }, { faults: also, says: {} });
+  const found = otherwiseThan({ faults, toReview }, { ...NOTHING, faults: also });
   if (found.length > 0 || graph === undefined) {
     return found.map((line) => `${name} ${line}`);
   }

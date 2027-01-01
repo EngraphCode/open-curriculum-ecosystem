@@ -52,19 +52,19 @@ The six levels of plan, the goals that stand above them, what each holds, how th
 program holds them to. To change anything here, follow
 [changing the framework](../../skills/planning/plan/references/changing-the-framework.md).
 
-| File or folder       | What it holds                                                                                                                                                                                                                                                                                                                                                        |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `planning.ttl`       | The terms, in OWL: classes, properties, listed values and sizes                                                                                                                                                                                                                                                                                                      |
-| `borrowed-terms.ttl` | Every term of another vocabulary that a query or a shape may name, with its reason                                                                                                                                                                                                                                                                                   |
-| `states-meant.ttl`   | The states that a shape, an answer or a relation means by name, and why                                                                                                                                                                                                                                                                                              |
-| `context.jsonld`     | The word that an author types for each term                                                                                                                                                                                                                                                                                                                          |
-| `shapes/`            | The rules that are shapes, in SHACL, a file for each level, and what is said of each                                                                                                                                                                                                                                                                                 |
-| `queries/rules/`     | The rules that are queries, in SPARQL, a file for each rule                                                                                                                                                                                                                                                                                                          |
-| `queries/relations/` | The relations that are derived before the rules run, a `CONSTRUCT` for each                                                                                                                                                                                                                                                                                          |
-| `rules/`             | What each rule of `queries/rules/` calculates, a file for each family                                                                                                                                                                                                                                                                                                |
-| `queries/answers/`   | The queries that the command prints the answers of                                                                                                                                                                                                                                                                                                                   |
-| `themes.ttl`         | The themes of this repository                                                                                                                                                                                                                                                                                                                                        |
-| `version.ttl`        | The version, of the text of every file above but the answers and the themes                                                                                                                                                                                                                                                                                          |
+| File or folder       | What it holds                                                                                       |
+| -------------------- | --------------------------------------------------------------------------------------------------- |
+| `planning.ttl`       | The terms, in OWL: classes, properties, listed values and sizes                                     |
+| `borrowed-terms.ttl` | Every term of another vocabulary that a query or a shape may name, with its reason                  |
+| `states-meant.ttl`   | The states that a shape, an answer or a relation means by name, and why                             |
+| `context.jsonld`     | The word that an author types for each term                                                         |
+| `shapes/`            | The rules that are shapes, in SHACL, a file for each level, and what is said of each                |
+| `queries/rules/`     | The rules that are queries, in SPARQL, a file for each rule                                         |
+| `queries/relations/` | The relations that are derived before the rules run, a `CONSTRUCT` for each                         |
+| `rules/`             | What each rule of `queries/rules/` calculates, a file for each family                               |
+| `queries/answers/`   | The queries that the command prints the answers of                                                  |
+| `themes.ttl`         | The themes of this repository                                                                       |
+| `version.ttl`        | The version, of the text of every file above but the answers and the themes                         |
 | `cases/`             | For each rule, sets of plans that it refuses, or for which it asks for a review, and near twins that pass. In `made-up-project/`, a whole example to read, from a vision to a job card, which no rule's cases use. Two things there are laid out as cases are: in a repository, an ended plan stays in its folder, and requests stand in the register, not in pages. |
 
 All that a plan names, and each term, rule, shape and theme that the ontology names, has a UUIDv7, and the rule
@@ -79,8 +79,11 @@ cases are in `cases/rules/<family>.json`. The rules that are shapes are in a fam
 file in `shapes/`, and the faults that stop a page from being read are in the family `reading`. A rule whose cases are
 in the file of another family is refused by name.
 
-**A broken rule is always an error.** The severity of each rule is `sh:Violation`, in its query and in what is said of it, and
-`ontology-rules` refuses any other.
+**A rule refuses, or it asks for a review.** Its severity says which, in its query and in what is said of it: `sh:Violation` is an
+error, and `sh:Warning` is printed under "To review" and changes no exit code. The nine rules of `caps` that hold a count
+of plans against a number of our own ask: a passed number is a reason to look at the plans as a whole, and stops nothing.
+Every other rule refuses, `cap-appetite`, `appetite-raised`, `cap-yielded`, `yielded-with-a-place-free`, `new-work-while-yielded`
+and `over-size` among them.
 
 **One folder of plans is passed over,** in every repository: `records/non-compliant-plans/`. No list can name another.
 
@@ -153,12 +156,12 @@ In a plan in Turtle, with a new id for the pause from `--ids`:
 For each property of a plan, a criterion or a proof, and for the `request` of an entry of `requests`, a `plan:Staying`
 in `planning.ttl` says from when it stays as the main branch has it, with the reason:
 
-| Moment             | It is compared                                                               |
-| ------------------ | ---------------------------------------------------------------------------- |
-| `plan:always`      | From when the main branch has it                                             |
-| `plan:onceStarted` | Where the main branch has the plan as started, also where it is opened again |
-| `plan:onceEnded`   | Where the plan has ended with what it promised, both there and here          |
-| `plan:never`       | Not by this. The reason names another rule where one holds it to something   |
+| Moment             | It is compared                                                                 |
+| ------------------ | ------------------------------------------------------------------------------ |
+| `plan:always`      | From when the main branch has it                                               |
+| `plan:onceStarted` | Where the main branch has the plan as started, also where it is opened again   |
+| `plan:onceEnded`   | Where the plan has ended with what it promised, both there and here            |
+| `plan:never`       | Not by this. The reason names another rule where one holds it to something     |
 
 The one rule `stays-as-main-has-it` compares them all, and its message says the `plan:whenLate` of the line. Of a link it
 compares where the link leads, and not its `id`. Where the line says `plan:growsUntilEnded`, something may be added until

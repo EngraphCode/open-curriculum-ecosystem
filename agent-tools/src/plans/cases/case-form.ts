@@ -73,15 +73,22 @@ const refusal = z.strictObject({
    * plan that is gone, `{id of <file>}` stands for the id that it had, which a stamp may have made.
    */
   at: places.default([]),
+  /** Where the rule asks for a review, and refuses nothing. A place is written as in `at`. */
+  asksAt: places.default([]),
   changes: z.array(step).min(1),
   /** What else is refused, as `<rule> at <place>`, since one fault can break two rules. */
   also: places.default([]),
+  /** For what else a review is asked, as `<rule> at <place>`. */
+  alsoAsks: places.default([]),
   /** For a place, the message of the rule there, word for word. Without it, the message is not looked at. */
   says: z.record(z.string(), z.string()).default({}),
 });
 
-/** A case in which the rule finds something. */
-const finding = refusal.refine(({ at }) => at.length > 0, 'the case has no place in `at`');
+/** A case in which the rule finds something: an error, or a number that asks for a review. */
+const finding = refusal.refine(
+  ({ at, asksAt }) => at.length + asksAt.length > 0,
+  'the case has no place in `at` or `asksAt`',
+);
 
 /** A near twin, which the rule lets pass. Where another rule refuses it, `also` names that, and then `changes` holds the steps. */
 const twin = z.union([

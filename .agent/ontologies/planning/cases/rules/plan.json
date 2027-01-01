@@ -301,9 +301,9 @@
             "delivery-plan-checkpoints at example/delivery-plans/book.md",
             "delivery-plan-stages at example/delivery-plans/book.md",
             "plan-impact at example/delivery-plans/book.md",
-            "delivery-plan-section-who-gains at example/delivery-plans/book.md",
-            "cap-live-in-strategic-plan at example/strategic-plans/first-loans.md"
-          ]
+            "delivery-plan-section-who-gains at example/delivery-plans/book.md"
+          ],
+          "alsoAsks": ["cap-live-in-strategic-plan at example/strategic-plans/first-loans.md"]
         },
         {
           "at": ["example/delivery-plans/book.md"],

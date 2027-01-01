@@ -13,6 +13,7 @@ const fault: PlanFault = {
 };
 
 /** What stands under the errors where no number is passed. */
+const NONE_TO_REVIEW = ['', 'To review (0)', 'none'];
 
 describe('printCheck', () => {
   it('puts the errors under a heading, counted and in order of place', () => {
@@ -21,21 +22,42 @@ describe('printCheck', () => {
       { place: 'all plans', rule: 'one-vision', message: 'there is one vision' },
     ];
 
-    expect(printCheck({ rulesRan: true, faults })).toStrictEqual([
+    expect(printCheck({ rulesRan: true, faults, toReview: [] })).toStrictEqual([
       'Errors (2)',
       '- all plans: one-vision: there is one vision',
       '- beta/a.md: proof-kind: the kind is on the list [kind]',
+      ...NONE_TO_REVIEW,
+    ]);
+  });
+
+  it('puts what to review under the errors, counted and in order of place', () => {
+    const toReview: readonly PlanFault[] = [
+      { place: 'beta/b.md', rule: 'cap-work-plans', message: 'there are 13' },
+      { place: 'all plans', rule: 'cap-live-in-all', message: 'there are 5' },
+    ];
+
+    expect(printCheck({ rulesRan: true, faults: [], toReview })).toStrictEqual([
+      'Errors (0)',
+      'none',
+      '',
+      'To review (2)',
+      '- all plans: cap-live-in-all: there are 5',
+      '- beta/b.md: cap-work-plans: there are 13',
     ]);
   });
 
   it('says none where there is nothing', () => {
-    expect(printCheck({ rulesRan: true, faults: [] })).toStrictEqual(['Errors (0)', 'none']);
+    expect(printCheck({ rulesRan: true, faults: [], toReview: [] })).toStrictEqual([
+      'Errors (0)',
+      'none',
+      ...NONE_TO_REVIEW,
+    ]);
   });
 
   it('names the plan that holds a value, by its file, its title and the field that holds it', () => {
     const faults = [{ ...fault, title: 'Write the terms', heldBy: 'proofs' }];
 
-    expect(printCheck({ rulesRan: true, faults })).toContain(
+    expect(printCheck({ rulesRan: true, faults, toReview: [] })).toContain(
       '- Write the terms (beta/a.md) [proofs]: proof-kind: the kind is on the list [kind]',
     );
   });
@@ -44,13 +66,13 @@ describe('printCheck', () => {
     const place = 'in no plan (https://example.org/oce/theme/soil)';
     const faults = [{ ...fault, place, inWords: 'in no plan (soil)' }];
 
-    expect(printCheck({ rulesRan: true, faults })).toContain(
+    expect(printCheck({ rulesRan: true, faults, toReview: [] })).toContain(
       '- in no plan (soil): proof-kind: the kind is on the list [kind]',
     );
   });
 
   it('says that no rule was run', () => {
-    expect(printCheck({ rulesRan: false, faults: [fault] })).toStrictEqual([
+    expect(printCheck({ rulesRan: false, faults: [fault], toReview: [] })).toStrictEqual([
       'Errors (1)',
       '- beta/a.md: proof-kind: the kind is on the list [kind]',
       '',
@@ -82,6 +104,10 @@ describe('printCheck', () => {
   ])('lets no text from a plan make a line of its own: %s', (_, own, line) => {
     const faults = [{ ...fault, ...own }];
 
-    expect(printCheck({ rulesRan: true, faults })).toStrictEqual(['Errors (1)', line]);
+    expect(printCheck({ rulesRan: true, faults, toReview: [] })).toStrictEqual([
+      'Errors (1)',
+      line,
+      ...NONE_TO_REVIEW,
+    ]);
   });
 });

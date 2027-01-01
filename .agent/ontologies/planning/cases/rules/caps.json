@@ -499,7 +499,7 @@
               "to": "place: 11"
             }
           ],
-          "at": ["example/strategic-plans/first-loans.md"]
+          "asksAt": ["example/strategic-plans/first-loans.md"]
         }
       ],
       "twins": [
@@ -519,7 +519,7 @@
               "do": "a second delivery plan of the strategic plan is live"
             }
           ],
-          "at": ["example/strategic-plans/first-loans.md"]
+          "asksAt": ["example/strategic-plans/first-loans.md"]
         },
         {
           "changes": [
@@ -532,7 +532,7 @@
               "to": "state: live\npaused:\n  - id: {new1}\n    on: 2026-01-09\n    path: example/docs/guide.md\n"
             }
           ],
-          "at": ["example/strategic-plans/first-loans.md"]
+          "asksAt": ["example/strategic-plans/first-loans.md"]
         }
       ],
       "twins": [
@@ -724,7 +724,7 @@
               "to": "place: 5\n"
             }
           ],
-          "at": ["example/strategic-plans/first-loans.md"]
+          "asksAt": ["example/strategic-plans/first-loans.md"]
         }
       ],
       "twins": [
@@ -1321,7 +1321,7 @@
       "refused": [
         {
           "says": {
-            "example/delivery-plans/shelf.md": "There are 13 work plans in this delivery plan, those that have ended among them, and the most that there may be is 12. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`, and bring the number down."
+            "example/delivery-plans/shelf.md": "There are 13 work plans in this delivery plan, those that have ended among them, and the number at which to look is 12. This stops nothing. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`, and say in the pull request what came of it, or at which event the review is made."
           },
           "changes": [
             {
@@ -1351,7 +1351,6 @@
               "mainHeldThis": true
             }
           ],
-          "at": ["example/delivery-plans/shelf.md"],
           "also": [
             "place-not-found at example/work-plans/more-0.md",
             "place-not-found at example/work-plans/more-1.md",
@@ -1373,7 +1372,8 @@
             "starts-too-early at example/work-plans/more-7.md",
             "starts-too-early at example/work-plans/more-8.md",
             "starts-too-early at example/work-plans/more-9.md"
-          ]
+          ],
+          "asksAt": ["example/delivery-plans/shelf.md"]
         }
       ],
       "twins": [
@@ -1692,7 +1692,7 @@
               "to": "another/delivery-plans/more-4.md"
             }
           ],
-          "at": ["all plans"]
+          "asksAt": ["all plans"]
         }
       ],
       "twins": [
@@ -2088,7 +2088,7 @@
               "to": "another/strategic-plans/more-9.md"
             }
           ],
-          "at": ["all plans"]
+          "asksAt": ["all plans"]
         },
         {
           "changes": [
@@ -2275,7 +2275,7 @@
               "to": "state: active\npaused:\n  - id: {new9}\n    on: 2026-01-09\n    path: example/docs/guide.md\n"
             }
           ],
-          "at": ["all plans"]
+          "asksAt": ["all plans"]
         }
       ],
       "twins": [
@@ -2508,7 +2508,7 @@
               "to": "plan: {new1}"
             }
           ],
-          "at": ["all plans"]
+          "asksAt": ["all plans"]
         }
       ],
       "twins": [
@@ -2594,7 +2594,7 @@
               "to": "plan: {new1}"
             }
           ],
-          "at": ["all plans"]
+          "asksAt": ["all plans"]
         }
       ],
       "twins": [
@@ -2706,7 +2706,7 @@
               "to": "plan: b0000009-0000-7000-8000-000000000004"
             }
           ],
-          "at": ["example/initiatives/more-1.md"]
+          "asksAt": ["example/initiatives/more-1.md"]
         }
       ],
       "twins": [
