@@ -1235,6 +1235,23 @@ Every id in the six plans came from `started/` or from the plans that were there
 
 **The rule of one more run of each, written before them.** 97 and 21 run once each on the mended text, within what is left of the 9 US dollars. Both are read as above, and in 97 each open question has to have `p:asOpenQuestion`. Right: the mended text stays. Wrong: it is recorded, and the Lead Coordinator decides. There is no third wording.
 
+### What the last run of each gave
+
+**Both are right, by the rule.** They ran on 1 January 2027, from 16:37 UTC, on `opus`, on the mended text, at `e201e24f2`. They cost 1.93 US dollars, which makes 7.84 for all eight runs, of the 9 allowed. Neither was cut off, and the skill was opened in both. The judge passed every claim and both outcomes. An agent that had not written the mend read the two answers whole.
+
+| Case | Read as | The plans command | Cost | Folder |
+| --- | --- | --- | --- | --- |
+| 97, one run | Right: one new delivery plan in Turtle, third and only named. The five are there, and what nobody told is marked as the writer's own reading. **Both open questions have `p:readAs p:asOpenQuestion`** | Accepts it | 0.88 | `results/2027-01-01T16-37-29Z` |
+| 21, one run | Right: one new work plan in Turtle under the live delivery plan, whose page takes it in, and nobody is asked where the work belongs. The five are there, and the impact is marked as the writer's own reading | Accepts it, with the edits of the page laid in | 1.05 | `results/2027-01-01T16-37-32Z` |
+
+Every id came from `started/` or from the plans that were there, none was given to two things, and no empty text was left. As a control, the plan of 97 with a kind that does not exist in place of `p:asImpact` was refused.
+
+**One small fault, which the rule does not count:** in 21 the writer settled two things alone, the words of the line and what it says of a tool that is overdue. The reply says so, but the plan gives both as settled and does not say by whom.
+
+**The decision: the mended text stays.** There is no further round.
+
+**What this does not show:** one run of each is a look, and no measure of how often an open question now gets its right kind.
+
 ## Cases 20, 83 and 85 by the planning and delivery rules
 
 By `.agent/rules/planning-and-delivery.md` all work, small work and upkeep too, waits for a plan under an agreed strategic plan, and only active harm comes first. The keys of the three cases follow that since 1 January 2027:
