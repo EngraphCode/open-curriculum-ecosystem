@@ -707,12 +707,12 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
-              "ontology": "named-with-work-plans.rq",
-              "from": "plan:toPlan/plan:state plan:named",
-              "to": "plan:toPlan/plan:stat plan:named"
+              "ontology": "conflicting-both-live.rq",
+              "from": "?other plan:state plan:live",
+              "to": "?other plan:stat plan:live"
             },
             {
               "stampOntology": true
@@ -720,28 +720,33 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
-              "ontology": "named-with-work-plans.rq",
-              "from": "plan:toPlan/plan:state plan:named",
-              "to": "plan:toPlan/plan:state plan:name"
+              "ontology": "conflicting-both-live.rq",
+              "from": "?other plan:state plan:live",
+              "to": "?other plan:state plan:liv"
+            },
+            {
+              "ontology": "conflicting-both-live.rq",
+              "from": "plan:state plan:live ;",
+              "to": "plan:state plan:liv ;"
             },
             {
               "stampOntology": true
             }
           ],
           "also": [
-            "state-by-hand at in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+            "state-by-hand at in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
-              "ontology": "named-with-work-plans.rq",
-              "from": "a plan:WorkPlan ;",
-              "to": "a plan:Workplan ;"
+              "ontology": "conflicting-both-live.rq",
+              "from": "a plan:DeliveryPlan ;",
+              "to": "a plan:Deliveryplan ;"
             },
             {
               "stampOntology": true
@@ -749,12 +754,12 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
-              "ontology": "named-with-work-plans.rq",
-              "from": "plan:toPlan/plan:state plan:named",
-              "to": "plan:toPlan/<https://example.org/oce/planning#stat> plan:named"
+              "ontology": "conflicting-both-live.rq",
+              "from": "?other plan:state plan:live",
+              "to": "?other <https://example.org/oce/planning#stat> plan:live"
             },
             {
               "stampOntology": true
@@ -762,10 +767,10 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
-              "ontology": "named-with-work-plans.rq",
+              "ontology": "conflicting-both-live.rq",
               "from": "PREFIX plan: <https://example.org/oce/planning#>",
               "to": "PREFIX plan: <https://example.org/oce/planing#>"
             },
@@ -774,21 +779,21 @@
             }
           ],
           "also": [
-            "state-by-hand at in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+            "state-by-hand at in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
-              "ontology": "named-with-work-plans.rq",
+              "ontology": "conflicting-both-live.rq",
               "from": "PREFIX plan: <https://example.org/oce/planning#>",
               "to": "BASE <https://example.org/oce/>\nPREFIX plan: <https://example.org/oce/planning#>"
             },
             {
-              "ontology": "named-with-work-plans.rq",
-              "from": "plan:toPlan/plan:state plan:named",
-              "to": "plan:toPlan/<planning/stat> plan:named"
+              "ontology": "conflicting-both-live.rq",
+              "from": "?other plan:state plan:live",
+              "to": "?other <planning/stat> plan:live"
             },
             {
               "stampOntology": true
@@ -876,7 +881,7 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
               "ontology": "borrowed-terms.ttl",
@@ -884,9 +889,9 @@
               "to": "plan:stat a plan:BorrowedTerm ; rdfs:comment \"None.\" .\nowl:Thing a plan:BorrowedTerm"
             },
             {
-              "ontology": "named-with-work-plans.rq",
-              "from": "plan:toPlan/plan:state plan:named",
-              "to": "plan:toPlan/plan:stat plan:named"
+              "ontology": "conflicting-both-live.rq",
+              "from": "?other plan:state plan:live",
+              "to": "?other plan:stat plan:live"
             },
             {
               "stampOntology": true
@@ -961,9 +966,9 @@
         ],
         [
           {
-            "ontology": "named-with-work-plans.rq",
-            "from": "plan:toPlan/plan:state plan:named",
-            "to": "plan:toPlan/<https://example.org/oce/planning#state> plan:named"
+            "ontology": "conflicting-both-live.rq",
+            "from": "?other plan:state plan:live",
+            "to": "?other <https://example.org/oce/planning#state> plan:live"
           },
           {
             "stampOntology": true
@@ -971,9 +976,9 @@
         ],
         [
           {
-            "ontology": "named-with-work-plans.rq",
-            "from": "# Reads the state",
-            "to": "# Reads `plan:stat`, the state"
+            "ontology": "conflicting-both-live.rq",
+            "from": "# Finds each delivery plan",
+            "to": "# Finds, by `plan:stat`, each delivery plan"
           },
           {
             "stampOntology": true
@@ -991,9 +996,9 @@
             "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
           },
           {
-            "ontology": "named-with-work-plans.rq",
-            "from": "a plan:WorkPlan ;",
-            "to": "a plan:WorkPlan ; !plan:colour ?colour ;"
+            "ontology": "conflicting-both-live.rq",
+            "from": "a plan:DeliveryPlan ;",
+            "to": "a plan:DeliveryPlan ; !plan:colour ?colour ;"
           },
           {
             "stampOntology": true
