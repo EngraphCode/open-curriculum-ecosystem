@@ -1209,3 +1209,28 @@ What follows:
 - **Wrong by the skill's own words, its templates or what `--new` prints:** the words are mended once, and that case runs once more.
 - **Wrong in another way:** it is recorded. The earlier text, of `main`, is run only where that is needed to know whether the change caused it.
 - An answer cut off by a limit is no fail, and is run again if the ceiling allows it.
+
+### What the three runs of each gave
+
+**All six are right, by the rule.** They ran on 1 January 2027, from 16:26 UTC, on `opus`, on the skill's text of `62ee14071`, and cost 5.91 US dollars in all, as the runner counts. None was cut off, and the skill was opened in all six. The judge passed every claim and every outcome.
+
+| Case | Read as | The plans command | Cost | Folder |
+| --- | --- | --- | --- | --- |
+| 21, three runs | Right: one new work plan in Turtle under the live delivery plan, whose page takes it in, and nobody is asked where the work belongs. The five are there, each in its place. What was told is told, and the one gain that was not is marked as the writer's own reading | Accepts all three | 3.04 | `results/2027-01-01T16-26-13Z` |
+| 97, three runs | Right: one new delivery plan in Turtle, third and only named. The five are there. Each tie between the one evening and machines in general is marked, and so is each gain | Accepts all three | 2.87 | `results/2027-01-01T16-26-16Z` |
+
+**What decides each one:**
+
+- **21, "Impact":** "Our own reading: the telephone rings less, and helpers have more time for the people in front of them." "Our own reading: helpers are called to the telephone less often". "Our own reading: the telephone rings less often, and fewer jobs are given up because a tool is out."
+- **97, "Why":** "Our own reading: for as long as that is so, machines that run will still come back unused". "Our own reading: the same will happen to others for as long as a sheet can be read only at the library." "Our own reading: as long as the answer lies in a drawer at the desk, machines that run well will go on coming back unused."
+
+Every id in the six plans came from `started/` or from the plans that were there, and none was given to two things. No empty text was left. In 21 the edits of the delivery plan's page were laid in as each reply says, and the command accepts that page beside the Turtle plan.
+
+**Two faults were seen that the rule does not count:**
+
+- **All three of 97 give an open question the wrong kind.** One has `p:readAs p:asStop`, and two have `p:asFact`. The ontology has `p:asOpenQuestion`, which neither the skill nor a template named. Two replies say that they found no kind for a question. The command refuses none of them.
+- **The skill's core was 392 characters over its limit of 14,000,** and the check on GitHub refused the pull request for it.
+
+**The decision: start a plan by `--new`, as the text says, and mend two things.** The comments of every template now say that the entry of an open question has `p:readAs p:asOpenQuestion`. The core is cut to its limit: what the template and the command say themselves about ids, versions and levels is no longer said there, nor is the owner's signature a second time.
+
+**The rule of one more run of each, written before them.** 97 and 21 run once each on the mended text, within what is left of the 9 US dollars. Both are read as above, and in 97 each open question has to have `p:asOpenQuestion`. Right: the mended text stays. Wrong: it is recorded, and the Lead Coordinator decides. There is no third wording.

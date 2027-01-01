@@ -137,7 +137,7 @@ const BODY = `${PREFIXES}
   p:soil p:fineSand .
 
 # p:summary: about 80 words in all: the change, then how it will be done. Why it matters stands in \`p:why\`. Write it for somebody who has nothing else open. Nothing below repeats it.
-# Something that matters and is not known is an open question. It stands once, in the delivery plan or the strategic plan that it holds up, and begins \`Open, for the owner:\`, or says who else answers it.
+# Something that matters and is not known is an open question. It stands once, in the delivery plan or the strategic plan that it holds up, and begins \`Open, for the owner:\`, or says who else answers it. Its entry has \`p:readAs p:asOpenQuestion\`.
 # The five say what this garden adds.
 :summary
   # p:Entry: One statement.

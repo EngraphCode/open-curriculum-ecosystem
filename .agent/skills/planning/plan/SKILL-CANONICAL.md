@@ -80,7 +80,7 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 ### 3. Make the file
 
-1. Start it with `pnpm agent-tools:plans --new <level> <file>`, by the folder and the name of step 2, and [with the tools built](#only-in-this-repository). The level is `vision`, `initiative`, `strategic-plan`, `delivery-plan`, `work-plan` or `job-card`. The file has ids of its own, and the command prints what is missing. Fill it in by the comments of the tier's template in `assets/minuteabouts/plans/`, and use no other term. For each thing that you add, take an id from `pnpm agent-tools:plans --ids <number>`. `--stamp` writes the version: run it after each change. It refuses a new file until the title is written, and the text of each decision, criterion and proof.
+1. Start it with `pnpm agent-tools:plans --new <level> <file>`, [once the tools are built](#only-in-this-repository). The level is the tier, such as `job-card`. It prints what is missing. Fill it in by the comments of its template in `assets/minuteabouts/plans/`, with no other term. Take each further id from `--ids <number>`, and run `--stamp` after each change.
 2. **A delivery plan stays `named`,** with no `p:hasCheckpoint` or `p:hasStage`, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan and its list of objectives with it. It is next to write when none before it, by `p:place`, is still `named`.
 3. **A work plan gets its file only when each thing that it waits for has one,** so that `p:waitsFor` can name it. Until then, see [the page on waiting](references/waiting.md).
 4. **Where a new work plan `p:serves` a delivery plan, write its id there too,** in what the pull request `p:carries`. With one stage, choose the `midpoint` again, near the middle, at each work plan added.
@@ -106,11 +106,11 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 ### 6. Check it
 
-Before each commit that changes a plan, stage every change under that repository's `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error: one about a limit goes by the page on limits.
+Before each commit that changes a plan, stage every change under its `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error: one about a limit goes by the page on limits.
 
 ### 7. Have it agreed
 
-**Ask for `p:hasAgreement` only on a new strategic plan, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write it only from the owner's answer, with `v:new`: the yes covers that text, so a change needs a new one. Only `p:state`, `p:answersRequest` and `p:hasPause` may change without one. An agreed outline on `main` may gain `p:hasCheckpoint` and `p:hasStage`, and nothing else. A sketch that becomes `active`, and an `inactive` initiative that does, need a new yes: the earlier one started nothing. Work under a new strategic plan waits for it. Under an agreed strategic or delivery plan nothing needs its own, but the owner signs each new delivery plan's list of objectives.
+**Ask for `p:hasAgreement` only on a new strategic plan, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write it only from the owner's answer, with `v:new`: the yes covers that text, so a change needs a new one. Only `p:state`, `p:answersRequest` and `p:hasPause` may change without one. An agreed outline on `main` may gain `p:hasCheckpoint` and `p:hasStage`, and nothing else. A sketch that becomes `active`, and an `inactive` initiative that does, need a new yes: the earlier one started nothing. Work under a new strategic plan waits for it. Under an agreed strategic or delivery plan nothing needs its own.
 
 ### 8. Change it, and end it
 
@@ -128,7 +128,7 @@ When a decision changes a plan, change it in the decision's own pull request, ne
 
 ## Done When
 
-- **Written or changed:** it is committed, and its check names no error in it: the plans command, or for an older node the estate validator.
+- **Written or changed:** it is committed, and its check names no error: the plans command, or for an older node the estate validator.
 - **Made live:** its `p:state` says so, and the Goal lets its work start.
 - **Ended:** its `p:state` says how.
 - **No file:** whoever asked knows where it is settled, or the owner has the question of its place.

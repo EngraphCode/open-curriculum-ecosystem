@@ -105,7 +105,7 @@
   p:agreesTo v:01a2d0fd-6ba9-7d96-8b28-eb3f12edafec .
 
 # p:summary: about 80 words in all: the change, then how it will be done. Why it matters stands in `p:why`. Write it for somebody who has nothing else open. Nothing below repeats it.
-# Something that matters and is not known is an open question. It stands once, in the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it.
+# Something that matters and is not known is an open question. It stands once, in the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Its entry has `p:readAs p:asOpenQuestion`.
 # What the five add here to the initiative: why this bet is expected to bring its change nearer, who gains from this outcome alone, and what is different once it is there. Repeat none of what stands above.
 :01a2b1d5-c52b-70f8-aecb-4f42b394fb36
   a p:Entry ;

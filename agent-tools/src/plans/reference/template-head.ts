@@ -46,7 +46,7 @@ const SUMMARY_OF_OTHERS = 'the change, then how it will be done. Why it matters 
 /** The levels above those that hold open questions. */
 const ABOVE_THE_QUESTIONS: ReadonlySet<string> = new Set([VISION, 'Initiative']);
 const OPEN_QUESTION =
-  'Something that matters and is not known is an open question. It stands once, in the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it.';
+  'Something that matters and is not known is an open question. It stands once, in the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Its entry has `p:readAs p:asOpenQuestion`.';
 const NO_PLAN_YET =
   ' Until there is such a plan, write the question in the description of the pull request that brings this one, and put it to the owner when they are asked to agree to it.';
 
