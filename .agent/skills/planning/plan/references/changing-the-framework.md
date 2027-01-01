@@ -29,8 +29,8 @@ Green checks do not show that pages, messages and other repositories' plans stil
      has ended and nothing in the folder links to it, since git holds it.
 3. **List every place that states the word or the number.** Change every one of them in this pull request, or say in it
    why one stays.
-   - In `.agent/ontologies/planning/`: `planning.ttl` (definitions, sizes), `context.jsonld` (the words that authors
-     type), `shapes/`, `queries/` and `rules/` (rules, messages), and `cases/`. Its `README.md` says what each file
+   - In `.agent/ontologies/planning/`: `planning.ttl` (definitions, sizes), `context.jsonld` (a short word for each
+     term, which messages use), `shapes/`, `queries/` and `rules/` (rules, messages), and `cases/`. Its `README.md` says what each file
      holds, and how two lanes are joined.
    - In the `plan` skill: its core, `SKILL-CANONICAL.md`; the page that explains the rules,
      `references/planning-ontology.md`, with the pages beside it; `assets/`; and `evals/`, whose plans no check
@@ -58,7 +58,7 @@ Green checks do not show that pages, messages and other repositories' plans stil
    names,** by a pull request there, with the plans and instructions that could meet only the new rule. CI that checks
    plans at a fixed commit sees nothing of the change until then. The change is finished when it is green there.
 
-**The version of the ontology, and the templates, are made from it.** After a change there, run
+**The version of the ontology, and the comments in the templates, are made from it.** The plans in the templates are edited by hand, and must pass every rule. After a change there, run
 `pnpm agent-tools:plans --stamp-ontology`, then `pnpm --filter @oaknational/agent-tools validate-planning-reference:fix`,
 and then `pnpm skills:generate`.
 

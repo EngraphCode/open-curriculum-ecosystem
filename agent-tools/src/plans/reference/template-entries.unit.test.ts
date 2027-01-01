@@ -4,7 +4,7 @@
  */
 
 import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
-import { ok, unwrapOrThrow } from '@oaknational/result';
+import { map, ok, unwrapOrThrow } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { readOntology, type PlanningOntology } from '../build-graph.js';
@@ -235,7 +235,7 @@ const jobsOnly = (type: string, name: string): string => `
 
 /** The fields of that tier, with what is said of the `action` of a job. */
 const jobsWith = (message: string): object => ({
-  fields: [{ word: 'jobs', part: { fields: [{ word: 'action', message, many: false }] } }],
+  fields: [{ word: 'jobs', part: { fields: [{ word: 'action', message }] } }],
 });
 
 /** The fields of that tier, with the values that are offered for the `mood` of a job. */
@@ -248,7 +248,7 @@ describe('the entries of a template', () => {
     const garden = ontologyOf(GARDEN_TERMS, GARDEN_SHAPES, GARDEN_WORDS);
     const none = { message: undefined, example: undefined, values: [], part: undefined };
 
-    expect(templateEntries(garden)).toStrictEqual(
+    expect(map(templateEntries(garden), ({ tiers }) => tiers)).toStrictEqual(
       ok([
         {
           type: 'GardenPlan',
@@ -260,78 +260,79 @@ describe('the entries of a template', () => {
           fields: [
             {
               ...none,
+              term: `${PLAN}waterBy`,
               word: 'water_by',
               definition: 'Who waters it.',
               message: 'One name.',
-              many: false,
             },
             {
               ...none,
+              term: `${PLAN}hasBed`,
               word: 'beds',
               definition: 'A bed of the garden.',
               message: 'At least one bed.',
-              many: true,
               part: {
                 fields: [
                   {
                     ...none,
+                    term: `${PLAN}soil`,
                     word: 'soil',
                     definition: 'What the bed is filled with.',
                     message: 'Each soil in it.',
-                    many: true,
                   },
                   {
                     ...none,
+                    term: `${PLAN}bedPlace`,
                     word: 'place',
                     definition: 'Where the bed is.',
                     message: 'One place.',
-                    many: false,
                   },
                 ],
               },
             },
             {
               ...none,
+              term: `${PLAN}place`,
               word: 'place',
               definition: 'The turn of the plan.',
               message: 'One number.',
-              many: false,
             },
             {
               ...none,
+              term: `${PLAN}jobs`,
               word: 'jobs',
               definition: 'What is done.',
               message: 'One job at least.',
-              many: true,
               part: {
                 fields: [
                   {
                     ...none,
+                    term: `${PLAN}action`,
                     word: 'action',
                     definition: 'What is done in one job.',
                     message: 'One action.',
-                    many: false,
                   },
                 ],
               },
             },
             {
               ...none,
+              term: `${PLAN}helps`,
               word: 'helps',
               definition: 'The plans that it helps.',
               example: '- <the id of a plan>',
-              many: true,
             },
             {
               ...none,
+              term: `${PLAN}after`,
               word: 'after',
               definition: 'The plan that it follows.',
               example: '<the id of a plan>',
-              many: false,
             },
           ],
           headings: [
             {
+              term: `${PLAN}whyGrow`,
               word: 'Why grow it',
               definition: 'What the garden is for.',
               message: 'Say why.',
@@ -358,10 +359,12 @@ describe('the entries of a template', () => {
     );
 
     expect(templateEntries(ontology)).toMatchObject({
-      value: [
-        { type: 'ParkPlan', ...jobsWith('One action, in the open.') },
-        { type: 'YardPlan', ...jobsWith('One action.') },
-      ],
+      value: {
+        tiers: [
+          { type: 'ParkPlan', ...jobsWith('One action, in the open.') },
+          { type: 'YardPlan', ...jobsWith('One action.') },
+        ],
+      },
     });
   });
 
@@ -393,10 +396,12 @@ describe('the entries of a template', () => {
     const glad = { word: 'glad', definition: 'It pleases.' };
 
     expect(templateEntries(ontology)).toMatchObject({
-      value: [
-        { type: 'ParkPlan', ...moodsWith('A calm one.', [calm]) },
-        { type: 'YardPlan', ...moodsWith('One mood.', [glad, calm]) },
-      ],
+      value: {
+        tiers: [
+          { type: 'ParkPlan', ...moodsWith('A calm one.', [calm]) },
+          { type: 'YardPlan', ...moodsWith('One mood.', [glad, calm]) },
+        ],
+      },
     });
   });
 
@@ -404,20 +409,36 @@ describe('the entries of a template', () => {
     const pleased = 'plan:pleased a plan:Mood ; skos:definition "It pleases."@en .';
 
     expect(templateEntries(moodOntology(`${CALM}${pleased}`, MOOD_WORDS))).toMatchObject({
-      value: [
-        {
-          fields: [
-            {
-              word: 'mood',
-              values: [
-                { word: 'glad', definition: 'It pleases.' },
-                { word: 'calm', definition: 'It soothes.' },
-              ],
-            },
-          ],
-        },
-      ],
+      value: {
+        tiers: [
+          {
+            fields: [
+              {
+                word: 'mood',
+                values: [
+                  { word: 'glad', definition: 'It pleases.' },
+                  { word: 'calm', definition: 'It soothes.' },
+                ],
+              },
+            ],
+          },
+        ],
+      },
     });
+  });
+
+  it('come with what every term and every class is', () => {
+    const garden = ontologyOf(
+      `${GARDEN_TERMS} plan:Bed skos:definition "A piece of ground."@en .`,
+      GARDEN_SHAPES,
+      GARDEN_WORDS,
+    );
+
+    const said = map(templateEntries(garden), ({ definitions }) =>
+      ['Bed', 'soil'].map((name) => definitions.get(PLAN + name)),
+    );
+
+    expect(said).toStrictEqual(ok(['A piece of ground.', 'What the bed is filled with.']));
   });
 
   it.each(GAPS)('are refused where $term lacks $lacks', ({ ontology, term, lacks }) => {

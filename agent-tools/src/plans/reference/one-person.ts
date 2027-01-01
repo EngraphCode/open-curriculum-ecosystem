@@ -31,7 +31,7 @@ const READ: readonly { readonly folder: string; readonly but: readonly string[] 
 ];
 
 const isText = (name: string): boolean =>
-  /\.(?:jsonld|md|rq|ts|ttl)$/u.test(name) && !name.endsWith('.test.ts');
+  /\.(?:jsonld|md|rq|template|ts|ttl)$/u.test(name) && !name.endsWith('.test.ts');
 
 /** Each word of a text, and each part of a name in camel case. */
 const PART = /[A-Z]?[a-z]+/gu;

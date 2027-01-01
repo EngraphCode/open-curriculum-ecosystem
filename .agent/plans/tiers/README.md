@@ -22,5 +22,6 @@ or Turtle: both together are refused as `duplicate-id`. So a page that is no pla
 has no place here or in the folder of a tier, but for a README: notes go elsewhere.
 
 A Markdown or Turtle file elsewhere in the repository is a plan too, where its type is
-one of the six kinds, and it is refused for its place. The plans that are not real, such
-as templates, are named by folder in [`repositories.json`](../repositories.json).
+one of the six kinds, and it is refused for its place. A template ends in `.ttl.template`,
+and is read as no plan of this repository. Other plans that are not real, such as the cases
+of the rules, are named by folder in [`repositories.json`](../repositories.json).
