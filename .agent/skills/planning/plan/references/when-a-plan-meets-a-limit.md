@@ -11,7 +11,7 @@ Plans fit their limits because they hold the right work, and more is finished th
 
 ## Before You Start
 
-- **Has the command named a number of plans, or an appetite that is passed, under "To review"?** Passing it is allowed, and needs nobody's yes. [Look at the whole](#a-number-of-plans-is-passed) before more work starts. Only the owner raises an appetite. What this page says of a limit is about size and the ten minutes.
+- **Has the command named a number of plans under "To review"?** Passing it is allowed, and needs nobody's yes. [Look at the whole, and go on](#a-number-of-plans-is-passed). What this page says of a limit is about size, the ten minutes and the appetite.
 - **Is anybody being harmed now?** End that first, as [the skill says](../SKILL-CANONICAL.md#before-you-start).
 - **Do you run this plan?** If not, tell its Coordinator which limit was met, and leave it.
 - **In a plan over its limit, no further job starts** until step 1 is written down and your draft fits, or the owner has the question. Never start a job to make it stay. What has started goes on.

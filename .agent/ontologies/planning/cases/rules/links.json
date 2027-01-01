@@ -62,7 +62,7 @@
             "all plans"
           ],
           "says": {
-            "all plans": "The repository `another` has 0 visions, and a repository has exactly one, in `planning-vision.ttl`. The file goes in the folder of plans, and is made from the template `.agent/skills/planning/plan/assets/minuteabouts/plans/planning-vision.ttl.template`. It stands only once the human engineer has agreed to it, so ask them for it first."
+            "all plans": "The repository `another` has 0 visions, and a repository has exactly one, in `planning-vision.ttl` or, where it is a page, `planning-vision.md`. The file goes in the folder of plans, and is made from the template `.agent/skills/planning/plan/assets/minuteabouts/plans/planning-vision.ttl.template`. It stands only once the human engineer has agreed to it, so ask them for it first."
           },
           "changes": [
             {

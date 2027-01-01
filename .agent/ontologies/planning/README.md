@@ -3,13 +3,15 @@
 ## Writing a plan
 
 **First, look for a vision.** Every plan leads up to the vision of its repository, so as long as there is no
-`.agent/plans/tiers/planning-vision.ttl` in it, the check refuses the repository, and no other plan in it passes.
-So where there is none, first ask the owner for a vision: it stands only once they have agreed to it. Every
-other plan waits for it. A repair goes by [the page on upkeep](../../skills/planning/plan/references/upkeep.md).
+`planning-vision.ttl` or `planning-vision.md` in its `.agent/plans/tiers/`, the check refuses the repository, and no other plan in it passes.
+So where there is none, first ask the owner for a vision: it stands only once they have agreed to it. Work that cannot
+wait for that goes in [an older node](../../skills/planning/plan/references/older-plans.md), which does not make the
+check pass.
 
 You need nothing else on this page to write a plan. A plan is one file, and a program checks it.
-The file is Turtle, and its name ends in `.ttl`. A plan in Markdown is refused, as `plan-not-turtle`. The templates below are
-Turtle too: the plans of one small made-up project, one of each level, and every rule passes them. Comments in them say
+The file is Turtle, whose name ends in `.ttl`, or it is a Markdown page, whose name ends in `.md`. The same rules hold for
+both. A plan stands in one form: a page and a Turtle file with the same `id`, both there together, are refused as
+`duplicate-id`. The templates below are Turtle: the plans of one small made-up project, one of each level, and every rule passes them. Comments in them say
 what each thing that a plan holds is for.
 
 1. **Choose the level, and copy its template** into the folder of that level, under a file name of your own that ends in
@@ -28,7 +30,7 @@ what each thing that a plan holds is for.
    forty new ones. Give each thing one, the same wherever it is named. Each plan names the one above it by its id.
 3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the version. Do this after each change.
    It also writes, for a job card, whose id is its version, the address of the card. Take every other id
-   from `--ids`.
+   from `--ids`. In a page, write `id: new` for each new id, and the stamp puts one there.
 4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
    prints which work is ready.
 
@@ -54,7 +56,7 @@ program holds them to. To change anything here, follow
 | `planning.ttl`       | The terms, in OWL: classes, properties, listed values and sizes                                     |
 | `borrowed-terms.ttl` | Every term of another vocabulary that a query or a shape may name, with its reason                  |
 | `states-meant.ttl`   | The states that a shape, an answer or a relation means by name, and why                             |
-| `context.jsonld`     | The short word for each term, which the messages and the pages of the cases use                     |
+| `context.jsonld`     | The word that an author types for each term                                                         |
 | `shapes/`            | The rules that are shapes, in SHACL, a file for each level, and what is said of each                |
 | `queries/rules/`     | The rules that are queries, in SPARQL, a file for each rule                                         |
 | `queries/relations/` | The relations that are derived before the rules run, a `CONSTRUCT` for each                         |
@@ -79,18 +81,11 @@ in the file of another family is refused by name.
 **A rule refuses, or it asks for a review.** Its severity says which, in its query and in what is said of it: `sh:Violation` is an
 error, and `sh:Warning` is printed under "To review" and changes no exit code. The nine rules of `caps` that hold a count
 of plans against a number of our own ask: a passed number is a reason to look at the plans as a whole, and stops nothing.
-Every other rule refuses, `cap-appetite`, `appetite-raised`, `cap-yielded`, `yielded-with-a-place-free`, `new-work-while-yielded`
-and `over-size` among them.
+`cap-appetite`, `appetite-raised`, `cap-yielded`, `yielded-with-a-place-free`, `new-work-while-yielded` and `over-size`
+refuse.
 
-**One folder of old plans is passed over,** in every repository: the Markdown in `records/non-compliant-plans/`. No list can name another.
-A plan in Turtle there is read, and refused for its place. One that `main` has as Turtle and that went there is not let off.
-The templates and the plans of the cases are no plans of a repository, and are known by their endings, `.ttl.template` and
-`.md.case`. The command passes over both, so each has a check of its own: that of the templates, `validate-planning-reference`,
-holds them to every rule as the plans of one project. A plan ends in `.ttl`, and a page in Markdown in `.md`, so neither is read as one. In the folder of plans a file with any other ending
-is refused, so a plan cannot be hidden there by its name. A case names a page without `.case`.
-
-**A plan that is a Markdown page is refused,** wherever it lies, by the one error `plan-not-turtle`, before any rule is run. The
-cases are still pages, and the rules are told the path of a case's page with the ending `.ttl`.
+The templates are no plans of a repository, and are known by their ending, `.ttl.template`, so the command passes over them.
+They have a check of their own: `validate-planning-reference` holds them to every rule as the plans of one project.
 
 The families of the rules that are queries:
 
@@ -134,7 +129,7 @@ No initiative, strategic plan or delivery plan ends in the change that brings it
 
 ## A plan whose work is paused
 
-`plan:hasPause` says of a strategic plan or a delivery plan that its work is paused,
+`plan:hasPause`, which an author types as `paused`, says of a strategic plan or a delivery plan that its work is paused,
 with `plan:pausedOn`, the day from which it is paused, and the `plan:path` of the record that paused it. It is no state,
 and lets nothing off: no rule on states and no limit reads it, and the plan counts by its `plan:state` as before. An agreement
 does not cover it. It is taken out when the work goes on, and when the plan ends.
@@ -173,8 +168,8 @@ adds one decides. A line that is not for every class that has the property names
 rule for one property that stays: change its line.
 
 Three things are no matter of one property and one moment, and have a rule of their own. `accepted-stays` holds a plan, in
-the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to new work, in
-whatever state it is, stopped too, and not to upkeep. Work that the main branch has as new work does not become upkeep by another `plan:workKind`.
+the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to work that is
+called the answer to an advisory, a bug fix or maintenance, and that the main branch has as work which needs it, also before it starts.
 `started-left-main` keeps the plan itself.
 
 ## The goals above the plans
@@ -216,10 +211,10 @@ the statements of what was accepted are the same there, each with its place and 
 Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:textMark`. It is worked out from what is
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
 comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
-which is of all but its `plan:state`, `plan:answersRequest` and `plan:hasPause`. The mark of a delivery plan carries a `plan:outlineMark` too, which no rule reads.
+which is of all but the `state`, the `requests` and the `paused`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
 `--stamp` writes both.
 
-A term is in a mark by its two names: the short word that `context.jsonld` has for it, and its own name, which is what follows the
+A term is in a mark by its two names: the word that an author types for it, and its own name, which is what follows the
 last `#` or `/` of its address. The rest of the address is not. So the ontology can move to another address, whole or in part, and every agreement stands. **A
 renamed term, a renamed heading, or a word that is given to another term ends every agreement to a plan that has it,**
 but for the state, the requests, the pause, the version and the agreement itself, which it does not cover. The human engineer is
@@ -294,38 +289,24 @@ starts at the name of the repository. What is wrong with a path is said by
 the program, as a `plan:PlaceFault`, and refused by the one rule `path-form`, so no shape has a pattern for a path. A rule
 that looks for the place passes over a path that is wrong, so that a person is told the cause alone.
 
-## A plan names only plans that are in the folder of plans
-
-`plan-not-in-folder` refuses a field of any plan, also of one that has ended, that leads to a plan which is not in the
-folder of plans of a repository that is read. It looks at each `plan:path`, `plan:runs`, `plan:script` and `plan:writes`, at each link to a
-plan or to a criterion, and at the addresses in a wait that an entry tells, and its message says the field and where it leads.
-
-- **By a path,** a plan is known to lie elsewhere where the place holds a plan that was not read, in whichever folder and of whichever
-  repository whose files are looked in, which the program says as `plan:holdsPlanNotRead`; where the path leads into a folder of
-  `.agent/plans/` that is not the folder of plans; or where it leads to a plan that was read from another place. So a file that is gone is
-  refused too, and so is a page in such a folder that is no plan. A file at the top of `.agent/plans/`, such as its README, is let pass.
-- **By an id,** a link to a plan that was not read is refused before the rules run, as `links-nowhere`. This rule refuses a
-  link to a plan that was read from elsewhere, and an id in `plan:firstThing` or `plan:thenThing` that nothing has.
-
-`plan:readsPlansIn` says which folders of plans were read, in the form of a `plan:placeKey`. What the rule does not see is
-a plan that is only spoken of in the words of an entry, or in a command.
-
 ## Who gains, when, and what they can then do
 
-A plan of any of the six levels says why, who, when, impact and value. So does the first vision of a new repository. Why and impact stand in the entries of
-`plan:why` and `plan:impact`. Each who is a `plan:Gain`, which the plan has by `plan:hasGain`, today and in `plan:onMain`.
-A gain has its `plan:who`, `plan:when` and `plan:value`, and one of `plan:happened` and `plan:notYet`.
+A plan of any of the six levels says why, who, when, impact and value in the text of its page, and in no field. So does the first vision of a new repository. `plan:why` and `plan:impact`
+are the texts under `## Why` and `## Impact`. Under `## Who gains` the program reads each entry as a `plan:Gain`, which the plan
+has by `plan:hasGain`, today and in `plan:onMain`. A gain has its `plan:who`, `plan:when` and `plan:value`, and one of `plan:happened` and `plan:notYet`.
 
 A part that is missing is left out of the gain, and one that stands twice is given twice, so that a shape can say which. A text that shows its reader nothing,
-such as `&nbsp;` or a picture alone, is given empty, as that of a section is.
+such as `&nbsp;` or a picture alone, is given empty, as that of a section is. Each line
+that belongs to no entry is a `plan:gainNotRead` of the plan, and `plan-gain-not-read` refuses and quotes it: prose, a list of another form, a block of code, or a part out of
+its order. The address of a gain that is read from a page ends in its place there, so a message that says `gain/2` speaks of the second entry.
 
-Each gain has an address of
+A plan in Turtle may hold its gains as data, in place of the text of `plan:whoGains`. The plan has each by `plan:hasGain`. Each is a `plan:Gain` with an address of
 its own, which it keeps in the graph, today and in `plan:onMain`, and a `plan:place` from 1, which orders them and is not passed on. Its texts may stand in entries, by `plan:entryOf` the gain.
-The program refuses a file
-that also has a text of `plan:whoGains`, a gain that no plan has or that two have, places in no one order, and a text that holds layout, such as a line break.
+The program makes the entries of the page from them, one line for each text, so the rules and the marks are the same for both forms. It refuses a file
+that has both forms, a gain that no plan has or that two have, places in no one order, and a text that would be read as something else on a page, such as one with a line break.
 
-Each level asks for its why, for its impact, and for a gain, of every plan, in whatever state, and also where the main branch has it without them.
-`section-who-gains` of each level counts the gains, so a plan with none is told once what one holds. A repair is held by its level as any other plan is.
+Each level asks for its why, for its impact, and for an entry under `Who gains`, of every plan, in whatever state, and also where the main branch has it without them.
+`section-who-gains` of each level counts the entries, so a page with no such heading, with nothing under it, or with a text of another form there is told once what an entry looks like. `plan-gain-not-read` quotes the lines beside an entry that is read. A repair is held by its level as any other plan is.
 
 Why is asked in the words of the level. `plan-why` asks it of a delivery plan, a work plan and a job card. An initiative and a strategic plan last longer, so theirs ask what goes on for as long as nothing changes. That of a vision asks what people would have to live with, or go without, if nobody worked on the repository, since a vision may take up a chance and mend no fault. Its answer also stays true once much is done.
 
@@ -338,7 +319,7 @@ Its list of words and phrases is matched over the whole text: `TBD, TODO`, `Not 
 ## The entries of a plan's prose
 
 `planning.ttl` declares how the prose of a plan is held as data, one statement at a time. `context.jsonld` has no word
-for these terms.
+for these terms, so they are for Turtle alone.
 
 | Class             | What it holds                                                                               |
 | ----------------- | ------------------------------------------------------------------------------------------- |
@@ -425,8 +406,8 @@ what stands between backticks holds a space, it is read as a command, and a word
 `path-not-named` asks about those alone. The rules that look for a file in a command, `command-runs-script` and `proofs-cover-writes`,
 take every word.
 
-An empty list gives no statement, so one could not be told from a field left out. For the field that may be empty the plan says
-`plan:leftEmpty "writes"`.
+An empty list gives no statement, so `writes: []` could not be told from a field left out. For the field that may be empty the
+program says `plan:leftEmpty` of a page. A plan in Turtle says it itself, as `plan:leftEmpty "writes"`.
 
 A fact of the program for which `planning.ttl` has no term stops the run, since no rule could ask for it.
 
@@ -491,7 +472,7 @@ and `plan:leftOutWord` gives the word of a field that has no property today.
 
 So a rule on something that was taken out asks three things of main: that it had it, that `plan:leftOut` names its
 property, and that there is any `plan:leftOutWord`. The word cannot be told to be another thing's: a field that was
-renamed since gives only its old word. This finds each plan
+renamed since gives only its old word, and a second front matter only "something under no field". This finds each plan
 that had an agreement on main, or may have had one, and has none today:
 
 ```sparql

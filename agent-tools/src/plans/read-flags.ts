@@ -45,7 +45,7 @@ that only a plan has, and with no type that is known, is refused. So is a front 
 before it, outside a code fence, that gives a level of plan, and a symbolic link that could lead to a
 plan.
 Each repository says in .agent/plans/repositories.json which repositories its plans are read with,
-which folders are left to another check, and which hold plans that are not real, such as templates.
+which folders are left to another check, and which hold plans that are not real, such as examples.
 The print names each of those folders, with how many plans it holds. It may also name the register
 of the requests that plans answer. The print then says how many of the open ones no plan that was
 read names, or only plans that were stopped or retired, and --requests prints them all.

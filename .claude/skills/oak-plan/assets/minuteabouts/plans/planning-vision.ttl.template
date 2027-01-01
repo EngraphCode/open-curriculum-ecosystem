@@ -6,7 +6,7 @@
 # Prose stands in entries, one for each sentence or item. Each names what holds it and the field that it is in, and has its place there. Where a list has several parts, each part has its place too.
 # The first comment on a term says what it is. The next is what the check answers where it is missing or wrong, and the check may call the term by the word in brackets. Where only some values are allowed, a line for each says what it means. What this example does not use stands at the end.
 # The check counts the prose, which has at most 30 lines and 2,000 characters, and apart from it all else, which has at most 1,000 characters.
-# The file lies at `planning-vision.md` in the folder of its repository's plans. To check it, run `pnpm agent-tools:plans` with `--root <repository>=<that folder>` for its repository, and for each that its plans are read with.
+# The file lies at `planning-vision.ttl` in the folder of its repository's plans. To check it, run `pnpm agent-tools:plans` with `--root <repository>=<that folder>` for its repository, and for each that its plans are read with.
 # The limit of 2,000 characters holds until plans become data, unless the human engineer's review of the limits changes it first.
 
 @prefix v: <https://example.org/oce/planning/version/> .

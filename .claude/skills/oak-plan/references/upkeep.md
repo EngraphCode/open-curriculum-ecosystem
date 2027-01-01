@@ -22,7 +22,7 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 
 - **`p:restores` leads to one thing, by its id:** by `p:toCriterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or by `p:toThing`, a thing in use. A thing in use is no plan. It has a page of its own in Markdown, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`. In this repository CI gives the command no such folder, and so refuses each plan that restores a thing in use, with `links-nowhere`. As long as that is so, the plan for upkeep of a thing is an older node too, small or large, [but for one exception](#with-no-plan-file).
 - **A job card** for a step of a work plan that `p:restores` serves that work plan. A card that is upkeep by itself can hold no `p:hasAgreement`. For a thing in use it needs none, and for a criterion it needs that of the strategic plan which holds it. The reviewer looks whether it hides new work, or is one job cut into several.
-- **A batch of maintenance** counts against the appetite of the strategic plan that it serves. It names in `p:advances` the criterion that it keeps.
+- **A batch of maintenance** counts against the appetite of the strategic plan that it serves, with no recorded advance. It need not name a criterion in `p:advances`.
 - **Upkeep bigger than one delivery plan** goes to the owner. Under `tiers/` there is no standing initiative or plan for upkeep. This repository has one among its older nodes, `.agent/plans/strategic/maintenance.plan.md`, and it holds: to fix what a code analyser finds serves it.
 
 ## What is upkeep, and what is new work

@@ -122,8 +122,8 @@ give `--root <repository>=<whole path>`, with the folder that holds them.
 the plans with those of `origin/main` where the branch left it, and prints that commit. A plan there in an older
 form is read as far as it goes, and the print names what could not be compared. One that cannot be read is
 refused: `--against` gives an earlier commit, to run the change that mends it. `--stamp` writes into
-each plan a new version where its text has
-changed, and `--ids` prints new ids. The Coordinator who runs a delivery plan, or a repair that is in none,
+each plan an id for each `id: new`, and a new `version` where its text has
+changed. The Coordinator who runs a delivery plan, or a repair that is in none,
 gives its work out, and who has taken it stands in no plan. It is a
 command of its own, and no topic of the unified entrypoint, which would
 otherwise load the graph engines for every topic. It reads the rules from

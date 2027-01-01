@@ -254,7 +254,7 @@ describe('the entries of a template', () => {
           type: 'GardenPlan',
           name: 'garden-plan',
           note: 'Keep it to one garden.',
-          file: 'garden-plans/<name>.md',
+          file: 'garden-plans/<name>.ttl',
           answers: 'What this garden adds.',
           limits: { lines: 20, characters: 1200, frontMatter: 900 },
           fields: [
