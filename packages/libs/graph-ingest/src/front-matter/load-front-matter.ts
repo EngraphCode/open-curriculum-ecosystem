@@ -10,7 +10,7 @@ import type { PlanContext } from './expand.js';
 import { fitPlan } from './fit-plan.js';
 import { addressOfField } from './groups.js';
 import { loadPlan, type LoadedPlan, type ReadPlan } from './load-plan.js';
-import { idsOf, readPlanIds, withoutNamelessParts } from './plan-ids.js';
+import { idsOf, idsStandingIn, readPlanIds, withoutNamelessParts } from './plan-ids.js';
 import { readContext } from './read-context.js';
 import { readAsFarAsItGoes, readFrontMatter, type PlanFileParts } from './read-front-matter.js';
 import { badRepositories } from './repositories.js';
@@ -29,9 +29,8 @@ import type {
 /**
  * Turn the text of plan files into one graph.
  *
- * On any fault it returns the faults of every file, and no graph. A link is
- * looked up only when the ids of every file could be read, since a link to a
- * file that could not be read is not known to be broken. Nor is it looked up
+ * On any fault it returns the faults of every file, and no graph. A link to an id that stands anywhere
+ * in a file that could not be read is no fault, since it is not known to be broken. No link is looked up
  * where the files are read as far as they go, or are only a part of the set, and nor is one in a
  * field that `mayLeadOutside` names.
  *
@@ -52,9 +51,8 @@ export async function loadFrontMatter(
   }
   const read = await readPlans(files, options, context.value);
   const plans = valuesOf(read);
-  const addresses = plans.flatMap(({ ids }) => idsOf(ids).map((id) => `${options.base}${id}`));
-  const isWhole = plans.length === files.length && looksUpLinks(options);
-  const known = isWhole ? new Set([...addresses, ...addressesOutside(plans, options)]) : undefined;
+  const unread = files.filter((_, index) => read[index]?.ok === false);
+  const known = looksUpLinks(options) ? addressesKnown(plans, unread, options) : undefined;
   const loaded: Result<LoadedPlan, readonly FrontMatterError[]>[] = [];
   for (const plan of read) {
     loaded.push(
@@ -65,6 +63,20 @@ export async function loadFrontMatter(
   }
   const faults = loaded.flatMap((plan) => (plan.ok ? [] : plan.error));
   return faults.length > 0 ? err(faults) : ok(joinPlans(valuesOf(loaded), context.value));
+}
+
+/** Every address that a link may lead to: what the files give, and what is not known to be given by none. */
+function addressesKnown(
+  plans: readonly ReadPlan[],
+  unread: readonly PlanText[],
+  options: FrontMatterOptions,
+): ReadonlySet<string> {
+  const ids = [
+    ...plans.flatMap((plan) => idsOf(plan.ids)),
+    ...unread.flatMap(({ text }) => idsStandingIn(text)),
+    ...(options.idsElsewhere ?? []),
+  ];
+  return new Set([...ids.map((id) => `${options.base}${id}`), ...addressesOutside(plans, options)]);
 }
 
 /** Every address that is typed in a field whose link may lead to something that no file gives. */

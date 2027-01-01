@@ -29,6 +29,17 @@ interface CheckedSet extends PlanCheck {
   readonly laid: readonly PlanText[];
 }
 
+/**
+ * A set in which something could not be read is held to that alone, and not to what the rules find in the
+ * rest of it, which follows from that.
+ */
+const heldToReading = (checked: PlanCheck): PlanCheck => {
+  const { ofReading = [] } = checked;
+  return ofReading.length === 0
+    ? checked
+    : { rulesRan: checked.rulesRan, faults: ofReading, ofReading, toReview: [] };
+};
+
 /** Lay a set and check it, or say why it cannot be. */
 async function checkSet(
   ground: Ground,
@@ -55,7 +66,7 @@ async function checkSet(
     ground.facts.now,
   );
   return checked.ok
-    ? ok({ ...checked.value, laid: [...plans, ...laid.value.main] })
+    ? ok({ ...heldToReading(checked.value), laid: [...plans, ...laid.value.main] })
     : err(checked.error.message);
 }
 

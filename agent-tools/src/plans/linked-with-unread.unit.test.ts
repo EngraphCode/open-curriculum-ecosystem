@@ -1,0 +1,109 @@
+/** Proves which files are named as linked with one that is left out, at any depth below it, and which are not. */
+
+import { namedNode, quad } from '@oaknational/graph-core/data-factory';
+import { describe, expect, it } from 'vitest';
+
+import type { PlanningGraph, RunSet } from './build-graph.js';
+import { linkedWithLeftOut } from './linked-with-unread.js';
+import { NO_LISTS } from './list-facts.js';
+import { PLAN, PLAN_BASE } from './vocabulary.js';
+
+const idOf = (digit: number): string => `01900000-0000-7000-8000-00000000000${String(digit)}`;
+const [VISION, INITIATIVE, STRATEGIC, DELIVERY, CRITERION, REPAIR, BESIDE] = [
+  idOf(1),
+  idOf(2),
+  idOf(3),
+  idOf(4),
+  idOf(5),
+  idOf(6),
+  idOf(7),
+];
+
+const says = (subject: string, property: string, object: string) =>
+  quad(
+    namedNode(`${PLAN_BASE}${subject}`),
+    namedNode(`${PLAN}${property}`),
+    namedNode(`${PLAN_BASE}${object}`),
+  );
+
+/** A link of a plan to another, or to a criterion of one, by a part of the plan that has an id too. */
+const link = (from: string, [by, to]: readonly [string, string], target: string) => [
+  says(from, by, `${from}-link`),
+  says(`${from}-link`, to, target),
+];
+const SERVES = ['serves', 'toPlan'] as const;
+const RESTORES = ['restores', 'toCriterion'] as const;
+
+const FILES: readonly (readonly [string, readonly string[]])[] = [
+  ['vision.ttl', [VISION]],
+  ['strategic.ttl', [STRATEGIC, `${STRATEGIC}-link`]],
+  ['delivery.ttl', [DELIVERY, `${DELIVERY}-link`, CRITERION]],
+  ['repair.ttl', [REPAIR, `${REPAIR}-link`]],
+  ['beside.ttl', [BESIDE, `${BESIDE}-link`]],
+];
+
+/** The files that are named, where the initiative is left out and the other plans have these links. */
+function namedWith(stated: PlanningGraph['stated']): readonly string[] {
+  const run: RunSet = {
+    repositories: ['alpha'],
+    plans: [],
+    records: [],
+    main: [],
+    lists: NO_LISTS,
+    unread: [
+      {
+        repository: 'alpha',
+        path: 'initiative.ttl',
+        error: { name: 'bad-turtle', message: 'It is not Turtle.' },
+        text: `:${INITIATIVE} a p:Initiative ; p:serves :${VISION} . a b`,
+      },
+    ],
+  };
+  const graph: PlanningGraph = {
+    stated,
+    quads: stated,
+    derived: [],
+    onMain: [],
+    origins: new Map(
+      FILES.flatMap(([path, ids]) =>
+        ids.map((id) => [`${PLAN_BASE}${id}`, { repository: 'alpha', path }] as const),
+      ),
+    ),
+    wholes: new Set(),
+    words: new Map(),
+  };
+  return linkedWithLeftOut(run, run, graph).map(({ place }) => place);
+}
+
+describe('the files that are linked with one that is left out', () => {
+  it('are those below it at any depth, by what they serve and by what they restore', () => {
+    expect(
+      namedWith([
+        ...link(REPAIR, RESTORES, CRITERION),
+        ...link(DELIVERY, SERVES, STRATEGIC),
+        ...link(STRATEGIC, SERVES, INITIATIVE),
+      ]),
+    ).toStrictEqual([
+      'alpha/delivery.ttl',
+      'alpha/repair.ttl',
+      'alpha/strategic.ttl',
+      'alpha/vision.ttl',
+    ]);
+  });
+
+  it('are not those that stand beside it, under the plan that it serves', () => {
+    expect(
+      namedWith([...link(STRATEGIC, SERVES, INITIATIVE), ...link(BESIDE, SERVES, VISION)]),
+    ).toStrictEqual(['alpha/strategic.ttl', 'alpha/vision.ttl']);
+  });
+
+  it('are each named once where plans serve each other in a ring', () => {
+    expect(
+      namedWith([
+        ...link(STRATEGIC, SERVES, INITIATIVE),
+        ...link(DELIVERY, SERVES, STRATEGIC),
+        says(STRATEGIC, 'serves', DELIVERY),
+      ]),
+    ).toStrictEqual(['alpha/delivery.ttl', 'alpha/strategic.ttl', 'alpha/vision.ttl']);
+  });
+});

@@ -186,15 +186,45 @@ SELECT ?plan ?title ?reason ?other ?otherTitle WHERE {
     );
   });
 
-  it('says that no rule was run when two files hold one plan', async () => {
-    const files = { ...ontologyTree, ...plans, '/plans/work-plan.ttl': deliveryPlanTurtle };
+  it('names both files that hold one plan, and runs the rules over the others', async () => {
+    const files = {
+      ...ontologyTree,
+      '/plans/delivery-plan.ttl': deliveryPlanTurtle,
+      '/plans/its-copy.ttl': deliveryPlanTurtle,
+      '/plans/work-plan.ttl': workPlanTurtle({ agreedAt: '2026-01-03T09:00:00Z' }),
+    };
 
     const { exitCode, output } = await runPlans(files, '--root', 'alpha=/plans');
 
     expect(exitCode).toBe(1);
+    expect(output).toContain('Errors (3)');
     expect(output.join('\n')).toMatch(
-      /- alpha\/plans\/work-plan\.ttl: duplicate-id: .*\n\nNo rule was run, and what waits for what is not known\.$/u,
+      /- alpha\/plans\/delivery-plan\.ttl: duplicate-id: .*\n- alpha\/plans\/its-copy\.ttl: duplicate-id: .*\n- .*work-plan\.ttl\): agreed-later: /u,
     );
+  });
+
+  it('names a record once that is no UTF-8, and runs the rules over the plans', async () => {
+    const files = {
+      ...ontologyTree,
+      ...lists,
+      '/plans/work-plan.ttl': workPlanTurtle({ proofKind: 'reading' }),
+      '/plans/delivery-plan.ttl': deliveryPlanTurtle,
+      '/records/a.md': '',
+    };
+    const tree = treeOf(files);
+    const readFile: PlanFileSystem['readFile'] = async (file) =>
+      withSlashes(file) === '/records/a.md' ? Uint8Array.from([0xff]) : tree.readFile(file);
+
+    const { exitCode, output } = await runWith({ ...tree, readFile }, noPlansBefore(files), [
+      '--root',
+      'alpha=/plans',
+      '--records',
+      'alpha=/records',
+    ]);
+
+    expect(exitCode).toBe(1);
+    expect(output).toContain('Errors (2)');
+    expect(output.join('\n')).toMatch(/^- alpha\/records\/a\.md: not-utf-8: /mu);
   });
 
   it('names all plans, or a value that no plan holds, where a finding is in no file', async () => {
@@ -416,12 +446,6 @@ describe('a check that cannot be made', () => {
   it.each<[string, Tree, readonly string[], string]>([
     ['no rule', { ...withNoRule, ...plans }, ROOT, 'no-rule: '],
     ['a root that is not there', ontologyTree, ['--root', 'alpha=/gone'], 'missing-root: '],
-    [
-      'a root that holds a file with another ending',
-      { ...all, '/plans/late.txt': deliveryPlanTurtle },
-      ROOT,
-      'stray-file: /plans/late.txt ',
-    ],
     [
       'two roots with one name',
       ontologyTree,

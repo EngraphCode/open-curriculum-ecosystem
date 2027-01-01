@@ -364,13 +364,22 @@ describe('a plan on main', () => {
     ],
     ['has the id of another', { [outside]: workPlanTurtle() }, /is taken by/u],
   ])('is refused where it %s, also when today it is mended', async (_, more, said) => {
-    const { exitCode, errors } = await run({ onMain: { ...asOnMain, ...more } });
+    const { exitCode, output } = await run({ onMain: { ...asOnMain, ...more } });
 
-    expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(
-      /^unreadable-on-main: alpha: main at base .*To run the change that mends it, .*--against/u,
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toMatch(
+      /^- alpha\/\S+: unreadable-on-main: Main at base .*To run the change that mends it, .*--against/mu,
     );
-    expect(errors.join('\n')).toMatch(said);
+    expect(output.join('\n')).toMatch(said);
+  });
+
+  it('hides nothing of the others where it cannot be read', async () => {
+    const onMain = { ...asOnMain, 'docs/a.md': '---\ntype: WorkPlan\n' };
+    const { output } = await run({ onMain });
+
+    expect(output).toContain('Errors (2)');
+    expect(output.join('\n')).toContain(': unreadable-on-main: ');
+    expect(output.join('\n')).toContain(hadId(work));
   });
 
   const old = workPlanText()
@@ -422,7 +431,7 @@ describe('a plan on main', () => {
     const { exitCode, output } = await run({ today: both, onMain: both });
 
     expect(exitCode).toBe(1);
-    expect(output.join('\n')).toContain('No rule was run');
+    expect(output.join('\n')).toContain(`- alpha/${work}: unknown-key: `);
   });
 
   it.each<[string, Result<string, Error>]>([
@@ -458,11 +467,11 @@ describe('a plan on main', () => {
       left_to_another_check: [],
       not_real: [{ folder: 'docs/drawn/', reason: 'invented for a guide' }],
     });
-    const { errors } = await run({
+    const { output } = await run({
       onMain: { ...asOnMain, 'docs/drawn/a.md': '---\ntype: WorkPlan\n', [LISTS]: then },
     });
 
-    expect(errors.join('\n')).toMatch(/^unreadable-on-main: .*docs\/drawn\/a\.md/u);
+    expect(output.join('\n')).toMatch(/^- alpha\/docs\/drawn\/a\.md: unreadable-on-main: /mu);
   });
 
   it('is still read where it now lies in the folder of old pages, since only a page is passed over', async () => {

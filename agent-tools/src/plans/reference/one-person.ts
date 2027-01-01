@@ -15,12 +15,12 @@ import { couldNotRun, type CommandInput, type CommandResult } from '../command-r
 import {
   readFolder,
   readOne,
-  readTree,
   type FolderEntry,
   type PlanFileSystem,
   type ReadError,
   type TextFile,
 } from '../file-system.js';
+import { readTree } from '../read-tree.js';
 import { ONTOLOGY_FOLDER } from '../read-ontology.js';
 
 /** Each folder that is read, and what in it is not. */

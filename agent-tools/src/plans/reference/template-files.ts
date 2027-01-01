@@ -13,13 +13,8 @@ import path from 'node:path';
 import { ok, type Result } from '@oaknational/result';
 
 import { toLfText } from '../../core/lf-text.js';
-import {
-  LEFT_BY_MACOS,
-  readFolder,
-  readTree,
-  type PlanFileSystem,
-  type ReadError,
-} from '../file-system.js';
+import { LEFT_BY_MACOS, readFolder, type PlanFileSystem, type ReadError } from '../file-system.js';
+import { readTree } from '../read-tree.js';
 
 /** The name of the made-up project, as its plans write it before a path. */
 export const PROJECT = 'minuteabouts';

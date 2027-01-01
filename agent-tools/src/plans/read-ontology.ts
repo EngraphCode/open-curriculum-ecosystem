@@ -12,11 +12,11 @@ import {
   LEFT_BY_MACOS,
   readFolder,
   readOne,
-  readTree,
   type PlanFileSystem,
   type ReadError,
   type TextFile,
 } from './file-system.js';
+import { readTree } from './read-tree.js';
 
 /** Where the ontology and its rules are, from the repository's root. */
 export const ONTOLOGY_FOLDER = '.agent/ontologies/planning';

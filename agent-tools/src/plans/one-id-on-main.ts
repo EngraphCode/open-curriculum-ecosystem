@@ -5,7 +5,6 @@
  * @packageDocumentation
  */
 
-import type { Quad } from '@oaknational/graph-core/term';
 import {
   loadFrontMatter,
   type FrontMatterGraph,
@@ -19,12 +18,16 @@ import { ANOTHER_COMMIT } from './main-commit.js';
 import type { OnMain } from './on-main.js';
 import { fileOf } from './places.js';
 import { onOneLine } from './print.js';
+import type { UnreadIn } from './unread.js';
 import { PLAN_BASE } from './vocabulary.js';
+import { addressesOf, withoutIds } from './without-files.js';
 
 /** What main held of a repository, and the plans that its checkout holds now. */
 interface Held {
   readonly main: Pick<OnMain, 'graph' | 'isMainItself'>;
   readonly plans: readonly PlanText[];
+  /** Its files that are there and cannot be read as a plan. */
+  readonly unread: readonly Pick<UnreadIn, 'idBefore'>[];
 }
 
 /** The repositories whose main has an id, by the id's address, for each that more than one of them has. */
@@ -43,10 +46,11 @@ function heldTwice(all: readonly Held[]): ReadonlyMap<string, readonly Held[]> {
 /**
  * The ids that main itself, where it is checked out, no longer has. What it held is read one commit
  * before, so a plan that its last merge took out still stands there. Where today's plans cannot be read
- * it is not known what went, and nothing is said to have gone.
+ * it is not known what went, and nothing is said to have gone. Nor is a plan whose file is there and
+ * cannot be read.
  */
 async function goneFrom(
-  { main, plans }: Held,
+  { main, plans, unread }: Held,
   asked: Iterable<string>,
   forms: FrontMatterOptions,
 ): Promise<ReadonlySet<string>> {
@@ -54,27 +58,13 @@ async function goneFrom(
     return new Set();
   }
   const today = await loadFrontMatter(plans, { ...forms, asFarAsItGoes: true });
-  return new Set(today.ok ? [...asked].filter((id) => !today.value.origins.has(id)) : []);
-}
-
-/** What main held without these ids, and without the nameless parts that only they have. A link to one of them stays. */
-function withoutIds(graph: FrontMatterGraph, ids: ReadonlySet<string>): FrontMatterGraph {
-  const out = new Set(ids);
-  const isOut = ({ subject }: Quad): boolean => out.has(subject.value);
-  // A set that grows while it is gone through gives what was added too, so a part of a part is found.
-  for (const address of out) {
-    graph.quads
-      .filter(({ subject, object }) => subject.value === address && object.termType === 'BlankNode')
-      .forEach(({ object }) => out.add(object.value));
-  }
-  const kept = <T>(entries: ReadonlyMap<string, T>): ReadonlyMap<string, T> =>
-    new Map([...entries].filter(([address]) => !out.has(address)));
-  return {
-    ...graph,
-    quads: graph.quads.filter((statement) => !isOut(statement)),
-    origins: kept(graph.origins),
-    pages: kept(graph.pages),
-  };
+  const unknown = addressesOf(
+    main.graph,
+    new Set(unread.flatMap(({ idBefore }) => idBefore ?? [])),
+  );
+  return new Set(
+    today.ok ? [...asked].filter((id) => !today.value.origins.has(id) && !unknown.has(id)) : [],
+  );
 }
 
 const refuse = (twice: ReadonlyMap<string, readonly Held[]>): Result<never, CouldNotRunError> => {

@@ -256,10 +256,10 @@ describe('a plan whose gains are data', () => {
   );
 
   it('is refused by its file where a gain could not be read as it is written', async () => {
-    const { exitCode, errors } = await answers(GAINS.replace('"Go on."', String.raw`"Go\non."`));
+    const { exitCode, output } = await answers(GAINS.replace('"Go on."', String.raw`"Go\non."`));
 
-    expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(/^bad-plan: .*work-plan\.ttl: .*on one line/u);
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toMatch(/^- alpha\/\S*work-plan\.ttl: bad-plan: .*on one line/mu);
   });
 
   it('is refused where another plan has one of its gains', async () => {

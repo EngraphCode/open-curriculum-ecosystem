@@ -304,6 +304,30 @@ describe('loadFrontMatter, on files with a fault', () => {
     });
   });
 
+  it('looks up a link also while another file cannot be read, and takes each id in that one for given', async () => {
+    const unreadable = { ...plan(TWO, 'state: live'), text: `id: ${TWO}\nparts: ${FIRST}\n` };
+    const faultsOf = async (link: string): Promise<readonly string[]> => {
+      const result = await loadFrontMatter([plan(ONE, `serves: ${link}`), unreadable], OPTIONS);
+      return result.ok ? [] : result.error.map(({ name }) => name);
+    };
+
+    expect(await faultsOf(NOBODY)).toStrictEqual(['links-nowhere', 'no-front-matter']);
+    expect(await faultsOf(TWO)).toStrictEqual(['no-front-matter']);
+    expect(await faultsOf(FIRST)).toStrictEqual(['no-front-matter']);
+  });
+
+  it('takes a link for good that leads to an id of a file which is left out', async () => {
+    const options = { ...OPTIONS, idsElsewhere: new Set([NOBODY]) };
+
+    expect(await loadFrontMatter([plan(ONE, `serves: ${NOBODY}`)], options)).toMatchObject({
+      ok: true,
+    });
+    expect(await loadFrontMatter([plan(ONE, `serves: ${TWO}`)], options)).toMatchObject({
+      ok: false,
+      error: [{ name: 'links-nowhere', key: 'serves' }],
+    });
+  });
+
   it('takes an empty list and says so where the field may be one, and in no other field', async () => {
     const options = { ...OPTIONS, mayBeEmpty: new Set(['advances']) };
     const read = (field: string): ReturnType<typeof loadFrontMatter> =>
@@ -498,7 +522,7 @@ describe('loadFrontMatter, on files with a fault', () => {
     });
   });
 
-  it('gives the faults of every file, and calls no link broken that it could not look up', async () => {
+  it('gives the faults of every file, with each link to an id that stands in none of them', async () => {
     const files = [
       plan(ONE, 'foo: 1', 'closed: []'),
       file('b.md', 'id: nonsense'),
@@ -510,6 +534,7 @@ describe('loadFrontMatter, on files with a fault', () => {
       'unknown-key',
       'bad-value',
       'bad-id',
+      'links-nowhere',
     ]);
   });
 });

@@ -15,9 +15,8 @@ import { hasLatePlan, isMarkdown, isMoreThanWords, tellPlan } from './find-plans
 import { isNotRead, listsOf } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import type { ReadLists } from './print-lists.js';
-import { onOneLine } from './print.js';
 import type { Checkout, Root } from './read-roots.js';
-import type { FolderRead, ReadFiles } from './unread.js';
+import type { FolderRead, ReadFiles, Unread } from './unread.js';
 
 /** What the files of a repository are read from, and the words that make a file a plan. */
 export interface Sources {
@@ -52,8 +51,8 @@ interface Survey {
   readonly elsewhere: readonly PlanFile[];
   /** How many plans lie in the folder that is passed over. */
   readonly passedOver: number;
-  /** The path of each page of Markdown that is taken for a plan, which only Turtle is. */
-  readonly pages: readonly string[];
+  /** Each page of Markdown that is taken for a plan, which only Turtle is. */
+  readonly pages: readonly PlanFile[];
 }
 
 /** The same, with every file that it was made from, and those that cannot be read. */
@@ -86,16 +85,19 @@ function survey({ inFolder, others }: Files, plansFolder: string, words: PlanWor
   return {
     passedOver: all.filter((file) => isNotRead(file.path) && isPlan(file)).length,
     elsewhere: read.filter((file) => !isMarkdown(file.path) && !isRead.has(file)),
-    pages: read.filter((file) => isMarkdown(file.path) && isPlanPage(file)).map(({ path }) => path),
+    pages: read.filter((file) => isMarkdown(file.path) && isPlanPage(file)),
   };
 }
 
-/** Say of pages that are taken for plans what to do with each. */
-const notTurtle = (repository: string, pages: readonly string[]): CouldNotRunError => ({
-  name: 'plan-not-turtle',
-  message: onOneLine(
-    `${repository}: a plan is Turtle, in a file whose name ends in .ttl, and these are Markdown: ${pages.join(', ')}. Write each plan as Turtle at the same path but for the ending, and take the Markdown file out. Move a page that is no plan out of the folder of plans. Elsewhere, take out of it the \`type\` or the field that only a plan has, or put an example in a code fence.`,
-  ),
+/** Say of a page that is taken for a plan what to do with it. */
+const notTurtle = ({ path, text }: PlanFile): Unread => ({
+  path,
+  text,
+  error: {
+    name: 'plan-not-turtle',
+    message:
+      'A plan is Turtle, in a file whose name ends in .ttl, and this one is Markdown. Write it as Turtle at the same path but for the ending, and take the Markdown file out. If it is no plan, move it out of the folder of plans. Elsewhere, take out of it the `type` or the field that only a plan has, or put an example in a code fence.',
+  },
 });
 
 /** What the checkout of a repository holds, and what of it cannot be read as a plan. Each path is from its top. */
@@ -103,13 +105,12 @@ export interface FromCheckout extends Pick<ReadFiles, 'unread'> {
   readonly lists: ReadLists;
   /** Every plan, those of the folder of plans first. */
   readonly plans: readonly PlanFile[];
-  /** Every Markdown file that is no plan, and the page of every plan. */
+  /** Every Markdown file, and the page of every plan in Turtle. */
   readonly texts: readonly PlanFile[];
 }
 
-/** Survey the files of a checkout, and refuse each plan that is a page of Markdown. */
+/** Survey the files of a checkout. Each plan that is a page of Markdown is among those that cannot be read. */
 async function surveyOf(
-  { repository }: Pick<ReadLists, 'repository'>,
   { top, plansFolder }: Checkout,
   inFolder: FolderRead,
   sources: Sources,
@@ -120,9 +121,13 @@ async function surveyOf(
   }
   const { unread, inFolder: own, others } = files.value;
   const found = survey({ inFolder: own, others }, plansFolder, sources.words);
-  return found.pages.length === 0
-    ? ok({ ...found, inFolder: own, texts: others, unread })
-    : err(notTurtle(repository, found.pages));
+  const pages = new Set(found.pages);
+  return ok({
+    ...found,
+    inFolder: own.filter((file) => !pages.has(file)),
+    texts: [...own, ...others],
+    unread: [...unread, ...found.pages.map(notTurtle)],
+  });
 }
 
 /**
@@ -141,16 +146,15 @@ export async function readCheckout(
   if (!lists.ok) {
     return lists;
   }
-  const read = { repository, lists: lists.value };
-  const found = await surveyOf(read, checkout, inFolder, sources);
+  const found = await surveyOf(checkout, inFolder, sources);
   if (!found.ok) {
     return found;
   }
   const { passedOver, elsewhere, inFolder: own, texts, unread } = found.value;
   return ok({
-    lists: { ...read, passedOver },
+    lists: { repository, lists: lists.value, passedOver },
     plans: [...own, ...elsewhere],
-    texts: [...own, ...texts],
+    texts,
     unread,
   });
 }

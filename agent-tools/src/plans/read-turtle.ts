@@ -5,8 +5,8 @@
  */
 
 import type { Quad } from '@oaknational/graph-core/term';
-import { parseTurtle } from '@oaknational/graph-ingest/turtle';
-import { err, ok, type Result } from '@oaknational/result';
+import { parseTurtle, turtleComments } from '@oaknational/graph-ingest/turtle';
+import { err, mapErr, ok, type Result } from '@oaknational/result';
 
 import type { TextFile } from './file-system.js';
 import { strayInThemes } from './theme-statements.js';
@@ -35,6 +35,13 @@ export function readTurtle(files: readonly TextFile[]): Result<readonly Quad[], 
   }
   return ok(quads);
 }
+
+/** The comments of a file of Turtle, in their order, each without its `#`. A statement says nothing of them. */
+export const commentsIn = ({ path, text }: TextFile): Result<readonly string[], OntologyError> =>
+  mapErr(turtleComments(text), ({ message }) => ({
+    name: 'bad-turtle',
+    message: `${path}: ${message}`,
+  }));
 
 /** Read each file of themes by itself, and refuse the first that holds anything else. */
 export function readThemes(files: readonly TextFile[]): Result<readonly Quad[], OntologyError> {

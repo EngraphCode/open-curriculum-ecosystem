@@ -1413,7 +1413,7 @@ Each was seen once.
   held more than its name says. What it changes: run each refused case of a rule that goes once more without the rule, give each
   that another rule still refuses to that rule, and look at each that now passes.
 
-## 2027-01-01: no plan states an order number or a priority (three Implementers for 4cc331)
+## 2027-01-01: no plan states an order number or a priority (four Implementers for 4cc331)
 
 Each was seen once.
 
@@ -1429,6 +1429,25 @@ Each was seen once.
   ontology by quoting a few words of it, and the words were those of the definition of `priority`. None of the rules that
   the change touched showed it: only the whole family `ontology` did, after the commit. What it changes: before a term
   goes, search `cases/` for the words of its label, its definition and its notes, and not for its name alone.
+- **A sentence added to a skill can put its body over the limit, and only the push hook said so, after 22 minutes.** The
+  body of `plan` had 14069 characters, and 14000 is the most. The commit hook does not measure it, and the two checks that
+  were run by hand before the push, on the templates and on the plans' own tests, do not either. What it changes: after an
+  edit to a skill, run `pnpm --filter @oaknational/agent-tools validate-skill-form` before the commit. It takes seconds.
+
+## 2027-01-01: an install that wrote into another worktree (an Implementer for 4cc331)
+
+Seen once.
+
+- **An install that pnpm started by itself wrote into another worktree, through a link.** A scratch copy of the repository had
+  been given a worktree's `node_modules` as a link, and not as its own. A `pnpm` command there saw that the install did not fit
+  the copy, and installed first, unasked. It wrote through the link, and 1130 of the worktree's 1165 links in
+  `node_modules/.pnpm/node_modules` then led through the copy. They still ended in the worktree's own packages, because the copy's
+  folder was itself a link to them, so no test loaded anything else, and none failed. They would have broken when the copy went.
+- **The install did not mend it, and said that it had ended well.** In the worktree, `pnpm install --frozen-lockfile` ended with
+  0 and left every one of them, and so did the same with `--force`, since pnpm keeps a link that is there. Once those links alone
+  were taken out, the plain install made none of them again, and the one with `--force` made them all.
+- **What it changes:** each copy gets an install of its own, or none, and never a link to that of a worktree. After such a mend,
+  count the links that lead out of the worktree, and the links in all, and do not go by the exit code of the install.
 
 ## 2027-01-01: the sample plans of the cases have stages (an Implementer for 4cc331)
 
