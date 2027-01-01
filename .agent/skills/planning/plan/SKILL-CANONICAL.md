@@ -68,7 +68,7 @@ Where a plan needs a parent, none exists that it can truly serve, and it restore
 | Work plan | One Implementer's ten minutes, nothing undecided | `work-plans/library-hours-2-03.ttl` | 40; 4,500 |
 | Job card | Closed steps for a small model | `job-cards/mark-tools.ttl` | 60; 4,000 |
 
-A **bet** is an outcome pursued because it is expected to serve the initiative. Its `appetite` is how many delivery plans it may start, and is never raised.
+A **bet** is an outcome pursued because it is expected to serve the initiative. Its `appetite` is how many delivery plans it may start, and only the owner raises it.
 
 A delivery plan takes its strategic plan's name, with the next number that none has had. A work plan takes its delivery plan's, with the next number unused there, in two digits. Any other plan, and one that `restores`, is named by a few words. None is named `README.md`. A file's name never changes. "Most" is the page's lines and characters.
 

@@ -516,16 +516,6 @@
             {
               "in": "example/work-plans/list.md",
               "from": "estimate_minutes: 8\n",
-              "to": "estimate_minutes: 11\n"
-            }
-          ]
-        },
-        {
-          "at": ["example/work-plans/list.md"],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "estimate_minutes: 8\n",
               "to": "estimate_minutes: 0\n"
             }
           ]
@@ -544,6 +534,30 @@
             "in": "example/work-plans/list.md",
             "from": "estimate_minutes: 8\n",
             "to": "estimate_minutes: 1\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "work-plan-estimate-size",
+      "refused": [
+        {
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "estimate_minutes: 8\n",
+              "to": "estimate_minutes: 11\n"
+            }
+          ],
+          "asksAt": ["example/work-plans/list.md"]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "estimate_minutes: 8\n",
+            "to": "estimate_minutes: 10\n"
           }
         ]
       ]

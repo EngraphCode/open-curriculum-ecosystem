@@ -26,8 +26,8 @@ rule:goal-set-size a sh:NodeShape ;
       [ sh:path plan:signedAs ; sh:hasValue plan:humanEngineer ] ,
       [ sh:path plan:signedAt ; sh:minCount 1 ; sh:maxInclusive "2026-12-30T10:36:42Z"^^xsd:dateTime ] ] ] ]
   ) ;
-  sh:severity sh:Violation ;
-  sh:message "A set has one, two or three goals. Ask the human engineer which goal goes out, and whether it goes into a plan or into the ideas. Only a set that they signed by 2026-12-30T10:36:42Z may have more." .
+  sh:severity sh:Warning ;
+  sh:message "This set has more than three goals, the number at which to look. This stops nothing. Which of them matter most now, and would one serve better as a plan or as an idea? Ask the human engineer, whose goals they are. Say in the pull request what came of it, or at which event the review is made. A set that they signed by 2026-12-30T10:36:42Z is not asked about." .
 
 rule:goal-set-signatures a sh:NodeShape ;
   dcterms:identifier "01a2c6ce-de6f-7e5f-8370-c2762730598a" ;

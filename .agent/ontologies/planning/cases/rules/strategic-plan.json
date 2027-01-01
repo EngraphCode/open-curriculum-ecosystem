@@ -168,20 +168,34 @@
             {
               "in": "example/strategic-plans/first-loans.md",
               "from": "appetite: 3\n",
-              "to": "appetite: 11\n"
+              "to": "appetite: 0\n"
             }
-          ]
-        },
+          ],
+          "alsoAsks": ["cap-appetite at example/strategic-plans/first-loans.md"]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "appetite: 3\n",
+            "to": "appetite: 10\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "strategic-plan-appetite-size",
+      "refused": [
         {
-          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
               "from": "appetite: 3\n",
-              "to": "appetite: 0\n"
+              "to": "appetite: 11\n"
             }
           ],
-          "also": ["cap-appetite at example/strategic-plans/first-loans.md"]
+          "asksAt": ["example/strategic-plans/first-loans.md"]
         }
       ],
       "twins": [

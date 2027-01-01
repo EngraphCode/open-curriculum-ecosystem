@@ -92,11 +92,19 @@ rule:work-plan-criteria a sh:PropertyShape ;
 
 rule:work-plan-estimate-minutes a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5b-76cc-be82-68d6b0eb50b1" ;
-  rdfs:comment "Compares the number in `estimate_minutes` with its limits." ;
+  rdfs:comment "Compares the number in `estimate_minutes` with 1." ;
   sh:targetClass plan:WorkPlan ;
-  sh:path plan:estimateMinutes ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 10 ;
+  sh:path plan:estimateMinutes ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ;
   sh:severity sh:Violation ;
-  sh:message "`estimate_minutes` is one whole number from 1 to 10, without quotes. Work that takes longer is split along its concepts into at least two work plans, as `references/when-a-plan-meets-a-limit.md` of the skill `plan` says." .
+  sh:message "`estimate_minutes` is one whole number from 1, without quotes. Over 10, the check asks for a look at the plan, and refuses nothing." .
+
+rule:work-plan-estimate-size a sh:PropertyShape ;
+  dcterms:identifier "01a2d106-847d-7f5d-88c9-5bbe19de0e7f" ;
+  rdfs:comment "Compares the number in `estimate_minutes` with the one at which to look." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path plan:estimateMinutes ; sh:maxInclusive 10 ;
+  sh:severity sh:Warning ;
+  sh:message "The `estimate_minutes` is over 10, the number at which to look. This stops nothing. Look at the plan as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does the job hold more than one concept, and is anything in it still undecided? Split it along its concepts, or leave it whole where it is one. Never lower the estimate to fit. Say in the pull request what came of it, or at which event the review is made." .
 
 rule:work-plan-writes a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5b-75ad-9988-1d2247027e81" ;

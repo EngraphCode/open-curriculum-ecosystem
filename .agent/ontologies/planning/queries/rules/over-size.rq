@@ -19,6 +19,6 @@ WHERE {
     BIND("characters" AS ?unit)
   }
   FILTER(?count > ?most)
-  BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The file has ", STR(?count), " ", ?unit, ", and the most for its level is ", STR(?most), ". Open `references/when-a-plan-meets-a-limit.md` of the skill `plan`, look at the plan as a whole first, and ask whether it holds more than one thing. Then cut what is said twice, or split the plan along its concepts. Where it cannot fit, the human engineer decides.") AS ?message)
+  BIND(sh:Warning AS ?severity)
+  BIND(CONCAT("The file has ", STR(?count), " ", ?unit, ", and the number at which to look for its level is ", STR(?most), ". This stops nothing. Look at the plan as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does it hold more than one concept, and is anything said twice? Cut what is said twice, split it along its concepts, or leave it whole where it is one. Say in the pull request what came of it, or at which event the review is made.") AS ?message)
 }

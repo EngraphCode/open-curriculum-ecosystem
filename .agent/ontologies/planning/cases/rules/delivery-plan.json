@@ -515,21 +515,6 @@
           "also": ["delivery-plan-checkpoints at example/delivery-plans/book.md"]
         },
         {
-          "at": ["example/delivery-plans/shelf.md"],
-          "changes": [
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n",
-              "to": "  - id: {new1}\n    place: 3\n    pull_requests:\n      - id: {new2}\n        place: 1\n        work_plans:\n          - id: {new3}\n            plan: {sign}\nagreed:\n"
-            }
-          ],
-          "also": [
-            "carried-once at example/work-plans/sign.md",
-            "pull-request-checkpoint at example/delivery-plans/shelf.md",
-            "wait-cycle at example/work-plans/sign.md"
-          ]
-        },
-        {
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
@@ -542,6 +527,35 @@
             "pull-request-carries-own at example/delivery-plans/book.md",
             "pull-request-checkpoint at example/delivery-plans/book.md"
           ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {st2}",
+            "to": "  - id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "delivery-plan-stages-size",
+      "refused": [
+        {
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n",
+              "to": "  - id: {new1}\n    place: 3\n    pull_requests:\n      - id: {new2}\n        place: 1\n        work_plans:\n          - id: {new3}\n            plan: {sign}\nagreed:\n"
+            }
+          ],
+          "also": [
+            "carried-once at example/work-plans/sign.md",
+            "pull-request-checkpoint at example/delivery-plans/shelf.md",
+            "wait-cycle at example/work-plans/sign.md"
+          ],
+          "asksAt": ["example/delivery-plans/shelf.md"]
         }
       ],
       "twins": [

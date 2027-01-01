@@ -398,10 +398,8 @@
               "do": "a second live delivery plan, with a job of its own"
             }
           ],
-          "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md",
-            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
-          ]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
+          "alsoAsks": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"]
         },
         {
           "changes": [

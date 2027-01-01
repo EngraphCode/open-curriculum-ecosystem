@@ -444,16 +444,30 @@
               "to": ""
             }
           ]
-        },
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\n",
+            "to": "estimate_minutes: 1\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-estimate-size",
+      "refused": [
         {
-          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
               "from": "estimate_minutes: 2\n",
               "to": "estimate_minutes: 3\n"
             }
-          ]
+          ],
+          "asksAt": ["example/job-cards/which-names.md"]
         }
       ],
       "twins": [

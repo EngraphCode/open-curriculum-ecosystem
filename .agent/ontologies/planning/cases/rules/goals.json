@@ -111,7 +111,6 @@
       "rule": "goal-set-size",
       "refused": [
         {
-          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -141,7 +140,8 @@
               "from": "\"2027-01-04T10:00:00Z\"",
               "to": "\"2026-12-30T10:00:00Z\""
             }
-          ]
+          ],
+          "asksAt": ["example/goals/2027-01-05.ttl"]
         }
       ],
       "twins": [

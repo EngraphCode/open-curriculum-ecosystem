@@ -77,11 +77,19 @@ rule:job-card-advisory a sh:NodeShape ;
 
 rule:job-card-estimate-minutes a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5d-7a13-8df1-e12a19cc5e7a" ;
-  rdfs:comment "Compares the number in `estimate_minutes` with its limits." ;
+  rdfs:comment "Compares the number in `estimate_minutes` with 1." ;
   sh:targetClass plan:JobCard ;
-  sh:path plan:estimateMinutes ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 2 ;
+  sh:path plan:estimateMinutes ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ;
   sh:severity sh:Violation ;
-  sh:message "`estimate_minutes` is one whole number from 1 to 2, without quotes. A longer job is split into more cards, as `references/when-a-plan-meets-a-limit.md` of the skill `plan` says." .
+  sh:message "`estimate_minutes` is one whole number from 1, without quotes. Over 2, the check asks for a look at the card, and refuses nothing." .
+
+rule:job-card-estimate-size a sh:PropertyShape ;
+  dcterms:identifier "01a2d106-847d-70ba-8687-b7df6433b7ab" ;
+  rdfs:comment "Compares the number in `estimate_minutes` with the one at which to look." ;
+  sh:targetClass plan:JobCard ;
+  sh:path plan:estimateMinutes ; sh:maxInclusive 2 ;
+  sh:severity sh:Warning ;
+  sh:message "The `estimate_minutes` is over 2, the number at which to look. This stops nothing. Look at the card as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does it hold more than one job, and would a script or a work plan suit it better? Split it along its jobs, or leave it whole where it is one. Never lower the estimate to fit. Say in the pull request what came of it, or at which event the review is made." .
 
 rule:job-card-writes a sh:NodeShape ;
   dcterms:identifier "01a2b2c5-d851-7c62-85e1-b07775b23b28" ;

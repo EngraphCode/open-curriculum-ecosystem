@@ -7,6 +7,6 @@ WHERE {
   GRAPH plan:onMain { ?subject plan:appetite ?before }
   ?subject plan:appetite ?now .
   FILTER(?now > ?before)
-  BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The `appetite` is ", STR(?now), " here, and ", STR(?before), " on the main branch. It is set once, before the work starts, so that work which does not pay ends in time. It may be lowered and is never raised, by a new agreement of the human engineer either. Put back ", STR(?before), ". When that many delivery plans have started, end this strategic plan. What is still worth doing goes into another strategic plan, with an agreement of its own.") AS ?message)
+  BIND(sh:Warning AS ?severity)
+  BIND(CONCAT("The `appetite` is ", STR(?now), " here, and ", STR(?before), " on the main branch. This stops nothing. The `appetite` says before the work starts how much the bet is worth, so that work which does not pay ends in time. So ask what has changed: is the outcome worth more than was thought, or does the work only take longer? The number that the human engineer agreed to is the lower one, so tell them of this one, and why. Say in the pull request what came of it, or at which event the review is made.") AS ?message)
 }

@@ -805,17 +805,17 @@
           "of": "example/delivery-plans/shelf.md"
         }
       ],
-      "also": [
-        "cap-yielded at example/delivery-plans/shelf.md",
-        "yielded-with-a-place-free at example/delivery-plans/shelf.md"
-      ],
       "sections": {
         "inProgress": ["In progress (0)", "none"],
         "yielded": [
           "Yielded (1)",
           "- The shelf and its list (example/delivery-plans/shelf.md): has yielded its live place to upkeep, and takes it back when that has ended. No program judges whether it was the lowest in the order of those that were live"
         ]
-      }
+      },
+      "alsoAsks": [
+        "cap-yielded at example/delivery-plans/shelf.md",
+        "yielded-with-a-place-free at example/delivery-plans/shelf.md"
+      ]
     },
     {
       "says": "a plan has yielded, and every repository that its own is read with was read",
@@ -1359,16 +1359,14 @@
           "to": "state: yielded\n"
         }
       ],
-      "also": [
-        "ended-with-unmet at example/strategic-plans/yard.md",
-        "yielded-with-a-place-free at example/delivery-plans/mend-2.md"
-      ],
+      "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
       "sections": {
         "events": [
           "What has happened (1)",
           "- The ladder for everybody (example/strategic-plans/yard.md): its criterion \"Every household can take the ladder from the yard.\" has 1 repair done and 3 in hand. What is in hand goes on. Whoever runs it steps back now, and looks for the cause"
         ]
-      }
+      },
+      "alsoAsks": ["yielded-with-a-place-free at example/delivery-plans/mend-2.md"]
     },
     {
       "says": "of four repairs of one criterion two are done, one is only written and one is only named",

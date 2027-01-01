@@ -896,7 +896,6 @@
       "rule": "cap-appetite",
       "refused": [
         {
-          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -947,10 +946,10 @@
               "to": "state: done\n"
             }
           ],
-          "also": ["place-not-found at example/work-plans/more-1.md"]
+          "also": ["place-not-found at example/work-plans/more-1.md"],
+          "asksAt": ["example/strategic-plans/first-loans.md"]
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -993,10 +992,10 @@
               "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
             }
           ],
-          "also": ["place-not-found at example/work-plans/more-1.md"]
+          "also": ["place-not-found at example/work-plans/more-1.md"],
+          "asksAt": ["example/strategic-plans/first-loans.md"]
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -1102,9 +1101,10 @@
           ],
           "also": [
             "ended-with-unmet at example/strategic-plans/yard.md",
-            "place-not-found at example/work-plans/more-1.md",
-            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
-          ]
+            "place-not-found at example/work-plans/more-1.md"
+          ],
+          "alsoAsks": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"],
+          "asksAt": ["example/strategic-plans/first-loans.md"]
         }
       ],
       "twins": [
@@ -1267,7 +1267,6 @@
       "rule": "appetite-raised",
       "refused": [
         {
-          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -1285,7 +1284,8 @@
             {
               "do": "the strategic plan is agreed again"
             }
-          ]
+          ],
+          "asksAt": ["example/strategic-plans/first-loans.md"]
         }
       ],
       "twins": [
@@ -2819,7 +2819,6 @@
       "rule": "cap-yielded",
       "refused": [
         {
-          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "do": "another repository is read with this one, and each names the other"
@@ -2828,10 +2827,10 @@
               "do": "the shelf has yielded"
             }
           ],
-          "also": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"]
+          "alsoAsks": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"],
+          "asksAt": ["example/delivery-plans/shelf.md"]
         },
         {
-          "at": ["example/delivery-plans/shelf.md", "example/delivery-plans/mend-2.md"],
           "changes": [
             {
               "do": "another repository is read with this one, and each names the other"
@@ -2863,10 +2862,10 @@
               "to": "state: yielded\n"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
+          "asksAt": ["example/delivery-plans/shelf.md", "example/delivery-plans/mend-2.md"]
         },
         {
-          "at": ["example/delivery-plans/kitchen.md"],
           "changes": [
             {
               "do": "another repository is read with this one, and each names the other"
@@ -2887,16 +2886,17 @@
               "do": "the kitchen tools have yielded"
             }
           ],
-          "also": ["yielded-with-a-place-free at example/delivery-plans/kitchen.md"]
+          "alsoAsks": ["yielded-with-a-place-free at example/delivery-plans/kitchen.md"],
+          "asksAt": ["example/delivery-plans/kitchen.md"]
         },
         {
-          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "do": "the shelf has yielded"
             }
           ],
-          "also": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"]
+          "alsoAsks": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"],
+          "asksAt": ["example/delivery-plans/shelf.md"]
         }
       ],
       "twins": [
@@ -3042,10 +3042,8 @@
               "to": "state: live\n"
             }
           ],
-          "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md",
-            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
-          ]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
+          "alsoAsks": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"]
         },
         {
           "at": ["example/delivery-plans/garden.md"],
@@ -3063,10 +3061,8 @@
               "do": "the garden tools have a strategic plan, with new work that is live"
             }
           ],
-          "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md",
-            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
-          ]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
+          "alsoAsks": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"]
         },
         {
           "at": ["example/delivery-plans/garden.md"],
@@ -3097,10 +3093,8 @@
               "to": "state: live\n"
             }
           ],
-          "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md",
-            "yielded-with-a-place-free at example/delivery-plans/shelf.md"
-          ]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
+          "alsoAsks": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"]
         },
         {
           "at": ["example/delivery-plans/garden.md"],
@@ -3302,34 +3296,34 @@
       "rule": "over-size",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
               "from": "Write the page from the list of tools, by name.",
               "to": "Write it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\nWrite it.\n"
             }
-          ]
+          ],
+          "asksAt": ["example/work-plans/list.md"]
         },
         {
-          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
               "from": "Write the page from the list of tools, by name.",
               "to": "Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. "
             }
-          ]
+          ],
+          "asksAt": ["example/work-plans/list.md"]
         },
         {
-          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
               "from": "    question: In which order do the tools stand?\n",
               "to": "    question: In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? \n"
             }
-          ]
+          ],
+          "asksAt": ["example/work-plans/list.md"]
         }
       ],
       "twins": [
@@ -3360,7 +3354,6 @@
       "rule": "yielded-with-a-place-free",
       "refused": [
         {
-          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "do": "another repository is read with this one, and each names the other"
@@ -3378,10 +3371,10 @@
               "do": "the third repair is live"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
+          "asksAt": ["example/delivery-plans/shelf.md"]
         },
         {
-          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "do": "another repository is read with this one, and each names the other"
@@ -3399,10 +3392,10 @@
               "do": "the shelf has yielded"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
+          "asksAt": ["example/delivery-plans/shelf.md"]
         },
         {
-          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "do": "the shelf has yielded"
@@ -3411,7 +3404,8 @@
               "do": "the first repair is live"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
+          "asksAt": ["example/delivery-plans/shelf.md"]
         }
       ],
       "twins": [

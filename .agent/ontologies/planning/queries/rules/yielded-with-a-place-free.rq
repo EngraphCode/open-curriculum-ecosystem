@@ -21,6 +21,6 @@ WHERE {
     ?subject (plan:conflictsWith/plan:toPlan)|(^plan:toPlan/^plan:conflictsWith) ?against .
     ?against plan:state plan:live .
   }
-  BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This delivery plan has yielded its live place, and a live place is free: ", STR(?count), " of the 4 are taken over every repository read, and no other delivery plan of its strategic plan is live. A plan yields only while upkeep needs a place and none is free. The 4 is for a time: it is 3 again when the first of the four has ended. If that is why a place looks free, put 3 back in the rules, and leave this plan `yielded`. Otherwise make it `live`, or end it.") AS ?message)
+  BIND(sh:Warning AS ?severity)
+  BIND(CONCAT("This delivery plan has yielded its live place, and a live place is free: ", STR(?count), " of the 4 at which to look are taken over every repository read, and no other delivery plan of its strategic plan is live. This stops nothing. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: what does this one wait for, and who goes without while it waits? Then make it `live`, end it, or leave it `yielded` with a reason. Say in the pull request what came of it, or at which event the review is made.") AS ?message)
 }

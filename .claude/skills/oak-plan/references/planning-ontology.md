@@ -2,7 +2,7 @@
 
 Part of [the `plan` skill](../SKILL.md). Read the first part when the framework is new to you, and the rest before you run the work under a plan.
 
-Plans form one graph. Its terms, its shapes and its rule queries, in `.agent/ontologies/planning/`, are the one source of what a program holds a plan to: where this page, or the table of tiers in the skill, differs from them, they are right. Every rule refuses, but for those on a number of plans. A plan, and each thing in it, such as a criterion, a step or a link, has an `id` of its own that never changes, and a plan has a new `version` whenever its text changes.
+Plans form one graph. Its terms, its shapes and its rule queries, in `.agent/ontologies/planning/`, are the one source of what a program holds a plan to: where this page, or the table of tiers in the skill, differs from them, they are right. Every rule refuses, but for those on the size or the number of things, which ask for a look. A plan, and each thing in it, such as a criterion, a step or a link, has an `id` of its own that never changes, and a plan has a new `version` whenever its text changes.
 
 Before the first plan of a new repository can be checked, that repository needs three things. `.agent/ontologies/planning/README.md` names them, under "Writing a plan".
 
@@ -58,7 +58,7 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 
 ## A strategic plan and its limits
 
-- **Appetite:** at most ten delivery plans, fixed when the strategic plan is written. It may be set lower, and is never raised. The ten is for a time, until the owner has reviewed the planning limits, and it was four before. Those that are live, yielded, done or stopped count, and none of them is taken out or goes over to another strategic plan.
+- **Appetite:** at most ten delivery plans, fixed when the strategic plan is written. It may be set lower. Only the owner raises it, and the command shows one that was raised. The ten is for a time, until the owner has reviewed the planning limits, and it was four before. Those that are live, yielded, done or stopped count, and none of them is taken out or goes over to another strategic plan.
 - **The other numbers stop nothing.** When one is passed, [look at the whole, and go on](when-a-plan-meets-a-limit.md#a-number-of-plans-is-passed).
 - **Three `active` initiatives,** and five active strategic plans across all of them. The five is for a time, until the owner has reviewed the planning limits, and it was three before. Only the owner starts an initiative.
 - **Four `live` delivery plans** over all the repositories that are read together, and one in each strategic plan. The four is for a time, and it was three before. It is three again when the first of the four has ended: whoever ends that plan [puts three back](ending-a-plan.md#the-number-of-live-plans-goes-back-to-three), in the same piece of work. No program tells them. Upkeep for which another plan yielded is none of the four: when it ends, that plan takes its place back, and the four goes on.

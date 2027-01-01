@@ -95,10 +95,24 @@ const finding = refusal.refine(
   'the case has no place in `at` or `asksAt`',
 );
 
-/** A near twin, which the rule lets pass. Where another rule refuses it, `also` names that, and then `changes` holds the steps. */
+/**
+ * A near twin, which the rule lets pass. Where another rule refuses it, `also` names that, and where another asks for a
+ * review of it, `alsoAsks` does. Then `changes` holds the steps.
+ */
 const twin = z.union([
-  z.array(step).transform((changes) => ({ changes, also: Array<string>() })),
-  z.strictObject({ changes: z.array(step), also: places.min(1) }),
+  z
+    .array(step)
+    .transform((changes) => ({ changes, also: Array<string>(), alsoAsks: Array<string>() })),
+  z
+    .strictObject({
+      changes: z.array(step),
+      also: places.default([]),
+      alsoAsks: places.default([]),
+    })
+    .refine(
+      ({ also, alsoAsks }) => also.length + alsoAsks.length > 0,
+      'the twin names nothing in `also` or `alsoAsks`, so it is a list of its steps',
+    ),
 ]);
 
 export const caseFile = z.strictObject({
@@ -127,6 +141,8 @@ export interface RuleCases {
     readonly changes: readonly Change[];
     /** What another rule refuses in it, as `<rule> at <place>`. */
     readonly also: readonly string[];
+    /** For what another rule asks for a review of it, as `<rule> at <place>`. */
+    readonly alsoAsks: readonly string[];
   }[];
 }
 
@@ -168,6 +184,8 @@ export const printFile = z.strictObject({
       changes: z.array(change),
       /** What a rule refuses in the set, as `<rule> at <place>`. */
       also: z.array(z.string()).default([]),
+      /** For what a rule asks for a review of the set, as `<rule> at <place>`. */
+      alsoAsks: z.array(z.string()).default([]),
       sections: z.strictObject({
         requests: lines,
         requestsNotLookedUp: lines,

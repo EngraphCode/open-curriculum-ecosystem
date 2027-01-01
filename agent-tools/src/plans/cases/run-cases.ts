@@ -104,16 +104,17 @@ function judgesOfRule(
       const name = `${rule}, refused ${String(index + 1)},`;
       return async () => judge(name, changes, wanted, ground, ontologies);
     }),
-    ...twins.map(({ changes, also }, index): Judge => {
+    ...twins.map(({ changes, also, alsoAsks }, index): Judge => {
       const name = `${rule}, twin ${String(index + 1)},`;
-      return async () => judge(name, changes, { ...NOTHING, faults: also }, ground, ontologies);
+      const wanted = { ...NOTHING, faults: also, toReview: alsoAsks };
+      return async () => judge(name, changes, wanted, ground, ontologies);
     }),
   ];
 }
 
 /** Say how what is printed of a set differs from what the case says. */
 async function runPrint(
-  { says, changes, also, sections }: PrintCase,
+  { says, changes, also, alsoAsks, sections }: PrintCase,
   ground: Ground,
   queries: AnswerQueries,
   ontologies: Ontologies,
@@ -125,7 +126,10 @@ async function runPrint(
   }
   const { graph, toReview } = checked.value;
   const faults = notOfPages(checked.value.faults, also);
-  const found = otherwiseThan({ faults, toReview }, { ...NOTHING, faults: also });
+  const found = otherwiseThan(
+    { faults, toReview },
+    { ...NOTHING, faults: also, toReview: alsoAsks },
+  );
   if (found.length > 0 || graph === undefined) {
     return found.map((line) => `${name} ${line}`);
   }

@@ -78,10 +78,11 @@ file in `shapes/`, and the faults that stop a page from being read are in the fa
 in the file of another family is refused by name.
 
 **A rule refuses, or it asks for a review.** Its severity says which, in its query and in what is said of it: `sh:Violation` is an
-error, and `sh:Warning` is printed under "To review" and changes no exit code. The nine rules of `caps` that hold a count
-of plans against a number of our own ask: a passed number is a reason to look at the plans as a whole, and stops nothing.
-Every other rule refuses, `cap-appetite`, `appetite-raised`, `cap-yielded`, `yielded-with-a-place-free`, `new-work-while-yielded`
-and `over-size` among them.
+error, and `sh:Warning` is printed under "To review" and changes no exit code. A rule that holds the
+size or the number of things against a limit asks: a passed limit is a reason to look at the plans as a whole, and stops
+nothing. These are the rules of `caps`, but for `new-work-while-yielded`, which holds no number, and `goal-set-size`,
+`strategic-plan-appetite-size`, `work-plan-estimate-size`, `job-card-estimate-size` and `delivery-plan-stages-size`.
+Every other rule refuses. A constraint of shape is no limit, such as at least one criterion or exactly one `appetite`.
 
 **One folder of old plans is passed over,** in every repository: the Markdown in `records/non-compliant-plans/`. No list can name another.
 A plan in Turtle there is read, and refused for its place. One that `main` has as Turtle and that went there is not let off.

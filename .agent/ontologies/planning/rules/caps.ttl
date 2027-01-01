@@ -6,13 +6,13 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # How many there are, held against a number at which to look, and how long a page may be. A rule with the severity
-# sh:Warning asks for a review and refuses nothing. The appetite, what holds a yielded plan to its state, and the size
-# of a page still refuse.
+# sh:Warning asks for a review and refuses nothing, and every limit on a number asks. Only `new-work-while-yielded`
+# refuses: it holds no number, and looks at which plan takes a place that another waits for.
 
 rule:appetite-raised a plan:Rule ;
   dcterms:identifier "01a2b0b5-074b-767c-9672-508eb0549bb5" ;
   rdfs:comment "Compares the appetite of each strategic plan with the one that the main branch has for it." ;
-  sh:severity sh:Violation .
+  sh:severity sh:Warning .
 
 rule:cap-active-initiatives a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6c-723f-91c4-22f553013936" ;
@@ -33,7 +33,7 @@ rule:cap-active-strategic-plans a plan:Rule ;
 rule:cap-appetite a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6d-7c8d-a64d-e057c02dc145" ;
   rdfs:comment "Counts the delivery plans started for each strategic plan, and compares the number with its appetite." ;
-  sh:severity sh:Violation .
+  sh:severity sh:Warning .
 
 rule:cap-delivery-plans a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6d-769f-880b-057f0c07a42c" ;
@@ -91,7 +91,7 @@ rule:cap-yielded a plan:Rule ;
   dcterms:identifier "01a2aeed-37c4-7676-8525-790314f66f1f" ;
   rdfs:comment "Counts the delivery plans that have yielded, and compares the number with that of the live delivery plans of upkeep." ;
   plan:meansState plan:yielded , plan:live ;
-  sh:severity sh:Violation .
+  sh:severity sh:Warning .
 [] a owl:Axiom ; owl:annotatedSource rule:cap-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
   plan:meansStateBecause "The cap is on the plans that gave up their live place, and not on the others that are under way." .
 [] a owl:Axiom ; owl:annotatedSource rule:cap-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
@@ -110,13 +110,13 @@ rule:new-work-while-yielded a plan:Rule ;
 rule:over-size a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa72-708a-874f-fe7146532395" ;
   rdfs:comment "Compares the lines and the characters of the page, and the characters of the front matter, with the limits of its level." ;
-  sh:severity sh:Violation .
+  sh:severity sh:Warning .
 
 rule:yielded-with-a-place-free a plan:Rule ;
   dcterms:identifier "01a2b0b5-074b-7b6c-8979-d90e11e9b3eb" ;
   rdfs:comment "Counts the live places that are taken over every repository read, and looks whether the one of its own strategic plan is, for each delivery plan that has yielded." ;
   plan:meansState plan:yielded , plan:live ;
-  sh:severity sh:Violation .
+  sh:severity sh:Warning .
 [] a owl:Axiom ; owl:annotatedSource rule:yielded-with-a-place-free ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
   plan:meansStateBecause "Only a plan that has `yielded` gave its live place up." .
 [] a owl:Axiom ; owl:annotatedSource rule:yielded-with-a-place-free ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;

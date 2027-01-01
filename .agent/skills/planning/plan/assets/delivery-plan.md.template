@@ -35,9 +35,14 @@ paused:
   # The day from which the work is paused, as the record that paused it gives it.
   # `paused` has two parts, each once: `on`, the day from which the work is paused, as the record gives it, with no time and no zone, such as 2001-02-03, and `path`, the record that paused it, as the repository, `/` and the path from there. Read both from that record. Where no record pauses the plan, take `paused` out.
   on:
-  # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
+  # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`, or `at_commit` beside it says at which commit it is meant.
   # `paused` has two parts, each once: `on`, the day from which the work is paused, as the record gives it, with no time and no zone, such as 2001-02-03, and `path`, the record that paused it, as the repository, `/` and the path from there. Read both from that record. Where no record pauses the plan, take `paused` out.
   path:
+  # The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+  # `paused` has two parts, each once: `on`, the day from which the work is paused, as the record gives it, with no time and no zone, such as 2001-02-03, and `path`, the record that paused it, as the repository, `/` and the path from there. Read both from that record. Where no record pauses the plan, take `paused` out.
+  # Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.
+  at_commit:
+    -
 # Why the plan was dropped.
 # A plan with `state: stopped` or `state: retired` has exactly one `why_dropped`, and any other plan has none.
 # Such as `The service that it was for has closed.`.
@@ -117,6 +122,9 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
+        # The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+        # Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.
+        at_commit:
         # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
         # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`.
         # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
@@ -162,7 +170,7 @@ checkpoints:
       # A link has one `pull_request`: the `id` of the one that it leads to.
       pull_request:
 # The one or two parts into which the work falls. With two, the midpoint is the boundary between them.
-# A delivery plan has one or two `stages`. One with `state: named` has none yet, and one that is stopped before it is written in full has none. Where more are needed, split the plan.
+# A delivery plan has at least one of `stages`. One with `state: named` has none yet, and one that is stopped before it is written in full has none. Over two, the check asks for a look at the plan, and refuses nothing.
 stages:
   - id: new
     # The position in the order of its parent, counted from 1.
@@ -234,9 +242,12 @@ decision_records:
 # Such as `- path: open-curriculum-ecosystem/docs/guide.md`.
 documents:
   - id: new
-    # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
+    # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`, or `at_commit` beside it says at which commit it is meant.
     # A link has one `path`: the repository, `/` and the path from there.
     path:
+    # The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+    # Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.
+    at_commit:
 ---
 
 #

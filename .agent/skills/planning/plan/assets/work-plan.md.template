@@ -69,7 +69,7 @@ restores:
 # Such as `https://github.com/advisories/GHSA-c2qf-rxjj-qqgw`.
 advisory:
 # How long the work is expected to take, from the agent's start until its own proofs pass.
-# `estimate_minutes` is one whole number from 1 to 10, without quotes. Work that takes longer is split along its concepts into at least two work plans, as `references/when-a-plan-meets-a-limit.md` of the skill `plan` says.
+# `estimate_minutes` is one whole number from 1, without quotes. Over 10, the check asks for a look at the plan, and refuses nothing.
 estimate_minutes:
 # A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed. A job card names files only, and says `writes: []` where it changes none.
 # A work plan names in `writes` each file or folder that the work changes, as the repository, `/` and the path from there. Work that changes no other file, such as a call or a visit, writes down what was done: name the file that it is written in.
@@ -98,16 +98,22 @@ decisions:
 # `find_first` lists each document that is read before the work starts, with its `id` and its `path`.
 find_first:
   - id: new
-    # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
+    # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`, or `at_commit` beside it says at which commit it is meant.
     # A link has one `path`: the repository, `/` and the path from there.
     path:
+    # The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+    # Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.
+    at_commit:
 # What is brought up to date once the work is done, such as each document that describes what was changed.
 # No file is named in `update_after`. Every work plan, a bug fix and a critical advisory among them, names each file that is brought up to date once the work is done, such as a document that describes what was changed. Give each an `id` and a `path`, and name it in `writes` too.
 update_after:
   - id: new
-    # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
+    # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`, or `at_commit` beside it says at which commit it is meant.
     # A link has one `path`: the repository, `/` and the path from there.
     path:
+    # The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+    # Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.
+    at_commit:
 # What is true once the plan is complete.
 # It has at least one of `criteria`, with its `id`, its `text` and its `proofs`.
 criteria:
@@ -134,6 +140,9 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
+        # The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+        # Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.
+        at_commit:
         # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
         # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`.
         # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
@@ -197,9 +206,12 @@ decision_records:
 # Such as `- path: open-curriculum-ecosystem/docs/guide.md`.
 documents:
   - id: new
-    # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
+    # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`, or `at_commit` beside it says at which commit it is meant.
     # A link has one `path`: the repository, `/` and the path from there.
     path:
+    # The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+    # Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.
+    at_commit:
 ---
 
 #

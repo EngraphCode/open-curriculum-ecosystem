@@ -587,7 +587,7 @@
               "of": "example/delivery-plans/shelf.md"
             }
           ],
-          "also": [
+          "alsoAsks": [
             "cap-yielded at example/delivery-plans/shelf.md",
             "yielded-with-a-place-free at example/delivery-plans/shelf.md"
           ]
@@ -622,7 +622,7 @@
               "of": "example/delivery-plans/shelf.md"
             }
           ],
-          "also": [
+          "alsoAsks": [
             "cap-yielded at example/delivery-plans/shelf.md",
             "yielded-with-a-place-free at example/delivery-plans/shelf.md"
           ]
