@@ -8,7 +8,7 @@ WHERE {
   {
     ?subject a ?class .
     BIND(STRAFTER(STR(?subject), "/planning/") AS ?id)
-    BIND("Take a new one from `pnpm agent-tools:plans --ids 1`, and write it in every place that names the old one. The `id` of a job card is its version, so for that run `pnpm agent-tools:plans --stamp` with the same roots." AS ?mend)
+    BIND("Take a new one from `pnpm agent-tools:plans --ids 1`, and write it in every place that names the old one. The `id` of a job card is its version, so for a card write `new` in the place of its version instead, which is `v:new` in Turtle, and run `pnpm agent-tools:plans --stamp` with the same roots, which writes both. Then name the new `id` wherever another file names the old one." AS ?mend)
   } UNION {
     ?subject dcterms:identifier ?id .
     BIND("Give it a newly made one. The ontology is at fault, and no plan." AS ?mend)
