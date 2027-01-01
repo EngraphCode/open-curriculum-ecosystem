@@ -4,9 +4,8 @@
 
 **First, look for a vision.** Every plan leads up to the vision of its repository, so as long as there is no
 `.agent/plans/tiers/planning-vision.ttl` in it, the check refuses the repository, and no other plan in it passes.
-So where there is none, first ask the owner for a vision: it stands only once they have agreed to it. Work that cannot
-wait for that goes in [an older node](../../skills/planning/plan/references/older-plans.md), which does not make the
-check pass.
+So where there is none, first ask the owner for a vision: it stands only once they have agreed to it. Every
+other plan waits for it. A repair goes by [the page on upkeep](../../skills/planning/plan/references/upkeep.md).
 
 You need nothing else on this page to write a plan. A plan is one file, and a program checks it.
 The file is Turtle, and its name ends in `.ttl`. A plan in Markdown is refused, as `plan-not-turtle`. The templates below are

@@ -29,7 +29,7 @@
   # p:estimateMinutes (`estimate_minutes`): How long the work is expected to take, from the agent's start until its own proofs pass.
   # `estimate_minutes` is one whole number from 1 to 2, without quotes. A longer job is split into more cards, as `references/when-a-plan-meets-a-limit.md` of the skill `plan` says.
   p:estimateMinutes 2 ;
-  # p:leftEmpty: A field that the front matter gives as an empty list, by its word. Only `writes` may be one, for work that changes no file.
+  # p:leftEmpty: A field that the plan says is empty, by its word. Only `writes` may be one, for work that changes no file.
   p:leftEmpty "writes" ;
   # p:hasStep (`steps`): What the card asks for, step by step. Each path between backticks in the words of a step is written and named in the card as a path in a `command` is.
   # A job card has `steps`, and exactly one of them has `recognises`. A list of steps with nothing to recognise is a script: write the script. Where two things have to be recognised, write two cards.

@@ -1233,7 +1233,7 @@ plan:tickedBoxCount a owl:DatatypeProperty ;
 plan:leftEmpty a owl:DatatypeProperty ;
   dcterms:identifier "01a2b2c5-d84f-7225-88af-d90f6cc3e22e" ;
   rdfs:label "left empty"@en ;
-  skos:definition "A field that the front matter gives as an empty list, by its word. Only `writes` may be one, for work that changes no file."@en ;
+  skos:definition "A field that the plan says is empty, by its word. Only `writes` may be one, for work that changes no file."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range xsd:string .
 
