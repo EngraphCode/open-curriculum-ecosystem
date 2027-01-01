@@ -4,11 +4,13 @@
  * @packageDocumentation
  */
 
+import { posix } from 'node:path';
+
 import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 
 import { planIn } from '../read-roots.js';
 
-/** Each plan with its path from the top of its repository, made as the command makes it from a checkout. */
+/** Each plan with its path from the top of its repository, made as the command makes it from a checkout. One may lie elsewhere, by a path that goes up. */
 export const inFolders = (
   plans: readonly PlanText[],
   folders: ReadonlyMap<string, string>,
@@ -19,6 +21,6 @@ export const inFolders = (
     if (plansFolder === undefined) {
       return plan;
     }
-    const file = { path: `${plansFolder}${path}`, text };
+    const file = { path: posix.normalize(`${plansFolder}${path}`), text };
     return { ...plan, ...planIn(repository, { top: '', plansFolder }, file) };
   });

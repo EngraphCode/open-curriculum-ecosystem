@@ -13,7 +13,7 @@ import { gainFacts, gainOrigins } from './gain-facts.js';
 import { listFacts, type RepositoryLists } from './list-facts.js';
 import type { MarkTerms } from './mark-terms.js';
 import { markFacts, marksOf } from './marks.js';
-import { placeFacts } from './place-facts.js';
+import { foldersOfPlans, placeFacts } from './place-facts.js';
 import type { PlanSet } from './read-roots.js';
 import { runFacts } from './run-facts.js';
 import { saidFacts } from './said-facts.js';
@@ -43,7 +43,7 @@ export async function findOut(
   const reading = { places, typed, origins, words: wordsOf(context) };
   return {
     facts: [
-      ...runFacts({ repositories, registers }, places),
+      ...runFacts({ repositories, registers, folders: foldersOfPlans(plans) }, places),
       ...listFacts(lists.today),
       ...(await placeFacts(quads, reading)),
       ...saidFacts(quads, origins),

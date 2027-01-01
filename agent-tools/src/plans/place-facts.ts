@@ -7,7 +7,7 @@
 
 import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
-import type { PlanOrigin, TypedFile } from '@oaknational/graph-ingest/front-matter';
+import type { PlanOrigin, PlanText, TypedFile } from '@oaknational/graph-ingest/front-matter';
 
 import type { PlaceFinder } from './find-places.js';
 import { PLAN, PLANNING, RDF_TYPE } from './vocabulary.js';
@@ -72,6 +72,19 @@ function faultOfText(text: string): string | undefined {
     : undefined;
   return faultOfNames(repository, names) ?? inside;
 }
+
+/** Each folder in which a run found the plans of a repository, as the key of its place. A plan that lies elsewhere tells of none. */
+export const foldersOfPlans = (
+  plans: readonly Pick<PlanText, 'repository' | 'path' | 'pathInGraph'>[],
+): readonly string[] => [
+  ...new Set(
+    plans
+      .filter(({ path, pathInGraph = path }) => path.endsWith(pathInGraph))
+      .map(({ repository, path, pathInGraph = path }) =>
+        keyOf(`${repository}/${path.slice(0, path.length - pathInGraph.length)}`),
+      ),
+  ),
+];
 
 /** The form in which two names of one place are the same, on a disk that tells no letter case apart too. */
 export function keyOf(text: string): string {

@@ -1396,6 +1396,13 @@ plan:readsFilesOf a owl:DatatypeProperty ;
   rdfs:domain owl:Ontology ;
   rdfs:range xsd:string .
 
+plan:readsPlansIn a owl:DatatypeProperty ;
+  dcterms:identifier "01a2d057-fac3-7efb-87cc-744045a58f1a" ;
+  rdfs:label "reads plans in"@en ;
+  skos:definition "A folder of plans that this run read, with the name of its repository before it, in the form of a `plan:placeKey`. A folder in which no plan lies is not said."@en ;
+  rdfs:domain owl:Ontology ;
+  rdfs:range xsd:string .
+
 plan:readsRequestsOf a owl:DatatypeProperty ;
   dcterms:identifier "01a2b10b-6091-7316-8e1f-f39daa750a44" ;
   rdfs:label "reads requests of"@en ;

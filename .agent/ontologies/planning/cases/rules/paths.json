@@ -389,6 +389,306 @@
       ]
     },
     {
+      "rule": "plan-not-in-folder",
+      "refused": [
+        {
+          "at": ["example/work-plans/label.md"],
+          "says": {
+            "example/work-plans/label.md": "The field `documents: path` leads to `example/records/non-compliant-plans/labels.md`, and that is no plan in the folder of plans of a repository that was read. A plan names only plans that are there. Name the one that holds this now, or take the field out."
+          },
+          "changes": [
+            {
+              "place": "example/records/non-compliant-plans/labels.md"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "title: Label the shelf\n",
+              "to": "title: Label the shelf\ndocuments:\n  - id: {new1}\n    path: example/records/non-compliant-plans/labels.md\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "says": {
+            "example/work-plans/list.md": "The field `writes` leads to `example/records/non-compliant-plans`, and that is no plan in the folder of plans of a repository that was read. A plan names only plans that are there. Name the one that holds this now, or take the field out."
+          },
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - example/shelf/list.md\n",
+              "to": "  - example/shelf/list.md\n  - example/records/non-compliant-plans\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/.agent/plans/turtle/work-plans/list.md"],
+          "says": {
+            "example/.agent/plans/turtle/work-plans/list.md": "The field `find_first: path` leads to `example/.agent/plans/tiers/work-plans/list.md`, and that is no plan in the folder of plans of a repository that was read. A plan names only plans that are there. Name the one that holds this now, or take the field out."
+          },
+          "changes": [
+            {
+              "plansOf": "example",
+              "lieIn": ".agent/plans/turtle/"
+            },
+            {
+              "place": "example/.agent/plans/tiers/work-plans/list.md"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/.agent/plans/tiers/work-plans/list.md"
+            }
+          ]
+        },
+        {
+          "at": ["example/.agent/plans/turtle/work-plans/label.md"],
+          "also": ["place-not-found at example/.agent/plans/turtle/work-plans/label.md"],
+          "changes": [
+            {
+              "plansOf": "example",
+              "lieIn": ".agent/plans/turtle/"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "title: Label the shelf\n",
+              "to": "title: Label the shelf\ndocuments:\n  - id: {new1}\n    path: example/.agent/plans/tiers\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/job-cards/which-names.md"],
+          "changes": [
+            {
+              "place": "example/records/non-compliant-plans/pairs.ts"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    script: example/scripts/pairs.ts\n",
+              "to": "    script: example/records/non-compliant-plans/pairs.ts\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node records/non-compliant-plans/pairs.ts\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "place": "example/records/non-compliant-plans/page.test.ts"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "runs: example/tests/page.test.ts",
+              "to": "runs: example/records/non-compliant-plans/page.test.ts"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/.agent/plans/turtle/work-plans/list.md",
+            "example/.agent/plans/turtle/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "plansOf": "example",
+              "lieIn": ".agent/plans/turtle/"
+            },
+            {
+              "move": "example/work-plans/label.md",
+              "to": "example/../old/label.md"
+            },
+            {
+              "place": "example/.agent/plans/old/label.md"
+            }
+          ],
+          "also": ["wrong-place at example/.agent/plans/old/label.md"]
+        },
+        {
+          "at": ["example/.agent/plans/turtle/work-plans/sign.md"],
+          "changes": [
+            {
+              "plansOf": "example",
+              "lieIn": ".agent/plans/turtle/"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/../../../docs/label.md",
+              "title": "Label them again"
+            },
+            {
+              "place": "example/docs/label.md"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\ndocuments:\n  - id: {new1}\n    path: example/docs/label.md\n"
+            }
+          ],
+          "also": ["carried-once at example/docs/label.md", "wrong-place at example/docs/label.md"]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)",
+            "in no plan (https://example.org/oce/planning#aNoWait)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ToldWait a owl:Class ;",
+              "to": "plan:aWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new1}> ; plan:thenThing plan:unnamed ; plan:holdsBack plan:toStart .\nplan:aNoWait a plan:ToldNoWait ; plan:firstThing plan:unnamed ; plan:thenThing <https://example.org/oce/planning/{new2}> .\n\nplan:ToldWait a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/.agent/plans/turtle/work-plans/list.md",
+            "example/.agent/plans/turtle/delivery-plans/shelf.md",
+            "in no plan (https://example.org/oce/planning#aWait)",
+            "in no plan (https://example.org/oce/planning#bWait)",
+            "in no plan (https://example.org/oce/planning#cWait)",
+            "in no plan (https://example.org/oce/planning#dWait)"
+          ],
+          "also": ["wrong-place at example/.agent/plans/old/label.md"],
+          "changes": [
+            {
+              "plansOf": "example",
+              "lieIn": ".agent/plans/turtle/"
+            },
+            {
+              "move": "example/work-plans/label.md",
+              "to": "example/../old/label.md"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ToldWait a owl:Class ;",
+              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:withinPlan ; plan:firstWithin <https://example.org/oce/planning/{label}> ; plan:thenThing plan:unnamed ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing plan:unnamed ; plan:thenThing plan:withinPlan ; plan:thenWithin <https://example.org/oce/planning/{label}> ; plan:holdsBack plan:toStart .\nplan:cWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{label}> ; plan:thenThing plan:unnamed ; plan:holdsBack plan:toStart .\nplan:dWait a plan:ToldWait ; plan:firstThing plan:unnamed ; plan:thenThing <https://example.org/oce/planning/{label-c}> ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/.agent/plans/turtle/work-plans/alone.md",
+            "example/.agent/plans/turtle/delivery-plans/ladder.md"
+          ],
+          "also": [
+            "agreement-replaced at example/.agent/plans/old/yard.md",
+            "ended-with-unmet at example/.agent/plans/old/yard.md",
+            "wrong-place at example/.agent/plans/old/yard.md"
+          ],
+          "changes": [
+            {
+              "plansOf": "example",
+              "lieIn": ".agent/plans/turtle/"
+            },
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            },
+            {
+              "move": "example/strategic-plans/yard.md",
+              "to": "example/../old/yard.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "plansOf": "example",
+            "lieIn": ".agent/plans/turtle/"
+          },
+          {
+            "place": "example/.agent/plans/turtle/work-plans/label.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/.agent/plans/turtle/work-plans/label.md\n"
+          }
+        ],
+        [
+          {
+            "plansOf": "example",
+            "lieIn": ".agent/plans/turtle/"
+          },
+          {
+            "place": "example/.agent/plans/README.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/.agent/plans/README.md\n"
+          }
+        ],
+        [
+          {
+            "place": "example/docs/records/non-compliant-plans/a.md"
+          },
+          {
+            "place": "example/records/"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "title: Label the shelf\n",
+            "to": "title: Label the shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/records/non-compliant-plans/a.md\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndocuments:\n  - id: {new2}\n    path: example/records/\n"
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:ToldWait a owl:Class ;",
+            "to": "plan:aWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{shelf-c}> ; plan:thenThing <https://example.org/oce/planning/{list}> ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        {
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ToldWait a owl:Class ;",
+              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:ownerYes ; plan:thenThing plan:unnamed ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": ["told-end-declared at in no plan (https://example.org/oce/planning#aWait)"]
+        }
+      ]
+    },
+    {
       "rule": "place-not-found",
       "refused": [
         {

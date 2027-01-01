@@ -151,8 +151,24 @@ describe('the graph', () => {
     ).toStrictEqual([
       `${PLANNING} ${PLAN}readsRepository alpha`,
       `${PLANNING} ${PLAN}readsRepository empty`,
+      `${PLANNING} ${PLAN}readsPlansIn alpha/`,
       `${PLANNING} ${PLAN}readsFilesOf alpha`,
     ]);
+  });
+
+  it('names the folder in which the plans of a repository lie, and not that of a plan elsewhere', async () => {
+    const [one, two] = SAMPLES.plans;
+    const graph = await graphOf({
+      ...SAMPLES,
+      plans: [
+        { ...one, path: '.Plans/new/work/one.md', pathInGraph: 'work/one.md' },
+        { ...two, path: 'docs/two.md', pathInGraph: '../../docs/two.md' },
+      ],
+    });
+
+    expect(
+      graph.filter((statement) => statement.startsWith(`${PLANNING} ${PLAN}readsPlansIn`)),
+    ).toStrictEqual([`${PLANNING} ${PLAN}readsPlansIn alpha/.plans/new/`]);
   });
 
   it('is refused where the ontology has no term for what the program found out', async () => {

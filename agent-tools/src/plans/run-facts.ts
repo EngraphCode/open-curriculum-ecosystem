@@ -60,14 +60,17 @@ export function partFacts(
 interface ReadRepositories {
   readonly repositories: readonly string[];
   readonly registers: readonly string[];
+  /** Each folder of plans, as the key of its place. */
+  readonly folders: readonly string[];
 }
 
-/** Say which repositories were read, which have their register read, and which their files looked in. */
+/** Say which repositories were read, in which folders their plans lie, which have their register read, and which their files looked in. */
 export const runFacts = (
-  { repositories, registers }: ReadRepositories,
+  { repositories, registers, folders }: ReadRepositories,
   places: PlaceFinder,
 ): readonly Quad[] => [
   ...repositories.map((repository) => ofTheRun('readsRepository', repository)),
+  ...folders.map((folder) => ofTheRun('readsPlansIn', folder)),
   ...registers.map((repository) => ofTheRun('readsRequestsOf', repository)),
   ...places.repositories.map((repository) => ofTheRun('readsFilesOf', repository)),
 ];

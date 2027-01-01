@@ -291,6 +291,21 @@ starts at the name of the repository. What is wrong with a path is said by
 the program, as a `plan:PlaceFault`, and refused by the one rule `path-form`, so no shape has a pattern for a path. A rule
 that looks for the place passes over a path that is wrong, so that a person is told the cause alone.
 
+## A plan names only plans that are in the folder of plans
+
+`plan-not-in-folder` refuses a field of any plan, also of one that has ended, that leads to a plan which is not in the
+folder of plans of a repository that is read. It looks at each `path`, `runs`, `script` and `writes`, at each link to a
+plan or to a criterion, and at the addresses in a wait that an entry tells, and its message says the field and where it leads.
+
+- **By a path,** a plan is known to lie elsewhere where the path leads into `records/non-compliant-plans/`, into a folder of
+  `.agent/plans/` that is not the folder of plans, or to a plan that was read from another place. So a file that is gone is
+  refused too, and so is a page in such a folder that is no plan. A file at the top of `.agent/plans/`, such as its README, is let pass.
+- **By an `id`,** a link to a plan that was not read is refused before the rules run, as `links-nowhere`. This rule refuses a
+  link to a plan that was read from elsewhere, and an `id` in `plan:firstThing` or `plan:thenThing` that nothing has.
+
+`plan:readsPlansIn` says which folders of plans were read, in the form of a `plan:placeKey`. What the rule does not see is
+a plan that is only spoken of in the words of an entry, or in a command.
+
 ## Who gains, when, and what they can then do
 
 A plan of any of the six levels says why, who, when, impact and value in the text of its page, and in no field. So does the first vision of a new repository. `plan:why` and `plan:impact`
@@ -363,7 +378,7 @@ or job card that the check reads, such as that of a criterion. A plan of another
 given that repository as a root.
 
 `told-end-declared` refuses a `plan:firstThing` or a `plan:thenThing` in the namespace of the ontology, `planning#`, that is
-no declared `plan:WaitEnd`, such as a misspelt one. No other address is looked up there, so an id that nothing has is let pass.
+no declared `plan:WaitEnd`, such as a misspelt one. An id that nothing has is refused by `plan-not-in-folder`.
 
 `plan:orderMeans` and `plan:inOrder` say what the order of a list means, and whether its items stand in it. Of a list in
 the prose the entry says it that leads in to the list, or the first item where nothing does. Of a list of parts a
