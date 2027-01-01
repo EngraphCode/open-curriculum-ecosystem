@@ -80,6 +80,19 @@ describe('the plans command over a file of goals', () => {
     expect(output.join('\n')).toContain(`alpha/${FILE}: bad-goals: The file has 0 sets of goals.`);
   });
 
+  it('runs the rules over the others where one cannot be read, today or on main', async () => {
+    const other = `${PLANS}/goals/2027-01-06.ttl`;
+    const main = { [FILE]: signed(GOALS) };
+    const changed = { [FILE]: signed(GOALS.replace('Nobody asks', 'All ask')) };
+    const today = await run(main, { ...changed, [other]: '' });
+    const onMain = await run({ ...main, [other]: '' }, changed);
+
+    for (const { output } of [today, onMain]) {
+      expect(output.join('\n')).toContain(`alpha/${other}: bad-goals: `);
+      expect(output.join('\n')).toContain('main has another mark');
+    }
+  });
+
   it('compares it with that of main', async () => {
     const main = { [FILE]: signed(GOALS) };
     const same = await run(main, main);

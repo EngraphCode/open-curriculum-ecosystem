@@ -118,7 +118,9 @@ give `--root <repository>=<whole path>`, with the folder that holds them.
 `--records` a folder of decision records or things in use. The command compares
 the plans with those of `origin/main` where the branch left it, and prints that commit. A plan there in an older
 form is read as far as it goes, and the print names what could not be compared. One that cannot be read is
-refused: `--against` gives an earlier commit, to run the change that mends it. `--stamp` writes into
+an error: `--against` gives an earlier commit, to run the change that mends it. A plan of today that cannot be
+read, or that is in Markdown, is one error too. Each such file is left out, and the rules are run over all the
+others. An error of another plan may follow from it, so the print says which errors to mend first. `--stamp` writes into
 each plan a new version where its text has
 changed, and `--ids` prints new ids. The Coordinator who runs a delivery plan, or a repair that is in none,
 gives its work out, and who has taken it stands in no plan. It is a

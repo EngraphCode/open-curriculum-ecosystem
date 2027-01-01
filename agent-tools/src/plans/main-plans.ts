@@ -37,11 +37,12 @@ async function readPast(
   const before = new Set(plans.texts.keys());
   // Where git says that a file was moved, that stands.
   const moved = new Map([...nowTurtle(before, new Set(today.texts.keys())), ...past.moved]);
-  const graph = await graphThen(past, today, plans, forms);
-  if (!graph.ok) {
-    return graph;
+  const loaded = await graphThen(past, today, plans, forms);
+  if (!loaded.ok) {
+    return loaded;
   }
-  const ids = idsIn(graph.value, forms);
+  const { graph, unread } = loaded.value;
+  const ids = idsIn(graph, forms);
   const moves = [...moved].flatMap(([then, now]) => {
     const id = ids.get(then);
     return id === undefined ? [] : [[now, id] as const];
@@ -51,8 +52,9 @@ async function readPast(
     commit: past.commit,
     lists: lists.lists,
     ids: new Map([...ids, ...moves]),
-    graph: graph.value,
+    graph,
     goals,
+    unread,
   });
 }
 
@@ -65,6 +67,7 @@ const nothingOnMain = (repository: string, isMainItself: boolean): OnMain => ({
   ids: new Map(),
   graph: NOTHING,
   goals: [],
+  unread: [],
 });
 
 /** Read what main held of a repository, or say why it cannot be told. */

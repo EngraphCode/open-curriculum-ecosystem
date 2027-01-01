@@ -26,6 +26,8 @@ export interface GoalFault extends PlanOrigin {
   readonly message: string;
   /** No one field is at fault. */
   readonly key?: undefined;
+  /** True where it is the file as main has it. */
+  readonly isOnMain?: true;
 }
 
 /** What the files of goals say, and the file of everything that they hold. */

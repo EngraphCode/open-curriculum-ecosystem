@@ -131,6 +131,10 @@ const PLACES = [
   ['elsewhere in the checkout', '/alpha/docs/work-plan.ttl'],
 ];
 
+/** The lines on the files that could not be read. */
+const unreadIn = ({ output }: CommandResult): readonly string[] =>
+  output.filter((line) => /: bad-(?:turtle|plan): /u.test(line));
+
 describe('a plan in Turtle', () => {
   it.each(PLACES)('is read and spoken of, %s', async (_, file) => {
     const { exitCode, output } = await run({ [file]: workPlanTurtle() }, ['--map']);
@@ -199,17 +203,18 @@ describe('a plan in Turtle', () => {
       'bad-plan',
       'is to be one line',
     ],
-  ])('ends the run by its path, where a file %s', async (_, file, text, name, words) => {
-    const { exitCode, output, errors } = await run({ [file]: text });
+  ])('is an error by its path, where a file %s', async (_, file, text, name, words) => {
+    const result = await run({ [file]: text });
 
-    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
-    expect(errors.join('\n')).toContain(`${name}: `);
-    expect(errors.join('\n')).toContain(`${file}: `);
-    expect(errors.join('\n')).toContain(words);
+    expect(result).toMatchObject({ exitCode: 1, errors: [] });
+    expect(unreadIn(result)).toStrictEqual([
+      expect.stringContaining(`- ${file.slice(1)}: ${name}: `),
+    ]);
+    expect(unreadIn(result)[0]).toContain(words);
   });
 
   it('is named with every other that cannot be read, wherever each lies', async () => {
-    const { exitCode, output, errors } = await run({
+    const result = await run({
       [`${PLANS}/work/a.ttl`]: 'a b',
       [`${PLANS}/work/b.ttl`]: `<${PLAN_BASE}a> <${PLAN}title> "A" .`,
       '/alpha/docs/c.ttl': workPlanTurtle().replace(
@@ -218,11 +223,11 @@ describe('a plan in Turtle', () => {
       ),
     });
 
-    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
-    expect(errors.join('\n').split('\n')).toStrictEqual([
-      expect.stringMatching(/^bad-turtle: .*\/work\/a\.ttl: /u),
-      expect.stringMatching(/^bad-plan: .*\/work\/b\.ttl: It holds no plan/u),
-      expect.stringMatching(/^bad-plan: .*\/docs\/c\.ttl: .* is to be one line/u),
+    expect(result.exitCode).toBe(1);
+    expect(unreadIn(result)).toStrictEqual([
+      expect.stringMatching(/\/work\/a\.ttl: bad-turtle: /u),
+      expect.stringMatching(/\/work\/b\.ttl: bad-plan: .*It holds no plan/u),
+      expect.stringMatching(/\/docs\/c\.ttl: bad-plan: .* is to be one line/u),
     ]);
   });
 
@@ -274,14 +279,14 @@ describe('a plan in Turtle', () => {
       'hasVersion',
     ],
   ])('is refused with %s, and names what would be read as another', async (_, parts, property) => {
-    const { exitCode, errors } = await run({
+    const result = await run({
       ...everyLevel,
       [`${PLANS}/a.ttl`]: planTurtle(parts),
     });
 
-    expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toContain(`${PLANS}/a.ttl: `);
-    expect(errors.join('\n')).toContain(`Not read as written: <${PLAN}${property}> `);
+    expect(result.exitCode).toBe(1);
+    expect(unreadIn(result)).toStrictEqual([expect.stringContaining(`${PLANS}/a.ttl: `)]);
+    expect(unreadIn(result)[0]).toContain(`Not read as written: <${PLAN}${property}> `);
   });
 
   it.each([
@@ -325,22 +330,22 @@ describe('a plan in Turtle', () => {
 
   it('is judged in the folder in which old pages are passed over, as it is anywhere', async () => {
     const two = `${workPlanTurtle()} :two a p:DeliveryPlan .`;
-    const { exitCode, errors } = await run({
-      '/alpha/records/non-compliant-plans/a.ttl': two,
-    });
+    const result = await run({ '/alpha/records/non-compliant-plans/a.ttl': two });
 
-    expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(/^bad-plan: .*non-compliant-plans\/a\.ttl: .*2 plans/u);
+    expect(result.exitCode).toBe(1);
+    expect(unreadIn(result)).toStrictEqual([
+      expect.stringMatching(/non-compliant-plans\/a\.ttl: bad-plan: .*2 plans/u),
+    ]);
   });
 
   it('is named where it cannot be read, though its folder is passed over', async () => {
-    const { exitCode, output, errors } = await run({
+    const result = await run({
       '/alpha/records/non-compliant-plans/a.ttl': `<${PLAN_BASE}a> a <${PLAN}WorkPlan>`,
     });
 
-    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
-    expect(errors.join('\n').split('\n')).toStrictEqual([
-      expect.stringMatching(/^bad-turtle: .*\/records\/non-compliant-plans\/a\.ttl: .*on line 1/u),
+    expect(result.exitCode).toBe(1);
+    expect(unreadIn(result)).toStrictEqual([
+      expect.stringMatching(/\/records\/non-compliant-plans\/a\.ttl: bad-turtle: .*on line 1/u),
     ]);
   });
 

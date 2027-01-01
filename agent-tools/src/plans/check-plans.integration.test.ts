@@ -6,9 +6,34 @@ import { describe, expect, it } from 'vitest';
 import { readOntology } from './build-graph.js';
 import { checkPlans } from './check-plans.js';
 import { NO_LISTS } from './list-facts.js';
-import { NO_PLACES, NOW, ontologyFiles, plansOf } from './test-helpers/samples.js';
+import {
+  DELIVERY_PLAN,
+  deliveryPlanText,
+  NO_PLACES,
+  NOW,
+  ontologyFiles,
+  plansOf,
+  PROOF,
+  workPlanText,
+} from './test-helpers/samples.js';
 
 const ontology = unwrapOrThrow(readOntology(ontologyFiles));
+
+/** Each error as its rule and its file, of the two sample plans with these texts. */
+const errorsOf = async (delivery: string, work: string): Promise<readonly string[]> => {
+  const plans = [
+    { repository: 'alpha', path: 'delivery-plan.md', text: delivery },
+    { repository: 'alpha', path: 'work/work-plan.md', text: work },
+  ];
+  const result = await checkPlans(
+    { repositories: ['alpha'], plans, records: [], main: [], lists: NO_LISTS },
+    ontology,
+    NO_PLACES,
+    NOW,
+  );
+  return unwrapOrThrow(result).faults.map(({ rule, place }) => `${rule} at ${place}`);
+};
+const late = workPlanText({ agreedAt: '2026-01-03T09:00:00Z' });
 
 describe('a check of plans', () => {
   it('cannot be made under a repository name that the loader refuses, and names it', async () => {
@@ -39,5 +64,23 @@ describe('a check of plans', () => {
     expect(faults.find(({ rule }) => rule === 'bad-id')?.message).toMatch(
       /^Line 2: A plan needs an id.*`pnpm agent-tools:plans --ids 1`/u,
     );
+  });
+
+  it('runs the rules over a plan whose parent cannot be read, and does not call its link broken', async () => {
+    const delivery = deliveryPlanText.replace('title:', 'strange: a\ntitle:');
+
+    expect(await errorsOf(delivery, late)).toStrictEqual([
+      'unknown-key at alpha/delivery-plan.md',
+      'agreed-later at alpha/work/work-plan.md',
+    ]);
+  });
+
+  it('runs the rules also over a plan that has a broken link', async () => {
+    const work = late.replace(`serves: ${DELIVERY_PLAN}`, `serves: ${PROOF.replace('4', '9')}`);
+
+    expect(await errorsOf(deliveryPlanText, work)).toStrictEqual([
+      'links-nowhere at alpha/work/work-plan.md',
+      'agreed-later at alpha/work/work-plan.md',
+    ]);
   });
 });

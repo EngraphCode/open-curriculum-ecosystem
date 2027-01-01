@@ -25,7 +25,7 @@ import { isGoalFile } from './goals/goal-files.js';
 import type { GoalFile } from './goals/read-goals.js';
 import type { PageTerms } from './page-terms.js';
 import { isTurtle, pageAsRead } from './turtle-page.js';
-import type { FolderRead, ReadFiles, Unread } from './unread.js';
+import type { FolderRead, ReadFiles, Unread, UnreadIn } from './unread.js';
 
 /** Where a folder of plans is in the checkout that holds it. */
 export interface Checkout {
@@ -66,6 +66,12 @@ export interface PlanSet {
   readonly registers?: readonly string[];
   /** What the plans of main say, for each repository. */
   readonly main: readonly FrontMatterGraph[];
+  /** The files of today that cannot be read as a plan. None where nothing is said of them. */
+  readonly unread?: readonly UnreadIn[];
+  /** Those of main. Each may be a plan that can be read today. */
+  readonly unreadOnMain?: readonly UnreadIn[];
+  /** True where some plans are left out, so that a link which leads to none of these may be right. */
+  readonly isPartOfSet?: boolean;
 }
 
 /** Letters, digits, hyphens, dots and underscores, starting with a letter or a digit. */
@@ -161,11 +167,6 @@ async function readRoot(
   return ok({ ...(await asPages(folder, plans, terms)), goals });
 }
 
-/** A file that cannot be read as a plan, and whose it is. */
-interface UnreadIn extends Unread {
-  readonly repository: string;
-}
-
 /** The plans under some roots, and what cannot be read as one there. */
 interface PlansOfRoots extends Pick<PlanSet, 'plans' | 'repositories'> {
   readonly unread: readonly UnreadIn[];
@@ -183,7 +184,7 @@ interface PlansOfRoots extends Pick<PlanSet, 'plans' | 'repositories'> {
  * The names of the roots are judged before anything is read. The first root or
  * file that the disk does not give ends the reading, since a part of the plans would be
  * judged as if it were all of them. Each file of Turtle that cannot be read as a plan is given
- * with why, and whoever judges the plans together has to refuse them all.
+ * with why, and is an error beside what is found in the others.
  */
 export async function readRoots(
   roots: readonly Root[],

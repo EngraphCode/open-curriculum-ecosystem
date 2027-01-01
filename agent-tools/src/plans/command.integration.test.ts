@@ -186,14 +186,20 @@ SELECT ?plan ?title ?reason ?other ?otherTitle WHERE {
     );
   });
 
-  it('says that no rule was run when two files hold one plan', async () => {
-    const files = { ...ontologyTree, ...plans, '/plans/work-plan.ttl': deliveryPlanTurtle };
+  it('names both files that hold one plan, and runs the rules over the others', async () => {
+    const files = {
+      ...ontologyTree,
+      '/plans/delivery-plan.ttl': deliveryPlanTurtle,
+      '/plans/its-copy.ttl': deliveryPlanTurtle,
+      '/plans/work-plan.ttl': workPlanTurtle({ agreedAt: '2026-01-03T09:00:00Z' }),
+    };
 
     const { exitCode, output } = await runPlans(files, '--root', 'alpha=/plans');
 
     expect(exitCode).toBe(1);
+    expect(output).toContain('Errors (3)');
     expect(output.join('\n')).toMatch(
-      /- alpha\/plans\/work-plan\.ttl: duplicate-id: .*\n\nNo rule was run, and what waits for what is not known\.$/u,
+      /- alpha\/plans\/delivery-plan\.ttl: duplicate-id: .*\n- alpha\/plans\/its-copy\.ttl: duplicate-id: .*\n- .*work-plan\.ttl\): agreed-later: /u,
     );
   });
 

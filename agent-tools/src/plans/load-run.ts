@@ -24,7 +24,7 @@ export interface GoalsOfRun {
 }
 
 /** The files of a run. */
-interface FilesOfRun extends Pick<PlanSet, 'plans' | 'records'>, GoalsOfRun {}
+interface FilesOfRun extends Pick<PlanSet, 'plans' | 'records' | 'isPartOfSet'>, GoalsOfRun {}
 
 /** What of the ontology the files are read by. */
 interface OntologyOfRun {
@@ -35,10 +35,13 @@ interface OntologyOfRun {
 
 /** Load the pages of a run, and refuse an address of an entry or a gain that another file has too. */
 async function loadPages(
-  { plans, records }: FilesOfRun,
+  { plans, records, isPartOfSet = false }: FilesOfRun,
   ontology: OntologyOfRun,
 ): Promise<Result<FrontMatterGraph, readonly FrontMatterError[]>> {
-  const loaded = await loadPlans([...plans, ...records], formsOf(ontology));
+  const loaded = await loadPlans([...plans, ...records], {
+    ...formsOf(ontology),
+    isPartOfSet,
+  });
   const twice = loaded.ok ? entriesTwice(plans, loaded.value) : [];
   return twice.length > 0 ? err(twice) : loaded;
 }
@@ -59,6 +62,7 @@ function readGoalsThen(
   return mapErr(readGoals(files, terms), (faults) =>
     faults.map((fault) => ({
       ...fault,
+      isOnMain: true,
       message: `The main branch has it so: ${fault.message} ${ANOTHER_COMMIT}`,
     })),
   );

@@ -7,6 +7,7 @@
 
 import { literal, namedNode } from '@oaknational/graph-core/data-factory';
 import type { Literal } from '@oaknational/graph-core/term';
+import type { FileFault } from '@oaknational/graph-ingest/front-matter';
 import { check, type Finding, type GraphError } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
@@ -20,11 +21,14 @@ import {
 } from './build-graph.js';
 import { dataOf } from './main-facts.js';
 import type { PlaceFinder } from './find-places.js';
+import type { GoalFault } from './goals/read-goals.js';
 import { inWords } from './in-words.js';
 import { fileOf, placesOf, type Place } from './places.js';
 import type { NoTermError } from './run-facts.js';
+import type { UnreadIn } from './unread.js';
 import { beginningOfId } from './uuid-v7.js';
 import { XSD_DATE_TIME } from './vocabulary.js';
+import { countOfFiles, withoutFiles } from './without-files.js';
 
 /** One place where a plan breaks a rule, cannot be read, or passes a number that asks for a review. */
 export interface PlanFault extends Place {
@@ -47,8 +51,10 @@ export interface Found {
 
 /** What a check of plans gives. */
 export interface PlanCheck extends Found {
-  /** False when a file could not be read, so that no rule was run. */
+  /** False when no graph could be made of any of the files, so that no rule was run. */
   readonly rulesRan: boolean;
+  /** Those of the errors that were found in reading the files, before any rule was run. */
+  readonly ofReading?: readonly PlanFault[];
   /** What the rules ran over. None when no rule was run. */
   readonly graph?: PlanningGraph;
 }
@@ -65,9 +71,12 @@ export interface RulesError {
 const HOW_TO_WRITE_AN_ID =
   'Take one from `pnpm agent-tools:plans --ids 1`, which prints a new one.';
 
-/** The faults of files that could not be read, or the one that belongs to no file. */
-function toLoaderFaults(errors: readonly GraphFault[]): Result<readonly PlanFault[], RulesError> {
-  const faults: PlanFault[] = [];
+/** A fault that belongs to one file, and not to the whole run. */
+type FaultOfFile = FileFault | GoalFault;
+
+/** The faults of files, or the one that belongs to no file. */
+function faultsOfFiles(errors: readonly GraphFault[]): Result<readonly FaultOfFile[], RulesError> {
+  const faults: FaultOfFile[] = [];
   for (const error of errors) {
     if (
       error.name === 'bad-context' ||
@@ -77,15 +86,60 @@ function toLoaderFaults(errors: readonly GraphFault[]): Result<readonly PlanFaul
     ) {
       return err(error);
     }
-    const { name, message, key } = error;
-    const fault = {
-      place: fileOf(error),
-      rule: name,
-      message: name === 'bad-id' ? `${message} ${HOW_TO_WRITE_AN_ID}` : message,
-    } as const;
-    faults.push(key === undefined ? fault : { ...fault, field: key });
+    faults.push(error);
   }
   return ok(faults);
+}
+
+/** What is said of a file by what loads it. */
+function toLoaderFault(error: FaultOfFile): PlanFault {
+  const { name, message, key } = error;
+  const fault = {
+    place: fileOf(error),
+    rule: name,
+    message: name === 'bad-id' ? `${message} ${HOW_TO_WRITE_AN_ID}` : message,
+  };
+  return key === undefined ? fault : { ...fault, field: key };
+}
+
+/** What is said of a file that is no plan as it stands. */
+const toUnreadFault = ({ error: { name, message }, ...file }: UnreadIn): PlanFault => ({
+  place: fileOf(file),
+  rule: name,
+  message,
+});
+
+/** One graph of all that can be read, and what is wrong with the files that it was made without. */
+interface Built {
+  readonly ofReading: readonly PlanFault[];
+  /** None where a fault is told of no file that the run has, so that none can be left out. */
+  readonly graph?: PlanningGraph;
+}
+
+/**
+ * Make the graph of a run, and then without each file that has a fault, until all that are left can
+ * be read. A plan whose link leads nowhere can itself be read, so it stays. Each time there are fewer
+ * files, or the links are no longer looked up, so this ends.
+ */
+async function buildFromReadable(
+  run: RunSet,
+  ontology: PlanningOntology,
+  places: PlaceFinder,
+  told: readonly PlanFault[],
+): Promise<Result<Built, RulesError>> {
+  const graph = await buildGraph(run, ontology, places);
+  if (graph.ok) {
+    return ok({ ofReading: told, graph: graph.value });
+  }
+  const faults = faultsOfFiles(graph.error);
+  if (!faults.ok) {
+    return faults;
+  }
+  const ofReading = [...told, ...faults.value.map(toLoaderFault)];
+  const out = faults.value.filter(({ name }) => name !== 'links-nowhere');
+  const rest = { ...withoutFiles(run, out), isPartOfSet: true };
+  const isSame = run.isPartOfSet === true && countOfFiles(rest) === countOfFiles(run);
+  return isSame ? ok({ ofReading }) : buildFromReadable(rest, ontology, places, ofReading);
 }
 
 function toRuleFaults(finding: Finding, graph: PlanningGraph): readonly PlanFault[] {
@@ -138,8 +192,8 @@ export async function findFaults(
  * What a rule finds is an error, or, where its severity is `sh:Warning`, a request for a review. A
  * rule whose query cannot be filled is always an error.
  *
- * A file that cannot be read stops the rules from running, since a rule that
- * looks at several plans would then judge a part of them.
+ * A file that cannot be read is an error, and the rules are run over all the others. A rule that looks
+ * at several plans then judges a part of them, so an error of another plan may follow from that file.
  *
  * @param places - Where the places that the plans name are looked for.
  * @param now - The time that a rule may ask for, as an `xsd:dateTime`. A rule
@@ -151,11 +205,26 @@ export async function checkPlans(
   places: PlaceFinder,
   now?: string,
 ): Promise<Result<PlanCheck, RulesError>> {
-  const graph = await buildGraph(runSet, ontology, places);
-  if (!graph.ok) {
-    const faults = toLoaderFaults(graph.error);
-    return faults.ok ? ok({ rulesRan: false, faults: faults.value, toReview: [] }) : faults;
+  const { unread = [], unreadOnMain = [] } = runSet;
+  const readable =
+    unread.length === 0 ? runSet : { ...withoutFiles(runSet, unread), isPartOfSet: true };
+  const told = [...unread, ...unreadOnMain].map(toUnreadFault);
+  const built = await buildFromReadable(readable, ontology, places, told);
+  if (!built.ok) {
+    return built;
   }
-  const found = await findFaults(graph.value, ontology, now);
-  return found.ok ? ok({ rulesRan: true, ...found.value, graph: graph.value }) : found;
+  const { ofReading, graph } = built.value;
+  if (graph === undefined) {
+    return ok({ rulesRan: false, faults: ofReading, ofReading, toReview: [] });
+  }
+  const found = await findFaults(graph, ontology, now);
+  return found.ok
+    ? ok({
+        rulesRan: true,
+        faults: [...ofReading, ...found.value.faults],
+        ofReading,
+        toReview: found.value.toReview,
+        graph,
+      })
+    : found;
 }

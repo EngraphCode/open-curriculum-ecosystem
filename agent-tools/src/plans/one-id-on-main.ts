@@ -5,7 +5,6 @@
  * @packageDocumentation
  */
 
-import type { Quad } from '@oaknational/graph-core/term';
 import {
   loadFrontMatter,
   type FrontMatterGraph,
@@ -20,6 +19,7 @@ import type { OnMain } from './on-main.js';
 import { fileOf } from './places.js';
 import { onOneLine } from './print.js';
 import { PLAN_BASE } from './vocabulary.js';
+import { withoutIds } from './without-files.js';
 
 /** What main held of a repository, and the plans that its checkout holds now. */
 interface Held {
@@ -55,26 +55,6 @@ async function goneFrom(
   }
   const today = await loadFrontMatter(plans, { ...forms, asFarAsItGoes: true });
   return new Set(today.ok ? [...asked].filter((id) => !today.value.origins.has(id)) : []);
-}
-
-/** What main held without these ids, and without the nameless parts that only they have. A link to one of them stays. */
-function withoutIds(graph: FrontMatterGraph, ids: ReadonlySet<string>): FrontMatterGraph {
-  const out = new Set(ids);
-  const isOut = ({ subject }: Quad): boolean => out.has(subject.value);
-  // A set that grows while it is gone through gives what was added too, so a part of a part is found.
-  for (const address of out) {
-    graph.quads
-      .filter(({ subject, object }) => subject.value === address && object.termType === 'BlankNode')
-      .forEach(({ object }) => out.add(object.value));
-  }
-  const kept = <T>(entries: ReadonlyMap<string, T>): ReadonlyMap<string, T> =>
-    new Map([...entries].filter(([address]) => !out.has(address)));
-  return {
-    ...graph,
-    quads: graph.quads.filter((statement) => !isOut(statement)),
-    origins: kept(graph.origins),
-    pages: kept(graph.pages),
-  };
 }
 
 const refuse = (twice: ReadonlyMap<string, readonly Held[]>): Result<never, CouldNotRunError> => {

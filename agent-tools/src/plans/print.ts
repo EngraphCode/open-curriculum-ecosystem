@@ -71,18 +71,37 @@ export const printDerived = (derived: PlanningGraph['derived']): readonly string
 
 const NO_RULE_RUN = 'No rule was run, and what waits for what is not known.';
 
+/** Say under the errors which to mend first, where some are of files that could not be read. */
+function mendFirst(ofReading: readonly PlanFault[]): readonly string[] {
+  const names = [...new Set(ofReading.map(({ rule }) => rule))].toSorted(inOrder);
+  return names.length === 0
+    ? []
+    : [
+        '',
+        onOneLine(
+          `Mend first what is told by ${names.join(', ')}. No rule sees what could not be read, so an error of another plan may follow from it.`,
+        ),
+      ];
+}
+
 /**
  * The errors of a check, and under them what asks for a review, each under a heading with their
  * count. With no graph no plan is known to be above another. With no rule run nothing is known to
  * ask for a review.
  */
-export function printCheck({ rulesRan, faults, toReview, graph }: PlanCheck): readonly string[] {
+export function printCheck({
+  rulesRan,
+  faults,
+  ofReading = [],
+  toReview,
+  graph,
+}: PlanCheck): readonly string[] {
   const linesOf = (found: readonly PlanFault[]): readonly string[] =>
     (graph === undefined ? found.toSorted(byPlace) : inPrintOrder(found, graph, faultLine)).map(
       faultLine,
     );
   const errors = section('Errors', linesOf(faults));
   return rulesRan
-    ? [...errors, '', ...section('To review', linesOf(toReview))]
+    ? [...errors, ...mendFirst(ofReading), '', ...section('To review', linesOf(toReview))]
     : [...errors, '', NO_RULE_RUN];
 }

@@ -314,9 +314,11 @@ describe('a plan whose prose stands in entries', () => {
 
   it('is refused by its file where a field stands both whole and in entries', async () => {
     const text = `${IN_ENTRIES} :${WORK_PLAN} p:intent "They agree." .`;
-    const { exitCode, errors } = await answers(text);
+    const { exitCode, output } = await answers(text);
 
-    expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(/^bad-plan: .*work-plan\.ttl: .*both whole and in entries/u);
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toMatch(
+      /^- alpha\/\S*work-plan\.ttl: bad-plan: .*both whole and in entries/mu,
+    );
   });
 });

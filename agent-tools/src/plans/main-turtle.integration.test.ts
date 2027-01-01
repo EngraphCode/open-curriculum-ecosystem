@@ -235,19 +235,30 @@ describe('a plan in Turtle on main', () => {
       `<${PLAN_BASE}a> <${PLAN}hasCriterion> <${PLAN_BASE}b> .`,
     ],
   ])('is refused by its path where it %s, also when today it is mended', async (_, file, text) => {
-    const { exitCode, errors } = await run({ [file]: text }, planAt('ttl'));
+    const { exitCode, output } = await run({ [file]: text }, planAt('ttl'));
 
-    expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(/^unreadable-on-main: alpha: main at base .*--against/u);
-    expect(errors.join('\n')).toContain(`${file}: `);
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toMatch(/: unreadable-on-main: Main at base .*--against/u);
+    expect(output.join('\n')).toContain(`- alpha/${file}: unreadable-on-main: `);
   });
 
   it('is named beside each other file that cannot be read', async () => {
     const bad = { [`${TIERS}/one.ttl`]: 'a b', [`${TIERS}/two.ttl`]: 'a b' };
-    const { errors } = await run(bad, {});
+    const { output } = await run(bad, {});
 
-    expect(errors.join('\n')).toContain(`${TIERS}/one.ttl: `);
-    expect(errors.join('\n')).toContain(`${TIERS}/two.ttl: `);
+    expect(output.join('\n')).toContain(`- alpha/${TIERS}/one.ttl: unreadable-on-main: `);
+    expect(output.join('\n')).toContain(`- alpha/${TIERS}/two.ttl: unreadable-on-main: `);
+  });
+
+  it.each([
+    ['no good Turtle', 'ttl', 'a b'],
+    ['in Markdown', 'md', '---\ntype: DeliveryPlan\n---\n'],
+  ] as const)('is not missed where its file is there today and is %s', async (_, form, text) => {
+    const before = planAt(form);
+    const { output } = await run(before, { [`${TIERS}/plan.${form}`]: text });
+
+    expect(output).toContain('Errors (1)');
+    expect(output.join('\n')).not.toContain('it was agreed, and is gone');
   });
 
   it('is passed over unparsed outside the folder of plans, where it does not name the ontology', async () => {
