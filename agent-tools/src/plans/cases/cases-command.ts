@@ -18,7 +18,8 @@ import {
   type CommandResult,
   type CouldNotRunError,
 } from '../command-result.js';
-import { readOne, readTree, type PlanFileSystem, type TextFile } from '../file-system.js';
+import { readOne, type PlanFileSystem, type TextFile } from '../file-system.js';
+import { readTree } from '../read-tree.js';
 import { onOneLine } from '../print.js';
 import { readJson } from '../read-json.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from '../read-ontology.js';

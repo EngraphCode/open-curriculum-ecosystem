@@ -32,6 +32,8 @@ export interface Today {
   readonly lists: PlanLists;
   /** The text of every Markdown file as it is now, and of the page of every plan in Turtle, by its path from the top. */
   readonly texts: ReadonlyMap<string, string>;
+  /** The path of every file that is there and cannot be read as a plan. */
+  readonly unread: readonly string[];
 }
 
 /** The lists of main, and those by which its plans are found, which are today's where main had none. */
@@ -73,7 +75,7 @@ function plansThen(
 ): Result<PlansThen, CouldNotRunError> {
   const texts = new Map<string, string>();
   const untold = new Map<string, string>();
-  const gains: Quad[] = [];
+  const gains = new Map<string, readonly Quad[]>();
   const files = [...past.files.keys()].filter((file) => mayHoldPlan(file) && !isOut(file));
   const held = textsThen(past, files);
   if (!held.ok) {
@@ -81,21 +83,19 @@ function plansThen(
   }
   const isInFolder = (file: string): boolean =>
     file.startsWith(today.checkout.plansFolder) && isPlanFile(posix.basename(file));
-  const pages = pagesThen(held.value, isInFolder, words);
-  if (!pages.ok) {
-    return unreadable(today, past, pages.error);
-  }
-  for (const [file, { text, gains: inFile }] of pages.value) {
+  const { pages, faults } = pagesThen(held.value, isInFolder, words);
+  for (const [file, { text, gains: inFile }] of pages) {
     const told = isInFolder(file) ? 'plan' : tellPlan(text, words);
     if (told !== undefined) {
       texts.set(file, text);
-      gains.push(...inFile);
+      gains.set(file, inFile);
     }
     if (told !== undefined && told !== 'plan') {
       untold.set(file, noKnownType(told));
     }
   }
-  return ok({ texts, untold, gains });
+  const unread = [...faults].map(([file, why]) => unreadable(past, file, why));
+  return ok({ texts, untold, gains, unread });
 }
 
 /** What one commit of main held, by the kinds of file. */

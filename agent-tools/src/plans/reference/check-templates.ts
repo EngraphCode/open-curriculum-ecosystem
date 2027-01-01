@@ -28,6 +28,7 @@ import {
   PROJECT_FOLDER,
   type Template,
 } from './template-files.js';
+import { withoutComments } from './turtle-blocks.js';
 
 /** With what the templates are checked. */
 export interface Checking {
@@ -40,7 +41,10 @@ export interface Checking {
 /** The made-up project is in no git, so it holds nothing at any commit. */
 const NO_GIT: GitRunner = () => err(new Error('The made-up project is in no git.'));
 
-/** Say of each template what is wrong with it as a plan, or to be looked at, a line for each. */
+/**
+ * Say of each template what is wrong with it as a plan, or to be looked at, a line for each. The
+ * plan is judged without the comments, as a new one is made from it: they are the template's alone.
+ */
 export async function faultsOf(
   templates: readonly Template[],
   ontology: PlanningOntology,
@@ -51,7 +55,8 @@ export async function faultsOf(
   const plans: PlanWithEntries[] = [];
   const unread: string[] = [];
   for (const { file, text } of templates) {
-    const page = await pageAsRead({ path: planPath(file), text }, words.page, file);
+    const plan = { path: planPath(file), text: withoutComments(text) };
+    const page = await pageAsRead(plan, words.page, file);
     if (!page.ok) {
       unread.push(page.error.message);
     } else if (page.value === undefined) {

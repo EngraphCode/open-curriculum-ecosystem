@@ -134,6 +134,20 @@ async function withNote(change: (text: string) => string): Promise<Tree> {
   return { ...tree, [`/repo/${NOTE}`]: change(tree[`/repo/${NOTE}`] ?? '') };
 }
 
+describe('the comments of a template', () => {
+  it('are no fault of its plan, since a new one has none', async () => {
+    const rule = `rule:no-comment a sh:PropertyShape ; sh:targetClass plan:GardenPlan , plan:NotePlan ;
+  sh:path plan:frontMatterCommentCount ; sh:maxInclusive 0 ;
+  sh:severity sh:Violation ; sh:message "No comment." .
+`;
+    const files = { ...plain, [SHAPES]: `${plain[SHAPES] ?? ''}${rule}` };
+    const { exitCode, errors, written } = await run(files, [], '--fix');
+
+    expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
+    expect(written[`/repo/${GARDEN}`]).toMatch(/^# /u);
+  });
+});
+
 describe('the making of the templates', () => {
   it('writes the comments and the version of each, and the comparison then passes', async () => {
     const { exitCode, errors, output, written } = await run(plain, [], '--fix');

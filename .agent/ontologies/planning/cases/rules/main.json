@@ -261,6 +261,7 @@
         },
         {
           "at": ["example/delivery-plans/book.md"],
+          "also": ["id-reused at example/delivery-plans/book.md"],
           "changes": [
             {
               "copy": "example/work-plans/list.md",

@@ -9,8 +9,9 @@
 import { ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
-import { readEveryPlan, type PlansOfRepository } from './every-plan.js';
+import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
 import { placesIn, type PlaceFinder } from './find-places.js';
+import { idKnownOf } from './find-plans.js';
 import type { GoalFile } from './goals/read-goals.js';
 import type { GoalsOfRun } from './load-run.js';
 import { readMain, type Reading } from './main-plans.js';
@@ -23,7 +24,9 @@ import type { Asked } from './read-flags.js';
 import type { Sources as TodaysSources } from './read-lists.js';
 import { readRecords } from './read-records.js';
 import { readRequests, type RequestsRead } from './read-requests.js';
+import { fileOf } from './places.js';
 import { planIn, type PlanSet, type Root } from './read-roots.js';
+import type { UnreadIn } from './unread.js';
 
 /** What today's plans and those of main are read from. */
 type Sources = TodaysSources & Reading;
@@ -46,6 +49,8 @@ interface Read {
   readonly asked: RequestsRead;
   readonly main: OnMain;
   readonly goals: readonly GoalFile[];
+  /** Its files of today that cannot be read as a plan. */
+  readonly unread: readonly UnreadIn[];
 }
 
 /** Read what main held of a repository, and give each plan the id that it had there. */
@@ -55,7 +60,8 @@ async function withMain(
 ): Promise<Result<Read, CouldNotRunError>> {
   const { repository, checkout, lists } = found;
   const texts = new Map(found.texts.map(({ path, text }) => [path, text]));
-  const today = { repository, checkout, lists: lists.lists, texts };
+  const unreadToday = found.unread.map(({ path }) => path);
+  const today = { repository, checkout, lists: lists.lists, texts, unread: unreadToday };
   const main = await readMain(today, sources);
   if (!main.ok) {
     return main;
@@ -71,11 +77,16 @@ async function withMain(
     const idBefore = ids.get(plan.path);
     return idBefore === undefined ? plan : { ...plan, idBefore };
   });
+  const unread = found.unread.map((one) => {
+    const idBefore = idKnownOf(one, ids.get(one.path), sources.words);
+    return { repository, ...one, ...(idBefore !== undefined && { idBefore }) };
+  });
   return ok({
     repository,
     top,
     lists,
     plans,
+    unread,
     asked: asked.value,
     main: main.value,
     goals: found.goals,
@@ -92,13 +103,50 @@ const goalsOf = (all: readonly Read[]): GoalsOfRun => ({
   goalsOnMain: all.flatMap(({ main }) => main.goals),
 });
 
-/** Read all that is asked for. Nothing is judged while any of it is missing. */
+/** What cannot be read as a plan in every repository, today and on main. */
+const unreadOf = (all: readonly Read[]): Pick<PlanSet, 'unread' | 'unreadOnMain'> => ({
+  unread: all.flatMap(({ unread }) => unread),
+  unreadOnMain: all.flatMap(({ repository, main }) =>
+    main.unread.map((one) => ({ repository, ...one })),
+  ),
+});
+
+/** What cannot be read in the folders of records, but for what was found in a checkout of plans before. */
+function unreadRecords(
+  { unread }: Pick<PlanSet, 'unread'>,
+  ofRecords: readonly UnreadIn[],
+): readonly UnreadIn[] {
+  const known = new Set((unread ?? []).map(fileOf));
+  return ofRecords.filter((one) => !known.has(fileOf(one)));
+}
+
+/** The plans of every repository as one set, with the records, and with what main held of them. */
+const planSetOf = (
+  all: readonly Read[],
+  records: PlanSet['records'],
+  main: PlanSet['main'],
+): Gathered['plans'] => ({
+  repositories: all.map(({ repository }) => repository),
+  plans: all.flatMap(({ plans }) => plans),
+  records: [...records, ...all.flatMap(({ asked: { requests } }) => requests)],
+  registers: all.flatMap(({ repository, lists: { lists } }) =>
+    lists.register_of_requests === undefined ? [] : [repository],
+  ),
+  main,
+  ...goalsOf(all),
+  ...unreadOf(all),
+});
+
+/**
+ * Read all that is asked for. A file that cannot be read as a plan is given with why, beside the others.
+ * Nothing is judged while a list of repositories, a register of requests or git does not give what it holds.
+ */
 export async function gather(
   asked: Pick<Asked, 'files' | 'records'> & { readonly roots: readonly Root[] },
   sources: Sources,
 ): Promise<Result<Gathered, CouldNotRunError>> {
   const { fileSystem } = sources;
-  const found = await readEveryPlan(asked.roots, sources);
+  const found = await findEveryPlan(asked.roots, sources);
   if (!found.ok) {
     return found;
   }
@@ -122,17 +170,10 @@ export async function gather(
     ...all.map(({ repository, top }) => [repository, top] as const),
     ...asked.files.map(({ repository, folder }) => [repository, folder] as const),
   ]);
+  const plans = planSetOf(all, records.value.records, onMain.value);
+  const unread = [...(plans.unread ?? []), ...unreadRecords(plans, records.value.unread)];
   return ok({
-    plans: {
-      repositories: all.map(({ repository }) => repository),
-      plans: all.flatMap(({ plans }) => plans),
-      records: [...records.value, ...all.flatMap(({ asked: { requests } }) => requests)],
-      registers: all.flatMap(({ repository, lists: { lists } }) =>
-        lists.register_of_requests === undefined ? [] : [repository],
-      ),
-      main: onMain.value,
-      ...goalsOf(all),
-    },
+    plans: { ...plans, unread },
     places: placesIn(checkouts, fileSystem, sources.words, sources.runGit),
     lists: all.map(({ lists }) => lists),
     registers: all.flatMap(({ asked: { register } }) => register ?? []),

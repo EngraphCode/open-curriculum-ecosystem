@@ -20,6 +20,20 @@ const NO_TERMS = pageTermsOf([], '{}');
 const readRoots = async (roots: readonly Root[], fileSystem: PlanFileSystem) =>
   readRootsWith(roots, fileSystem, NO_TERMS);
 
+/** What of two files and a folder the disk gives, where it does not give one of these places. */
+const readWithout = async (closed: string) => {
+  const tree = treeOf({ '/one/a.md': 'A', '/one/b.md': 'B', '/one/work/c.md': 'C' });
+  const open = async (place: string): Promise<void> => {
+    if (withSlashes(place) === closed) {
+      throw Object.assign(new Error('denied'), { code: 'EACCES' });
+    }
+  };
+  return readRoots([{ repository: 'alpha', folder: '/one' }], {
+    readdir: async (folder) => open(folder).then(async () => tree.readdir(folder)),
+    readFile: async (file) => open(file).then(async () => tree.readFile(file)),
+  });
+};
+
 describe('readRoots', () => {
   it('reads each plan at any depth, under its root and by its path from it', async () => {
     const tree = treeOf({
@@ -63,39 +77,53 @@ describe('readRoots', () => {
   });
 
   it.each(['/one/linked.md', '/one/work/linked', '/one/README.md'])(
-    'refuses the link %s by its path, and does not pass over it',
+    'gives the link %s as one that is not read, and reads the others',
     async (link) => {
       const tree = treeOf({ '/one/a.md': 'A', '/one/work/b.md': 'B' }, [link]);
 
       const result = await readRoots([{ repository: 'alpha', folder: '/one' }], tree);
 
-      expect(result).toMatchObject({ ok: false, error: { name: 'link' } });
-      expect(!result.ok && withSlashes(result.error.message)).toContain(link);
+      expect(result).toMatchObject({
+        ok: true,
+        value: {
+          plans: [{ path: 'a.md' }, { path: 'work/b.md' }],
+          unread: [
+            { repository: 'alpha', path: link.slice('/one/'.length), error: { name: 'link' } },
+          ],
+        },
+      });
     },
   );
 
   it.each(['/one/plan.txt', '/one/work/plan.mdx', '/one/work/plan', '/one/README.txt'])(
-    'refuses %s, which may be a plan under another ending',
+    'gives %s, which may be a plan under another ending, as one that is not read',
     async (stray) => {
       const tree = treeOf({ '/one/a.md': 'A', '/one/work/b.md': 'B', [stray]: 'C' });
 
       const result = await readRoots([{ repository: 'alpha', folder: '/one' }], tree);
 
-      expect(result).toMatchObject({ ok: false, error: { name: 'stray-file' } });
-      expect(!result.ok && withSlashes(result.error.message)).toContain(`${stray} is no plan`);
+      expect(result).toMatchObject({
+        ok: true,
+        value: {
+          plans: [{ path: 'a.md' }, { path: 'work/b.md' }],
+          unread: [{ path: stray.slice('/one/'.length), error: { name: 'stray-file' } }],
+        },
+      });
+      const said = result.ok ? result.value.unread.map(({ error }) => error.message) : [];
+      expect(said.map(withSlashes).join('')).toContain(`${stray} is no plan`);
     },
   );
 
-  it('refuses what is neither a file nor a folder, whatever its name', async () => {
+  it('does not read what is neither a file nor a folder, whatever its name', async () => {
     const withPipe: PlanFileSystem = {
       ...treeOf({}),
       readdir: async () => [{ name: 'a.md', isDirectory: false, isFile: false, isLink: false }],
     };
 
-    const result = await readRoots([{ repository: 'alpha', folder: '/one' }], withPipe);
-
-    expect(result).toMatchObject({ ok: false, error: { name: 'stray-file' } });
-    expect(!result.ok && withSlashes(result.error.message)).toContain('/one/a.md');
+    expect(await readRoots([{ repository: 'alpha', folder: '/one' }], withPipe)).toMatchObject({
+      ok: true,
+      value: { plans: [], unread: [{ path: 'a.md', error: { name: 'stray-file' } }] },
+    });
   });
 
   it('names a root whose folder is not there, and says what to give', async () => {
@@ -126,18 +154,45 @@ describe('readRoots', () => {
     );
   });
 
-  it('tells a file that cannot be opened from one that is not there', async () => {
-    const denied: PlanFileSystem = {
-      ...treeOf({ '/one/a.md': 'A' }),
-      readFile: async () => {
-        throw Object.assign(new Error('denied'), { code: 'EACCES' });
+  it.each([
+    ['a file', '/one/a.md', ['b.md', 'work/c.md']],
+    ['a folder in a root', '/one/work', ['a.md', 'b.md']],
+  ])('gives %s that the disk does not give as one that is not read', async (_, closed, read) => {
+    expect(await readWithout(closed)).toMatchObject({
+      ok: true,
+      value: {
+        plans: read.map((path) => ({ path })),
+        unread: [{ path: closed.slice('/one/'.length), error: { name: 'unreadable' } }],
       },
-    };
+    });
+  });
 
-    const result = await readRoots([{ repository: 'alpha', folder: '/one' }], denied);
+  it('reads nothing where the disk does not give the root', async () => {
+    expect(await readWithout('/one')).toMatchObject({ ok: false, error: { name: 'unreadable' } });
+  });
 
-    expect(result).toMatchObject({ ok: false, error: { name: 'unreadable' } });
-    expect(!result.ok && withSlashes(result.error.message)).toContain('/one/a.md');
+  it('gives what is not saved as UTF-8 with what of its text is whole, for the ids in it', async () => {
+    const tree = treeOf({ '/one/a.md': 'A', '/one/b.md': '' });
+    const readFile: PlanFileSystem['readFile'] = async (file) =>
+      withSlashes(file) === '/one/b.md'
+        ? Uint8Array.from([0xff, 0xfe, 0x69, 0, 0x64, 0])
+        : tree.readFile(file);
+
+    const result = await readRoots([{ repository: 'alpha', folder: '/one' }], {
+      ...tree,
+      readFile,
+    });
+
+    expect(result).toMatchObject({
+      ok: true,
+      value: {
+        plans: [{ path: 'a.md' }],
+        unread: [{ path: 'b.md', error: { name: 'not-utf-8' } }],
+      },
+    });
+    expect(result.ok ? result.value.unread.map(({ text }) => text) : []).toStrictEqual([
+      expect.stringMatching(/id$/u),
+    ]);
   });
 
   it.each([

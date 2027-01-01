@@ -12,11 +12,11 @@ import { z } from 'zod';
 
 import {
   LEFT_BY_MACOS,
-  readTree,
   type PlanFileSystem,
   type ReadError,
   type TextFile,
 } from '../../plans/file-system.js';
+import { readTree } from '../../plans/read-tree.js';
 import { readJson } from '../../plans/read-json.js';
 import { ONTOLOGY_FOLDER } from '../../usage-events/event-ontology.js';
 import { RULES, type RuleName } from '../../usage-events/types.js';

@@ -118,7 +118,17 @@ give `--root <repository>=<whole path>`, with the folder that holds them.
 `--records` a folder of decision records or things in use. The command compares
 the plans with those of `origin/main` where the branch left it, and prints that commit. A plan there in an older
 form is read as far as it goes, and the print names what could not be compared. One that cannot be read is
-refused: `--against` gives an earlier commit, to run the change that mends it. `--stamp` writes into
+an error: `--against` gives an earlier commit, to run the change that mends it. A plan of today that cannot be
+read, or that is in Markdown, is an error too, which also says what is wrong with it on main. So is a file that
+the disk does not give, one that is not UTF-8, one with another ending in the folder of plans, and a symbolic link, which is
+never followed. Each such
+file is left out, and the rules are run over all the others. One with several faults gives one error for each fault.
+A link to an id that stands in no file, those left out among them, is an error. An error of another plan may follow from a
+file that is left out, so the print says which errors to mend first, and names each plan that is linked with such a file, or
+that stands below it at any depth. A file that is left out is known by the id that its text gives its plan, and by the one that
+its path had on main only where the text gives none: a started plan whose file holds another plan now is told as gone.
+The list of repositories and the register of requests stop the run where they cannot be read, since nobody then knows
+which plans and requests there are. `--stamp` writes into
 each plan a new version where its text has
 changed, and `--ids` prints new ids. The Coordinator who runs a delivery plan, or a repair that is in none,
 gives its work out, and who has taken it stands in no plan. It is a

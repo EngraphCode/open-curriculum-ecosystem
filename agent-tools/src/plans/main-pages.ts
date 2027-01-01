@@ -43,34 +43,33 @@ function pageThen(
     : ok(page.value);
 }
 
-/** Give what is read of each file that holds something, by its path, or name every file that cannot be read. */
-function eachThen<Read>(
-  held: ReadonlyMap<string, string>,
-  read: (file: TextFile) => Result<Read | undefined, string>,
-): Result<ReadonlyMap<string, Read>, readonly string[]> {
-  const pages = new Map<string, Read>();
-  const faults: string[] = [];
-  for (const [path, text] of held) {
-    const page = read({ path, text });
-    if (!page.ok) {
-      faults.push(page.error);
-    } else if (page.value !== undefined) {
-      pages.set(path, page.value);
-    }
-  }
-  return faults.length === 0 ? ok(pages) : err(faults);
+/** The files of main as pages, and why others cannot be read, each by its path. */
+interface PagesThen {
+  readonly pages: ReadonlyMap<string, PageThen>;
+  readonly faults: ReadonlyMap<string, string>;
 }
 
 /**
  * Give each file as its page, by its path. Every file of Turtle that speaks of a plan and
  * cannot be read as one is named, since its agreement would be gone with it.
  */
-export const pagesThen = (
+export function pagesThen(
   held: ReadonlyMap<string, string>,
   isInFolder: (file: string) => boolean,
   words: PlanWords,
-): Result<ReadonlyMap<string, PageThen>, readonly string[]> =>
-  eachThen(held, (file) => pageThen(file, isInFolder(file.path), words));
+): PagesThen {
+  const pages = new Map<string, PageThen>();
+  const faults = new Map<string, string>();
+  for (const [path, text] of held) {
+    const page = pageThen({ path, text }, isInFolder(path), words);
+    if (!page.ok) {
+      faults.set(path, page.error);
+    } else if (page.value !== undefined) {
+      pages.set(path, page.value);
+    }
+  }
+  return { pages, faults };
+}
 
 /** The path of a file without its ending. */
 const withoutEnding = (file: string): string => file.slice(0, file.lastIndexOf('.'));

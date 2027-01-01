@@ -7,7 +7,7 @@
 
 import path from 'node:path';
 
-import { lateFrontMatters, splitFile } from '@oaknational/graph-ingest/front-matter';
+import { idsStandingIn, lateFrontMatters, splitFile } from '@oaknational/graph-ingest/front-matter';
 import { mapErr, ok, type Result } from '@oaknational/result';
 import { isAlias, isMap, isScalar, isSeq, parseAllDocuments } from 'yaml';
 
@@ -16,8 +16,9 @@ import type { CouldNotRunError } from './command-result.js';
 import { readOne, type PlanFile, type PlanFileSystem, type TextFile } from './file-system.js';
 import type { PageTerms } from './page-terms.js';
 import type { PlanWords } from './plan-words.js';
+import { idsInTurtle } from './turtle-id.js';
 import { isTurtle, pageAsRead, speaksOfPlans, typesFromTurtle } from './turtle-page.js';
-import type { ReadFiles, Unread } from './unread.js';
+import { asUnread, type ReadFiles, type Unread } from './unread.js';
 
 /** The types of what a plan links to by its id, and that is no plan. */
 const RECORDS: ReadonlySet<string> = new Set(['DecisionRecord', 'ThingInUse']);
@@ -65,6 +66,25 @@ function typesIn(fields: readonly Field[]): readonly string[] {
     .flatMap(({ value }) => (isSeq(value) ? value.items : [value]))
     .flatMap((value) => (isScalar(value) && value.value !== null ? [value.source ?? ''] : []))
     .map((word) => word.slice(Math.max(word.lastIndexOf('#'), word.lastIndexOf('/')) + 1));
+}
+
+/** The ids that a text gives its plan, of which a good one has one. What has not the form of an id is none. */
+export const idsGivenIn = (text: string): readonly string[] =>
+  readTop(text)
+    .filter(({ key }) => isScalar(key) && key.value === 'id')
+    .flatMap(({ value }) => (isScalar(value) ? idsStandingIn(String(value.value)) : []));
+
+/**
+ * The id by which a file that cannot be read is known: the one that its text gives its plan, and the one
+ * that its path had on main only where the text gives none. Of several in one text, that of the path is meant.
+ */
+export function idKnownOf(
+  { path: file, text = '' }: Pick<Unread, 'path' | 'text'>,
+  before: string | undefined,
+  { page }: PlanWords,
+): string | undefined {
+  const given = isTurtle(file) ? idsInTurtle(text, page.levels) : idsGivenIn(text);
+  return before !== undefined && given.includes(before) ? before : (given[0] ?? before);
 }
 
 /** Whether a text gives one of these words as its `type`. */
@@ -180,15 +200,15 @@ async function asPage(
 
 /**
  * Read each Markdown file of these as it stands, and each file of Turtle that holds a plan as the page
- * of the plan. One that git lists and that is gone is taken out by this change. Each that is no good Turtle,
- * or no plan as it stands, is given with why.
+ * of the plan. One that git lists and that is gone is taken out by this change. Each that the disk does not
+ * give, that is no UTF-8 or no good Turtle, or that is no plan as it stands, is given with why.
  */
 export async function readTexts(
   checkout: string,
   files: readonly string[],
   fileSystem: PlanFileSystem,
   terms: PageTerms,
-): Promise<Result<ReadFiles, CouldNotRunError>> {
+): Promise<ReadFiles> {
   const texts: PlanFile[] = [];
   const unread: Unread[] = [];
   for (const file of files.filter((one) => isMarkdown(one) || isTurtle(one))) {
@@ -197,14 +217,15 @@ export async function readTexts(
       continue;
     }
     if (!read.ok) {
-      return read;
+      unread.push(asUnread(file, read.error));
+      continue;
     }
     const page = await asPage(checkout, read.value, terms);
     if (!page.ok) {
-      unread.push({ path: file, error: page.error });
+      unread.push({ ...read.value, error: page.error });
     } else if (page.value !== undefined) {
       texts.push(page.value);
     }
   }
-  return ok({ files: texts, unread });
+  return { files: texts, unread };
 }

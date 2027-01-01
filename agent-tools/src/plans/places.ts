@@ -146,7 +146,7 @@ const addressInNoPlan = (address: string, graph: PlanningGraph): Place => ({
 });
 
 /** The place of a file as a whole, with the title of its plan. */
-function placeInFile(origin: PlanOrigin, graph: PlanningGraph): Place {
+export function placeInFile(origin: PlanOrigin, graph: PlanningGraph): Place {
   const place = fileOf(origin);
   const title = titleOf(place, graph);
   return { place, ...(title !== undefined && { title }) };

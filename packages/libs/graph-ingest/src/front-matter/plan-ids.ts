@@ -25,6 +25,11 @@ export function isPlanLink(text: string): boolean {
   return UUID.test(text);
 }
 
+const UUIDS = /[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/giu;
+
+/** Every id that stands anywhere in a text, given there or linked to, also where nothing else of it can be read. */
+export const idsStandingIn = (text: string): readonly string[] => text.match(UUIDS) ?? [];
+
 /** Read the ids of a file, or every fault in them. */
 export function readPlanIds(frontMatter: FrontMatterMap): Result<PlanIds, readonly PlanFault[]> {
   const own = frontMatter.fields.find((field) => field.key === ID);
