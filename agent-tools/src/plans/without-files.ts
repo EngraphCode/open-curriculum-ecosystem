@@ -53,18 +53,18 @@ export function addressesOf(
 }
 
 /**
- * The ids of the plans that are left out: those that main has for the files, and those that stand in
- * them now. None that a plan which stays has now.
+ * The ids of the plans that are left out: those that stand in the files now, and that of main only for a file
+ * that gives none, since another plan may stand in its place. None that a plan which stays has now.
  */
 function idsGone(
   out: readonly (Pick<OutFile, 'idBefore'> & { readonly text?: string })[],
   stay: RunSet['plans'],
 ): ReadonlySet<string> {
   const ids = new Set(
-    out.flatMap(({ idBefore, text = '' }) => [
-      ...(idBefore === undefined ? [] : [idBefore]),
-      ...idsGivenIn(text),
-    ]),
+    out.flatMap(({ idBefore, text = '' }) => {
+      const given = idsGivenIn(text);
+      return given.length > 0 || idBefore === undefined ? given : [idBefore];
+    }),
   );
   const now = ids.size === 0 ? [] : stay.flatMap(({ text }) => idsGivenIn(text));
   const stands = new Set(now);

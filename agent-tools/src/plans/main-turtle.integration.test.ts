@@ -112,6 +112,9 @@ ${isWrittenOut === true ? `:${id} p:hasStage :${STAGE} . :${STAGE} p:title "The 
 /** The plan with a field that no plan has, so that it cannot be read. */
 const withFault = inForm.ttl().replace('p:title', 'p:colour "red" ; p:title');
 
+/** The plan with something after it that is no Turtle. */
+const notTurtle = (said?: Said): string => `${inForm.ttl(said)} a b`;
+
 const LISTED = JSON.stringify({ read_with: ['alpha'] });
 
 const planAt = (form: Form, said?: Said, place = `${TIERS}/plan`): Tree => ({
@@ -349,5 +352,45 @@ describe('a plan in Turtle on main', () => {
 
     expect(asTurtle.output.join('\n')).toContain('it was agreed, and is gone');
     expect(asPage.output.join('\n')).toContain('it was agreed, and is gone');
+  });
+});
+
+describe('an agreed plan whose file today has a fault, or whose place another has', () => {
+  it('is not missed where it was a page, and is Turtle at another place today that is no good', async () => {
+    const { output } = await run(planAt('md'), {
+      '.agent/plans/turtle/terms.ttl': notTurtle(),
+    });
+
+    expect(output).toContain('Errors (1)');
+    expect(output.join('\n')).toContain(': bad-turtle: ');
+    expect(output.join('\n')).not.toContain('it was agreed, and is gone');
+  });
+
+  it.each([
+    ['is no good Turtle', 'bad-turtle', notTurtle({ id: OTHER_ID })],
+    ['has an unknown field', 'unknown-key', withFault.replaceAll(DELIVERY_PLAN, OTHER_ID)],
+  ])(
+    'is missed where another plan stands today in its file, one that %s',
+    async (_, fault, text) => {
+      const { output } = await run(planAt('ttl'), { [`${TIERS}/plan.ttl`]: text });
+
+      expect(output.join('\n')).toContain(`: ${fault}: `);
+      expect(output.join('\n')).toContain('agreed-plan-gone: it was agreed, and is gone');
+    },
+  );
+
+  it('is not missed where its own file gives it today what is no id', async () => {
+    const { output } = await run(planAt('ttl'), planAt('ttl', { id: 'terms' }));
+
+    expect(output).toContain('Errors (1)');
+    expect(output.join('\n')).toContain(': bad-id: ');
+  });
+
+  it('is not missed where it stands today after another plan in its file', async () => {
+    const two = `${inForm.ttl({ id: OTHER_ID }).replaceAll(AGREEMENT, OTHER_AGREEMENT)}${inForm.ttl()}`;
+    const { output } = await run(planAt('ttl'), { [`${TIERS}/plan.ttl`]: two });
+
+    expect(output.join('\n')).toContain('It holds 2 plans.');
+    expect(output.join('\n')).not.toContain('it was agreed, and is gone');
   });
 });

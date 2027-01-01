@@ -1,6 +1,6 @@
 /**
  * What may follow from a file that is left out of a run: the ids that stand in it, to which a link may
- * lead, and the files that are linked with it.
+ * lead, and the files that are linked with it or stand below it.
  *
  * @packageDocumentation
  */
@@ -9,6 +9,7 @@ import { idsStandingIn, type PlanOrigin } from '@oaknational/graph-ingest/front-
 
 import type { PlanningGraph, RunSet } from './build-graph.js';
 import { inOrder } from './in-order.js';
+import { linksUpward } from './links-upward.js';
 import { fileOf, placeInFile, type Place } from './places.js';
 import { PLAN_BASE } from './vocabulary.js';
 import { addressesOf, withoutFiles } from './without-files.js';
@@ -52,8 +53,33 @@ function filesLeftOut(whole: RunSet, left: RunSet): readonly LeftOut[] {
 }
 
 /**
+ * The files below what has these addresses, at any depth, by what each serves or restores. A rule that
+ * follows the way up from one of them ends where the file that is left out would stand.
+ */
+function filesBelow(addresses: readonly string[], graph: PlanningGraph): readonly PlanOrigin[] {
+  const nodeOf = (address: string): string => {
+    const origin = graph.origins.get(address);
+    return origin === undefined ? address : fileOf(origin);
+  };
+  const under = new Map<string, readonly PlanOrigin[]>();
+  for (const { from, to } of linksUpward(graph)) {
+    under.set(nodeOf(to), [...(under.get(nodeOf(to)) ?? []), from]);
+  }
+  const below: PlanOrigin[] = [];
+  const reached = new Set(addresses);
+  // A set that grows while it is gone through gives what was added too, so a file below a file is found.
+  for (const node of reached) {
+    for (const file of under.get(node) ?? []) {
+      below.push(file);
+      reached.add(fileOf(file));
+    }
+  }
+  return below;
+}
+
+/**
  * Each file of a graph that is linked with one that was left out of its run, whichever of the two names the
- * other, in the order of the names.
+ * other, and each that stands below such a one, in the order of the names.
  */
 export function linkedWithLeftOut(
   whole: RunSet,
@@ -62,16 +88,15 @@ export function linkedWithLeftOut(
 ): readonly Place[] {
   const { origins, stated } = graph;
   const ids = idsLeftOut(filesLeftOut(whole, left), whole.main);
-  const addresses = new Set([...ids].map((id) => `${PLAN_BASE}${id}`));
+  const addresses = [...ids].map((id) => `${PLAN_BASE}${id}`);
   // A link to what stands in a file of the graph leads to that file, and not to the one that is left out.
+  const elsewhere = new Set(addresses.filter((address) => !origins.has(address)));
   const holders = stated
-    .filter(({ object }) => addresses.has(object.value) && !origins.has(object.value))
+    .filter(({ object }) => elsewhere.has(object.value))
     .map(({ subject }) => subject.value);
+  const linked = [...addresses, ...holders].flatMap((address) => origins.get(address) ?? []);
   const files = new Map(
-    [...addresses, ...holders].flatMap((address) => {
-      const origin = origins.get(address);
-      return origin === undefined ? [] : [[fileOf(origin), origin] as const];
-    }),
+    [...linked, ...filesBelow([...elsewhere], graph)].map((origin) => [fileOf(origin), origin]),
   );
   return [...files]
     .toSorted(([a], [b]) => inOrder(a, b))

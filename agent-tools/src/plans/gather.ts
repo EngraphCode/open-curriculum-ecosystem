@@ -11,7 +11,7 @@ import { ok, type Result } from '@oaknational/result';
 import type { CouldNotRunError } from './command-result.js';
 import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
 import { placesIn, type PlaceFinder } from './find-places.js';
-import { idsGivenIn } from './find-plans.js';
+import { idKnownOf } from './find-plans.js';
 import type { GoalFile } from './goals/read-goals.js';
 import type { GoalsOfRun } from './load-run.js';
 import { readMain, type Reading } from './main-plans.js';
@@ -78,8 +78,7 @@ async function withMain(
     return idBefore === undefined ? plan : { ...plan, idBefore };
   });
   const unread = found.unread.map((one) => {
-    // A page that took the place of Turtle, or that was moved, is known by the id that stands in it.
-    const idBefore = ids.get(one.path) ?? idsGivenIn(one.text ?? '')[0];
+    const idBefore = idKnownOf(one, ids.get(one.path), sources.words);
     return { repository, ...one, ...(idBefore !== undefined && { idBefore }) };
   });
   return ok({

@@ -210,7 +210,7 @@ export async function findFaults(
  *
  * A file that cannot be read is an error, one also where main has it so too, and the rules are run over
  * all the others. A rule that looks at several plans then judges a part of them, so an error of another
- * plan may follow from that file. Each plan that is linked with one is therefore named.
+ * plan may follow from that file. Each plan that is linked with one, or stands below it, is therefore named.
  *
  * @param places - Where the places that the plans name are looked for.
  * @param now - The time that a rule may ask for, as an `xsd:dateTime`. A rule

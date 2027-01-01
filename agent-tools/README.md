@@ -124,7 +124,9 @@ the disk does not give, one that is not UTF-8, one with another ending in the fo
 never followed. Each such
 file is left out, and the rules are run over all the others. One with several faults gives one error for each fault.
 A link to an id that stands in no file, those left out among them, is an error. An error of another plan may follow from a
-file that is left out, so the print says which errors to mend first, and names each plan that is linked with such a file.
+file that is left out, so the print says which errors to mend first, and names each plan that is linked with such a file, or
+that stands below it at any depth. A file that is left out is known by the id that its text gives its plan, and by the one that
+its path had on main only where the text gives none: a started plan whose file holds another plan now is told as gone.
 The list of repositories and the register of requests stop the run where they cannot be read, since nobody then knows
 which plans and requests there are. `--stamp` writes into
 each plan a new version where its text has

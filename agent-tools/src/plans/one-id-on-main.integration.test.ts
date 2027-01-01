@@ -129,6 +129,11 @@ describe('a plan that went from one repository to another, both merged', () => {
   it.each<[string, Tree, Tree]>([
     ['is no good Turtle', alpha, { ...alpha, [WORK_FILE]: 'a b' }],
     ['is a page', asPage, asPage],
+    [
+      'is no good Turtle at another place',
+      asPage,
+      { ...without(alpha, WORK_FILE), [`${TIERS}/new/terms.ttl`]: `${workPlanTurtle()} a b` },
+    ],
   ])(
     'is refused where the first still has it in a file that cannot be read, since it %s',
     async (_, onMain, today) => {

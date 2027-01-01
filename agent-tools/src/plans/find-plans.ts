@@ -7,7 +7,7 @@
 
 import path from 'node:path';
 
-import { lateFrontMatters, splitFile } from '@oaknational/graph-ingest/front-matter';
+import { idsStandingIn, lateFrontMatters, splitFile } from '@oaknational/graph-ingest/front-matter';
 import { mapErr, ok, type Result } from '@oaknational/result';
 import { isAlias, isMap, isScalar, isSeq, parseAllDocuments } from 'yaml';
 
@@ -16,6 +16,7 @@ import type { CouldNotRunError } from './command-result.js';
 import { readOne, type PlanFile, type PlanFileSystem, type TextFile } from './file-system.js';
 import type { PageTerms } from './page-terms.js';
 import type { PlanWords } from './plan-words.js';
+import { idsInTurtle } from './turtle-id.js';
 import { isTurtle, pageAsRead, speaksOfPlans, typesFromTurtle } from './turtle-page.js';
 import { asUnread, type ReadFiles, type Unread } from './unread.js';
 
@@ -67,11 +68,24 @@ function typesIn(fields: readonly Field[]): readonly string[] {
     .map((word) => word.slice(Math.max(word.lastIndexOf('#'), word.lastIndexOf('/')) + 1));
 }
 
-/** The ids that a text gives its plan, of which a good one has one. */
+/** The ids that a text gives its plan, of which a good one has one. What has not the form of an id is none. */
 export const idsGivenIn = (text: string): readonly string[] =>
   readTop(text)
     .filter(({ key }) => isScalar(key) && key.value === 'id')
-    .flatMap(({ value }) => (isScalar(value) ? [String(value.value)] : []));
+    .flatMap(({ value }) => (isScalar(value) ? idsStandingIn(String(value.value)) : []));
+
+/**
+ * The id by which a file that cannot be read is known: the one that its text gives its plan, and the one
+ * that its path had on main only where the text gives none. Of several in one text, that of the path is meant.
+ */
+export function idKnownOf(
+  { path: file, text = '' }: Pick<Unread, 'path' | 'text'>,
+  before: string | undefined,
+  { page }: PlanWords,
+): string | undefined {
+  const given = isTurtle(file) ? idsInTurtle(text, page.levels) : idsGivenIn(text);
+  return before !== undefined && given.includes(before) ? before : (given[0] ?? before);
+}
 
 /** Whether a text gives one of these words as its `type`. */
 const isOfType = (fields: readonly Field[], words: ReadonlySet<string>): boolean =>
