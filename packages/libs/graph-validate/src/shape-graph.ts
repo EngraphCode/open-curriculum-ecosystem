@@ -57,7 +57,7 @@ function refuseStatement(quad: Quad): GraphError | undefined {
     ? undefined
     : {
         name: 'bad-term',
-        message: `The value of ${quad.predicate.value} on ${quad.subject.value} is a whole statement. Only rdf:reifies may have one in a check, since sh:nodeKind passes it in silence. Give the statement an id, and point to that.`,
+        message: `The value of ${quad.predicate.value} on ${quad.subject.value} is a whole statement. Only rdf:reifies may have one in a check, since sh:nodeKind and sh:pattern can pass it in silence. Give the statement an id, and point to that.`,
       };
 }
 
@@ -65,8 +65,8 @@ function refuseStatement(quad: Quad): GraphError | undefined {
  * Hold a graph in the form that the SHACL engine reads.
  *
  * A whole statement is taken as the value of `rdf:reifies` alone, which is how a statement has an
- * id. The engine's `sh:nodeKind` passes one whatever kind it asks for, so a field that holds one
- * by mistake would pass unseen.
+ * id. The engine's `sh:nodeKind` and `sh:pattern` can pass one in silence, so a field that holds
+ * one by mistake would pass unseen.
  */
 export function toShapeGraph(quads: readonly Quad[]): Result<Store, GraphError> {
   const store = new Store();

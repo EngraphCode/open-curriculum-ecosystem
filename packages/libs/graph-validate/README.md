@@ -40,9 +40,10 @@ reads no file and prints nothing.
     may be a value in a row, and the value of a finding. It is never the subject of one: a shape
     that reports on one, by `sh:targetObjectsOf rdf:reifies`, ends the check with an error, and a
     rule query that returns one as its subject gives a finding with `notFilled`.
-  - In a check only `rdf:reifies` may have a whole statement as its value, since the SHACL engine's
-    `sh:nodeKind` passes one whatever kind it asks for. So a shape that asks for the `sh:nodeKind`
-    of what `rdf:reifies` points to is refused, in a shape inside it too.
+  - In a check only `rdf:reifies` may have a whole statement as its value, since the SHACL engine
+    can pass one in silence: its `sh:nodeKind` passes one whatever kind it asks for, and its
+    `sh:pattern` reads an empty text in place of one. So a shape that asks for either of what
+    `rdf:reifies` points to is refused, in a shape inside it too.
   - A query or a shape that asks for the statement itself finds it as it does with no id. One that
     asks for everything, as `?s ?p ?o` does, also finds the `rdf:reifies` of each id.
   - A text with a base direction is refused, in such a statement too.

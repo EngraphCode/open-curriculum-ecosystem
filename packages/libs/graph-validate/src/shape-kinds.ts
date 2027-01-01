@@ -1,8 +1,9 @@
 /**
- * Looks for `sh:nodeKind` where it would be asked of a whole statement.
+ * Looks for a constraint that would pass a whole statement in silence.
  *
  * The value of `rdf:reifies` is the statement that an id stands for. The engine's `sh:nodeKind`
- * passes one whatever kind it asks for, so such a rule would check nothing.
+ * passes one whatever kind it asks for, and its `sh:pattern` reads an empty text in place of one,
+ * so such a rule would check nothing that it says.
  */
 
 import type { Store } from 'n3';
@@ -12,6 +13,13 @@ import { nameOf, type ShapeNode } from './shape-names.js';
 import { usedBy } from './shape-rings.js';
 import { sh } from './shape-table.js';
 import { REIFIES } from './terms.js';
+
+/**
+ * The constraints that the engine does not hold a whole statement to. Every other one that
+ * `shape-table.ts` takes gives a statement its right answer. A new row there is tried on a
+ * statement first, and stands here too where the engine passes one in silence.
+ */
+const SILENT_ON_STATEMENTS = ['nodeKind', 'pattern'] as const;
 
 /** Whether what a shape checks may be whole statements, where it may be given one or not. */
 function checksStatements(shapes: Store, shape: ShapeNode, isGiven: boolean): boolean {
@@ -28,7 +36,7 @@ function checksStatements(shapes: Store, shape: ShapeNode, isGiven: boolean): bo
   return isGiven;
 }
 
-/** Name each shape that asks for the kind of a whole statement. The shapes have been read. */
+/** Name each such constraint that a shape asks of a whole statement. The shapes have been read. */
 export function askedOfStatements(shapes: Store, all: Iterable<ShapeNode>): readonly string[] {
   const found = new Map<string, ShapeNode>();
   for (const shape of all) {
@@ -46,10 +54,10 @@ export function askedOfStatements(shapes: Store, all: Iterable<ShapeNode>): read
       }
     }
   }
-  return [...found.values()]
-    .filter((shape) => shapes.countQuads(shape, sh('nodeKind'), null, null) > 0)
-    .map(
-      (shape) =>
-        `${nameOf(shapes, shape)} holds sh:nodeKind for the value of rdf:reifies, which is a whole statement, and the engine passes one whatever kind is asked for. Leave it out there.`,
-    );
+  return [...found.values()].flatMap((shape) =>
+    SILENT_ON_STATEMENTS.filter((term) => shapes.countQuads(shape, sh(term), null, null) > 0).map(
+      (term) =>
+        `${nameOf(shapes, shape)} holds sh:${term} for the value of rdf:reifies, which is a whole statement. The engine does not hold one to it, and can pass it in silence. Leave it out there.`,
+    ),
+  );
 }

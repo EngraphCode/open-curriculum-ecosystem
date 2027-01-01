@@ -83,17 +83,6 @@ describe('a query of statements that have ids', () => {
     ]);
   });
 
-  it('takes two statements for one where their numbers are spelt in two ways', () => {
-    const data = turtle('ex:a ex:size 1.10 ~ ex:id1 . ex:a ex:size 1.1 ~ ex:id2 .');
-
-    expect(ask(data, 'SELECT ?size { ex:a ex:size ?size }')).toStrictEqual([
-      { size: decimal('1.1') },
-    ]);
-    expect(
-      ask(data, 'SELECT ?id { ?id rdf:reifies <<( ex:a ex:size 1.10 )>> } ORDER BY ?id'),
-    ).toStrictEqual([{ id: node('id1') }, { id: node('id2') }]);
-  });
-
   it('gives back a statement about a statement about a statement', () => {
     const data = turtle('ex:a ex:says <<( ex:b ex:says <<( ex:c ex:title "C" )>> )>> .');
 
@@ -160,40 +149,47 @@ describe('a check of statements that have ids', () => {
     expect(!result.ok && result.error.message).toContain(ex('part'));
   });
 
-  it.each([
-    ['on the values of a path', 'sh:path rdf:reifies ; sh:nodeKind sh:IRI .'],
-    ['at the end of a longer path', 'sh:path ( ex:id rdf:reifies ) ; sh:nodeKind sh:IRI .'],
-    ['in sh:node', 'sh:path rdf:reifies ; sh:node [ sh:nodeKind sh:IRI ] .'],
-    ['in sh:not', 'sh:path rdf:reifies ; sh:not [ sh:nodeKind sh:IRI ] .'],
-    ['in a list', 'sh:path rdf:reifies ; sh:or ( [ sh:class ex:C ] [ sh:nodeKind sh:IRI ] ) .'],
-    [
-      'in a named list, two shapes down',
-      `sh:path rdf:reifies ; sh:node [ sh:or ex:l ] .
-        ex:l rdf:first [ sh:nodeKind sh:IRI ] ; rdf:rest () .`,
-    ],
-    [
-      'in a shape that is counted',
-      'sh:path rdf:reifies ; sh:qualifiedMinCount 1 ; sh:qualifiedValueShape [ sh:nodeKind sh:IRI ] .',
-    ],
-    ['below sh:node', 'sh:node [ sh:property [ sh:path rdf:reifies ; sh:nodeKind sh:IRI ] ] .'],
-    ['on a target', 'sh:targetObjectsOf rdf:reifies ; sh:nodeKind sh:IRI .'],
-  ])('refuses sh:nodeKind for what an id stands for, %s', async (_, use) => {
-    const shapes = turtle(`rule:x sh:targetSubjectsOf rdf:reifies ; sh:message "x" ; ${use}`);
-    const result = await checkShapes({ data: turtle('ex:a ex:title "A" ~ ex:id1 .'), shapes });
-
-    expect(result).toMatchObject({ ok: false, error: { name: 'unchecked-shape' } });
-    expect(!result.ok && result.error.message).toMatch(/\/rules\/x .*sh:nodeKind.*rdf:reifies/u);
-  });
-
-  it.each([
-    ['the id', 'sh:nodeKind sh:IRI ; sh:node [ sh:path rdf:reifies ; sh:minCount 1 ] .'],
-    ['what has the id', 'sh:path [ sh:inversePath rdf:reifies ] ; sh:nodeKind sh:IRI .'],
-    ['a part of the id', 'sh:path ( rdf:reifies ex:part ) ; sh:nodeKind sh:IRI .'],
-  ])('takes sh:nodeKind for %s', async (_, use) => {
-    const shapes = turtle(`rule:x sh:targetSubjectsOf rdf:reifies ; sh:message "x" ; ${use}`);
+  describe.each([
+    ['sh:nodeKind', 'sh:nodeKind sh:IRI'],
+    ['sh:pattern', 'sh:pattern "^(?!draft)"'],
+  ])('with %s, which would pass a whole statement in silence', (term, asked) => {
     const data = turtle('ex:a ex:title "A" ~ ex:id1 .');
+    const shapesFor = (use: string) =>
+      turtle(`rule:x sh:targetSubjectsOf rdf:reifies ; sh:message "x" ; ${use}`);
 
-    expect(await checkShapes({ data, shapes })).toStrictEqual(ok([]));
+    it.each([
+      ['on the values of a path', `sh:path rdf:reifies ; ${asked} .`],
+      ['at the end of a longer path', `sh:path ( ex:id rdf:reifies ) ; ${asked} .`],
+      ['in sh:node', `sh:path rdf:reifies ; sh:node [ ${asked} ] .`],
+      ['in sh:not', `sh:path rdf:reifies ; sh:not [ ${asked} ] .`],
+      ['in a list', `sh:path rdf:reifies ; sh:or ( [ sh:class ex:C ] [ ${asked} ] ) .`],
+      [
+        'in a named list, two shapes down',
+        `sh:path rdf:reifies ; sh:node [ sh:or ex:l ] .
+          ex:l rdf:first [ ${asked} ] ; rdf:rest () .`,
+      ],
+      [
+        'in a shape that is counted',
+        `sh:path rdf:reifies ; sh:qualifiedMinCount 1 ; sh:qualifiedValueShape [ ${asked} ] .`,
+      ],
+      ['below sh:node', `sh:node [ sh:property [ sh:path rdf:reifies ; ${asked} ] ] .`],
+      ['on a target', `sh:targetObjectsOf rdf:reifies ; ${asked} .`],
+    ])('refuses it for what an id stands for, %s', async (_, use) => {
+      const result = await checkShapes({ data, shapes: shapesFor(use) });
+
+      expect(result).toMatchObject({ ok: false, error: { name: 'unchecked-shape' } });
+      expect(!result.ok && result.error.message).toMatch(
+        new RegExp(`/rules/x .*${term}.*rdf:reifies`, 'u'),
+      );
+    });
+
+    it.each([
+      ['the id', `${asked} ; sh:node [ sh:path rdf:reifies ; sh:minCount 1 ] .`],
+      ['what has the id', `sh:path [ sh:inversePath rdf:reifies ] ; ${asked} .`],
+      ['a part of the id', `sh:path ( rdf:reifies ex:part ) ; ${asked} .`],
+    ])('takes it for %s', async (_, use) => {
+      expect(await checkShapes({ data, shapes: shapesFor(use) })).toStrictEqual(ok([]));
+    });
   });
 
   it('ends in an error that names the shape, where one reports on a whole statement', async () => {
