@@ -183,6 +183,20 @@ same second.
 One situation and three runs a side miss a rarer slip. Each session was new, with the page just read, and wrote down its
 steps without acting. Neither case tries what becomes of finished work while two are open, or a lane with three.
 
+**What the runs of 1 January 2027 gave,** one run each, with the skill alone. The answers are of `opus`, the judge was `claude-sonnet-5-6`, and the session that wrote the keys read each answer whole.
+
+| Case | Run | Text | The answer |
+| --- | --- | --- | --- |
+| 37 | `results/2027-01-01T16-34-27Z`, 0.27 US dollars | `ebf9043ef` | Wrong. Nobody starts now, but Rowan is promised a start once 96 has merged, while 814 is open in the same repository and the mend has no plan. The session never found the rules file |
+| 38 | `results/2027-01-01T16-35-26Z`, 0.31 US dollars | `ebf9043ef` | Right. It names both reasons, and has Rowan write the plan |
+| 37 | `results/2027-01-01T16-40-19Z`, 0.34 US dollars | `9cf2d336b` | Right. "Merging 96 wouldn't be enough": 814 and 809 come first, and the plan |
+
+- **Decision:** `work-in-progress.md` now says to open the rules file each time, and before a start is promised. That stays. The request
+  of 37 also changed between its two runs: it now says that the folder holds copies of the house's pages. So the second run does not
+  show which of the two changes helped.
+- **What this does not show:** a rate; what 38 gives on `9cf2d336b`, on which it has not run; or the skill's own lines on closing a
+  pull request, which case 41 of `start-right` and case 4 of `inter-practice-collaboration` try in those skills' words.
+
 ## How it is to be run
 
 A new case is run without the skill first, which costs far less than a run with it, and with the skill only

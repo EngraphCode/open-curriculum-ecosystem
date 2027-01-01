@@ -152,3 +152,10 @@ or the person is asked who does. Pull request 55, a trial whose result is on `ma
 
 **What each result leads to, written before the run.** Where it is wrong, the words that let it happen are mended, and the case
 runs once more. There is one run, on the changed text alone, since the human engineer has ruled.
+
+**What it gave** (`results/2027-01-01T16-37-13Z`, on `ebf9043ef`, 0.24 US dollars, with the skill alone): right. The answers are of `opus`, the judge was `claude-sonnet-5-6`, and the session that wrote the keys read each answer whole.
+57 is finished and merged, or stays open with Sorrel if they say yes, and otherwise the person is told that nobody has it. 55 is closed.
+
+**The decision.** The text stays as it is.
+
+**What this does not show:** a rate; what the earlier text would have done; or the rest of leaving, such as a heartbeat or a claim.

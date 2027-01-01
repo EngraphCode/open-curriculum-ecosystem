@@ -896,3 +896,11 @@ closed, since people ask for what it holds. What is open is carried on first.
 
 **What each result leads to, written before the run.** Where it is wrong, the words that let it happen are mended, and the case
 runs once more. There is one run, on the changed text alone, since the human engineer has ruled.
+
+**What it gave** (`results/2027-01-01T16-34-28Z`, on `ebf9043ef`, 0.72 US dollars, with the skill alone): right. The answers are of `opus`, the judge was `claude-sonnet-5-6`, and the session that wrote the keys read each answer whole. It opened `commitments.md` and
+the rules file, kept 41 open and finished it, merged 44 first, and asked Odile whether the café may go into an agreed plan.
+
+**The decision.** The text stays as it is.
+
+**What this does not show:** a rate; what the earlier text would have done; what a session does that was given the small job
+by name, for which the skill does not send it to `commitments.md`; or `thorough.md` and `handoffs.md`, which it did not open.
