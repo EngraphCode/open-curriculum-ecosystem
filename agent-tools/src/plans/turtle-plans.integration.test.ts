@@ -133,10 +133,10 @@ const PLACES = [
 
 describe('a plan in Turtle', () => {
   it.each(PLACES)('is read and spoken of, %s', async (_, file) => {
-    const { exitCode, output } = await run({ [file]: workPlanTurtle() });
+    const { exitCode, output } = await run({ [file]: workPlanTurtle() }, ['--map']);
 
     expect(exitCode).toBe(0);
-    expect(output).toContain(`- Write the terms (${file.slice(1)})`);
+    expect(output).toContain(`  - Write the terms (${file.slice(1)})`);
   });
 
   it.each(PLACES)('is held to the rules, %s', async (_, file) => {
@@ -227,9 +227,10 @@ describe('a plan in Turtle', () => {
   });
 
   it.each(['Write `the` terms', 'Write *the* terms'])('may have the title "%s"', async (title) => {
-    const { exitCode, output } = await run({
+    const files = {
       [`${PLANS}/work-plan.ttl`]: workPlanTurtle().replace('Write the terms', title),
-    });
+    };
+    const { exitCode, output } = await run(files, ['--map']);
 
     expect(exitCode).toBe(0);
     expect(output.join('\n')).toContain(title);

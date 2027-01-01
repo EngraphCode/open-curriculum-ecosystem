@@ -12,7 +12,7 @@ import type {
   WithoutAgreement,
   YieldedPlan,
 } from './answer-rows.js';
-import type { Answers, AnswersUnderErrors, MapNode, NobodyActing, NotReady } from './answers.js';
+import type { Answers, AnswersUnderErrors, Blocked, MapNode, NobodyActing } from './answers.js';
 import { inOrder } from './in-order.js';
 import { headOf, lineOf, LIST_UNDER_ERRORS, notReadLines, planText } from './plan-line.js';
 import { onOneLine, section } from './print.js';
@@ -23,7 +23,6 @@ const REASON_WORDS = {
 } as const;
 
 const ACTING_WORDS = {
-  'nothing-ready': 'has open work, and none of it is ready',
   'all-ended': 'its work has all ended, and it is still live',
   'no-live-plan': 'is active and has no live delivery plan',
 } as const;
@@ -40,7 +39,7 @@ const progressLine = ({ plan, open, done, stopped }: LivePlan): string =>
 const blockerLine = ({ reason, other }: BlockedRow): string =>
   onOneLine(`  - ${REASON_WORDS[reason]} ${planText(other)}`);
 
-const notReadyLines = ({ plan, blockers }: NotReady): readonly string[] => [
+const blockedLines = ({ plan, blockers }: Blocked): readonly string[] => [
   headOf(plan),
   ...blockers.map(blockerLine),
 ];
@@ -140,8 +139,7 @@ export interface AnswerSections {
   /** Empty where each could be looked up. */
   readonly requestsNotLookedUp: readonly string[];
   readonly inProgress: readonly string[];
-  readonly ready: readonly string[];
-  readonly notReady: readonly string[];
+  readonly blocked: readonly string[];
   readonly nobodyActing: readonly string[];
   readonly yielded: readonly string[];
   readonly unwrittenProofs: readonly string[];
@@ -160,8 +158,7 @@ export function printAnswers(answers: Answers, leftOut: readonly string[]): Answ
     requests,
     requestsNotLookedUp,
     inProgress,
-    ready,
-    notReady,
+    blocked,
     nobodyActing,
     yielded,
     unwrittenProofs,
@@ -171,8 +168,11 @@ export function printAnswers(answers: Answers, leftOut: readonly string[]): Answ
   return {
     ...printRequests({ requests, requestsNotLookedUp }, leftOut),
     inProgress: section('In progress', inProgress.map(progressLine).toSorted(inOrder)),
-    ready: section('Ready', ready.map(headOf)),
-    notReady: section('Not ready', notReady.flatMap(notReadyLines), String(notReady.length)),
+    blocked: section(
+      'Waits for another, or conflicts with it',
+      blocked.flatMap(blockedLines),
+      String(blocked.length),
+    ),
     nobodyActing: section(
       'Stated with nobody acting',
       nobodyActing.map(actingLine).toSorted(inOrder),

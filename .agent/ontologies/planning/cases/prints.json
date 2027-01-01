@@ -1,7 +1,7 @@
 {
   "prints": [
     {
-      "says": "one plan is ready and one waits",
+      "says": "one plan waits for another",
       "changes": [],
       "sections": {
         "requests": [
@@ -12,9 +12,8 @@
           "In progress (1)",
           "- The shelf and its list (example/delivery-plans/shelf.md): 2 open, 1 done, 0 stopped"
         ],
-        "ready": ["Ready (1)", "- List the tools (example/work-plans/list.md)"],
-        "notReady": [
-          "Not ready (1)",
+        "blocked": [
+          "Waits for another, or conflicts with it (1)",
           "- Put up the sign (example/work-plans/sign.md)",
           "  - waits for List the tools (example/work-plans/list.md)"
         ],
@@ -24,18 +23,18 @@
           "- The vision of the tool library (example/planning-vision.md)",
           "  - Neighbours borrow before they buy (example/initiatives/borrowing.md): active",
           "    - The first loans (example/strategic-plans/first-loans.md): active",
+          "      - The loans book (example/delivery-plans/book.md): named",
           "      - The shelf and its list (example/delivery-plans/shelf.md): live",
           "        - Label the shelf (example/work-plans/label.md): done",
           "        - List the tools (example/work-plans/list.md): open",
           "          - Find which tools have two names (example/job-cards/which-names.md)",
-          "        - Put up the sign (example/work-plans/sign.md): open",
-          "      - The loans book (example/delivery-plans/book.md): named"
+          "        - Put up the sign (example/work-plans/sign.md): open"
         ],
         "withoutAgreement": ["Goes ahead without an agreement of its own (0)", "none"]
       }
     },
     {
-      "says": "the later of two that conflict is held back",
+      "says": "both of two that conflict are named, and neither comes first",
       "changes": [
         {
           "in": "example/work-plans/sign.md",
@@ -57,16 +56,17 @@
         }
       ],
       "sections": {
-        "ready": ["Ready (1)", "- List the tools (example/work-plans/list.md)"],
-        "notReady": [
-          "Not ready (1)",
+        "blocked": [
+          "Waits for another, or conflicts with it (2)",
+          "- List the tools (example/work-plans/list.md)",
+          "  - cannot run beside Put up the sign (example/work-plans/sign.md)",
           "- Put up the sign (example/work-plans/sign.md)",
           "  - cannot run beside List the tools (example/work-plans/list.md)"
         ]
       }
     },
     {
-      "says": "a critical advisory comes before new work",
+      "says": "what restores a thing in use stands under the vision",
       "changes": [
         {
           "copy": "example/work-plans/list.md",
@@ -90,23 +90,18 @@
         }
       ],
       "sections": {
-        "ready": [
-          "Ready (2)",
-          "- Mend the list (example/work-plans/alone.md)",
-          "- List the tools (example/work-plans/list.md)"
-        ],
         "map": [
           "What serves what (10)",
           "- The vision of the tool library (example/planning-vision.md)",
           "  - Mend the list (example/work-plans/alone.md): open",
           "  - Neighbours borrow before they buy (example/initiatives/borrowing.md): active",
           "    - The first loans (example/strategic-plans/first-loans.md): active",
+          "      - The loans book (example/delivery-plans/book.md): named",
           "      - The shelf and its list (example/delivery-plans/shelf.md): live",
           "        - Label the shelf (example/work-plans/label.md): done",
           "        - List the tools (example/work-plans/list.md): open",
           "          - Find which tools have two names (example/job-cards/which-names.md)",
-          "        - Put up the sign (example/work-plans/sign.md): open",
-          "      - The loans book (example/delivery-plans/book.md): named"
+          "        - Put up the sign (example/work-plans/sign.md): open"
         ]
       }
     },
@@ -129,7 +124,6 @@
           "In progress (1)",
           "- The shelf and its list (example/delivery-plans/shelf.md): 0 open, 3 done, 0 stopped"
         ],
-        "ready": ["Ready (0)", "none"],
         "nobodyActing": [
           "Stated with nobody acting (1)",
           "- The shelf and its list (example/delivery-plans/shelf.md): its work has all ended, and it is still live"
@@ -171,7 +165,7 @@
       }
     },
     {
-      "says": "a job of the second stage is not ready while the first is open, with no wait written",
+      "says": "a job of the second stage waits while the first is open, with no wait written",
       "changes": [
         {
           "in": "example/work-plans/sign.md",
@@ -180,9 +174,8 @@
         }
       ],
       "sections": {
-        "ready": ["Ready (1)", "- List the tools (example/work-plans/list.md)"],
-        "notReady": [
-          "Not ready (1)",
+        "blocked": [
+          "Waits for another, or conflicts with it (1)",
           "- Put up the sign (example/work-plans/sign.md)",
           "  - waits for List the tools (example/work-plans/list.md)"
         ]
@@ -246,12 +239,12 @@
         }
       ],
       "sections": {
-        "notReady": [
-          "Not ready (2)",
-          "- The job of more-1 (example/work-plans/more-1.md)",
-          "  - waits for The shelf and its list (example/delivery-plans/shelf.md)",
+        "blocked": [
+          "Waits for another, or conflicts with it (2)",
           "- Put up the sign (example/work-plans/sign.md)",
-          "  - waits for List the tools (example/work-plans/list.md)"
+          "  - waits for List the tools (example/work-plans/list.md)",
+          "- The job of more-1 (example/work-plans/more-1.md)",
+          "  - waits for The shelf and its list (example/delivery-plans/shelf.md)"
         ]
       },
       "also": [
@@ -771,23 +764,6 @@
           "  - settled, since 01a2b0de-6d9b-7edc-841a-d65c3f4129fa took its place"
         ]
       }
-    },
-    {
-      "says": "a repair that is one job card comes before new work",
-      "changes": [
-        {
-          "write": "example/job-cards/ladder-line.md",
-          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
-        }
-      ],
-      "sections": {
-        "ready": [
-          "Ready (2)",
-          "- Put back the line on the ladder (example/job-cards/ladder-line.md)",
-          "- List the tools (example/work-plans/list.md)"
-        ]
-      },
-      "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
     },
     {
       "says": "a plan has yielded, and this repository is read alone",
@@ -1505,7 +1481,7 @@
       "sections": {
         "events": [
           "What has happened (1)",
-          "- Neighbours borrow before they buy (example/initiatives/borrowing.md): it has ended as `met`, and its impact has come about. It no longer holds its `priority`"
+          "- Neighbours borrow before they buy (example/initiatives/borrowing.md): it has ended as `met`, and its impact has come about"
         ]
       }
     },
@@ -1536,7 +1512,7 @@
       "sections": {
         "events": [
           "What has happened (1)",
-          "- Neighbours mend together (example/initiatives/repair.md): it has ended as `retired`, and its impact has not come about. It no longer holds its `priority`"
+          "- Neighbours mend together (example/initiatives/repair.md): it has ended as `retired`, and its impact has not come about"
         ]
       }
     },

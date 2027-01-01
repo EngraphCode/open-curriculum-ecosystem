@@ -24,8 +24,6 @@ SELECT ?plan ?title ?event ?count ?done WHERE { ?plan plan:happened ?event ; pla
 SELECT ?plan ?title ?text WHERE { ?plan plan:notAdvanced ?text ; plan:title ?title }`,
   'goals-in-force.rq': `${PREFIX}
 SELECT ?set ?since ?goal ?place ?text WHERE { ?set plan:inForceSince ?since }`,
-  'candidates.rq': `${PREFIX}
-SELECT ?plan ?title WHERE { ?plan a plan:WorkPlan ; plan:title ?title }`,
   'blocked.rq': `${PREFIX}
 SELECT ?plan ?title ?reason ?other ?otherTitle WHERE { ?plan plan:blockedBy ?reason }`,
   'live-plans.rq': `${PREFIX}

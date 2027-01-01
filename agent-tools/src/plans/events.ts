@@ -104,7 +104,7 @@ function wordsOf(row: Happened): string {
   }
   if (row.event === 'ended') {
     const impact = row.isDropped ? 'has not come about' : 'has come about';
-    return `it has ended as \`${row.as}\`, and its impact ${impact}. It no longer holds its \`priority\``;
+    return `it has ended as \`${row.as}\`, and its impact ${impact}`;
   }
   const plans = row.count === 1 ? 'delivery plan' : 'delivery plans';
   return `it has started ${String(row.count)} ${plans}, and its \`appetite\` is ${row.appetite}. Whoever runs it steps back, and what is in hand goes on`;

@@ -69,7 +69,7 @@ export const printDerived = (derived: PlanningGraph['derived']): readonly string
     )
     .toSorted(inOrder);
 
-const NO_RULE_RUN = 'No rule was run, and which work is ready is not known.';
+const NO_RULE_RUN = 'No rule was run, and what waits for what is not known.';
 
 /**
  * The errors of a check, and under them what asks for a review, each under a heading with their

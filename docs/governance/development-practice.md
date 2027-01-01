@@ -337,7 +337,7 @@ the current understanding.
   Extract permanent knowledge to ADRs before archiving a plan.
 - The skill `plan` says what a plan holds and where it stands.
   `pnpm agent-tools:plans` prints which plans under
-  `.agent/plans/tiers/` are in progress or ready.
+  `.agent/plans/tiers/` are in progress.
 - Reconcile parent when child changes runtime truth: a child plan
   that evolves runtime architecture must reconcile the parent plan
   and any closure proof in the same session. Otherwise the parent

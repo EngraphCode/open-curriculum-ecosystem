@@ -219,10 +219,12 @@ WHERE { ?subject plan:title ?is . GRAPH plan:onMain { ?subject plan:title ?was }
       'a print that is not word for word',
       {
         [PRINTS]: JSON.stringify({
-          prints: [{ says: 'all is ready', changes: [], sections: { ready: ['Ready (2)'] } }],
+          prints: [
+            { says: 'two are live', changes: [], sections: { inProgress: ['In progress (2)'] } },
+          ],
         }),
       },
-      String.raw`The print in which all is ready has in ready: Ready (1)\n- Write the terms (alpha/work-plan.md)`,
+      String.raw`The print in which two are live has in inProgress: In progress (1)\n- The terms (alpha/delivery-plan.md): 1 open, 0 done, 0 stopped`,
     ],
   ])('ends with 1 for %s', async (_, changed, line) => {
     const { exitCode, errors } = await run(changed);

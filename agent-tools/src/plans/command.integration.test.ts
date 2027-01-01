@@ -120,10 +120,7 @@ WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
         'In progress (1)',
         '- The terms (alpha/plans/delivery-plan.ttl): 1 open, 0 done, 0 stopped',
         '',
-        'Ready (1)',
-        '- Write the terms (alpha/plans/work-plan.ttl)',
-        '',
-        'Not ready (0)',
+        'Waits for another, or conflicts with it (0)',
         'none',
         '',
         'Stated with nobody acting (0)',
@@ -143,6 +140,35 @@ WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
         '  - Write the terms (alpha/plans/work-plan.ttl)',
       ],
     });
+  });
+
+  it('names a plan that waits with what it waits for, and both of two that conflict', async () => {
+    const files = {
+      ...ontologyTree,
+      ...plans,
+      '/plans/read.ttl': anotherWorkPlan(),
+      [`${IN}/queries/answers/blocked.rq`]: `PREFIX plan: <https://example.org/oce/planning#>
+SELECT ?plan ?title ?reason ?other ?otherTitle WHERE {
+  VALUES (?title ?reason ?otherTitle) {
+    ("Read the terms" "conflicts" "Write the terms")
+    ("Read the terms" "waits" "The terms")
+    ("Write the terms" "conflicts" "Read the terms")
+  }
+  ?plan plan:title ?title . ?other plan:title ?otherTitle
+} ORDER BY ?title ?reason`,
+    };
+
+    const { output } = await runPlans(files, '--root', 'alpha=/plans');
+
+    const from = output.indexOf('Waits for another, or conflicts with it (2)');
+    expect(output.slice(from, output.indexOf('', from))).toStrictEqual([
+      'Waits for another, or conflicts with it (2)',
+      '- Read the terms (alpha/plans/read.ttl)',
+      '  - cannot run beside Write the terms (alpha/plans/work-plan.ttl)',
+      '  - waits for The terms (alpha/plans/delivery-plan.ttl)',
+      '- Write the terms (alpha/plans/work-plan.ttl)',
+      '  - cannot run beside Read the terms (alpha/plans/read.ttl)',
+    ]);
   });
 
   it('gives the rules the time that it was started at', async () => {
@@ -167,7 +193,7 @@ WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toMatch(
-      /- alpha\/plans\/work-plan\.ttl: duplicate-id: .*\n\nNo rule was run, and which work is ready is not known\.$/u,
+      /- alpha\/plans\/work-plan\.ttl: duplicate-id: .*\n\nNo rule was run, and what waits for what is not known\.$/u,
     );
   });
 
@@ -300,7 +326,9 @@ WHERE {
     const notAsked = await runPlans({ ...ontologyTree, ...two }, '--root', 'alpha=/plans');
 
     expect(exitCode).toBe(0);
-    expect(notAsked.output).toContain('Ready (2)');
+    expect(notAsked.output).toContain(
+      '- The terms (alpha/plans/delivery-plan.ttl): 1 open, 0 done, 0 stopped',
+    );
     expect(output.join('\n')).toBe(
       notAsked.output.join('\n').replace('To review (0)\nnone', `To review (1)\n${ASKED}`),
     );

@@ -27,7 +27,7 @@ export const originsOf = (
 ): ReadonlyMap<string, { repository: string; path: string }> =>
   new Map(plans.map((plan) => [at(plan), { repository: 'alpha', path: `${plan}.md` }]));
 
-/** A row of `candidates.rq`, of `idle.rq` or of `map.rq`. */
+/** A row of `idle.rq` or of `map.rq`. */
 export function planRow(plan: string, columns: Readonly<Record<string, string>> = {}): Row {
   return rowOf({ plan: at(plan), title: `The ${plan}`, ...columns });
 }
@@ -37,7 +37,6 @@ export function rowsOf(rows: Partial<AnswerRows>): AnswerRows {
   return {
     requests: [],
     requestsNotLookedUp: [],
-    candidates: [],
     blocked: [],
     livePlans: [],
     idle: [],

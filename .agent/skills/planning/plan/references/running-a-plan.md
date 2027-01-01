@@ -17,7 +17,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when you hold a del
 
 ## Take each job
 
-1. **Run the plans command, and take the first job of your plan under `Ready`.** If none is there, `Not ready` names what each one waits for, and [the page on waiting](waiting.md) says what can be done. `Ready` is no leave to start: the check does not hold the rules in `.agent/rules/planning-and-delivery.md` yet.
+1. **Run the plans command, and take a job of your plan that waits for no other.** `Waits for another, or conflicts with it` names what each of the rest waits for, and [the page on waiting](waiting.md) says what can be done. Of two that conflict it names both: take one, and the other when that has ended. That a job is not named there is no leave to start: the check does not hold the rules in `.agent/rules/planning-and-delivery.md` yet. Rule 21 there gives the order in which to take work.
 2. **See that nobody has it.** A started job is still printed, so look at the open branches and pull requests.
 3. **Start one agent for the job. Its brief is the work plan itself:** the path of the file and the checkout or commit that holds it, with what `roles.md` asks of every brief, and nothing that adds to the job. If the job needs more, mend the plan and commit it first. If you may start no Implementer, do the job yourself.
 4. **Test a job card before its first run.** It gives a made-up example of each mark or outcome, and somebody who did not write it answers [its five questions](special-cases.md). Where nobody else can, run a copy on a few of the things and read what comes back.

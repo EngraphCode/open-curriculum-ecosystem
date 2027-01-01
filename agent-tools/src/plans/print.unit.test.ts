@@ -76,7 +76,7 @@ describe('printCheck', () => {
       'Errors (1)',
       '- beta/a.md: proof-kind: the kind is on the list [kind]',
       '',
-      'No rule was run, and which work is ready is not known.',
+      'No rule was run, and what waits for what is not known.',
     ]);
   });
 

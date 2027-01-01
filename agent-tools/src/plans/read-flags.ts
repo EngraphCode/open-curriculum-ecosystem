@@ -32,8 +32,8 @@ a number that is passed. No plan is refused for it: whoever goes past the limit 
 steps back first. With no error, it prints what has happened,
 which refuses nothing: an appetite used up, an initiative that has ended, and one thing repaired for
 the third time, also while that repair is in hand; what is in progress;
-which work plans are ready, in the order in which to take them up; what each of the others waits
-for; what is stated with nobody acting on it; which goals of a strategic plan no
+which work plans wait for another or conflict with it, and with which; what is stated with nobody
+acting on it; which goals of a strategic plan no
 delivery plan advances yet; which proofs nobody writes yet, since they name no
 file; and the upkeep that goes ahead, or has
 ended, without an agreement of its own, with what it restores: small bug fixes, answers to critical

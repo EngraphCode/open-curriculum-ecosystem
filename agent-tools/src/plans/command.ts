@@ -1,6 +1,6 @@
 /**
  * The `plans` command: read plans, check them, and print what is wrong, what to review and, with
- * nothing wrong, what is in progress, which work is ready, and what the rest waits for.
+ * nothing wrong, what is in progress, and what waits for what or conflicts with it.
  *
  * It is given the time, the file system, git and a source of chance, so nothing here reads a
  * clock or a disk by itself.
@@ -96,8 +96,7 @@ async function answerLines(
     lists.get('requestList') ?? [],
     lists.get('events') ?? [],
     printed.inProgress,
-    printed.ready,
-    printed.notReady,
+    printed.blocked,
     printed.nobodyActing,
     lists.get('notAdvanced') ?? [],
     printed.yielded,

@@ -33,7 +33,7 @@ what each thing that a plan holds is for.
    It also writes, for a job card, whose id is its version, the address of the card. Take every other id
    from `--ids`. It refuses a new file until the title is written, and the text of each decision, criterion and proof.
 4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
-   prints which work is ready.
+   prints what is in progress, and which work plans wait for another or conflict with one.
 
 The commands are run from the root of this repository, and need `pnpm agent-tools:build` first, and again after a pull.
 After a pull that changes the packages below it, run `pnpm turbo run build --filter=@oaknational/agent-tools...`

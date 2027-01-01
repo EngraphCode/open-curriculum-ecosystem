@@ -4,7 +4,7 @@
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT DISTINCT ?plan ?title ?parent ?place ?state
+SELECT DISTINCT ?plan ?title ?parent ?state
 WHERE {
   ?plan a/rdfs:subClassOf plan:Plan ;
     plan:title ?title .
@@ -17,7 +17,6 @@ WHERE {
         plan:readFrom ?repository .
     }
   }
-  OPTIONAL { ?plan (plan:priority|plan:place) ?place }
   OPTIONAL { ?plan plan:state/rdfs:label ?state }
 }
-ORDER BY ?place ?plan
+ORDER BY ?title ?plan

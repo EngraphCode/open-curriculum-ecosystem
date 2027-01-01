@@ -32,7 +32,6 @@ const ANSWERS_FOLDER = `${ONTOLOGY_FOLDER}/queries/answers`;
 const QUERY_NAMES = [
   'requests',
   'requests-not-looked-up',
-  'candidates',
   'blocked',
   'live-plans',
   'idle',
@@ -185,7 +184,6 @@ export function askAnswers(
   const answers = answersOf(
     {
       ...underErrorRows(rows.value),
-      candidates: rowsOf('candidates'),
       blocked: rowsOf('blocked'),
       livePlans: rowsOf('live-plans'),
       idle: rowsOf('idle'),
