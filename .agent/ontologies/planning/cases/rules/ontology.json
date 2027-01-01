@@ -409,7 +409,7 @@
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;\n  sh:severity sh:Violation .",
+              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;\n  sh:severity sh:Violation .",
               "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  sh:severity sh:Violation ."
             }
           ],
@@ -420,8 +420,8 @@
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;\n  sh:severity sh:Violation .",
-              "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;\n  sh:severity sh:Info ."
+              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;\n  sh:severity sh:Violation .",
+              "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;\n  sh:severity sh:Info ."
             }
           ],
           "also": ["ontology-version at all plans"]
@@ -431,7 +431,7 @@
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;",
               "to": "rdfs:comment \"\" ;"
             },
             {
@@ -444,7 +444,7 @@
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;",
               "to": "rdfs:comment \" \" ;"
             },
             {
@@ -457,7 +457,7 @@
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;",
               "to": "rdfs:comment rdfs:label ;"
             },
             {
@@ -470,8 +470,8 @@
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
-              "to": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" , \"\" ;"
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;",
+              "to": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" , \"\" ;"
             },
             {
               "stampOntology": true

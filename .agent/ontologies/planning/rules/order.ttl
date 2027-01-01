@@ -19,7 +19,7 @@ rule:place-taken-twice a plan:Rule ;
 
 rule:wait-cycle a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a" ;
-  rdfs:comment "Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it." ;
+  rdfs:comment "Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries." ;
   sh:severity sh:Violation .
 
 rule:waits-for-dropped a plan:Rule ;

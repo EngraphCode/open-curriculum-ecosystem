@@ -69,6 +69,68 @@
         "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
         "to": ""
       }
+    ],
+    "the shelf, which is live, has its place after the book": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "place: 2\n",
+        "to": "place: 3\n"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "state: live\nkind: new work\nplace: 1\n",
+        "to": "state: live\nkind: new work\nplace: 2\n"
+      },
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "place: 3\n",
+        "to": "place: 1\n"
+      },
+      {
+        "agree": "example/delivery-plans/shelf.md"
+      }
+    ],
+    "a further plan has its place after the book, and is written in full": [
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-1.md",
+        "title": "More of it 1"
+      },
+      {
+        "copy": "example/work-plans/label.md",
+        "to": "example/work-plans/more-1.md",
+        "title": "The job of more-1"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "state: named\nkind: new work\nplace: 2",
+        "to": "state: written\nkind: new work\nplace: 3"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "after two open mornings.\n",
+        "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "plan: {shelf}",
+        "to": "plan: b0000009-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+        "to": "  - example/shelf/more-1.md"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+        "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "state: done",
+        "to": "state: open"
+      }
     ]
   },
   "cases": [
@@ -371,20 +433,6 @@
           }
         },
         {
-          "at": ["example/delivery-plans/shelf.md"],
-          "changes": [
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "title: The shelf and its list\n",
-              "to": "title: The shelf and its list\nwaits_for:\n  - id: {new1}\n    plan: {book}\n"
-            }
-          ],
-          "also": [
-            "starts-too-early at example/delivery-plans/shelf.md",
-            "starts-too-early at example/work-plans/label.md"
-          ]
-        },
-        {
           "at": ["example/work-plans/list.md"],
           "changes": [
             {
@@ -400,7 +448,10 @@
               "from": "    plan: {label}\n",
               "to": "    plan: {sign}\n"
             }
-          ]
+          ],
+          "says": {
+            "example/work-plans/list.md": "This plan has to wait for Put up the sign (example/work-plans/sign.md), which a later pull request of the same stage carries. Take out a wait on the way from the one to the other, or change the `place` of a pull request."
+          }
         },
         {
           "at": ["example/work-plans/list.md"],
@@ -534,6 +585,23 @@
         [
           {
             "do": "the sign and the list stand in one stage, in two pull requests"
+          }
+        ],
+        [
+          {
+            "copy": "example/delivery-plans/book.md",
+            "to": "example/delivery-plans/more.md",
+            "title": "More of it"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "place: 2\n",
+            "to": "place: 3\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "title: The loans book\n",
+            "to": "title: The loans book\nwaits_for:\n  - id: {new1}\n    plan: b0000009-0000-7000-8000-00000000002a\n"
           }
         ]
       ]
@@ -1002,6 +1070,16 @@
             "in": "example/work-plans/sign.md",
             "from": "state: done\n",
             "to": "state: reopened\n"
+          }
+        ],
+        [
+          {
+            "do": "the shelf, which is live, has its place after the book"
+          }
+        ],
+        [
+          {
+            "do": "a further plan has its place after the book, and is written in full"
           }
         ]
       ]

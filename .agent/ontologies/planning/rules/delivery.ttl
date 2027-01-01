@@ -41,17 +41,3 @@ rule:tripwire-own a plan:Rule ;
   dcterms:identifier "01a2aea3-130c-7cce-938e-eb9fefd75738" ;
   rdfs:comment "Compares the limit of each tripwire with the stopping criteria of the plan." ;
   sh:severity sh:Violation .
-
-rule:written-out-of-turn a plan:Rule ;
-  dcterms:identifier "01a2b3ef-0d18-7ae1-820f-68fe23904f21" ;
-  rdfs:comment "Compares the state of each delivery plan with those of the plans before it in the order of their strategic plan." ;
-  plan:meansState plan:named , plan:written , plan:live , plan:yielded ;
-  sh:severity sh:Violation .
-[] a owl:Axiom ; owl:annotatedSource rule:written-out-of-turn ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;
-  plan:meansStateBecause "A plan before it that is only named has not had its turn, neither to be written nor to be begun. One that was stopped has." .
-[] a owl:Axiom ; owl:annotatedSource rule:written-out-of-turn ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:written ;
-  plan:meansStateBecause "A plan is written in full only when it is the next one. One that is only written has not begun, and so the plans after it do not begin." .
-[] a owl:Axiom ; owl:annotatedSource rule:written-out-of-turn ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
-  plan:meansStateBecause "A plan is begun only when it is the next one." .
-[] a owl:Axiom ; owl:annotatedSource rule:written-out-of-turn ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
-  plan:meansStateBecause "A plan that gave up its live place was begun, and its turn is asked as that of a live one is." .

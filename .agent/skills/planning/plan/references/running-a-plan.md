@@ -5,7 +5,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when you hold a del
 ## Open the plan
 
 1. **See that it is agreed.** Its strategic plan has `p:hasAgreement`. If it has not, start nothing: first have it agreed, by step 7 of the skill. Upkeep goes by [its own page](upkeep.md#when-it-needs-a-yes).
-2. **See that it is the next one:** the lowest `p:place` among the delivery plans of its strategic plan that have not ended, with nothing left in its `p:waitsFor`. The command refuses to have it `live` while one before it is still `named` or `written`. If it is only `named`, write it in full first, with its first work plan, by step 3 of the skill.
+2. **See that nothing holds it back:** each plan that its `p:waitsFor` names is `done`, and none that it conflicts with is `live`. Of several that can start, take one by rule 21 of `.agent/rules/planning-and-delivery.md`. If it is only `named`, write it in full first, with its first work plan, by step 3 of the skill.
 3. **See that the owner has signed its list of objectives,** if it is a new delivery plan, and that the plan has been [held against the owner's own words](#the-owners-own-words). Until then, start nothing.
 4. **See that each `observation` of its jobs says what is looked at,** where, and what would show that the criterion is not met. Where the proof's `p:shows` lacks it, write it in and merge that before the first job starts: the command refuses a job that ends with other proofs than main has.
 5. **Make it `live`, on the branch of its first job,** once `.agent/rules/planning-and-delivery.md` lets a new delivery plan start: change its `p:state`, stamp it, run the plans command and commit.

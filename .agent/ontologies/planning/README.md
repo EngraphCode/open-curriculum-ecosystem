@@ -285,8 +285,7 @@ It does not say:
   `starts-too-early` holds this for each plan that has started or is done, also where `main` has it so already;
 - **whether a plan is named, or follows from its delivery plan or a stage.** `waits-for-dropped` and
   `one-relation-each` ask for what is named, so they read `plan:waitsFor` and `plan:measuredBy` themselves;
-- **the order by `plan:place`** of delivery plans, or of the pull requests of one stage. `wait-cycle` compares it with both.
-  `written-out-of-turn` holds the turn of delivery plans.
+- **the order by `plan:place`** of the pull requests of one stage. `wait-cycle` compares it with what must end first.
 
 ## Comparing two places
 
