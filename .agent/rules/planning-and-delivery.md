@@ -55,5 +55,5 @@ In their words, or in words that they agreed to, where "I" and "me" are the huma
 ## What computes and what judges
 
 27. Programs compute, agents judge.
-28. Ontologies describe shapes, not value, impact or whether the work is worth doing.
+28. Ontologies describe shapes. They can require a plan to state its value and impact, but they cannot judge them, or whether the work is worth doing.
 29. A skill can help an agent understand what it should look for to judge worth in a given circumstance.
