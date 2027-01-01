@@ -1375,3 +1375,14 @@ Each was seen once.
   The formatter passes over `.agent/ontologies/`, so the change showed 768 changed lines where 447 were meant. What it
   changes: after a script has written one of these files, give its text to the formatter on standard input under another
   name, such as `x.json`, since the committed files are in exactly that form, and read the difference before the commit.
+
+## 2027-01-01: taking `carried-once` out of the check of plans (an Implementer for 4cc331)
+
+Each was seen once.
+
+- **The rule `carried-once` was taken out on purpose, and is not to be built again as it was.** It refused each work plan of
+  a delivery plan that has no stages yet. The human engineer agreed to the correction on 1 January 2027.
+- **Once a rule or a query of the ontology has changed, every case fails until the ontology is stamped.** Each line says
+  `is refused by ontology-version at all plans`, which hides what the change itself did. Six runs, of three minutes
+  together, told nothing. What it changes: run `pnpm agent-tools:plans --stamp-ontology` after the last edit and before the
+  first run of the cases, and not at the end.
