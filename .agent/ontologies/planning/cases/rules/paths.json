@@ -923,6 +923,17 @@
               "mainHeldThis": true
             }
           ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "do": "a test that is not there proves the shelf"
+            },
+            {
+              "do": "the sign is stopped"
+            }
+          ]
         }
       ],
       "twins": [
@@ -1111,14 +1122,6 @@
           },
           {
             "do": "the shelf and its open work are stopped"
-          }
-        ],
-        [
-          {
-            "do": "a test that is not there proves the shelf"
-          },
-          {
-            "do": "the sign is stopped"
           }
         ],
         [

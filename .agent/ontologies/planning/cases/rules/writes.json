@@ -249,6 +249,10 @@
               "keep": "agreement",
               "of": "example/delivery-plans/shelf.md"
             }
+          ],
+          "also": [
+            "not-agreed at example/work-plans/alone.md",
+            "not-agreed at example/work-plans/beside.md"
           ]
         },
         {

@@ -49,5 +49,5 @@ rule:goal-part-held-once a plan:Rule ;
 
 rule:goal-accepted-after-signed a plan:Rule ;
   dcterms:identifier "01a2c72a-bdef-7883-86c6-d6aa74295100" ;
-  rdfs:comment "Compares the time of each acceptance with that of the human engineer's signature under the set, but for one that the main branch has, where what was accepted has the same statements as there." ;
+  rdfs:comment "Compares the time of each acceptance with that of the human engineer's signature under the set." ;
   sh:severity sh:Violation .

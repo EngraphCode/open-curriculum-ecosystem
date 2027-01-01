@@ -168,8 +168,8 @@ adds one decides. A line that is not for every class that has the property names
 rule for one property that stays: change its line.
 
 Three things are no matter of one property and one moment, and have a rule of their own. `accepted-stays` holds a plan, in
-the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to work that is
-called the answer to an advisory, a bug fix or maintenance, and that the main branch has as work which needs it, also before it starts.
+the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an
+agreement to work of every kind, whatever the main branch has.
 `started-left-main` keeps the plan itself.
 
 ## The goals above the plans
@@ -202,16 +202,15 @@ goals of that branch are compared only in the folder of plans that the check is 
 goals are not compared, and that is for a reviewer to see.
 
 **Each part has one place.** `goal-part-held-once` refuses a goal, a statement, a carrier, a signature or an acceptance that
-two things hold, so one acceptance ends one goal or one set. `goal-accepted-after-signed` refuses a new acceptance that is
-dated before the human engineer signed the set. One that the main branch has may be older than a new signature, as long as
-the statements of what was accepted are the same there, each with its place and text. Each time gives its zone.
+two things hold, so one acceptance ends one goal or one set. `goal-accepted-after-signed` refuses an acceptance that is
+dated before the human engineer signed the set, so a set with an acceptance is not signed again. Each time gives its zone.
 
 ## Comparing two texts of a plan
 
 Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:textMark`. It is worked out from what is
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
 comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
-which is of all but the `state`, the `requests` and the `paused`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
+which is of all but the `state`, the `requests` and the `paused`. The mark of a delivery plan carries a `plan:outlineMark` too, which no rule reads.
 `--stamp` writes both.
 
 A term is in a mark by its two names: the word that an author types for it, and its own name, which is what follows the

@@ -305,7 +305,10 @@
               "to": "kind: maintenance\n"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "not-agreed at example/job-cards/ladder-line.md"
+          ]
         }
       ]
     },
@@ -356,7 +359,10 @@
               "to": "    thing: {thing}\n"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "not-agreed at example/job-cards/ladder-line.md"
+          ]
         }
       ]
     },

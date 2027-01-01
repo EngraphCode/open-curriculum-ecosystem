@@ -2381,6 +2381,77 @@
               "do": "the set is signed again later"
             }
           ]
+        },
+        {
+          "at": ["example/goals/2027-01-05.ttl"],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "do": "main has the whole set as accepted"
+            },
+            {
+              "do": "the set is signed again later"
+            }
+          ]
+        },
+        {
+          "at": ["example/goals/2027-01-05.ttl"],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "do": "main has the second goal as accepted"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "\"Nobody has to ask.\"",
+              "to": "\"Nobody asks.\""
+            },
+            {
+              "do": "the set is signed again later"
+            }
+          ]
+        },
+        {
+          "at": ["example/goals/2027-01-05.ttl"],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "do": "main has the second goal as accepted"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "plan:hasGoalStatement g:21 ;",
+              "to": "plan:hasGoalStatement g:25 ;"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "g:21 a plan:GoalStatement",
+              "to": "g:25 a plan:GoalStatement"
+            },
+            {
+              "do": "the set is signed again later"
+            }
+          ]
+        },
+        {
+          "at": ["example/goals/2027-01-05.ttl"],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "do": "main has the second goal as accepted"
+            },
+            {
+              "do": "the set is signed again later"
+            }
+          ]
         }
       ],
       "twins": [
@@ -2397,65 +2468,6 @@
             "in": "example/goals/2027-01-05.ttl",
             "from": "g:51 a plan:GoalSignature ;",
             "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-01-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" .\ng:51 a plan:GoalSignature ;"
-          }
-        ],
-        [
-          {
-            "do": "goals"
-          },
-          {
-            "do": "main has the second goal as accepted"
-          },
-          {
-            "do": "the set is signed again later"
-          }
-        ],
-        [
-          {
-            "do": "goals"
-          },
-          {
-            "do": "main has the whole set as accepted"
-          },
-          {
-            "do": "the set is signed again later"
-          }
-        ],
-        [
-          {
-            "do": "goals"
-          },
-          {
-            "do": "main has the second goal as accepted"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "\"Nobody has to ask.\"",
-            "to": "\"Nobody asks.\""
-          },
-          {
-            "do": "the set is signed again later"
-          }
-        ],
-        [
-          {
-            "do": "goals"
-          },
-          {
-            "do": "main has the second goal as accepted"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "plan:hasGoalStatement g:21 ;",
-            "to": "plan:hasGoalStatement g:25 ;"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "g:21 a plan:GoalStatement",
-            "to": "g:25 a plan:GoalStatement"
-          },
-          {
-            "do": "the set is signed again later"
           }
         ]
       ]

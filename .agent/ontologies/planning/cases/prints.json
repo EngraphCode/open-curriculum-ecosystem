@@ -108,7 +108,8 @@
           "        - Put up the sign (example/work-plans/sign.md): open",
           "      - The loans book (example/delivery-plans/book.md): named"
         ]
-      }
+      },
+      "also": ["not-agreed at example/work-plans/alone.md"]
     },
     {
       "says": "every work plan of a live delivery plan has ended",
@@ -913,7 +914,12 @@
           "- Put back the hours of Saturday (example/work-plans/hours.md): bug fix, done. It restores The notice of opening hours (example/opening-hours.md)",
           "- Put back the line on the ladder (example/job-cards/ladder-line.md): bug fix, open. It restores The notice of opening hours (example/opening-hours.md)"
         ]
-      }
+      },
+      "also": [
+        "not-agreed at example/job-cards/ladder-line.md",
+        "not-agreed at example/work-plans/alone.md",
+        "not-agreed at example/work-plans/hours.md"
+      ]
     },
     {
       "says": "a bug fix was agreed to, one is of an accepted criterion, and a delivery plan of maintenance is only named",
@@ -998,7 +1004,11 @@
           "- Mend the list (example/work-plans/alone.md): maintenance, open. It restores The notice of opening hours (example/opening-hours.md)",
           "- Put back the line on the ladder (example/job-cards/ladder-line.md): maintenance, done. It restores The notice of opening hours (example/opening-hours.md)"
         ]
-      }
+      },
+      "also": [
+        "not-agreed at example/job-cards/ladder-line.md",
+        "not-agreed at example/work-plans/alone.md"
+      ]
     },
     {
       "says": "maintenance of an accepted criterion is named with the plan whose agreement covers it",
@@ -1139,7 +1149,12 @@
           "- The first loans (example/strategic-plans/first-loans.md): it has started 1 delivery plan, and its `appetite` is 1. Whoever runs it steps back, and what is in hand goes on",
           "- The notice of opening hours (example/opening-hours.md): it was repaired 3 times. Whoever repairs it next steps back, and looks for the cause"
         ]
-      }
+      },
+      "also": [
+        "not-agreed at example/work-plans/hours-2.md",
+        "not-agreed at example/work-plans/hours-3.md",
+        "not-agreed at example/work-plans/hours.md"
+      ]
     },
     {
       "says": "a strategic plan has started two delivery plans, one of them stopped, and its appetite allows two",
@@ -1211,7 +1226,10 @@
           "- The ladder for everybody (example/strategic-plans/yard.md): its criterion \"Every household can take the ladder from the yard.\" was repaired 3 times. Whoever repairs it next steps back, and looks for the cause"
         ]
       },
-      "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+      "also": [
+        "ended-with-unmet at example/strategic-plans/yard.md",
+        "not-agreed at example/work-plans/hours-4.md"
+      ]
     },
     {
       "says": "a strategic plan has one start left, and one thing was repaired twice, with a third repair open and maintenance done",
@@ -1261,7 +1279,13 @@
           "What has happened (1)",
           "- The notice of opening hours (example/opening-hours.md): it has 2 repairs done and 1 in hand. What is in hand goes on. Whoever runs it steps back now, and looks for the cause"
         ]
-      }
+      },
+      "also": [
+        "not-agreed at example/work-plans/hours-2.md",
+        "not-agreed at example/work-plans/hours-3.md",
+        "not-agreed at example/work-plans/hours-4.md",
+        "not-agreed at example/work-plans/hours.md"
+      ]
     },
     {
       "says": "one thing was repaired twice, a third repair was stopped, and maintenance is done",
@@ -1303,7 +1327,12 @@
       ],
       "sections": {
         "events": []
-      }
+      },
+      "also": [
+        "not-agreed at example/work-plans/hours-2.md",
+        "not-agreed at example/work-plans/hours-4.md",
+        "not-agreed at example/work-plans/hours.md"
+      ]
     },
     {
       "says": "of four repairs of one criterion one is done, one is opened again, one is live and one has yielded",
