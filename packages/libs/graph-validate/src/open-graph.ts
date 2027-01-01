@@ -17,8 +17,9 @@ import {
 
 import { engineFailure } from './engine-failure.js';
 import { withStore, type EngineStatement } from './engine-store.js';
-import { isHeldTerm, unsupportedObject, type PlainTerm } from './terms.js';
+import { isHeldTerm, type PlainTerm } from './terms.js';
 import type { GraphError } from './types.js';
+import { unsupportedObject } from './unsupported-object.js';
 
 /**
  * A graph that {@link withGraph} has made ready.

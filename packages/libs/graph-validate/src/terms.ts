@@ -8,12 +8,9 @@ import type {
   Literal,
   NamedNode,
   ObjectTerm,
-  Quad,
   SubjectTerm,
   TripleTerm,
 } from '@oaknational/graph-core/term';
-
-import type { GraphError } from './types.js';
 
 /** The property by which an id points to the statement that it stands for. */
 export const REIFIES = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies';
@@ -58,16 +55,6 @@ export function isHeldTerm(term: ObjectTerm): boolean {
  */
 export function isNode(term: HeldTerm | undefined): term is SubjectTerm {
   return term?.termType === 'NamedNode' || term?.termType === 'BlankNode';
-}
-
-/**
- * The error for a quad whose object cannot be held.
- */
-export function unsupportedObject(quad: Quad): GraphError {
-  return {
-    name: 'bad-term',
-    message: `The value of ${quad.predicate.value} on ${quad.subject.value} has a text with a base direction, which can be neither checked nor queried.`,
-  };
 }
 
 /** Turn an engine's statement into a term, or into `undefined` where a part of it cannot be one. */

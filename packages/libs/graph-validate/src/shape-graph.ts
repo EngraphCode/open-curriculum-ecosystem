@@ -9,8 +9,9 @@ import type { ObjectTerm, Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 import { DataFactory, Store, type Quad as EngineQuad } from 'n3';
 
-import { isHeldTerm, REIFIES, unsupportedObject } from './terms.js';
+import { isHeldTerm, REIFIES } from './terms.js';
 import type { GraphError } from './types.js';
+import { unsupportedObject } from './unsupported-object.js';
 
 /** What may be an object in the engine. The type that `n3` itself gives leaves out a statement. */
 type EngineObject = Parameters<Store['add']>[0]['object'];
