@@ -1364,21 +1364,21 @@ plan:gainNotRead plan:isProse false .
 plan:maxLines a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3ba0-7b51-a5a2-ac230d34c83d" ;
   rdfs:label "most lines"@en ;
-  skos:definition "The number of lines of the page of a plan of this level at which to look at the plan as a whole."@en ;
+  skos:definition "The number of lines of the page of a plan of this level past which the work on it stops for a step back."@en ;
   rdfs:domain owl:Class ;
   rdfs:range xsd:integer .
 
 plan:maxCharacters a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3ba0-75aa-8a78-2d4917e778e2" ;
   rdfs:label "most characters"@en ;
-  skos:definition "The number of characters of the page of a plan of this level at which to look at the plan as a whole."@en ;
+  skos:definition "The number of characters of the page of a plan of this level past which the work on it stops for a step back."@en ;
   rdfs:domain owl:Class ;
   rdfs:range xsd:integer .
 
 plan:maxFrontMatter a owl:DatatypeProperty ;
   dcterms:identifier "01a2aea2-f830-78cc-b417-6ca85636790c" ;
   rdfs:label "most in front matter"@en ;
-  skos:definition "The number of characters of the front matter of a plan of this level at which to look at the plan as a whole."@en ;
+  skos:definition "The number of characters of the front matter of a plan of this level past which the work on it stops for a step back."@en ;
   rdfs:domain owl:Class ;
   rdfs:range xsd:integer .
 
@@ -2372,7 +2372,7 @@ plan:priorityStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7fa6-9a0a-
 plan:placeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7617-8be8-fb3ecaaa7028" ; plan:ofProperty plan:place ; plan:staysFrom plan:never ;
   plan:staysBecause "It is set again when a plan comes, goes or is moved in the order." .
 plan:appetiteStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-796b-8924-40019568d771" ; plan:ofProperty plan:appetite ; plan:staysFrom plan:never ;
-  plan:staysBecause "It may be lowered at any time. `appetite-raised` shows one that is raised, and refuses nothing." .
+  plan:staysBecause "It may be lowered at any time. `appetite-raised` shows one that is raised, and asks for a step back." .
 plan:whyDroppedStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7b4a-be5b-3b67102806fd" ; plan:ofProperty plan:whyDropped ; plan:staysFrom plan:never ;
   plan:staysBecause "The reason may be made clearer, and goes when work is taken up again." .
 plan:reconsiderWhenStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7bb5-9080-ff9e971a0e53" ; plan:ofProperty plan:reconsiderWhen ; plan:staysFrom plan:never ;

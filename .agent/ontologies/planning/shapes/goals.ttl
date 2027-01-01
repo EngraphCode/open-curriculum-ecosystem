@@ -4,7 +4,6 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rule: <https://example.org/oce/planning-shapes#> .
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
-@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 # What one set of goals holds. What two sets say of each other, and what the main branch has, is held to by the queries in rules/goals.ttl.
 
@@ -16,18 +15,13 @@ rule:goal-set-goals a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A set of goals names one goal at least in `plan:hasGoal`, and each stands in the file as a `plan:Goal`." .
 
-rule:goal-set-size a sh:NodeShape ;
+rule:goal-set-size a sh:PropertyShape ;
   dcterms:identifier "01a2c6ce-de6f-7c34-878f-070e51c08ed0" ;
-  rdfs:comment "Counts the goals of a set that the human engineer signed after 2026-12-30T10:36:42Z, or has not signed." ;
+  rdfs:comment "Counts the goals of the set, and compares the number with the limit." ;
   sh:targetClass plan:GoalSet ;
-  sh:or (
-    [ sh:property [ sh:path plan:hasGoal ; sh:maxCount 3 ] ]
-    [ sh:property [ sh:path plan:hasGoalSignature ; sh:qualifiedMinCount 1 ; sh:qualifiedValueShape [ sh:property
-      [ sh:path plan:signedAs ; sh:hasValue plan:humanEngineer ] ,
-      [ sh:path plan:signedAt ; sh:minCount 1 ; sh:maxInclusive "2026-12-30T10:36:42Z"^^xsd:dateTime ] ] ] ]
-  ) ;
+  sh:path plan:hasGoal ; sh:maxCount 3 ;
   sh:severity sh:Warning ;
-  sh:message "This set has more than three goals, the number at which to look. This stops nothing. Which of them matter most now, and would one serve better as a plan or as an idea? Ask the human engineer, whose goals they are. Say in the pull request what came of it, or at which event the review is made. A set that they signed by 2026-12-30T10:36:42Z is not asked about." .
+  sh:message "This set is over its limit, which is 3 goals. The set is not refused. Whoever goes past the limit stops the work on it and steps back first, by step 1 of the skill `agree-goals`: which goals matter most now, and would one serve better as a plan or as an idea? The goals are the human engineer's, so ask them. Say in the pull request what came of it." .
 
 rule:goal-set-signatures a sh:NodeShape ;
   dcterms:identifier "01a2c6ce-de6f-7e5f-8370-c2762730598a" ;

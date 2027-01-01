@@ -8,5 +8,5 @@ WHERE {
   ?subject plan:appetite ?now .
   FILTER(?now > ?before)
   BIND(sh:Warning AS ?severity)
-  BIND(CONCAT("The `appetite` is ", STR(?now), " here, and ", STR(?before), " on the main branch. This stops nothing. The `appetite` says before the work starts how much the bet is worth, so that work which does not pay ends in time. So ask what has changed: is the outcome worth more than was thought, or does the work only take longer? The number that the human engineer agreed to is the lower one, so tell them of this one, and why. Say in the pull request what came of it, or at which event the review is made.") AS ?message)
+  BIND(CONCAT("The `appetite` is ", STR(?now), " here, and ", STR(?before), " on the main branch. The plan is not refused. Whoever raises the number stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: is the outcome worth more than was thought, or does the work only take longer? The human engineer agreed to the lower number, so tell them of this one, and why. Say in the pull request what came of it.") AS ?message)
 }

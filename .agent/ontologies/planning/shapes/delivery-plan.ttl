@@ -152,15 +152,15 @@ rule:delivery-plan-stages a sh:NodeShape ;
     [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:in ( plan:named ) ] ; sh:property [ sh:path plan:hasStage ; sh:minCount 1 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "A delivery plan has at least one of `stages`. One with `state: named` has none yet, and one that is stopped before it is written in full has none. Over two, the check asks for a look at the plan, and refuses nothing." .
+  sh:message "A delivery plan has at least one of `stages`. One with `state: named` has none yet, and one that is stopped before it is written in full has none. Over two, the plan is not refused, and the check asks for a step back." .
 
 rule:delivery-plan-stages-size a sh:PropertyShape ;
   dcterms:identifier "01a2d106-847d-726b-8a3b-6fe44146e7ad" ;
-  rdfs:comment "Counts the stages, and compares the number with the one at which to look." ;
+  rdfs:comment "Counts the stages, and compares the number with the limit." ;
   sh:targetClass plan:DeliveryPlan ;
   sh:path plan:hasStage ; sh:maxCount 2 ;
   sh:severity sh:Warning ;
-  sh:message "There are more than two `stages`, the number at which to look. This stops nothing. Look at the plan as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: could somebody use what the first stages make without the rest? Then that is a delivery plan of its own. Split it along its concepts, or leave it whole where it is one. Say in the pull request what came of it, or at which event the review is made." .
+  sh:message "The plan is over its limit, which is 2 `stages`. The plan is not refused. Whoever goes past the limit stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: could somebody use what the first stages make without the rest? Then that is a delivery plan of its own. Say in the pull request what came of it." .
 
 rule:delivery-plan-waits-for a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa59-7dec-b843-62b787990691" ;

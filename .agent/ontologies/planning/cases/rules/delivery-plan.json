@@ -545,15 +545,35 @@
         {
           "changes": [
             {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more-1.md",
+              "title": "One more job"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more-1.md"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "b0000009-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "stages:\n",
+              "to": "  - id: {new4}\n    when: before pull request\n    before:\n      id: {new5}\n      pull_request: {new2}\nstages:\n"
+            },
+            {
               "in": "example/delivery-plans/shelf.md",
               "from": "agreed:\n",
-              "to": "  - id: {new1}\n    place: 3\n    pull_requests:\n      - id: {new2}\n        place: 1\n        work_plans:\n          - id: {new3}\n            plan: {sign}\nagreed:\n"
+              "to": "  - id: {new1}\n    place: 3\n    pull_requests:\n      - id: {new2}\n        place: 1\n        work_plans:\n          - id: {new3}\n            plan: b0000009-0000-7000-8000-000000000018\nagreed:\n"
             }
-          ],
-          "also": [
-            "carried-once at example/work-plans/sign.md",
-            "pull-request-checkpoint at example/delivery-plans/shelf.md",
-            "wait-cycle at example/work-plans/sign.md"
           ],
           "asksAt": ["example/delivery-plans/shelf.md"]
         }

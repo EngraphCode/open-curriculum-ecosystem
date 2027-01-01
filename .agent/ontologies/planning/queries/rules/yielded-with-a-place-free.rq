@@ -22,5 +22,5 @@ WHERE {
     ?against plan:state plan:live .
   }
   BIND(sh:Warning AS ?severity)
-  BIND(CONCAT("This delivery plan has yielded its live place, and a live place is free: ", STR(?count), " of the 4 at which to look are taken over every repository read, and no other delivery plan of its strategic plan is live. This stops nothing. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: what does this one wait for, and who goes without while it waits? Then make it `live`, end it, or leave it `yielded` with a reason. Say in the pull request what came of it, or at which event the review is made.") AS ?message)
+  BIND(CONCAT("This delivery plan has yielded its live place, and a live place is free: ", STR(?count), " of 4 are taken over every repository read, and no other delivery plan of its strategic plan is live. The plan is not refused. Whoever runs it stops and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: what does it wait for, and who goes without while it waits? Then make it `live`, end it, or leave it `yielded` with a reason. Say in the pull request what came of it.") AS ?message)
 }

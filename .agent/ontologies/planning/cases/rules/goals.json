@@ -127,8 +127,31 @@
             },
             {
               "in": "example/goals/2027-01-05.ttl",
+              "from": "g:51 a plan:GoalSignature ;",
+              "to": "g:03 a plan:Goal ; plan:goalPlace 3 ; plan:hasGoalStatement g:31 ; plan:metWhen g:33 .\ng:31 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 3.\" .\ng:33 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 3 times.\" .\ng:04 a plan:Goal ; plan:goalPlace 4 ; plan:hasGoalStatement g:41 ; plan:metWhen g:43 .\ng:41 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 4.\" .\ng:43 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 4 times.\" .\ng:51 a plan:GoalSignature ;"
+            }
+          ],
+          "asksAt": ["example/goals/2027-01-05.ttl"]
+        },
+        {
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "  plan:hasGoal g:01 , g:02 ;\n",
+              "to": "  plan:hasGoal g:01 , g:02 , g:03 , g:04 ;\n"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "plan:coversGoal g:01 , g:02 ;",
+              "to": "plan:coversGoal g:01 , g:02 , g:03 , g:04 ;"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
               "from": "\"2027-01-05T10:00:00Z\"^^xsd:dateTime ;",
-              "to": "\"2026-12-30T10:36:43Z\"^^xsd:dateTime ;"
+              "to": "\"2026-12-30T10:36:42Z\"^^xsd:dateTime ;"
             },
             {
               "in": "example/goals/2027-01-05.ttl",
@@ -161,48 +184,8 @@
           },
           {
             "in": "example/goals/2027-01-05.ttl",
-            "from": "\"2027-01-05T10:00:00Z\"^^xsd:dateTime ;",
-            "to": "\"2026-12-30T10:36:43Z\"^^xsd:dateTime ;"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
             "from": "g:51 a plan:GoalSignature ;",
             "to": "g:03 a plan:Goal ; plan:goalPlace 3 ; plan:hasGoalStatement g:31 ; plan:metWhen g:33 .\ng:31 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 3.\" .\ng:33 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 3 times.\" .\ng:51 a plan:GoalSignature ;"
-          },
-          {
-            "in": "example/goals/2027-01-04.ttl",
-            "from": "\"2027-01-04T10:00:00Z\"",
-            "to": "\"2026-12-30T10:00:00Z\""
-          }
-        ],
-        [
-          {
-            "do": "goals"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "  plan:hasGoal g:01 , g:02 ;\n",
-            "to": "  plan:hasGoal g:01 , g:02 , g:03 , g:04 ;\n"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "plan:coversGoal g:01 , g:02 ;",
-            "to": "plan:coversGoal g:01 , g:02 , g:03 , g:04 ;"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "\"2027-01-05T10:00:00Z\"^^xsd:dateTime ;",
-            "to": "\"2026-12-30T10:36:42Z\"^^xsd:dateTime ;"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "g:51 a plan:GoalSignature ;",
-            "to": "g:03 a plan:Goal ; plan:goalPlace 3 ; plan:hasGoalStatement g:31 ; plan:metWhen g:33 .\ng:31 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 3.\" .\ng:33 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 3 times.\" .\ng:04 a plan:Goal ; plan:goalPlace 4 ; plan:hasGoalStatement g:41 ; plan:metWhen g:43 .\ng:41 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 4.\" .\ng:43 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 4 times.\" .\ng:51 a plan:GoalSignature ;"
-          },
-          {
-            "in": "example/goals/2027-01-04.ttl",
-            "from": "\"2027-01-04T10:00:00Z\"",
-            "to": "\"2026-12-30T10:00:00Z\""
           }
         ]
       ]

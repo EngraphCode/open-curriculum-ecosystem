@@ -806,7 +806,7 @@
               "to": "  - id: {new1}\n    place: 3\nagreed:\n"
             }
           ],
-          "also": ["delivery-plan-stages at example/delivery-plans/shelf.md"]
+          "alsoAsks": ["delivery-plan-stages-size at example/delivery-plans/shelf.md"]
         }
       ],
       "twins": [

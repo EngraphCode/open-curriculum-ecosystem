@@ -194,6 +194,11 @@
       },
       {
         "in": "example/work-plans/more-0.md",
+        "from": "state: done\n",
+        "to": "state: open\n"
+      },
+      {
+        "in": "example/work-plans/more-0.md",
         "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
         "to": "  - example/shelf/more-0.md"
       },
@@ -206,6 +211,11 @@
         "copy": "example/work-plans/label.md",
         "to": "example/work-plans/more-1.md",
         "title": "One more job 1"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "state: done\n",
+        "to": "state: open\n"
       },
       {
         "in": "example/work-plans/more-1.md",
@@ -224,6 +234,11 @@
       },
       {
         "in": "example/work-plans/more-2.md",
+        "from": "state: done\n",
+        "to": "state: open\n"
+      },
+      {
+        "in": "example/work-plans/more-2.md",
         "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
         "to": "  - example/shelf/more-2.md"
       },
@@ -236,6 +251,11 @@
         "copy": "example/work-plans/label.md",
         "to": "example/work-plans/more-3.md",
         "title": "One more job 3"
+      },
+      {
+        "in": "example/work-plans/more-3.md",
+        "from": "state: done\n",
+        "to": "state: open\n"
       },
       {
         "in": "example/work-plans/more-3.md",
@@ -254,6 +274,11 @@
       },
       {
         "in": "example/work-plans/more-4.md",
+        "from": "state: done\n",
+        "to": "state: open\n"
+      },
+      {
+        "in": "example/work-plans/more-4.md",
         "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
         "to": "  - example/shelf/more-4.md"
       },
@@ -266,6 +291,11 @@
         "copy": "example/work-plans/label.md",
         "to": "example/work-plans/more-5.md",
         "title": "One more job 5"
+      },
+      {
+        "in": "example/work-plans/more-5.md",
+        "from": "state: done\n",
+        "to": "state: open\n"
       },
       {
         "in": "example/work-plans/more-5.md",
@@ -284,6 +314,11 @@
       },
       {
         "in": "example/work-plans/more-6.md",
+        "from": "state: done\n",
+        "to": "state: open\n"
+      },
+      {
+        "in": "example/work-plans/more-6.md",
         "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
         "to": "  - example/shelf/more-6.md"
       },
@@ -299,6 +334,11 @@
       },
       {
         "in": "example/work-plans/more-7.md",
+        "from": "state: done\n",
+        "to": "state: open\n"
+      },
+      {
+        "in": "example/work-plans/more-7.md",
         "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
         "to": "  - example/shelf/more-7.md"
       },
@@ -311,6 +351,11 @@
         "copy": "example/work-plans/label.md",
         "to": "example/work-plans/more-8.md",
         "title": "One more job 8"
+      },
+      {
+        "in": "example/work-plans/more-8.md",
+        "from": "state: done\n",
+        "to": "state: open\n"
       },
       {
         "in": "example/work-plans/more-8.md",
@@ -944,9 +989,11 @@
               "in": "example/delivery-plans/more-1.md",
               "from": "state: live\n",
               "to": "state: done\n"
+            },
+            {
+              "place": "example/shelf/more-1.md"
             }
           ],
-          "also": ["place-not-found at example/work-plans/more-1.md"],
           "asksAt": ["example/strategic-plans/first-loans.md"]
         },
         {
@@ -1322,7 +1369,7 @@
       "refused": [
         {
           "says": {
-            "example/delivery-plans/shelf.md": "There are 13 work plans in this delivery plan, those that have ended among them, and the number at which to look is 12. This stops nothing. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`, and say in the pull request what came of it, or at which event the review is made."
+            "example/delivery-plans/shelf.md": "There are 13 work plans in this delivery plan, those that have ended among them, and the limit is 12. No plan is refused. Whoever goes past the limit stops the work on the plan that does so and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: what does each plan let somebody do, and which could be finished or ended soonest? Say in the pull request what came of it."
           },
           "changes": [
             {
@@ -1332,6 +1379,11 @@
               "copy": "example/work-plans/label.md",
               "to": "example/work-plans/more-9.md",
               "title": "One more job 9"
+            },
+            {
+              "in": "example/work-plans/more-9.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
             },
             {
               "in": "example/work-plans/more-9.md",
@@ -1352,62 +1404,18 @@
               "mainHeldThis": true
             }
           ],
-          "also": [
-            "place-not-found at example/work-plans/more-0.md",
-            "place-not-found at example/work-plans/more-1.md",
-            "place-not-found at example/work-plans/more-2.md",
-            "place-not-found at example/work-plans/more-3.md",
-            "place-not-found at example/work-plans/more-4.md",
-            "place-not-found at example/work-plans/more-5.md",
-            "place-not-found at example/work-plans/more-6.md",
-            "place-not-found at example/work-plans/more-7.md",
-            "place-not-found at example/work-plans/more-8.md",
-            "place-not-found at example/work-plans/more-9.md",
-            "starts-too-early at example/work-plans/more-0.md",
-            "starts-too-early at example/work-plans/more-1.md",
-            "starts-too-early at example/work-plans/more-2.md",
-            "starts-too-early at example/work-plans/more-3.md",
-            "starts-too-early at example/work-plans/more-4.md",
-            "starts-too-early at example/work-plans/more-5.md",
-            "starts-too-early at example/work-plans/more-6.md",
-            "starts-too-early at example/work-plans/more-7.md",
-            "starts-too-early at example/work-plans/more-8.md",
-            "starts-too-early at example/work-plans/more-9.md"
-          ],
           "asksAt": ["example/delivery-plans/shelf.md"]
         }
       ],
       "twins": [
-        {
-          "changes": [
-            {
-              "do": "the shelf has twelve work plans"
-            },
-            {
-              "mainHeldThis": true
-            }
-          ],
-          "also": [
-            "place-not-found at example/work-plans/more-0.md",
-            "place-not-found at example/work-plans/more-1.md",
-            "place-not-found at example/work-plans/more-2.md",
-            "place-not-found at example/work-plans/more-3.md",
-            "place-not-found at example/work-plans/more-4.md",
-            "place-not-found at example/work-plans/more-5.md",
-            "place-not-found at example/work-plans/more-6.md",
-            "place-not-found at example/work-plans/more-7.md",
-            "place-not-found at example/work-plans/more-8.md",
-            "starts-too-early at example/work-plans/more-0.md",
-            "starts-too-early at example/work-plans/more-1.md",
-            "starts-too-early at example/work-plans/more-2.md",
-            "starts-too-early at example/work-plans/more-3.md",
-            "starts-too-early at example/work-plans/more-4.md",
-            "starts-too-early at example/work-plans/more-5.md",
-            "starts-too-early at example/work-plans/more-6.md",
-            "starts-too-early at example/work-plans/more-7.md",
-            "starts-too-early at example/work-plans/more-8.md"
-          ]
-        }
+        [
+          {
+            "do": "the shelf has twelve work plans"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ]
       ]
     },
     {
@@ -2599,6 +2607,28 @@
         }
       ],
       "twins": [
+        [
+          {
+            "copy": "example/initiatives/borrowing.md",
+            "to": "example/initiatives/more-1.md",
+            "title": "Neighbours lend 1"
+          },
+          {
+            "in": "example/initiatives/more-1.md",
+            "from": "state: active\npriority: 1",
+            "to": "state: inactive\npriority: 2"
+          },
+          {
+            "copy": "example/initiatives/borrowing.md",
+            "to": "example/initiatives/more-2.md",
+            "title": "Neighbours lend 2"
+          },
+          {
+            "in": "example/initiatives/more-2.md",
+            "from": "state: active\npriority: 1",
+            "to": "state: inactive\npriority: 3"
+          }
+        ],
         {
           "changes": [
             {

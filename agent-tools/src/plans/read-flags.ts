@@ -24,9 +24,9 @@ export const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder
        pnpm agent-tools:plans --ids <number>
 
 Prints which folder each repository's plans are read from. Then it checks the plan files against the
-rules of the planning ontology, and prints every error. Under them, "To review" names each number of
-plans that is passed. That asks for a look at the plans as a whole, and refuses nothing. With no
-error, it prints what has happened,
+rules of the planning ontology, and prints every error. Under them, "To review" names each limit on
+a number that is passed. No plan is refused for it: whoever goes past the limit stops the work and
+steps back first. With no error, it prints what has happened,
 which refuses nothing: an appetite used up, an initiative that has ended, and one thing repaired for
 the third time, also while that repair is in hand; what is in progress;
 which work plans are ready, in the order in which to take them up; what each of the others waits

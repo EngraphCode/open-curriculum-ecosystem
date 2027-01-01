@@ -5,9 +5,9 @@
 @prefix rule: <https://example.org/oce/planning-shapes#> .
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
-# How many there are, held against a number at which to look, and how long a page may be. A rule with the severity
-# sh:Warning asks for a review and refuses nothing, and every limit on a number asks. Only `new-work-while-yielded`
-# refuses: it holds no number, and looks at which plan takes a place that another waits for.
+# How many there are, held against a limit, and how long a page may be. A rule with the severity sh:Warning refuses no
+# plan: whoever goes past the limit stops the work and steps back first, and every limit on a number is such a rule. Only
+# `new-work-while-yielded` refuses: it holds no number, and looks at which plan takes a place that another waits for.
 
 rule:appetite-raised a plan:Rule ;
   dcterms:identifier "01a2b0b5-074b-767c-9672-508eb0549bb5" ;

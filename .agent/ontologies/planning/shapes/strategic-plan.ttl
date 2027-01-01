@@ -47,15 +47,15 @@ rule:strategic-plan-appetite a sh:PropertyShape ;
   sh:targetClass plan:StrategicPlan ;
   sh:path plan:appetite ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ;
   sh:severity sh:Violation ;
-  sh:message "`appetite` is one whole number from 1, without quotes. Over 10, the check asks for a look at the plan, and refuses nothing." .
+  sh:message "`appetite` is one whole number from 1, without quotes. Over 10, the plan is not refused, and the check asks for a step back." .
 
 rule:strategic-plan-appetite-size a sh:PropertyShape ;
   dcterms:identifier "01a2d106-847d-7c83-8c38-430771ad469b" ;
-  rdfs:comment "Compares the number in `appetite` with the one at which to look." ;
+  rdfs:comment "Compares the number in `appetite` with the limit." ;
   sh:targetClass plan:StrategicPlan ;
   sh:path plan:appetite ; sh:maxInclusive 10 ;
   sh:severity sh:Warning ;
-  sh:message "The `appetite` is over 10, the number at which to look. This stops nothing. Look at the plan as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does it hold more than one outcome, and would somebody gain sooner from a smaller bet? Split it along its outcomes, or keep the number where the outcome is worth it. Say in the pull request what came of it, or at which event the review is made." .
+  sh:message "The `appetite` is over its limit, which is 10. The plan is not refused. Whoever goes past the limit stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does it hold more than one outcome, and would somebody gain sooner from a smaller bet? Say in the pull request what came of it." .
 
 rule:strategic-plan-criteria a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa57-7274-9121-8ae4060ffac6" ;

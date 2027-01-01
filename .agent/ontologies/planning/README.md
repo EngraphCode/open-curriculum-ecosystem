@@ -79,8 +79,9 @@ in the file of another family is refused by name.
 
 **A rule refuses, or it asks for a review.** Its severity says which, in its query and in what is said of it: `sh:Violation` is an
 error, and `sh:Warning` is printed under "To review" and changes no exit code. A rule that holds the
-size or the number of things against a limit asks: a passed limit is a reason to look at the plans as a whole, and stops
-nothing. These are the rules of `caps`, but for `new-work-while-yielded`, which holds no number, and `goal-set-size`,
+size or the number of things against a limit asks. The plan is not refused, and whoever goes past the limit stops the
+work on it and steps back first, as `references/when-a-plan-meets-a-limit.md` of the skill `plan` says.
+These are the rules of `caps`, but for `new-work-while-yielded`, which holds no number, and `goal-set-size`,
 `strategic-plan-appetite-size`, `work-plan-estimate-size`, `job-card-estimate-size` and `delivery-plan-stages-size`.
 Every other rule refuses. A constraint of shape is no limit, such as at least one criterion or exactly one `appetite`.
 
