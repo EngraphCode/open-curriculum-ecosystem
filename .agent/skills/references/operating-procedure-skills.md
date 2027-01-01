@@ -104,7 +104,7 @@ A skill outside the register is one of three things.
 
 On demand: `agree-goals` (the Lead Coordinator's definition also sends them to it), `author-skills`, `free-play`, `structured-inquiry`, `experiment`, `one-home`, `specification`, `user-value`,
 `worth-doing` (the Lead Coordinator's definition also sends them to it),
-`ideas-into-plans`,
+`ideas-into-plans`, `judge-plans`,
 `update-bulk-download-schema`,
 `update-upstream-api-spec` and `visual-verification`.
 
