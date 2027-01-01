@@ -34,7 +34,7 @@ SELECT ?plan ?title (1 AS ?open) (0 AS ?done) (0 AS ?stopped) WHERE {
   'idle.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:StrategicPlan ; plan:title ?title }`,
   'yielded.rq': `${PREFIX}
-SELECT ?plan ?title ?alone WHERE { ?plan plan:yieldedPlace ?title BIND(true AS ?alone) }`,
+SELECT ?plan ?title WHERE { ?plan plan:yieldedPlace ?title }`,
   'unwritten-proofs.rq': `${PREFIX}
 SELECT ?plan ?title ("It is lent." AS ?criterion) ("test" AS ?kind) WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
   'without-an-agreement.rq': `${PREFIX}

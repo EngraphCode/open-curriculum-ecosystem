@@ -179,6 +179,8 @@ plan:agreementMark a owl:DatatypeProperty .
 plan:outlineMark a owl:DatatypeProperty .
 plan:leftOut a owl:ObjectProperty .
 plan:leftOutWord a owl:DatatypeProperty .
+plan:outsideAgreement a owl:DatatypeProperty .
+plan:state plan:outsideAgreement true .
 plan:onMain a sd:Graph .
 plan:intent rdfs:label "Intent"@en ; rdfs:subPropertyOf plan:section .
 plan:hasCriterion plan:onlyInPlans true ; rdfs:subPropertyOf plan:holds ; rdfs:range plan:Criterion .

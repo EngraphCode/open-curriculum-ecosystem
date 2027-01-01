@@ -191,16 +191,7 @@ describe('a row that a query has filled wrongly', () => {
   it.each<[string, Partial<AnswerRows>, string]>([
     ['a candidate with no plan', { candidates: [rowOf({ title: 'x' })] }, 'candidates.rq'],
     ['a plan that is not of this run', { idle: [planRow('z')] }, 'idle.rq'],
-    [
-      'a yielded plan with no title',
-      { yielded: [rowOf({ plan: at('a'), alone: 'true' })] },
-      'yielded.rq',
-    ],
-    [
-      'a yielded plan of which it is not said how it was read',
-      { yielded: [planRow('a')] },
-      '?alone',
-    ],
+    ['a yielded plan with no title', { yielded: [rowOf({ plan: at('a') })] }, 'yielded.rq'],
     ['a reason it does not know', { blocked: [beside('odd', 'a', 'b')] }, '?reason'],
     ['a wait for nothing', { blocked: [planRow('a', { reason: 'waits' })] }, '?other'],
     ['no count', { livePlans: [planRow('d', { open: '1' })] }, 'live-plans.rq'],
