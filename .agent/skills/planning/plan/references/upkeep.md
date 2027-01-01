@@ -39,7 +39,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 
 ## When it needs a yes
 
-Ending harm, a critical security risk included, waits for no plan and no agreement to one. No other upkeep starts before the owner has agreed to its strategic plan (`.agent/rules/planning-and-delivery.md`). Other upkeep with no strategic plan above it does not start: ask the owner where it belongs. The table says what else it needs.
+Ending harm, a critical security risk included, waits for no plan and no agreement to one. No other upkeep starts before the owner has agreed to its strategic plan (`.agent/rules/planning-and-delivery.md`). Other upkeep with no strategic plan above it does not start: ask the owner where it belongs. Their answer alone starts nothing: the work waits until it stands under a strategic plan that they have agreed to. The table says what else it needs.
 
 | The upkeep | What it needs before it starts |
 | --- | --- |
