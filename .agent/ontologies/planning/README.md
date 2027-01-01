@@ -14,8 +14,10 @@ both. A plan stands in one form: a page and a Turtle file with the same `id`, bo
 `duplicate-id`. The templates below are Turtle: the plans of one small made-up project, one of each level, and every rule passes them. Comments in them say
 what each thing that a plan holds is for.
 
-1. **Choose the level, and copy its template** into the folder of that level, under a file name of your own that ends in
-   `.ttl`. The folders lie in the folder of plans of your repository, which is `.agent/plans/tiers/` here.
+1. **Choose the level, and start the plan** in the folder of that level, under a file name of your own that ends in
+   `.ttl`: `pnpm agent-tools:plans --new <level> <file>` writes it from the template of the level, and prints what is
+   missing. The level is `vision`, `initiative`, `strategic-plan`, `delivery-plan`, `work-plan` or `job-card`.
+   The folders lie in the folder of plans of your repository, which is `.agent/plans/tiers/` here.
 
    | Level          | What it is                                    | Template                                                                                                                                             | Where the plan goes          |
    | -------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
@@ -26,8 +28,9 @@ what each thing that a plan holds is for.
    | Work plan      | One job of a few minutes for an agent         | [`evening-without-a-car-1-01.ttl.template`](../../skills/planning/plan/assets/minuteabouts/plans/work-plans/evening-without-a-car-1-01.ttl.template) | `work-plans/<name>.ttl`      |
    | Job card       | A small piece of a job that leaves no choices | [`stops-listed-twice.ttl.template`](../../skills/planning/plan/assets/minuteabouts/plans/job-cards/stops-listed-twice.ttl.template)                  | `job-cards/<name>.ttl`       |
 
-2. **Fill it in** as its comments say, and take them out. Keep no id of the example: `pnpm agent-tools:plans --ids 40` prints
-   forty new ones. Give each thing one, the same wherever it is named. Each plan names the one above it by its id.
+2. **Fill it in:** put your words into each empty text, and put in what the print names. The comments in the template say
+   what each thing is for. The new file has ids of its own. For a thing that you add, `pnpm agent-tools:plans --ids 1`
+   prints one: use the same wherever the thing is named. Each plan names the one above it by its id.
 3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the version. Do this after each change.
    It also writes, for a job card, whose id is its version, the address of the card. Take every other id
    from `--ids`. In a page, write `id: new` for each new id, and the stamp puts one there.

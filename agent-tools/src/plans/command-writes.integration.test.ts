@@ -6,7 +6,14 @@ import { describe, expect, it } from 'vitest';
 import type { PlanFileSystem } from './file-system.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
 import {
+  idsIn,
+  numbered,
+  ontologyOfTemplates,
+  planTemplates,
+} from './test-helpers/plan-templates.js';
+import {
   lists,
+  mintFrom,
   noPlansBefore,
   plans,
   runPlans,
@@ -256,5 +263,192 @@ describe('what the command writes', () => {
 
     expect(exitCode).toBe(0);
     expect(output.join('\n')).toMatch(/^Usage: /u);
+  });
+});
+
+describe('a new plan from the template of its level', () => {
+  const files = { ...lists, ...ontologyTree, ...planTemplates };
+  const start = async (level: string, first = 0, more: Tree = {}) =>
+    runWith(
+      treeOf({ ...files, ...more }),
+      noPlansBefore(files),
+      ['--new', level, '/plans/new.ttl'],
+      [],
+      mintFrom(first),
+    );
+  const textOf = async (level: string, first = 0): Promise<string> =>
+    (await start(level, first)).written['/plans/new.ttl'] ?? '';
+
+  it('has ids of its own in each run, with the same things and links inside', async () => {
+    const one = await textOf('work-plan');
+    const other = await textOf('work-plan', 1000);
+    const all = [one, other, ...Object.values(planTemplates)].flatMap(idsIn);
+    const shared = idsIn(one).filter((id) => all.indexOf(id) !== all.lastIndexOf(id));
+
+    expect(idsIn(one)).toHaveLength(6);
+    expect(shared).toStrictEqual([]);
+    expect(idsIn(other).filter((id) => all.indexOf(id) !== all.lastIndexOf(id))).toStrictEqual([]);
+    expect(numbered(other)).toBe(numbered(one));
+  });
+
+  it('keeps the structure of a work plan, and no word, path, number or link of the example', async () => {
+    expect(numbered(await textOf('work-plan'))).toBe(`:1
+  a p:WorkPlan ;
+  p:hasVersion v:new ;
+  p:title "" ;
+  p:state p:open ;
+  p:hasDecision :2 ;
+  p:hasCriterion :3 ;
+  p:hasGain :4 .
+
+:2
+  p:place 1 ;
+  p:question "" .
+
+:3
+  p:place 1 ;
+  p:hasProof :5 .
+
+:5
+  p:proofKind p:test .
+
+:6
+  a p:Entry ;
+  p:place 1 ;
+  p:text "" ;
+  p:entryOf :5 ;
+  p:ofField p:shows ;
+  p:readAs p:asProof .
+
+:4
+  a p:Gain ;
+  p:place 1 ;
+  p:who "" .
+`);
+  });
+
+  it('is a delivery plan that is named, with no checkpoint and no stage', async () => {
+    expect(numbered(await textOf('delivery-plan'))).toBe(`:1
+  a p:DeliveryPlan ;
+  p:hasVersion v:new ;
+  p:title "" ;
+  p:state p:named ;
+  p:workKind p:newWork ;
+  p:hasStoppingCriterion :2 .
+
+:2
+  p:place 1 .
+
+:3
+  a p:Entry ;
+  p:place 1 ;
+  p:text "" ;
+  p:entryOf :2 ;
+  p:ofField p:text ;
+  p:readAs p:asStop .
+`);
+  });
+
+  it('is a vision that nobody has agreed to', async () => {
+    expect(numbered(await textOf('vision'))).toBe(`:1
+  a p:Vision ;
+  p:hasVersion v:new ;
+  p:title "" .
+
+:2
+  a p:Entry ;
+  p:place 1 ;
+  p:text "" ;
+  p:entryOf :1 ;
+  p:ofField p:theVision .
+
+:3
+  a p:Entry ;
+  p:place 2 ;
+  p:text "" ;
+  p:entryOf :1 ;
+  p:ofField p:theVision ;
+  p:layoutBefore " " .
+`);
+  });
+
+  it('comes with the name of everything that is missing, and of each kind that was kept', async () => {
+    const { exitCode, output } = await start('work-plan');
+    const named = output.filter((line) => line.startsWith('- '));
+
+    expect(exitCode).toBe(0);
+    expect(named).toStrictEqual([
+      '- line 8: `p:title`',
+      '- line 16: `p:question`',
+      '- line 28: `p:text`, of `p:shows`',
+      '- line 36: `p:who`',
+      expect.stringMatching(/^- `p:serves`, with `p:toPlan`: .*delivery plan/u),
+      '- `p:writes`',
+      '- `p:findsFirst`, with `p:path`',
+      '- `p:hasProof`, with `p:runs`',
+      '- `p:estimateMinutes`',
+      '- line 23: `p:proofKind p:test`',
+      '- `pnpm agent-tools:plans --stamp`',
+      '- `pnpm agent-tools:plans`',
+    ]);
+  });
+
+  it('names the criterion that a delivery plan advances, and says when its stages come', async () => {
+    const print = (await start('delivery-plan')).output.join('\n');
+
+    expect(print).toMatch(/- `p:serves`, with `p:toPlan`: .*strategic plan/u);
+    expect(print).toMatch(/- `p:advances`, with `p:toCriterion`: /u);
+    expect(print).toMatch(/`p:hasCheckpoint` and `p:hasStage`/u);
+    expect(print).toContain('- `p:place`');
+  });
+
+  it('names the repository of a vision, and no plan above', async () => {
+    const print = (await start('vision')).output.join('\n');
+
+    expect(print).toMatch(/- `p:visionOf`: .*repository/u);
+    expect(print).toMatch(/No plan above is missing/u);
+    expect(print).not.toMatch(/p:toPlan|p:hasStage/u);
+  });
+
+  it.each(['vision', 'delivery-plan', 'work-plan'])(
+    'is refused by the check, and by the stamp, as long as a %s is not filled in',
+    async (level) => {
+      const root = ['--root', 'alpha=/plans'];
+      const made = { ...ontologyOfTemplates, ...(await start(level)).written };
+      const checked = await runPlans(made, ...root);
+
+      expect(checked).toMatchObject({ exitCode: 1, errors: [] });
+      expect(checked.output.join('\n')).toContain('alpha/plans/new.ttl: bad-value: title ');
+      expect(await runPlans(made, '--stamp', ...root)).toMatchObject({ exitCode: 1, written: {} });
+    },
+  );
+
+  it('does not take the place of a file that is there', async () => {
+    const run = await start('work-plan', 0, { '/plans/new.ttl': 'Mine.' });
+
+    expect(run).toMatchObject({ exitCode: 2, output: [], written: {} });
+    expect(run.errors.join('\n')).toMatch(/^already-there: \/plans\/new\.ttl/u);
+  });
+
+  it('is not made where there is no template of its level', async () => {
+    const run = await start('job-card');
+
+    expect(run).toMatchObject({ exitCode: 2, output: [], written: {} });
+    expect(run.errors.join('\n')).toMatch(/^no-template: .*`p:JobCard`/u);
+  });
+
+  it.each([
+    ['a level that is none', ['--new', 'plan', 'a.ttl']],
+    ['no level and no file', ['--new']],
+    ['no file', ['--new', 'work-plan']],
+    ['an option in the place of the file', ['--new', 'work-plan', '--stamp']],
+    ['another option beside it', ['--new', 'work-plan', 'a.ttl', '--stamp']],
+    ['another option before it', ['--ids', '3', '--new', 'work-plan', 'a.ttl']],
+    ['a second file', ['--new', 'work-plan', 'a.ttl', 'b.ttl']],
+  ])('is not made where the command is given %s', async (_, argv) => {
+    const run = await runPlans({ ...ontologyTree, ...planTemplates }, ...argv);
+
+    expect(run).toMatchObject({ exitCode: 2, output: [], written: {} });
+    expect(run.errors.join('\n')).toMatch(/^Invalid flags: /u);
   });
 });

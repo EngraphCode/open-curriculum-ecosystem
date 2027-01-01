@@ -32,7 +32,7 @@ import {
   type Template,
   type TemplatesFolder,
 } from './template-files.js';
-import { blocksOf, valueOf, withoutComments } from './turtle-blocks.js';
+import { holdsPlanOf, withoutComments } from './turtle-blocks.js';
 
 const COPIES =
   'Now run `pnpm skills:generate`, which copies the templates beside the adapters of the skill, and commit the files.';
@@ -86,8 +86,7 @@ async function readWords(cwd: string, fileSystem: PlanFileSystem): Promise<Attem
 }
 
 /** Whether a template is the plan of a tier. */
-const isOfTier = ({ text }: Template, { type }: TierEntries): boolean =>
-  blocksOf(withoutComments(text)).some((block) => valueOf(block, 'a') === `p:${type}`);
+const isOfTier = ({ text }: Template, { type }: TierEntries): boolean => holdsPlanOf(text, type);
 
 /** What is wrong with the files that are there: each tier has one template, and nothing else lies there. */
 const wrongFiles = (

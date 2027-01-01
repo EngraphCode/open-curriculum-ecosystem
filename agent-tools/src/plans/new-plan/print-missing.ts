@@ -1,0 +1,85 @@
+/**
+ * What the author of a new plan is told that it lacks, each thing by its term.
+ *
+ * @packageDocumentation
+ */
+
+import { section } from '../print.js';
+import type { Level } from './levels.js';
+import type { StartedPlan } from './start-plan.js';
+import type { TakenOut } from './take-out.js';
+
+const EMPTY = /^ {2}(p:\S+) "" [;.]$/u;
+const FIELD = /^ {2}p:ofField (p:\S+) [;.]$/u;
+const KIND = /^ {2}(p:(?:workKind|proofKind) p:\S+) [;.]$/u;
+
+const STAGES_COME =
+  'A delivery plan starts as `p:named`, with no checkpoints and no stages. `p:hasCheckpoint` and `p:hasStage` come, as in the template, when it is written in full.';
+const NO_PLAN_ABOVE = 'No plan above is missing, since a vision has none.';
+
+/** What a link has to lead to, by the term that the plan has for it. */
+const linkWords = ({ above }: Level): ReadonlyMap<string, string> =>
+  new Map([
+    ['p:serves', `the plan above, which is of the level ${above ?? ''}`],
+    ['p:advances', `the criterion of that ${above ?? ''} that this plan advances`],
+    ['p:visionOf', 'the repository that this is the vision of'],
+  ]);
+
+/** The line of each empty text, and for an entry the field that it is in. */
+function emptyTexts(lines: readonly string[]): readonly string[] {
+  return lines.flatMap((line, index) => {
+    const term = EMPTY.exec(line)?.[1];
+    if (term === undefined) {
+      return [];
+    }
+    const below = lines.slice(index, lines.indexOf('', index));
+    const field = below.flatMap((one) => FIELD.exec(one)?.[1] ?? [])[0];
+    const of = field === undefined ? '' : `, of \`${field}\``;
+    return [`- line ${String(index + 1)}: \`${term}\`${of}`];
+  });
+}
+
+const keptKinds = (lines: readonly string[]): readonly string[] =>
+  lines.flatMap((line, index) => {
+    const kind = KIND.exec(line)?.[1];
+    return kind === undefined ? [] : [`- line ${String(index + 1)}: \`${kind}\``];
+  });
+
+/** What was taken out, by its term, after the term under which it goes back in. */
+const nameOf = ({ term, within }: TakenOut): string =>
+  within === undefined ? `- \`${term}\`` : `- \`${within}\`, with \`${term}\``;
+
+/** The sections of the print, an empty line before each. One with nothing in it is left out. */
+export function printMissing(
+  { text, taken }: StartedPlan,
+  level: Level,
+  file: string,
+): readonly string[] {
+  const lines = text.split('\n');
+  const words = linkWords(level);
+  const takenAs = (kind: TakenOut['kind']): readonly TakenOut[] =>
+    taken.filter((one) => one.kind === kind);
+  const links = takenAs('link').map((one) => {
+    const leadsTo = words.get(one.within ?? one.term);
+    return leadsTo === undefined ? nameOf(one) : `${nameOf(one)}: ${leadsTo}`;
+  });
+  const sections: readonly (readonly [string, readonly string[]])[] = [
+    ['Empty texts, to write or to take out with what holds them', emptyTexts(lines)],
+    ['Links to put in, each by the id of what it leads to', links],
+    ['Paths to put in, where the plan has them', takenAs('path').map(nameOf)],
+    ['Numbers to put in', takenAs('number').map(nameOf)],
+    ['Kinds kept from the template, to confirm or to change', keptKinds(lines)],
+  ];
+  const next = ['- `pnpm agent-tools:plans --stamp`', '- `pnpm agent-tools:plans`'];
+  return [
+    `Wrote ${file}, a new \`p:${level.type}\` with ids of its own. The check refuses it until it is filled in.`,
+    ...sections.flatMap(([title, found]) =>
+      found.length === 0 ? [] : ['', ...section(title, found)],
+    ),
+    ...(level.above === undefined ? ['', NO_PLAN_ABOVE] : []),
+    ...(level.type === 'DeliveryPlan' ? ['', STAGES_COME] : []),
+    '',
+    'Once it is filled in, run these two, each with `--root <repository>=<folder>` for the plans of another repository:',
+    ...next,
+  ];
+}

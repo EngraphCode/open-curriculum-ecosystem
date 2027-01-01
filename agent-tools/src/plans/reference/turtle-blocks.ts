@@ -32,7 +32,7 @@ export const withoutComments = (text: string): string =>
     .replaceAll(/\n{3,}/gu, '\n\n')
     .trim()}\n`;
 
-/** Take a text without comments apart. Joined again by {@link textOfBlock}, it is the same text. */
+/** Take a text without comments apart. The prefixes apart, {@link textOfBlocks} makes the same text of it again. */
 export function blocksOf(text: string): readonly Block[] {
   return text
     .trimEnd()
@@ -57,15 +57,36 @@ export function blocksOf(text: string): readonly Block[] {
 const saidBy = ({ predicate, lines }: Statement): string =>
   lines.join('\n').trim().slice(predicate.length).replace(/[;.]$/u, '').trim();
 
+/** Put things and what is said of them back into one text, each statement with the mark that is due there. */
+export const textOfBlocks = (blocks: readonly Block[]): string =>
+  `${blocks
+    .map(({ subject, statements }) =>
+      [
+        subject,
+        ...statements.map(
+          ({ lines }, index) =>
+            `${lines.join('\n').replace(/ [;.]$/u, '')} ${index === statements.length - 1 ? '.' : ';'}`,
+        ),
+      ].join('\n'),
+    )
+    .join('\n\n')}\n`;
+
 /** The one value that a block gives by a predicate, as it is typed. */
 export function valueOf({ statements }: Block, predicate: string): string | undefined {
   const found = statements.find((one) => one.predicate === predicate);
   return found === undefined ? undefined : saidBy(found);
 }
 
-/** The things that a statement leads to, as they are typed. */
-export const thingsIn = (statement: Statement): readonly string[] =>
-  saidBy(statement)
-    .split(',')
-    .map((value) => value.trim())
-    .filter((value) => value.startsWith(':'));
+/** Whether a block says of its subject that it is of this class, such as `WorkPlan`. */
+export const isOfType = (block: Block, type: string): boolean =>
+  valueOf(block, 'a') === `p:${type}`;
+
+/** Whether a text, which may have comments, holds a plan of this class. */
+export const holdsPlanOf = (text: string, type: string): boolean =>
+  blocksOf(withoutComments(text)).some((block) => isOfType(block, type));
+
+/** The things that a statement leads to, as they are typed. A text leads to none, whatever it says. */
+export function thingsIn(statement: Statement): readonly string[] {
+  const said = saidBy(statement);
+  return said.startsWith(':') ? said.split(',').map((value) => value.trim()) : [];
+}
