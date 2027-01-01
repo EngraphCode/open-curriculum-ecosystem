@@ -10,7 +10,7 @@ import { namedNode } from '@oaknational/graph-core/data-factory';
 
 import { toSeverity } from './rules.js';
 import type { Row } from './select.js';
-import type { PlainTerm } from './terms.js';
+import { isNode, type HeldTerm } from './terms.js';
 import type { Finding, Severity } from './types.js';
 
 const TEXTS: ReadonlySet<string> = new Set([
@@ -18,18 +18,21 @@ const TEXTS: ReadonlySet<string> = new Set([
   'http://www.w3.org/1999/02/22-rdf-syntax-ns#langString',
 ]);
 
-function show(term: PlainTerm): string {
+function show(term: HeldTerm): string {
   if (term.termType === 'BlankNode') {
     return 'a node with no address';
+  }
+  if (term.termType === 'TripleTerm') {
+    return `the statement of ${term.predicate.value} on ${show(term.subject)}`;
   }
   return term.termType === 'Literal' ? `"${term.value}"` : term.value;
 }
 
-function readSeverity(term: PlainTerm | undefined): Severity | undefined {
+function readSeverity(term: HeldTerm | undefined): Severity | undefined {
   return term?.termType === 'NamedNode' ? toSeverity(term.value) : undefined;
 }
 
-function readMessage(term: PlainTerm | undefined): string | undefined {
+function readMessage(term: HeldTerm | undefined): string | undefined {
   return term?.termType === 'Literal' && TEXTS.has(term.datatype.value) ? term.value : undefined;
 }
 
@@ -50,7 +53,7 @@ function notFilled(rule: string, row: Row, faults: readonly string[]): Finding {
   return {
     rule,
     severity: 'error',
-    subject: subject ?? namedNode(rule),
+    subject: subject === undefined || subject.termType === 'TripleTerm' ? namedNode(rule) : subject,
     message: `The query of the rule ${rule} could not fill ${about}. Mend the query, and not the data: ${faults.join('; ')}.`,
     notFilled: true,
   };
@@ -61,12 +64,11 @@ export function toFinding(rule: string, row: Row): Finding {
   const subject = row.get('subject');
   const severity = readSeverity(row.get('severity'));
   const message = readMessage(row.get('message'));
-  const isNode = subject !== undefined && subject.termType !== 'Literal';
-  if (isNode && severity !== undefined && message !== undefined) {
+  if (isNode(subject) && severity !== undefined && message !== undefined) {
     return { rule, severity, subject, message };
   }
   return notFilled(rule, row, [
-    ...(isNode ? [] : [misfilled(row, 'subject', 'a node')]),
+    ...(isNode(subject) ? [] : [misfilled(row, 'subject', 'a node')]),
     ...(severity === undefined ? [misfilled(row, 'severity', 'sh:Violation or sh:Warning')] : []),
     ...(message === undefined ? [misfilled(row, 'message', 'a text')] : []),
   ]);

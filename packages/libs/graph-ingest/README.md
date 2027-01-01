@@ -12,6 +12,13 @@ declared sub-paths (`strict-jsonld`, `plain-json-tree`, `records`,
 `node-edge-list`, `custom-mapping`) are pre-declared entrypoints whose
 implementations have not landed.
 
+## Turtle
+
+`parseTurtle` reads Turtle, with two things of RDF 1.2. A statement may be a term, so an id that the
+annotation `~` gives to a statement comes back as a statement `<id> rdf:reifies` that statement,
+whose object is a `TripleTerm`, beside the statement itself. A text with a base direction, as
+`"x"@ar--rtl`, is refused, as `unsupported-term`.
+
 ## Front matter
 
 `loadFrontMatter` takes the text of Markdown files whose YAML front matter

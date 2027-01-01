@@ -10,6 +10,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { Store, type Quad } from 'n3';
 
 import { imported, refuseSparql } from './foreign-shapes.js';
+import { askedOfStatements } from './shape-kinds.js';
 import { readList, readPath } from './shape-lists.js';
 import { nameOf, type ShapeNode } from './shape-names.js';
 import { usesItself } from './shape-rings.js';
@@ -221,7 +222,8 @@ function findFaults(shapes: Store, roots: readonly ShapeNode[]): readonly string
     }
   }
   // A shape is followed to the shapes it uses only once each is known to be one.
-  const left = faults.length > 0 ? faults : endless(reading);
+  const left =
+    faults.length > 0 ? faults : [...endless(reading), ...askedOfStatements(shapes, met.values())];
   if (left.length > 0) {
     return left;
   }

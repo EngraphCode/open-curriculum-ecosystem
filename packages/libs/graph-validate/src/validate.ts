@@ -3,13 +3,14 @@
  */
 
 import { err, ok, type Result } from '@oaknational/result';
-import type { Store } from 'n3';
+import { DataFactory, type Store } from 'n3';
 import SHACLValidator from 'rdf-validate-shacl';
 
 import { findRing } from './class-rings.js';
 import { engineFailure } from './engine-failure.js';
 import { listOnce } from './findings.js';
 import type { HeldRules } from './rules.js';
+import { isList } from './shape-lists.js';
 import { fromEngineTerm } from './terms.js';
 import type { Finding, GraphError } from './types.js';
 
@@ -23,32 +24,48 @@ type EngineResult = EngineReport['results'][number];
  * shape that many times, 50 when nothing is said, and it then reports no fault
  * and does not say that it stopped. 0 takes the limit away. The engine's types
  * do not name the option.
+ *
+ * `allowNamedNodeInList` has the engine read a path that is a list with an address. Without it,
+ * the address of the list is taken for a property, which no node has. Every other list is read
+ * either way.
  */
-const ENGINE_OPTIONS = { allowNamedNodeInList: false, maxNodeChecks: 0 };
+const ENGINE_OPTIONS = { allowNamedNodeInList: true, maxNodeChecks: 0 };
 
-function toFinding(result: EngineResult, rules: HeldRules): Result<Finding, GraphError> {
+/** The property at fault. The engine gives null where there is no path, and a list may have an address. */
+function pathOf({ path }: EngineResult, shapes: Store): Pick<Finding, 'path'> {
+  return path?.termType === 'NamedNode' && !isList(shapes, DataFactory.namedNode(path.value))
+    ? { path: path.value }
+    : {};
+}
+
+function toFinding(
+  result: EngineResult,
+  shapes: Store,
+  rules: HeldRules,
+): Result<Finding, GraphError> {
   const address = result.sourceShape.value;
   const rule = rules.get(address);
   const subject = fromEngineTerm(result.focusNode);
-  if (rule === undefined || subject === undefined) {
+  if (rule === undefined || subject === undefined || subject.termType === 'TripleTerm') {
     return err({
       name: 'engine-failed',
       message: `The engine gave a result that has no rule, or a subject that no finding can hold: shape ${address}, subject ${result.focusNode.value}.`,
     });
   }
-  // The engine gives null for a path or a value that a result does not have.
-  const path = result.path?.termType === 'NamedNode' ? { path: result.path.value } : {};
+  const path = pathOf(result, shapes);
+  // The engine gives null for a value that a result does not have.
   const value = result.value === null ? undefined : fromEngineTerm(result.value);
   return ok({ rule: address, ...rule, subject, ...path, ...(value && { value }) });
 }
 
 function toFindings(
   report: EngineReport,
+  shapes: Store,
   rules: HeldRules,
 ): Result<readonly Finding[], GraphError> {
   const findings: Finding[] = [];
   for (const result of report.results) {
-    const finding = toFinding(result, rules);
+    const finding = toFinding(result, shapes, rules);
     if (!finding.ok) {
       return finding;
     }
@@ -82,7 +99,7 @@ export async function validate(
 ): Promise<Result<readonly Finding[], GraphError>> {
   try {
     const report = await new SHACLValidator(shapes, ENGINE_OPTIONS).validate(data);
-    return toFindings(report, rules);
+    return toFindings(report, shapes, rules);
   } catch (error) {
     return err(engineFailure(error, describeFailure(error, data, shapes)));
   }
