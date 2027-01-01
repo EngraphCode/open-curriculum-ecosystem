@@ -1,17 +1,44 @@
 {
   "texts": {
+"the stages that the book has": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\nstages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n",
+
     "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
     "strategic plan agreed": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2d349-6980-7d2b-8068-183c633fa052\n",
-    "new work for the shelf": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+    "new work for the shelf": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
     "agreed again": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n",
-    "another initiative agreed": "agreed:\n  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2d349-6980-7695-8b34-38b0db34e2ff\n",
+    "another initiative agreed": "agreed:\n  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2d349-6980-7695-8b34-38b0db34e2ff\n",
     "the initiative agreed": "agreed:\n  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2d349-6980-7695-8b34-38b0db34e2ff\n",
     "stages of the book": "checkpoints:\n  - id: {new1}\n    when: after first work plan\n    after:\n      id: {new2}\n      plan: b0000009-0000-7000-8000-000000000018\n  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\n  - id: {new5}\n    when: before pull request\n    before:\n      id: {new6}\n      pull_request: {new7}\nstages:\n  - id: {new8}\n    place: 1\n    pull_requests:\n      - id: {new7}\n        place: 1\n        work_plans:\n          - id: 01a2b000-0000-7000-8000-00000000fff1\n            plan: b0000009-0000-7000-8000-000000000018\n",
     "why it was dropped": "why_dropped: Nobody came.\nreconsider_when: Somebody asks.\n"
   },
   "steps": {
+"the book is only named, with no stages and no work plan": [{
+"in": "example/delivery-plans/book.md",
+"from": "state: written\n",
+"to": "state: named\n"
+},{
+"in": "example/delivery-plans/book.md",
+"from": "{{the stages that the book has}}",
+"to": ""
+},{
+"remove": "example/work-plans/loans.md"
+}],
+
     "the book is agreed while it is only named": [
       {
+"in": "example/delivery-plans/book.md",
+"from": "state: written\n",
+"to": "state: named\n"
+},
+{
+"in": "example/delivery-plans/book.md",
+"from": "{{the stages that the book has}}",
+"to": ""
+},
+{
+"remove": "example/work-plans/loans.md"
+},
+{
         "in": "example/delivery-plans/book.md",
         "from": "    text: Nobody has used it after two open mornings.\n",
         "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
@@ -82,8 +109,8 @@
       },
       {
         "in": "example/work-plans/alone.md",
-        "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-        "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+        "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
       }
     ],
     "a second initiative, with nothing under it": [
@@ -114,20 +141,23 @@
       {
         "in": "example/work-plans/alone.md",
         "from": "{{new work for the shelf}}",
-        "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+        "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
       }
     ],
     "the ladder serves the second initiative": [
       {
         "in": "example/strategic-plans/yard.md",
         "from": "plan: {init}",
-        "to": "plan: b0000009-0000-7000-8000-000000000004"
+        "to": "plan: b000000a-0000-7000-8000-000000000004"
       }
     ],
     "all the work under the first loans is done": [
       {
         "remove": "example/delivery-plans/book.md"
       },
+{
+"remove": "example/work-plans/loans.md"
+},
       {
         "in": "example/work-plans/list.md",
         "from": "state: open\n",
@@ -154,7 +184,7 @@
       {
         "in": "example/work-plans/alone.md",
         "from": "{{new work for the shelf}}",
-        "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+        "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}"
       }
     ],
     "a line of the guide is put back by one job card": [
@@ -188,6 +218,9 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
               "in": "example/delivery-plans/book.md",
               "from": "    text: Nobody has used it after two open mornings.\n",
               "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
@@ -256,7 +289,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "{{new work for the shelf}}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}"
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {strat-c}"
             }
           ],
           "also": ["place-not-found at example/work-plans/alone.md"]
@@ -329,6 +362,9 @@
           "at": ["example/work-plans/more.md"],
           "changes": [
             {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
               "in": "example/delivery-plans/book.md",
               "from": "    text: Nobody has used it after two open mornings.\n",
               "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
@@ -364,13 +400,21 @@
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
-            }
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: critical advisory\n"
+}
           ]
         },
         {
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
               "do": "the book is upkeep of a thing in use"
             },
             {
@@ -387,6 +431,9 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
               "do": "the book is upkeep of a thing in use"
             },
             {
@@ -412,6 +459,11 @@
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c2}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: critical advisory\n"
+},
             {
               "mainHeldThis": true
             },
@@ -426,6 +478,9 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
               "in": "example/delivery-plans/book.md",
               "from": "    text: Nobody has used it after two open mornings.\n",
               "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
@@ -457,6 +512,9 @@
           "at": ["example/work-plans/more.md"],
           "changes": [
             {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
               "in": "example/delivery-plans/book.md",
               "from": "    text: Nobody has used it after two open mornings.\n",
               "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
@@ -570,14 +628,24 @@
             {
               "do": "the book is upkeep of a thing in use"
             },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: maintenance\n"
+},
             {
               "mainHeldThis": true
             },
             {
               "in": "example/delivery-plans/book.md",
-              "from": "state: named\n",
+              "from": "state: written\n",
               "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
-            }
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "state: open\n",
+"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+}
           ]
         }
       ],
@@ -616,7 +684,12 @@
         [
           {
             "do": "the book is upkeep of a thing in use"
-          }
+          },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: maintenance\n"
+}
         ],
         [
           {
@@ -630,7 +703,7 @@
           {
             "in": "example/work-plans/alone.md",
             "from": "{{new work for the shelf}}",
-            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+            "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
           }
         ],
         [
@@ -659,7 +732,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "{{new work for the shelf}}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
             }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
@@ -672,7 +745,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "{{new work for the shelf}}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
             }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
@@ -692,6 +765,9 @@
         ],
         [
           {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
             "in": "example/delivery-plans/book.md",
             "from": "    text: Nobody has used it after two open mornings.\n",
             "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
@@ -725,6 +801,11 @@
             "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
             "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
           },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: critical advisory\n"
+},
           {
             "in": "example/delivery-plans/book.md",
             "from": "    text: Nobody has used it after two open mornings.\n",
@@ -740,6 +821,11 @@
             "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
             "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
           },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: critical advisory\n"
+},
           {
             "mainHeldThis": true
           },
@@ -1429,6 +1515,9 @@
         ],
         [
           {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
             "in": "example/delivery-plans/book.md",
             "from": "    text: Nobody has used it after two open mornings.\n",
             "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
@@ -2019,7 +2108,7 @@
             {
               "in": "example/initiatives/borrowing.md",
               "from": "plan: {vision}",
-              "to": "plan: b0000009-0000-7000-8000-000000000001"
+              "to": "plan: b000000a-0000-7000-8000-000000000001"
             },
             {
               "in": "example/initiatives/borrowing.md",
@@ -2030,7 +2119,7 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000004)"
+            "in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000004)"
           ],
           "changes": [
             {
@@ -2047,12 +2136,12 @@
             }
           ],
           "also": [
-            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000004)"
+            "started-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000004)"
           ]
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+            "in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
           ],
           "changes": [
             {
@@ -2071,7 +2160,7 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+            "in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
           ],
           "changes": [
             {
@@ -2085,7 +2174,7 @@
             }
           ],
           "also": [
-            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+            "started-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
           ]
         },
         {
@@ -2133,7 +2222,7 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+            "in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000025)"
           ],
           "changes": [
             {
@@ -2152,7 +2241,7 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+            "in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000025)"
           ],
           "changes": [
             {
@@ -2182,7 +2271,7 @@
             }
           ],
           "also": [
-            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)",
+            "started-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000025)",
             "ended-with-unmet at example/strategic-plans/yard.md"
           ]
         },
@@ -2200,15 +2289,15 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+              "from": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}"
             }
           ]
         },
         {
           "at": [
             "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)",
-            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+            "in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
           ],
           "changes": [
             {
@@ -2225,12 +2314,12 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "    plan: {strat}\n",
-              "to": "    plan: b0000009-0000-7000-8000-000000000009\n"
+              "to": "    plan: b000000a-0000-7000-8000-000000000009\n"
             },
             {
               "in": "example/delivery-plans/book.md",
               "from": "criterion: {strat-c2}",
-              "to": "criterion: b0000009-0000-7000-8000-00000000000d"
+              "to": "criterion: b000000a-0000-7000-8000-00000000000d"
             },
             {
               "in": "example/delivery-plans/book.md",
@@ -2252,7 +2341,7 @@
           ],
           "also": [
             "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)",
-            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+            "started-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
           ]
         }
       ],
@@ -2439,7 +2528,7 @@
           },
           {
             "in": "example/strategic-plans/more.md",
-            "from": "agreed:\n  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2d349-6980-7d2b-8068-183c633fa052\n",
+            "from": "agreed:\n  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2d349-6980-7d2b-8068-183c633fa052\n",
             "to": ""
           },
           {
@@ -2816,7 +2905,7 @@
             },
             {
               "in": "example/strategic-plans/more.md",
-              "from": "agreed:\n  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2d349-6980-7d2b-8068-183c633fa052\n",
+              "from": "agreed:\n  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2d349-6980-7d2b-8068-183c633fa052\n",
               "to": ""
             }
           ]
@@ -2841,7 +2930,7 @@
             },
             {
               "in": "example/initiatives/more.md",
-              "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
             },
             {
@@ -2906,13 +2995,13 @@
           },
           {
             "in": "example/strategic-plans/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+            "from": "  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
           },
           {
             "in": "example/strategic-plans/more.md",
             "from": "state: sketch\n",
-            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {strat-n}\n    criterion: b0000009-0000-7000-8000-00000000000b\n"
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {strat-n}\n    criterion: b000000a-0000-7000-8000-00000000000b\n"
           },
           {
             "agree": "example/strategic-plans/more.md"
@@ -2937,7 +3026,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "state: open\n",
-              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: b0000009-0000-7000-8000-00000000003e\n"
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: b000000a-0000-7000-8000-00000000003e\n"
             },
             {
               "agree": "example/work-plans/alone.md"
@@ -2957,7 +3046,7 @@
           },
           {
             "in": "example/initiatives/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
           },
           {
@@ -2985,7 +3074,7 @@
             },
             {
               "in": "example/initiatives/more.md",
-              "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
             },
             {
@@ -3040,7 +3129,7 @@
           },
           {
             "in": "example/initiatives/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
           },
           {
@@ -3095,9 +3184,14 @@
           },
           {
             "in": "example/delivery-plans/book.md",
-            "from": "state: named\n",
+            "from": "state: written\n",
             "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
-          }
+          },
+{
+"in": "example/work-plans/loans.md",
+"from": "state: open\n",
+"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+}
         ],
         [
           {
@@ -3134,7 +3228,7 @@
           },
           {
             "in": "example/strategic-plans/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+            "from": "  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
           },
           {
@@ -3163,7 +3257,7 @@
           },
           {
             "in": "example/initiatives/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
           },
           {
@@ -3184,7 +3278,7 @@
           },
           {
             "in": "example/strategic-plans/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+            "from": "  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
           },
           {
@@ -3214,7 +3308,7 @@
             },
             {
               "in": "example/initiatives/more.md",
-              "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
             },
             {
@@ -3258,7 +3352,7 @@
           },
           {
             "in": "example/initiatives/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
           },
           {
@@ -3282,7 +3376,7 @@
           },
           {
             "in": "example/strategic-plans/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+            "from": "  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
           },
           {

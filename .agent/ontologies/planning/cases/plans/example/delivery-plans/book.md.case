@@ -1,9 +1,9 @@
 ---
 id: 01a2b000-0000-7000-8000-00000000002a
-version: 01a2d349-6980-7d75-88f7-c3f04b661615
+version: 01a2d380-85cb-71d8-809a-7a77477a879c
 type: DeliveryPlan
 title: The loans book
-state: named
+state: written
 kind: new work
 serves:
   - id: 01a2b000-0000-7000-8000-00000000002b
@@ -21,6 +21,31 @@ criteria:
 stopping_criteria:
   - id: 01a2b000-0000-7000-8000-00000000002f
     text: Nobody has used it after two open mornings.
+checkpoints:
+  - id: 01a2b000-0000-7000-8000-000000000052
+    when: after first work plan
+    after:
+      id: 01a2b000-0000-7000-8000-000000000053
+      plan: 01a2b000-0000-7000-8000-00000000005b
+  - id: 01a2b000-0000-7000-8000-000000000054
+    when: tripwire
+    limit:
+      id: 01a2b000-0000-7000-8000-000000000055
+      stopping_criterion: 01a2b000-0000-7000-8000-00000000002f
+  - id: 01a2b000-0000-7000-8000-000000000056
+    when: before pull request
+    before:
+      id: 01a2b000-0000-7000-8000-000000000057
+      pull_request: 01a2b000-0000-7000-8000-000000000058
+stages:
+  - id: 01a2b000-0000-7000-8000-000000000059
+    place: 1
+    pull_requests:
+      - id: 01a2b000-0000-7000-8000-000000000058
+        place: 1
+        work_plans:
+          - id: 01a2b000-0000-7000-8000-00000000005a
+            plan: 01a2b000-0000-7000-8000-00000000005b
 ---
 
 # The loans book

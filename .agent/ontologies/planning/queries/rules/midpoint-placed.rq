@@ -29,5 +29,5 @@ WHERE {
     }
   )
   BIND(sh:Violation AS ?severity)
-  BIND("A delivery plan of more than one work plan has one `midpoint`, and one of a single work plan has none. With one stage, the midpoint has `after`, one of the work plans of this plan. With two, it has none, because it is the boundary between them." AS ?message)
+  BIND("A delivery plan of more than one work plan has one `midpoint`, and one of a single work plan has none. With one stage, the midpoint has `after`, a work plan, one that a pull request of this plan carries. With two, it has none, because it is the boundary between them." AS ?message)
 }

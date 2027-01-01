@@ -19,11 +19,12 @@
         ],
         "nobodyActing": ["Stated with nobody acting (0)", "none"],
         "map": [
-          "What serves what (9)",
+          "What serves what (10)",
           "- The vision of the tool library (example/planning-vision.md)",
           "  - Neighbours borrow before they buy (example/initiatives/borrowing.md): active",
           "    - The first loans (example/strategic-plans/first-loans.md): active",
-          "      - The loans book (example/delivery-plans/book.md): named",
+          "      - The loans book (example/delivery-plans/book.md): written",
+          "        - Write down the loans (example/work-plans/loans.md): open",
           "      - The shelf and its list (example/delivery-plans/shelf.md): live",
           "        - Label the shelf (example/work-plans/label.md): done",
           "        - List the tools (example/work-plans/list.md): open",
@@ -75,8 +76,8 @@
         },
         {
           "in": "example/work-plans/alone.md",
-          "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-          "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+          "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+          "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
         },
         {
           "in": "example/work-plans/alone.md",
@@ -85,18 +86,19 @@
         },
         {
           "in": "example/work-plans/alone.md",
-          "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-          "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+          "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
         }
       ],
       "sections": {
         "map": [
-          "What serves what (10)",
+          "What serves what (11)",
           "- The vision of the tool library (example/planning-vision.md)",
           "  - Mend the list (example/work-plans/alone.md): open",
           "  - Neighbours borrow before they buy (example/initiatives/borrowing.md): active",
           "    - The first loans (example/strategic-plans/first-loans.md): active",
-          "      - The loans book (example/delivery-plans/book.md): named",
+          "      - The loans book (example/delivery-plans/book.md): written",
+          "        - Write down the loans (example/work-plans/loans.md): open",
           "      - The shelf and its list (example/delivery-plans/shelf.md): live",
           "        - Label the shelf (example/work-plans/label.md): done",
           "        - List the tools (example/work-plans/list.md): open",
@@ -222,23 +224,28 @@
         },
         {
           "in": "example/delivery-plans/more-1.md",
-          "from": "state: named\nkind: new work",
+          "from": "state: written\nkind: new work",
           "to": "state: live\nkind: bug fix"
         },
         {
           "in": "example/delivery-plans/more-1.md",
-          "from": "kind: bug fix\nserves:\n  - id: b0000009-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b0000009-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
-          "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
+          "from": "kind: bug fix\nserves:\n  - id: b000000a-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b000000a-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
+          "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
         },
         {
           "in": "example/delivery-plans/more-1.md",
-          "from": "after two open mornings.\n",
-          "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+          "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+          "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
         },
+{
+"in": "example/delivery-plans/more-1.md",
+"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+},
         {
           "in": "example/work-plans/more-1.md",
           "from": "plan: {shelf}",
-          "to": "plan: b0000009-0000-7000-8000-00000000002a"
+          "to": "plan: b000000a-0000-7000-8000-00000000002a"
         },
         {
           "in": "example/work-plans/more-1.md",
@@ -408,9 +415,14 @@
         },
         {
           "in": "example/delivery-plans/book.md",
-          "from": "state: named\n",
+          "from": "state: written\n",
           "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
         },
+{
+"in": "example/work-plans/loans.md",
+"from": "state: open\n",
+"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+},
         {
           "mainHeldThis": true
         }
@@ -506,9 +518,14 @@
         },
         {
           "in": "example/delivery-plans/book.md",
-          "from": "state: named\n",
+          "from": "state: written\n",
           "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
-        }
+        },
+{
+"in": "example/work-plans/loans.md",
+"from": "state: open\n",
+"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+}
       ],
       "sections": {
         "requests": [
@@ -537,7 +554,7 @@
         },
         {
           "in": "example/initiatives/more.md",
-          "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+          "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
           "to": "  - id: {new2}\n    at: 2026-01-09T09:00:00Z\n"
         },
         {
@@ -705,9 +722,14 @@
         },
         {
           "in": "example/delivery-plans/book.md",
-          "from": "state: named\n",
+          "from": "state: written\n",
           "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
-        }
+        },
+{
+"in": "example/work-plans/loans.md",
+"from": "state: open\n",
+"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+}
       ],
       "sections": {
         "requestList": [
@@ -796,11 +818,12 @@
       ],
       "sections": {
         "map": [
-          "What serves what (13)",
+          "What serves what (14)",
           "- The vision of the tool library (example/planning-vision.md)",
           "  - Neighbours borrow before they buy (example/initiatives/borrowing.md): active",
           "    - The first loans (example/strategic-plans/first-loans.md): active",
-          "      - The loans book (example/delivery-plans/book.md): named",
+          "      - The loans book (example/delivery-plans/book.md): written",
+          "        - Write down the loans (example/work-plans/loans.md): open",
           "      - The shelf and its list (example/delivery-plans/shelf.md): live",
           "        - Label the shelf (example/work-plans/label.md): done",
           "        - List the tools (example/work-plans/list.md): open",
@@ -898,8 +921,8 @@
         },
         {
           "in": "example/work-plans/alone.md",
-          "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-          "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+          "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+          "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
         },
         {
           "in": "example/work-plans/alone.md",
@@ -908,8 +931,8 @@
         },
         {
           "in": "example/work-plans/alone.md",
-          "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-          "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+          "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
         },
         {
           "write": "example/work-plans/hours.md",
@@ -954,7 +977,12 @@
           "in": "example/delivery-plans/book.md",
           "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
           "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n"
-        }
+        },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: maintenance\n"
+}
       ],
       "sections": {
         "withoutAgreement": ["Goes ahead without an agreement of its own (0)", "none"]
@@ -988,8 +1016,8 @@
         },
         {
           "in": "example/work-plans/alone.md",
-          "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-          "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+          "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+          "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}"
         },
         {
           "in": "example/work-plans/alone.md",
@@ -998,8 +1026,8 @@
         },
         {
           "in": "example/work-plans/alone.md",
-          "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-          "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+          "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
         },
         {
           "write": "example/job-cards/ladder-line.md",
@@ -1029,8 +1057,8 @@
         },
         {
           "in": "example/work-plans/alone.md",
-          "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-          "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+          "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+          "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
         },
         {
           "in": "example/work-plans/alone.md",
@@ -1039,8 +1067,8 @@
         },
         {
           "in": "example/work-plans/alone.md",
-          "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-          "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+          "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
         },
         {
           "write": "example/job-cards/ladder-line.md",
@@ -1066,8 +1094,8 @@
         },
         {
           "in": "example/work-plans/alone.md",
-          "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-          "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+          "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+          "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}"
         },
         {
           "in": "example/work-plans/alone.md",
@@ -1076,27 +1104,37 @@
         },
         {
           "in": "example/work-plans/alone.md",
-          "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-          "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+          "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
         },
         {
           "in": "example/work-plans/alone.md",
           "from": "state: open\n",
-          "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Somebody asks.\nunmet:\n  - id: {new1}\n    criterion: b0000009-0000-7000-8000-00000000003e\n"
+          "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Somebody asks.\nunmet:\n  - id: {new1}\n    criterion: b000000a-0000-7000-8000-00000000003e\n"
         },
         {
           "in": "example/delivery-plans/book.md",
           "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
           "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n"
         },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: maintenance\n"
+},
         {
           "mainHeldThis": true
         },
         {
           "in": "example/delivery-plans/book.md",
-          "from": "state: named\n",
+          "from": "state: written\n",
           "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Somebody asks.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
-        }
+        },
+{
+"in": "example/work-plans/loans.md",
+"from": "state: open\n",
+"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+}
       ],
       "sections": {
         "withoutAgreement": [
@@ -1173,9 +1211,14 @@
         },
         {
           "in": "example/delivery-plans/book.md",
-          "from": "state: named\n",
+          "from": "state: written\n",
           "to": "state: stopped\nwhy_dropped: The shelf is enough.\nreconsider_when: A tool is lost.\nunmet:\n  - id: {new1}\n    criterion: {book-c}\n"
-        }
+        },
+{
+"in": "example/work-plans/loans.md",
+"from": "state: open\n",
+"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+}
       ],
       "sections": {
         "events": [
@@ -1310,7 +1353,7 @@
         {
           "in": "example/work-plans/hours-3.md",
           "from": "state: done\n",
-          "to": "state: stopped\nwhy_dropped: The hours came back by themselves.\nreconsider_when: The line is lost again.\nunmet:\n  - id: {new1}\n    criterion: b000000b-00d7-7ee9-8381-d64480934012\n"
+          "to": "state: stopped\nwhy_dropped: The hours came back by themselves.\nreconsider_when: The line is lost again.\nunmet:\n  - id: {new1}\n    criterion: b000000c-00d7-7ee9-8381-d64480934012\n"
         },
         {
           "copy": "example/work-plans/hours.md",
@@ -1420,8 +1463,12 @@
         },
         {
           "write": "example/delivery-plans/mend-2.md",
-          "text": "---\nid: d0000002-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the second tool\nstate: named\nkind: bug fix\nrestores:\n  - id: d0000002-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000002-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\n---\n\n# Mend the second tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
-        }
+          "text": "---\nid: d0000002-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the second tool\nstate: written\nkind: bug fix\nrestores:\n  - id: d0000002-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000002-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000002-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000002-0000-7000-8000-000000000017\n      plan: d0000002-0000-7000-8000-000000000018\n  - id: d0000002-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000002-0000-7000-8000-00000000001a\n      stopping_criterion: d0000002-0000-7000-8000-000000000015\n  - id: d0000002-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000002-0000-7000-8000-00000000001d\n      pull_request: d0000002-0000-7000-8000-00000000001e\nstages:\n  - id: d0000002-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000002-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000002-0000-7000-8000-000000000023\n            plan: d0000002-0000-7000-8000-000000000018\n---\n\n# Mend the second tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+        },
+{
+"write": "example/work-plans/mend-2.md",
+"text": "---\nid: d0000002-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the second tool, the job\nstate: open\nkind: bug fix\nserves:\n  - id: d0000002-0000-7000-8000-000000000030\n    plan: d0000002-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-2.md\ndecisions:\n  - id: d0000002-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000002-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000002-0000-7000-8000-000000000035\n    path: example/shelf/mend-2.md\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the second tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
+}
       ],
       "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
       "sections": {
@@ -1462,6 +1509,9 @@
         {
           "remove": "example/delivery-plans/book.md"
         },
+{
+"remove": "example/work-plans/loans.md"
+},
         {
           "keep": "agreement",
           "of": "example/delivery-plans/shelf.md"
@@ -1500,6 +1550,9 @@
         {
           "remove": "example/delivery-plans/book.md"
         },
+{
+"remove": "example/work-plans/loans.md"
+},
         {
           "keep": "agreement",
           "of": "example/delivery-plans/shelf.md"
@@ -1570,7 +1623,10 @@
         },
         {
           "remove": "example/delivery-plans/book.md"
-        }
+        },
+{
+"remove": "example/work-plans/loans.md"
+}
       ],
       "sections": {
         "notAdvanced": [
@@ -1589,9 +1645,14 @@
         },
         {
           "in": "example/delivery-plans/book.md",
-          "from": "state: named\n",
+          "from": "state: written\n",
           "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
-        }
+        },
+{
+"in": "example/work-plans/loans.md",
+"from": "state: open\n",
+"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+}
       ],
       "sections": {
         "notAdvanced": [

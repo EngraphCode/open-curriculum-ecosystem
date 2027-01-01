@@ -1,5 +1,20 @@
 {
+"texts": {
+"the stages that the book has": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\nstages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n"
+},
   "steps": {
+"the book is only named, with no stages and no work plan": [{
+"in": "example/delivery-plans/book.md",
+"from": "state: written\n",
+"to": "state: named\n"
+},{
+"in": "example/delivery-plans/book.md",
+"from": "{{the stages that the book has}}",
+"to": ""
+},{
+"remove": "example/work-plans/loans.md"
+}],
+
     "the strategic plan has none of the five": [
       {
         "in": "example/strategic-plans/first-loans.md",
@@ -21,6 +36,9 @@
           "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
+"do": "the book is only named, with no stages and no work plan"
+},
+{
               "in": "example/strategic-plans/first-loans.md",
               "from": "serves:\n  - id: {strat-serves}\n    plan: {init}\n",
               "to": ""
@@ -211,7 +229,7 @@
             },
             {
               "in": "example/strategic-plans/more-1.md",
-              "from": "criteria:\n  - id: b0000009-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: b0000009-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: b0000009-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: b0000009-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\n",
+              "from": "criteria:\n  - id: b000000a-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: b000000a-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: b000000a-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: b000000a-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\n",
               "to": ""
             }
           ]

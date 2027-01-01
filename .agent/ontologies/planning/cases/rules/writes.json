@@ -38,23 +38,28 @@
       },
       {
         "in": "example/delivery-plans/more-1.md",
-        "from": "state: named\nkind: new work",
+        "from": "state: written\nkind: new work",
         "to": "state: live\nkind: bug fix"
       },
       {
         "in": "example/delivery-plans/more-1.md",
-        "from": "kind: bug fix\nserves:\n  - id: b0000009-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b0000009-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
-        "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
+        "from": "kind: bug fix\nserves:\n  - id: b000000a-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b000000a-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
+        "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
       },
       {
         "in": "example/delivery-plans/more-1.md",
-        "from": "after two open mornings.\n",
-        "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+        "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+        "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
       },
+{
+"in": "example/delivery-plans/more-1.md",
+"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+},
       {
         "in": "example/work-plans/more-1.md",
         "from": "plan: {shelf}",
-        "to": "plan: b0000009-0000-7000-8000-00000000002a"
+        "to": "plan: b000000a-0000-7000-8000-00000000002a"
       },
       {
         "in": "example/work-plans/more-1.md",
@@ -194,8 +199,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -204,8 +209,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             },
             {
               "copy": "example/work-plans/list.md",
@@ -214,8 +219,8 @@
             },
             {
               "in": "example/work-plans/beside.md",
-              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+              "from": "kind: new work\nserves:\n  - id: b000000b-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b000000b-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
             },
             {
               "in": "example/work-plans/beside.md",
@@ -224,8 +229,8 @@
             },
             {
               "in": "example/work-plans/beside.md",
-              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000b-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000b-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             },
             {
               "mainHeldThis": true
@@ -422,7 +427,7 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "title: The shelf and its list\n",
-              "to": "title: The shelf and its list\nconflicts_with:\n  - id: {new1}\n    plan: b0000009-0000-7000-8000-00000000002a\n"
+              "to": "title: The shelf and its list\nconflicts_with:\n  - id: {new1}\n    plan: b000000a-0000-7000-8000-00000000002a\n"
             },
             {
               "agree": "example/delivery-plans/shelf.md"
@@ -488,12 +493,12 @@
           {
             "in": "example/work-plans/list.md",
             "from": "waits_for:\n",
-            "to": "waits_for:\n  - id: {new1}\n    plan: b0000009-0000-7000-8000-000000000025\n"
+            "to": "waits_for:\n  - id: {new1}\n    plan: b000000a-0000-7000-8000-000000000025\n"
           },
           {
             "in": "example/delivery-plans/shelf.md",
             "from": "          - id: {pr1w2}\n",
-            "to": "          - id: {new2}\n            plan: b0000009-0000-7000-8000-000000000025\n          - id: {pr1w2}\n"
+            "to": "          - id: {new2}\n            plan: b000000a-0000-7000-8000-000000000025\n          - id: {pr1w2}\n"
           },
           {
             "agree": "example/delivery-plans/shelf.md"
@@ -1288,8 +1293,8 @@
             },
             {
               "in": "example/work-plans/more-1.md",
-              "from": "b000000a-0000-7000-8000-000000000032\n    path: example/docs/guide.md",
-              "to": "b000000a-0000-7000-8000-000000000032\n    path: example/shelf/list.md"
+              "from": "b000000b-0000-7000-8000-000000000032\n    path: example/docs/guide.md",
+              "to": "b000000b-0000-7000-8000-000000000032\n    path: example/shelf/list.md"
             }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
