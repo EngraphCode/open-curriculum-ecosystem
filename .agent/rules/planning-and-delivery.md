@@ -22,7 +22,7 @@ In their words, or in words that they agreed to, where "I" and "me" are the huma
 
 5. Put every definition, relationship and constraint in the ontology, and none in code, a skill or a page.
 6. Add no exception, special case or let-off.
-7. If a true plan can't be expressed, correct the ontology. Do not bend the plan to fit, and do not loosen the rule.
+7. If a true plan can't be expressed, correct the ontology. Do not bend the plan to fit, and do not loosen the rule. Making that correction is planning, not work. It covers only what refuses the true plan, it is shown to work by rule 8, and it needs my agreement first.
 8. Ontology constraints must be shown to refuse an appropriate range of planted faults, and to accept a correct plan, at authoring or modification time, before being accepted as valid.
 9. Keep the framework general. Name no project, person or account in it: each project supplies its own values.
 
