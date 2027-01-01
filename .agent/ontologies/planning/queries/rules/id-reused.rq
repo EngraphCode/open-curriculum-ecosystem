@@ -1,4 +1,4 @@
-# Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title and the file do and neither a criterion nor a decision has the id and the words that it had. A path that is read or updated, or a link, says nothing of which plan this is, since many plans have the same.
+# Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title and the file do and neither a criterion nor a decision has the id and the words that it had. A path that is read or updated, or a link, says nothing of which plan this is, since many plans have the same. A part that has the id of a plan there is refused too.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -23,5 +23,5 @@ WHERE {
     }
   }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("On the main branch this `id` is that of another plan, \"", ?was, "\" in ", ?file, ". An `id` stays with one plan, or all that names the old plan would mean this one. If this is a new plan, give it and each of its parts a new `id` from `pnpm agent-tools:plans --ids <number>`, and run `pnpm agent-tools:plans --stamp` with the same roots. If it is the old plan under another title and in another file, put back the `id` of each part that it still has, and leave the words of one criterion or one decision, or its title, as they were until the next change.") AS ?message)
+  BIND(CONCAT("On the main branch this `id` is that of another plan, \"", ?was, "\" in ", ?file, ". An `id` stays with one plan, or all that names the old plan would mean this one. If this is a new plan, give it and each of its parts a new `id` from `pnpm agent-tools:plans --ids <number>`, and run `pnpm agent-tools:plans --stamp` with the same roots. If it is a part of a plan, give it a new `id`. If it is the old plan under another title and in another file, put back the `id` of each part that it still has, and leave the words of one criterion or one decision, or its title, as they were until the next change.") AS ?message)
 }

@@ -6,7 +6,7 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  # The few places that can be at fault are found first, since what follows is slow to ask of every place.
+  # The few places that can be at fault are found first.
   {
     SELECT ?place ?where ?repository
     WHERE {

@@ -8,7 +8,7 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   # Each text is made plain once, in a group of its own, and the two groups meet on it. A `FILTER` over the pairs would make both plain again for every pair.
-  # What is no text has no plain form, and without the `FILTER` in each group it would meet every text of the other.
+  # A part with no address has no plain form, and without the `FILTER` in each group it would meet every text of the other.
   {
     SELECT ?subject ?place ?tells ?plain
     WHERE {
