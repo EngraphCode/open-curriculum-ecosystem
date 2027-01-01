@@ -25,7 +25,7 @@ is simpler than you first expected. We are glad that you are here.
 
 Read [AGENT.md](.agent/directives/AGENT.md)
 
-**Before work starts, plan it, in a sentence where it is small:** why, for whom, in what circumstances,
+**Before work starts, plan it, by the rules in `.agent/rules/planning-and-delivery.md`:** why, for whom, in what circumstances,
 with what value and to what impact. Beware of doing what is easy to measure or to build in place of the
 harder thing that delivers value. Programs inform, and agents judge: no count, check or green gate shows
 that work is worth doing.
