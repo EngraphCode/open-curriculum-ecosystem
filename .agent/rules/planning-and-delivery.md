@@ -45,8 +45,15 @@ In their words, or in words that they agreed to, where "I" and "me" are the huma
 21. Take work in this order of importance: critical fixes, fixes, maintenance, new features.
 22. Work may not be merged until it is judged to meet its plan's criteria and it passes all checks. The judgement can happen locally.
 
+## Work hygiene
+
+23. Do not close a PR that holds work we intend to keep. Closing it to get under the WIP limit is a dodge, not a solution.
+24. Work being somewhere in Git is not sufficient to count it as safe.
+25. Delete a branch once it has merged, locally and on GitHub.
+26. Delete a worktree once we are finished with it.
+
 ## What computes and what judges
 
-23. Programs compute, agents judge.
-24. Ontologies describe shapes, not worth.
-25. A skill can help an agent understand what it should look for to judge worth.
+27. Programs compute, agents judge.
+28. Ontologies describe shapes, not value, impact or whether the work is worth doing.
+29. A skill can help an agent understand what it should look for to judge worth in a given circumstance.
