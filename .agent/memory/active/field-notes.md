@@ -1413,7 +1413,7 @@ Each was seen once.
   held more than its name says. What it changes: run each refused case of a rule that goes once more without the rule, give each
   that another rule still refuses to that rule, and look at each that now passes.
 
-## 2027-01-01: no plan states an order number or a priority (three Implementers for 4cc331)
+## 2027-01-01: no plan states an order number or a priority (four Implementers for 4cc331)
 
 Each was seen once.
 
@@ -1429,3 +1429,7 @@ Each was seen once.
   ontology by quoting a few words of it, and the words were those of the definition of `priority`. None of the rules that
   the change touched showed it: only the whole family `ontology` did, after the commit. What it changes: before a term
   goes, search `cases/` for the words of its label, its definition and its notes, and not for its name alone.
+- **A sentence added to a skill can put its body over the limit, and only the push hook said so, after 22 minutes.** The
+  body of `plan` had 14069 characters, and 14000 is the most. The commit hook does not measure it, and the two checks that
+  were run by hand before the push, on the templates and on the plans' own tests, do not either. What it changes: after an
+  edit to a skill, run `pnpm --filter @oaknational/agent-tools validate-skill-form` before the commit. It takes seconds.
