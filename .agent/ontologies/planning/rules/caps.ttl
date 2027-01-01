@@ -79,14 +79,6 @@ rule:cap-work-plans a plan:Rule ;
   rdfs:comment "Counts the work plans of each delivery plan, whatever their state." ;
   sh:severity sh:Warning .
 
-rule:cap-written-ahead a plan:Rule ;
-  dcterms:identifier "01a2ae9d-fa6e-7d89-bcc7-21fd755749c7" ;
-  rdfs:comment "Counts the delivery plans of each strategic plan that are written and not live." ;
-  plan:meansState plan:written ;
-  sh:severity sh:Warning .
-[] a owl:Axiom ; owl:annotatedSource rule:cap-written-ahead ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:written ;
-  plan:meansStateBecause "The cap is on plans that are written in full before they start. One that is only `named` is not." .
-
 rule:cap-yielded a plan:Rule ;
   dcterms:identifier "01a2aeed-37c4-7676-8525-790314f66f1f" ;
   rdfs:comment "Counts the delivery plans that have yielded, and compares the number with that of the live delivery plans of upkeep." ;
