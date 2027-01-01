@@ -24,7 +24,9 @@ import type { SizeLimits, TierFacts } from './tier-facts.js';
 
 /** What the template says of one field or one heading. */
 export interface TemplateEntry {
-  /** What an author types: the key of a field, or the exact heading. */
+  /** The address of the term, which an author states in the file. */
+  readonly term: string;
+  /** What the messages of the check call it: the key of a field, or the exact heading. */
   readonly word: string;
   readonly definition: string;
   /** The message of its rule. With none, there is an example. */
@@ -33,10 +35,8 @@ export interface TemplateEntry {
   readonly example: string | undefined;
 }
 
-/** A field of the front matter, or of a part inside it. */
+/** A field of a plan, or of a part inside it. */
 export interface FieldEntry extends TemplateEntry {
-  /** Whether it takes a list, and not one value. */
-  readonly many: boolean;
   /** The values that it allows, where the ontology closes their list. */
   readonly values: readonly ValueEntry[];
   /** What stands inside it, where it has fields of its own. */
@@ -50,7 +50,7 @@ export interface PartEntry {
 
 /** One tier, with its fields and its headings, each in the order of its closed list. */
 export interface TierEntries {
-  /** What an author writes as `type`. */
+  /** The name of its class, such as `WorkPlan`. */
   readonly type: string;
   /** The name of the tier in the names of its rules, such as `work-plan`. */
   readonly name: string;
@@ -64,6 +64,13 @@ export interface TierEntries {
   readonly answers: string | undefined;
   readonly fields: readonly FieldEntry[];
   readonly headings: readonly TemplateEntry[];
+}
+
+/** What the templates are made by. */
+export interface TemplateWords {
+  readonly tiers: readonly TierEntries[];
+  /** What the ontology says that each of its terms and classes is, by its address. */
+  readonly definitions: ReadonlyMap<string, string>;
 }
 
 /** Why no template can be made. */
@@ -148,14 +155,8 @@ function readEntry(term: string, place: Place): Read<TemplateEntry> {
   }
   const message = readMessage(term, word, place);
   return definition !== undefined && message.ok
-    ? ok({ word, definition, message: message.value, example })
+    ? ok({ term, word, definition, message: message.value, example })
     : err([...noDefinition, ...gapsOf(message)]);
-}
-
-/** Whether a field takes a list. With no rule to say that it takes one value, its example says which. */
-function takesMany(term: string, { word, example }: TemplateEntry, place: Place): boolean {
-  const rule = ruleOf(term, word, place);
-  return rule === undefined ? example?.startsWith('- ') === true : !rule.single.has(term);
 }
 
 /** Read the values that a field allows. None is said of a field whose list is not closed. */
@@ -181,8 +182,7 @@ function readField(term: string, place: Place): Read<FieldEntry> {
   if (!entry.ok || !values.ok || !part.ok) {
     return err([...gapsOf(entry), ...gapsOf(values), ...gapsOf(part)]);
   }
-  const many = takesMany(term, entry.value, place);
-  return ok({ ...entry.value, many, values: values.value, part: part.value });
+  return ok({ ...entry.value, values: values.value, part: part.value });
 }
 
 /**
@@ -222,18 +222,18 @@ function readTier({ tier, shape, ...said }: TierFacts, facts: OntologyFacts): Re
 /**
  * Give what the template of every tier needs, in the order of the tiers' names.
  *
- * @returns the entries of each tier; or why the ontology gives no facts; or every gap in the
+ * @returns the entries of each tier, with every definition; or why the ontology gives no facts; or every gap in the
  *   ontology, each once, though a part may stand in several tiers
  */
 export function templateEntries(
   ontology: PlanningOntology,
-): Result<readonly TierEntries[], readonly TemplateError[]> {
+): Result<TemplateWords, readonly TemplateError[]> {
   const facts = askOntology(ontology);
   if (!facts.ok) {
     return facts;
   }
   const tiers = together(facts.value.tiers.map((tier) => readTier(tier, facts.value)));
   return tiers.ok
-    ? tiers
+    ? ok({ tiers: tiers.value, definitions: facts.value.definitions })
     : err([...new Map(tiers.error.map((found) => [found.message, found])).values()]);
 }

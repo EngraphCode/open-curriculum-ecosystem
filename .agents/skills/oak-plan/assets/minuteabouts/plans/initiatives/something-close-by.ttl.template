@@ -1,0 +1,200 @@
+# This is a plan of a made-up project, and it is right as it stands. Copy the file into the folder of your plans, to a name of your own without `.template`.
+# Put your own words in the place of each text, and your own plan above this one in the place of the one that it serves. Take out what you have no use for, and every comment.
+# Give each thing of your plan an id of its own, the same one wherever this file names it, and keep none of the example: `pnpm agent-tools:plans --ids 40` prints forty. A link to another plan, or to a part of one, names the id that stands there.
+# Write `v:new` as the version. `pnpm agent-tools:plans --stamp` puts the version in its place: run it after each change.
+# Take out `p:hasAgreement`, where it stands here, with the thing that it names. Only the human engineer's own answer puts one there.
+# Prose stands in entries, one for each sentence or item. Each names what holds it and the field that it is in, and has its place there. Where a list has several parts, each part has its place too.
+# The first comment on a term says what it is. The next is what the check answers where it is missing or wrong, and the check may call the term by the word in brackets. Where only some values are allowed, a line for each says what it means. What this example does not use stands at the end.
+# The check counts the prose, which has at most 40 lines and 2,000 characters, and apart from it all else, which has at most 4,000 characters.
+# The file lies at `initiatives/<name>.ttl` in the folder of its repository's plans. To check it, run `pnpm agent-tools:plans` with `--root <repository>=<that folder>` for its repository, and for each that its plans are read with.
+
+@prefix v: <https://example.org/oce/planning/version/> .
+@prefix : <https://example.org/oce/planning/> .
+@prefix p: <https://example.org/oce/planning#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:01a2b1d5-c528-724e-a29a-92271e27a1c0
+  # p:Initiative: One impact intent: the change wanted, for named people, with criteria that say how it would be seen. It is long-lived.
+  a p:Initiative ;
+  # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
+  # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
+  p:hasVersion v:01a2d0fd-6ba9-71b0-8508-625890a3e2b0 ;
+  # p:title: The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
+  # A plan has exactly one `title`, in words.
+  p:title "People find something good close by" ;
+  # p:state: What is now intended of the plan.
+  # The `state` is one of: `active`, `inactive`, `met`, `retired`.
+  # `p:active`: Pursued now.
+  # `p:inactive`: Kept, and not pursued now.
+  # `p:met`: Ended with the impact come about.
+  # `p:retired`: Ended without the impact come about.
+  p:state p:active ;
+  # p:priority: How early the work of the initiative is chosen among initiatives. 1 is first.
+  # `priority` is one whole number from 1, without quotes.
+  p:priority 1 ;
+  # p:serves: The plan one level up, for the sake of which this plan exists.
+  # `serves` has one entry, whose `plan` is the `id` of the vision of its repository.
+  p:serves :01a2b1d5-c528-74ef-a3db-ae97d0eda82f ;
+  # p:hasCriterion (`criteria`): What is true once the plan is complete.
+  # It has at least one of `criteria`, with its `id`, its `text` and its `proofs`.
+  p:hasCriterion :01a2b1d5-c528-72e4-8698-923a94e3bf91 ;
+  # p:hasAgreement (`agreed`): The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Until they have agreed, leave the field out.
+  # An initiative has one `agreed` at most. The agreement to it starts no work: that needs one to a strategic plan or a delivery plan under it.
+  p:hasAgreement :01a2b1d5-c529-7a38-8c06-18f15f557203 ;
+  # p:whoGains (`Who gains`): Who gains from this very piece of work, and what they can then do. Users include the people and the agents who work here.
+  # The page has the heading `## Who gains`, with an entry for each who gains under it. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here. A line in another form makes no entry.
+  p:hasGain :01a2b1d5-c529-78c3-ad93-907a1012f037 .
+
+:01a2b1d5-c528-74ef-a3db-ae97d0eda82f
+  # p:toPlan (`plan`): The `id` of the plan that the link leads to.
+  # A link has one `plan`: the `id` of the plan that it leads to.
+  p:toPlan :01a2b1d5-c527-752e-bca9-6513269e0d37 .
+
+:01a2b1d5-c528-72e4-8698-923a94e3bf91
+  # p:place: The position in the order of its parent, counted from 1.
+  p:place 1 ;
+  # p:hasProof (`proofs`): What shows that the criterion is met. In a work plan and a job card each one that a program gives, a `test`, a `lint` or a `tool`, is in place before the rest of the work starts, in the file that it `runs`.
+  # A criterion has at least one of `proofs`, with its `id`, its `kind` and what it `shows`.
+  p:hasProof :01a2b1d5-c529-70f4-a79d-7f1534b9b5df .
+
+:01a2b1d5-c529-70f4-a79d-7f1534b9b5df
+  # p:proofKind (`kind`): The means of the proof. On a job card it is one that a program gives: `test`, `lint` or `tool`.
+  # The `kind` of a proof is one of: `test`, `lint`, `tool`, `observation`, `human judgement`.
+  # `p:test`: A test of behaviour passes.
+  # `p:lint`: A linter, a type checker or a formatter passes.
+  # `p:tool`: Another program gives the answer.
+  # `p:observation`: An agent looks, and judges what it sees by the criterion.
+  # `p:humanJudgement`: Only the human engineer can decide it.
+  p:proofKind p:observation .
+
+# p:text: The words of the criterion.
+# A criterion has one `text`: what is true once the plan is complete, in words.
+:01a2b1d5-c529-7ae2-a207-c6f86d76b07e
+  # p:Entry: One smallest statement of a plan's prose, to the letter.
+  a p:Entry ;
+  p:place 1 ;
+  # p:text: The words of the criterion.
+  p:text "Half of the people who tell the map about their evening went to a place that was new to them." ;
+  # p:entryOf: The plan, or the part of one, whose field the entry stands in.
+  p:entryOf :01a2b1d5-c528-72e4-8698-923a94e3bf91 ;
+  # p:ofField: The field that the entry stands in.
+  p:ofField p:text ;
+  # p:readAs: What the entry does in the plan.
+  p:readAs p:asGoal .
+
+# p:shows: What will be seen if the criterion is met, said before the work begins. It is something about what was made or what people did, and never only that a program ran.
+# A proof has one `shows`: what will be seen if the criterion is met, in words.
+:01a2b1d5-c529-7506-9dcc-ec6695e761d1
+  a p:Entry ;
+  p:place 1 ;
+  p:text "Of at least 100 answers in one month to the question on the page, at least half say that they went and that the place was new to them." ;
+  p:entryOf :01a2b1d5-c529-70f4-a79d-7f1534b9b5df ;
+  p:ofField p:shows ;
+  p:readAs p:asProof .
+
+:01a2b1d5-c529-7a38-8c06-18f15f557203
+  # p:agreedAt (`at`): The time of the agreement, read from the record of the human engineer's words.
+  # `agreed` has one `at`, a time with its zone, such as 2001-02-03T04:05:06Z.
+  p:agreedAt "2026-01-05T09:00:00Z"^^xsd:dateTime ;
+  # p:agreesTo (`version`): The version of what was agreed to: the plan as it stood, without its `state`, its `requests` and, where it is paused, its `paused`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+  # `agreed` has one `version`: that of what was agreed to.
+  p:agreesTo v:01a2d0fd-6ba9-7350-818a-c78a5e31ad59 .
+
+# p:summary: about 80 words in all: the change, then how it will be done. Why it matters stands in `p:why`. Write it for somebody who has nothing else open. Nothing below repeats it.
+# Something that matters and is not known is an open question. It stands once, in the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Until there is such a plan, write the question in the description of the pull request that brings this one, and put it to the owner when they are asked to agree to it.
+# What the five add here to the vision: why this one change is wanted before others, who gains from it, of all whom the vision speaks of, and what changes for them that would not without it. Repeat none of what stands above.
+:01a2b1d5-c529-7740-9724-3f984cbd87ad
+  a p:Entry ;
+  p:place 1 ;
+  p:text "People with a free evening go out close to home, by whatever gets them there in the time that they have." ;
+  p:entryOf :01a2b1d5-c528-724e-a29a-92271e27a1c0 ;
+  p:ofField p:summary ;
+  p:readAs p:asResult .
+
+:01a2b1d5-c529-7cb5-8b81-c7a2b2f14c94
+  a p:Entry ;
+  p:place 2 ;
+  p:text "We show places by the minute, in one town first, Umbleworth, and ask people whether they went." ;
+  p:entryOf :01a2b1d5-c528-724e-a29a-92271e27a1c0 ;
+  p:ofField p:summary ;
+  p:readAs p:asSettled ;
+  # p:layoutBefore: The layout that stands before the entry in its field, as it is typed.
+  p:layoutBefore " " .
+
+# p:why (`Why`): Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, put `Our own reading:` before the first sentence that is yours. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so.
+# Under `## Why`, write why this change is wanted. Say what is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes.
+:01a2b1d5-c529-73e7-853d-4cdd930d6eaf
+  a p:Entry ;
+  p:place 1 ;
+  p:text "People ask how far a place is, so somebody with no car thinks that little is near, and stays in." ;
+  p:entryOf :01a2b1d5-c528-724e-a29a-92271e27a1c0 ;
+  p:ofField p:why ;
+  p:readAs p:asWhy .
+
+:01a2b1d5-c529-78c3-ad93-907a1012f037
+  # p:Gain: One entry under `Who gains`: somebody who gains, in what situation, and what they can then do. The program reads it from the page. A plan in Turtle may hold it as data in its place, with an address of its own and a `place` among the plan's gains, counted from 1, by which the program orders them and which it does not pass on.
+  a p:Gain ;
+  p:place 1 ;
+  # p:who: Somebody to whom the work gives its value, a person or an agent. On a page it is the bold line that opens an entry.
+  p:who "Somebody in Umbleworth with no car" .
+
+# p:when: The situation in which the work gives its value to them.
+:01a2b1d5-c52a-7867-9faf-57eee00902c7
+  a p:Entry ;
+  p:place 1 ;
+  p:text "They have an hour or two free this evening, and want to spend it nearby." ;
+  p:entryOf :01a2b1d5-c529-78c3-ad93-907a1012f037 ;
+  p:ofField p:when .
+
+# p:value: What they can then do, which they could not do before, or not so well.
+:01a2b1d5-c52a-7bab-9cb9-9be449b64a08
+  a p:Entry ;
+  p:place 1 ;
+  p:text "Choose a place by the minutes that it takes to get there." ;
+  p:entryOf :01a2b1d5-c529-78c3-ad93-907a1012f037 ;
+  p:ofField p:value .
+
+# p:happened: A time when somebody was in that situation, as it was seen.
+:01a2b1d5-c52a-7fae-84af-830e1e398f10
+  a p:Entry ;
+  p:place 1 ;
+  p:text "Of twelve people asked at the bus station, nine did not know what the next bus reaches." ;
+  p:entryOf :01a2b1d5-c529-78c3-ad93-907a1012f037 ;
+  p:ofField p:happened .
+
+# p:impact (`Impact`): What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it. Say what is then so that was not so before, and not the why turned round. Where nobody told you of a gain and you worked it out yourself, put `Our own reading:` before the first sentence that is yours.
+# Under `## Impact`, write what changes for people, or in the world, once those who gain can do what their `Value` says.
+:01a2b1d5-c52a-76b0-8a8e-5790c1d3fcff
+  a p:Entry ;
+  p:place 1 ;
+  p:text "People go out by the time that they have, and no longer by whether they have a car." ;
+  p:entryOf :01a2b1d5-c528-724e-a29a-92271e27a1c0 ;
+  p:ofField p:impact ;
+  p:readAs p:asImpact .
+
+# What this example has no use for:
+# p:hasTheme (`themes`): An area of concern that does not end, by its name on the list of themes of the plan's repository. The lists are in `.agent/ontologies/planning/themes.ttl`, in the repository that the check is run in. Where your repository has none there, take the field out.
+# p:whyDropped (`why_dropped`): Why the plan was dropped.
+# A plan with `state: stopped` or `state: retired` has exactly one `why_dropped`, and any other plan has none.
+# Such as `The service that it was for has closed.`.
+# p:reconsiderWhen (`reconsider_when`): What would change the decision to drop the plan, as something that a reader could see has happened.
+# A plan with `state: stopped` or `state: retired` has exactly one `reconsider_when`, and any other plan has none.
+# Such as `The service opens again.`.
+# p:hasCriterion p:hasProof p:runs: The file that makes the proof when it is run, as its repository and its path from there: the test, the configuration of the linter, or the program.
+# A proof has one `runs` at most: the repository, `/` and the path of the file from there.
+# Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
+# p:hasCriterion p:hasProof p:command: The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
+# A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`.
+# Such as `node scripts/count-pairs.mjs notes/pairs.md`.
+# p:hasStoppingCriterion (`stopping_criteria`): What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.
+# p:hasStoppingCriterion p:text: The words of the criterion.
+# A stopping criterion has one `text`: what ends the work early.
+# p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
+# p:answersRequest p:toRequest (`request`): The `id` of the request that the link leads to.
+# An entry of `requests` has one `request`: the `id` of the request, a UUIDv7 in lower case, copied from the register of requests. A plan that answers two requests has two entries.
+# p:hasDecisionRecord (`decision_records`): A decision record that the plan relies on.
+# p:hasDecisionRecord p:toRecord (`record`): The `id` of the decision record that the link leads to.
+# A link has one `record`: the `id` of the decision record that it leads to.
+# p:hasDocument (`documents`): Another document that the plan relies on.
+# p:hasDocument p:path: A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
+# A link has one `path`: the repository, `/` and the path from there.

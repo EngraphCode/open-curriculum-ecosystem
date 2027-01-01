@@ -81,7 +81,7 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 ### 3. Make the file
 
-1. Copy the tier's template from `assets/` to a name without `.template`, and fill it in by its comments. Add no field or heading. Replace each `id: new` only by an id that `pnpm agent-tools:plans --ids <number>` printed. `--stamp` writes the `version`: run it after each change.
+1. Copy the tier's template from `assets/minuteabouts/plans/`, name it `<name>.ttl`, and fill it in by its comments. Use no other term. Take every id from `pnpm agent-tools:plans --ids <number>`, and keep none of the template's. `--stamp` writes the version: run it after each change.
 2. **A delivery plan stays `named`,** with no `checkpoints` and no `stages`, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan and its list of objectives with it. It is next to write when none before it, by `place`, is still `named`.
 3. **A work plan gets its file only when each thing that it waits for has one,** so that `waits_for` can name it. Until then, see [the page on waiting](../../../.agent/skills/planning/plan/references/waiting.md).
 4. **Where a new work plan `serves` a delivery plan, write its `id` there too,** in `stages`, under the pull request that carries it. With one stage, choose the `midpoint` again, near the middle, at each work plan added.
@@ -111,7 +111,7 @@ Before each commit that changes a plan, stage every change under that repository
 
 ### 7. Have it agreed
 
-**Ask for `agreed` only on an initiative or a strategic plan that becomes `active`, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a change needs a new one. Only `state`, `requests` and `paused` may change without one. An agreed outline on `main` may gain `checkpoints` and `stages`, and nothing else. A yes to a sketch, or to an `inactive` initiative, started nothing: ask again. Work under a new strategic plan waits for it. Under an agreed strategic or delivery plan nothing needs its own `agreed`, but the owner signs each new delivery plan's list of objectives.
+**Ask for `agreed` only on an initiative or a strategic plan that becomes `active`, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write `agreed` only from the owner's answer, with `v:new`: the yes covers the text as it stands, so a change needs a new one. Only `state`, `requests` and `paused` may change without one. An agreed outline on `main` may gain `checkpoints` and `stages`, and nothing else. A yes to a sketch, or to an `inactive` initiative, started nothing: ask again. Work under a new strategic plan waits for it. Under an agreed strategic or delivery plan nothing needs its own `agreed`, but the owner signs each new delivery plan's list of objectives.
 
 ### 8. Change it, and end it
 

@@ -85,7 +85,7 @@ The runner runs each `command` as it stands and writes only the files that `writ
 
 - **`command` is the whole line,** with every argument. It runs at the root of the card's own repository, so a path in it leaves that
   repository's name off, and needs no `cd`. A path in another repository keeps the name of that one. A step that has a `script` runs it in its `command`.
-- **`writes` names each file,** and never a folder. A card that changes no file says `writes: []`.
+- **`writes` names each file,** and never a folder. A card that changes no file says `p:leftEmpty "writes"`.
 - **Each file in `writes` stands in the `command` of a proof,** by its own path or by that of a folder that holds it. The proof has a `command`,
   and needs no `runs`. Where it has both, `command` is what is run.
 - **Each path that a step or a command speaks of is one that the card names:** in `writes`, in `documents`, as a `script`, or in the `runs` of a

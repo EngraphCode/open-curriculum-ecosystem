@@ -30,5 +30,5 @@ the owner said.
 
 A plan in a public repository holds the `id`, and none of the owner's words.
 
-**An entry keeps its request.** To name another one, write another entry with `id: new`, and take the old one out if the
+**An entry keeps its request.** To name another one, write another entry with a new id from `pnpm agent-tools:plans --ids 1`, and take the old one out if the
 plan no longer answers it.

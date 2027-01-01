@@ -21,27 +21,48 @@ Before the first plan of a new repository can be checked, that repository needs 
 
 - **Links point upwards only.** A plan names the one it serves, by `id`, and what serves what is worked out from that. The one exception: a delivery plan names its own work plans in its `stages`, so that their order and their pull requests can be read. From every plan the links lead up to a vision, and the command refuses one from which they do not.
 - **A bet is taken one delivery plan at a time.** Only the next is written in full, and the later ones are only `named`. Each delivers something that people can use, or evidence that changes what is decided next. So a bet that fails is found early, with little built on it.
-- **Every plan, at each of the six levels, says why, who, when, impact and value,** a repair and a new repository's first vision too, each once, in the text of its page and in no field. A plan that lacks any of them is refused, whatever its state and however old it is, and so is one in which two of them say the same. So is one in which one of them only repeats the title, the opening paragraph, `The vision`, the `Outcome`, the `Intent`, the `Job` or a criterion, or is filled in with the words of the form, or with words that answer nothing, such as "TBD", "Not known yet" or "See the plan above". A reason that only restates the task, or says that nobody can find it out, passes the check, and so does one that only sends its reader elsewhere by a link, such as "See the plan above" with its last words made a link: whoever reviews the plan has to look for each.
-  - **Why** stands under `## Why`: the reason for the work, and not the work. For changing the battery of a smoke alarm, "The alarm needs a new battery" is the task. "If its battery runs out unnoticed, a fire could start and the alarm would stay silent" is a why. Every plan gives one, also a plan whose work has ended, and none says that the reason cannot be found. Where nobody wrote it down, work it out from the plan and, where it has them, from what its commits changed, and mark it as your own reading, as below.
-  - **Who, when and value** stand together in each entry under `## Who gains`: somebody, the situation they are in, and what they can then do. The entry ends with a time when that happened, or with what makes the author expect that it will happen. Nothing but entries stands there.
-  - **Impact** stands under `## Impact`: what changes because they can do it.
+- **Every plan, at each of the six levels, says why, who, when, impact and value,** a repair and a new repository's first vision too, each once, in entries and gains of their own. A plan that lacks any of them is refused, whatever its state and however old it is, and so is one in which two of them say the same. So is one in which one of them only repeats the title, the opening paragraph, `The vision`, the `Outcome`, the `Intent`, the `Job` or a criterion, or is filled in with the words of the form, or with words that answer nothing, such as "TBD", "Not known yet" or "See the plan above". A reason that only restates the task, or says that nobody can find it out, passes the check, and so does one that only sends its reader elsewhere by a link, such as "See the plan above" with its last words made a link: whoever reviews the plan has to look for each.
+  - **Why** stands in the entries of `p:why`: the reason for the work, and not the work. For changing the battery of a smoke alarm, "The alarm needs a new battery" is the task. "If its battery runs out unnoticed, a fire could start and the alarm would stay silent" is a why. Every plan gives one, also a plan whose work has ended, and none says that the reason cannot be found. Where nobody wrote it down, work it out from the plan and, where it has them, from what its commits changed, and mark it as your own reading, as below.
+  - **Who, when and value** stand together in each `p:Gain`, which the plan names through `p:hasGain`: somebody, the situation they are in, and what they can then do. It ends with a time when that happened, or with what makes the author expect that it will happen.
+  - **Impact** stands in the entries of `p:impact`: what changes because they can do it.
   - **A reason or a gain that you worked out yourself is marked as yours: in the `Why` or the `Impact`, put `Our own reading:` before the first sentence that is yours,** such as "Our own reading: patients miss their appointments because the letter reaches them too late." Otherwise whoever reads the plan takes your guess for something known.
   - **What matters and is not known** is an open question. Step 4 of the skill says [where it stands](../SKILL-CANONICAL.md#4-write-what-no-check-can-see).
   - **In a job card,** none of these lines tells whoever carries it out to do anything. What is to be done stands in its `steps`.
 
-  ```markdown
-  ## Who gains
+  In a plan each thing has an id in the place of these short names:
 
-  - **A member who works in the daytime**
-    - **When:** They need a drill tonight, and would travel across town without knowing.
-    - **Value:** See which drills are in, and book one.
-    - **Happened:** Nine members came for a drill in October, and it was out.
+  ```turtle
+  :gain
+    a p:Gain ;
+    p:place 1 ;
+    p:who "A member who works in the daytime" .
+
+  :when
+    a p:Entry ;
+    p:place 1 ;
+    p:text "They need a drill tonight, and would travel across town without knowing." ;
+    p:entryOf :gain ;
+    p:ofField p:when .
+
+  :value
+    a p:Entry ;
+    p:place 1 ;
+    p:text "See which drills are in, and book one." ;
+    p:entryOf :gain ;
+    p:ofField p:value .
+
+  :happened
+    a p:Entry ;
+    p:place 1 ;
+    p:text "Nine members came for a drill in October, and it was out." ;
+    p:entryOf :gain ;
+    p:ofField p:happened .
   ```
 
 - **Upkeep needs no bet of its own.** A repair points to what it `restores`, a criterion of a strategic plan or a thing in use, in place of a parent that it would only pretend to serve. A thing in use belongs to a repository, and leads to its vision.
 - **The review rounds of a pull request** are PDR-132's, and bind when the plan is written. Its size is cut then too: [small by design](special-cases.md#small-by-design).
 - **A theme is no tier.** It is a label for finding plans, and nothing serves it.
-- **The front matter has a size limit of its own,** beside the lines and characters of the page in the skill's table. The command says when it is passed.
+- **What is no prose has a size limit of its own,** beside the lines and characters of the prose in the skill's table. The command says when it is passed.
 - **`paused` says that the work of a strategic plan or a delivery plan is paused,** with the day in `on`, as the record gives it, and the record that paused it in `path`. The `state` stays, and the plan counts against every limit as before. It is taken out when the work goes on, and when the plan ends.
 - **`--root`** gives the plans command another repository's plans, such as `--root seed-library=/work/seed-library/.agent/plans/tiers`.
 - **`--files` and `--records`** give the plans command another repository's checkout, and the folders of decision records and things in use: see `--help`.

@@ -1,5 +1,5 @@
 /**
- * Proves the command that makes and compares the templates, over a tree in memory and an invented
+ * Proves the command that holds the templates to the ontology, over a tree in memory and an invented
  * ontology of two tiers.
  */
 
@@ -8,53 +8,63 @@ import { describe, expect, it } from 'vitest';
 import type { CommandResult } from '../command-result.js';
 import { LOADER_WORDS } from '../test-helpers/samples.js';
 import { treeOf } from '../test-helpers/tree.js';
-import { PLAN, RULE_BASE } from '../vocabulary.js';
+import { PLAN, PLAN_BASE, RULE_BASE, VERSION_BASE } from '../vocabulary.js';
 import { runReferenceCommand } from './reference-command.js';
-import { TEMPLATES_FOLDER } from './template-files.js';
+import { ASSETS_FOLDER, PROJECT_FOLDER } from './template-files.js';
 
 type Tree = Readonly<Record<string, string>>;
 
 const ONTOLOGY = '/repo/.agent/ontologies/planning';
 const TERMS = `${ONTOLOGY}/planning.ttl`;
 const SHAPES = `${ONTOLOGY}/shapes/tiers.ttl`;
-const GARDEN = `${TEMPLATES_FOLDER}/garden-plan.md.template`;
-const NOTE = `${TEMPLATES_FOLDER}/note-plan.md.template`;
+const GARDEN = `${PROJECT_FOLDER}/plans/garden.ttl.template`;
+const NOTE = `${PROJECT_FOLDER}/plans/notes/note.ttl.template`;
 
 const PREFIXES = `
 @prefix plan: <${PLAN}> .
 @prefix rule: <${RULE_BASE}> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 `;
 
+/** The terms in which the program says what it found out, each of which an ontology must have. */
+const FOUND_TERMS = [
+  'readsRepository',
+  'readsPlansIn',
+  'readsFilesOf',
+  'RepositoryList',
+  'listOf',
+  'readWith',
+  'MarkOfPart',
+  'markOf',
+  'textMark',
+  'agreementMark',
+  'outlineMark',
+];
+
+/** What the program adds to each plan that it reads, which a closed level must allow. */
+const COUNTED = `plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
+  plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath`;
+
 const WORDS = {
   ...LOADER_WORDS,
   GardenPlan: `${PLAN}GardenPlan`,
   NotePlan: `${PLAN}NotePlan`,
+  version: { '@id': `${PLAN}hasVersion`, '@type': '@id', '@context': { '@base': VERSION_BASE } },
   title: `${PLAN}title`,
-  'Why grow it': `${PLAN}whyGrow`,
 };
-
-/** What the ontology says of its one heading. */
-interface Heading {
-  readonly label?: string;
-  readonly definition?: string;
-}
-
-const termsWith = ({
-  label = 'Why grow it',
-  definition = 'Its purpose.',
-}: Heading = {}): string => `${PREFIXES}
-plan:GardenPlan rdfs:subClassOf plan:Plan .
-plan:NotePlan rdfs:subClassOf plan:Plan .
-plan:title skos:definition "Its name." .
-plan:whyGrow rdfs:label "${label}" ; rdfs:subPropertyOf plan:section ; skos:definition "${definition}" .
-`;
 
 const ontology: Tree = {
   [`${ONTOLOGY}/context.jsonld`]: JSON.stringify({ '@context': WORDS }),
-  [TERMS]: termsWith(),
+  [TERMS]: `${PREFIXES}
+plan:GardenPlan rdfs:subClassOf plan:Plan .
+plan:NotePlan rdfs:subClassOf plan:Plan .
+plan:title skos:definition "Its name." .
+plan:hasVersion skos:definition "Its version." .
+${FOUND_TERMS.map((name) => `plan:${name} a rdfs:Resource .`).join('\n')}
+`,
   [`${ONTOLOGY}/version.ttl`]: '',
   [`${ONTOLOGY}/borrowed-terms.ttl`]: '',
   [`${ONTOLOGY}/states-meant.ttl`]: '',
@@ -62,15 +72,35 @@ const ontology: Tree = {
   [`${ONTOLOGY}/rules/.DS_Store`]: '',
   [`${ONTOLOGY}/themes.ttl`]: '',
   [SHAPES]: `${PREFIXES}
-rule:garden-plan-no-other sh:targetClass plan:GardenPlan ; sh:closed true ;
-  sh:ignoredProperties ( plan:title plan:whyGrow ) .
-rule:garden-plan-title sh:path plan:title ; sh:maxCount 1 ; sh:message "One name." .
-rule:garden-plan-section-why-grow-it sh:path plan:whyGrow ; sh:message "Say why." .
-rule:note-plan-no-other sh:targetClass plan:NotePlan ; sh:closed true ;
-  sh:ignoredProperties ( plan:title ) .
-rule:note-plan-title sh:path plan:title ; sh:maxCount 1 ; sh:message "One name." .
+rule:garden-plan-no-other a sh:NodeShape ; sh:targetClass plan:GardenPlan ; sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:title plan:hasVersion ${COUNTED} ) ;
+  sh:severity sh:Violation ; sh:message "No other term." .
+rule:note-plan-no-other a sh:NodeShape ; sh:targetClass plan:NotePlan ; sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:title plan:hasVersion ${COUNTED} ) ;
+  sh:severity sh:Violation ; sh:message "No other term." .
+rule:plan-version a sh:PropertyShape ; sh:targetClass plan:GardenPlan , plan:NotePlan ;
+  sh:path plan:hasVersion ; sh:minCount 1 ; sh:severity sh:Violation ; sh:message "One version." .
+rule:plan-title a sh:NodeShape ; sh:targetClass plan:GardenPlan , plan:NotePlan ;
+  sh:node [ sh:property [ sh:path plan:title ; sh:pattern "^.{1,20}$" ] ] ;
+  sh:severity sh:Violation ; sh:message "A short name." .
 `,
   [`${ONTOLOGY}/queries/rules/.DS_Store`]: '',
+};
+
+const planOf = (type: string, id: string, title: string): string => `@prefix : <${PLAN_BASE}> .
+@prefix p: <${PLAN}> .
+@prefix v: <${VERSION_BASE}> .
+
+:01900000-0000-7000-8000-00000000000${id}
+  a p:${type} ;
+  p:hasVersion v:new ;
+  p:title "${title}" .
+`;
+
+const plain: Tree = {
+  ...ontology,
+  [`/repo/${GARDEN}`]: planOf('GardenPlan', '1', 'Beans'),
+  [`/repo/${NOTE}`]: planOf('NotePlan', '2', 'Rain'),
 };
 
 /** What a run leaves behind, and every file that it wrote, by its whole path. */
@@ -84,6 +114,7 @@ async function run(files: Tree, links: readonly string[], ...argv: string[]): Pr
     argv,
     cwd: '/repo',
     fileSystem: treeOf(files, links),
+    mint: { now: Date.parse('2026-01-09T09:00:00Z'), digits: (count) => '7'.repeat(count) },
     writeFile: async (file, text) => {
       written[`/repo/${file}`] = text;
     },
@@ -91,250 +122,140 @@ async function run(files: Tree, links: readonly string[], ...argv: string[]): Pr
   return { ...result, written };
 }
 
-/** The ontology, with the two templates that the command makes of it. */
-async function treeWithTemplates(): Promise<Tree> {
-  const { written } = await run(ontology, [], '--fix');
-  return { ...ontology, ...written };
+/** The ontology with its two templates, as the command makes them. */
+async function made(): Promise<Tree> {
+  const { written } = await run(plain, [], '--fix');
+  return { ...plain, ...written };
 }
 
-/** The template of a note, as the command makes it. */
-const noteOf = (tree: Tree): string => tree[`/repo/${NOTE}`] ?? '';
-
-/** The tree with the template of a note changed. */
+/** The same, with the text of the template of a note changed. */
 async function withNote(change: (text: string) => string): Promise<Tree> {
-  const tree = await treeWithTemplates();
-  return { ...tree, [`/repo/${NOTE}`]: change(noteOf(tree)) };
+  const tree = await made();
+  return { ...tree, [`/repo/${NOTE}`]: change(tree[`/repo/${NOTE}`] ?? '') };
 }
-
-/** The number of the line that says what a title is, counted from 1. */
-const lineOfName = (text: string): number => text.split('\n').indexOf('# Its name.') + 1;
-/** The number of the last line, counted from 1. */
-const lastLine = (text: string): number => text.trimEnd().split('\n').length;
-
-describe('the comparison of the templates with the ontology', () => {
-  const CHANGES = [
-    {
-      what: 'one letter changed',
-      line: lineOfName,
-      change: (text: string) => text.replace('Its name', 'Its nane'),
-    },
-    {
-      what: 'one line more at the end',
-      line: (text: string) => lastLine(text) + 1,
-      change: (text: string) => `${text}More.\n`,
-    },
-    {
-      what: 'no end to its last line',
-      line: lastLine,
-      change: (text: string) => text.trimEnd(),
-    },
-    {
-      what: 'its last line gone',
-      line: lastLine,
-      change: (text: string) => text.replace(/-->\n$/u, ''),
-    },
-  ];
-
-  it.each(CHANGES)(
-    'refuses a template with $what, and names the line',
-    async ({ line, change }) => {
-      const at = line(noteOf(await treeWithTemplates()));
-      const { exitCode, errors, written } = await run(await withNote(change), []);
-
-      expect(exitCode).toBe(1);
-      expect(errors).toStrictEqual([
-        expect.stringContaining(`\`${NOTE}\` differs from the ontology from line ${at}.`),
-      ]);
-      expect(written).toStrictEqual({});
-    },
-  );
-
-  it('names every template that is not there, also where their folder is not', async () => {
-    const { exitCode, errors } = await run(ontology, []);
-
-    expect(exitCode).toBe(1);
-    expect(errors.join(' ')).toContain('pnpm skills:generate');
-    expect(errors).toStrictEqual([
-      expect.stringContaining(`\`${GARDEN}\` is not there.`),
-      expect.stringContaining(`\`${NOTE}\` is not there.`),
-    ]);
-  });
-
-  it('names each of two templates that are wrong', async () => {
-    const tree = await withNote((text) => `${text}\n`);
-    const at = lastLine(noteOf(await treeWithTemplates())) + 1;
-    const { errors } = await run({ ...tree, [`/repo/${GARDEN}`]: 'Mine.' }, []);
-
-    expect(errors).toStrictEqual([
-      expect.stringContaining(`\`${GARDEN}\` differs from the ontology from line 1.`),
-      expect.stringContaining(`\`${NOTE}\` differs from the ontology from line ${at}.`),
-    ]);
-  });
-
-  it('takes the line ends of a Windows checkout for what they are', async () => {
-    const { exitCode } = await run(await withNote((text) => text.replaceAll('\n', '\r\n')), []);
-
-    expect(exitCode).toBe(0);
-  });
-});
-
-const ofType = (type: string): unknown => expect.stringContaining(`\ntype: ${type}\n`);
 
 describe('the making of the templates', () => {
-  it('writes one for each tier, and the comparison then passes', async () => {
-    const made = await run(ontology, [], '--fix');
-    const compared = await run({ ...ontology, ...made.written }, []);
+  it('writes the comments and the version of each, and the comparison then passes', async () => {
+    const { exitCode, errors, output, written } = await run(plain, [], '--fix');
 
-    expect(made).toMatchObject({
-      exitCode: 0,
-      output: [
-        `Wrote \`${GARDEN}\`.`,
-        `Wrote \`${NOTE}\`.`,
-        expect.stringContaining('pnpm skills:generate'),
-      ],
-      errors: [],
-    });
-    expect(made.written).toStrictEqual({
-      [`/repo/${GARDEN}`]: ofType('GardenPlan'),
-      [`/repo/${NOTE}`]: ofType('NotePlan'),
-    });
-    expect(compared).toStrictEqual({
-      exitCode: 0,
-      output: [`The templates are what the ontology says: \`${GARDEN}\`, \`${NOTE}\`.`],
-      errors: [],
-      written: {},
-    });
+    expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
+    expect(output.at(-1)).toContain('pnpm skills:generate');
+    expect(Object.keys(written)).toStrictEqual([`/repo/${GARDEN}`, `/repo/${NOTE}`]);
+    expect(written[`/repo/${NOTE}`]).toContain('# p:title: Its name.\n');
+    expect(written[`/repo/${NOTE}`]).not.toContain('v:new ;');
+    expect(await run({ ...plain, ...written }, [])).toMatchObject({ exitCode: 0, errors: [] });
   });
 
-  it('replaces a template whose words the ontology has changed', async () => {
-    const changed = {
-      ...(await treeWithTemplates()),
-      [TERMS]: termsWith().replace('Its name.', 'What it is called.'),
-    };
-    const at = lineOfName(noteOf(changed));
-    const before = await run(changed, []);
-    const { written } = await run(changed, [], '--fix');
-    const after = await run({ ...changed, ...written }, []);
-
-    expect(before).toMatchObject({
-      exitCode: 1,
-      errors: [
-        expect.stringContaining(`\`${GARDEN}\` differs from the ontology from line ${at}.`),
-        expect.stringContaining(`\`${NOTE}\` differs from the ontology from line ${at}.`),
-      ],
-    });
-    expect(after.exitCode).toBe(0);
+  it('writes nothing where nothing has changed', async () => {
+    expect(await run(await made(), [], '--fix')).toMatchObject({ exitCode: 0, written: {} });
   });
 
-  it('writes the line ends of a Windows checkout of the ontology as plain ones', async () => {
-    const definition = String.raw`From bed\r\nto table.`;
-    const windows = { ...ontology, [TERMS]: termsWith({ definition }) };
-    const { written } = await run(windows, [], '--fix');
-
-    expect(await run({ ...windows, ...written }, [])).toMatchObject({ exitCode: 0 });
-  });
-
-  it('leaves alone what is no template, and names it', async () => {
-    const mine = { [`/repo/${TEMPLATES_FOLDER}/mine.txt`]: 'Mine.' };
-    const macOS = { [`/repo/${TEMPLATES_FOLDER}/.DS_Store`]: '' };
-    const { exitCode, output } = await run(
-      { ...(await treeWithTemplates()), ...mine, ...macOS },
-      [],
-    );
-
-    expect(exitCode).toBe(0);
-    expect(output.at(-1)).toBe(`Left alone, being no template: \`${TEMPLATES_FOLDER}/mine.txt\`.`);
-  });
-
-  it.each([[], ['--fix']])('refuses a template that no tier has: %s', async (...argv) => {
-    const old = { [`/repo/${TEMPLATES_FOLDER}/old-plan.md`]: 'Old.' };
-    const { exitCode, errors } = await run({ ...(await treeWithTemplates()), ...old }, [], ...argv);
-
-    expect(exitCode).toBe(1);
-    expect(errors).toStrictEqual([
-      `\`${TEMPLATES_FOLDER}/old-plan.md\` is the template of no tier, and an author would copy it. Take it out.`,
-    ]);
-  });
-
-  it('names the file that could not be written, and goes no further', async () => {
+  it('names the file that could not be written', async () => {
     const result = await runReferenceCommand({
       argv: ['--fix'],
       cwd: '/repo',
-      fileSystem: treeOf(ontology),
+      fileSystem: treeOf(plain),
+      mint: { now: 0, digits: (count) => '7'.repeat(count) },
       writeFile: async () => {
         throw new Error('The disk is full.');
       },
     });
 
-    expect(result).toStrictEqual({
+    expect(result).toMatchObject({
       exitCode: 2,
-      output: [],
       errors: [`unwritable: \`${GARDEN}\` could not be written: The disk is full.`],
     });
   });
-
-  it.each([
-    { what: 'the folder holds', link: `/repo/${NOTE}` },
-    { what: 'the folder is', link: `/repo/${TEMPLATES_FOLDER}` },
-  ])('writes nothing where $what a link', async ({ link }) => {
-    const { exitCode, errors, written } = await run(ontology, [link], '--fix');
-
-    expect(exitCode).toBe(2);
-    expect(errors).toStrictEqual([expect.stringContaining('is a symbolic link')]);
-    expect(written).toStrictEqual({});
-  });
 });
 
-describe('what the command refuses to make', () => {
-  const WRONG = [
-    {
-      what: 'nothing, since there is no tier',
-      says: 'no-tier: ',
-      change: { [TERMS]: PREFIXES },
-    },
-    {
-      what: 'a template whose field has no definition',
-      says: 'template-gap: garden-plan: plan:title lacks a definition.',
-      change: { [TERMS]: termsWith().replace('skos:definition "Its name."', 'a plan:Field') },
-    },
-    {
-      what: 'a page whose words would end their comment',
-      says: `unsound-template: \`${GARDEN}\`: the words of the heading "Why grow it" hold -->`,
-      change: { [TERMS]: termsWith({ definition: 'From bed --> table.' }) },
-    },
-    {
-      what: 'a heading that has no label, and so is unknown to the loader',
-      says: `unsound-template: \`${GARDEN}\`: No plan has the heading "Why grow it".`,
-      change: { [TERMS]: termsWith().replace('rdfs:label "Why grow it" ; ', '') },
-    },
-    {
-      what: 'a heading whose label is not its word in the context',
-      says: `unsound-template: \`${GARDEN}\`: The context cannot be used. It has no term for "Why it grows".`,
-      change: { [TERMS]: termsWith({ label: 'Why it grows' }) },
-    },
-  ];
+describe('the comparison of the templates with the ontology', () => {
+  it('says that every template is out of date once a definition has changed', async () => {
+    const tree = await made();
+    const changed = { ...tree, [TERMS]: (tree[TERMS] ?? '').replace('Its name.', 'Its label.') };
+    const { exitCode, errors } = await run(changed, []);
 
-  it.each(WRONG)('is $what, and nothing is written', async ({ says, change }) => {
-    const { exitCode, errors, written } = await run({ ...ontology, ...change }, [], '--fix');
+    expect(exitCode).toBe(1);
+    expect(errors).toStrictEqual([
+      expect.stringContaining(`\`${GARDEN}\` is not as the ontology makes it, from line `),
+      expect.stringContaining(`\`${NOTE}\` is not as the ontology makes it, from line `),
+    ]);
+  });
+
+  it('refuses a template whose plan breaks a rule, by the name of the rule', async () => {
+    const long = await withNote((text) => text.replace('"Rain"', '"Rain that falls on a garden"'));
+    const { exitCode, errors } = await run(long, []);
+
+    expect(exitCode).toBe(1);
+    expect(errors).toStrictEqual([expect.stringMatching(/note\.ttl.*plan-title: A short name\./u)]);
+  });
+
+  it('refuses a template that is no Turtle', async () => {
+    const { exitCode, errors } = await run(await withNote((text) => text.replace(' .', '')), []);
+
+    expect(exitCode).toBe(1);
+    expect(errors.join('\n')).toContain(NOTE);
+  });
+
+  it('takes the line ends of a Windows checkout for what they are', async () => {
+    const windows = await withNote((text) => text.replaceAll('\n', '\r\n'));
+
+    expect(await run(windows, [])).toMatchObject({ exitCode: 0 });
+  });
+
+  it('refuses a tier with no template, and one with two', async () => {
+    const two = await withNote(() => planOf('GardenPlan', '3', 'Peas'));
+    const { exitCode, errors } = await run(two, []);
+
+    expect(exitCode).toBe(1);
+    expect(errors).toContainEqual(expect.stringContaining('has 2 templates of a `p:GardenPlan`'));
+    expect(errors).toContainEqual(expect.stringContaining('has 0 templates of a `p:NotePlan`'));
+  });
+
+  it.each([`${ASSETS_FOLDER}/note-plan.md.template`, `${PROJECT_FOLDER}/plans/note.md`])(
+    'refuses what is no template and could be copied: %s',
+    async (file) => {
+      const { exitCode, errors } = await run({ ...(await made()), [`/repo/${file}`]: '#' }, []);
+
+      expect(exitCode).toBe(1);
+      expect(errors).toStrictEqual([expect.stringContaining(`\`${file}\` is no template`)]);
+    },
+  );
+});
+
+describe('what stops the command', () => {
+  it.each([
+    { what: 'there is no tier', says: 'no-tier: ', from: /rdfs:subClassOf/gu, to: 'rdfs:seeAlso' },
+    {
+      what: 'a field has no definition',
+      says: 'plan:title lacks a definition.',
+      from: /plan:title skos:definition "Its name." \./u,
+      to: '',
+    },
+  ])('is that $what', async ({ says, from, to }) => {
+    const changed = { ...plain, [TERMS]: (plain[TERMS] ?? '').replace(from, to) };
+    const { exitCode, errors, written } = await run(changed, [], '--fix');
 
     expect(exitCode).toBe(2);
     expect(errors[0]).toContain(says);
     expect(written).toStrictEqual({});
   });
 
-  it('is refused in the comparison too', async () => {
-    const tree = { ...(await treeWithTemplates()), [TERMS]: termsWith({ label: 'Why it grows' }) };
+  it('is a link in the place of a template', async () => {
+    const { exitCode, errors, written } = await run(
+      plain,
+      [`/repo/${PROJECT_FOLDER}/plans/more`],
+      '--fix',
+    );
 
-    expect(await run(tree, [])).toMatchObject({ exitCode: 2 });
+    expect(exitCode).toBe(2);
+    expect(errors).toStrictEqual([expect.stringContaining('is a symbolic link')]);
+    expect(written).toStrictEqual({});
   });
-});
 
-describe('the flags', () => {
-  it('are refused where one is not known, with how the command is run', async () => {
-    const { exitCode, errors, written } = await run(ontology, [], '--fixx');
+  it('is a flag that is not known, with how the command is run', async () => {
+    const { exitCode, errors } = await run(plain, [], '--fixx');
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(/--fixx[^]*Usage: /u);
-    expect(written).toStrictEqual({});
   });
 });
