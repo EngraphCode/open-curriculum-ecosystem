@@ -15,7 +15,8 @@ the Practice's own.
 **Dated note, 2027-01-01**: the human engineer's rules of that day, in
 [`planning-and-delivery.md`](../../../.agent/rules/planning-and-delivery.md), ask for more than this decision did. No
 work starts, upkeep included, before its plans are decision complete at every level and they have agreed to the
-strategic plan. Only active harm overrides this. Points 1 and 2 say what holds now. The check does not hold it yet: it
+strategic plan. Only active harm overrides this, and a critical security risk counts as active harm: it is ended first,
+and whatever is left is planned. Points 1 and 2 say what holds now. The check does not hold it yet: it
 still passes work under an agreed delivery plan alone, and some upkeep with no agreement, so a pass is no leave to start.
 What is said above and below of small upkeep that goes ahead unasked is how it was decided in December 2026.
 
@@ -34,9 +35,9 @@ beside them in `queries/rules/`. What they decide, but that points 1 and 2 follo
 
 1. **Work needs an agreement to the strategic plan above it.** One agreement carries the work below it. An agreement
    to the vision, to an initiative or to a delivery plan alone starts no work.
-2. **Some upkeep of a thing in use needs none of its own,** once its strategic plan is agreed: the answer to a critical
-   advisory, of any size, and a bug fix or maintenance that is one work plan or one job card by itself. The plans command
-   lists such upkeep.
+2. **Some upkeep of a thing in use needs none of its own,** once its strategic plan is agreed: what is left of the
+   answer to a critical advisory once the exposure is removed, whatever its size, and a bug fix or maintenance that is
+   one work plan or one job card by itself. The plans command lists such upkeep.
    Upkeep of a criterion rests on the agreement to the strategic plan that holds it. Upkeep that is one work plan by
    itself may have an agreement of its own too. A job card can hold none.
 3. **The agreement is a time and a mark.** The mark is worked out from what the plan states, not from how its file

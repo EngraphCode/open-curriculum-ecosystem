@@ -4,16 +4,16 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 
 ## Where to begin
 
-1. **Is anybody being harmed now?** Then go by `.agent/rules/planning-and-delivery.md`: end the harm first, then plan whatever is left. End it in the quickest safe way, such as going back to the version that worked. Whoever has to approve a change to the live thing still does.
+1. **Is anybody being harmed now?** A critical security risk counts as harm, and so does a critical advisory on something in use. Then go by rule 30 in `.agent/rules/planning-and-delivery.md`: end the harm first, on the active path or off it, then plan whatever is left. End it in the quickest safe way, such as going back to the version that worked. Whoever has to approve a change to the live thing still does.
 2. **Has the owner paused the thing?** Then the work waits, and gets no plan. Leave its signal where it is. The command refuses the repair of a criterion under an initiative that is `inactive`. A thing in use names no initiative, so there the Coordinator who runs the plans judges it before the repair starts.
 3. **Did it work before?** For a bug fix, find the earlier commit or day when it did, and show that it now fails. What never worked is new work: go back to step 1 of the skill.
 4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.
 5. **Is it upkeep at all?** Use the test in the next section.
-6. **Place it** by the table. As long as the repository has no `tiers/planning-vision.md` in `.agent/plans/`, nothing in the table passes the check, and a repair is [an older node](older-plans.md). No work goes ahead without a plan (`.agent/rules/planning-and-delivery.md`).
+6. **Place it** by the table. As long as the repository has no `tiers/planning-vision.md` in `.agent/plans/`, nothing in the table passes the check, and a repair is [an older node](older-plans.md). But for ending harm, no work goes ahead without a plan (`.agent/rules/planning-and-delivery.md`).
 
 | The work                                           | What it points to                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| One repair, or the answer to one advisory          | A work plan that `restores`                                                        |
+| One repair, or what an advisory still asks for     | A work plan that `restores`                                                        |
 | A repair of closed steps, of two minutes at most   | A job card that `restores`, with a `state`: `open`, then `done`                    |
 | A repair too large for one work plan               | A delivery plan that `restores`. Its work plans serve it                           |
 | Maintenance that a live plan's own work needs      | An ordinary work plan, which `serves` that delivery plan                           |
@@ -29,7 +29,7 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 
 **Upkeep** keeps a delivered thing doing what it was accepted to do, without changing its intent or its acceptance criteria. It has three classes:
 
-- **A critical advisory:** a published advisory, rated critical, on something in use. Its priority covers only the smallest change that removes the exposure.
+- **A critical advisory:** a published advisory, rated critical, on something in use. The smallest change that removes the exposure ends harm, so it comes first and waits for no plan. Whatever is left is planned. An advisory that is not critical goes through the plans like other upkeep.
 - **A bug fix:** behaviour that worked before is broken, whatever broke it, unless a plan that is still running did.
 - **Maintenance:** the work keeps a thing in use working while nothing is broken. Following a change outside, which the work names, and removing what nothing uses are examples. It changes nothing about what the thing is for or what its users can do: work that does is new work.
 
@@ -39,11 +39,11 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 
 ## When it needs a yes
 
-No upkeep starts before the owner has agreed to its strategic plan (`.agent/rules/planning-and-delivery.md`). Upkeep with no strategic plan above it does not start: ask the owner where it belongs. The table says what else it needs.
+Ending harm, a critical security risk included, waits for no plan and no agreement to one. No other upkeep starts before the owner has agreed to its strategic plan (`.agent/rules/planning-and-delivery.md`). Other upkeep with no strategic plan above it does not start: ask the owner where it belongs. The table says what else it needs.
 
 | The upkeep | What it needs before it starts |
 | --- | --- |
-| The answer to a critical advisory on a thing in use | No yes of its own. An answer the size of a delivery plan has its [signed list of objectives](running-a-plan.md#the-owners-own-words) first, like any delivery plan. |
+| What is left of the answer to a critical advisory on a thing in use, once the exposure is removed | No yes of its own. An answer the size of a delivery plan has its [signed list of objectives](running-a-plan.md#the-owners-own-words) first, like any delivery plan. |
 | A bug fix or maintenance of a thing in use that is one work plan, or one job card by itself | No yes of its own. The Coordinator says first that it is upkeep, and of which class. Whoever must approve a change to the live thing still does |
 | A repair or maintenance of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
 | Any other upkeep of a thing in use that is the size of a delivery plan | `agreed` on the strategic plan that it serves, and its [signed list of objectives](running-a-plan.md#the-owners-own-words) |
@@ -75,8 +75,6 @@ Work that `main` has under another plan is no upkeep because its `kind` was chan
 
 The Coordinator and the reviewer read the list, and look for new work in it, and for one job that was cut into several.
 
-Ending harm waits for none of these.
-
 ## What it takes
 
 Upkeep is real work, however often it comes back. **Every item takes a live place, a small one too,** until it ends. The number at which to look is four, [for a time](planning-ontology.md#a-strategic-plan-and-its-limits), and it was three before.
@@ -88,7 +86,7 @@ Upkeep is real work, however often it comes back. **Every item takes a live plac
 
 ## The order of priority
 
-Rules 21 and 30 in `.agent/rules/planning-and-delivery.md` give the order, the active path and what overrides it. A critical advisory is a critical fix, and a bug fix is a fix. Inward-facing work counts as features.
+Rules 21 and 30 in `.agent/rules/planning-and-delivery.md` give the order, the active path and what overrides it. Removing the exposure of a critical advisory ends harm, and comes before the order. What is left of its answer is a critical fix, and a bug fix is a fix. Inward-facing work counts as features.
 
 The order guides judgement. Work in hand finishes the work plan or job card that it is on, then yields.
 

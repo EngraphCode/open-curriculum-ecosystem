@@ -157,8 +157,8 @@ The owner's rules of 2027-01-01, in
 [`planning-and-delivery.md`](../../../.agent/rules/planning-and-delivery.md),
 ask for more than this decision did: no work starts, upkeep included, before
 its plans are decision complete at every level and the owner has agreed to the
-strategic plan. Only active harm overrides this. A stamp on a delivery node
-alone starts nothing.
+strategic plan. Only active harm overrides this, and a critical security risk
+counts as active harm. A stamp on a delivery node alone starts nothing.
 
 ## Consequences
 

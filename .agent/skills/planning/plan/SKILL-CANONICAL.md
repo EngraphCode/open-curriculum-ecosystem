@@ -29,7 +29,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 ## Before You Start
 
-- **Is anybody being harmed now?** Go by the rules: end the harm first, then plan whatever is left. Whoever must approve a change to the live thing still does.
+- **Is anybody being harmed now?** A critical security risk counts. By the rules, end the harm first, then plan whatever is left. Whoever must approve a change to the live thing still does.
 - **New to the framework?** Read the first part of [the planning ontology](references/planning-ontology.md).
 - **Running a plan?** Read [the page on it](references/running-a-plan.md).
 - **Is a limit or a number of plans passed, or does one seem in the way?** Go by [the page on limits](references/when-a-plan-meets-a-limit.md), and split by [its own](references/splitting.md). A passed number asks for a step back. The limits of rules 17, 18 and 30 do stop a start. Nothing goes round a limit.
