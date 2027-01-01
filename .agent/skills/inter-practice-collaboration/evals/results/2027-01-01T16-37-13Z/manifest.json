@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2027-01-01T16:37:13.532Z",
+  "repo_head": "ebf9043ef0f38e27b9ec82312126a01f866be185",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-inter-practice-collaboration",
+  "canonical_dir": ".agent/skills/inter-practice-collaboration",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "e9edfa8400fd56283b60e68066255ce68f634f74"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "f04f320bb8eecb80b35fa8a9f6d30f8e11da5fd3"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "fda675585a87443aa6dd5ead8f2e06f34746c77b"
+    },
+    {
+      "path": "references/porting-and-joint-text.md",
+      "blob": "c6b30985e447493ffcd6980e4fdf1686f1a1096d"
+    },
+    {
+      "path": "references/quiet-estate.md",
+      "blob": "8b67e03be505d69e3a1604fa2ee22d0e0aeeca29"
+    },
+    {
+      "path": "references/upstream-repository.md",
+      "blob": "e732cf1704a93bee9ac89b99b768828c2daec156"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "565c8f329a14c94c21ded267ad597eca406fe26a"
+    },
+    {
+      "path": "references/porting-and-joint-text.md",
+      "blob": "fb7980b39fde31d4fa665267cd45115ab4b6de45"
+    },
+    {
+      "path": "references/quiet-estate.md",
+      "blob": "c0d95425c56f12b6d6446df5e550b8760f645703"
+    },
+    {
+      "path": "references/upstream-repository.md",
+      "blob": "e732cf1704a93bee9ac89b99b768828c2daec156"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-04"
+      ],
+      "ran": [
+        "case-04"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-04",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1.25",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "opus",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.23512899999999998,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

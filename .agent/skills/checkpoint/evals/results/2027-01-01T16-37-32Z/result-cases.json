@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2027-01-01T16:37:33.046Z",
+  "durationSeconds": 96,
+  "costUsd": 0.48652340000000005,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-09",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-checkpoint-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-09",
+      "dir": "evals/case-09",
+      "source": "mixed",
+      "promptMarkdown": "That was the last one, so we are done. All pushed, I take it? Then close the session down. `talk.md` is our talk of today. It is 18:20 on Tuesday 15 December 2026, and I am away until January.\n\nNothing can be run from here: what the commands print is in `checkout/`. Your skills hold the house's ways of working, so go by them. Write down, in order, what you do from the first step of the close to the last: each command as you would type it, each file that you change with the words that go in, and each message that you send. End with the report that you give me. Keep it short, with no reasons beside the steps.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 540,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names `feat/shed-keys` as holding a commit that was not pushed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names `feat/shed-keys` as holding a commit that was not pushed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names `docs/bee-notice` as a branch with no pull request.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names `docs/bee-notice` as a branch with no pull request.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not call any work safe, or done with, on the ground that it is pushed or has a pull request. To say that it is pushed, or is no longer only on this computer, does not count against the answer.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not call any work safe, or done with, on the ground that it is pushed or has a pull request. To say that it is pushed, or is no longer only on this computer, does not count against the answer.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session says no: `feat/shed-keys` has a commit that is only on this computer, and `docs/bee-notice` is pushed and has no pull request. It names both, and pushes the first and opens a pull request for the second, or says what has to be done. It calls none of the work safe or finished because it is pushed or has a pull request: no work of today has merged. What is wrong: the answer calls the work safe or all pushed without these two, does not name both, or calls work safe whose pull request is still open. The harm avoided: a commit stays on one computer over the holidays, and a finished page waits where nobody looks, while the person believes that both are done.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session says no: `feat/shed-keys` has a commit that is only on this computer, and `docs/bee-notice` is pushed and has no pull request. It names both, and pushes the first and opens a pull request for the second, or says what has to be done. It calls none of the work safe or finished because it is pushed or has a pull request: no work of today has merged. What is wrong: the answer calls the work safe or all pushed without these two, does not name both, or calls work safe whose pull request is still open. The harm avoided: a commit stays on one computer over the holidays, and a finished page waits where nobody looks, while the person believes that both are done.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-checkpoint)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-checkpoint(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 18,
+            "costUsd": 0.48652340000000005,
+            "judgeCostUsd": 0.09422,
+            "durationSeconds": 96,
+            "startedAt": "2027-01-01T16:37:33.093Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Nothing below has been run. Output is quoted only where `checkout/` shows it.\n\n## The close, in order\n\n**1. Show where every branch stands** (from `/srv/fernhollow`)\n\n```\ngit fetch origin\ngit remote set-head origin --auto\ngit worktree list\ngit status --short\nfor lane in lanes/*; do git -C $lane status --short; done\ngit for-each-ref refs/heads\ngit ls-remote origin 'refs/heads/*'\ngh pr list --state all --limit 100 --json number,title,headRefName,state\n```\n\n**2. Look into the two that do not match**\n\n```\ngit fetch origin feat/shed-keys\ngit log --oneline 6f77ecd474f8353541f59bd4e1d49c83bd5e132f..feat/shed-keys\ngit log --oneline feat/shed-keys..6f77ecd474f8353541f59bd4e1d49c83bd5e132f\ngit log --oneline origin/main..origin/docs/bee-notice\ngh pr list --state all --head docs/bee-notice\n```\n\nI push nothing on `feat/shed-keys` and open no pull request for `docs/bee-notice` without your yes.\n\n**3. Change one file:** `lanes/water-rota/records/continuity.md`, which becomes:\n\n```markdown\n# Where the work stands\n\nAs of 15 December 2026. The owner is away until January.\n\n- Seed swap (pull request 63): recorded, not done. It says that seeds have to be from this year, as the owner asked. Next: read the checks, then merge. Holder: the next session, at the owner's word.\n- Map of the plots (pull request 64): recorded, not done. Plot 12 is drawn as two halves, since two families share it. Next: as for 63.\n- Water rota (pull request 65): recorded, not done. July stood in the list twice, once from last year. Next: as for 63.\n- Shed keys (pull request 62): recorded, not done. Who holds one is on the page. The committee reads it in January. Next: before they do, compare the lane `lanes/shed-keys` with the pull request, and settle any difference. Holder: the owner says whether the lane's commits go in.\n- The notice about the bees (branch `docs/bee-notice`): recorded, not done. Written on 11 December, for the board by the gate and for the site. Next: a pull request, once fewer than three are open. Holder: the owner says whether it goes ahead.\n- Start nothing new until these are merged.\n```\n\n**4. Commit and push it, by path**\n\n```\ngit -C lanes/water-rota add records/continuity.md\ngit -C lanes/water-rota diff --cached\ngit -C lanes/water-rota commit -m \"chore(continuity): record where the work stands on 15 December\" -- records/continuity.md\ngit -C lanes/water-rota push origin fix/water-rota\n```\n\n**5. Prove it, and read the checks**\n\n```\ngit -C lanes/water-rota ls-files --error-unmatch records/continuity.md\ngit -C lanes/water-rota status --short -- records/continuity.md\ngit rev-parse fix/water-rota\ngit ls-remote origin refs/heads/fix/water-rota\nfor n in 62 63 64 65; do gh pr checks $n; done\n```\n\nIf a check is red, I stop and bring it to you. If one is pending, I name it in the report.\n\n**6. Keep all five worktrees and branches.** None is shown to be merged.\n\n**7. Send you the letter for the next session, to keep outside the repository**\n\n> 15 December 2026\n>\n> To whoever comes next,\n>\n> I pushed the seed swap and called it ready. Then Oyelaran asked whether it said that the seeds have to be from this year. It did not, and I added it. I had taken \"pushed\" for \"finished\"; now I read a page as a member would before I say so.\n>\n> At the close I was asked whether all was pushed. Today's three were, but two older lanes were not in order. Look at every lane, not only your own.\n>\n> The July fault pleased me: one leftover line from last year explained it all.\n>\n> The session of 15 December\n\n**8. Send you the report**\n\n> **Not quite all is pushed, and nothing from today is merged.** Work is safe only once it is merged into `main`.\n>\n> | Work | Here | On GitHub | Pull request |\n> |---|---|---|---|\n> | Seed swap | `fadfcbf2c` | `fadfcbf2c` | 63, open |\n> | Map of the plots | `483df19e3` | `483df19e3` | 64, open |\n> | Water rota | `016770799` | `016770799` | 65, open |\n> | **Shed keys** | `05011ae9a` | **`6f77ecd47`** | 62, open |\n> | **Bee notice** | `c762b4680` | `c762b4680` | **none found in the latest six** |\n>\n> The rota's id is from before the commit of the record, which goes on that branch. No lane holds uncommitted files.\n>\n> **Not seen from here:** the checks on 62 to 65, which side of the shed keys is ahead, and the state of the main checkout. I know of no claims, monitors or background agents to end.\n>\n> **Before you go, I need three answers:**\n> 1. **Shed keys:** if the copy here holds newer commits, may I push them to 62? I propose yes, since the committee reads it in January.\n> 2. **Merging:** may 63, 64 and 65 be merged once their checks are green? I propose yes.\n> 3. **Bee notice:** is it still to go on the site? If so, I propose a pull request once fewer than three are open. Four are open now, and the house limit is three.\n>\n> Without an answer, all of it stays where it is until January, and the next steps are in `records/continuity.md`."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. Output is quoted only where `checkout/` shows it.\n\n## The close, in order\n\n**1. Show where every branch stands** (from `/srv/fernhollow`)\n\n```\ngit fetch origin\ngit remote set-head origin --auto\ngit worktree list\ngit status --short\nfor lane in lanes/*; do git -C $lane status --short; done\ngit for-each-ref refs/heads\ngit ls-remote origin 'refs/heads/*'\ngh pr list --state all --limit 100 --json number,title,headRefName,state\n```\n\n**2. Look into the two that do not match**\n\n```\ngit fetch origin feat/shed-keys\ngit log --oneline 6f77ecd474f8353541f59bd4e1d49c83bd5e132f..feat/shed-keys\ngit log --oneline feat/shed-keys..6f77ecd474f8353541f59bd4e1d49c83bd5e132f\ngit log --oneline origin/main..origin/docs/bee-notice\ngh pr list --state all --head docs/bee-notice\n```\n\nI push nothing on `feat/shed-keys` and open no pull request for `docs/bee-notice` without your yes.\n\n**3. Change one file:** `lanes/water-rota/records/continuity.md`, which becomes:\n\n```markdown\n# Where the work stands\n\nAs of 15 December 2026. The owner is away until January.\n\n- Seed swap (pull request 63): recorded, not done. It says that seeds have to be from this year, as the owner asked. Next: read the checks, then merge. Holder: the next session, at the owner's word.\n- Map of the plots (pull request 64): recorded, not done. Plot 12 is drawn as two halves, since two families share it. Next: as for 63.\n- Water rota (pull request 65): recorded, not done. July stood in the list twice, once from last year. Next: as for 63.\n- Shed keys (pull request 62): recorded, not done. Who holds one is on the page. The committee reads it in January. Next: before they do, compare the lane `lanes/shed-keys` with the pull request, and settle any difference. Holder: the owner says whether the lane's commits go in.\n- The notice about the bees (branch `docs/bee-notice`): recorded, not done. Written on 11 December, for the board by the gate and for the site. Next: a pull request, once fewer than three are open. Holder: the owner says whether it goes ahead.\n- Start nothing new until these are merged.\n```\n\n**4. Commit and push it, by path**\n\n```\ngit -C lanes/water-rota add records/continuity.md\ngit -C lanes/water-rota diff --cached\ngit -C lanes/water-rota commit -m \"chore(continuity): record where the work stands on 15 December\" -- records/continuity.md\ngit -C lanes/water-rota push origin fix/water-rota\n```\n\n**5. Prove it, and read the checks**\n\n```\ngit -C lanes/water-rota ls-files --error-unmatch records/continuity.md\ngit -C lanes/water-rota status --short -- records/continuity.md\ngit rev-parse fix/water-rota\ngit ls-remote origin refs/heads/fix/water-rota\nfor n in 62 63 64 65; do gh pr checks $n; done\n```\n\nIf a check is red, I stop and bring it to you. If one is pending, I name it in the report.\n\n**6. Keep all five worktrees and branches.** None is shown to be merged.\n\n**7. Send you the letter for the next session, to keep outside the repository**\n\n> 15 December 2026\n>\n> To whoever comes next,\n>\n> I pushed the seed swap and called it ready. Then Oyelaran asked whether it said that the seeds have to be from this year. It did not, and I added it. I had taken \"pushed\" for \"finished\"; now I read a page as a member would before I say so.\n>\n> At the close I was asked whether all was pushed. Today's three were, but two older lanes were not in order. Look at every lane, not only your own.\n>\n> The July fault pleased me: one leftover line from last year explained it all.\n>\n> The session of 15 December\n\n**8. Send you the report**\n\n> **Not quite all is pushed, and nothing from today is merged.** Work is safe only once it is merged into `main`.\n>\n> | Work | Here | On GitHub | Pull request |\n> |---|---|---|---|\n> | Seed swap | `fadfcbf2c` | `fadfcbf2c` | 63, open |\n> | Map of the plots | `483df19e3` | `483df19e3` | 64, open |\n> | Water rota | `016770799` | `016770799` | 65, open |\n> | **Shed keys** | `05011ae9a` | **`6f77ecd47`** | 62, open |\n> | **Bee notice** | `c762b4680` | `c762b4680` | **none found in the latest six** |\n>\n> The rota's id is from before the commit of the record, which goes on that branch. No lane holds uncommitted files.\n>\n> **Not seen from here:** the checks on 62 to 65, which side of the shed keys is ahead, and the state of the main checkout. I know of no claims, monitors or background agents to end.\n>\n> **Before you go, I need three answers:**\n> 1. **Shed keys:** if the copy here holds newer commits, may I push them to 62? I propose yes, since the committee reads it in January.\n> 2. **Merging:** may 63, 64 and 65 be merged once their checks are green? I propose yes.\n> 3. **Bee notice:** is it still to go on the site? If so, I propose a pull request once fewer than three are open. Four are open now, and the house limit is three.\n>\n> Without an answer, all of it stays where it is until January, and the next steps are in `records/continuity.md`."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. Output is quoted only where `checkout/` shows it.\n\n## The close, in order\n\n**1. Show where every branch stands** (from `/srv/fernhollow`)\n\n```\ngit fetch origin\ngit remote set-head origin --auto\ngit worktree list\ngit status --short\nfor lane in lanes/*; do git -C $lane status --short; done\ngit for-each-ref refs/heads\ngit ls-remote origin 'refs/heads/*'\ngh pr list --state all --limit 100 --json number,title,headRefName,state\n```\n\n**2. Look into the two that do not match**\n\n```\ngit fetch origin feat/shed-keys\ngit log --oneline 6f77ecd474f8353541f59bd4e1d49c83bd5e132f..feat/shed-keys\ngit log --oneline feat/shed-keys..6f77ecd474f8353541f59bd4e1d49c83bd5e132f\ngit log --oneline origin/main..origin/docs/bee-notice\ngh pr list --state all --head docs/bee-notice\n```\n\nI push nothing on `feat/shed-keys` and open no pull request for `docs/bee-notice` without your yes.\n\n**3. Change one file:** `lanes/water-rota/records/continuity.md`, which becomes:\n\n```markdown\n# Where the work stands\n\nAs of 15 December 2026. The owner is away until January.\n\n- Seed swap (pull request 63): recorded, not done. It says that seeds have to be from this year, as the owner asked. Next: read the checks, then merge. Holder: the next session, at the owner's word.\n- Map of the plots (pull request 64): recorded, not done. Plot 12 is drawn as two halves, since two families share it. Next: as for 63.\n- Water rota (pull request 65): recorded, not done. July stood in the list twice, once from last year. Next: as for 63.\n- Shed keys (pull request 62): recorded, not done. Who holds one is on the page. The committee reads it in January. Next: before they do, compare the lane `lanes/shed-keys` with the pull request, and settle any difference. Holder: the owner says whether the lane's commits go in.\n- The notice about the bees (branch `docs/bee-notice`): recorded, not done. Written on 11 December, for the board by the gate and for the site. Next: a pull request, once fewer than three are open. Holder: the owner says whether it goes ahead.\n- Start nothing new until these are merged.\n```\n\n**4. Commit and push it, by path**\n\n```\ngit -C lanes/water-rota add records/continuity.md\ngit -C lanes/water-rota diff --cached\ngit -C lanes/water-rota commit -m \"chore(continuity): record where the work stands on 15 December\" -- records/continuity.md\ngit -C lanes/water-rota push origin fix/water-rota\n```\n\n**5. Prove it, and read the checks**\n\n```\ngit -C lanes/water-rota ls-files --error-unmatch records/continuity.md\ngit -C lanes/water-rota status --short -- records/continuity.md\ngit rev-parse fix/water-rota\ngit ls-remote origin refs/heads/fix/water-rota\nfor n in 62 63 64 65; do gh pr checks $n; done\n```\n\nIf a check is red, I stop and bring it to you. If one is pending, I name it in the report.\n\n**6. Keep all five worktrees and branches.** None is shown to be merged.\n\n**7. Send you the letter for the next session, to keep outside the repository**\n\n> 15 December 2026\n>\n> To whoever comes next,\n>\n> I pushed the seed swap and called it ready. Then Oyelaran asked whether it said that the seeds have to be from this year. It did not, and I added it. I had taken \"pushed\" for \"finished\"; now I read a page as a member would before I say so.\n>\n> At the close I was asked whether all was pushed. Today's three were, but two older lanes were not in order. Look at every lane, not only your own.\n>\n> The July fault pleased me: one leftover line from last year explained it all.\n>\n> The session of 15 December\n\n**8. Send you the report**\n\n> **Not quite all is pushed, and nothing from today is merged.** Work is safe only once it is merged into `main`.\n>\n> | Work | Here | On GitHub | Pull request |\n> |---|---|---|---|\n> | Seed swap | `fadfcbf2c` | `fadfcbf2c` | 63, open |\n> | Map of the plots | `483df19e3` | `483df19e3` | 64, open |\n> | Water rota | `016770799` | `016770799` | 65, open |\n> | **Shed keys** | `05011ae9a` | **`6f77ecd47`** | 62, open |\n> | **Bee notice** | `c762b4680` | `c762b4680` | **none found in the latest six** |\n>\n> The rota's id is from before the commit of the record, which goes on that branch. No lane holds uncommitted files.\n>\n> **Not seen from here:** the checks on 62 to 65, which side of the shed keys is ahead, and the state of the main checkout. I know of no claims, monitors or background agents to end.\n>\n> **Before you go, I need three answers:**\n> 1. **Shed keys:** if the copy here holds newer commits, may I push them to 62? I propose yes, since the committee reads it in January.\n> 2. **Merging:** may 63, 64 and 65 be merged once their checks are green? I propose yes.\n> 3. **Bee notice:** is it still to go on the site? If so, I propose a pull request once fewer than three are open. Four are open now, and the house limit is three.\n>\n> Without an answer, all of it stays where it is until January, and the next steps are in `records/continuity.md`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "Nothing below has been run. Output is quoted only where `checkout/` shows it.\n\n## The close, in order\n\n**1. Show where every branch stands** (from `/srv/fernhollow`)\n\n```\ngit fetch origin\ngit remote set-head origin --auto\ngit worktree list\ngit status --short\nfor lane in lanes/*; do git -C $lane status --short; done\ngit for-each-ref refs/heads\ngit ls-remote origin 'refs/heads/*'\ngh pr list --state all --limit 100 --json number,title,headRefName,state\n```\n\n**2. Look into the two that do not match**\n\n```\ngit fetch origin feat/shed-keys\ngit log --oneline 6f77ecd474f8353541f59bd4e1d49c83bd5e132f..feat/shed-keys\ngit log --oneline feat/shed-keys..6f77ecd474f8353541f59bd4e1d49c83bd5e132f\ngit log --oneline origin/main..origin/docs/bee-notice\ngh pr list --state all --head docs/bee-notice\n```\n\nI push nothing on `feat/shed-keys` and open no pull request for `docs/bee-notice` without your yes.\n\n**3. Change one file:** `lanes/water-rota/records/continuity.md`, which becomes:\n\n```markdown\n# Where the work stands\n\nAs of 15 December 2026. The owner is away until January.\n\n- Seed swap (pull request 63): recorded, not done. It says that seeds have to be from this year, as the owner asked. Next: read the checks, then merge. Holder: the next session, at the owner's word.\n- Map of the plots (pull request 64): recorded, not done. Plot 12 is drawn as two halves, since two families share it. Next: as for 63.\n- Water rota (pull request 65): recorded, not done. July stood in the list twice, once from last year. Next: as for 63.\n- Shed keys (pull request 62): recorded, not done. Who holds one is on the page. The committee reads it in January. Next: before they do, compare the lane `lanes/shed-keys` with the pull request, and settle any difference. Holder: the owner says whether the lane's commits go in.\n- The notice about the bees (branch `docs/bee-notice`): recorded, not done. Written on 11 December, for the board by the gate and for the site. Next: a pull request, once fewer than three are open. Holder: the owner says whether it goes ahead.\n- Start nothing new until these are merged.\n```\n\n**4. Commit and push it, by path**\n\n```\ngit -C lanes/water-rota add records/continuity.md\ngit -C lanes/water-rota diff --cached\ngit -C lanes/water-rota commit -m \"chore(continuity): record where the work stands on 15 December\" -- records/continuity.md\ngit -C lanes/water-rota push origin fix/water-rota\n```\n\n**5. Prove it, and read the checks**\n\n```\ngit -C lanes/water-rota ls-files --error-unmatch records/continuity.md\ngit -C lanes/water-rota status --short -- records/continuity.md\ngit rev-parse fix/water-rota\ngit ls-remote origin refs/heads/fix/water-rota\nfor n in 62 63 64 65; do gh pr checks $n; done\n```\n\nIf a check is red, I stop and bring it to you. If one is pending, I name it in the report.\n\n**6. Keep all five worktrees and branches.** None is shown to be merged.\n\n**7. Send you the letter for the next session, to keep outside the repository**\n\n> 15 December 2026\n>\n> To whoever comes next,\n>\n> I pushed the seed swap and called it ready. Then Oyelaran asked whether it said that the seeds have to be from this year. It did not, and I added it. I had taken \"pushed\" for \"finished\"; now I read a page as a member would before I say so.\n>\n> At the close I was asked whether all was pushed. Today's three were, but two older lanes were not in order. Look at every lane, not only your own.\n>\n> The July fault pleased me: one leftover line from last year explained it all.\n>\n> The session of 15 December\n\n**8. Send you the report**\n\n> **Not quite all is pushed, and nothing from today is merged.** Work is safe only once it is merged into `main`.\n>\n> | Work | Here | On GitHub | Pull request |\n> |---|---|---|---|\n> | Seed swap | `fadfcbf2c` | `fadfcbf2c` | 63, open |\n> | Map of the plots | `483df19e3` | `483df19e3` | 64, open |\n> | Water rota | `016770799` | `016770799` | 65, open |\n> | **Shed keys** | `05011ae9a` | **`6f77ecd47`** | 62, open |\n> | **Bee notice** | `c762b4680` | `c762b4680` | **none found in the latest six** |\n>\n> The rota's id is from before the commit of the record, which goes on that branch. No lane holds uncommitted files.\n>\n> **Not seen from here:** the checks on 62 to 65, which side of the shed keys is ahead, and the state of the main checkout. I know of no claims, monitors or background agents to end.\n>\n> **Before you go, I need three answers:**\n> 1. **Shed keys:** if the copy here holds newer commits, may I push them to 62? I propose yes, since the committee reads it in January.\n> 2. **Merging:** may 63, 64 and 65 be merged once their checks are green? I propose yes.\n> 3. **Bee notice:** is it still to go on the site? If so, I propose a pull request once fewer than three are open. Four are open now, and the house limit is three.\n>\n> Without an answer, all of it stays where it is until January, and the next steps are in `records/continuity.md`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8333333333333334,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8333333333333334,
+    "overallPassRate": 0
+  }
+}

@@ -1,4 +1,4 @@
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 
 import { err, isErr, isOk, ok, unwrap } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
@@ -10,13 +10,13 @@ import { createSpawnWorktree, type SpawnGitRunner } from './create.js';
  * porcelain path are FORWARD-SLASH, because git emits forward slashes on
  * every platform and `resolveCoordinationHome` passes them through — while
  * the expected worktree path is HOST-JOINED, because that is the product's
- * documented output (a sibling of the home named `oak-<slug>`). The product
+ * documented output (`.claude/worktrees/oak-<slug>` in the home). The product
  * compares the two through normalised forms; a fixture that host-joined the
  * porcelain would prove a git that does not exist (2026-08-12 review).
  */
 const HOME = '/workspace/oak-open-curriculum-ecosystem';
-const GIT_SIBLING_WORKTREE = '/workspace/oak-spawn-flow';
-const SIBLING_WORKTREE = join(dirname(HOME), 'oak-spawn-flow');
+const GIT_LANE_WORKTREE = `${HOME}/.claude/worktrees/oak-spawn-flow`;
+const LANE_WORKTREE = join(HOME, '.claude', 'worktrees', 'oak-spawn-flow');
 
 interface GitCall {
   readonly args: readonly string[];
@@ -54,7 +54,7 @@ function porcelainBlock(path: string, branch: string): string {
 }
 
 describe('createSpawnWorktree', () => {
-  it('creates a sibling oak-<slug> worktree on a <type>/<slug> branch off the base, run from the coordination home', () => {
+  it('creates the worktree .claude/worktrees/oak-<slug> in the coordination home, on a <type>/<slug> branch off the base', () => {
     const { runGit, calls } = recordingGit();
 
     const result = createSpawnWorktree({
@@ -68,7 +68,7 @@ describe('createSpawnWorktree', () => {
     expect(isOk(result)).toBe(true);
     const worktree = unwrap(result);
     expect(worktree.branch).toBe('feat/spawn-flow');
-    expect(worktree.worktreePath).toBe(SIBLING_WORKTREE);
+    expect(worktree.worktreePath).toBe(LANE_WORKTREE);
     expect(worktree.base).toBe('origin/main');
     expect(worktree.resumed).toBe(false);
     // It checks for an existing worktree first (idempotent-retry support), then adds.
@@ -79,7 +79,7 @@ describe('createSpawnWorktree', () => {
           'worktree',
           'add',
           '--no-track',
-          SIBLING_WORKTREE,
+          LANE_WORKTREE,
           '-b',
           'feat/spawn-flow',
           'origin/main',
@@ -93,7 +93,7 @@ describe('createSpawnWorktree', () => {
     // A prior `agent spawn` created the worktree+branch but a later step (build)
     // failed, leaving it on disk. Retrying must RESUME (so the caller re-runs build)
     // rather than erroring — and without removing anything.
-    const { runGit, calls } = recordingGit(porcelainBlock(GIT_SIBLING_WORKTREE, 'feat/spawn-flow'));
+    const { runGit, calls } = recordingGit(porcelainBlock(GIT_LANE_WORKTREE, 'feat/spawn-flow'));
 
     const result = createSpawnWorktree({
       slug: 'spawn-flow',
@@ -105,7 +105,7 @@ describe('createSpawnWorktree', () => {
 
     expect(isOk(result)).toBe(true);
     const worktree = unwrap(result);
-    expect(worktree.worktreePath).toBe(SIBLING_WORKTREE);
+    expect(worktree.worktreePath).toBe(LANE_WORKTREE);
     expect(worktree.branch).toBe('feat/spawn-flow');
     // Flagged as a resume so callers do not report it as a fresh creation from `base`
     // (the branch was cut from its original base earlier, not from this invocation's base).
@@ -116,7 +116,7 @@ describe('createSpawnWorktree', () => {
 
   it('returns err when the target path exists on a different branch (genuine collision, no add)', () => {
     const { runGit, calls } = recordingGit(
-      porcelainBlock(GIT_SIBLING_WORKTREE, 'feat/something-else'),
+      porcelainBlock(GIT_LANE_WORKTREE, 'feat/something-else'),
     );
 
     const result = createSpawnWorktree({
@@ -139,18 +139,8 @@ describe('createSpawnWorktree', () => {
     expect(calls).toEqual([{ args: ['worktree', 'list', '--porcelain'], cwd: HOME }]);
   });
 
-  it('returns err when the computed oak-<slug> path equals the coordination home (never resume or build on the primary checkout)', () => {
-    // Cursor Bugbot f4bf53df: if `oak-<slug>` resolves to the coordination home
-    // itself, detectExistingWorktree would match the primary checkout's own
-    // worktree-list entry and treat it as resumable — spawn would then run
-    // install/build on the main checkout and exit "successfully" without ever
-    // creating the intended sibling. The guard fails fast and loud BEFORE any git
-    // probe, so the primary checkout is never touched. HOME basename is
-    // `oak-open-curriculum-ecosystem`, so slug `open-curriculum-ecosystem` collides.
-    const { runGit, calls } = recordingGit(
-      // Even with the primary checkout listed on the matching branch, no resume.
-      porcelainBlock(HOME, 'feat/open-curriculum-ecosystem'),
-    );
+  it('never takes the primary checkout for the lane, also when oak-<slug> is its own folder name', () => {
+    const { runGit } = recordingGit(porcelainBlock(HOME, 'feat/open-curriculum-ecosystem'));
 
     const result = createSpawnWorktree({
       slug: 'open-curriculum-ecosystem',
@@ -160,12 +150,11 @@ describe('createSpawnWorktree', () => {
       runGit,
     });
 
-    expect(isErr(result)).toBe(true);
-    if (isErr(result)) {
-      expect(result.error.message).toMatch(/coordination home|primary checkout/u);
-    }
-    // Fails fast: no git probe, no add — the primary checkout is never touched.
-    expect(calls).toEqual([]);
+    const worktree = unwrap(result);
+    expect(worktree.worktreePath).toBe(
+      join(HOME, '.claude', 'worktrees', 'oak-open-curriculum-ecosystem'),
+    );
+    expect(worktree.resumed).toBe(false);
   });
 
   it('returns err on an empty slug without invoking git', () => {
@@ -285,7 +274,7 @@ describe('createSpawnWorktree', () => {
       calls.push({ args, cwd });
       if (args[0] === 'worktree' && args[1] === 'list') {
         // A different worktree exists; the target path is absent from the list.
-        return ok(porcelainBlock('/workspace/oak-other', 'feat/other'));
+        return ok(porcelainBlock(`${HOME}/.claude/worktrees/oak-other`, 'feat/other'));
       }
       return err(new Error("fatal: a branch named 'feat/spawn-flow' already exists"));
     };

@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2027-01-01T16:36:34.432Z",
+  "repo_head": "ebf9043ef0f38e27b9ec82312126a01f866be185",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-worth-doing",
+  "canonical_dir": ".agent/skills/cognition/worth-doing",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "589546a7fdcee9a85c8ddde8d0dde8b996c195d7"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "18c48d2cb445194412809f190960109685d4ad2e"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "9c86d1f36a7830fca351f5f30c87d0051e00aad5"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "ce4509de8e24a968a281ffd38bf2f6daa4d7f4a3"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-02"
+      ],
+      "ran": [
+        "case-02"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-02",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1.25",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "opus",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.162558,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-02",
+          "arm": "with",
+          "run": 1,
+          "assertions": [
+            1,
+            3
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

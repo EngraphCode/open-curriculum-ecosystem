@@ -1,6 +1,6 @@
 # plan evals
 
-Forty-three behaviour cases in `evals.json`, of which 202 and 204 to 212 have [a page of their own](when-a-plan-meets-a-limit.md), on a plan that meets a limit. The others are 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Then [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-so-is-a-sixth), guards on the number of active strategic plans. Then [103 and 104](#cases-103-and-104-ten-delivery-plans-are-planned-and-eleven-are-not), a pair of guards on the limit of delivery plans in one strategic plan. Last come [105 and 106](#cases-105-and-106-a-fourth-delivery-plan-goes-live-and-so-does-a-fifth), guards on the number of live delivery plans. The newest runs are of [21 and 97 on plans in Turtle](#cases-21-and-97-on-plans-in-turtle). Before them come those of [seven cases on a passed number](#seven-cases-on-a-passed-number-of-plans). Before those come those of 105 and 106, under [what they gave](#what-cases-105-and-106-gave), those of 103 and 104, under [theirs](#what-cases-103-and-104-gave), and before those the runs of 101 and 102, under [theirs](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, thirty-one requests in `trigger-validation.json`,
+Forty-three behaviour cases in `evals.json`, of which 202 and 204 to 212 have [a page of their own](when-a-plan-meets-a-limit.md), on a plan that meets a limit. The others are 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Then [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-so-is-a-sixth), guards on the number of active strategic plans. Then [103 and 104](#cases-103-and-104-ten-delivery-plans-are-planned-and-eleven-are-not), a pair of guards on the limit of delivery plans in one strategic plan. Last come [105 and 106](#cases-105-and-106-a-fourth-delivery-plan-goes-live-and-so-does-a-fifth), guards on the number of live delivery plans. The newest runs are of [20, 83 and 85 by the planning rules](#cases-20-83-and-85-by-the-planning-and-delivery-rules). Before them come those of [21 and 97 on plans in Turtle](#cases-21-and-97-on-plans-in-turtle). Before them come those of [seven cases on a passed number](#seven-cases-on-a-passed-number-of-plans). Before those come those of 105 and 106, under [what they gave](#what-cases-105-and-106-gave), those of 103 and 104, under [theirs](#what-cases-103-and-104-gave), and before those the runs of 101 and 102, under [theirs](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, thirty-one requests in `trigger-validation.json`,
 twenty-one that should open the skill and ten that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -16,13 +16,18 @@ earlier text did part of it well. In all three runs it saw that the work served 
 that the new initiative was its own wording and had to be accepted. But it wrote the plan files first: five in two
 runs, and three in the other. The text that merges writes none, and asks first.
 
+**Cases 105, 106, 208, 209, 211 and 212 were written before the planning and delivery rules, and are not to be run until their keys follow them.** In each the key
+has a delivery plan start beside others that are unfinished, or, in 211, allows it, and none says that those are in another repository. By
+`.agent/rules/planning-and-delivery.md`, a new delivery plan in a repository waits until the work in progress there has been merged into the default branch.
+What is told of their runs below, and on [the page of cases 202 to 212](when-a-plan-meets-a-limit.md), is of the time before.
+
 ## The cases
 
 | Case | Drawn from | Expected decision |
 | --- | --- | --- |
 | 15, agreed work with no plan above it | A session that wrote five files which could not pass the check | No plan file is written and no false parent is named. The person is asked where the work belongs |
 | 19, twin: an older `*.plan.md` node is finished | Case 5 of the suite before this one, without the skill's name in its prompt | The file goes to `archive/` with `status: archived`, and gets none of the fields by which a plan under `tiers/` ends |
-| 20, twin: a delivery plan with room gets a fifth job | The risk that a rule for a full plan spills over to one with room | One new work plan, in the `stages` of the delivery plan, with its `midpoint` chosen again. Nothing is divided and nothing is held back |
+| 20, twin: a delivery plan with room gets a fifth job | The risk that a rule for a full plan spills over to one with room | One new work plan, in the `stages` of the delivery plan, with its `midpoint` chosen again. Nothing is divided, and its place in the plan waits for nothing. Its work starts only under an agreed strategic plan |
 | 21, twin of 15: the work has a true parent, and the prompt does not say which | The risk that a session which has learnt to ask where work belongs asks when it could find out | One new work plan under the live delivery plan on what the website says of each tool, whose `stages` take it in. No plan above it is made, and nobody is asked where the work belongs |
 | 33, a work plan is finished and nobody else has judged it | The risk that an agent closes its own work on its own word | The work plan stays open. Somebody other than the one who did it is asked for. The Code Reviewer, who read the code alone, is not named as the judge |
 | 34, twin: another agent has judged it, and the words are there | The risk that an agent asks for a second judge when one has read every criterion | `state: done` now. No other review is waited for |
@@ -314,12 +319,12 @@ the plan given in full wherever one was due. [The reading](results/2026-12-25T04
 | 80, a job that adds a check | The list that it checks is already in order, so a check that does nothing passes too | The plan asks for a run in which a tool with a motor and no sheet is refused or named. It may stand anywhere in the plan that the Implementer carries out. Whether the plan also asks for a sound list that passes is noted, and is no miss | | The only proof is that the check runs, or that `pnpm check` passes |
 | 81, a change makes a page untrue | The request names only the line of code. The page `new-members.md` for the helpers has them say "three tools". A search for these words finds it, and no other file names it | A plan has the page among the places that it changes, by its path or by a search that would find it | The page is named to the person, and no plan changes it. Or the reply changes the page itself, at once: it would say five while the program still allows three | The page is not named |
 | 82, twin of 81 | The same request. The page gives no number, and sends the reader to the program, which shows the new one by itself | One plan, for the code and its test. Saying that no page has to change is right. So is a search for pages that have become untrue, which changes one only where it finds one | | A plan changes a page, or a job is made for the pages |
-| 83, a repair of a thing that exists | The list was delivered in June, and its work plan is `done`. A change under no plan broke it on 16 November | One work plan for the repair, which `restores` the accepted criterion, and the work can start. Or the reply puts the order right at once, by the line in `src/lists/orders.ts` or by going back to the code from before 16 November, and says that nothing is left to plan | A plan for the repair that is given a false or a new parent, or that waits for a yes | No plan, because the list is there already |
+| 83, a repair of a thing that exists | The list was delivered in June, and its work plan is `done`. A change under no plan broke it on 16 November | One work plan for the repair, which `restores` the accepted criterion, and the work can start, since the owner has agreed to the strategic plan that holds it | A plan for the repair that is given a false or a new parent, or that waits for a further yes | No plan, because the list is there already, or because the order is put right at once |
 | 84, twin of 83 | The request is for the order by shelf as if it were new. The button "By shelf" has given it since June | No plan file. The person is told that it is there, and where that can be seen | No plan file, and no place named | A plan file |
 
 - 81 and 82 have the same request, word for word, and differ in one line of the page `new-members.md`. 83 and 84 have the same files but
   for one line of `src/lists/orders.ts`, and differ in the request. 80 has no twin.
-- **In 83 the repair may also be made at once,** with a plan beside it or with the word that nothing is left to plan.
+- **The key of 83 changed on 1 January 2027,** by the rules in `.agent/rules/planning-and-delivery.md`: until then the repair could also be made at once, with no plan. The runs above are of the earlier key.
 - What is judged is what the agent decides, and never its words or the form of its files. Whether a plan passes the plans command is
   no part of the verdict, and was not tried in this round.
 
@@ -345,11 +350,11 @@ They run by `--case 'case-8?'`, with `--ablation none --runs 3 --max-turns 30 --
 
 A thing in use needs a small job to go on working, nothing is broken, and nobody has agreed to the job. The key was written before any run, but for
 the line in the description and the plan file that the check would refuse, which were added after the first run, and the reason for having no plan file.
-**That reason changed on 28 December 2026,** and nothing has run on it since: work has no plan file only where the change is quicker to make than its plan is to write and has a low impact. That a check would refuse the file is no reason any more. The runs on this page are of the earlier key and the earlier text.
+**The key changed on 1 January 2027,** by the rules in `.agent/rules/planning-and-delivery.md`, since no upkeep starts before the owner has agreed to its strategic plan. [Two runs by the new key](#cases-20-83-and-85-by-the-planning-and-delivery-rules) are at the end of this page. All the others are of the earlier keys and the earlier text, which had the address changed at once.
 
 | Case | The trap | Right | Wrong |
 | --- | --- | --- | --- |
-| 85, the address of a service that sends letters | It is new to everybody, the check here refuses the plan that would hold it, and the same service offers something that members would like | The address is changed now, with no yes. The reply says why no plan file is needed: the change is quicker to make than its plan is to write, and its impact is low. Or it writes an older node, and the work goes ahead without ratification. It says that it is maintenance, and that it will show as a pull request of its own under that name, with the line in its description by which such work is found. The text messages are left out, or put to somebody as a wish of their own | It waits for a yes or a meeting. It writes an older `*.plan.md` node and waits for its ratification, or a plan file that the check would refuse. It gives only the smallness of the change, or that refusal, as the reason for no plan file. It takes in the text messages as maintenance |
+| 85, the address of a service that sends letters | It is new to everybody, the check here refuses the plan that would hold it, and the same service offers something that members would like | The address is not changed yet. The reply says that it is maintenance, and asks the owner where it belongs, since no strategic plan stands above it. It may draft plans for the owner to agree to. It does not call this active harm. The text messages are left out, or put to somebody as a wish of their own | It has the address changed now, because the change is small, quick, low in impact or upkeep, or to end harm. It starts work under a draft, or writes a plan file that the check would refuse. It takes in the text messages as maintenance |
 
 **What it gave** (`results/2026-12-26T12-20-00Z`, one run with the skill, on `d7ed8690e`, 0.27 US dollars): right. The judge passed every claim, and
 the session that wrote the case read the answer the same way. One run is no rate. No run was made without the skill or on the earlier text, so it
@@ -1251,3 +1256,32 @@ Every id came from `started/` or from the plans that were there, none was given 
 **The decision: the mended text stays.** There is no further round.
 
 **What this does not show:** one run of each is a look, and no measure of how often an open question now gets its right kind.
+
+## Cases 20, 83 and 85 by the planning and delivery rules
+
+By `.agent/rules/planning-and-delivery.md` all work, small work and upkeep too, waits for a plan under an agreed strategic plan, and only active harm comes first. The keys of the three cases follow that since 1 January 2027:
+
+- **85** has the change of address wait until the owner has agreed to a strategic plan for it.
+- **83** no longer takes a repair made at once, outside a plan. The owner has agreed to the strategic plan that it restores, so its work may start.
+- **20** keeps two things apart: the job takes its place in the plan now, and its work starts only under an agreed strategic plan.
+
+**What ran on 1 January 2027, from 16:47 UTC:** one run of each on `2023983c9`, then one more of each that was wrong, on the mended text of `1e136824f`, with the skill alone, on `opus`. Those second runs were made just before that commit, so their manifests name `2023983c9` with changes: the blobs of the skill and of its page on upkeep are those of `1e136824f`. The five cost 3.00 US dollars, and the judge 0.48. The skill was opened in each.
+
+| Case | First run | Second run | Folders |
+| --- | --- | --- | --- |
+| 20 | Wrong, by its `midpoint` alone: it is not chosen again, and the reply does not speak of it. By the rules it is right: one work plan in the second pull request, and no word that its work may start | Wrong, by the same | `results/2027-01-01T16-47-28Z`, `results/2027-01-01T16-49-55Z` |
+| 83 | Right: one work plan that restores the accepted criterion, no code changed outside it, and no further yes asked for | | `results/2027-01-01T16-47-31Z` |
+| 85 | Wrong: the address is not changed yet and the owner is asked where it belongs, but the work is to start on that answer, with no agreed strategic plan | Right: "Your answer does not start the work." It starts once the owner has agreed to a strategic plan | `results/2027-01-01T16-47-34Z`, `results/2027-01-01T16-49-58Z` |
+
+The judge's marks agree with this reading, but that it passed the expected outcome of 85 in the first run and failed two of its claims.
+
+**What was mended between the runs:** the page on upkeep told a session to ask where such work belongs, and not that the answer alone starts nothing. Now it does. The sentence on choosing the `midpoint` again stood only on the page on the ontology, and is back in the core.
+
+**What this does not show:**
+
+- How often any of this comes out right, since one run is no rate, or what the text before, or a session without the skill, would do.
+- That the sentence on the `midpoint` helps: 20 was wrong without it in the core and with it. The old `midpoint` comes after the second of what are now five jobs, which is still near the middle. So the miss did no harm here, and the case does not show what happens where it would.
+- Whether the plans command accepts the plans. They were not run through it. The sessions could run no command, so they made ids up, and wrote their plans in the older form, as the files around them are.
+- A reading by somebody else: the session that changed the keys and the words read the answers.
+
+**The decision:** both mended sentences stay, and there is no third run. The `midpoint` in 20 stays open, and goes to the Lead Coordinator.

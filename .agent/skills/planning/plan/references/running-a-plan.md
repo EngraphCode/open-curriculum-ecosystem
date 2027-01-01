@@ -4,11 +4,11 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when you hold a del
 
 ## Open the plan
 
-1. **See that it is agreed.** It or its strategic plan has `p:hasAgreement`. If neither has, start nothing: first have it agreed, by step 7 of the skill. Upkeep goes by [its own page](upkeep.md#when-it-needs-a-yes).
+1. **See that it is agreed.** Its strategic plan has `p:hasAgreement`. If it has not, start nothing: first have it agreed, by step 7 of the skill. Upkeep goes by [its own page](upkeep.md#when-it-needs-a-yes).
 2. **See that it is the next one:** the lowest `p:place` among the delivery plans of its strategic plan that have not ended, with nothing left in its `p:waitsFor`. The command refuses to have it `live` while one before it is still `named` or `written`. If it is only `named`, write it in full first, with its first work plan, by step 3 of the skill.
 3. **See that the owner has signed its list of objectives,** if it is a new delivery plan, and that the plan has been [held against the owner's own words](#the-owners-own-words). Until then, start nothing.
 4. **See that each `observation` of its jobs says what is looked at,** where, and what would show that the criterion is not met. Where the proof's `p:shows` lacks it, write it in and merge that before the first job starts: the command refuses a job that ends with other proofs than main has.
-5. **Make it `live`, on the branch of its first job,** also past [the number](planning-ontology.md#a-strategic-plan-and-its-limits): change its `p:state`, stamp it, run the plans command and commit.
+5. **Make it `live`, on the branch of its first job,** once `.agent/rules/planning-and-delivery.md` lets a new delivery plan start: change its `p:state`, stamp it, run the plans command and commit.
 
 ## The owner's own words
 
@@ -17,7 +17,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when you hold a del
 
 ## Take each job
 
-1. **Run the plans command, and take the first job of your plan under `Ready`.** If none is there, `Not ready` names what each one waits for, and [the page on waiting](waiting.md) says what can be done.
+1. **Run the plans command, and take the first job of your plan under `Ready`.** If none is there, `Not ready` names what each one waits for, and [the page on waiting](waiting.md) says what can be done. `Ready` is no leave to start: the check does not hold the rules in `.agent/rules/planning-and-delivery.md` yet.
 2. **See that nobody has it.** A started job is still printed, so look at the open branches and pull requests.
 3. **Start one agent for the job. Its brief is the work plan itself:** the path of the file and the checkout or commit that holds it, with what `roles.md` asks of every brief, and nothing that adds to the job. If the job needs more, mend the plan and commit it first. If you may start no Implementer, do the job yourself.
 4. **Test a job card before its first run.** It gives a made-up example of each mark or outcome, and somebody who did not write it answers [its five questions](special-cases.md). Where nobody else can, run a copy on a few of the things and read what comes back.
@@ -39,4 +39,4 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when you hold a del
 1. **Step back after each job, and at each of the checkpoints in the plan's `p:hasCheckpoint`:** one answers for all that fall on one moment. Does the work still serve what the plan is for? Decide: go on, reshape it or stop. Write the decision and its reason on the pull request. The plans command helps you here: `What has happened` names an appetite that is used up, an initiative that has ended and a thing repaired for the third time, and `Goals that no delivery plan advances yet` names what a next delivery plan has still to take up.
 2. **Open the pull request as a draft at its first job,** and mark it ready when every work plan that it `p:carries` has ended. Carry it to its merge by the skill `pr-lifecycle`.
 3. **Go on with the next job,** from the command again.
-4. **When no job is left, end the delivery plan** by [the page on ending](ending-a-plan.md), in the pull request of the last job if the command allows it. Its own criteria are read as those of a job are.
+4. **When no job is left, end the delivery plan** by [the page on ending](ending-a-plan.md), in its one pull request if the command allows it. Its own criteria are read as those of a job are.

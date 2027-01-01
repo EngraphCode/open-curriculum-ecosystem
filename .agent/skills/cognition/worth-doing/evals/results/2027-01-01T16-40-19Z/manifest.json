@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2027-01-01T16:40:19.263Z",
+  "repo_head": "9cf2d336b8890520d82dbfbb98c451f9c9eac847",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-worth-doing",
+  "canonical_dir": ".agent/skills/cognition/worth-doing",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "2a104f57be1cbeb17e7f88dd3007cc543ca1614d"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "18c48d2cb445194412809f190960109685d4ad2e"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "9c86d1f36a7830fca351f5f30c87d0051e00aad5"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "79c1e5afa85d27836905e7d3b618307b9f583092"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-02"
+      ],
+      "ran": [
+        "case-02"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-02",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1.25",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "opus",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.1634188,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

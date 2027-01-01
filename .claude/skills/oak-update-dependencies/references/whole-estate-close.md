@@ -44,4 +44,5 @@ it.
   question) to a ticket or a question for the owner, and a blind gate as
   step 4 says — never widen the lane.
 - Push, and land via PR. The pre-push hook runs the full aggregate gate
-  (`pnpm check`), so do not run it by hand first. Work is not safe until pushed and on a PR.
+  (`pnpm check`), so do not run it by hand first. When work is
+  safe is in `.agent/rules/planning-and-delivery.md`.

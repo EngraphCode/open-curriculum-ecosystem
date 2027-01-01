@@ -58,7 +58,8 @@ task count, says the work is seat-bound (2026-09-15: four seats ran at 3.8
 seat-hours per merge against 0.95 at two, and two lanes handed most of their
 items back). Concurrent fix lanes across the team are capped by the narrowest
 serial stage, the push slot, the review turnaround and the session budget
-(one goal, a view of the plans; open fix pull requests at most four), never by host CPU;
+(one goal, a view of the plans; open fix pull requests at most four, and all open ones
+within the limit in `.agent/rules/planning-and-delivery.md`), never by host CPU;
 each seat holds one lane at a time and finishes it before it starts the next,
 and when the same finding repeats across lanes the cure is the generator, not
 another lane (2026-09-26).

@@ -46,8 +46,8 @@ The corresponding master principles:
   agent's say-so.
 - Against drift: **phase gates with owner-visible boundary reports
   (the verdict, and what it now lets somebody do), and same-window encoding of every owner direction.**
-- Against loss: **land work at every green boundary** (in git terms:
-  committed AND pushed AND on a pull request — all three, every time),
+- Against loss: **land work at every green boundary** (when it counts as
+  safe is in `.agent/rules/planning-and-delivery.md`),
   and treat the orchestration journal as a first-class recovery
   surface.
 
@@ -386,8 +386,8 @@ silently dropping the routing).
 
 ### Work safety
 
-Safe = committed AND pushed AND on a pull request — all three, at
-every green boundary. Land phase artefacts incrementally (the
+Commit, push and put it on a pull request at every green boundary. When
+it is safe is in `.agent/rules/planning-and-delivery.md`. Land phase artefacts incrementally (the
 synthesis keystone lands before the next artefact is begun). Before
 every commit, review the staged set by name — long programmes share
 working trees with other flows more often than expected. At any pause

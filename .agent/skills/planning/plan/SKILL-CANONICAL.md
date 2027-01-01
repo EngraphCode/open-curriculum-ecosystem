@@ -19,20 +19,20 @@ The plan is committed where it belongs, its check finds no error in it, and the 
 
 These hold while the work runs. "The owner" is the human engineer whom the work is for.
 
-- **Work under a plan in `tiers/` starts only when its delivery plan or its strategic plan has `p:hasAgreement`.** An agreed vision or initiative is not enough. A new delivery plan also waits until the owner has [signed its list of objectives](references/running-a-plan.md#the-owners-own-words). Upkeep: see [when it needs a yes](references/upkeep.md#when-it-needs-a-yes).
-- **An older node, a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, with [two exceptions](references/older-plans.md#have-it-ratified). Upkeep that needs no yes is one.
+- **Work under a plan in `tiers/` starts only when its strategic plan has `p:hasAgreement`** (`.agent/rules/planning-and-delivery.md`, "the rules" below). A new delivery plan also waits until the owner has [signed its list of objectives](references/running-a-plan.md#the-owners-own-words). Upkeep: see [when it needs a yes](references/upkeep.md#when-it-needs-a-yes).
+- **An older node, a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, with [two exceptions](references/older-plans.md#have-it-ratified).
 - **Only the owner loosens, drops or leaves unmet what the owner agreed,** and only the owner ends an initiative. Any other criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate, and the owner is told.
 - **Whoever takes up a work plan puts its checks in place first:** each `test`, `lint` and `tool` of its criteria, in its `p:runs` file.
 - **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met. Nor is the plan `done` before somebody who did not make it has [held it against the owner's own words](references/running-a-plan.md#the-owners-own-words).
-- **Upkeep is ordinary work, and every item [takes a place](references/upkeep.md#what-it-takes).** It goes to the owner when it is bigger than one delivery plan, or when only wording decides whether it is upkeep. So does removing the cause, at the third repair of one thing; the repair itself goes ahead.
+- **Upkeep is ordinary work, and every item [takes a place](references/upkeep.md#what-it-takes).** It goes to the owner when it is bigger than one delivery plan, or when only wording decides whether it is upkeep. So does removing the cause, at the third repair of one thing.
 - **Whoever runs the work keeps its limit:** two fixes and reruns. A mend that ends harm to people never waits for the count.
 
 ## Before You Start
 
-- **Is anybody being harmed now?** End that before any plan. Whoever must approve a change to the live thing still does.
+- **Is anybody being harmed now?** A critical security risk counts. By the rules, end the harm first, then plan whatever is left. Whoever must approve a change to the live thing still does.
 - **New to the framework?** Read the first part of [the planning ontology](references/planning-ontology.md).
 - **Running a plan?** Read [the page on it](references/running-a-plan.md).
-- **Is a limit or a number of plans passed, or in the way?** Go by [the page on limits](references/when-a-plan-meets-a-limit.md), and split by [its own](references/splitting.md). A number stops nothing. Nothing goes round a limit.
+- **Is a limit or a number of plans passed, or does one seem in the way?** Go by [the page on limits](references/when-a-plan-meets-a-limit.md), and split by [its own](references/splitting.md). A passed number asks for a step back. The limits of rules 17, 18 and 30 do stop a start. Nothing goes round a limit.
 - **In another repository,** read its own rules first, in its `AGENTS.md` or `CLAUDE.md`: they say whether and how you may write.
 - **Changing a term, a field, a limit, a check, a message or a template of the planning framework itself?** Plan it like any other work, by [its own page](references/changing-the-framework.md). What the owner set or agreed changes only on the owner's word. For a fault you find there, read [its first part](references/changing-the-framework.md#a-fault-that-you-find).
 
@@ -53,7 +53,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 ### 2. Find where the work belongs
 
-Where a plan needs a parent, none exists that it can truly serve, and it restores nothing, **write no plan file, name no false parent, and ask the owner where it belongs.** Ask only that; say what you looked at and where it might fit. **Only a change that is quicker to make than its plan is to write, and that also has a low impact, needs no plan file.** Only a vision and a standing runbook need no parent. **A new vision or initiative is written only at the owner's word.**
+Where a plan needs a parent, none exists that it can truly serve, and it restores nothing, **write no plan file, name no false parent, and ask the owner where it belongs.** Ask only that; say what you looked at and where it might fit. **No work goes ahead without a plan.** Only a vision and a standing runbook need no parent. **A new vision or initiative is written only at the owner's word.**
 
 **While `tiers/` has no `planning-vision.ttl` or `.md`, only a vision goes there:** any other plan, even a repair, is an older node. With a vision there, a plan goes where the plan it serves is. An initiative, and a plan that `p:restores` something, go under `tiers/`. A work plan serves only a delivery plan under `tiers/`.
 
@@ -72,7 +72,7 @@ A **bet** is an outcome pursued because it is expected to serve the initiative. 
 
 A delivery plan takes its strategic plan's name, with the next number that none has had. A work plan takes its delivery plan's, with the next number unused there, in two digits. Any other plan, and one that `p:restores`, is named by a few words. None is named `README.md`. A file's name never changes. "Most" is lines and characters of prose.
 
-A job card asks for one thing to be recognised, never for a choice. Only its `p:answersRequest`, and the `p:state` of a repair by itself, are ever edited: a better card is a new file, and the old one is taken out. No two cards of one work plan write the same file.
+A job card asks for one thing to be recognised, never for a choice, and [is replaced, not edited](references/special-cases.md#the-commands-and-the-files-of-a-job-card).
 
 Where a request could mean two tiers, say which you take, and why: never the higher by default.
 
@@ -100,17 +100,17 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 - **Base it on the working time of like work, waits left out.** If there is none, say so.
 - Count first the pull requests, and the files that use what is to change.
-- A work plan whose estimate is over ten minutes goes by the page on limits before it starts. A run that passes ten finishes what is in hand. Then comes a **step back**: its Coordinator asks whether it still serves its purpose, and decides: go on, reshape or stop.
+- A work plan whose estimate is over ten minutes goes by the page on limits before it starts. A run that passes ten ends in [a step back](references/planning-ontology.md#limits-that-no-program-checks).
 - The owner's guide to the time is a yardstick, never a deadline. Estimate what is left as you go: past twice the guide, stop and reshape the work.
 - Where a decision widens agreed work, tell the owner what it adds and lets somebody do. It all waits for the answer. Record it in the plan, with its bound.
 
 ### 6. Check it
 
-Before each commit that changes a plan, stage every change under its `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error: one about a limit goes by the page on limits.
+Before each commit that changes a plan, stage every change under its `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error: one about a limit goes by the page on limits. A pass is no leave to start: the check does not hold the rules yet.
 
 ### 7. Have it agreed
 
-**Ask for `p:hasAgreement` only on a new strategic plan, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write it only from the owner's answer, with `v:new`: the yes covers that text, so a change needs a new one. Only `p:state`, `p:answersRequest` and `p:hasPause` may change without one. An agreed outline on `main` may gain `p:hasCheckpoint` and `p:hasStage`, and nothing else. A sketch that becomes `active`, and an `inactive` initiative that does, need a new yes: the earlier one started nothing. Work under a new strategic plan waits for it. Under an agreed strategic or delivery plan nothing needs its own.
+**Ask for `p:hasAgreement` only on a new strategic plan, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write it only from the owner's answer, with `v:new`: the yes covers that text, so a change needs a new one. Only `p:state`, `p:answersRequest` and `p:hasPause` may change without one. An agreed outline on `main` may gain `p:hasCheckpoint` and `p:hasStage`, and nothing else. A sketch that becomes `active`, and an `inactive` initiative that does, need a new yes: the earlier one started nothing. A yes to a vision, an initiative or a delivery plan alone starts nothing. Under an agreed strategic plan nothing needs its own.
 
 ### 8. Change it, and end it
 
@@ -121,7 +121,7 @@ When a decision changes a plan, change it in the decision's own pull request, ne
 ## Invariants
 
 - **A plan may be wrong, or no longer useful.** Whoever carries it out first tests what it rests on, and writes into it what they had to change.
-- **Work found on the way is done now, planned or, unless the owner asked for it, left, with the reason.** The upkeep page says when to do it now.
+- **Work found on the way is planned or, unless the owner asked for it, left, with the reason.**
 - **Never turn the owner's silence into a decision.**
 - **Name both of two records that disagree,** with their places, and ask whoever decides.
 - **Nothing internal goes into a public repository's plan.**
