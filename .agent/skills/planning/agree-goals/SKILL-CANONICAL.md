@@ -9,7 +9,7 @@ description: "Write the one, two or three goals that all work is checked against
 ## Applicability
 
 - **Use when**: there are no agreed goals yet; the human engineer wants a new set, or says anything that touches a goal; they have edited the goals file themself; a set lacks a signature.
-- **Not for**: writing or agreeing a plan (`plan`), or checking work against the goals, which is the Goal Alignment Reporter's alone.
+- **Not for**: writing or agreeing a plan (`plan`), or checking work against the goals.
 - **Right looks like**: one to three goals in plain words, from which an agent that did none of the work can tell whether work serves them and whether they are met; two signatures.
 - **Wrong looks like**: a goal that the Lead thought of; steps in a goal; a set put in force by silence or by somebody's report of a yes.
 
@@ -36,14 +36,10 @@ The Lead does these steps, with the human engineer. Where your role lets you edi
    - **Would a correction to a detail of the work change it?** Then it stands too close to how the work is done.
 
    Then look across the set: two goals that ask for the same kind of thing are one.
-3. **Try the draft before anybody signs.** Put it where it can be read, and start the Goal Alignment Reporter once, as a background subagent. Its prompt says that this is a draft, where it stands, from what time to look, where the project's records and repositories are, and nothing about how the work goes.
-   - Read each "cannot be told". If it comes from the wording, and not from the work, word that goal again and try again.
-   - A piece that serves no goal is no fault of the wording. Never widen a goal to take it in.
-   - The trial shows which work serves which goal, and never whether a sentence is right: that is for step 2.
-4. **Sign as the Lead.** Open the plans first. Your signature is your name, a time read from the clock, and this: agreed plans with criteria carry each goal, its progress can be judged by them, and you answer for it.
+3. **Sign as the Lead.** Open the plans first. Your signature is your name, a time read from the clock, and this: agreed plans with criteria carry each goal, its progress can be judged by them, and you answer for it.
    - If you cannot sign, say so once, with the wording that you would sign, the old and the new side by side. The human engineer decides, also against you. Your signature then stands for the wording that you offered. If they keep the other, your objection stands in its place.
-5. **Ask the human engineer to sign, last.** Show them the whole set, with your signature or objection. Their plain yes to the wording that they were shown is their signature: write their name and the time of that message under it. **It alone puts the set in force:** no silence, no report of a yes and no signature of yours does, since all work is then steered by it.
-6. **Place the signed set in the goals file,** which the project's own records name, on the default branch: word for word, with both signatures. Until the new one is there, the old one holds, and nothing starts under the new. Read the file back on the default branch.
+4. **Ask the human engineer to sign, last.** Show them the whole set, with your signature or objection. Their plain yes to the wording that they were shown is their signature: write their name and the time of that message under it. **It alone puts the set in force:** no silence, no report of a yes and no signature of yours does, since all work is then steered by it.
+5. **Place the signed set in the goals file,** which the project's own records name, on the default branch: word for word, with both signatures. Until the new one is there, the old one holds, and nothing starts under the new. Read the file back on the default branch.
 
 ## A Change
 
@@ -52,11 +48,11 @@ The Lead does these steps, with the human engineer. Where your role lets you edi
 Only the human engineer changes a goal, in one of two ways. Nobody else does, a delegate and you included, since a goal bent to fit the work can no longer show that the work has drifted.
 
 - **They edit the file themself.** That edit is their signature: ask for no other, and do not undo or reword it. The commit's author does not prove it, since agents commit under their name. Unless they told you of the edit themself, ask once: "Is this edit yours?" Until they say yes, the earlier wording holds.
-- **They ask you.** If their message gives the new words, it is their signature: place them exactly. If you worded it, put the four questions of step 2 to it, show the old and the new side by side, and they sign as in step 5.
+- **They ask you.** If their message gives the new words, it is their signature: place them exactly. If you worded it, put the four questions of step 2 to it, show the old and the new side by side, and they sign as in step 4.
 
 Where there are three goals, a new one comes in only as another goes out, and the human engineer says which.
 
-Either way, then sign the changed set as in step 4, or say once what you cannot sign. Your objection does not delay it. Write their signature under the set, for an edit its commit and time, and place it as in step 6. A changed sentence needs no new trial, unless they ask for one.
+Either way, then sign the changed set as in step 3, or say once what you cannot sign. Your objection does not delay it. Write their signature under the set, for an edit its commit and time, and place it as in step 5.
 
 ## Done When
 
@@ -66,10 +62,8 @@ Either way, then sign the changed set as in step 4, or say once what you cannot 
 ## Failure Handling
 
 - **No agreed plan carries what they want.** They can still sign the goal, but you cannot: your objection stands in place of your signature. Once the set is in force, a plan for that goal is the first thing drafted.
-- **The trial gives no report.** Say so, and mend its start. Do not make the check yourself in its place: you stand inside the work.
 
 ## Only in this repository
 
-- **The Reporter** is the agent `goal-alignment-reporter` (`.agent/sub-agents/templates/goal-alignment-reporter.md`). For the trial, start it with the Agent tool, in the background. Every other check is started by a hook in the Lead Coordinator's session, or its watch, and not by you.
-- **The Lead's own duties on its reports and on progress** are in `.agent/sub-agents/templates/coordinator.md`, "As the Lead".
+- **The Lead's own duties on progress** are in `.agent/sub-agents/templates/coordinator.md`, "As the Lead".
 - **This repository is public.** Where a project keeps its goals in a private one, no goal, signature or draft is written here.

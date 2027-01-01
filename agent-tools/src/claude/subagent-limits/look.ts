@@ -8,7 +8,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import { parseJsonLine } from '../../core/parse-json-line.js';
-import type { CheckPorts } from '../alignment-check/ports.js';
+import type { FilePorts } from '../node-files.js';
 import {
   measureSubagents,
   type MeasurePorts,
@@ -19,7 +19,7 @@ import { limitsReport } from './report.js';
 import { BETWEEN_LOOKS_MS, limitsOf } from './settings.js';
 
 /** What a look takes from the computer. */
-export type LookPorts = MeasurePorts & Pick<CheckPorts, 'writeText' | 'alone'>;
+export type LookPorts = MeasurePorts & Pick<FilePorts, 'writeText' | 'alone'>;
 
 /** What a look tells: a message, `undefined` for nothing, or why the event could not be used. */
 export type LookResult = Result<string | undefined, string>;
