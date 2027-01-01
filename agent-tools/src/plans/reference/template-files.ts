@@ -1,6 +1,9 @@
 /**
- * The files of the templates: where they are, what their folder holds, and how it differs from what
+ * The files of the templates: where they are, what their folder holds, and how one differs from what
  * the ontology gives.
+ *
+ * The templates are the plans of one made-up project, in a folder of plans of its own, beside the
+ * files that they name.
  *
  * @packageDocumentation
  */
@@ -13,19 +16,29 @@ import { toLfText } from '../../core/lf-text.js';
 import {
   LEFT_BY_MACOS,
   readFolder,
-  readOne,
-  type FolderEntry,
+  readTree,
   type PlanFileSystem,
   type ReadError,
 } from '../file-system.js';
 
-/** Where the templates are, from the repository's root. */
-export const TEMPLATES_FOLDER = '.agent/skills/planning/plan/assets';
+/** The name of the made-up project, as its plans write it before a path. */
+export const PROJECT = 'minuteabouts';
+
+/** What holds the made-up project, from the repository's root, and nothing else. */
+export const ASSETS_FOLDER = '.agent/skills/planning/plan/assets';
+/** The made-up project, from the repository's root. */
+export const PROJECT_FOLDER = `${ASSETS_FOLDER}/${PROJECT}`;
+/** Its folder of plans, from its own root. */
+export const PLANS_FOLDER = 'plans/';
+
+/** How the name of a template ends, after that of the plan that it is: an author copies it without. */
+const ENDING = '.template';
+const TEMPLATE = `.ttl${ENDING}`;
 
 const REMAKE =
   'run `pnpm --filter @oaknational/agent-tools validate-planning-reference:fix` and `pnpm skills:generate`, and commit the files.';
 
-/** A file that is made from the ontology, by its path from the repository's root. */
+/** A template, by its path from the repository's root. */
 export interface Template {
   readonly file: string;
   readonly text: string;
@@ -33,61 +46,54 @@ export interface Template {
 
 /** What the folder of the templates holds. */
 export interface TemplatesFolder {
-  /** The text of each template that is there, by its path. */
-  readonly texts: ReadonlyMap<string, string>;
-  /** The path of each page that looks like a template, and that no tier has. */
-  readonly tierless: readonly string[];
-  /** The path of everything else. */
-  readonly others: readonly string[];
+  readonly templates: readonly Template[];
+  /** The path of everything that is no template, and that an author could take for one. */
+  readonly strays: readonly string[];
 }
 
-const fileOf = (name: string): string => `${TEMPLATES_FOLDER}/${name}`;
+/** The path of the plan that a template is, from the root of the made-up project. */
+export const planPath = (file: string): string =>
+  path.posix.relative(PROJECT_FOLDER, file).slice(0, -ENDING.length);
 
-/** The file of a tier's template, by the tier's name. */
-export const templateFile = (tier: string): string => fileOf(`${tier}.md`);
-
-const isPage = (file: string): boolean => file.endsWith('.md');
-
-/** What stands in the folder, which need not be there, and which may be no link itself. */
-async function entriesOf(
-  folder: string,
+/** What lies beside the made-up project. */
+async function besideProject(
+  cwd: string,
   fileSystem: PlanFileSystem,
-): Promise<Result<readonly FolderEntry[], ReadError>> {
-  const beside = await readFolder(fileSystem, path.dirname(folder));
-  if (!beside.ok && beside.error.name === 'link') {
-    return beside;
-  }
-  const entries = await readFolder(fileSystem, folder);
-  return !entries.ok && entries.error.name === 'missing-file' ? ok([]) : entries;
+): Promise<Result<readonly string[], ReadError>> {
+  const entries = await readFolder(fileSystem, path.join(cwd, ASSETS_FOLDER));
+  return entries.ok
+    ? ok(
+        entries.value
+          .filter(({ name }) => name !== PROJECT && name !== LEFT_BY_MACOS)
+          .map(({ name }) => `${ASSETS_FOLDER}/${name}`),
+      )
+    : entries;
 }
 
 /** Read the folder of the templates. */
 export async function readTemplates(
-  templates: readonly Template[],
   cwd: string,
   fileSystem: PlanFileSystem,
 ): Promise<Result<TemplatesFolder, ReadError>> {
-  const entries = await entriesOf(path.join(cwd, TEMPLATES_FOLDER), fileSystem);
-  if (!entries.ok) {
-    return entries;
+  const beside = await besideProject(cwd, fileSystem);
+  if (!beside.ok) {
+    return beside;
   }
-  const made = new Set(templates.map(({ file }) => file));
-  const there = entries.value
-    .filter(({ name }) => name !== LEFT_BY_MACOS)
-    .map(({ name }) => fileOf(name));
-  const texts = new Map<string, string>();
-  for (const file of there.filter((one) => made.has(one))) {
-    const read = await readOne(fileSystem, cwd, file);
-    if (!read.ok) {
-      return read;
-    }
-    texts.set(file, toLfText(read.value.text));
+  const folder = `${PROJECT_FOLDER}/plans`;
+  const read = await readTree(fileSystem, path.join(cwd, folder), (name) => name !== LEFT_BY_MACOS);
+  if (!read.ok) {
+    return read;
   }
-  const strays = there.filter((file) => !made.has(file));
+  const files = read.value.map((one) => ({
+    file: `${folder}/${one.path}`,
+    text: toLfText(one.text),
+  }));
   return ok({
-    texts,
-    tierless: strays.filter(isPage),
-    others: strays.filter((file) => !isPage(file)),
+    templates: files.filter(({ file }) => file.endsWith(TEMPLATE)),
+    strays: [
+      ...beside.value,
+      ...files.filter(({ file }) => !file.endsWith(TEMPLATE)).map(({ file }) => file),
+    ],
   });
 }
 
@@ -99,18 +105,10 @@ function firstDifference(one: string, other: string): number {
   return 1 + Array.from({ length }).findIndex((_, index) => lines[index] !== others[index]);
 }
 
-/** What is wrong with the file of a template, in a line, or nothing. */
-export function difference(
-  { file, text }: Template,
-  { texts }: TemplatesFolder,
-): readonly string[] {
-  const there = texts.get(file);
-  if (there === undefined) {
-    return [`\`${file}\` is not there. To make it, ${REMAKE}`];
-  }
-  return there === text
+/** What is wrong with the comments of a template, in a line, or nothing. */
+export const difference = ({ file, text }: Template, made: string): readonly string[] =>
+  text === made
     ? []
     : [
-        `\`${file}\` differs from the ontology from line ${firstDifference(there, text)}. If the file was edited, change the ontology in its place. Then ${REMAKE}`,
+        `\`${file}\` is not as the ontology makes it, from line ${String(firstDifference(text, made))}. Change a comment in the ontology, and never here. Then ${REMAKE}`,
       ];
-}

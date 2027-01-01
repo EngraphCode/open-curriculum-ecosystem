@@ -131,18 +131,13 @@ otherwise load the graph engines for every topic. It reads the rules from
 repository's own plans, in `.agent/plans/tiers`. An error in one fails the check. Without a vision
 there, `planning-vision.md`, it is refused.
 
-The template of each tier of plan, in `.agent/skills/planning/plan/assets`, is
-made from the planning ontology and is not edited by hand: to change its words,
-change `.agent/ontologies/planning`.
-`pnpm --filter @oaknational/agent-tools validate-planning-reference` compares
-the files with what the ontology gives, and names the first line that differs.
-`pnpm repo-validators:check` runs that comparison too.
-`validate-planning-reference:fix` writes the files; run `pnpm skills:generate` after
-it, which copies them beside the adapters of the skill. Both first put each text
-that they made through the loader of plans, and refuse to go on if it finds
-anything but values left empty. The loader stops at those values, so a field
-that is misspelt is not seen here. Both also refuse the words of a heading that
-would end the comment they stand in.
+The templates of the tiers of plan, in `.agent/skills/planning/plan/assets/minuteabouts`, are the plans of one made-up
+project, in Turtle. What they say is edited there. Their comments are made from the planning ontology: to change the
+words of one, change `.agent/ontologies/planning`.
+`pnpm --filter @oaknational/agent-tools validate-planning-reference` names the first line of each template that is not as
+the ontology makes it, and runs every rule over the plans. `pnpm repo-validators:check` runs it too.
+`validate-planning-reference:fix` writes the comments and the versions; run `pnpm skills:generate` after it, which copies
+the files beside the adapters of the skill.
 
 `pnpm agent-tools:session-cost <session id> --project <folder>` prints what a Claude Code session has cost so far, at list price: the main session, each agent below it, and the sum. It writes no file and prints no text of a transcript. It needs `pnpm agent-tools:build` first. `--help` has the rest.
 

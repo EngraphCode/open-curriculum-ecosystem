@@ -11,6 +11,7 @@ import { readQuery } from './query-text.js';
 import { refuseNamedGraph } from './refused-queries.js';
 import { readRelationText, type RelationText } from './relation-text.js';
 import { columnsOf, prepareSelect, runSelect, type Row } from './select.js';
+import { isNode } from './terms.js';
 import type { GraphError } from './types.js';
 
 /** A relation that is derived, as a SPARQL `CONSTRUCT` query. */
@@ -121,10 +122,10 @@ function statementsOf(row: Row, makes: RelationText['makes']): Result<readonly Q
   const statements: Quad[] = [];
   for (const { subject, predicate, object } of makes) {
     const [from, to] = [row.get(subject), row.get(object)];
-    if (from === undefined || from.termType === 'Literal') {
+    if (!isNode(from)) {
       return err(subject);
     }
-    if (to === undefined || to.termType === 'Literal') {
+    if (!isNode(to)) {
       return err(object);
     }
     statements.push(quad(from, namedNode(predicate), to));

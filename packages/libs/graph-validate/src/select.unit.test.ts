@@ -234,7 +234,18 @@ describe('withGraph', () => {
   const node = namedNode(ex('a'));
 
   it.each([
-    ['a triple used as a term', quad(node, node, tripleTerm(node, node, node))],
+    [
+      'a statement as a term that has a text with a base direction',
+      quad(
+        node,
+        node,
+        tripleTerm(node, node, tripleTerm(node, node, { ...literal('x', 'ar'), direction: 'rtl' })),
+      ),
+    ],
+    [
+      'a statement as a term that has an address that is not whole',
+      quad(node, node, tripleTerm(node, node, namedNode('plan'))),
+    ],
     ['an address that is not whole', quad(node, node, namedNode('plan'))],
   ])('refuses %s', (_, bad) => {
     expect(withGraph([bad], ok)).toMatchObject({ ok: false, error: { name: 'bad-term' } });

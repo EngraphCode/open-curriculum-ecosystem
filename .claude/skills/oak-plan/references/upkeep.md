@@ -9,20 +9,20 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 3. **Did it work before?** For a bug fix, find the earlier commit or day when it did, and show that it now fails. What never worked is new work: go back to step 1 of the skill.
 4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.
 5. **Is it upkeep at all?** Use the test in the next section.
-6. **Place it** by the table. As long as the repository has no `tiers/planning-vision.md` in `.agent/plans/`, nothing in the table passes the check, and a repair is [an older node](older-plans.md). But for ending harm, no work goes ahead without a plan (`.agent/rules/planning-and-delivery.md`).
+6. **Place it** by the table. As long as the repository has no `planning-vision.ttl` or `.md` in `.agent/plans/tiers/`, nothing in the table passes the check, and a repair is [an older node](older-plans.md). But for ending harm, no work goes ahead without a plan (`.agent/rules/planning-and-delivery.md`).
 
 | The work                                           | What it points to                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| One repair, or what an advisory still asks for     | A work plan that `restores`                                                        |
-| A repair of closed steps, of two minutes at most   | A job card that `restores`, with a `state`: `open`, then `done`                    |
-| A repair too large for one work plan               | A delivery plan that `restores`. Its work plans serve it                           |
-| Maintenance that a live plan's own work needs      | An ordinary work plan, which `serves` that delivery plan                           |
-| A batch of maintenance the size of a delivery plan | A delivery plan that `serves` the strategic plan that it keeps, while that is open |
-| Other maintenance of one thing                     | A work plan that `restores`, or a job card that does where its steps are closed    |
+| One repair, or what an advisory still asks for     | A work plan that `p:restores`                                                      |
+| A repair of closed steps, of two minutes at most   | A job card that `p:restores`, with a `p:state`: `open`, then `done`                |
+| A repair too large for one work plan               | A delivery plan that `p:restores`. Its work plans serve it                         |
+| Maintenance that a live plan's own work needs      | An ordinary work plan, which `p:serves` that delivery plan                         |
+| A batch of maintenance the size of a delivery plan | A delivery plan that `p:serves` the strategic plan it keeps, while that is open    |
+| Other maintenance of one thing                     | A work plan that `p:restores`, or a job card that does where its steps are closed  |
 
-- **`restores` names one thing, by its `id`:** as `criterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or as `thing`, a thing in use. A thing in use has a file of its own, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`. In this repository CI gives the command no such folder, and so refuses each plan that restores a `thing`, with `links-nowhere`. As long as that is so, the plan for upkeep of a thing is an older node too, small or large.
-- **A job card** for a step of a work plan that `restores` serves that work plan. A card that is upkeep by itself can hold no `agreed`. For a thing in use it needs none of its own, and for a criterion it needs that of the strategic plan which holds it. The reviewer looks whether it hides new work, or is one job cut into several.
-- **A batch of maintenance** counts against the appetite of the strategic plan that it serves, with no recorded advance. It need not name a criterion in `advances`.
+- **`p:restores` leads to one thing, by its id:** by `p:toCriterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or by `p:toThing`, a thing in use. A thing in use is no plan. It has a page of its own in Markdown, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`. In this repository CI gives the command no such folder, and so refuses each plan that restores a thing in use, with `links-nowhere`. As long as that is so, the plan for upkeep of a thing is an older node too, small or large.
+- **A job card** for a step of a work plan that `p:restores` serves that work plan. A card that is upkeep by itself can hold no `p:hasAgreement`. For a thing in use it needs none of its own, and for a criterion it needs that of the strategic plan which holds it. The reviewer looks whether it hides new work, or is one job cut into several.
+- **A batch of maintenance** counts against the appetite of the strategic plan that it serves, with no recorded advance. It need not name a criterion in `p:advances`.
 - **Upkeep bigger than one delivery plan** goes to the owner. Under `tiers/` there is no standing initiative or plan for upkeep. This repository has one among its older nodes, `.agent/plans/strategic/maintenance.plan.md`, and it holds: to fix what a code analyser finds serves it.
 
 ## What is upkeep, and what is new work
@@ -35,7 +35,7 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 
 **New work** changes what a thing is for, or what its users can do, agents and maintainers included. A feature is new work, and so is correcting a misalignment of intent that is already built.
 
-**The test:** does the work change what the thing is for, or what its users can do? If not, it is upkeep. The Coordinator who runs the item says which it is, and of which class, and not the agent that does it. Where the answer depends on wording, it goes to the owner before the work starts. A plan that has started keeps its `kind`, the plan that it serves and what it restores. If one of them was a mistake, it is stopped, and a new plan of the right kind is written.
+**The test:** does the work change what the thing is for, or what its users can do? If not, it is upkeep. The Coordinator who runs the item says which it is, and of which class, and not the agent that does it. Where the answer depends on wording, it goes to the owner before the work starts. A plan that has started keeps its `p:workKind`, the plan that it serves and what it restores. If one of them was a mistake, it is stopped, and a new plan of the right kind is written.
 
 ## When it needs a yes
 
@@ -45,8 +45,8 @@ Ending harm, a critical security risk included, waits for no plan and no agreeme
 | --- | --- |
 | What is left of the answer to a critical advisory on a thing in use, once the exposure is removed | No yes of its own. An answer the size of a delivery plan has its [signed list of objectives](running-a-plan.md#the-owners-own-words) first, like any delivery plan. |
 | A bug fix or maintenance of a thing in use that is one work plan, or one job card by itself | No yes of its own. The Coordinator says first that it is upkeep, and of which class. Whoever must approve a change to the live thing still does |
-| A repair or maintenance of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
-| Any other upkeep of a thing in use that is the size of a delivery plan | `agreed` on the strategic plan that it serves, and its [signed list of objectives](running-a-plan.md#the-owners-own-words) |
+| A repair or maintenance of a criterion | The owner's `p:hasAgreement` on the strategic plan that holds the criterion |
+| Any other upkeep of a thing in use that is the size of a delivery plan | `p:hasAgreement` on the strategic plan that it serves, and its [signed list of objectives](running-a-plan.md#the-owners-own-words) |
 
 ### In an older node
 
@@ -63,13 +63,13 @@ gh pr list --repo EngraphCode/open-curriculum-ecosystem --state all --limit 1000
   --search '"Small upkeep: goes ahead without an agreement of its own." in:body'
 ```
 
-Work that `main` has under another plan is no upkeep because its `kind` was changed: it still needs the agreement.
+Work that `main` has under another plan is no upkeep because its `p:workKind` was changed: it still needs the agreement.
 
 **The list.** It is no leave to start: the check does not hold the rules in `.agent/rules/planning-and-delivery.md` yet. Under "Goes ahead without an agreement of its own" the command prints upkeep that goes ahead or has ended, with what it restores: bug fixes and maintenance of a thing in use, the answers to critical advisories on one, and maintenance of a criterion, with the strategic plan whose agreement covers it. Small maintenance that was stopped is there too. Under errors the list is printed as well, and a plan in error may be missing from it, or be on it although it is refused. It leaves out:
 
 - repairs and answers to advisories that were stopped;
 - delivery plans that were stopped or have not started;
-- repairs of a criterion, and upkeep that has an `agreed` of its own;
+- repairs of a criterion, and upkeep that has a `p:hasAgreement` of its own;
 - the work of a live delivery plan;
 - upkeep in an older node, which is found by the search above.
 
@@ -81,7 +81,7 @@ Upkeep is real work, however often it comes back. **Every item takes a live plac
 
 - **An item the size of a delivery plan** takes its place by being `live`.
 - **A work plan or a job card that is upkeep by itself** takes a place that the command does not count, so the Coordinator counts it. It has two fixes and reruns of its own. Maintenance that a live plan needs is no item by itself: it is one of that plan's twelve.
-- **Whether the upkeep may start beside live work** is in `.agent/rules/planning-and-delivery.md`. Where other work is paused for it, that is the lowest-priority live work, at the end of the work plan or job card in hand. For upkeep the size of a delivery plan, the paused plan becomes `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. For a smaller item the paused plan stays `live`, since the command refuses `yielded` there, and starts no job until the item has ended. It may say so in `paused`, where a record paused it.
+- **Whether the upkeep may start beside live work** is in `.agent/rules/planning-and-delivery.md`. Where other work is paused for it, that is the lowest-priority live work, at the end of the work plan or job card in hand. For upkeep the size of a delivery plan, the paused plan becomes `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. For a smaller item the paused plan stays `live`, since the command refuses `yielded` there, and starts no job until the item has ended. It may say so in `p:hasPause`, where a record paused it.
 - But for the batch of maintenance, upkeep counts against no initiative's limits and no strategic plan's appetite.
 
 ## The order of priority
@@ -95,7 +95,7 @@ The order guides judgement. Work in hand finishes the work plan or job card that
 A work plan leaves nothing to decide, so a mend cannot be planned before its cause is known.
 
 - **If finding it is short,** and the mend will then leave no choice, finding it is the first step of the one job.
-- **Otherwise finding it is a job of its own.** Its criterion is that something, such as a test, fails now and passes on the version that worked, and that the cause is named. Until that is done, the mend is a line under "Job" in the plan that finds the cause. Whoever ends that plan makes the file for the mend.
+- **Otherwise finding it is a job of its own.** Its criterion is that something, such as a test, fails now and passes on the version that worked, and that the cause is named. Until that is done, the mend is an entry of `p:job` in the plan that finds the cause. Whoever ends that plan makes the file for the mend.
 
 ## Something found, with no outside signal
 

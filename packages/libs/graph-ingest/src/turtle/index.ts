@@ -45,8 +45,8 @@ import { quadKey, type SourceLocation, type SourceMap } from '../source-path/ind
  *   in `message` for diagnostics.
  * - `unsupported-term`: a Term in the parser output had a `termType`
  *   the graph-core surface does not admit at that position (e.g. a
- *   Variable in subject position). Defensive — Turtle does not
- *   produce Variables.
+ *   Variable in subject position, which Turtle does not produce), or
+ *   a text has a base direction, as `"x"@ar--rtl` has.
  */
 export type TurtleParseError =
   | {

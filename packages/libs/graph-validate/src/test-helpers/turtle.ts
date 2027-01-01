@@ -6,7 +6,7 @@ import { namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
 import { Parser } from 'n3';
 
-import { fromEngineTerm } from '../terms.js';
+import { fromEngineTerm, isNode } from '../terms.js';
 
 const PREFIXES = `
   @prefix sh: <http://www.w3.org/ns/shacl#> .
@@ -28,7 +28,7 @@ export function turtle(text: string): readonly Quad[] {
   return new Parser().parse(PREFIXES + text).flatMap((parsed) => {
     const subject = fromEngineTerm(parsed.subject);
     const object = fromEngineTerm(parsed.object);
-    return subject === undefined || subject.termType === 'Literal' || object === undefined
+    return !isNode(subject) || object === undefined
       ? []
       : [quad(subject, namedNode(parsed.predicate.value), object)];
   });

@@ -1,225 +1,217 @@
 /**
- * Proves the text of a template, letter for letter, from entries that are invented and stand here.
+ * Proves the text of a template, letter for letter, from entries and a plan that are invented and stand here.
  */
 
-import { unwrapOrThrow } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { buildGraph, readOntology } from '../build-graph.js';
-import { NO_LISTS } from '../list-facts.js';
-import { NO_PLACES, ontologyFiles } from '../test-helpers/samples.js';
+import { PLAN } from '../vocabulary.js';
 import { renderTemplate } from './render-template.js';
 import type { FieldEntry, TemplateEntry, TierEntries } from './template-entries.js';
 
-/** A field that takes one value and has nothing inside it, but for what is given. */
-function field(word: string, given: Partial<FieldEntry> = {}): FieldEntry {
+/** A field that has nothing inside it, but for what is given. */
+function field(name: string, given: Partial<FieldEntry> = {}): FieldEntry {
   return {
-    word,
-    definition: `What ${word} means.`,
-    message: `The rule of ${word}.`,
+    term: PLAN + name,
+    word: name,
+    definition: `What ${name} means.`,
+    message: `The rule of ${name}.`,
     example: undefined,
-    many: false,
     values: [],
     part: undefined,
     ...given,
   };
 }
 
-const WHY: TemplateEntry = {
-  word: 'Why grow it',
-  definition: 'Its purpose.',
-  message: 'Say why.',
-  example: undefined,
-};
+function heading(name: string, word: string): TemplateEntry {
+  return {
+    term: PLAN + name,
+    word,
+    definition: `What ${name} means.`,
+    message: undefined,
+    example: undefined,
+  };
+}
 
 const SOILS = [
-  { word: 'loam', definition: 'It holds water.' },
-  { word: 'fine sand', definition: 'It drains.' },
+  { term: `${PLAN}loam`, word: 'loam', definition: 'It holds water.' },
+  { term: `${PLAN}fineSand`, word: 'fine sand', definition: 'It drains.' },
 ];
 
 const GARDEN: TierEntries = {
   type: 'GardenPlan',
   name: 'garden-plan',
   note: 'Keep it to one garden.',
-  file: 'garden-plans/<name>.md',
+  file: 'garden-plans/<name>.ttl',
   answers: 'The five say what this garden adds.',
   limits: { lines: 20, characters: 12000, frontMatter: 900 },
   fields: [
-    field('title'),
-    field('helps', { message: undefined, example: '- <the id of a plan>', many: true }),
-    field('beds', {
-      many: true,
-      part: {
-        fields: [
-          field('soil', { example: 'loam', values: SOILS }),
-          field('rows', {
-            many: true,
-            part: { fields: [field('crop'), field('gap')] },
-          }),
-        ],
-      },
+    field('title', { definition: 'Its name.\n  In words.' }),
+    field('hasBed', {
+      word: 'beds',
+      part: { fields: [field('soil', { values: SOILS }), field('gap', { example: '30' })] },
     }),
-    field('agreed', { part: { fields: [field('at'), field('where')] } }),
+    field('helps', {
+      example: '- plan: ...',
+      part: { fields: [field('toPlan', { word: 'plan' })] },
+    }),
   ],
-  headings: [
-    WHY,
-    { word: 'Notes', definition: 'What is left.', message: undefined, example: 'It rained.' },
-  ],
+  headings: [heading('whyGrow', 'Why grow it'), heading('whoGains', 'Who gains')],
 };
 
-const GARDEN_TEXT = `---
-# Fill in every value left empty, or take out the field, the entry or the heading where its words let you.
-# Then take out these comments and those of the page.
-# Put a value that holds a colon and a space in quotes.
-# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after \`Such as\`. Where only some values are allowed, a line for each says what it means.
-# Leave each \`id: new\` as it is: \`pnpm agent-tools:plans --stamp\` writes an id in its place, and the \`version\`. Only where another plan, or another line of this file, points to that id, write it now, in both places: \`pnpm agent-tools:plans --ids 5\` prints five new ones.
-# The front matter has at most 900 characters, and the page below it at most 20 lines and 12,000 characters.
-# The file lies at \`garden-plans/<name>.md\` in the folder of its repository's plans. To check it, run \`pnpm agent-tools:plans\` with \`--root <repository>=<that folder>\` for its repository, and for each that its plans are read with.
-# Keep it to one garden.
-id: new
-type: GardenPlan
-# What title means.
-# The rule of title.
-title:
-# What helps means.
-# Such as \`- <the id of a plan>\`.
-helps:
-  -
-# What beds means.
-# The rule of beds.
-beds:
-  - id: new
-    # What soil means.
-    # The rule of soil.
-    # \`loam\`: It holds water.
-    # \`fine sand\`: It drains.
-    # Such as \`loam\`.
-    soil:
-    # What rows means.
-    # The rule of rows.
-    rows:
-      - id: new
-        # What crop means.
-        # The rule of crop.
-        crop:
-        # What gap means.
-        # The rule of gap.
-        gap:
-# What agreed means.
-# The rule of agreed.
-agreed:
-  id: new
-  # What at means.
-  # The rule of at.
-  at:
-  # What where means.
-  # The rule of where.
-  where:
----
+const DEFINITIONS = new Map([
+  [`${PLAN}GardenPlan`, 'A plan of a garden.'],
+  [`${PLAN}Entry`, 'One statement.'],
+  [`${PLAN}place`, 'Its turn.'],
+  [`${PLAN}who`, 'Somebody who gains.'],
+]);
 
-#
+const PREFIXES = `@prefix : <https://example.org/oce/planning/> .
+@prefix p: <${PLAN}> .`;
 
-<!--
-The title, the same as \`title\` above, letter for letter.
-Under it, one paragraph with no labels, about 80 words: the change, then how it will be done. Why it matters stands under \`## Why\`. Write it for somebody who has nothing else open. No section below repeats it.
-Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins \`Open, for the owner:\`, or says who else answers it.
-The five say what this garden adds.
--->
+const PLAIN = `${PREFIXES}
 
-## Why grow it
+:garden
+  a p:GardenPlan ;
+  p:title "Beans; and peas, too." ;
+  p:hasBed :bed-1,
+    :bed-2 ;
+  p:hasGain :gain .
 
-<!--
-Its purpose.
-Say why.
--->
+:bed-1
+  p:place 1 ;
+  p:soil p:loam .
 
-## Notes
+:bed-2
+  p:place 2 ;
+  p:soil p:fineSand .
 
-<!--
-What is left.
-Such as \`It rained.\`.
--->
+:summary
+  a p:Entry ;
+  p:text "Beans grow here." ;
+  p:entryOf :garden ;
+  p:ofField p:summary .
+
+:why-1
+  a p:Entry ;
+  p:text "They taste good." ;
+  p:entryOf :garden ;
+  p:ofField p:whyGrow .
+
+:why-2
+  a p:Entry ;
+  p:text "They are cheap." ;
+  p:entryOf :garden ;
+  p:ofField p:whyGrow .
+
+:gain
+  p:who "A cook" .
 `;
 
-const BARE: TierEntries = {
-  type: 'NotePlan',
-  name: 'note-plan',
-  note: undefined,
-  file: undefined,
-  answers: undefined,
-  limits: undefined,
-  fields: [],
-  headings: [],
-};
+/** What stands under the head of the template, which is the same for every tier. */
+const BODY = `${PREFIXES}
+
+:garden
+  # p:GardenPlan: A plan of a garden.
+  a p:GardenPlan ;
+  # p:title: Its name. In words.
+  # The rule of title.
+  p:title "Beans; and peas, too." ;
+  # p:hasBed (\`beds\`): What hasBed means.
+  # The rule of hasBed.
+  p:hasBed :bed-1,
+    :bed-2 ;
+  # p:whoGains (\`Who gains\`): What whoGains means.
+  p:hasGain :gain .
+
+:bed-1
+  # p:place: Its turn.
+  p:place 1 ;
+  # p:soil: What soil means.
+  # The rule of soil.
+  # \`p:loam\`: It holds water.
+  # \`p:fineSand\`: It drains.
+  p:soil p:loam .
+
+:bed-2
+  p:place 2 ;
+  p:soil p:fineSand .
+
+# p:summary: about 80 words in all: the change, then how it will be done. Why it matters stands in \`p:why\`. Write it for somebody who has nothing else open. Nothing below repeats it.
+# Something that matters and is not known is an open question. It stands once, in the delivery plan or the strategic plan that it holds up, and begins \`Open, for the owner:\`, or says who else answers it.
+# The five say what this garden adds.
+:summary
+  # p:Entry: One statement.
+  a p:Entry ;
+  p:text "Beans grow here." ;
+  p:entryOf :garden ;
+  p:ofField p:summary .
+
+# p:whyGrow (\`Why grow it\`): What whyGrow means.
+:why-1
+  a p:Entry ;
+  p:text "They taste good." ;
+  p:entryOf :garden ;
+  p:ofField p:whyGrow .
+
+:why-2
+  a p:Entry ;
+  p:text "They are cheap." ;
+  p:entryOf :garden ;
+  p:ofField p:whyGrow .
+
+:gain
+  # p:who: Somebody who gains.
+  p:who "A cook" .
+
+# What this example has no use for:
+# p:hasBed p:gap: What gap means.
+# The rule of gap.
+# Such as \`30\`.
+# p:helps: What helps means.
+# The rule of helps.
+# p:helps p:toPlan (\`plan\`): What toPlan means.
+# The rule of toPlan.
+`;
+
+const render = (tier: TierEntries, text = PLAIN): string => renderTemplate(tier, DEFINITIONS, text);
+
+/** The part of a template above its prefixes. */
+const headOf = (tier: TierEntries): string => render(tier).split('\n\n')[0] ?? '';
 
 describe('the text of a template', () => {
-  it('has every field with its words above it, then the opening, and then every heading', () => {
-    expect(renderTemplate(GARDEN)).toBe(GARDEN_TEXT);
+  it('has the words of each field over its first use, and at the end those of each field that is not used', () => {
+    expect(render(GARDEN).slice(headOf(GARDEN).length + 2)).toBe(BODY);
   });
 
-  it('says of the opening paragraph only what holds for its own level', () => {
-    const vision = renderTemplate({ ...BARE, type: 'Vision' });
-    const other = renderTemplate(BARE);
-
-    expect(vision).toContain('about 80 words: what the repository holds, and whom it is for.');
-    expect(vision).not.toContain('the change, then how it will be done');
-    expect(other).toContain('about 80 words: the change, then how it will be done.');
-    expect(other).not.toContain('what the repository holds');
+  it('is the same when it is made again from itself', () => {
+    expect(render(GARDEN, render(GARDEN))).toBe(render(GARDEN));
   });
 
-  it.each(['Vision', 'Initiative'])(
-    'says where an open question goes before a plan can hold it, on a level above: %s',
-    (type) => {
-      const before =
-        'Until there is such a plan, write the question in the description of the pull request';
+  it('puts the words of the ontology in the place of a comment that was changed by hand', () => {
+    const changed = render(GARDEN).replace('It holds water.', 'It is brown.');
 
-      expect(renderTemplate({ ...BARE, type })).toContain(before);
-      expect(renderTemplate(BARE)).not.toContain(before);
-    },
-  );
-
-  it('has no line for a note that the tier does not have', () => {
-    const noted = renderTemplate({ ...BARE, note: 'Keep it short.' });
-
-    expect(noted).toContain('\n# Keep it short.\n');
-    expect(renderTemplate(BARE)).toBe(noted.replace('# Keep it short.\n', ''));
+    expect(render(GARDEN, changed)).toBe(render(GARDEN));
   });
 
-  it('has no line for what the ontology does not say of the file or of the five', () => {
-    const { file, answers } = GARDEN;
-    const said = renderTemplate({ ...BARE, file, answers });
-    const isBare = (line: string): boolean => renderTemplate(BARE).split('\n').includes(line);
+  it('says at its head how long the plan may be, where it lies, and the note of its tier', () => {
+    const head = headOf(GARDEN);
+    const bare = headOf({ ...GARDEN, limits: undefined, file: undefined, note: undefined });
 
-    expect(said.split('\n').filter((line) => !isBare(line))).toStrictEqual([
-      expect.stringContaining('garden-plans/<name>.md'),
-      answers,
+    expect(head.split('\n').filter((line) => !bare.split('\n').includes(line))).toStrictEqual([
+      expect.stringContaining('20 lines and 12,000 characters'),
+      expect.stringContaining('garden-plans/<name>.ttl'),
+      '# Keep it to one garden.',
     ]);
   });
 
-  it('keeps words of more than one line inside the comment', () => {
-    const title = field('title', { definition: 'Its name.\n  In words.' });
+  it.each([
+    { type: 'Vision', says: 'what the repository holds', isAbove: true },
+    { type: 'Initiative', says: 'the change, then how', isAbove: true },
+    { type: 'WorkPlan', says: 'the change, then how', isAbove: false },
+  ])('says of the summary what holds for its own level: $type', ({ type, says, isAbove }) => {
+    const text = render({ ...GARDEN, type }, PLAIN.replace('a p:GardenPlan', `a p:${type}`));
 
-    expect(renderTemplate({ ...BARE, fields: [title] })).toContain(
-      '\n# Its name. In words.\n# The rule of title.\ntitle:\n',
-    );
-  });
-
-  it('is refused by the loader, and only for what is empty', async () => {
-    const ontology = unwrapOrThrow(readOntology(ontologyFiles));
-    const intent = { ...WHY, word: 'Intent' };
-    const text = renderTemplate({ ...GARDEN, headings: [intent] });
-    const plans = [{ repository: 'alpha', path: 'garden.md', text }];
-    const graph = await buildGraph(
-      { plans, records: [], main: [], lists: NO_LISTS, repositories: ['alpha'] },
-      ontology,
-      NO_PLACES,
-    );
-    const empty = ['title', 'helps', 'soil', 'crop', 'gap', 'at', 'where'];
-    const isEmpty = (key: string): unknown => expect.stringContaining(`${key} is left empty`);
-
-    expect(graph).toMatchObject({
-      ok: false,
-      error: empty.map((key) => ({ key, name: 'bad-value', message: isEmpty(key) })),
-    });
+    expect(text).toContain(`# p:summary: about 80 words in all: ${says}`);
+    expect(text.includes('Until there is such a plan')).toBe(isAbove);
   });
 });
