@@ -22,28 +22,42 @@ WHERE {
   # A job card that is a step of a work plan has ended as that work plan has. One by itself has a state of its own.
   OPTIONAL { ?subject a plan:JobCard ; plan:serves/plan:toPlan ?job }
   BIND(COALESCE(?job, ?subject) AS ?whose)
-  BIND(EXISTS { ?subject plan:hasCriterion/plan:hasProof ?holder } AS ?isProof)
-  BIND(EXISTS { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:EndedState } AS ?hasEnded)
-  BIND(EXISTS { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState } AS ?isDropped)
-  # Each `IF` asks the cheap question first. Filters side by side, and the sides of `&&` and `||`, are asked in an order that changes by chance.
+  # Each question below is worked out once for all plans, by `OPTIONAL` or `MINUS`. `EXISTS` and `NOT EXISTS` would work it out again for every place, and take minutes.
+  OPTIONAL { ?subject plan:hasCriterion/plan:hasProof ?holder . BIND(true AS ?proof) }
+  OPTIONAL { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:EndedState . BIND(true AS ?ended) }
+  OPTIONAL { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState . BIND(true AS ?dropped) }
+  BIND(BOUND(?proof) AS ?isProof)
+  BIND(BOUND(?ended) AS ?hasEnded)
+  BIND(BOUND(?dropped) AS ?isDropped)
   # What is meant at a commit is asked of git, by the rule `place-not-held-then`.
-  FILTER(IF(EXISTS { ?holder plan:atCommit ?commit }, false,
-    IF(EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }, false,
-    IF(?hasEnded, true,
-    NOT EXISTS {
-      {
-        ?subject (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
-      } UNION {
-        ?subject a plan:JobCard ; plan:serves/plan:toPlan ?maker .
+  MINUS { ?holder plan:atCommit ?commit }
+  MINUS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
+  OPTIONAL {
+    {
+      # The places that are not there and that a plan which has not ended writes, each with that plan.
+      SELECT DISTINCT ?where ?maker
+      WHERE {
+        { SELECT DISTINCT ?where WHERE { ?missing plan:placeName ?where . MINUS { ?missing plan:foundAs ?found } } }
+        ?maker plan:writes ?made .
+        FILTER(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
+        MINUS { ?maker plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+        # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
+        MINUS { ?maker plan:serves/plan:toPlan/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
       }
-      ?maker plan:writes ?made .
-      # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
-      # Two questions, since one with `(plan:serves/plan:toPlan)?` in it can be asked of every node there is.
-      FILTER(IF(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")),
-        NOT EXISTS { ?maker plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
-        && NOT EXISTS { ?maker plan:serves/plan:toPlan/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState },
-        false))
-    }))))
+    }
+    {
+      # Each plan with itself, the plans under it, the plans that must end before these, and for a job card its work plan.
+      SELECT DISTINCT ?subject ?maker
+      WHERE {
+        {
+          ?subject plan:readFrom ?any ; (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
+        } UNION {
+          ?subject a plan:JobCard ; plan:serves/plan:toPlan ?maker .
+        }
+      }
+    }
+  }
+  FILTER(?hasEnded || !BOUND(?maker))
   BIND(sh:Violation AS ?severity)
   BIND(IF(BOUND(?job), "The job of this card", "This plan") AS ?who)
   BIND(" Put the file there, or mend its path, the capital letters too. If the file has moved or gone since, leave the path and add `at_commit` beside it, with the whole id of a commit at which git holds the file." AS ?cure)

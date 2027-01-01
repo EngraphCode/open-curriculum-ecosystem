@@ -723,6 +723,35 @@
               "to": "writes:\n  - example/shelf/names.md\n  - example/docs/guide.md\n"
             }
           ]
+        },
+        {
+          "at": ["example/work-plans/names.md"],
+          "changes": [
+            { "in": "example/work-plans/list.md", "from": "type: WorkPlan\n", "to": "" },
+            { "mainHeldThis": true },
+            { "remove": "example/work-plans/list.md" },
+            {
+              "write": "example/work-plans/names.md",
+              "text": "{{a work plan with the id of the list}}"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "copy": "example/work-plans/sign.md",
+              "to": "example/work-plans/more.md",
+              "title": "More hooks"
+            },
+            { "mainHeldThis": true },
+            { "remove": "example/work-plans/more.md" },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "\ncriteria:\n",
+              "to": "\ncriteria:\n  - id: b000000a-0000-7000-8000-000000000028\n    text: Each hook has a number.\n    proofs:\n      - id: {new1}\n        kind: tool\n        shows: No two hooks have one number.\n        runs: example/scripts/pairs.ts\n"
+            }
+          ]
         }
       ],
       "twins": [
