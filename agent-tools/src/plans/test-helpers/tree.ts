@@ -10,6 +10,7 @@
 import { typeSafeKeys } from '@oaknational/type-helpers';
 
 import type { FolderEntry, PlanFileSystem } from '../file-system.js';
+import type { PlanWriter } from '../write-file.js';
 
 /** Paths as a test writes them, in a path or in a message: with `/`, and with no drive. */
 export function withSlashes(text: string): string {
@@ -20,11 +21,14 @@ function notThere(place: string): Error {
   return Object.assign(new Error(`no such file or directory, open '${place}'`), { code: 'ENOENT' });
 }
 
+/** A tree to read. It refuses to make a file, so a test that makes one says where it is kept. */
+type Tree = PlanFileSystem & Pick<PlanWriter, 'createFile'>;
+
 /** A file system that holds these files and symbolic links, each by its whole path. */
 export function treeOf(
   files: Readonly<Record<string, string>>,
   links: readonly string[] = [],
-): PlanFileSystem {
+): Tree {
   const paths = [...typeSafeKeys(files), ...links];
   return {
     readdir: async (asked) => {
@@ -48,6 +52,9 @@ export function treeOf(
     readFile: async (asked) => {
       const text = files[withSlashes(asked)];
       return text === undefined ? Promise.reject(notThere(asked)) : new TextEncoder().encode(text);
+    },
+    createFile: async (asked) => {
+      throw new Error(`this tree is only read, and '${asked}' was to be made`);
     },
   };
 }

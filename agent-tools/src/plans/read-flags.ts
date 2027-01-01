@@ -7,8 +7,10 @@
 import path from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
+import { typeSafeKeys } from '@oaknational/type-helpers';
 
 import { parseFlags } from '../core/parse-flags.js';
+import { readNew, takeFile, type AskedNew } from './new-plan/read-new.js';
 import { ONTOLOGY_FOLDER } from './read-ontology.js';
 import type { Root } from './read-roots.js';
 
@@ -21,6 +23,7 @@ const MAIN = 'origin/main';
 
 export const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder>]... [--requests] [--map]
        pnpm agent-tools:plans --stamp [--root <repository>=<folder>]...
+       pnpm agent-tools:plans --new <level> <file>
        pnpm agent-tools:plans --ids <number>
 
 Prints which folder each repository's plans are read from. Then it checks the plan files against the
@@ -39,13 +42,13 @@ whether the agreement to the strategic plan above covers it. That list is printe
 A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .md,
 or in .ttl where it is Turtle. A plan stands in one form, a page or Turtle: both together are refused
 as duplicate-id. A README.md that is no plan is passed over, and so is a .DS_Store. Any other file in a
-root is refused, and so is any \`type\` there that is no level of plan. A Markdown or Turtle file
-elsewhere in the same checkout is a plan too where its \`type\` is a level of plan. One with a field
-that only a plan has, and with no type that is known, is refused. So is a front matter with something
-before it, outside a code fence, that gives a level of plan, and a symbolic link that could lead to a
+root is refused, and so is any plan there of a type that is no level. A Markdown or Turtle file
+elsewhere in the same checkout is a plan too where its type is a level of plan. One with a field
+that only a plan has, and with no type that is known, is refused. So is a page that gives a level of
+plan in fields with something before them, outside a code fence, and a symbolic link that could lead to a
 plan.
 Each repository says in .agent/plans/repositories.json which repositories its plans are read with,
-which folders are left to another check, and which hold plans that are not real, such as templates.
+which folders are left to another check, and which hold plans that are not real, such as examples.
 The print names each of those folders, with how many plans it holds. It may also name the register
 of the requests that plans answer. The print then says how many of the open ones no plan that was
 read names, or only plans that were stopped or retired, and --requests prints them all.
@@ -70,12 +73,18 @@ Options (none is required):
                                    names, and last those that are settled or hold for all work. Not
                                    for a print that others may read, since it holds what a person said.
   --map                            Print last what serves what, as a nested list of the plans.
-  --stamp                          Write into each plan, wherever it lies, a new \`version\` where the
-                                   text has changed, and run no rule. A page is also given an id for
-                                   each \`id: new\`. A part in Turtle takes its id from --ids.
+  --stamp                          Write into each plan, wherever it lies, a new version where the
+                                   text has changed, and run no rule. A new file
+                                   is refused until its title is written, and the text of
+                                   each decision, criterion and proof.
                                    Each plan that cannot be read is named, with the cause.
                                    In a file of goals, it writes each plan:signedMark that is "new".
   --stamp-ontology                 Write the version of the ontology into it, and check nothing.
+  --new <level> <file>             Write a new plan from the template of its level, with ids of its own
+                                   and empty texts, and print what is missing. No file is written over.
+                                   The level is vision, initiative, strategic-plan, delivery-plan,
+                                   work-plan or job-card. The file is a whole path, or one from the
+                                   root of the checkout that the command is run in.
   --ids <number>                   Print as many new ids, and do nothing else.
   --help                           Print this.
 
@@ -109,6 +118,11 @@ export interface AskedIds {
   readonly ids: number;
 }
 
+/** The new plan that is asked for, where nothing else is. */
+interface AskedNewPlan {
+  readonly newPlan: AskedNew;
+}
+
 type Flags = Extract<ReturnType<typeof parse>, { ok: true }>['value'];
 
 const parse = (argv: readonly string[]) =>
@@ -123,6 +137,7 @@ const parse = (argv: readonly string[]) =>
       map: { type: 'boolean' },
       stamp: { type: 'boolean' },
       'stamp-ontology': { type: 'boolean' },
+      new: { type: 'string' },
       ids: { type: 'string' },
       help: { type: 'boolean' },
     },
@@ -174,10 +189,16 @@ function modeOf(flags: Flags): Asked['mode'] {
 export function readFlags(
   argv: readonly string[],
   cwd: string,
-): Result<Asked | AskedIds | 'help', string> {
-  const flags = parse(argv);
+): Result<Asked | AskedIds | AskedNewPlan | 'help', string> {
+  const loose = takeFile(argv);
+  const flags = parse(loose.argv);
   if (!flags.ok) {
     return err(flags.error.message);
+  }
+  if (flags.value.new !== undefined) {
+    const isAlone = typeSafeKeys(flags.value).length === 1;
+    const newPlan = readNew(flags.value.new, loose.file, isAlone);
+    return newPlan.ok ? ok({ newPlan: newPlan.value }) : newPlan;
   }
   if (flags.value.help === true) {
     return ok('help');

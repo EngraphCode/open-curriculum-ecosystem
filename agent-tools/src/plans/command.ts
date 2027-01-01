@@ -33,6 +33,7 @@ import {
 import { gather, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
 import { repositoryLists } from './list-facts.js';
+import { writeNewPlan } from './new-plan/new-command.js';
 import { LIST_NAMES, listOf, type ListName } from './own-lists.js';
 import type { ReadRegisters } from './plan-line.js';
 import { planWordsOf } from './plan-words.js';
@@ -237,6 +238,9 @@ export async function runPlansCommand(input: PlansCommandInput): Promise<Command
   if ('ids' in asked.value) {
     const output = Array.from({ length: asked.value.ids }, () => newId(input.mint));
     return { exitCode: 0, output, errors: [] };
+  }
+  if ('newPlan' in asked.value) {
+    return writeNewPlan(asked.value.newPlan, input);
   }
   return runAsked(asked.value, input);
 }
