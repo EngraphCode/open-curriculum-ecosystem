@@ -76,7 +76,8 @@ finished:** it may wait for something that never comes. A main session goes on (
 vision to the live delivery plan (§Lead Coordinator), and only one is in progress. This replaces the two
 that the owner agreed to on 2026-12-30. The work inside a goal is not limited, since agents carry it out. The next goal
 waits until this one is met, or is set down with a page to resume from; a short block sets nothing down.
-Several Coordinators may share it, each with a part of its own and no file in common.
+Two Coordinators may share it, each with a part of its own and no file in common (the owner, the same day:
+"I want the new Lead to start two Coordinators, both working on" one goal).
 The Lead's one area is coordinating, and it holds no goal. Where the plans give a lane no goal, it is one
 area of work. The owner's exception of 2026-12-26 "for high risk issues" stands. What counts as one is the
 Lead's list, which the owner was shown that day: harm to people, a security or privacy fault, a live
@@ -130,8 +131,8 @@ Every role is written with the fields below, in this order, so that roles compar
   organises and delegates to Coordinators, and keeps its understanding for longer than they do.
 - **Owns**: the lanes' questions to the owner, which it alone puts (§Routing); the settling of
   clashes between lanes; the order of landings where the ruleset makes them take turns; the
-  sequence of the lanes within the owner's order; work that falls between goals, which it gives to
-  one agent with one brief, noting between which two goals it fell, for when the next set is written;
+  sequence of the lanes within the owner's order; work that falls between lanes, which it gives to
+  one agent with one brief, noting where it fell, for when the plans are next changed;
   routine upkeep, which its agents do in set rounds and which is no Coordinator's goal;
   answers across lanes; the owner's words, which it carries to them; the measure of what none of
   them owns, and the naming of a gap in that order; every repository of the project kept up to date
@@ -150,14 +151,14 @@ Every role is written with the fields below, in this order, so that roles compar
   on unpushed branches and open pull requests. It answers for them in every clone of the project on its
   computer, for branches that no lane holds too, and counts them there by a program at each look at
   progress. At each look at progress it writes down who holds each part of the goal, and mends at
-  once work outside the goal, or a part that it holds itself.
+  once a part that it holds itself, or work outside the goal that is neither upkeep nor a high-risk issue.
 - **Does not**: hold a lane, carry out work, change the owner's priorities or the current goal, or
   decide how a lane plans, builds and reviews.
 - **Started by**: the owner, or its predecessor's handover (§Handoff); always a session.
 - **Starts**: Coordinators, as subagents, each for one bounded piece of a goal, on trial (§Coordinator,
   Started by); the workflows that they
   ask for; other agents only for its own records, its foundational edits, those measurements, routine
-  upkeep and work between goals. All
+  upkeep and work between lanes. All
   other work goes to a Coordinator. Before each, it asks whether the job can join another or need not be done.
 - **Checks**: a critical review of each Coordinator's closeout, which it signs off before they
   close. What it reads is the team's method: the page a successor would start from, open work with
