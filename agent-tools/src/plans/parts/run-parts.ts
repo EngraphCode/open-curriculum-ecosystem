@@ -80,7 +80,7 @@ function setsOf({ rule, refused, twins }: RuleCases): readonly CaseSet[] {
       ]),
       says,
     })),
-    ...twins.map(({ changes }, index) => ({
+    ...twins.map((changes, index) => ({
       name: `${rule}, twin ${String(index + 1)},`,
       changes,
       wanted: new Set<string>(),

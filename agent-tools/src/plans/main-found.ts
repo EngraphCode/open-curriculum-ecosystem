@@ -20,10 +20,9 @@ import { textsThen, type Past } from './main-files.js';
 import { noKnownType, unreadable, type PlansThen } from './main-graph.js';
 import { mayHoldPlan, pagesThen } from './main-pages.js';
 import type { OnMain } from './on-main.js';
-import { isNotRead, LIST_PATH, readListsOnMain, type PlanLists } from './plan-lists.js';
+import { foldersNotRead, LIST_PATH, readPlanLists, type PlanLists } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import { isPlanFile, type Checkout } from './read-roots.js';
-import { isTurtle } from './turtle-page.js';
 
 /** A repository as it stands today, whose past is asked for. */
 export interface Today {
@@ -51,7 +50,7 @@ function listsThen(past: Past, { repository, lists }: Today): Result<ListsThen, 
   if (!read.ok) {
     return read;
   }
-  const then = readListsOnMain(`${repository}/${LIST_PATH}`, read.value.get(LIST_PATH) ?? '');
+  const then = readPlanLists(`${repository}/${LIST_PATH}`, read.value.get(LIST_PATH) ?? '');
   return then.ok
     ? ok({ used: then.value, lists: then.value })
     : err({
@@ -115,22 +114,14 @@ export function filesThen(
   if (!lists.ok) {
     return lists;
   }
+  const notRead = foldersNotRead(lists.value.used);
   const { plansFolder } = today.checkout;
   const goals = goalsThen(past, today.repository, plansFolder);
   if (!goals.ok) {
     return goals;
   }
-  // A page that now lies where none is read is no plan of main either, so none is missed. What main had as
-  // Turtle is a plan of today's form, and going there does not take it out. Nor is a page outside the
-  // folder of plans a plan that now has the ending of a template or a case, which no plan has.
-  const isOut = (file: string): boolean => {
-    const now = past.moved.get(file) ?? file;
-    return (
-      isGoalFile(file, plansFolder) ||
-      (isNotRead(now) && !isTurtle(file)) ||
-      (!mayHoldPlan(now) && !file.startsWith(plansFolder))
-    );
-  };
+  const isOut = (file: string): boolean =>
+    isGoalFile(file, plansFolder) || notRead.some((folder) => file.startsWith(folder));
   return map(plansThen(past, today, isOut, words), (plans) => ({
     lists: lists.value,
     goals: goals.value,

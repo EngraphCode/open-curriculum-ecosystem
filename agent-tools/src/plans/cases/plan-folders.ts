@@ -4,16 +4,11 @@
  * @packageDocumentation
  */
 
-import { posix } from 'node:path';
-
 import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 
 import { planIn } from '../read-roots.js';
 
-/** The path by which the rules know a plan of a case, which is typed as a page: that of its Turtle. */
-const asTurtle = (file: string): string => file.replace(/\.md$/u, '.ttl');
-
-/** Each plan with its path from the top of its repository, made as the command makes it from a checkout. One may lie elsewhere, by a path that goes up. */
+/** Each plan with its path from the top of its repository, made as the command makes it from a checkout. */
 export const inFolders = (
   plans: readonly PlanText[],
   folders: ReadonlyMap<string, string>,
@@ -22,9 +17,8 @@ export const inFolders = (
     const { repository, path, text } = plan;
     const plansFolder = folders.get(repository);
     if (plansFolder === undefined) {
-      return { ...plan, pathInGraph: asTurtle(path) };
+      return plan;
     }
-    const file = { path: posix.normalize(`${plansFolder}${path}`), text };
-    const { pathInGraph, ...found } = planIn(repository, { top: '', plansFolder }, file);
-    return { ...plan, ...found, ...(pathInGraph && { pathInGraph: asTurtle(pathInGraph) }) };
+    const file = { path: `${plansFolder}${path}`, text };
+    return { ...plan, ...planIn(repository, { top: '', plansFolder }, file) };
   });

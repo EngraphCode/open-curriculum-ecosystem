@@ -62,8 +62,8 @@ const refused = (place: string, faults: readonly string[]): Result<never, CouldN
   err({ name: 'bad-plan', message: `${place}: ${[...new Set(faults)].join(' ')}` });
 
 /**
- * Say of a file of Turtle that is not judged no more than of which levels its plans are, whatever else
- * is in it: a plan may name a file in a repository whose plans are not read. Nothing where it speaks of no plan.
+ * Say of a file of Turtle in a folder that is left out no more than of which levels its plans are:
+ * it is counted there and not judged, whatever else is in it. Nothing where it speaks of no plan.
  * One that is no Turtle is refused, since it cannot be told whether it holds a plan.
  *
  * @param place - the file as a person is told it, by which an error names it

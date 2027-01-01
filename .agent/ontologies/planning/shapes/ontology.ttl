@@ -37,7 +37,7 @@ rule:staying-whole a sh:NodeShape ;
   rdfs:comment "Counts the property, the moment, the reason, the field's name and the advice of each line that says from when a property stays, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:Staying ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type dcterms:identifier plan:fieldName plan:followsFile plan:growsUntilEnded plan:ofProperty plan:ofHolder plan:staysFrom plan:staysBecause plan:whenLate ) ;
+  sh:ignoredProperties ( rdf:type dcterms:identifier plan:fieldName plan:growsUntilEnded plan:ofProperty plan:ofHolder plan:staysFrom plan:staysBecause plan:whenLate ) ;
   sh:node [ sh:property
     [ sh:path plan:ofProperty ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path plan:staysFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:Moment ] ,
@@ -81,15 +81,14 @@ rule:place-whole a sh:NodeShape ;
   rdfs:comment "Counts the names, the keys and the findings of each place, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:Place ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type plan:placeName plan:placeKey plan:foundAs plan:fileOf plan:holdsPlanNotRead ) ;
+  sh:ignoredProperties ( rdf:type plan:placeName plan:placeKey plan:foundAs plan:fileOf ) ;
   sh:node [ sh:property
     [ sh:path plan:placeName ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path plan:placeKey ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path plan:foundAs ; sh:maxCount 1 ] ,
-    [ sh:path plan:fileOf ; sh:maxCount 1 ] ,
-    [ sh:path plan:holdsPlanNotRead ; sh:maxCount 1 ] ] ;
+    [ sh:path plan:fileOf ; sh:maxCount 1 ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A place has one `plan:placeName`, one `plan:placeKey`, one `plan:foundAs`, one `plan:fileOf` and one `plan:holdsPlanNotRead` at most, and no other field. The ontology or the program is at fault, and no plan." .
+  sh:message "A place has one `plan:placeName`, one `plan:placeKey`, one `plan:foundAs` and one `plan:fileOf` at most, and no other field. The ontology or the program is at fault, and no plan." .
 
 rule:place-fault-whole a sh:NodeShape ;
   dcterms:identifier "01a2b068-cd72-714b-8e99-7a32f0cc271f" ;
@@ -125,9 +124,9 @@ rule:repository-list-whole a sh:NodeShape ;
   rdfs:comment "Counts whose each list is and the names in it, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:RepositoryList ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type plan:listOf plan:readWith ) ;
+  sh:ignoredProperties ( rdf:type plan:listOf plan:readWith plan:leavesFolder ) ;
   sh:node [ sh:property
     [ sh:path plan:listOf ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path plan:readWith ; sh:minCount 1 ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A list of repositories has one `plan:listOf`, one `plan:readWith` at least, and no other field. The ontology or the program is at fault, and no plan." .
+  sh:message "A list of repositories has one `plan:listOf`, one `plan:readWith` at least, a `plan:leavesFolder` for each folder that it leaves, and no other field. The ontology or the program is at fault, and no plan." .

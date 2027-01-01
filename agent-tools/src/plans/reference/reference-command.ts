@@ -75,11 +75,7 @@ function endedComments({ name, headings }: TierEntries): readonly CouldNotRunErr
     }));
 }
 
-const NO_FILES: PlaceFinder = {
-  repositories: [],
-  isThere: async () => false,
-  plansAt: async () => [],
-};
+const NO_FILES: PlaceFinder = { repositories: [], isThere: async () => false };
 
 /** What the loader finds in a template beside the ids that are not yet written and the values left empty. */
 async function otherFaults(

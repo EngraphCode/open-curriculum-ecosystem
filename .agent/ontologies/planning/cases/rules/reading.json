@@ -4,7 +4,9 @@
       "rule": "no-front-matter",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -28,7 +30,9 @@
       "rule": "bad-front-matter",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -38,7 +42,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -48,7 +54,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -58,7 +66,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -101,7 +111,9 @@
       "rule": "second-front-matter",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -125,7 +137,9 @@
       "rule": "bad-id",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -135,7 +149,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -145,7 +161,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -155,7 +173,9 @@
           ]
         },
         {
-          "at": ["example/find-by-name.md"],
+          "at": [
+            "example/find-by-name.md"
+          ],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -170,7 +190,9 @@
           ]
         },
         {
-          "at": ["example/find-by-name.md"],
+          "at": [
+            "example/find-by-name.md"
+          ],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -201,7 +223,9 @@
       "rule": "duplicate-id",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -211,7 +235,10 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md", "example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -235,7 +262,9 @@
       "rule": "unknown-key",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -245,7 +274,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -255,7 +286,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -265,7 +298,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -275,7 +310,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -285,7 +322,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -295,7 +334,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -305,7 +346,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -336,7 +379,9 @@
       "rule": "program-key",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -346,7 +391,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -370,7 +417,9 @@
       "rule": "heading-as-field",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -394,7 +443,9 @@
       "rule": "bad-value",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -404,7 +455,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -414,7 +467,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -424,7 +479,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -434,7 +491,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -444,7 +503,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -454,7 +515,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -464,7 +527,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -502,7 +567,9 @@
       "rule": "links-nowhere",
       "refused": [
         {
-          "at": ["example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -512,7 +579,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -536,7 +605,9 @@
       "rule": "unknown-heading",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -546,7 +617,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -556,7 +629,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -566,7 +641,9 @@
           ]
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -579,7 +656,9 @@
           }
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -592,7 +671,9 @@
           }
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -619,7 +700,9 @@
       "rule": "repeated-heading",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -629,7 +712,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -653,7 +738,9 @@
       "rule": "unclosed-block",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -663,7 +750,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -687,7 +776,9 @@
       "rule": "long-row",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -711,7 +802,9 @@
       "rule": "raw-html",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -721,7 +814,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -731,7 +826,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -741,7 +838,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -751,7 +850,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",

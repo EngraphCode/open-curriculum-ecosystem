@@ -38,7 +38,7 @@ function ontologyOf(terms: string, shapes: string, words: object): PlanningOntol
 
 const GARDEN_TERMS = `
 plan:GardenPlan rdfs:subClassOf plan:Plan ; skos:scopeNote "Keep it to one garden."@en ;
-  plan:filePattern "^garden-plans/[^/]+[.]ttl$" ; plan:ownAnswers "What this garden adds." ;
+  plan:filePattern "^garden-plans/[^/]+[.](md|ttl)$" ; plan:ownAnswers "What this garden adds." ;
   plan:maxLines 20 ; plan:maxCharacters 1200 ; plan:maxFrontMatter 900 .
 plan:waterBy skos:definition "Who waters it."@en ; rdfs:range plan:Person .
 plan:hasBed skos:definition "A bed of the garden."@en ;
@@ -254,7 +254,7 @@ describe('the entries of a template', () => {
           type: 'GardenPlan',
           name: 'garden-plan',
           note: 'Keep it to one garden.',
-          file: 'garden-plans/<name>.ttl',
+          file: 'garden-plans/<name>.md',
           answers: 'What this garden adds.',
           limits: { lines: 20, characters: 1200, frontMatter: 900 },
           fields: [

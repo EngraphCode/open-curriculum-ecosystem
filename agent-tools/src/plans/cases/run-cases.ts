@@ -14,7 +14,7 @@ import { checkPlans, type PlanCheck } from '../check-plans.js';
 import type { CouldNotRunError } from '../command-result.js';
 import { isListName, LIST_NAMES } from '../own-lists.js';
 import { printAnswers } from '../print-answers.js';
-import { NOTHING, notOfPages, otherwiseThan, type Wanted } from './case-differences.js';
+import { NOTHING, otherwiseThan, type Wanted } from './case-differences.js';
 import type { Change, PrintCase, RelationCases, RuleCases } from './case-form.js';
 import { chooseCases, familiesOf, type Choice, type PlacedCases } from './choose-cases.js';
 import { layCase, type Ground } from './lay-case.js';
@@ -74,12 +74,11 @@ async function judge(
   const { laid, ...found } = checked.value;
   const withIdsOfFiles = (names: readonly string[]): readonly string[] =>
     names.map((one) => putIdsOfFiles(one, laid));
-  const wanted = withIdsOfFiles(faults);
-  const held = notOfPages(found.faults, wanted);
-  const wrong = otherwiseThan(
-    { faults: held, toReview: found.toReview },
-    { faults: wanted, toReview: withIdsOfFiles(toReview), says },
-  );
+  const wrong = otherwiseThan(found, {
+    faults: withIdsOfFiles(faults),
+    toReview: withIdsOfFiles(toReview),
+    says,
+  });
   return wrong.map((line) => `${name} ${line}`);
 }
 
@@ -104,16 +103,16 @@ function judgesOfRule(
       const name = `${rule}, refused ${String(index + 1)},`;
       return async () => judge(name, changes, wanted, ground, ontologies);
     }),
-    ...twins.map(({ changes, also }, index): Judge => {
+    ...twins.map((changes, index): Judge => {
       const name = `${rule}, twin ${String(index + 1)},`;
-      return async () => judge(name, changes, { ...NOTHING, faults: also }, ground, ontologies);
+      return async () => judge(name, changes, NOTHING, ground, ontologies);
     }),
   ];
 }
 
 /** Say how what is printed of a set differs from what the case says. */
 async function runPrint(
-  { says, changes, also, sections }: PrintCase,
+  { says, changes, sections }: PrintCase,
   ground: Ground,
   queries: AnswerQueries,
   ontologies: Ontologies,
@@ -123,9 +122,8 @@ async function runPrint(
   if (!checked.ok) {
     return [`${name} cannot be made: ${checked.error}`];
   }
-  const { graph, toReview } = checked.value;
-  const faults = notOfPages(checked.value.faults, also);
-  const found = otherwiseThan({ faults, toReview }, { ...NOTHING, faults: also });
+  const { graph } = checked.value;
+  const found = otherwiseThan(checked.value, NOTHING);
   if (found.length > 0 || graph === undefined) {
     return found.map((line) => `${name} ${line}`);
   }

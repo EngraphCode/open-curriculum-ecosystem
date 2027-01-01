@@ -1,6 +1,8 @@
 # Compares the place of each plan, stage, pull request and step with those of the others beside it, and the priority of
-# each initiative with those of the others, ended or not, over every repository read.
+# each initiative that has not ended with those of the other such initiatives, over every repository read.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
@@ -13,6 +15,8 @@ WHERE {
     ?subject a plan:Initiative ; plan:priority ?priority .
     ?other a plan:Initiative ; plan:priority ?priority .
     FILTER(?subject != ?other)
+    FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+    FILTER NOT EXISTS { ?other plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
   } UNION {
     ?subject (plan:hasStage?/plan:hasPullRequest?) ?holder .
     ?subject plan:readFrom ?repository .
@@ -24,6 +28,6 @@ WHERE {
   }
   BIND(sh:Violation AS ?severity)
   BIND(IF(BOUND(?priority),
-    CONCAT("The `priority` ", STR(?priority), " is taken twice. The initiatives stand in one order over all the repositories that are read together. Give each a `priority` of its own there. One that has ended keeps its number."),
+    CONCAT("The `priority` ", STR(?priority), " is taken twice. The initiatives stand in one order over all the repositories that are read together. Give each that has not ended a `priority` of its own there. One that has ended gives its number back."),
     CONCAT("The place ", STR(?place), " is taken twice. Give each its own `place`.")) AS ?message)
 }

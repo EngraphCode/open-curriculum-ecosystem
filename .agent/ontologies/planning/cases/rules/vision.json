@@ -18,7 +18,9 @@
       "rule": "vision-repository",
       "refused": [
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -28,7 +30,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -52,7 +56,9 @@
       "rule": "vision-agreed",
       "refused": [
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -62,7 +68,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -86,7 +94,9 @@
       "rule": "vision-section-why",
       "refused": [
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -96,7 +106,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -106,7 +118,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -116,7 +130,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -126,7 +142,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -136,7 +154,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -149,10 +169,14 @@
               "to": ""
             }
           ],
-          "also": ["plan-impact at example/planning-vision.md"]
+          "also": [
+            "plan-impact at example/planning-vision.md"
+          ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -165,7 +189,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "do": "the vision has none of the five"
@@ -180,7 +206,9 @@
           }
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -200,7 +228,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "do": "the vision has none of the five"
@@ -229,7 +259,9 @@
       "rule": "vision-section-the-vision",
       "refused": [
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -239,7 +271,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -249,7 +283,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -273,7 +309,9 @@
       "rule": "vision-section-who-gains",
       "refused": [
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -283,7 +321,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -293,7 +333,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -303,7 +345,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -316,10 +360,14 @@
               "to": ""
             }
           ],
-          "also": ["vision-section-why at example/planning-vision.md"]
+          "also": [
+            "vision-section-why at example/planning-vision.md"
+          ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -332,10 +380,14 @@
               "to": ""
             }
           ],
-          "also": ["plan-impact at example/planning-vision.md"]
+          "also": [
+            "plan-impact at example/planning-vision.md"
+          ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -348,7 +400,9 @@
           ]
         },
         {
-          "at": ["another/planning-vision.md"],
+          "at": [
+            "another/planning-vision.md"
+          ],
           "changes": [
             {
               "repository": "another"
@@ -359,11 +413,17 @@
             },
             {
               "listOf": "example",
-              "readWith": ["example", "another"]
+              "readWith": [
+                "example",
+                "another"
+              ]
             },
             {
               "listOf": "another",
-              "readWith": ["another", "example"]
+              "readWith": [
+                "another",
+                "example"
+              ]
             },
             {
               "in": "another/planning-vision.md",
@@ -376,10 +436,14 @@
               "to": ""
             }
           ],
-          "also": ["plan-impact at example/planning-vision.md"]
+          "also": [
+            "plan-impact at example/planning-vision.md"
+          ]
         },
         {
-          "at": ["another/planning-vision.md"],
+          "at": [
+            "another/planning-vision.md"
+          ],
           "changes": [
             {
               "repository": "another"
@@ -390,11 +454,17 @@
             },
             {
               "listOf": "example",
-              "readWith": ["example", "another"]
+              "readWith": [
+                "example",
+                "another"
+              ]
             },
             {
               "listOf": "another",
-              "readWith": ["another", "example"]
+              "readWith": [
+                "another",
+                "example"
+              ]
             },
             {
               "in": "another/planning-vision.md",
@@ -407,10 +477,14 @@
               "to": ""
             }
           ],
-          "also": ["vision-section-why at example/planning-vision.md"]
+          "also": [
+            "vision-section-why at example/planning-vision.md"
+          ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -441,7 +515,9 @@
       "rule": "vision-no-other",
       "refused": [
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -451,7 +527,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -461,7 +539,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -471,7 +551,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -481,7 +563,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",

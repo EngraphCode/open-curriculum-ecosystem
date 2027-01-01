@@ -23,17 +23,12 @@ rule:path-not-named a plan:Rule ;
 
 rule:place-not-found a plan:Rule ;
   dcterms:identifier "01a2aea3-130c-7e03-bd9f-287c954b66c4" ;
-  rdfs:comment "Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. The file of a proof is looked for so at every level, and where no plan writes it yet, the proof leaves out `runs`. It passes over the file of a proof of a plan that was dropped. A plan that has ended with what it promised has the file of each of its proofs. A job card that is a step of a work plan has ended as that work plan has." ;
-  sh:severity sh:Violation .
-
-rule:plan-not-in-folder a plan:Rule ;
-  dcterms:identifier "01a2d057-fac3-7b57-8445-4f967cc23e58" ;
-  rdfs:comment "Looks at each path that a plan names, and refuses one that leads to a plan which does not lie in a folder of plans that was read, wherever that plan lies and in whatever form, or to another folder where a repository keeps its plans. Follows each link to a plan or a criterion, and each address in a wait that an entry tells, to a plan that lies elsewhere, or to nothing that was read. It asks this of every plan, also of one that has ended." ;
+  rdfs:comment "Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. It passes over the file of a proof that nobody can be asked to write yet: that of an initiative or a strategic plan, and that of a delivery plan whose jobs are not written or of which one was stopped. A plan that has ended with what it promised has the file of each of its proofs, where the main branch does not have it as ended already. A job card that is a step of a work plan has ended as that work plan has." ;
   sh:severity sh:Violation .
 
 rule:repository-not-read a plan:Rule ;
   dcterms:identifier "01a2aea3-130c-7227-8805-e2197991bcc7" ;
-  rdfs:comment "Compares the repository of each place that a plan names with the repositories whose files were read." ;
+  rdfs:comment "Compares the repository of each place that a plan names with the repositories whose files were read. It passes over a plan that was dropped, and over one that has ended and that the main branch has as ended already. A job card that is a step of a work plan has ended as that work plan has." ;
   sh:severity sh:Violation .
 
 rule:wrong-place a plan:Rule ;

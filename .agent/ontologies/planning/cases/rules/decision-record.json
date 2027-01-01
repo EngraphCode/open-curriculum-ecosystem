@@ -4,7 +4,9 @@
       "rule": "decision-record-title",
       "refused": [
         {
-          "at": ["example/0001-by-name.md"],
+          "at": [
+            "example/0001-by-name.md"
+          ],
           "changes": [
             {
               "in": "example/0001-by-name.md",
@@ -33,7 +35,9 @@
       "rule": "decision-record-no-other",
       "refused": [
         {
-          "at": ["example/0001-by-name.md"],
+          "at": [
+            "example/0001-by-name.md"
+          ],
           "changes": [
             {
               "in": "example/0001-by-name.md",

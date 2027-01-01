@@ -13,11 +13,10 @@ import { gainFacts, gainOrigins } from './gain-facts.js';
 import { listFacts, type RepositoryLists } from './list-facts.js';
 import type { MarkTerms } from './mark-terms.js';
 import { markFacts, marksOf } from './marks.js';
-import { foldersOfPlans, placeFacts } from './place-facts.js';
+import { placeFacts } from './place-facts.js';
 import type { PlanSet } from './read-roots.js';
 import { runFacts } from './run-facts.js';
 import { saidFacts } from './said-facts.js';
-import { PLAN } from './vocabulary.js';
 import { wordsOf } from './words.js';
 
 /** What is found out, and the file of everything that a fault can be told of. */
@@ -33,13 +32,7 @@ interface Found {
  */
 export async function findOut(
   { quads, origins, typed, pages }: FrontMatterGraph,
-  {
-    plans,
-    repositories,
-    registers = [],
-    lists,
-    main,
-  }: PlanSet & { readonly lists: RepositoryLists },
+  { plans, repositories, registers = [], lists }: PlanSet & { readonly lists: RepositoryLists },
   { context, markTerms }: { readonly context: string; readonly markTerms: MarkTerms },
   places: PlaceFinder,
 ): Promise<Found> {
@@ -47,14 +40,10 @@ export async function findOut(
     quads,
     plans.flatMap(({ gains: inFile = [] }) => inFile),
   );
-  const ranOnMain = main
-    .flatMap((held) => held.quads)
-    .filter(({ predicate }) => predicate.value === `${PLAN}runs`)
-    .map(({ object }) => object.value);
-  const reading = { places, typed, origins, words: wordsOf(context), ranOnMain };
+  const reading = { places, typed, origins, words: wordsOf(context) };
   return {
     facts: [
-      ...runFacts({ repositories, registers, folders: foldersOfPlans(plans) }, places),
+      ...runFacts({ repositories, registers }, places),
       ...listFacts(lists.today),
       ...(await placeFacts(quads, reading)),
       ...saidFacts(quads, origins),

@@ -36,7 +36,9 @@
       "rule": "known-level",
       "refused": [
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -46,7 +48,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -56,7 +60,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -66,7 +72,9 @@
           ]
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -93,7 +101,9 @@
       "rule": "page-title",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -103,7 +113,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -132,7 +144,9 @@
       "rule": "ticked-box",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -142,7 +156,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -152,7 +168,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -162,7 +180,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -172,7 +192,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -182,7 +204,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -192,7 +216,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -202,7 +228,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -240,7 +268,9 @@
       "rule": "field-datatype",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -250,7 +280,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -258,10 +290,14 @@
               "to": "place: \"1\"\n"
             }
           ],
-          "also": ["strategic-plan-place at example/strategic-plans/first-loans.md"]
+          "also": [
+            "strategic-plan-place at example/strategic-plans/first-loans.md"
+          ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -285,7 +321,9 @@
       "rule": "relationship-range",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -295,7 +333,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/shelf.md"],
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -303,10 +343,14 @@
               "to": "    criterion: {strat-p}\n"
             }
           ],
-          "also": ["advances-parent at example/delivery-plans/shelf.md"]
+          "also": [
+            "advances-parent at example/delivery-plans/shelf.md"
+          ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -319,10 +363,14 @@
               "to": "title: Put up the sign\nthemes: [gardening]\n"
             }
           ],
-          "also": ["theme-not-listed at example/work-plans/sign.md"]
+          "also": [
+            "theme-not-listed at example/work-plans/sign.md"
+          ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -332,7 +380,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -369,7 +419,9 @@
       "rule": "plan-gain-not-read",
       "refused": [
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -382,7 +434,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -392,7 +446,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -400,10 +456,14 @@
               "to": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n- **A member who works in the daytime**\n"
             }
           ],
-          "also": ["gain-when at example/delivery-plans/book.md"]
+          "also": [
+            "gain-when at example/delivery-plans/book.md"
+          ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -411,10 +471,14 @@
               "to": "  - **Value:** See which drills are in, and book one.\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n"
             }
           ],
-          "also": ["gain-when at example/delivery-plans/book.md"]
+          "also": [
+            "gain-when at example/delivery-plans/book.md"
+          ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -424,7 +488,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -434,7 +500,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -447,10 +515,14 @@
               "to": ""
             }
           ],
-          "also": ["plan-why at example/delivery-plans/book.md"]
+          "also": [
+            "plan-why at example/delivery-plans/book.md"
+          ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -463,10 +535,14 @@
               "to": ""
             }
           ],
-          "also": ["plan-impact at example/delivery-plans/book.md"]
+          "also": [
+            "plan-impact at example/delivery-plans/book.md"
+          ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -476,7 +552,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -486,7 +564,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -496,7 +576,9 @@
           ]
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -506,7 +588,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -516,7 +600,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -589,7 +675,9 @@
       "rule": "proof-names-run",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -602,7 +690,9 @@
           }
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -615,7 +705,9 @@
           }
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -625,7 +717,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -635,7 +729,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "do": "a test that names no file proves the first loans"
@@ -660,7 +756,9 @@
           }
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -670,7 +768,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -686,28 +786,8 @@
           "says": {
             "example/work-plans/list.md": "The criterion \"The page holds every tool.\" has a proof of kind `test` with no `runs`, so nobody can see which check has to be in place before the rest of the work. Give in `runs` the file that is run, and if it is still to be made, name it in `writes` too."
           },
-          "also": ["job-card-proof-kind at example/job-cards/which-names.md"]
-        },
-        {
-          "at": ["example/strategic-plans/first-loans.md"],
-          "changes": [
-            {
-              "do": "a test that names no file proves the first loans"
-            },
-            {
-              "do": "all the work under the first loans is done"
-            },
-            {
-              "in": "example/strategic-plans/first-loans.md",
-              "from": "state: active\n",
-              "to": "state: done\n"
-            },
-            {
-              "agree": "example/strategic-plans/first-loans.md"
-            },
-            {
-              "mainHeldThis": true
-            }
+          "also": [
+            "job-card-proof-kind at example/job-cards/which-names.md"
           ]
         }
       ],
@@ -772,6 +852,25 @@
             "do": "a test that names no file proves the first loans"
           },
           {
+            "do": "all the work under the first loans is done"
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          },
+          {
+            "agree": "example/strategic-plans/first-loans.md"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ],
+        [
+          {
+            "do": "a test that names no file proves the first loans"
+          },
+          {
             "mainHeldThis": true
           },
           {
@@ -808,7 +907,9 @@
       "rule": "human-proof-below",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -837,7 +938,9 @@
       "rule": "comment-left",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -847,7 +950,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -857,7 +962,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -888,7 +995,9 @@
       "rule": "five-not-answered",
       "refused": [
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -923,7 +1032,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -936,7 +1047,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -949,7 +1062,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -962,7 +1077,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -975,7 +1092,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -988,7 +1107,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1001,7 +1122,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1014,7 +1137,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1027,7 +1152,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1040,7 +1167,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1053,7 +1182,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1066,7 +1197,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1079,7 +1212,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1092,7 +1227,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1105,7 +1242,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1118,7 +1257,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1131,7 +1272,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1144,7 +1287,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1157,7 +1302,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1170,7 +1317,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1183,7 +1332,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1196,7 +1347,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1209,7 +1362,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1222,7 +1377,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1235,7 +1392,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1248,7 +1407,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1258,7 +1419,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1271,7 +1434,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1284,7 +1449,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1297,7 +1464,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1310,7 +1479,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1323,7 +1494,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1336,7 +1509,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1349,7 +1524,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1362,7 +1539,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1375,7 +1554,9 @@
           }
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1385,7 +1566,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1395,7 +1578,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -1405,7 +1590,9 @@
           ]
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -1415,7 +1602,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -1425,7 +1614,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1438,7 +1629,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1451,7 +1644,9 @@
           }
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -1464,7 +1659,9 @@
           }
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -1477,7 +1674,9 @@
           }
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -1490,7 +1689,9 @@
           }
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -1503,7 +1704,9 @@
           }
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -1516,7 +1719,9 @@
           }
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -1529,7 +1734,9 @@
           }
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -1542,7 +1749,9 @@
           }
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -1555,7 +1764,9 @@
           }
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -1568,7 +1779,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1581,7 +1794,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1594,7 +1809,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1607,7 +1824,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1620,7 +1839,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1633,7 +1854,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1646,7 +1869,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1670,7 +1895,9 @@
           ]
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -1683,7 +1910,9 @@
           }
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -1696,7 +1925,9 @@
           }
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -1709,7 +1940,9 @@
           }
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -1719,7 +1952,9 @@
           ]
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -1729,7 +1964,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1742,7 +1979,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1755,7 +1994,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1768,7 +2009,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1781,7 +2024,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -1794,7 +2039,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "says": {
             "example/delivery-plans/book.md": "`Why` says \"Not known yet.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and, where it has them, its commits, and begin with `Our own reading:`."
           },
@@ -1807,7 +2054,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "says": {
             "example/delivery-plans/book.md": "`Why` says \"Not yet known.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and, where it has them, its commits, and begin with `Our own reading:`."
           },
@@ -1820,7 +2069,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "says": {
             "example/delivery-plans/book.md": "`Why` says \"See the plan above.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and, where it has them, its commits, and begin with `Our own reading:`."
           },
@@ -1833,7 +2084,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "says": {
             "example/delivery-plans/book.md": "`Why` says \"See above.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and, where it has them, its commits, and begin with `Our own reading:`."
           },
@@ -1846,7 +2099,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "says": {
             "example/delivery-plans/book.md": "`Not yet` says \"Not yet.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Say what makes you expect that it will happen."
           },
@@ -1859,7 +2114,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "says": {
             "example/delivery-plans/book.md": "`Impact` says \"Yet to be decided.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing. Where nobody wrote it down, work it out from the plan and, where it has them, its commits, and begin with `Our own reading:`."
           },
@@ -2080,7 +2337,9 @@
       "rule": "five-say-five",
       "refused": [
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2093,7 +2352,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2106,7 +2367,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2119,7 +2382,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2132,7 +2397,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2145,7 +2412,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2158,7 +2427,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2171,7 +2442,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2184,7 +2457,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2197,7 +2472,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2210,7 +2487,9 @@
           }
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -2220,7 +2499,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -2230,7 +2511,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2243,7 +2526,9 @@
           }
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -2253,7 +2538,9 @@
           ]
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -2263,7 +2550,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -2273,7 +2562,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2297,7 +2588,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2385,7 +2678,9 @@
       "rule": "five-say-other-text",
       "refused": [
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2398,7 +2693,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2411,7 +2708,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2424,7 +2723,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2437,7 +2738,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2450,7 +2753,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2463,7 +2768,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2476,7 +2783,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2489,7 +2798,9 @@
           }
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -2502,7 +2813,9 @@
           }
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -2515,7 +2828,9 @@
           }
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -2528,7 +2843,9 @@
           }
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -2538,7 +2855,9 @@
           ]
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -2548,7 +2867,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -2558,7 +2879,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -2571,7 +2894,9 @@
           }
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -2584,7 +2909,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2608,7 +2935,9 @@
           ]
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -2621,7 +2950,9 @@
           }
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -2634,7 +2965,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2647,7 +2980,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2660,7 +2995,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -2673,7 +3010,9 @@
           }
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "says": {
             "example/delivery-plans/book.md": "`Why` says the same as the title. There stands what the plan is called, and that is not what `Why` is for. Say in `Why` what it alone answers."
           },

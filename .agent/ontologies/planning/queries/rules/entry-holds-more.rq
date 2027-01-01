@@ -1,4 +1,4 @@
-# Looks in the text of each entry, and in each name of a plan, for what shows by its form alone that it holds more than one statement: a paragraph break, a heading beside a text, a list, a line that is a rule, or more of a table than one row.
+# Looks in the text of each entry, and in each name of a plan in Turtle, for what shows by its form alone that it holds more than one statement: a paragraph break, a heading beside a text, a list, a line that is a rule, or more of a table than one row.
 # The layout between two entries stands in `plan:layoutBefore` and `plan:layoutAfter`, so the text of an entry has none of it. A line that merely runs on is let pass.
 # A number opens a list on the first line, and on a later one only where it is 1, as on a page: "in\n2026. Nobody" is one paragraph.
 # One row of a table is one statement, the head row too, since a cell alone says nothing. The line breaks beside a row and the line of dashes are layout.
@@ -21,7 +21,8 @@ WHERE {
     FILTER(!REGEX(?text, "^~~~[^~\\n]*\\n( {0,3}([^ ~\\n][^\\n]*|~{1,2}([^~\\n][^\\n]*)?)?\\n| {4}[^\\n]*\\n)*~~~$"))
   } UNION {
     ?level rdfs:subClassOf plan:Plan .
-    ?plan a ?level .
+    ?plan a ?level ; plan:filePath ?path .
+    FILTER(STRENDS(?path, ".ttl"))
     {
       # What a group binds is worked out before it meets the rest, so each group asks for the plan itself.
       ?plan plan:filePath ?own .

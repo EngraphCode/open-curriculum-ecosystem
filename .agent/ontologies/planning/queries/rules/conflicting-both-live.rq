@@ -1,4 +1,5 @@
-# Finds each delivery plan that is live while one that it conflicts with is live. One of the two states the conflict, and it is read from both.
+# Finds each delivery plan that this change makes live while one that it conflicts with is live. One of the two states the conflict, and it is read from both.
+# Two that are live on the main branch already are passed over, so that a conflict that is found late can be written down. The print of what is held back names it.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -8,6 +9,7 @@ WHERE {
     plan:state plan:live ;
     (plan:conflictsWith/plan:toPlan)|(^plan:toPlan/^plan:conflictsWith) ?other .
   ?other plan:state plan:live .
+  FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:state plan:live } }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This plan is `live`, and ", STR(?other), ", which is `live`, conflicts with it, so the two cannot run at once. Put the `state` back to what it was, or make a new plan `written`, and make it `live` when that one is `live` no more. If the two no longer change one place, take `conflicts_with` out where it stands, in this plan or in that one.") AS ?message)
+  BIND(CONCAT("This plan is made `live`, and ", STR(?other), ", which is `live`, conflicts with it, so the two cannot run at once. Put the `state` back to what it was, or make a new plan `written`, and make it `live` when that one is `live` no more. If the two no longer change one place, take `conflicts_with` out where it stands, in this plan or in that one.") AS ?message)
 }

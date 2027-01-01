@@ -53,8 +53,13 @@ const actingLine = ({ plan, why }: NobodyActing): string => lineOf(plan, ACTING_
 const yieldedLine = ({ plan, isReadAlone }: YieldedPlan): string =>
   lineOf(plan, isReadAlone ? YIELDED_ALONE_WORDS : YIELDED_WORDS);
 
-const unwrittenLine = ({ plan, kind, criterion }: UnwrittenProof): string =>
-  lineOf(plan, `the \`${kind}\` of "${criterion}" names no file in \`runs\` yet`);
+const unwrittenLine = ({ plan, file, kind, criterion }: UnwrittenProof): string =>
+  lineOf(
+    plan,
+    file === undefined
+      ? `the \`${kind}\` of "${criterion}" names no file in \`runs\` yet`
+      : `it is proved by \`${file}\`, which is not there`,
+  );
 
 const withoutAgreementLine = ({ plan, kind, state, thing, isCovered }: WithoutAgreement): string =>
   lineOf(

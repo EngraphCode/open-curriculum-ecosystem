@@ -7,20 +7,21 @@ import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
 import { endedWith, gitOver, type GitTree } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
-import { NOW } from './test-helpers/samples.js';
-import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
+import { deliveryPlanText, NOW, workPlanText } from './test-helpers/samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
 
 type Tree = Readonly<Record<string, string>>;
 
 const TIERS = '.agent/plans/tiers';
 const PLANS: Tree = {
-  [`${TIERS}/delivery-plan.ttl`]: deliveryPlanTurtle,
-  [`${TIERS}/work-plan.ttl`]: workPlanTurtle(),
+  [`${TIERS}/delivery-plan.md`]: deliveryPlanText,
+  [`${TIERS}/work-plan.md`]: workPlanText(),
 };
 
 const LISTS = JSON.stringify({
   read_with: ['open-curriculum-ecosystem'],
+  left_to_another_check: [],
+  not_real: [],
 });
 
 /** A rule that is broken by each plan that main has and that is gone here. */

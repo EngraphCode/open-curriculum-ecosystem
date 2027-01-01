@@ -56,18 +56,3 @@ export const otherwiseThan = ({ faults, toReview }: Found, wanted: Wanted): read
   ...differences(toReview, wanted.toReview, SAID.toReview),
   ...saidOtherwise([...faults, ...toReview], wanted.says),
 ];
-
-/**
- * The faults without those that say only that a plan of a case is a page. The cases are typed as pages, which are
- * short to read, and every page is refused for its prose. So only a case that names this fault is held to it.
- */
-export const notOfPages = (
-  faults: readonly PlanFault[],
-  wanted: readonly string[],
-): readonly PlanFault[] =>
-  faults.filter(
-    (fault) =>
-      fault.rule !== 'prose-not-in-entries' ||
-      !fault.place.endsWith('.md') ||
-      wanted.includes(nameOf(fault)),
-  );

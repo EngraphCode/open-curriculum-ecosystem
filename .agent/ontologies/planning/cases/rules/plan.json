@@ -33,7 +33,9 @@
       "rule": "plan-title",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -62,7 +64,9 @@
       "rule": "plan-version",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -90,7 +94,9 @@
       "rule": "plan-summary",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -114,7 +120,9 @@
       "rule": "plan-why",
       "refused": [
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -124,7 +132,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -134,7 +144,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -144,7 +156,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -154,7 +168,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -167,10 +183,14 @@
               "to": ""
             }
           ],
-          "also": ["plan-impact at example/delivery-plans/book.md"]
+          "also": [
+            "plan-impact at example/delivery-plans/book.md"
+          ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -183,7 +203,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -193,7 +215,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -203,7 +227,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -213,7 +239,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/more.md"],
+          "at": [
+            "example/delivery-plans/more.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -245,7 +273,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -267,7 +297,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "do": "main has the book with none of the five"
@@ -286,7 +318,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "do": "main has the book with none of the five"
@@ -303,10 +337,14 @@
             "plan-impact at example/delivery-plans/book.md",
             "delivery-plan-section-who-gains at example/delivery-plans/book.md"
           ],
-          "alsoAsks": ["cap-live-in-strategic-plan at example/strategic-plans/first-loans.md"]
+          "alsoAsks": [
+            "cap-live-in-strategic-plan at example/strategic-plans/first-loans.md"
+          ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -328,7 +366,9 @@
           }
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -350,7 +390,9 @@
           }
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -369,7 +411,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -391,7 +435,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -413,7 +459,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/hours.md"],
+          "at": [
+            "example/work-plans/hours.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -438,7 +486,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/ladder-line.md"],
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -459,12 +509,13 @@
           ],
           "also": [
             "plan-impact at example/job-cards/ladder-line.md",
-            "job-card-section-who-gains at example/job-cards/ladder-line.md",
-            "ended-with-unmet at example/strategic-plans/yard.md"
+            "job-card-section-who-gains at example/job-cards/ladder-line.md"
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "do": "main has the book with none of the five"
@@ -476,7 +527,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/shelf.md"],
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -508,7 +561,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/ladder.md"],
+          "at": [
+            "example/delivery-plans/ladder.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/ladder.md",
@@ -531,12 +586,13 @@
           ],
           "also": [
             "plan-impact at example/delivery-plans/ladder.md",
-            "delivery-plan-section-who-gains at example/delivery-plans/ladder.md",
-            "ended-with-unmet at example/strategic-plans/yard.md"
+            "delivery-plan-section-who-gains at example/delivery-plans/ladder.md"
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "do": "main has the book with none of the five"
@@ -553,7 +609,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -575,7 +633,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -597,7 +657,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/hours.md"],
+          "at": [
+            "example/work-plans/hours.md"
+          ],
           "changes": [
             {
               "do": "a repair is one work plan"
@@ -627,7 +689,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/ladder-line.md"],
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
           "changes": [
             {
               "do": "a repair is one job card"
@@ -653,8 +717,7 @@
           ],
           "also": [
             "plan-impact at example/job-cards/ladder-line.md",
-            "job-card-section-who-gains at example/job-cards/ladder-line.md",
-            "ended-with-unmet at example/strategic-plans/yard.md"
+            "job-card-section-who-gains at example/job-cards/ladder-line.md"
           ]
         }
       ],
@@ -701,7 +764,9 @@
       "rule": "plan-impact",
       "refused": [
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -711,7 +776,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -721,7 +788,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -731,7 +800,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -741,7 +812,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -754,10 +827,14 @@
               "to": ""
             }
           ],
-          "also": ["plan-why at example/delivery-plans/book.md"]
+          "also": [
+            "plan-why at example/delivery-plans/book.md"
+          ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -770,7 +847,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -780,7 +859,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -790,7 +871,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -800,7 +883,9 @@
           ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -810,7 +895,9 @@
           ]
         },
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -820,7 +907,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -879,7 +968,9 @@
       "rule": "plan-why-dropped",
       "refused": [
         {
-          "at": ["example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -889,7 +980,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -913,7 +1006,9 @@
       "rule": "plan-reconsider-when",
       "refused": [
         {
-          "at": ["example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -923,7 +1018,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -957,7 +1054,9 @@
       "rule": "advisory-on-a-list",
       "refused": [
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": [
+            "example/work-plans/alone.md"
+          ],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -979,11 +1078,12 @@
               "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          ]
         },
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": [
+            "example/work-plans/alone.md"
+          ],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1005,11 +1105,12 @@
               "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          ]
         },
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": [
+            "example/work-plans/alone.md"
+          ],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1031,11 +1132,12 @@
               "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          ]
         },
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": [
+            "example/work-plans/alone.md"
+          ],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1057,11 +1159,12 @@
               "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          ]
         },
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": [
+            "example/work-plans/alone.md"
+          ],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1083,11 +1186,12 @@
               "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          ]
         },
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": [
+            "example/work-plans/alone.md"
+          ],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1109,11 +1213,12 @@
               "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          ]
         },
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": [
+            "example/work-plans/alone.md"
+          ],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1135,11 +1240,12 @@
               "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          ]
         },
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": [
+            "example/work-plans/alone.md"
+          ],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1161,11 +1267,12 @@
               "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          ]
         },
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": [
+            "example/work-plans/alone.md"
+          ],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1187,11 +1294,12 @@
               "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          ]
         },
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": [
+            "example/work-plans/alone.md"
+          ],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1213,11 +1321,12 @@
               "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          ]
         },
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": [
+            "example/work-plans/alone.md"
+          ],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1239,189 +1348,170 @@
               "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://example.org/news/1\n"
             }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          ]
         }
       ],
       "twins": [
-        {
-          "changes": [
-            {
-              "copy": "example/work-plans/list.md",
-              "to": "example/work-plans/alone.md",
-              "title": "Mend the list"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: CVE-2022-25883"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-              "to": "  - example/shelf/alone.md"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        },
-        {
-          "changes": [
-            {
-              "copy": "example/work-plans/list.md",
-              "to": "example/work-plans/alone.md",
-              "title": "Mend the list"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: GHSA-c2qf-rxjj-qqgw"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-              "to": "  - example/shelf/alone.md"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        },
-        {
-          "changes": [
-            {
-              "copy": "example/work-plans/list.md",
-              "to": "example/work-plans/alone.md",
-              "title": "Mend the list"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/npm/node-semver/security/advisories/GHSA-c2qf-rxjj-qqgw"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-              "to": "  - example/shelf/alone.md"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        },
-        {
-          "changes": [
-            {
-              "copy": "example/work-plans/list.md",
-              "to": "example/work-plans/alone.md",
-              "title": "Mend the list"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://nvd.nist.gov/vuln/detail/CVE-2022-25883"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-              "to": "  - example/shelf/alone.md"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        },
-        {
-          "changes": [
-            {
-              "copy": "example/work-plans/list.md",
-              "to": "example/work-plans/alone.md",
-              "title": "Mend the list"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://www.cve.org/CVERecord?id=CVE-2022-25883"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-              "to": "  - example/shelf/alone.md"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        },
-        {
-          "changes": [
-            {
-              "copy": "example/work-plans/list.md",
-              "to": "example/work-plans/alone.md",
-              "title": "Mend the list"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://osv.dev/vulnerability/RUSTSEC-2021-0003"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-              "to": "  - example/shelf/alone.md"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        },
-        {
-          "changes": [
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        }
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: CVE-2022-25883"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ],
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: GHSA-c2qf-rxjj-qqgw"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ],
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/npm/node-semver/security/advisories/GHSA-c2qf-rxjj-qqgw"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ],
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://nvd.nist.gov/vuln/detail/CVE-2022-25883"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ],
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://www.cve.org/CVERecord?id=CVE-2022-25883"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ],
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://osv.dev/vulnerability/RUSTSEC-2021-0003"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+            "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          }
+        ]
       ]
     },
     {
       "rule": "plan-paused",
       "refused": [
         {
-          "at": ["example/delivery-plans/shelf.md"],
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1431,7 +1521,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/first-loans.md"],
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",

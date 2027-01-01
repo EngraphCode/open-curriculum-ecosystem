@@ -4,11 +4,10 @@
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.
-# The front matter has at most 6,000 characters, and the page below it at most 130 lines and 10,000 characters.
-# The file lies at `strategic-plans/<name>.ttl` in the folder of its repository's plans. To check it, run `pnpm agent-tools:plans` with `--root <repository>=<that folder>` for its repository, and for each that its plans are read with.
-# It holds only what stays true across the step backs of its delivery plans.
+# The front matter has at most 4,000 characters, and the page below it at most 40 lines and 2,000 characters.
+# The file lies at `initiatives/<name>.md` in the folder of its repository's plans. To check it, run `pnpm agent-tools:plans` with `--root <repository>=<that folder>` for its repository, and for each that its plans are read with.
 id: new
-type: StrategicPlan
+type: Initiative
 # The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
 # A plan has exactly one `title`, in words.
 title:
@@ -20,22 +19,12 @@ version:
 themes:
   -
 # What is now intended of the plan.
-# The `state` is one of: `sketch`, `active`, `done`, `stopped`.
+# The `state` is one of: `active`, `inactive`, `met`, `retired`.
 # `active`: Pursued now.
-# `sketch`: A possible next bet, not yet pursued.
-# `done`: Ended with every criterion met.
-# `stopped`: Ended before every criterion was met.
+# `inactive`: Kept, and not pursued now.
+# `met`: Ended with the impact come about.
+# `retired`: Ended without the impact come about.
 state:
-# Where the work under this plan is paused: since when, and by which record. It stands beside the `state` and is none: the `state` stays as it is, and every limit counts the plan as before. It is not said of an initiative, which is `inactive` where it is not pursued, nor in place of `yielded`, which a delivery plan is while upkeep has its live place. Where the plan is not paused, leave the field out. Take it out when the work goes on, and when the plan ends.
-# A plan has one `paused` at most: the pause that holds now. Keep that one, and take the others out.
-paused:
-  id: new
-  # The day from which the work is paused, as the record that paused it gives it.
-  # `paused` has two parts, each once: `on`, the day from which the work is paused, as the record gives it, with no time and no zone, such as 2001-02-03, and `path`, the record that paused it, as the repository, `/` and the path from there. Read both from that record. Where no record pauses the plan, take `paused` out.
-  on:
-  # A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
-  # `paused` has two parts, each once: `on`, the day from which the work is paused, as the record gives it, with no time and no zone, such as 2001-02-03, and `path`, the record that paused it, as the repository, `/` and the path from there. Read both from that record. Where no record pauses the plan, take `paused` out.
-  path:
 # Why the plan was dropped.
 # A plan with `state: stopped` or `state: retired` has exactly one `why_dropped`, and any other plan has none.
 # Such as `The service that it was for has closed.`.
@@ -44,21 +33,11 @@ why_dropped:
 # A plan with `state: stopped` or `state: retired` has exactly one `reconsider_when`, and any other plan has none.
 # Such as `The service opens again.`.
 reconsider_when:
-# Each criterion of this plan that is not met, in a plan that is stopped. Any other plan has none.
-# Such as `- criterion: ...`.
-unmet:
-  - id: new
-    # The `id` of the criterion that the link leads to.
-    # A link has one `criterion`: the `id` of the criterion that it leads to.
-    criterion:
-# The position in the order of its parent, counted from 1.
-# `place` is one whole number from 1, without quotes.
-place:
-# How much the bet is worth, as the number of delivery plans that may be started for it, those later stopped included.
-# `appetite` is one whole number from 1 to 10, without quotes.
-appetite:
+# How early the work of the initiative is chosen among initiatives. 1 is first.
+# `priority` is one whole number from 1, without quotes.
+priority:
 # The plan one level up, for the sake of which this plan exists.
-# `serves` has one entry, whose `plan` is the `id` of one initiative.
+# `serves` has one entry, whose `plan` is the `id` of the vision of its repository.
 serves:
   id: new
   # The `id` of the plan that the link leads to.
@@ -102,7 +81,7 @@ stopping_criteria:
     # A stopping criterion has one `text`: what ends the work early.
     text:
 # The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Until they have agreed, leave the field out.
-# A strategic plan has one `agreed` at most. Work goes on under a strategic plan that is agreed, and its delivery plans need no agreement of their own.
+# An initiative has one `agreed` at most. The agreement to it starts no work: that needs one to a strategic plan or a delivery plan under it.
 agreed:
   id: new
   # The time of the agreement, read from the record of the human engineer's words.
@@ -139,22 +118,15 @@ documents:
 <!--
 The title, the same as `title` above, letter for letter.
 Under it, one paragraph with no labels, about 80 words: the change, then how it will be done. Why it matters stands under `## Why`. Write it for somebody who has nothing else open. No section below repeats it.
-Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it.
-What the five add here to the initiative: why this bet is expected to bring its change nearer, who gains from this outcome alone, and what is different once it is there. Repeat none of what stands above.
+Something that matters and is not known is an open question. It stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Until there is such a plan, write the question in the description of the pull request that brings this page, and put it to the owner when they are asked to agree to the page.
+What the five add here to the vision: why this one change is wanted before others, who gains from it, of all whom the vision speaks of, and what changes for them that would not without it. Repeat none of what stands above.
 -->
 
 ## Why
 
 <!--
 Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`. Where nobody told you the reason and you worked it out yourself, put `Our own reading:` before the first sentence that is yours. One event that you were told of is one event: what you conclude from it for others is your own reading too, and is marked so.
-Under `## Why`, write why this bet is made. Say what is wrong or missing, and what goes on, or gets worse, for as long as nothing is done.
--->
-
-## Outcome
-
-<!--
-The one outcome that is bet on.
-The page has the heading `## Outcome`, with one outcome under it.
+Under `## Why`, write why this change is wanted. Say what is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes.
 -->
 
 ## Who gains

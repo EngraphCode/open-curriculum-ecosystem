@@ -16,7 +16,7 @@ export const listsOf = ({
   readonly lists: ReadonlyMap<string, RepositoryList>;
 }): readonly RepositoryList[] =>
   [...repositories].map(
-    (repository) => lists.get(repository) ?? { repository, readWith: [repository] },
+    (repository) => lists.get(repository) ?? { repository, readWith: [repository], leaves: [] },
   );
 
 /** The repositories that have a request, and so a register that was read. */

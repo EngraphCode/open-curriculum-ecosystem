@@ -80,7 +80,7 @@ export function withBlocks(file: CaseFile): Result<readonly RuleCases[], string>
   const cases = file.cases.map(({ rule, refused, twins }) => ({
     rule,
     refused: refused.map((one) => ({ ...one, changes: blocks.changesOf(one.changes) })),
-    twins: twins.map(({ changes, also }) => ({ changes: blocks.changesOf(changes), also })),
+    twins: twins.map((steps) => blocks.changesOf(steps)),
   }));
   const faults = blocks.faults();
   return faults.length === 0 ? ok(cases) : err(faults.join('; '));

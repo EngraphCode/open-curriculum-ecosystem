@@ -203,14 +203,6 @@ WHERE { ?subject plan:title ?is . GRAPH plan:onMain { ?subject plan:title ?was }
       'proof-kind, twin 1, is asked for a review by proof-kind at alpha/work-plan.md',
     ],
     [
-      'a twin that another rule refuses, where the case names another place',
-      casesOf('proof-kind', BAD_PROOF, {
-        changes: [{ in: 'alpha/work-plan.md', from: '2026-01-01', to: '2026-02-01' }],
-        also: ['agreed-later at alpha/delivery-plan.md'],
-      }),
-      'proof-kind, twin 1, is refused by agreed-later at alpha/work-plan.md',
-    ],
-    [
       'cases of a rule that there is not',
       casesOf('proof-kinds', BAD_PROOF),
       'proof-kinds is no rule, or has its cases in two places',

@@ -37,10 +37,10 @@ WHERE {
   BIND(
     IF(EXISTS { ?step plan:asksFor plan:renewedAgreement }, "A plan that they agreed to is stopped, set aside or made a sketch again only when they agree again.",
       IF(EXISTS { ?step plan:ofLevel plan:Initiative }, IF(EXISTS { ?now rdf:type/rdfs:subClassOf* plan:StartedState },
-        "An initiative becomes active only by their word, and a yes that it had while it stood idle started nothing.",
+        "An initiative that stood idle starts only by their word, and an earlier yes to it left it idle or was given before that.",
         "An initiative is met or retired only by their word."),
-        IF(NOT EXISTS { ?step plan:fromState/rdf:type/rdfs:subClassOf* plan:EndedState }, "A strategic plan becomes active only by their word, and a yes to it as a sketch started nothing.",
+        IF(NOT EXISTS { ?step plan:fromState/rdf:type/rdfs:subClassOf* plan:EndedState }, "A sketch starts only by their word, and a yes to it as a sketch started nothing.",
           "A strategic plan that was `done` is opened again only by their word, since the work that they agreed to is finished.")))
     AS ?because)
-  BIND(CONCAT("This plan is now `", REPLACE(STR(?now), "^.*#", ""), "`, and there is no new agreement of the human engineer to that. ", ?because, " An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`.") AS ?message)
+  BIND(CONCAT("This plan is now `", REPLACE(STR(?now), "^.*#", ""), "`, and there is no new agreement of the human engineer to that. ", ?because, " An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`.") AS ?message)
 }

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
 import { ONTOLOGY, ontologyTree } from '../src/plans/test-helpers/ontology-tree';
-import { deliveryPlanTurtle, workPlanTurtle } from '../src/plans/test-helpers/turtle-samples';
+import { deliveryPlanText, workPlanText } from '../src/plans/test-helpers/samples';
 import { hermeticGitEnv } from './hermetic-git-env';
 
 /**
@@ -22,9 +22,9 @@ import { hermeticGitEnv } from './hermetic-git-env';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const PLANS = join(HERE, '..', 'dist', 'src', 'bin', 'plans.js');
-const WORK_PLAN = 'plans/work-plan.ttl';
+const WORK_PLAN = 'plans/work-plan.md';
 const FAULT = `Errors (1)
-- Lire (alpha/plans/work-plan.ttl): retitled: on main it was Écrire at work-plan.ttl
+- Lire (alpha/plans/work-plan.md): retitled: on main it was Écrire at work-plan.md
 `;
 
 const RETITLED = `PREFIX plan: <https://example.org/oce/planning#>
@@ -36,7 +36,7 @@ WHERE {
   FILTER(?is != ?was)
 }
 `;
-const LISTS = { read_with: ['alpha'] };
+const LISTS = { read_with: ['alpha'], left_to_another_check: [], not_real: [] };
 
 const root = mkdtempSync(join(tmpdir(), 'plans-against-main-smoke-'));
 
@@ -47,7 +47,9 @@ function put(file: string, text: string): void {
 }
 
 const titled = (title: string): string =>
-  workPlanTurtle().replace('p:title "Write the terms"', `p:title "${title}"`);
+  workPlanText()
+    .replace('title: Write the terms', `title: ${title}`)
+    .replace('# Write the terms', `# ${title}`);
 
 /** Run git in the throwaway repository, and give what it prints. */
 function git(...args: readonly string[]): string {
@@ -89,7 +91,7 @@ function layMain(): void {
   put(`${ONTOLOGY}/queries/rules/retitled.rq`, RETITLED);
   put('.agent/plans/repositories.json', JSON.stringify(LISTS));
   put('a page.md', 'é\0ü\n');
-  put('plans/delivery-plan.ttl', deliveryPlanTurtle);
+  put('plans/delivery-plan.md', deliveryPlanText);
   put(WORK_PLAN, titled('Écrire'));
   git('init', '--quiet', '--initial-branch', 'main');
   git('config', 'user.name', 'smoke');

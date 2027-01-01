@@ -24,17 +24,18 @@ const change = z.union([
   z.strictObject({ before: z.string(), id: z.string() }),
   /** Let main have held the plans, and the lists of the repositories, as they stand after the changes before this one. Without it, main held none. */
   z.strictObject({ mainHeldThis: z.literal(true) }),
-  /** Say that a place is there, and that it holds a plan which was not read; that it is not there; or that none of a repository's files were looked in. */
-  z.strictObject({ place: z.string(), holdsPlan: z.literal(true).optional() }),
+  /** Say that a place is there, or that none of a repository's files were looked in. */
+  z.strictObject({ place: z.string() }),
   z.strictObject({ noPlace: z.string() }),
   z.strictObject({ unread: z.string() }),
   z.strictObject({ repository: z.string() }),
   /** Say in which folder of its repository the plans lie, as `.agent/plans/tiers/`. Without it, they lie at its top. A fault then names a file by its path from there. */
   z.strictObject({ plansOf: z.string(), lieIn: z.string().endsWith('/') }),
-  /** Say with which others the plans of a repository are read. Without it, they are read by themselves. */
+  /** Say with which others the plans of a repository are read, and which folders are left to another check. Without it, they are read by themselves, and none is. */
   z.strictObject({
     listOf: z.string(),
     readWith: z.array(z.string()),
+    leaves: z.array(z.string()).default([]),
   }),
   /** Change a file of the ontology itself. */
   z.strictObject({ ontology: z.string(), from: z.string(), to: z.string() }),
@@ -90,12 +91,6 @@ const finding = refusal.refine(
   'the case has no place in `at` or `asksAt`',
 );
 
-/** A near twin, which the rule lets pass. Where another rule refuses it, `also` names that, and then `changes` holds the steps. */
-const twin = z.union([
-  z.array(step).transform((changes) => ({ changes, also: Array<string>() })),
-  z.strictObject({ changes: z.array(step), also: places.min(1) }),
-]);
-
 export const caseFile = z.strictObject({
   /** A name for each text that many cases share, for use in a change as `{{name}}`. */
   texts: z.record(z.string(), z.string()).default({}),
@@ -105,7 +100,7 @@ export const caseFile = z.strictObject({
     z.strictObject({
       rule: z.string(),
       refused: z.array(finding).min(1),
-      twins: z.array(twin).min(1),
+      twins: z.array(z.array(step)).min(1),
     }),
   ),
 });
@@ -118,11 +113,7 @@ export interface RuleCases {
   readonly refused: readonly (Omit<z.output<typeof finding>, 'changes'> & {
     readonly changes: readonly Change[];
   })[];
-  readonly twins: readonly {
-    readonly changes: readonly Change[];
-    /** What another rule refuses in it, as `<rule> at <place>`. */
-    readonly also: readonly string[];
-  }[];
+  readonly twins: readonly (readonly Change[])[];
 }
 
 const statements = z.array(z.string()).default([]);
@@ -132,8 +123,6 @@ const relationSet = z.strictObject({
   changes: z.array(change).default([]),
   makes: statements,
   makesNot: statements,
-  /** What a rule refuses in the set, as `<rule> at <place>`. */
-  also: z.array(z.string()).default([]),
 });
 
 export type RelationSet = z.output<typeof relationSet>;
@@ -155,14 +144,12 @@ export type RelationCases = z.output<typeof relationFile>['cases'][number];
 
 const lines = z.array(z.string()).optional();
 
-/** What the command prints of a set: each section named, word for word. */
+/** What the command prints of a set that breaks no rule: each section named, word for word. */
 export const printFile = z.strictObject({
   prints: z.array(
     z.strictObject({
       says: z.string(),
       changes: z.array(change),
-      /** What a rule refuses in the set, as `<rule> at <place>`. */
-      also: z.array(z.string()).default([]),
       sections: z.strictObject({
         requests: lines,
         requestsNotLookedUp: lines,

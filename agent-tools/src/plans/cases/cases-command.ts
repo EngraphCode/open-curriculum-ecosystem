@@ -55,13 +55,10 @@ const CASES_ENDING = '.json';
 
 const USAGE = casesUsage(CASES_FOLDER);
 
-/** How the name of a page of the base set ends, after the name that the page has in the set. No plan ends so, so none is read as a plan of this repository. */
-const PAGE_ENDING = '.case';
-
 const toMap = (files: readonly TextFile[]): ReadonlyMap<string, string> =>
-  new Map(files.map((file) => [file.path.slice(0, -PAGE_ENDING.length), file.text]));
+  new Map(files.map((file) => [file.path, file.text]));
 
-const isPage = (name: string): boolean => name.endsWith(`.md${PAGE_ENDING}`);
+const isPage = (name: string): boolean => name.endsWith('.md');
 
 async function readFacts(
   fileSystem: PlanFileSystem,

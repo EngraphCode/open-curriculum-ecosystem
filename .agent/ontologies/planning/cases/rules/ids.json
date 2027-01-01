@@ -45,7 +45,10 @@
       },
       {
         "listOf": "other",
-        "readWith": ["other", "example"]
+        "readWith": [
+          "other",
+          "example"
+        ]
       }
     ]
   },
@@ -54,7 +57,9 @@
       "rule": "uuid-form",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -66,10 +71,14 @@
               "of": "example/work-plans/list.md"
             }
           ],
-          "also": ["version-matches at example/work-plans/list.md"]
+          "also": [
+            "version-matches at example/work-plans/list.md"
+          ]
         },
         {
-          "at": ["example/delivery-plans/shelf.md"],
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -85,7 +94,9 @@
               "of": "example/delivery-plans/shelf.md"
             }
           ],
-          "also": ["agreed-text at example/delivery-plans/shelf.md"]
+          "also": [
+            "agreed-text at example/delivery-plans/shelf.md"
+          ]
         }
       ],
       "twins": [
@@ -102,7 +113,9 @@
       "rule": "version-matches",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -141,7 +154,10 @@
       "rule": "version-taken-twice",
       "refused": [
         {
-          "at": ["example/work-plans/list.md", "example/work-plans/label.md"],
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/label.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -153,7 +169,9 @@
               "of": "example/work-plans/list.md"
             }
           ],
-          "also": ["version-matches at example/work-plans/list.md"]
+          "also": [
+            "version-matches at example/work-plans/list.md"
+          ]
         }
       ],
       "twins": [
@@ -170,7 +188,9 @@
       "rule": "id-changed",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "before": "example/work-plans/list.md",
@@ -178,11 +198,13 @@
             }
           ],
           "says": {
-            "example/work-plans/list.md": "On the main branch this plan has the `id` 01a2b000-0000-7000-8000-000000000f01, and here it has another. A plan keeps its `id` when it is changed or moved. Put the old one back. If this is another plan, give it a title of its own, in a file where the main branch has no plan, give it and each of its parts a new `id` from `pnpm agent-tools:plans --ids <number>`, and run `pnpm agent-tools:plans --stamp` with the same roots."
+            "example/work-plans/list.md": "On the main branch this plan has the `id` 01a2b000-0000-7000-8000-000000000f01, and here it has another. A plan keeps its `id` when it is changed or moved. Put the old one back. If this is another plan, give it a title of its own, in a file where the main branch has no plan, write `id: new` for it and for each of its parts, and run `pnpm agent-tools:plans --stamp` with the same roots."
           }
         },
         {
-          "at": ["example/strategic-plans/more.md"],
+          "at": [
+            "example/strategic-plans/more.md"
+          ],
           "changes": [
             {
               "do": "main has a second strategic plan, a sketch"
@@ -207,7 +229,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/anew.md"],
+          "at": [
+            "example/strategic-plans/anew.md"
+          ],
           "changes": [
             {
               "do": "main has a second strategic plan, a sketch"
@@ -222,7 +246,9 @@
           ]
         },
         {
-          "at": ["other/strategic-plans/anew.md"],
+          "at": [
+            "other/strategic-plans/anew.md"
+          ],
           "changes": [
             {
               "do": "main has a second strategic plan, a sketch"
@@ -240,7 +266,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/anew.md"],
+          "at": [
+            "example/strategic-plans/anew.md"
+          ],
           "changes": [
             {
               "do": "main has a second strategic plan, a sketch"
@@ -265,7 +293,9 @@
           ]
         },
         {
-          "at": ["other/strategic-plans/anew.md"],
+          "at": [
+            "other/strategic-plans/anew.md"
+          ],
           "changes": [
             {
               "do": "main has a second strategic plan, a sketch"
@@ -293,7 +323,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/anew.md"],
+          "at": [
+            "example/strategic-plans/anew.md"
+          ],
           "changes": [
             {
               "do": "main has a second strategic plan, a sketch"
@@ -470,7 +502,9 @@
       "rule": "card-never-changed",
       "refused": [
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -484,7 +518,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -534,7 +570,9 @@
       "rule": "id-time",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -544,7 +582,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -554,7 +594,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#advisory)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -598,7 +640,9 @@
       "rule": "id-reused",
       "refused": [
         {
-          "at": ["example/work-plans/names.md"],
+          "at": [
+            "example/work-plans/names.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -613,7 +657,9 @@
           ]
         },
         {
-          "at": ["example/strategic-plans/book.md"],
+          "at": [
+            "example/strategic-plans/book.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -639,7 +685,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/names.md"],
+          "at": [
+            "example/work-plans/names.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -659,7 +707,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/names.md"],
+          "at": [
+            "example/work-plans/names.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -679,7 +729,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/names.md"],
+          "at": [
+            "example/work-plans/names.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -784,7 +836,9 @@
       "rule": "part-id-changed",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -797,7 +851,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -815,7 +871,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -838,7 +896,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/shelf.md"],
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -861,7 +921,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/shelf.md"],
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -894,7 +956,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "mainHeldThis": true
@@ -912,7 +976,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",

@@ -47,9 +47,11 @@ export interface LivePlan {
   readonly stopped: number;
 }
 
-/** A plan with a proof that a program gives, where no file is named yet. */
+/** A plan with a proof that a program gives, where no file is named yet, or nobody who has still to work writes it. */
 export interface UnwrittenProof {
   readonly plan: PlanName;
+  /** `<repository>/<path>`, as the plan has it, or nothing where the proof names no file yet. */
+  readonly file: string | undefined;
   /** The word for how the criterion is proved, such as `test`. */
   readonly kind: string;
   /** What the criterion says. */
@@ -181,7 +183,7 @@ export function readUnwrittenProof(
   }
   return kind === undefined || criterion === undefined
     ? badRow('unwritten-proofs.rq', 'no ?kind or no ?criterion')
-    : ok({ plan: plan.value, kind, criterion });
+    : ok({ plan: plan.value, file: textOf(row, 'file'), kind, criterion });
 }
 
 export function readWithoutAgreement(

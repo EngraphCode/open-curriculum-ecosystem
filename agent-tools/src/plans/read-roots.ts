@@ -95,7 +95,7 @@ function judgeNames(repositories: readonly string[]): Result<undefined, ReadErro
 /** What a root may hold beside its plans: words about them, the lists of the repository, and what macOS writes into a folder. */
 const PASSED_OVER: ReadonlySet<string> = new Set(['README.md', 'repositories.json', LEFT_BY_MACOS]);
 
-/** Whether a file of this name in a folder of plans is read as one. One of Markdown is, and is then refused. */
+/** Whether a file of this name in a folder of plans is one. */
 export const isPlanFile = (name: string): boolean =>
   (name.toLowerCase().endsWith('.md') && !PASSED_OVER.has(name)) || isTurtle(name);
 
@@ -103,7 +103,7 @@ export const isPlanFile = (name: string): boolean =>
 const whyNoPlan = (name: string): string | undefined =>
   PASSED_OVER.has(name)
     ? undefined
-    : 'is no plan, which is Turtle in a file whose name ends in .ttl. Write it so if it is a plan, or move it out of the root.';
+    : 'is no plan, which is a file whose name ends in .md, or in .ttl where it is Turtle. Rename it if it is a plan, or move it out of the root.';
 
 /** Say of a root that is no folder whose it is, and what to give in its place. */
 function asRootError(repository: string, error: ReadError): ReadError {
@@ -174,11 +174,10 @@ interface PlansOfRoots extends Pick<PlanSet, 'plans' | 'repositories'> {
 }
 
 /**
- * Read every plan under each root: each file, at any depth, whose name ends in `.ttl`, which is given
- * as its page. One that ends in `.md`, in any capitals, is given as it stands, and whoever surveys the
- * checkout refuses it with every other plan in Markdown, a `README.md` among them where it is one. A
- * `.DS_Store` is passed over, and anything else is refused, since it may be a plan saved under another
- * ending.
+ * Read every plan under each root: each file, at any depth, whose name ends in
+ * `.md` in any capitals, or in `.ttl` where the plan is Turtle, which is given as its
+ * page. A `README.md` is found with the plans that lie elsewhere where it is one. A `.DS_Store` is passed over, and anything else is
+ * refused, since it may be a plan saved under another ending.
  *
  * The names of the roots are judged before anything is read. The first root or
  * file that the disk does not give ends the reading, since a part of the plans would be

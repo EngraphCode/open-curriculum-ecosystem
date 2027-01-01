@@ -13,9 +13,7 @@ import {
   runWith,
   type Tree,
 } from './test-helpers/run-plans.js';
-import { PLAN_PREFIXES } from './test-helpers/turtle-samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
-import { PLAN } from './vocabulary.js';
 
 const IN = `/repo/${ONTOLOGY}`;
 
@@ -23,31 +21,16 @@ const IN = `/repo/${ONTOLOGY}`;
 const versionIn = async (files: Tree): Promise<string> =>
   (await runPlans(files, '--stamp-ontology')).output.join();
 
-/** The ontology, in which a version is an address, as in the real one. */
-const withVersions: Tree = {
-  ...ontologyTree,
-  [`${IN}/context.jsonld`]: (ontologyTree[`${IN}/context.jsonld`] ?? '').replace(
-    `"version":"${PLAN}hasVersion"`,
-    `"version":{"@id":"${PLAN}hasVersion","@type":"@id"}`,
-  ),
-};
-
-/** A plan that has no version yet. Its id ends in this digit. */
-const newPlan = (end: number, more = ''): string => `${PLAN_PREFIXES}
-:01900000-0000-7000-8000-00000000000${String(end)} a p:WorkPlan ;
-  p:title "Caf\u00E9"${more} .
-`;
-
 describe('what the command writes', () => {
-  it('puts a version into a new plan, and leaves one alone that has its version', async () => {
+  it('puts ids and a version into a new plan, and leaves one alone that has its version', async () => {
     const first = await runPlans(
-      { ...withVersions, '/plans/a.ttl': newPlan(1) },
+      { ...ontologyTree, '/plans/a.md': '---\nid: new\ntype: WorkPlan\n---\n' },
       '--stamp',
       '--root',
       'alpha=/plans',
     );
     const second = await runPlans(
-      { ...withVersions, ...first.written },
+      { ...ontologyTree, ...first.written },
       '--stamp',
       '--root',
       'alpha=/plans',
@@ -56,9 +39,11 @@ describe('what the command writes', () => {
     expect(first.output).toStrictEqual([
       'alpha: read with alpha, beta',
       'Stamped 1 of 1 plans',
-      '- alpha/plans/a.ttl',
+      '- alpha/plans/a.md',
     ]);
-    expect(first.written['/plans/a.ttl']).toMatch(/hasVersion>? [^ ]*[0-9a-f-]{36}/u);
+    expect(first.written['/plans/a.md']).toMatch(
+      /^---\nid: [0-9a-f-]{36}\nversion: [0-9a-f-]{36}\n/u,
+    );
     expect(second).toMatchObject({
       output: ['alpha: read with alpha, beta', 'Stamped 0 of 1 plans'],
       written: {},
@@ -68,9 +53,9 @@ describe('what the command writes', () => {
   it('names each plan that it cannot stamp, with the cause and the line, and ends with 1', async () => {
     const files = {
       ...ontologyTree,
-      '/plans/a.ttl': newPlan(1),
-      '/plans/b.ttl': 'a b',
-      '/plans/c.ttl': newPlan(3, ' ; p:colour "red"'),
+      '/plans/a.md': '---\nid: new\ntype: WorkPlan\n---\n',
+      '/plans/b.md': '---\nid: new\ntitle: "One\n---\n',
+      '/plans/c.md': '---\nid: new\ntype: WorkPlan\ncolour: red\n---\n',
     };
 
     const { exitCode, output, written } = await runPlans(
@@ -82,25 +67,26 @@ describe('what the command writes', () => {
 
     expect({ exitCode, written: Object.keys(written) }).toStrictEqual({
       exitCode: 1,
-      written: ['/plans/a.ttl'],
+      written: ['/plans/a.md'],
     });
     expect(output).toStrictEqual([
       'alpha: read with alpha, beta',
       'Stamped 1 of 3 plans',
-      '- alpha/plans/a.ttl',
+      '- alpha/plans/a.md',
       '',
       'Not stamped (2)',
-      expect.stringMatching(/^- alpha\/plans\/b\.ttl: bad-turtle: .*line 1/iu),
-      '- alpha/plans/c.ttl: unknown-key: colour is not a field here.',
+      expect.stringMatching(/^- alpha\/plans\/b\.md: bad-front-matter: .*line 3/iu),
+      '- alpha/plans/c.md: unknown-key: Line 4: colour is not a field here.',
     ]);
   });
 
   it('goes on past a plan that cannot be written, and names what was written and what was not', async () => {
+    const plan = '---\nid: new\ntype: WorkPlan\n---\n';
     const files = {
       ...ontologyTree,
-      '/plans/a.ttl': newPlan(1),
-      '/plans/b.ttl': newPlan(2),
-      '/plans/c.ttl': newPlan(3),
+      '/plans/a.md': plan,
+      '/plans/b.md': plan,
+      '/plans/c.md': plan,
     };
     const argv = ['--stamp', '--root', 'alpha=/plans'];
 
@@ -108,20 +94,20 @@ describe('what the command writes', () => {
       treeOf({ ...lists, ...files }),
       noPlansBefore(files),
       argv,
-      ['/plans/b.ttl'],
+      ['/plans/b.md'],
     );
 
-    expect(Object.keys(written)).toStrictEqual(['/plans/a.ttl', '/plans/c.ttl']);
+    expect(Object.keys(written)).toStrictEqual(['/plans/a.md', '/plans/c.md']);
     expect(ended).toStrictEqual({
       exitCode: 2,
       output: [
         'alpha: read with alpha, beta',
         'Stamped 2 of 3 plans',
-        '- alpha/plans/a.ttl',
-        '- alpha/plans/c.ttl',
+        '- alpha/plans/a.md',
+        '- alpha/plans/c.md',
         '',
         'Not stamped (1)',
-        '- alpha/plans/b.ttl: unwritable: It could not be written (EACCES), and is as it was.',
+        '- alpha/plans/b.md: unwritable: It could not be written (EACCES), and is as it was.',
       ],
       errors: [],
     });
@@ -148,13 +134,16 @@ describe('what the command writes', () => {
   });
 
   it('stamps a plan that lies outside the folder of plans, and says what it passed over', async () => {
+    const plan = '---\nid: new\ntype: WorkPlan\n---\n';
     const files = {
       ...ontologyTree,
-      '/docs/a.ttl': newPlan(1),
-      '/records/non-compliant-plans/b.md': '---\ntype: WorkPlan\n---\n',
+      '/docs/a.md': plan,
+      '/old/b.md': plan,
       '/plans/README.md': 'Words.',
       '/.agent/plans/repositories.json': JSON.stringify({
         read_with: ['alpha'],
+        left_to_another_check: [],
+        not_real: [{ folder: 'old/', reason: 'They are examples.' }],
       }),
     };
 
@@ -167,22 +156,22 @@ describe('what the command writes', () => {
 
     expect({ exitCode, written: Object.keys(written) }).toStrictEqual({
       exitCode: 0,
-      written: ['/docs/a.ttl'],
+      written: ['/docs/a.md'],
     });
     expect(output).toStrictEqual([
       'alpha: read with alpha',
-      'alpha: passed over, 1 in records/non-compliant-plans/',
+      'alpha: not real, and passed over, 1 in old/: They are examples.',
       'Stamped 1 of 1 plans',
-      '- alpha/docs/a.ttl',
+      '- alpha/docs/a.md',
     ]);
   });
 
   it.each<[string, string, readonly string[]]>([
-    ['the check', '/plans/a.ttl', []],
-    ['the stamp', '/plans/a.ttl', ['--stamp']],
-    ['the stamp, elsewhere in the checkout', '/docs/a.ttl', ['--stamp']],
+    ['the check', '/plans/a.md', []],
+    ['the stamp', '/plans/a.md', ['--stamp']],
+    ['the stamp, elsewhere in the checkout', '/docs/a.md', ['--stamp']],
   ])('is nothing where a file is not UTF-8, which %s names', async (_, latin, flags) => {
-    const text = newPlan(1);
+    const text = '---\nid: new\ntype: WorkPlan\ntitle: Caf\u00E9\n---\n';
     const files = { ...lists, ...ontologyTree, ...plans, [latin]: text };
     const tree = treeOf(files);
     const fileSystem: PlanFileSystem = {
@@ -201,15 +190,15 @@ describe('what the command writes', () => {
   });
 
   it('keeps every letter of a plan that is UTF-8', async () => {
-    const text = newPlan(1);
-    const files = { ...ontologyTree, '/plans/a.ttl': text };
+    const text = '---\nid: new\ntype: WorkPlan\ntitle: Caf\u00E9\n---\n';
+    const files = { ...ontologyTree, '/plans/a.md': text };
     const { written } = await runPlans(files, '--stamp', '--root', 'alpha=/plans');
 
-    expect(written['/plans/a.ttl']).toContain('p:title "Caf\u00E9"');
+    expect(written['/plans/a.md']).toContain('title: Caf\u00E9\n');
   });
 
   it('stamps nothing where no checkout holds the folder, as nothing is checked there', async () => {
-    const files = { ...ontologyTree, '/plans/a.ttl': newPlan(1) };
+    const files = { ...ontologyTree, '/plans/a.md': '---\nid: new\ntype: WorkPlan\n---\n' };
     const run = await runWith(treeOf(files), () => err(new Error('no checkout')), [
       '--stamp',
       '--root',
@@ -220,18 +209,12 @@ describe('what the command writes', () => {
     expect(run.errors.join('\n')).toMatch(/^no-checkout: \/plans is in no checkout of git/u);
   });
 
-  it('is nothing where a plan is Markdown, in the README of the folder of plans too', async () => {
-    const page = '---\nid: new\ntype: WorkPlan\n---\n';
-    const files = { ...ontologyTree, '/plans/README.md': page, '/plans/a.ttl': newPlan(1) };
-    const { exitCode, errors, written } = await runPlans(
-      files,
-      '--stamp',
-      '--root',
-      'alpha=/plans',
-    );
+  it('stamps a plan in the README of the folder of plans, as the check asks', async () => {
+    const files = { ...ontologyTree, '/plans/README.md': '---\nid: new\ntype: WorkPlan\n---\n' };
+    const { output, written } = await runPlans(files, '--stamp', '--root', 'alpha=/plans');
 
-    expect({ exitCode, written }).toStrictEqual({ exitCode: 2, written: {} });
-    expect(errors.join('\n')).toMatch(/^plan-not-turtle: alpha: .*plans\/README\.md/u);
+    expect(output).toContain('Stamped 1 of 1 plans');
+    expect(Object.keys(written)).toStrictEqual(['/plans/README.md']);
   });
 
   it('writes the version of the ontology into its own file, the same for the same text', async () => {

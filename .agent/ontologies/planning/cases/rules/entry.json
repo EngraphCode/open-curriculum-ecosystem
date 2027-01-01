@@ -4,7 +4,9 @@
       "rule": "entry-whole",
       "refused": [
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -17,7 +19,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -30,7 +34,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -43,7 +49,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -56,7 +64,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -69,7 +79,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -82,7 +94,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -95,7 +109,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -108,7 +124,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -121,7 +139,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -134,7 +154,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -147,7 +169,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -160,7 +184,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -173,7 +199,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -186,7 +214,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -199,7 +229,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -212,7 +244,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -225,7 +259,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -238,7 +274,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -251,7 +289,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -264,7 +304,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -277,7 +319,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -290,7 +334,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -303,7 +349,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -316,7 +364,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -329,7 +379,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -342,7 +394,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -355,7 +409,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -368,7 +424,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -381,7 +439,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -394,7 +454,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -407,7 +469,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -420,7 +484,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -433,7 +499,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -446,7 +514,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -459,7 +529,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -472,7 +544,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -485,7 +559,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -498,7 +574,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -511,7 +589,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -524,7 +604,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anEntry)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -584,7 +666,9 @@
       "rule": "told-wait-whole",
       "refused": [
         {
-          "at": ["in no plan (https://example.org/oce/planning#aWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -597,7 +681,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#aWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -610,7 +696,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#aWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -623,7 +711,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#aWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -636,7 +726,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#aWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -649,7 +741,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#aWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -662,7 +756,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#aWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -675,7 +771,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#aWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -688,7 +786,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#aWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -701,7 +801,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#aWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -741,7 +843,9 @@
       "rule": "told-no-wait-whole",
       "refused": [
         {
-          "at": ["in no plan (https://example.org/oce/planning#noWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#noWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -754,7 +858,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#noWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#noWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -767,7 +873,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#noWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#noWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -780,7 +888,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#noWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#noWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -793,7 +903,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#noWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#noWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -806,7 +918,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#noWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#noWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -819,7 +933,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#noWait)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#noWait)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1015,26 +1131,25 @@
         }
       ],
       "twins": [
-        {
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:ToldWait a owl:Class ;",
-              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{shelf-c}> ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new1}> ; plan:thenThing plan:unnamed ; plan:holdsBack plan:toStart .\nplan:aNoWait a plan:ToldNoWait ; plan:firstThing plan:cannotTell ; plan:thenThing <https://example.org/oce/planning/{shelf-c}> .\nplan:bNoWait a plan:ToldNoWait ; plan:firstThing <https://example.org/oce/planning/{shelf}> ; plan:thenThing plan:outsideEvent .\n\nplan:ToldWait a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ],
-          "also": ["plan-not-in-folder at in no plan (https://example.org/oce/planning#bWait)"]
-        }
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:ToldWait a owl:Class ;",
+            "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{shelf-c}> ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new1}> ; plan:thenThing plan:unnamed ; plan:holdsBack plan:toStart .\nplan:aNoWait a plan:ToldNoWait ; plan:firstThing plan:cannotTell ; plan:thenThing <https://example.org/oce/planning/{shelf-c}> .\nplan:bNoWait a plan:ToldNoWait ; plan:firstThing <https://example.org/oce/planning/{shelf}> ; plan:thenThing plan:outsideEvent .\n\nplan:ToldWait a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
       ]
     },
     {
       "rule": "list-order-whole",
       "refused": [
         {
-          "at": ["in no plan (https://example.org/oce/planning#anOrder)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anOrder)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1047,7 +1162,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anOrder)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anOrder)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1060,7 +1177,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anOrder)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anOrder)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1073,7 +1192,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anOrder)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anOrder)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1086,7 +1207,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anOrder)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anOrder)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1099,7 +1222,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anOrder)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anOrder)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1112,7 +1237,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anOrder)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anOrder)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1125,7 +1252,9 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#anOrder)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#anOrder)"
+          ],
           "changes": [
             {
               "ontology": "planning.ttl",

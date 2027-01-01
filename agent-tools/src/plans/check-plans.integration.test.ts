@@ -25,7 +25,7 @@ describe('a check of plans', () => {
     expect(!result.ok && result.error.message).toContain('"al pha"');
   });
 
-  it('says where an id is to be had, where one is missing', async () => {
+  it('says how an id is written where one is missing, and what can keep the stamp from it', async () => {
     const plans = [{ repository: 'alpha', path: 'a.md', text: '---\nid: new\n---\n' }];
 
     const result = await checkPlans(
@@ -37,7 +37,7 @@ describe('a check of plans', () => {
 
     const { faults } = unwrapOrThrow(result);
     expect(faults.find(({ rule }) => rule === 'bad-id')?.message).toMatch(
-      /^Line 2: A plan needs an id.*`pnpm agent-tools:plans --ids 1`/u,
+      /^Line 2: A plan needs an id.*`id: new`.*--stamp.*`at`.*time/u,
     );
   });
 });

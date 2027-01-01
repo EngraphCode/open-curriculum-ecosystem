@@ -27,10 +27,12 @@ interface CheckoutFiles extends Pick<ReadFiles, 'unread'> {
  * Read what may hold a plan in a checkout.
  *
  * @param inFolder - each file of its folder of plans, read or not, by its path from the top
+ * @param notRead - the folders that are left out, where a plan is counted and not judged
  */
 export async function readFilesOf(
   top: string,
   inFolder: FolderRead,
+  notRead: readonly string[],
   {
     fileSystem,
     runGit,
@@ -41,7 +43,12 @@ export async function readFilesOf(
   if (!names.ok) {
     return names;
   }
-  const links = await refuseLinks(top, names.value, fileSystem);
+  const isOut = (file: string): boolean => notRead.some((folder) => file.startsWith(folder));
+  const links = await refuseLinks(
+    top,
+    names.value.filter((file) => !isOut(file)),
+    fileSystem,
+  );
   if (!links.ok) {
     return links;
   }
@@ -53,7 +60,7 @@ export async function readFilesOf(
     top,
     names.value.filter((file) => !isRead.has(file)),
     fileSystem,
-    words.page,
+    { terms: words.page, isOut },
   );
   return others.ok
     ? ok({

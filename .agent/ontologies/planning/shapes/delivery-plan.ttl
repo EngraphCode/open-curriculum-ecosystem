@@ -99,18 +99,22 @@ rule:delivery-plan-place a sh:NodeShape ;
 
 rule:delivery-plan-advances a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa58-78e5-bf5b-c7738419090f" ;
-  rdfs:comment "Compares whether the plan serves with the number of criteria that the plan advances." ;
+  rdfs:comment "Compares the kind of the work with the number of criteria that the plan advances." ;
   sh:targetClass plan:DeliveryPlan ;
   sh:or (
     [ sh:property
       [ sh:path plan:serves ; sh:minCount 1 ] ,
+      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:newWork ) ] ,
       [ sh:path plan:advances ; sh:minCount 1 ] ]
+    [ sh:property
+      [ sh:path plan:serves ; sh:minCount 1 ] ,
+      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:maintenance ) ] ]
     [ sh:property
       [ sh:path plan:serves ; sh:maxCount 0 ] ,
       [ sh:path plan:advances ; sh:maxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "A delivery plan with `serves` names in `advances` at least one criterion of its strategic plan, maintenance too, and one with `restores` has no `advances`." .
+  sh:message "A delivery plan of new work names in `advances` at least one criterion of its strategic plan, and one with `restores` has no `advances`." .
 
 rule:delivery-plan-criteria a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa59-75da-a176-e83efdb8efae" ;

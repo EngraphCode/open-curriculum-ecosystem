@@ -16,16 +16,16 @@ A plan does not end while one that serves it is open: the command refuses it. An
 
 ## What the file says at its end
 
-- **Every criterion is met:** `state: done`, and for an initiative `met`. An initiative, a strategic plan or a delivery plan also has at least one plan under it that is `done`: a delivery plan whose jobs were all stopped is `stopped`. So a finished strategic plan stays on main until its initiative goes.
+- **Every criterion is met:** `state: done`, and for an initiative `met`. An initiative, a strategic plan or a delivery plan also has at least one plan under it that is `done`: a delivery plan whose jobs were all stopped is `stopped`. An initiative whose finished plans have all left main ends by the owner's agreement alone.
 - **The work is dropped:** `state: stopped`, and for an initiative `retired`, with `why_dropped` and `reconsider_when`. A plan that is `stopped` also names in `unmet` each of its criteria that is not met.
 - **`why_dropped`** says why the work was dropped and, for an initiative, which criteria are not met.
 - **`reconsider_when`** names something that a reader could see has happened, such as "The supplier offers it at no charge.", and not "if needed".
 
 The day and the hands stand in git, and not in the plan.
 
-**The file stays where it is.** Main is the memory that every limit counts from, so the command refuses a plan that had started and is gone. An ended plan is taken out only together with its whole strategic plan and the initiative above it, once they have ended, and a finished repair only together with what it restored. What has not started, such as a sketch or an open job card, may be taken out.
+**The file stays where it is.** Main is the memory that every limit counts from, so the command refuses a plan that had started and is gone. An ended plan is taken out only together with its whole strategic plan, once that has ended, and a finished repair only together with what it restored. What has not started, such as a sketch or an open job card, may be taken out.
 
-**What was accepted stays as it was accepted.** The criteria of a plan that main has as `done` or `met`, and their proofs, are not reworded, added to, taken out or moved to another plan. The path in `runs` follows its file: whoever moves the file mends the path in the same change, and where the plan has an `agreed`, the owner is asked to agree to it again, since its text has changed. While the file is there the path stays, and the file is not taken out while the plan stands. A slip of spelling stays as it is.
+**What was accepted stays as it was accepted.** The criteria of a plan that main has as `done` or `met`, and their proofs, are not reworded, added to, taken out or moved to another plan. The path in `runs` stays too when its file moves or goes: git shows where it went. A slip of spelling stays as it is.
 
 **Work called done that turns out to miss a criterion is opened again:** a work plan is `reopened`, and a delivery plan `live`. Both have started, so both keep their `kind` and what they serve or restore.
 

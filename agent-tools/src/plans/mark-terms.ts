@@ -7,7 +7,7 @@
 import type { Quad } from '@oaknational/graph-core/term';
 
 import { markNamesOf, type MarkNames } from './mark-names.js';
-import { partRelationships } from './part-relationships.js';
+import { partRelationships } from './run-facts.js';
 import { PLAN, RDFS_LABEL, RDFS_SUB_PROPERTY_OF } from './vocabulary.js';
 
 /** What the ontology says of the statements that the marks are made from. */

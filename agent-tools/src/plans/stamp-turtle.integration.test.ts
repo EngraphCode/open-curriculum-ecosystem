@@ -6,7 +6,6 @@ import { describe, expect, it } from 'vitest';
 import { readOntology } from './build-graph.js';
 import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
-import { stamp as stampPage } from './stamp.js';
 import { stampTurtle } from './stamp-turtle.js';
 import { gitOver } from './test-helpers/git.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
@@ -15,6 +14,7 @@ import { treeOf, withSlashes } from './test-helpers/tree.js';
 import { PLAN, PLAN_BASE, RDF_TYPE, VERSION_BASE } from './vocabulary.js';
 
 const FILE = '/plans/a.ttl';
+const PAGE = '/plans/a.md';
 const PLAN_ID = '01900000-0000-7000-8000-000000000002';
 const PART_ID = '01900000-0000-7000-8000-000000000003';
 const YES_ID = '01900000-0000-7000-8000-000000000005';
@@ -49,19 +49,10 @@ plan:hasAgreement rdfs:subPropertyOf plan:holds .
 `,
   '/.agent/plans/repositories.json': JSON.stringify({
     read_with: ['alpha'],
+    left_to_another_check: [],
+    not_real: [],
   }),
 };
-
-/** The same ontology, for the stamp of a page. */
-const ontology = unwrap(
-  readOntology({
-    ...ontologyFiles,
-    context: { path: 'context.jsonld', text: tree[`/repo/${ONTOLOGY}/context.jsonld`] ?? '' },
-    terms: ontologyFiles.terms.map((file) =>
-      file.path === 'planning.ttl' ? { ...file, text: tree[TERMS] ?? '' } : file,
-    ),
-  }),
-);
 
 interface Run extends CommandResult {
   readonly written: Readonly<Record<string, string>>;
@@ -155,16 +146,6 @@ const stamped = async (text: string): Promise<string> => {
   return written[FILE] ?? '';
 };
 
-/** The page of the same plan, stamped. */
-const stampedPage = async (text: string): Promise<string> =>
-  unwrap(
-    await stampPage(
-      { repository: 'alpha', path: 'a.md', text },
-      { now: Date.parse('2026-01-02T09:00:00Z'), digits: (count) => '1'.repeat(count) },
-      ontology,
-    ),
-  );
-
 const agreement = (version: string, id = YES_ID): string =>
   `:${id} p:yesAt "2026-01-01T09:00:00Z"^^xsd:dateTime ; p:agreesTo v:${version} .\n`;
 const agreed = (version: string): string =>
@@ -173,7 +154,7 @@ const agreed = (version: string): string =>
 describe('the stamp of a plan in Turtle', () => {
   it('gives a changed plan the version that its page gets, and changes nothing else in the text', async () => {
     const text = await stamped(TURTLE);
-    const page = await stampedPage(pageWith(''));
+    const page = (await stamp(pageWith(''), PAGE)).written[PAGE];
     const version = newIn(text);
 
     expect(version).toBeDefined();
@@ -258,7 +239,7 @@ describe('the stamp of a plan in Turtle', () => {
   it('puts the version of what is agreed where the author asks, as on a page', async () => {
     const text = await stamped(agreed('new'));
     const yes = `agreed:\n  id: ${YES_ID}\n  at: 2026-01-01T09:00:00Z\n  version: new\n`;
-    const page = await stampedPage(pageWith(yes));
+    const page = (await stamp(pageWith(yes), PAGE)).written[PAGE];
     const given = newIn(text, 'agreesTo v:');
 
     expect(given).toBeDefined();

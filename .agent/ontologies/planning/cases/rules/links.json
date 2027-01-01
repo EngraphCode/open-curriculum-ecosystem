@@ -6,7 +6,10 @@
       },
       {
         "listOf": "example",
-        "readWith": ["example", "another"]
+        "readWith": [
+          "example",
+          "another"
+        ]
       },
       {
         "write": "another/planning-vision.md",
@@ -41,19 +44,25 @@
       "rule": "one-vision",
       "refused": [
         {
-          "at": ["all plans"],
+          "at": [
+            "all plans"
+          ],
           "changes": [
             {
               "copy": "example/planning-vision.md",
               "to": "example/vision-2.md"
             }
           ],
-          "also": ["wrong-place at example/vision-2.md"]
+          "also": [
+            "wrong-place at example/vision-2.md"
+          ]
         },
         {
-          "at": ["all plans"],
+          "at": [
+            "all plans"
+          ],
           "says": {
-            "all plans": "The repository `another` has 0 visions, and a repository has exactly one, in `planning-vision.ttl`. The file goes in the folder of plans, and is made from the template `.agent/skills/planning/plan/assets/vision.md.template`. It stands only once the human engineer has agreed to it, so ask them for it first."
+            "all plans": "The repository `another` has 0 visions, and a repository has exactly one, in `planning-vision.md`. The file goes in the folder of plans, and is made from the template `.agent/skills/planning/plan/assets/vision.md`. It stands only once the human engineer has agreed to it, so ask them for it first."
           },
           "changes": [
             {
@@ -61,7 +70,10 @@
             },
             {
               "listOf": "example",
-              "readWith": ["example", "another"]
+              "readWith": [
+                "example",
+                "another"
+              ]
             }
           ]
         }
@@ -78,7 +90,9 @@
       "rule": "initiative-vision-elsewhere",
       "refused": [
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "do": "another repository is read, and has its vision"
@@ -118,7 +132,9 @@
       "rule": "theme-not-listed",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -145,7 +161,9 @@
       "rule": "path-to-vision",
       "refused": [
         {
-          "at": ["example/initiatives/borrowing.md"],
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -165,7 +183,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": [
+            "example/work-plans/alone.md"
+          ],
           "changes": [
             {
               "do": "a repair by itself of the notice of opening hours"
@@ -175,7 +195,10 @@
             },
             {
               "listOf": "example",
-              "readWith": ["example", "another"]
+              "readWith": [
+                "example",
+                "another"
+              ]
             },
             {
               "move": "example/opening-hours.md",
@@ -190,7 +213,9 @@
               "place": "another/docs/guide.md"
             }
           ],
-          "also": ["one-vision at all plans"]
+          "also": [
+            "one-vision at all plans"
+          ]
         }
       ],
       "twins": [
@@ -212,7 +237,9 @@
       "rule": "link-to-itself",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -222,7 +249,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -251,7 +280,9 @@
       "rule": "kind-of-parent",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -275,7 +306,9 @@
       "rule": "advances-parent",
       "refused": [
         {
-          "at": ["example/delivery-plans/shelf.md"],
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
           "changes": [
             {
               "copy": "example/strategic-plans/first-loans.md",
@@ -309,7 +342,9 @@
       "rule": "thing-of-another",
       "refused": [
         {
-          "at": ["example/opening-hours.md"],
+          "at": [
+            "example/opening-hours.md"
+          ],
           "changes": [
             {
               "do": "another repository is read, and has its vision"
@@ -339,7 +374,9 @@
       "rule": "request-not-there",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -349,7 +386,9 @@
           ]
         },
         {
-          "at": ["example/delivery-plans/book.md"],
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -367,7 +406,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -380,10 +421,14 @@
               "to": "title: Put up the sign\nrequests:\n  - id: {new3}\n    request: 99999999-9999-4999-8999-99999999999d\n"
             }
           ],
-          "also": ["request-link-request at example/work-plans/sign.md"]
+          "also": [
+            "request-link-request at example/work-plans/sign.md"
+          ]
         },
         {
-          "at": ["example/planning-vision.md"],
+          "at": [
+            "example/planning-vision.md"
+          ],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -393,7 +438,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -403,7 +450,9 @@
           ]
         },
         {
-          "at": ["example/0001-by-name.md"],
+          "at": [
+            "example/0001-by-name.md"
+          ],
           "changes": [
             {
               "in": "example/0001-by-name.md",

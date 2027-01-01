@@ -44,7 +44,7 @@ const PROGRAM = 'agent-tools/src/plans';
 
 const TREE = {
   [`${ONTOLOGY}/planning.ttl`]: '# The terms.',
-  [`${SKILL}/assets/work-plan.md.template`]: '# The time of the agreement.',
+  [`${SKILL}/assets/work-plan.md`]: '# The time of the agreement.',
   [`${PROGRAM}/print.ts`]: '// What is printed.',
 };
 
@@ -68,7 +68,7 @@ describe('checkOnePerson', () => {
     ['a definition', `${ONTOLOGY}/planning.ttl`],
     ['a message or a comment of a query', `${ONTOLOGY}/queries/rules/agreed.rq`],
     ['a page of the ontology', `${ONTOLOGY}/README.md`],
-    ['a template', `${SKILL}/assets/work-plan.md.template`],
+    ['a template', `${SKILL}/assets/work-plan.md`],
     ['the main page of the skill', `${SKILL}/SKILL-CANONICAL.md`],
     ['what the program prints', `${PROGRAM}/print.ts`],
   ])('refuses one in %s, and names its place', async (_, file) => {
@@ -79,7 +79,7 @@ describe('checkOnePerson', () => {
   });
 
   it.each([
-    ['a case', `${ONTOLOGY}/cases/plans/story.md.case`],
+    ['a case', `${ONTOLOGY}/cases/plans/story.md`],
     ['an eval', `${SKILL}/evals/README.md`],
     ['a test', `${PROGRAM}/print.unit.test.ts`],
   ])('lets %s speak of a person in its story', async (_, file) => {

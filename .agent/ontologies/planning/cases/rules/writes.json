@@ -78,7 +78,9 @@
       "rule": "one-relation-each",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -88,7 +90,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -98,7 +102,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -108,7 +114,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -142,7 +150,9 @@
       "rule": "writes-together",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "do": "the sign does not wait for the list, and stands in the same stage"
@@ -150,7 +160,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "do": "the sign does not wait for the list, and stands in the same stage"
@@ -163,7 +175,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "do": "the sign does not wait for the list, and stands in the same stage"
@@ -176,16 +190,20 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md", "example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "do": "a second live delivery plan, with a job of its own"
             }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          ]
         },
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": [
+            "example/work-plans/alone.md"
+          ],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -252,7 +270,10 @@
           ]
         },
         {
-          "at": ["example/work-plans/label.md", "example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/label.md",
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -270,7 +291,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "do": "the sign does not wait for the list, and stands in the same stage"
@@ -283,7 +306,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "do": "the sign does not wait for the list, and stands in the same stage"
@@ -296,7 +321,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "do": "the sign does not wait for the list, and stands in the same stage"
@@ -380,82 +407,62 @@
             "to": "{sign-u}\n    path: example/docs/sign.md"
           }
         ],
-        {
-          "changes": [
-            {
-              "mainHeldThis": true
-            },
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "state: live\n",
-              "to": "state: yielded\n"
-            },
-            {
-              "keep": "agreement",
-              "of": "example/delivery-plans/shelf.md"
-            },
-            {
-              "do": "a second live delivery plan, with a job of its own"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        },
-        {
-          "changes": [
-            {
-              "do": "a second live delivery plan, with a job of its own"
-            },
-            {
-              "in": "example/delivery-plans/more-1.md",
-              "from": "state: live\nkind: bug fix",
-              "to": "state: written\nkind: bug fix"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        },
-        {
-          "changes": [
-            {
-              "do": "a second live delivery plan, with a job of its own"
-            },
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "title: The shelf and its list\n",
-              "to": "title: The shelf and its list\nconflicts_with:\n  - id: {new1}\n    plan: b0000009-0000-7000-8000-00000000002a\n"
-            },
-            {
-              "agree": "example/delivery-plans/shelf.md"
-            },
-            {
-              "mainHeldThis": true
-            }
-          ],
-          "also": [
-            "conflicting-both-live at example/delivery-plans/more-1.md",
-            "conflicting-both-live at example/delivery-plans/shelf.md",
-            "ended-with-unmet at example/strategic-plans/yard.md"
-          ]
-        },
-        {
-          "changes": [
-            {
-              "do": "a second live delivery plan, with a job of its own"
-            },
-            {
-              "in": "example/delivery-plans/more-1.md",
-              "from": "title: More of it 1\n",
-              "to": "title: More of it 1\nconflicts_with:\n  - id: {new1}\n    plan: {shelf}\n"
-            },
-            {
-              "mainHeldThis": true
-            }
-          ],
-          "also": [
-            "conflicting-both-live at example/delivery-plans/more-1.md",
-            "conflicting-both-live at example/delivery-plans/shelf.md",
-            "ended-with-unmet at example/strategic-plans/yard.md"
-          ]
-        },
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: yielded\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "do": "a second live delivery plan, with a job of its own"
+          }
+        ],
+        [
+          {
+            "do": "a second live delivery plan, with a job of its own"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "state: live\nkind: bug fix",
+            "to": "state: written\nkind: bug fix"
+          }
+        ],
+        [
+          {
+            "do": "a second live delivery plan, with a job of its own"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "title: The shelf and its list\n",
+            "to": "title: The shelf and its list\nconflicts_with:\n  - id: {new1}\n    plan: b0000009-0000-7000-8000-00000000002a\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ],
+        [
+          {
+            "do": "a second live delivery plan, with a job of its own"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "title: More of it 1\n",
+            "to": "title: More of it 1\nconflicts_with:\n  - id: {new1}\n    plan: {shelf}\n"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ],
         [
           {
             "do": "the sign does not wait for the list, and stands in the same stage"
@@ -533,7 +540,9 @@
       "rule": "update-after-within",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -569,7 +578,9 @@
       "rule": "card-writes-files",
       "refused": [
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "place": "example/shelf/"
@@ -587,7 +598,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -607,7 +620,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "copy": "example/job-cards/which-names.md",
@@ -635,7 +650,9 @@
               "to": "        command: node scripts/pairs.ts --count docs/\n"
             }
           ],
-          "also": ["path-form at example/job-cards/other.md"]
+          "also": [
+            "path-form at example/job-cards/other.md"
+          ]
         }
       ],
       "twins": [
@@ -657,7 +674,9 @@
       "rule": "proofs-cover-writes",
       "refused": [
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -672,7 +691,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -687,7 +708,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -707,7 +730,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "copy": "example/job-cards/which-names.md",
@@ -735,7 +760,9 @@
               "to": "        command: node scripts/pairs.ts --count\n"
             }
           ],
-          "also": ["path-form at example/job-cards/other.md"]
+          "also": [
+            "path-form at example/job-cards/other.md"
+          ]
         }
       ],
       "twins": [
@@ -791,7 +818,9 @@
       "rule": "card-writes-within",
       "refused": [
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -801,7 +830,9 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md"],
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -847,7 +878,10 @@
       "rule": "cards-write-apart",
       "refused": [
         {
-          "at": ["example/job-cards/which-names.md", "example/job-cards/other.md"],
+          "at": [
+            "example/job-cards/which-names.md",
+            "example/job-cards/other.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -862,7 +896,10 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md", "example/job-cards/other.md"],
+          "at": [
+            "example/job-cards/which-names.md",
+            "example/job-cards/other.md"
+          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -882,7 +919,10 @@
           ]
         },
         {
-          "at": ["example/job-cards/which-names.md", "example/job-cards/other.md"],
+          "at": [
+            "example/job-cards/which-names.md",
+            "example/job-cards/other.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -980,7 +1020,9 @@
       "rule": "reads-first-what-is-there",
       "refused": [
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -990,7 +1032,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1000,7 +1044,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "place": "example/work-plans/list.md"
@@ -1013,7 +1059,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1026,10 +1074,14 @@
               "to": "{sign-f}\n    path: example/docs/*"
             }
           ],
-          "also": ["path-form at example/work-plans/sign.md"]
+          "also": [
+            "path-form at example/work-plans/sign.md"
+          ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1042,10 +1094,14 @@
               "to": "{sign-f}\n    path: another/docs/guide.md"
             }
           ],
-          "also": ["repository-not-read at example/work-plans/sign.md"]
+          "also": [
+            "repository-not-read at example/work-plans/sign.md"
+          ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/label.md",
@@ -1060,7 +1116,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": [
+            "example/work-plans/list.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/label.md",
@@ -1095,7 +1153,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1110,7 +1170,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -1138,7 +1200,9 @@
           ]
         },
         {
-          "at": ["example/work-plans/sign.md"],
+          "at": [
+            "example/work-plans/sign.md"
+          ],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1158,7 +1222,9 @@
           ]
         },
         {
-          "at": ["example/.agent/plans/tiers/work-plans/list.md"],
+          "at": [
+            "example/.agent/plans/tiers/work-plans/list.md"
+          ],
           "changes": [
             {
               "plansOf": "example",
@@ -1220,29 +1286,26 @@
             "to": "{sign-f}\n    path: example/new/page.md"
           }
         ],
-        {
-          "changes": [
-            {
-              "do": "a second live delivery plan, with a job of its own"
-            },
-            {
-              "in": "example/delivery-plans/more-1.md",
-              "from": "title: More of it 1\n",
-              "to": "title: More of it 1\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
-            },
-            {
-              "in": "example/delivery-plans/more-1.md",
-              "from": "state: live\nkind: bug fix",
-              "to": "state: written\nkind: bug fix"
-            },
-            {
-              "in": "example/work-plans/more-1.md",
-              "from": "b000000a-0000-7000-8000-000000000032\n    path: example/docs/guide.md",
-              "to": "b000000a-0000-7000-8000-000000000032\n    path: example/shelf/list.md"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        },
+        [
+          {
+            "do": "a second live delivery plan, with a job of its own"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "title: More of it 1\n",
+            "to": "title: More of it 1\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "state: live\nkind: bug fix",
+            "to": "state: written\nkind: bug fix"
+          },
+          {
+            "in": "example/work-plans/more-1.md",
+            "from": "b000000a-0000-7000-8000-000000000032\n    path: example/docs/guide.md",
+            "to": "b000000a-0000-7000-8000-000000000032\n    path: example/shelf/list.md"
+          }
+        ],
         [
           {
             "in": "example/work-plans/list.md",
@@ -1345,11 +1408,17 @@
           },
           {
             "listOf": "example",
-            "readWith": ["example", "another"]
+            "readWith": [
+              "example",
+              "another"
+            ]
           },
           {
             "listOf": "another",
-            "readWith": ["another", "example"]
+            "readWith": [
+              "another",
+              "example"
+            ]
           },
           {
             "place": "another/.agent/plans/tiers/work-plans/list.md"

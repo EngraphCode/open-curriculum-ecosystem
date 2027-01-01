@@ -10,11 +10,23 @@ import type { Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlaceFinder } from './find-places.js';
-import { partRelationships } from './part-relationships.js';
-import { PLAN, PLANNING, RDF_TYPE, RDFS_RANGE } from './vocabulary.js';
+import { PLAN, PLANNING, RDF_TYPE, RDFS_RANGE, RDFS_SUB_PROPERTY_OF } from './vocabulary.js';
+
+const HOLDS = `${PLAN}holds`;
 
 const ofTheRun = (property: string, value: string): Quad =>
   quad(namedNode(PLANNING), namedNode(`${PLAN}${property}`), literal(value));
+
+/** Every relationship by which a plan, or a part of one, holds a part. */
+export const partRelationships = (terms: readonly Quad[]): ReadonlySet<string> =>
+  new Set(
+    terms
+      .filter(
+        ({ predicate, object }) =>
+          predicate.value === RDFS_SUB_PROPERTY_OF && object.value === HOLDS,
+      )
+      .map(({ subject }) => subject.value),
+  );
 
 /** The class in the range of each relationship by which a plan holds a part. */
 export function classesOfParts(terms: readonly Quad[]): ReadonlyMap<string, string> {
@@ -48,17 +60,14 @@ export function partFacts(
 interface ReadRepositories {
   readonly repositories: readonly string[];
   readonly registers: readonly string[];
-  /** Each folder of plans, as the key of its place. */
-  readonly folders: readonly string[];
 }
 
-/** Say which repositories were read, in which folders their plans lie, which have their register read, and which their files looked in. */
+/** Say which repositories were read, which have their register read, and which their files looked in. */
 export const runFacts = (
-  { repositories, registers, folders }: ReadRepositories,
+  { repositories, registers }: ReadRepositories,
   places: PlaceFinder,
 ): readonly Quad[] => [
   ...repositories.map((repository) => ofTheRun('readsRepository', repository)),
-  ...folders.map((folder) => ofTheRun('readsPlansIn', folder)),
   ...registers.map((repository) => ofTheRun('readsRequestsOf', repository)),
   ...places.repositories.map((repository) => ofTheRun('readsFilesOf', repository)),
 ];

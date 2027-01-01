@@ -10,6 +10,8 @@ const WORDING = '01900000-0000-7000-8000-000000000101';
 export const registerFiles = {
   '/.agent/plans/repositories.json': JSON.stringify({
     read_with: ['alpha', 'beta'],
+    left_to_another_check: [],
+    not_real: [],
     register_of_requests: 'asked/requests.json',
   }),
   '/asked/requests.json': JSON.stringify({
