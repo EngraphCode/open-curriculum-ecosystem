@@ -59,7 +59,7 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 ## A strategic plan and its limits
 
 - **Appetite:** at most ten delivery plans, fixed when the strategic plan is written. It may be set lower, and is never raised. The ten is for a time, until the owner has reviewed the planning limits, and it was four before. Those that are live, yielded, done or stopped count, and none of them is taken out or goes over to another strategic plan.
-- **The other numbers stop nothing.** When one is passed, [look at the whole, and go on](when-a-plan-meets-a-limit.md#a-number-of-plans-is-passed).
+- **The other numbers ask for a step back.** When one is passed, [look at the whole](when-a-plan-meets-a-limit.md#a-number-of-plans-is-passed). The limits of rules 17, 18 and 30 in `.agent/rules/planning-and-delivery.md` do stop a start, whatever these numbers allow.
 - **Three `active` initiatives,** and five active strategic plans across all of them. The five is for a time, until the owner has reviewed the planning limits, and it was three before. Only the owner starts an initiative.
 - **Four `live` delivery plans** over all the repositories that are read together, and one in each strategic plan. The four is for a time, and it was three before. It is three again when the first of the four has ended: whoever ends that plan [puts three back](ending-a-plan.md#the-number-of-live-plans-goes-back-to-three), in the same piece of work. No program tells them. Upkeep for which another plan yielded is none of the four: when it ends, that plan takes its place back, and the four goes on.
 

@@ -39,7 +39,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 
 ## When it needs a yes
 
-No upkeep starts before the owner has agreed to its strategic plan (`.agent/rules/planning-and-delivery.md`). The table says what else it needs.
+No upkeep starts before the owner has agreed to its strategic plan (`.agent/rules/planning-and-delivery.md`). Upkeep with no strategic plan above it does not start: ask the owner where it belongs. The table says what else it needs.
 
 | The upkeep | What it needs before it starts |
 | --- | --- |
@@ -65,7 +65,7 @@ gh pr list --repo EngraphCode/open-curriculum-ecosystem --state all --limit 1000
 
 Work that `main` has under another plan is no upkeep because its `kind` was changed: it still needs the agreement.
 
-**The list.** Under "Goes ahead without an agreement of its own" the command prints upkeep that goes ahead or has ended, with what it restores: bug fixes and maintenance of a thing in use, the answers to critical advisories on one, and maintenance of a criterion, with the strategic plan whose agreement covers it. Small maintenance that was stopped is there too. Under errors the list is printed as well, and a plan in error may be missing from it, or be on it although it is refused. It leaves out:
+**The list.** It is no leave to start: the check does not hold the rules in `.agent/rules/planning-and-delivery.md` yet. Under "Goes ahead without an agreement of its own" the command prints upkeep that goes ahead or has ended, with what it restores: bug fixes and maintenance of a thing in use, the answers to critical advisories on one, and maintenance of a criterion, with the strategic plan whose agreement covers it. Small maintenance that was stopped is there too. Under errors the list is printed as well, and a plan in error may be missing from it, or be on it although it is refused. It leaves out:
 
 - repairs and answers to advisories that were stopped;
 - delivery plans that were stopped or have not started;
@@ -88,12 +88,7 @@ Upkeep is real work, however often it comes back. **Every item takes a live plac
 
 ## The order of priority
 
-1. **Harm** to people that is happening now is outside the planning structure. Removing it is always first, wherever the thing belongs.
-2. **Critical advisories, then bug fixes,** before every initiative.
-3. **The initiatives, in the order of their `priority`.** The planning framework's is first. In each, maintenance, then features. Inward-facing work counts as features.
-4. **What reaches no initiative,** maintenance first.
-
-A repair of the planning framework waits where a feature would remove what it repairs.
+Rules 21 and 30 in `.agent/rules/planning-and-delivery.md` give the order, the active path and what overrides it. A critical advisory is a critical fix, and a bug fix is a fix. Inward-facing work counts as features.
 
 The order guides judgement. Work in hand finishes the work plan or job card that it is on, then yields.
 

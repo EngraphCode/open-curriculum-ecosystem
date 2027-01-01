@@ -2,7 +2,7 @@
 
 Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when a plan under `tiers/` waits for something.
 
-The plans command prints a work plan as ready when nothing that it states holds it back. It sees only plans that have a file. So a plan names the very thing that it waits for, or the work has no file yet.
+The plans command prints a work plan as ready when nothing that it states holds it back. That is no leave to start: the check does not hold the rules in `.agent/rules/planning-and-delivery.md` yet. It sees only plans that have a file. So a plan names the very thing that it waits for, or the work has no file yet.
 
 ## What a plan can say of another
 

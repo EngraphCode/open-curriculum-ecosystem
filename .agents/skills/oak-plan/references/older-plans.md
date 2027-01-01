@@ -28,7 +28,7 @@ What they leave unsaid:
 
 The node governs no work until it carries the whole stamp, and only the owner's word gives that. There are two exceptions:
 
-- **Upkeep for which the owner is not asked** needs no stamp. [The page on upkeep](upkeep.md#in-an-older-node) says which work that is, and what its pull request says.
+- **Upkeep that needs no yes of its own** needs no stamp, once the owner has agreed to its strategic plan. [The page on upkeep](upkeep.md#in-an-older-node) says which work that is, and what its pull request says.
 - **A node that a ratified one names:** where a ratified strategic node names the delivery node and leaves its writing to the Implementer at pickup, the delivery node's own stamp holds nothing up: to wait for it would ask the owner twice. This holds only where the ratified node, or the design it serves, fixes the mechanism. A node that would choose one goes to the owner for ratification before the build.
 
 **Many items that belong to one decision** may go on one card, which asks one yes to them all and says what that yes covers. The items stand in the node, and the owner is given no list to work through. An item that needs a decision of its own gets a card of its own.

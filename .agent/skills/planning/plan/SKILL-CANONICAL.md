@@ -20,11 +20,11 @@ The plan is committed where it belongs, its check finds no error in it, and the 
 These hold while the work runs. "The owner" is the human engineer whom the work is for.
 
 - **Work under a plan in `tiers/` starts only when its strategic plan has `agreed`** (`.agent/rules/planning-and-delivery.md`). An agreed vision, initiative or delivery plan is not enough. A new delivery plan also waits until the owner has [signed its list of objectives](references/running-a-plan.md#the-owners-own-words). Upkeep: see [when it needs a yes](references/upkeep.md#when-it-needs-a-yes).
-- **An older node, a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, with [two exceptions](references/older-plans.md#have-it-ratified). Upkeep that needs no yes of its own is one.
+- **An older node, a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, with [two exceptions](references/older-plans.md#have-it-ratified). Upkeep that needs no yes of its own is one, once its strategic plan is agreed.
 - **Only the owner loosens, drops or leaves unmet what the owner agreed,** and only the owner ends an initiative. Any other criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate, and the owner is told.
 - **Whoever takes up a work plan puts its checks in place first:** each `test`, `lint` and `tool` of its criteria, in the file that it `runs`.
 - **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met. Nor is the plan `done` before somebody who did not make it has [held it against the owner's own words](references/running-a-plan.md#the-owners-own-words).
-- **Upkeep is ordinary work, and every item [takes a place](references/upkeep.md#what-it-takes).** It goes to the owner when it is bigger than one delivery plan, or when only wording decides whether it is upkeep. So does removing the cause, at the third repair of one thing; the repair itself goes ahead.
+- **Upkeep is ordinary work, and every item [takes a place](references/upkeep.md#what-it-takes).** It goes to the owner when it is bigger than one delivery plan, or when only wording decides whether it is upkeep. So does removing the cause, at the third repair of one thing; the repair itself does not wait for that.
 - **Whoever runs the work keeps its limit:** two fixes and reruns. A mend that ends harm to people never waits for the count.
 
 ## Before You Start
@@ -32,7 +32,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 - **Is anybody being harmed now?** Go by `.agent/rules/planning-and-delivery.md`: end the harm first, then plan whatever is left. Whoever must approve a change to the live thing still does.
 - **New to the framework?** Read the first part of [the planning ontology](references/planning-ontology.md).
 - **Running a plan?** Read [the page on it](references/running-a-plan.md).
-- **Is a limit or a number of plans passed, or does one seem in the way?** Go by [the page on limits](references/when-a-plan-meets-a-limit.md), and split by [its own](references/splitting.md). A number stops nothing. Nothing goes round a limit.
+- **Is a limit or a number of plans passed, or does one seem in the way?** Go by [the page on limits](references/when-a-plan-meets-a-limit.md), and split by [its own](references/splitting.md). A passed number asks for a step back. The limits of rules 17, 18 and 30 in `.agent/rules/planning-and-delivery.md` do stop a start. Nothing goes round a limit.
 - **In another repository,** read its own rules first, in its `AGENTS.md` or `CLAUDE.md`: they say whether and how you may write there.
 - **Changing a term, a field, a limit, a check, a message or a template of the planning framework itself?** Plan it like any other work, by [its own page](references/changing-the-framework.md). What the owner set or agreed changes only on the owner's word. For a fault you find there, read [its first part](references/changing-the-framework.md#a-fault-that-you-find).
 
@@ -106,11 +106,11 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 ### 6. Check it
 
-Before each commit that changes a plan, stage every change under that repository's `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error: one about a limit goes by the page on limits.
+Before each commit that changes a plan, stage every change under that repository's `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error: one about a limit goes by the page on limits. A pass is no leave to start work: the check does not hold the rules in `.agent/rules/planning-and-delivery.md` yet.
 
 ### 7. Have it agreed
 
-**Ask for `agreed` only on a new strategic plan, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a changed text asks for a new one. Only `state`, `requests` and `paused` may change without one. An agreed outline on `main` may gain `checkpoints` and `stages`, and nothing else. A sketch that becomes `active`, and an `inactive` initiative that does, need a new yes: the earlier one started nothing. Work under a new strategic plan waits for it. Under an agreed strategic or delivery plan nothing needs its own `agreed`, but the owner signs each new delivery plan's list of objectives.
+**Ask for `agreed` only on a new strategic plan, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a changed text asks for a new one. Only `state`, `requests` and `paused` may change without one. An agreed outline on `main` may gain `checkpoints` and `stages`, and nothing else. A sketch that becomes `active`, and an `inactive` initiative that does, need a new yes: the earlier one started nothing. Work starts only under an agreed strategic plan: a yes to the delivery plan alone starts nothing. Under an agreed strategic plan nothing needs its own `agreed`, but the owner signs each new delivery plan's list of objectives.
 
 ### 8. Change it, and end it
 

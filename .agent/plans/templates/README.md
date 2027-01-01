@@ -18,7 +18,8 @@ come from the [closed registry](../impact-areas.md).
 Copy the skeleton from inside the template's fenced block, fill it,
 delete the guidance. Every plan made from these templates is born
 `status: sketch` and governs no work until its ratification stamp is
-complete, but for [upkeep that needs no yes](../../skills/planning/plan/references/upkeep.md#in-an-older-node).
+complete, but for [upkeep that needs no yes of its own](../../skills/planning/plan/references/upkeep.md#in-an-older-node),
+once the owner has agreed to its strategic plan.
 
 A plan may keep a decision log; its rows are captures, never a ruling's
 durable home — the plan skill's `references/older-plans.md` ("A row in a
