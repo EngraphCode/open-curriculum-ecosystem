@@ -6,7 +6,8 @@ import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
 import { gitOver } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
-import { deliveryPlanText, NOW, workPlanText } from './test-helpers/samples.js';
+import { NOW } from './test-helpers/samples.js';
+import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
 import { PLAN, PLANNING } from './vocabulary.js';
 
@@ -34,9 +35,9 @@ WHERE {
 /** The checkout of `alpha`, with its plans in their folder and one in the folder that is passed over. */
 const alpha: Tree = {
   ...ontologyTree,
-  '/alpha/.agent/plans/tiers/delivery-plan.md': deliveryPlanText,
-  '/alpha/.agent/plans/tiers/work-plan.md': workPlanText(),
-  [`/alpha/${OLD}/a.md`]: deliveryPlanText,
+  '/alpha/.agent/plans/tiers/delivery-plan.ttl': deliveryPlanTurtle,
+  '/alpha/.agent/plans/tiers/work-plan.ttl': workPlanTurtle(),
+  [`/alpha/${OLD}/a.ttl`]: deliveryPlanTurtle,
   [`/alpha/${OLD}/guide.md`]: '# How to draw',
   '/alpha/docs/pages/b.md': '# A page',
 };
@@ -78,11 +79,11 @@ describe('the lists of a repository', () => {
     ]);
   });
 
-  it.each(['records/non-compliant-plans-2/a.md', 'non-compliant-plans/a.md', 'docs/drawn/a.md'])(
+  it.each(['records/non-compliant-plans-2/a.ttl', 'non-compliant-plans/a.ttl', 'docs/drawn/a.ttl'])(
     'pass over no plan in another folder, as %s',
     async (file) => {
       const { exitCode, output } = await runWith(JSON.stringify(NO_ENTRY), {
-        more: { [`/alpha/${file}`]: deliveryPlanText },
+        more: { [`/alpha/${file}`]: deliveryPlanTurtle },
       });
 
       expect(exitCode).toBe(1);
@@ -94,7 +95,7 @@ describe('the lists of a repository', () => {
     'read no template and no page of a case as a plan, such as %s',
     async (file) => {
       const { exitCode, output } = await runWith(JSON.stringify(NO_ENTRY), {
-        more: { [`/alpha/${file}`]: deliveryPlanText },
+        more: { [`/alpha/${file}`]: deliveryPlanTurtle },
       });
 
       expect(exitCode).toBe(0);
@@ -104,7 +105,7 @@ describe('the lists of a repository', () => {
 
   it('refuse a file with the ending of a template in the folder of plans, where a plan could hide', async () => {
     const { errors } = await runWith(JSON.stringify(NO_ENTRY), {
-      more: { '/alpha/.agent/plans/tiers/plan.md.template': deliveryPlanText },
+      more: { '/alpha/.agent/plans/tiers/plan.md.template': deliveryPlanTurtle },
     });
 
     expect(errors.join('\n')).toMatch(/^stray-file: .*plan\.md\.template is no plan/u);
@@ -114,7 +115,7 @@ describe('the lists of a repository', () => {
     const lists = JSON.stringify(NO_ENTRY);
     const { exitCode } = await runWith(lists, {
       onMain: lists,
-      moreOnMain: { [`${OLD}/a.md`]: deliveryPlanText },
+      moreOnMain: { [`${OLD}/a.ttl`]: deliveryPlanTurtle },
     });
 
     expect(exitCode).toBe(0);

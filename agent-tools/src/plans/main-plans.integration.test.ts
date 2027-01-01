@@ -8,7 +8,8 @@ import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
 import { endedWith, gitOver, type GitTree } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
-import { deliveryPlanText, NOW, WORK_PLAN, workPlanText } from './test-helpers/samples.js';
+import { DELIVERY_PLAN, NOW, WORK_PLAN, workPlanText } from './test-helpers/samples.js';
+import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
 import { RULE_BASE } from './vocabulary.js';
 
@@ -33,8 +34,8 @@ rule:had-this-id a sh:PropertyShape ; sh:path plan:idBefore ;
 
 const asOnMain: Tree = {
   [LISTS]: LISTED,
-  [`${TIERS}/delivery-plan.md`]: deliveryPlanText,
-  [`${TIERS}/work-plan.md`]: workPlanText(),
+  [`${TIERS}/delivery-plan.ttl`]: deliveryPlanTurtle,
+  [`${TIERS}/work-plan.ttl`]: workPlanTurtle(),
 };
 
 const inAlpha = (tree: Tree): Tree =>
@@ -217,8 +218,11 @@ describe('the commit of main that plans are compared with', () => {
   });
 });
 
-const work = `${TIERS}/work-plan.md`;
-const outside = 'docs/pages/work-plan.md';
+const work = `${TIERS}/work-plan.ttl`;
+const outside = 'docs/pages/work-plan.ttl';
+/** Where the same plan stood on main while it was a page of Markdown. */
+const workPage = `${TIERS}/work-plan.md`;
+const outsidePage = 'docs/pages/work-plan.md';
 const hadId = (path: string): string => `(alpha/${path}): had-this-id: it had this id`;
 
 describe('the print', () => {
@@ -246,26 +250,39 @@ describe('the id that a plan had on main', () => {
   it.each<[string, Setting, string]>([
     ['as it stands', {}, work],
     [
-      'where it stood in quotes',
-      { onMain: { ...asOnMain, [work]: workPlanText().replace(WORK_PLAN, `"${WORK_PLAN}"`) } },
+      'where it was a page, with the id in quotes',
+      {
+        onMain: {
+          ...mainWithout(work),
+          [workPage]: workPlanText().replace(WORK_PLAN, `"${WORK_PLAN}"`),
+        },
+      },
       work,
     ],
     [
       'where another line of the page starts as an id does',
-      { onMain: { ...asOnMain, [work]: workPlanText().replace('id: ', '# a note\nid: ') } },
+      {
+        onMain: {
+          ...mainWithout(work),
+          [workPage]: workPlanText().replace('id: ', '# a note\nid: '),
+        },
+      },
       work,
     ],
     [
       'where the plan was moved',
       {
-        today: { ...asOnMain, [work]: '', [`${TIERS}/new/plan.md`]: workPlanText() },
-        moved: { [work]: `${TIERS}/new/plan.md` },
+        today: { ...asOnMain, [work]: '', [`${TIERS}/new/plan.ttl`]: workPlanTurtle() },
+        moved: { [work]: `${TIERS}/new/plan.ttl` },
       },
-      `${TIERS}/new/plan.md`,
+      `${TIERS}/new/plan.ttl`,
     ],
     [
       'where the plan lies outside the folder of plans',
-      { today: { ...asOnMain, [work]: '', [outside]: workPlanText() }, moved: { [work]: outside } },
+      {
+        today: { ...asOnMain, [work]: '', [outside]: workPlanTurtle() },
+        moved: { [work]: outside },
+      },
       outside,
     ],
   ])('is known %s', async (_, { today, ...setting }, path) => {
@@ -279,7 +296,7 @@ describe('the id that a plan had on main', () => {
   });
 
   it('is that of main also where git does not say that the file has changed', async () => {
-    const today = { ...asOnMain, [work]: workPlanText().replace(WORK_PLAN, OTHER_ID) };
+    const today = { ...asOnMain, [work]: workPlanTurtle().replace(WORK_PLAN, OTHER_ID) };
     const { output } = await run({ today, says: { diff: ok('') } });
 
     expect(output.join('\n')).toContain(hadId(work));
@@ -299,7 +316,7 @@ SELECT ?subject (sh:Violation AS ?severity) (CONCAT("it was at ", ?was) AS ?mess
   ?subject plan:filePath ?is . GRAPH plan:onMain { ?subject plan:filePath ?was } FILTER(?is != ?was)
 }`;
   const rules = { 'moved.rq': MOVED };
-  const lyingAt = (place: string): Tree => ({ ...mainWithout(work), [place]: workPlanText() });
+  const lyingAt = (place: string): Tree => ({ ...mainWithout(work), [place]: workPlanTurtle() });
 
   it.each<[string, Tree]>([
     ['in the folder of plans', asOnMain],
@@ -312,9 +329,9 @@ SELECT ?subject (sh:Violation AS ?severity) (CONCAT("it was at ", ?was) AS ?mess
   });
 
   it.each<[string, string, string, string]>([
-    ['into the folder of plans', outside, work, '../../../docs/pages/work-plan.md'],
-    ['out of it', work, outside, 'work-plan.md'],
-    ['inside it', work, `${TIERS}/new/plan.md`, 'work-plan.md'],
+    ['into the folder of plans', outside, work, '../../../docs/pages/work-plan.ttl'],
+    ['out of it', work, outside, 'work-plan.ttl'],
+    ['inside it', work, `${TIERS}/new/plan.ttl`, 'work-plan.ttl'],
   ])('is another for a plan that moved %s', async (_, before, now, was) => {
     const setting = { today: lyingAt(now), onMain: lyingAt(before), moved: { [before]: now } };
     const { output } = await run({ ...setting, rules });
@@ -325,12 +342,20 @@ SELECT ?subject (sh:Violation AS ?severity) (CONCAT("it was at ", ?was) AS ?mess
 
 describe('a plan on main', () => {
   it.each<[string, Tree, RegExp]>([
-    ['has bad front matter', { [work]: '---\ntitle: [\n---\n' }, /work-plan\.md: /u],
-    ['has no front matter', { [work]: 'only words' }, /work-plan\.md: /u],
-    ['has no id', { [work]: workPlanText().replace(`id: ${WORK_PLAN}\n`, '') }, /work-plan\.md: /u],
-    ['lies elsewhere and is broken', { [outside]: '---\ntype: WorkPlan\n' }, /docs\/pages/u],
-    ['has a type that nobody knows', { [outside]: '---\ntype: Wrok\ncriteria: a\n---\n' }, /type/u],
-    ['has the id of another', { [outside]: workPlanText() }, /is taken by/u],
+    ['has bad front matter', { [workPage]: '---\ntitle: [\n---\n' }, /work-plan\.md: /u],
+    ['has no front matter', { [workPage]: 'only words' }, /work-plan\.md: /u],
+    [
+      'has no id',
+      { [workPage]: workPlanText().replace(`id: ${WORK_PLAN}\n`, '') },
+      /work-plan\.md: /u,
+    ],
+    ['lies elsewhere and is broken', { [outsidePage]: '---\ntype: WorkPlan\n' }, /docs\/pages/u],
+    [
+      'has a type that nobody knows',
+      { [outsidePage]: '---\ntype: Wrok\ncriteria: a\n---\n' },
+      /type/u,
+    ],
+    ['has the id of another', { [outside]: workPlanTurtle() }, /is taken by/u],
   ])('is refused where it %s, also when today it is mended', async (_, more, said) => {
     const { exitCode, errors } = await run({ onMain: { ...asOnMain, ...more } });
 
@@ -348,9 +373,9 @@ describe('a plan on main', () => {
   it.each<[string, Tree, readonly string[]]>([
     [
       'has fields and a page of another form',
-      { [work]: old },
+      { [work]: '', [workPage]: old },
       [
-        `Write the terms (alpha/${work}) does not have today's form`,
+        `Write the terms (alpha/${workPage}) does not have today's form`,
         'judged_by is not a field here',
         'No plan has the heading "Gone"',
         'Compared as it was typed: Line 16: HTML is written here',
@@ -358,19 +383,19 @@ describe('a plan on main', () => {
     ],
     [
       'has a type that nobody knows, and an id',
-      { [work]: '', [outside]: workPlanText().replace('type: WorkPlan', 'type: Wrok') },
-      [`(alpha/${outside}) does not have today's form`, 'type "Wrok"'],
+      { [work]: '', [outsidePage]: workPlanText().replace('type: WorkPlan', 'type: Wrok') },
+      [`(alpha/${outsidePage}) does not have today's form`, 'type "Wrok"'],
     ],
     [
       'has no type, and an id',
-      { [work]: '', [outside]: workPlanText().replace('type: WorkPlan\n', '') },
+      { [work]: '', [outsidePage]: workPlanText().replace('type: WorkPlan\n', '') },
       ['it has `criteria`, which only a plan has, and no known `type`'],
     ],
   ])('is read as far as it goes where it %s, and the print names what', async (_, more, said) => {
     const onMain = Object.fromEntries(
       Object.entries({ ...asOnMain, ...more }).filter(([, text]) => text !== ''),
     );
-    const moved = { [outside]: work };
+    const moved = { [outsidePage]: work };
     const { output, errors } = await run({ onMain, moved });
     const print = output.join('\n');
 
@@ -383,7 +408,10 @@ describe('a plan on main', () => {
   });
 
   it('is no measure for the plan here, whose fault is refused all the same', async () => {
-    const both = { ...asOnMain, [work]: old };
+    const both = {
+      ...asOnMain,
+      [work]: workPlanTurtle().replace('p:title', 'p:colour "red" ; p:title'),
+    };
     const { exitCode, output } = await run({ today: both, onMain: both });
 
     expect(exitCode).toBe(1);
@@ -412,7 +440,7 @@ describe('a plan on main', () => {
   });
 
   it('may link to a plan that is in no file there, since that may be in another repository', async () => {
-    const { errors } = await run({ onMain: mainWithout(`${TIERS}/delivery-plan.md`) });
+    const { errors } = await run({ onMain: mainWithout(`${TIERS}/delivery-plan.ttl`) });
 
     expect(errors).toStrictEqual([]);
   });
@@ -431,11 +459,11 @@ describe('a plan on main', () => {
   });
 
   it('is missed nowhere where it now lies in the one folder that is passed over', async () => {
-    const old = 'records/non-compliant-plans/a.md';
+    const old = 'records/non-compliant-plans/a.ttl';
     const { output, errors } = await run({
       today: { ...asOnMain, [old]: withOtherIds() },
-      onMain: { ...asOnMain, 'docs/a.md': withOtherIds() },
-      moved: { 'docs/a.md': old },
+      onMain: { ...asOnMain, 'docs/a.ttl': withOtherIds() },
+      moved: { 'docs/a.ttl': old },
     });
 
     expect(errors).toStrictEqual([]);
@@ -448,8 +476,8 @@ describe('a plan on main', () => {
     async (now) => {
       const { output, errors } = await run({
         today: { ...asOnMain, [now]: withOtherIds() },
-        onMain: { ...asOnMain, 'docs/a.md': withOtherIds() },
-        moved: { 'docs/a.md': now },
+        onMain: { ...asOnMain, 'docs/a.ttl': withOtherIds() },
+        moved: { 'docs/a.ttl': now },
       });
 
       expect(errors).toStrictEqual([]);
@@ -466,5 +494,5 @@ describe('a plan on main', () => {
 });
 
 function withOtherIds(): string {
-  return deliveryPlanText.replace(/^id: .*$/mu, `id: ${OTHER_ID}`);
+  return deliveryPlanTurtle.replaceAll(DELIVERY_PLAN, OTHER_ID);
 }

@@ -13,10 +13,10 @@ import { PLAN, PLANNING, RULE_BASE } from '../vocabulary.js';
 export const DELIVERY_PLAN = '01900000-0000-7000-8000-000000000001';
 export const WORK_PLAN = '01900000-0000-7000-8000-000000000002';
 export const CRITERION = '01900000-0000-7000-8000-000000000003';
-const PROOF = '01900000-0000-7000-8000-000000000004';
+export const PROOF = '01900000-0000-7000-8000-000000000004';
 
 /** The fields that a test changes. Each has a value that breaks no rule. */
-interface WorkPlanFields {
+export interface WorkPlanFields {
   readonly proofKind?: string;
   readonly agreedAt?: string;
 }

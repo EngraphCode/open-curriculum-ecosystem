@@ -9,7 +9,7 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 3. **Did it work before?** For a bug fix, find the earlier commit or day when it did, and show that it now fails. What never worked is new work: go back to step 1 of the skill.
 4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.
 5. **Is it upkeep at all?** Use the test in the next section.
-6. **Place it** by the table. As long as the repository has no `tiers/planning-vision.md` in `.agent/plans/`, nothing in the table passes the check, and a repair that needs a file is [an older node](older-plans.md). Only a change that is quicker to make than its plan is to write, and that also has a low impact, [needs none](#with-no-plan-file).
+6. **Place it** by the table. As long as the repository has no `tiers/planning-vision.ttl` in `.agent/plans/`, nothing in the table passes the check, and a repair that needs a file is [an older node](older-plans.md). Only a change that is quicker to make than its plan is to write, and that also has a low impact, [needs none](#with-no-plan-file).
 
 | The work                                           | What it points to                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |

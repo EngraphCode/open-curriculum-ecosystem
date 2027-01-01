@@ -3,35 +3,32 @@
 ## Writing a plan
 
 **First, look for a vision.** Every plan leads up to the vision of its repository, so as long as there is no
-`.agent/plans/tiers/planning-vision.md` in it, the check refuses the repository, and no other plan in it passes.
+`.agent/plans/tiers/planning-vision.ttl` in it, the check refuses the repository, and no other plan in it passes.
 So where there is none, first ask the owner for a vision: it stands only once they have agreed to it. Work that cannot
 wait for that goes in [an older node](../../skills/planning/plan/references/older-plans.md), which does not make the
 check pass.
 
 You need nothing else on this page to write a plan. A plan is one file, and a program checks it.
-The file is a Markdown page, whose name ends in `.md`, or it is Turtle, whose name ends in `.ttl`. The same rules hold for
-both. A plan stands in one form: a page and a Turtle file with the same `id`, both there together, are refused as
-`duplicate-id`. The templates below are pages.
+The file is Turtle, and its name ends in `.ttl`. A plan in Markdown is refused, as `plan-not-turtle`. The templates below are
+still pages: they say what each field and each section of a plan holds.
 
-1. **Choose the level, and copy its template** into the folder of that level, under a file name of your own that
-   ends in `.md`, without `.template`. The folders lie in the folder of plans of your repository, which is
+1. **Choose the level, and read its template.** Write the plan as Turtle in the folder of that level, under a file name of
+   your own that ends in `.ttl`. The folders lie in the folder of plans of your repository, which is
    `.agent/plans/tiers/` here.
 
    | Level          | What it is                                    | Template                                                                   | Where the plan goes         |
    | -------------- | --------------------------------------------- | -------------------------------------------------------------------------- | --------------------------- |
-   | Vision         | What the repository is for                    | [`vision.md.template`](../../skills/planning/plan/assets/vision.md.template)                 | `planning-vision.md`        |
-   | Initiative     | A change that is wanted, and for whom         | [`initiative.md.template`](../../skills/planning/plan/assets/initiative.md.template)         | `initiatives/<name>.md`     |
-   | Strategic plan | One bet on how to bring that change about     | [`strategic-plan.md.template`](../../skills/planning/plan/assets/strategic-plan.md.template) | `strategic-plans/<name>.md` |
-   | Delivery plan  | One result that people can use, and its jobs  | [`delivery-plan.md.template`](../../skills/planning/plan/assets/delivery-plan.md.template)   | `delivery-plans/<name>.md`  |
-   | Work plan      | One job of a few minutes for an agent         | [`work-plan.md.template`](../../skills/planning/plan/assets/work-plan.md.template)           | `work-plans/<name>.md`      |
-   | Job card       | A small piece of a job that leaves no choices | [`job-card.md.template`](../../skills/planning/plan/assets/job-card.md.template)             | `job-cards/<name>.md`       |
+   | Vision         | What the repository is for                    | [`vision.md.template`](../../skills/planning/plan/assets/vision.md.template)                 | `planning-vision.ttl`       |
+   | Initiative     | A change that is wanted, and for whom         | [`initiative.md.template`](../../skills/planning/plan/assets/initiative.md.template)         | `initiatives/<name>.ttl`    |
+   | Strategic plan | One bet on how to bring that change about     | [`strategic-plan.md.template`](../../skills/planning/plan/assets/strategic-plan.md.template) | `strategic-plans/<name>.ttl`|
+   | Delivery plan  | One result that people can use, and its jobs  | [`delivery-plan.md.template`](../../skills/planning/plan/assets/delivery-plan.md.template)   | `delivery-plans/<name>.ttl` |
+   | Work plan      | One job of a few minutes for an agent         | [`work-plan.md.template`](../../skills/planning/plan/assets/work-plan.md.template)           | `work-plans/<name>.ttl`     |
+   | Job card       | A small piece of a job that leaves no choices | [`job-card.md.template`](../../skills/planning/plan/assets/job-card.md.template)             | `job-cards/<name>.ttl`      |
 
-   In Turtle, the file has the same path but for its ending, `.ttl`.
-
-2. **Fill it in** as its comments say, and take the comments out. Each plan names the one above it by its `id`. Where
+2. **Fill it in** as the comments of the template say. Each plan names the one above it by its `id`. Where
    you write plans that name each other, get their ids first: `pnpm agent-tools:plans --ids 5` prints five.
-3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the other ids and the version. Do this after each change.
-   In Turtle it writes the version and, for a job card, whose id is its version, the address of the card: take every other id
+3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the version. Do this after each change.
+   It also writes, for a job card, whose id is its version, the address of the card. Take every other id
    from `--ids`.
 4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
    prints which work is ready.
@@ -88,11 +85,11 @@ and `over-size` among them.
 
 **One folder of plans is passed over,** in every repository: `records/non-compliant-plans/`. No list can name another.
 The templates and the plans of the cases are no plans of a repository, and are known by their endings, `.md.template` and
-`.md.case`. A plan ends in `.md` or `.ttl`, so neither is read as one. In the folder of plans a file with any other ending
+`.md.case`. A plan ends in `.ttl`, and a page in Markdown in `.md`, so neither is read as one. In the folder of plans a file with any other ending
 is refused, so a plan cannot be hidden there by its name. A case names a page without `.case`.
 
-**A plan that is a Markdown page is refused,** by `prose-not-in-entries`, since a page has no word for an entry. The templates and
-the cases are still pages.
+**A plan that is a Markdown page is refused,** wherever it lies, by the one error `plan-not-turtle`, before any rule is run. The
+templates and the cases are still pages, and the rules are told the path of a case's page with the ending `.ttl`.
 
 The families of the rules that are queries:
 

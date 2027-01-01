@@ -20,7 +20,7 @@
             }
           ],
           "says": {
-            "example/vision.md": "The file is at `vision.md`. In the folder of plans, a plan of its level lies at `planning-vision.md` or `.ttl`. Move the file, or mend its `type`."
+            "example/vision.md": "The file is at `vision.ttl`. In the folder of plans, a plan of its level lies at `planning-vision.ttl`. Move the file, or mend its `type`."
           }
         },
         {
@@ -32,7 +32,7 @@
             }
           ],
           "says": {
-            "example/strategic-plans/list.md": "The file is at `strategic-plans/list.md`. In the folder of plans, a plan of its level lies at `work-plans/<name>.md` or `.ttl`. Move the file, or mend its `type`."
+            "example/strategic-plans/list.md": "The file is at `strategic-plans/list.ttl`. In the folder of plans, a plan of its level lies at `work-plans/<name>.ttl`. Move the file, or mend its `type`."
           }
         },
         {
@@ -44,7 +44,7 @@
             }
           ],
           "says": {
-            "example/work-plans/shelf/list.md": "The file is at `work-plans/shelf/list.md`. In the folder of plans, a plan of its level lies at `work-plans/<name>.md` or `.ttl`. Move the file, or mend its `type`."
+            "example/work-plans/shelf/list.md": "The file is at `work-plans/shelf/list.ttl`. In the folder of plans, a plan of its level lies at `work-plans/<name>.ttl`. Move the file, or mend its `type`."
           }
         }
       ],

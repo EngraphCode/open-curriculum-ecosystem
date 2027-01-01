@@ -10,8 +10,8 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { GitRunner } from '../coordination/git.js';
 import { readFilesOf } from './checkout-files.js';
 import type { CouldNotRunError } from './command-result.js';
-import type { PlanFile, PlanFileSystem, TextFile } from './file-system.js';
-import { findLate, tellInFolder, tellPlan, type Late, type Untold } from './find-plans.js';
+import type { PlanFile, PlanFileSystem } from './file-system.js';
+import { hasLatePlan, isMarkdown, isMoreThanWords, tellPlan } from './find-plans.js';
 import { isNotRead, listsOf } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import type { ReadLists } from './print-lists.js';
@@ -48,14 +48,12 @@ export function checkoutOf(
 
 /** What the files of a checkout are. */
 interface Survey {
-  /** Every plan that is to be read and lies outside the folder of plans, or in a README there, by its path from the top. */
+  /** Every plan that is to be read and lies outside the folder of plans, by its path from the top. */
   readonly elsewhere: readonly PlanFile[];
   /** How many plans lie in the folder that is passed over. */
   readonly passedOver: number;
-  /** Each file that is taken for a plan and has no type of one, in words. */
-  readonly untold: readonly string[];
-  /** Each file with a front matter that something stands before, in words. */
-  readonly late: readonly string[];
+  /** The path of each page of Markdown that is taken for a plan, which only Turtle is. */
+  readonly pages: readonly string[];
 }
 
 /** The same, with every file that it was made from, and those that cannot be read. */
@@ -64,80 +62,39 @@ interface Surveyed extends Survey, Pick<ReadFiles, 'unread'> {
   readonly texts: readonly PlanFile[];
 }
 
-const inQuotes = (types: readonly string[]): string => `"${types.join('", "')}"`;
-
-function untoldInWords(file: string, { field, types }: Untold): string {
-  const typed = types.length === 0 ? 'no type' : `the type ${inQuotes(types)}`;
-  const known = field === undefined ? 'in the folder of plans' : `\`${field}\``;
-  return `${file} (${known}, with ${typed})`;
-}
-
-const lateInWords = (file: string, { line, types }: Late): string =>
-  `${file} (line ${String(line)}, ${inQuotes(types)})`;
-
 /** The files of a checkout: those that were read from its folder of plans, and all others. */
 interface Files {
   readonly inFolder: readonly PlanFile[];
   readonly others: readonly PlanFile[];
 }
 
-/** What a file that is read is refused for, in words, or whether it is a plan. */
-interface Judged {
-  readonly late?: string;
-  readonly untold?: string;
-  readonly isPlan: boolean;
-}
-
-function judge({ path }: TextFile, told: ReturnType<typeof tellPlan>, late?: Late): Judged {
-  if (late !== undefined) {
-    return { late: lateInWords(path, late), isPlan: false };
-  }
-  return told === undefined || told === 'plan'
-    ? { isPlan: told === 'plan' }
-    : { untold: untoldInWords(path, told), isPlan: false };
-}
-
 /** Say of each file what it is. */
 function survey({ inFolder, others }: Files, plansFolder: string, words: PlanWords): Survey {
-  let passedOver = 0;
   const isRead = new Set(inFolder);
-  const judged: (readonly [PlanFile, Judged])[] = [];
-  for (const file of [...inFolder, ...others]) {
+  const isPlan = ({ text }: PlanFile): boolean => tellPlan(text, words) !== undefined;
+  /** A page in the folder of plans is one of them, unless it is a README with words about them. */
+  const isPlanPage = (file: PlanFile): boolean => {
     const isHere = file.path.startsWith(plansFolder);
-    const told = isHere
-      ? tellInFolder(file.text, isRead.has(file), words)
-      : tellPlan(file.text, words);
-    if (isNotRead(file.path)) {
-      passedOver += Number(told !== undefined);
-    } else {
-      judged.push([file, judge(file, told, findLate(file.text, words, isHere))]);
-    }
-  }
+    return (
+      isRead.has(file) ||
+      hasLatePlan(file.text, words, isHere) ||
+      (isHere ? isMoreThanWords(file.text, words) : isPlan(file))
+    );
+  };
+  const all = [...inFolder, ...others];
+  const read = all.filter(({ path }) => !isNotRead(path));
   return {
-    passedOver,
-    elsewhere: judged.flatMap(([file, { isPlan }]) => (isPlan && !isRead.has(file) ? [file] : [])),
-    late: judged.flatMap(([, { late }]) => late ?? []),
-    untold: judged.flatMap(([, { untold }]) => untold ?? []),
+    passedOver: all.filter((file) => isNotRead(file.path) && isPlan(file)).length,
+    elsewhere: read.filter((file) => !isMarkdown(file.path) && !isRead.has(file)),
+    pages: read.filter((file) => isMarkdown(file.path) && isPlanPage(file)).map(({ path }) => path),
   };
 }
 
-/** Say of files that are taken for plans what to do with each. */
-const noKnownType = (
-  repository: string,
-  untold: readonly string[],
-  { levels }: PlanWords,
-): CouldNotRunError => ({
-  name: 'no-known-type',
+/** Say of pages that are taken for plans what to do with each. */
+const notTurtle = (repository: string, pages: readonly string[]): CouldNotRunError => ({
+  name: 'plan-not-turtle',
   message: onOneLine(
-    `${repository}: these files have a field that only a plan has, or lie in the folder of plans, and have no \`type\` that is known there: ${untold.join('; ')}. In a plan, write one of these as the \`type\`: ${[...levels].join(', ')}. In a page that is no plan, give the field another name, or move the page out of the folder.`,
-  ),
-});
-
-/** Say of front matter that comes late where it has to stand. */
-const lateFrontMatter = (repository: string, late: readonly string[]): CouldNotRunError => ({
-  name: 'late-front-matter',
-  message: onOneLine(
-    `${repository}: something stands before the front matter of these files, so nothing would read the plan: ${late.join('; ')}. In a plan, make its \`---\` the first line of the file. In a page that shows an example, put the example in a code fence.`,
+    `${repository}: a plan is Turtle, in a file whose name ends in .ttl, and these are Markdown: ${pages.join(', ')}. Write each plan as Turtle at the same path but for the ending, and take the Markdown file out. Move a page that is no plan out of the folder of plans. Elsewhere, take out of it the \`type\` or the field that only a plan has, or put an example in a code fence.`,
   ),
 });
 
@@ -146,11 +103,11 @@ export interface FromCheckout extends Pick<ReadFiles, 'unread'> {
   readonly lists: ReadLists;
   /** Every plan, those of the folder of plans first. */
   readonly plans: readonly PlanFile[];
-  /** Every Markdown file, a plan or not, and the page of every plan that is Turtle. */
+  /** Every Markdown file that is no plan, and the page of every plan. */
   readonly texts: readonly PlanFile[];
 }
 
-/** Survey the files of a checkout, and refuse those of which it cannot be told whether they are plans. */
+/** Survey the files of a checkout, and refuse each plan that is a page of Markdown. */
 async function surveyOf(
   { repository }: Pick<ReadLists, 'repository'>,
   { top, plansFolder }: Checkout,
@@ -163,12 +120,9 @@ async function surveyOf(
   }
   const { unread, inFolder: own, others } = files.value;
   const found = survey({ inFolder: own, others }, plansFolder, sources.words);
-  if (found.late.length > 0) {
-    return err(lateFrontMatter(repository, found.late));
-  }
-  return found.untold.length === 0
+  return found.pages.length === 0
     ? ok({ ...found, inFolder: own, texts: others, unread })
-    : err(noKnownType(repository, found.untold, sources.words));
+    : err(notTurtle(repository, found.pages));
 }
 
 /**

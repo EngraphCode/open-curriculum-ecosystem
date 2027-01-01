@@ -73,16 +73,21 @@ function faultOfText(text: string): string | undefined {
   return faultOfNames(repository, names) ?? inside;
 }
 
+/** The folder of a file, ended by `/`, or nothing where it is in none. */
+const folderOf = (file: string): string => file.slice(0, file.lastIndexOf('/') + 1);
+
 /** Each folder in which a run found the plans of a repository, as the key of its place. A plan that lies elsewhere tells of none. */
 export const foldersOfPlans = (
   plans: readonly Pick<PlanText, 'repository' | 'path' | 'pathInGraph'>[],
 ): readonly string[] => [
   ...new Set(
     plans
-      .filter(({ path, pathInGraph = path }) => path.endsWith(pathInGraph))
-      .map(({ repository, path, pathInGraph = path }) =>
-        keyOf(`${repository}/${path.slice(0, path.length - pathInGraph.length)}`),
-      ),
+      .map(({ repository, path, pathInGraph = path }) => ({
+        folder: `${repository}/${folderOf(path)}`,
+        below: folderOf(pathInGraph),
+      }))
+      .filter(({ folder, below }) => folder.endsWith(`/${below}`))
+      .map(({ folder, below }) => keyOf(folder.slice(0, folder.length - below.length))),
   ),
 ];
 

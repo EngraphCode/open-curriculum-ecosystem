@@ -1,6 +1,6 @@
 # Looks for a field of prose that holds a text and has no entry beside it. The program joins the entries of a field into its text, so the graph holds both, and a text with no entry was typed whole.
 # Which fields hold prose is said by `plan:isProse` of each property, and `ontology-prose` refuses a property that does not say it. So no field is named here but `whoGains`, which becomes gains.
-# A plan that is a Markdown page is refused by this, since a page has no word for an entry. Records and requests are no plans, and are passed over too.
+# A plan is Turtle, and one in Markdown is refused before any rule is run. Records and requests are no plans, and are passed over too.
 # The program makes the text of `whoGains` from gains that are data, and makes gains from a text of `whoGains`, so the graph holds both, whichever the file has. The address tells nothing: a file may give a gain the address that the program would make.
 # The entries tell. Where a gain of the plan has one, the file holds gains, and each text of each of them is judged. Where none has one, `whoGains` is judged, and is refused once for all of it.
 PREFIX plan: <https://example.org/oce/planning#>

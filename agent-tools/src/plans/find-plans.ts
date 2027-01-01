@@ -30,45 +30,32 @@ interface Field {
   readonly value: unknown;
 }
 
-/** The fields at the top of a front matter, and whether all of it is good YAML. */
-interface Read {
-  readonly fields: readonly Field[];
-  readonly isGood: boolean;
-}
-
 /** What an editor may leave before the first line, which would hide the front matter after it. */
 const BEFORE_THE_MARK = /^\uFEFF?(?:[ \t]*\r?\n)*/u;
 
 /** The text without what hides a front matter: that, and the null after each letter of a file in UTF-16. */
 const laidBare = (text: string): string => text.replaceAll('\0', '').replace(BEFORE_THE_MARK, '');
 
-/** The fields of some YAML, as far as they can be read. */
-function readYaml(source: string): Read {
-  const documents = [...parseAllDocuments(source, { uniqueKeys: false })];
-  return {
-    isGood: documents.every(({ errors }) => errors.length === 0),
-    fields: documents.flatMap((document) =>
-      isMap(document.contents)
-        ? document.contents.items.map(({ key, value }) => ({
-            key,
-            value: isAlias(value) ? value.resolve(document) : value,
-          }))
-        : [],
-    ),
-  };
-}
+/** The fields at the top of some YAML, as far as they can be read. */
+const readYaml = (source: string): readonly Field[] =>
+  [...parseAllDocuments(source, { uniqueKeys: false })].flatMap((document) => {
+    const { items } = isMap(document.contents) ? document.contents : { items: [] };
+    return items.map(({ key, value }) => ({
+      key,
+      value: isAlias(value) ? value.resolve(document) : value,
+    }));
+  });
 
 /**
  * The fields at the top of a front matter, as far as they can be read. One that is not closed, or
  * that is no good YAML, is read too: a plan with a fault in it is still a plan.
  */
-function readTop(text: string): Read {
+function readTop(text: string): readonly Field[] {
   const { isOpened, end, lines, typed } = splitFile(laidBare(text));
   if (!isOpened) {
-    return { fields: [], isGood: false };
+    return [];
   }
-  const { fields, isGood } = readYaml((end === -1 ? lines.slice(1) : typed).join('\n'));
-  return { fields, isGood: isGood && end !== -1 };
+  return readYaml((end === -1 ? lines.slice(1) : typed).join('\n'));
 }
 
 /** The words of the `type` of a file, each without the address that may stand before it. */
@@ -85,12 +72,12 @@ const isOfType = (fields: readonly Field[], words: ReadonlySet<string>): boolean
   typesIn(fields).some((word) => words.has(word));
 
 /** Whether a text is a decision record or a thing in use, by its `type`. */
-export const isRecordText = (text: string): boolean => isOfType(readTop(text).fields, RECORDS);
+export const isRecordText = (text: string): boolean => isOfType(readTop(text), RECORDS);
 
-/** A text that is taken for a plan, by a field or by its folder, and that has another `type`, or none. */
+/** A text that is taken for a plan by a field, and that has another `type`, or none. */
 export interface Untold {
-  /** The field that only a plan has, where that is what it is known by. */
-  readonly field?: string;
+  /** The field that only a plan has. */
+  readonly field: string;
   readonly types: readonly string[];
 }
 
@@ -99,7 +86,7 @@ export function tellPlan(
   text: string,
   { levels, onlyInPlans }: PlanWords,
 ): 'plan' | Untold | undefined {
-  const { fields } = readTop(text);
+  const fields = readTop(text);
   if (isOfType(fields, levels)) {
     return 'plan';
   }
@@ -112,42 +99,21 @@ export function tellPlan(
 }
 
 /**
- * Tell what a file in the folder of plans is, where each file is a plan and a page about them gives
- * no `type`. One whose front matter cannot be read is a plan, and its reader says what is wrong.
+ * Whether a page of Markdown in the folder of plans is more than words about them: it gives a `type`,
+ * whichever that is, or holds what only a plan has.
  */
-export function tellInFolder(
-  text: string,
-  isPlan: boolean,
-  words: PlanWords,
-): 'plan' | Untold | undefined {
-  const { fields, isGood } = readTop(text);
-  const types = typesIn(fields);
-  if (types.some((type) => !words.levels.has(type)) || (isPlan && isGood && types.length === 0)) {
-    return { types };
-  }
-  return isPlan ? 'plan' : tellPlan(text, words);
-}
+export const isMoreThanWords = (text: string, words: PlanWords): boolean =>
+  typesIn(readTop(text)).length > 0 || tellPlan(text, words) !== undefined;
 
-/** A front matter that something stands before, so that nothing would read it. */
-export interface Late {
-  readonly line: number;
-  readonly types: readonly string[];
-}
-
-/** Find a front matter that comes late and gives a level of plan or, where any type is refused, a type. */
-export function findLate(
-  text: string,
-  { levels }: PlanWords,
-  isAnyRefused: boolean,
-): Late | undefined {
-  const bare = laidBare(text);
-  const above = text.replaceAll('\0', '').split('\n').length - bare.split('\n').length;
-  return lateFrontMatters(bare)
-    .map(({ line, typed }) => ({ line: line + above, types: typesIn(readYaml(typed).fields) }))
-    .find(({ types }) =>
-      isAnyRefused ? types.length > 0 : types.some((type) => levels.has(type)),
-    );
-}
+/**
+ * Whether a text has a front matter that something stands before, which gives a level of plan or,
+ * where any type is refused, a type.
+ */
+export const hasLatePlan = (text: string, { levels }: PlanWords, isAnyRefused: boolean): boolean =>
+  lateFrontMatters(laidBare(text)).some(({ typed }) => {
+    const types = typesIn(readYaml(typed));
+    return isAnyRefused ? types.length > 0 : types.some((type) => levels.has(type));
+  });
 
 export const isMarkdown = (file: string): boolean => MARKDOWN.test(file);
 
@@ -208,8 +174,8 @@ async function asPage(
 }
 
 /**
- * Read each Markdown file of these, and each file of Turtle that holds a plan, as the page of the
- * plan. One that git lists and that is gone is taken out by this change. Each that is no good Turtle,
+ * Read each Markdown file of these as it stands, and each file of Turtle that holds a plan as the page
+ * of the plan. One that git lists and that is gone is taken out by this change. Each that is no good Turtle,
  * or no plan as it stands, is given with why.
  */
 export async function readTexts(

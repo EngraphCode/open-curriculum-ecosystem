@@ -56,18 +56,18 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 Where a plan needs a parent, none exists that it can truly serve, and it restores nothing, **write no plan file, name no false parent, and ask the owner where it belongs.** Ask only that; say what you looked at and where it might fit. **Only a change that is quicker to make than its plan is to write, and that also has a low impact, needs no plan file.** Only a vision and a standing runbook need no parent. **A new vision or initiative is written only at the owner's word.**
 
-**While `tiers/planning-vision.md` is missing, only a vision goes there:** any other plan, even a repair, is an older node. With a vision there, a plan goes where the plan it serves is. An initiative, and a plan that `restores` something, go under `tiers/`. A work plan serves only a delivery plan under `tiers/`.
+**While `tiers/planning-vision.ttl` is missing, only a vision goes there:** any other plan, even a repair, is an older node. With a vision there, a plan goes where the plan it serves is. An initiative, and a plan that `restores` something, go under `tiers/`. A work plan serves only a delivery plan under `tiers/`.
 
 **For an older node, [its own page](../../../.agent/skills/planning/plan/references/older-plans.md) takes the place of steps 3, 6 and 7, and says how it ends.** For every other plan, the tier gives the folder under `tiers/`:
 
 | Tier | What it is | Folder, and a file name | Most |
 | --- | --- | --- | --- |
-| Vision | What the repository is for, changed by the owner | `planning-vision.md` itself | 30; 2,000 |
-| Initiative | One change that is wanted, for named people | `initiatives/library-hours.md` | 40; 2,000 |
-| Strategic plan | One bet that can be finished, for an initiative | `strategic-plans/library-hours.md` | 130; 10,000 |
-| Delivery plan | Steers work plans to a usable result or evidence | `delivery-plans/library-hours-2.md` | 120; 15,000 |
-| Work plan | One Implementer's ten minutes, nothing undecided | `work-plans/library-hours-2-03.md` | 40; 4,500 |
-| Job card | Closed steps for a small model | `job-cards/mark-tools.md` | 60; 4,000 |
+| Vision | What the repository is for, changed by the owner | `planning-vision.ttl` itself | 30; 2,000 |
+| Initiative | One change that is wanted, for named people | `initiatives/library-hours.ttl` | 40; 2,000 |
+| Strategic plan | One bet that can be finished, for an initiative | `strategic-plans/library-hours.ttl` | 130; 10,000 |
+| Delivery plan | Steers work plans to a usable result or evidence | `delivery-plans/library-hours-2.ttl` | 120; 15,000 |
+| Work plan | One Implementer's ten minutes, nothing undecided | `work-plans/library-hours-2-03.ttl` | 40; 4,500 |
+| Job card | Closed steps for a small model | `job-cards/mark-tools.ttl` | 60; 4,000 |
 
 A **bet** is an outcome pursued because it is expected to serve the initiative. Its `appetite` is how many delivery plans it may start, and is never raised.
 

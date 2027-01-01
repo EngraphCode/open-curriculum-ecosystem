@@ -6,7 +6,8 @@ import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
 import { gitOver } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
-import { deliveryPlanText, NOW, WORK_PLAN, workPlanText } from './test-helpers/samples.js';
+import { NOW, WORK_PLAN } from './test-helpers/samples.js';
+import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
 import { PLAN } from './vocabulary.js';
 
@@ -69,8 +70,8 @@ async function runWith(
 ): Promise<CommandResult> {
   const files = {
     ...ontologyTree,
-    '/alpha/.agent/plans/tiers/delivery-plan.md': deliveryPlanText,
-    '/alpha/.agent/plans/tiers/work-plan.md': workPlanText(),
+    '/alpha/.agent/plans/tiers/delivery-plan.ttl': deliveryPlanTurtle,
+    '/alpha/.agent/plans/tiers/work-plan.ttl': workPlanTurtle(),
     '/alpha/.agent/plans/repositories.json': JSON.stringify(lists),
     ...(register !== undefined && { [`/alpha/${REGISTER}`]: register }),
     ...more,
@@ -148,7 +149,7 @@ describe('the register of requests', () => {
 
   it('is counted also where a plan breaks a rule', async () => {
     const { exitCode, output } = await runWith(registerOf(byName), {
-      more: { '/alpha/.agent/plans/tiers/work-plan.md': workPlanText({ proofKind: 'reading' }) },
+      more: { '/alpha/.agent/plans/tiers/work-plan.ttl': workPlanTurtle({ proofKind: 'reading' }) },
     });
 
     expect(exitCode).toBe(1);
@@ -201,7 +202,7 @@ describe('the register of requests', () => {
 
     const { output } = await runWith(registerOf(byName), {
       more: {
-        '/alpha/.agent/plans/tiers/work-plan.md': workPlanText({ proofKind }),
+        '/alpha/.agent/plans/tiers/work-plan.ttl': workPlanTurtle({ proofKind }),
         '/alpha/records/non-compliant-plans/a.md': `---\ntype: WorkPlan\n${naming}---\n`,
       },
       argv,
@@ -310,11 +311,11 @@ describe('the list of every request, where a repository names no register', () =
     const { errors, output } = await runWith(registerOf(byName), {
       lists: { ...LISTS, read_with: ['alpha', 'beta'] },
       more: {
-        '/beta/.agent/plans/tiers/delivery-plan.md': deliveryPlanText.replaceAll(
+        '/beta/.agent/plans/tiers/delivery-plan.ttl': deliveryPlanTurtle.replaceAll(
           '-8000-',
           '-9000-',
         ),
-        '/beta/.agent/plans/tiers/work-plan.md': workPlanText().replaceAll('-8000-', '-9000-'),
+        '/beta/.agent/plans/tiers/work-plan.ttl': workPlanTurtle().replaceAll('-8000-', '-9000-'),
         '/beta/.agent/plans/repositories.json': JSON.stringify({
           ...NO_REGISTER,
           read_with: ['alpha', 'beta'],

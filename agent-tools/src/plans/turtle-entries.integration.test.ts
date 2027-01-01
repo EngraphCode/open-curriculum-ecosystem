@@ -20,6 +20,7 @@ import {
   shapesFile,
   WORK_PLAN,
 } from './test-helpers/samples.js';
+import { deliveryPlanTurtle } from './test-helpers/turtle-samples.js';
 import { treeOf } from './test-helpers/tree.js';
 import { pageAsRead, pageFromTurtle } from './turtle-page.js';
 import { PLAN, PLAN_BASE } from './vocabulary.js';
@@ -130,7 +131,7 @@ const answers = async (text: string, more: Readonly<Record<string, string>> = {}
       '/alpha/.agent/plans/repositories.json': JSON.stringify({
         read_with: ['alpha'],
       }),
-      [`${PLANS}/delivery-plan.md`]: deliveryPlanText,
+      [`${PLANS}/delivery-plan.ttl`]: deliveryPlanTurtle,
       [`${PLANS}/work-plan.ttl`]: text,
       ...more,
     }),
@@ -302,15 +303,13 @@ describe('a plan whose prose stands in entries', () => {
     ['a part of another plan', PART],
   ])('is refused where an entry has the address of %s', async (_, id) => {
     const { exitCode, output } = await answers(IN_ENTRIES.replace(':i1 a', `:${id} a`), {
-      [`${PLANS}/delivery-plan.md`]: deliveryPlanText.replace(
-        'title: The terms',
-        `title: The terms\ncriteria:\n  - id: ${PART}\n    text: It ends`,
-      ),
+      [`${PLANS}/delivery-plan.ttl`]: `${deliveryPlanTurtle}
+:${DELIVERY_PLAN} p:hasCriterion :${PART} . :${PART} p:text "It ends" .`,
     });
 
     expect(exitCode).toBe(1);
-    expect(output).toContain(takenBy('delivery-plan.md', id, 'work-plan.ttl'));
-    expect(output).toContain(takenBy('work-plan.ttl', id, 'delivery-plan.md'));
+    expect(output).toContain(takenBy('delivery-plan.ttl', id, 'work-plan.ttl'));
+    expect(output).toContain(takenBy('work-plan.ttl', id, 'delivery-plan.ttl'));
   });
 
   it('is refused by its file where a field stands both whole and in entries', async () => {

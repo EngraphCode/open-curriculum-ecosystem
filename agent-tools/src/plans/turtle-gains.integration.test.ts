@@ -22,6 +22,7 @@ import {
   shapesFile,
   WORK_PLAN,
 } from './test-helpers/samples.js';
+import { deliveryPlanTurtle } from './test-helpers/turtle-samples.js';
 import { treeOf } from './test-helpers/tree.js';
 import { pageAsRead, pageFromTurtle } from './turtle-page.js';
 import { PLAN, PLAN_BASE, VERSION_BASE } from './vocabulary.js';
@@ -134,7 +135,7 @@ const answers = async (text: string, more: Tree = {}, onMain: Tree = {}) => {
     ),
     [`/repo/${ONTOLOGY}/shapes/${GAIN_SHAPES.path}`]: GAIN_SHAPES.text,
     '/alpha/.agent/plans/repositories.json': LISTS,
-    [`${PLANS}/delivery-plan.md`]: deliveryPlanText,
+    [`${PLANS}/delivery-plan.ttl`]: deliveryPlanTurtle,
     [`${PLANS}/work-plan.ttl`]: text,
     ...more,
   };
@@ -327,7 +328,7 @@ describe('a plan whose gains are data', () => {
 describe('a plan whose gains are data on main', () => {
   const onMain = {
     '.agent/plans/repositories.json': LISTS,
-    '.agent/plans/tiers/delivery-plan.md': deliveryPlanText,
+    '.agent/plans/tiers/delivery-plan.ttl': deliveryPlanTurtle,
     '.agent/plans/tiers/work-plan.ttl': GAINS,
   };
 

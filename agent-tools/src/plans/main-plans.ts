@@ -13,7 +13,7 @@ import { commitOfMain, type Compared } from './main-commit.js';
 import { pastOf, type Past } from './main-files.js';
 import { filesThen, type Today } from './main-found.js';
 import { graphThen, idsIn, NOTHING } from './main-graph.js';
-import { inAnotherForm } from './main-pages.js';
+import { nowTurtle } from './main-pages.js';
 import type { OnMain } from './on-main.js';
 import type { PlanWords } from './plan-words.js';
 
@@ -36,7 +36,7 @@ async function readPast(
   const { lists, goals, plans } = files.value;
   const before = new Set(plans.texts.keys());
   // Where git says that a file was moved, that stands.
-  const moved = new Map([...inAnotherForm(before, new Set(today.texts.keys())), ...past.moved]);
+  const moved = new Map([...nowTurtle(before, new Set(today.texts.keys())), ...past.moved]);
   const graph = await graphThen(past, today, plans, forms);
   if (!graph.ok) {
     return graph;

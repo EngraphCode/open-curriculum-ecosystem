@@ -37,19 +37,18 @@ export interface TierFacts {
   readonly shape: string | undefined;
   /** Its limits of size. That every tier has each is a rule of the ontology itself, `ontology-levels`. */
   readonly limits: SizeLimits | undefined;
-  /** Where its file lies in the folder of plans, such as `work-plans/<name>.md`. */
+  /** Where its file lies in the folder of plans, such as `work-plans/<name>.ttl`. */
   readonly file: string | undefined;
   /** What the five answers say at this tier, and the plan above does not. */
   readonly answers: string | undefined;
 }
 
-/** The form of a path in words that an author reads, from the regular expression that a rule matches. A template is a page, so of the two endings it gives that of a page. */
+/** The form of a path in words that an author reads, from the regular expression that a rule matches. The ending is that of Turtle. */
 const pathOf = (pattern: string): string =>
   pattern
     .replaceAll(/^\^|\$$/gu, '')
     .replaceAll('[^/]+', '<name>')
-    .replaceAll('[.]', '.')
-    .replaceAll('(md|ttl)', 'md');
+    .replaceAll('[.]', '.');
 
 function readLimits(row: Row): SizeLimits | undefined {
   const lines = textOf(row, 'lines');
