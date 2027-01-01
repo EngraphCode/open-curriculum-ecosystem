@@ -885,7 +885,7 @@ plan:place a owl:DatatypeProperty ;
   skos:definition "The position in the order of its parent, counted from 1."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Stage plan:PullRequest plan:Step plan:Entry ) ] ;
   rdfs:range xsd:integer ;
-  skos:scopeNote "Of an entry, it is the position among the entries of its field, counted from 1. No plan has one: what comes before what follows from what each plan waits for."@en .
+  skos:scopeNote "Of an entry, it is the position among the entries of its field, counted from 1. No plan has one: its turn follows from what it waits for and, for a work plan, from its stage."@en .
 
 plan:appetite a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7339-ad5c-27acb400e852" ;

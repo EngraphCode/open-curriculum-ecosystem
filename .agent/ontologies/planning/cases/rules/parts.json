@@ -782,6 +782,23 @@
               "to": "  - id: {st2}\n"
             }
           ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2\n",
+              "to": "  - id: {st2}\n    place: 0\n"
+            }
+          ],
+          "also": [
+            "first-work-plan-first at example/delivery-plans/shelf.md",
+            "starts-too-early at example/work-plans/label.md",
+            "wait-cycle at example/work-plans/label.md",
+            "wait-cycle at example/work-plans/list.md",
+            "wait-cycle at example/work-plans/sign.md"
+          ]
         }
       ],
       "twins": [
@@ -855,6 +872,16 @@
               "to": "      - id: {pr2}\n"
             }
           ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      - id: {pr2}\n        place: 1\n",
+              "to": "      - id: {pr2}\n        place: 0\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -926,6 +953,16 @@
               "in": "example/job-cards/which-names.md",
               "from": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    at_most: 12\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
               "to": "  - id: {card-2}\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    at_most: 12\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/job-cards/which-names.md"],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "  - id: {card-2}\n    place: 2\n",
+              "to": "  - id: {card-2}\n    place: 0\n"
             }
           ]
         }

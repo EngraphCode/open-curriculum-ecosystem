@@ -279,8 +279,8 @@
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "How early the work",
-              "to": "How soon the work"
+              "from": "How much the bet is worth",
+              "to": "How much the bet may cost"
             }
           ]
         },
@@ -332,8 +332,8 @@
         [
           {
             "ontology": "planning.ttl",
-            "from": "How early the work",
-            "to": "How soon the work"
+            "from": "How much the bet is worth",
+            "to": "How much the bet may cost"
           },
           {
             "stampOntology": true
