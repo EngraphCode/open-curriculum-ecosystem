@@ -57,3 +57,9 @@ In their words, or in words that they agreed to, where "I" and "me" are the huma
 27. Programs compute, agents judge.
 28. Ontologies describe shapes. They can require a plan to state its value and impact, but they cannot judge them, or whether the work is worth doing.
 29. A skill can help an agent understand what it should look for to judge worth in a given circumstance.
+
+## The active path
+
+30. Work only on the active path. Only active harm overrides this: end the harm first, then plan whatever is left.
+31. Each project checkout has one path lock, in its primary checkout and outside version control. Every worktree respects it.
+32. Put every worktree under `.<vendor name>/worktrees`, for example `.claude/worktrees`.
