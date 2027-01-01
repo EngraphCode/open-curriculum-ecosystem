@@ -20,8 +20,8 @@ The plan is committed where it belongs, its check finds no error in it, and the 
 
 These hold while the work runs. "The owner" is the human engineer whom the work is for.
 
-- **Work under a plan in `tiers/` starts only when its delivery plan or its strategic plan has `agreed`.** An agreed vision or initiative is not enough. A new delivery plan also waits until the owner has [signed its list of objectives](../../../.agent/skills/planning/plan/references/running-a-plan.md#the-owners-own-words). Upkeep: see [when it needs a yes](../../../.agent/skills/planning/plan/references/upkeep.md#when-it-needs-a-yes).
-- **An older node, a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, with [two exceptions](../../../.agent/skills/planning/plan/references/older-plans.md#have-it-ratified). Upkeep that needs no yes is one.
+- **Work under a plan in `tiers/` starts only when its strategic plan has `agreed`** (`.agent/rules/planning-and-delivery.md`). An agreed vision, initiative or delivery plan is not enough. A new delivery plan also waits until the owner has [signed its list of objectives](../../../.agent/skills/planning/plan/references/running-a-plan.md#the-owners-own-words). Upkeep: see [when it needs a yes](../../../.agent/skills/planning/plan/references/upkeep.md#when-it-needs-a-yes).
+- **An older node, a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, with [two exceptions](../../../.agent/skills/planning/plan/references/older-plans.md#have-it-ratified). Upkeep that needs no yes of its own is one.
 - **Only the owner loosens, drops or leaves unmet what the owner agreed,** and only the owner ends an initiative. Any other criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate, and the owner is told.
 - **Whoever takes up a work plan puts its checks in place first:** each `test`, `lint` and `tool` of its criteria, in the file that it `runs`.
 - **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met. Nor is the plan `done` before somebody who did not make it has [held it against the owner's own words](../../../.agent/skills/planning/plan/references/running-a-plan.md#the-owners-own-words).
@@ -30,7 +30,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 ## Before You Start
 
-- **Is anybody being harmed now?** End that before any plan. Whoever must approve a change to the live thing still does.
+- **Is anybody being harmed now?** Go by `.agent/rules/planning-and-delivery.md`: end the harm first, then plan whatever is left. Whoever must approve a change to the live thing still does.
 - **New to the framework?** Read the first part of [the planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md).
 - **Running a plan?** Read [the page on it](../../../.agent/skills/planning/plan/references/running-a-plan.md).
 - **Is a limit or a number of plans passed, or does one seem in the way?** Go by [the page on limits](../../../.agent/skills/planning/plan/references/when-a-plan-meets-a-limit.md), and split by [its own](../../../.agent/skills/planning/plan/references/splitting.md). A number stops nothing. Nothing goes round a limit.

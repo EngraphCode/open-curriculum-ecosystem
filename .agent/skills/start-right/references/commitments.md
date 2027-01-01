@@ -59,7 +59,7 @@ This section is the standing rule's doctrine home.
 Before the first non-planning edit, all work, small or agreed work too, has a plan
 (`.agent/rules/planning-and-delivery.md`). The `plan` skill says where it goes.
 
-Harm to people that is happening now is ended first, before any plan.
+Only active harm comes before a plan, as that file says.
 
 ## Session Priority
 
