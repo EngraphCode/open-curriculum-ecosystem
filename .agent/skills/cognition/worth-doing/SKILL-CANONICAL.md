@@ -27,7 +27,7 @@ Your effort goes to what somebody needs most, for a reason that you have looked 
 5. **Is it still what was asked for,** whole, by the newest words?
 6. **What will you do differently now?**
 
-**For a small piece this takes one thought.** The answer is no plan: what a piece needs before it starts is in `.agent/rules/planning-and-delivery.md`.
+**For a small piece this takes one thought.** The answer is no plan: what a piece needs before it starts is in `.agent/rules/planning-and-delivery.md`. That something is wrong, or a nuisance to people, until the piece is done does not make it active harm: it waits for its plan too.
 
 ### 2. Look at what the moment shows
 
