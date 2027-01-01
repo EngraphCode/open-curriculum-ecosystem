@@ -13,7 +13,7 @@ What a plan must be is defined and enforced by the ontology, in `.agent/ontologi
 In their words, or in words that they agreed to, where "I" and "me" are the human engineer:
 
 0. Work outside a plan is not permitted. Writing or correcting a plan is planning, not work.
-1. Work does not start until we have decision complete plans that fully describe that work, at every level of plan, and I have agreed to the strategic plan with its objectives. Job Cards are optional but advised for simple work.
+1. Work does not start until we have decision complete plans that fully describe that work, at every level of plan, and I have agreed to the strategic plan with its objectives. Job Cards are optional but advised for simple work. The same holds for every work plan that the work depends on, directly or through others.
 2. When I ask for a feature, it is written into a plan. If doing so causes problems those problems are brought to me.
 3. The strictness of my requests must not be weakened. It may be strengthened.
 4. The scope of my requests must not be narrowed.
@@ -67,3 +67,5 @@ In their words, or in words that they agreed to, where "I" and "me" are the huma
 ## Checks
 
 33. Checks are required. Checks are not progress. Checks detect harm, they do not create value.
+34. Every plan must be proven compliant with the ontology, by its check. No work begins under a plan until the check has proven that plan, every plan above it, and every plan it depends on, directly or through others. When a plan changes, that plan and every plan related to it must be proven again. When the version of the Planning and Delivery framework that a project uses changes, every plan in that project must be proven again. Until then, no work begins or goes on under any plan whose proof is out of date.
+35. The ontology and its validation are one framework with one version, which changes whenever either does. Every project uses the latest version on the framework's default branch.
