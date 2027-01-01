@@ -11,7 +11,6 @@ import type { GitRunner } from '../coordination/git.js';
 import type { CouldNotRunError } from './command-result.js';
 import type { PlanFile, PlanFileSystem } from './file-system.js';
 import { asGitSpells, filesOf, readTexts } from './find-plans.js';
-import { isNotRead } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import { refuseLinks } from './refuse-links.js';
 import type { FolderRead, ReadFiles } from './unread.js';
@@ -42,11 +41,7 @@ export async function readFilesOf(
   if (!names.ok) {
     return names;
   }
-  const links = await refuseLinks(
-    top,
-    names.value.filter((file) => !isNotRead(file)),
-    fileSystem,
-  );
+  const links = await refuseLinks(top, names.value, fileSystem);
   if (!links.ok) {
     return links;
   }
@@ -58,7 +53,7 @@ export async function readFilesOf(
     top,
     names.value.filter((file) => !isRead.has(file)),
     fileSystem,
-    { terms: words.page, isOut: isNotRead },
+    words.page,
   );
   return others.ok
     ? ok({

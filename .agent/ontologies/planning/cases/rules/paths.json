@@ -614,6 +614,22 @@
               "to": "example/../old/yard.md"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "place": "example/docs/old-labels.md",
+              "holdsPlan": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "title: Label the shelf\n",
+              "to": "title: Label the shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/old-labels.md\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -685,7 +701,17 @@
             }
           ],
           "also": ["told-end-declared at in no plan (https://example.org/oce/planning#aWait)"]
-        }
+        },
+        [
+          {
+            "place": "example/docs/old-labels.md"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "title: Label the shelf\n",
+            "to": "title: Label the shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/old-labels.md\n"
+          }
+        ]
       ]
     },
     {

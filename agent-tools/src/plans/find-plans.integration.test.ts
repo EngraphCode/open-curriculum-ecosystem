@@ -259,6 +259,27 @@ describe('a symbolic link in a checkout', () => {
     expect(errors.join('\n')).toMatch(/^link: .*\/docs\/(?:far|a\.md) is a symbolic link/u);
   });
 
+  it('is an error where what it leads to cannot be read, and not taken for no folder', async () => {
+    const link = '/alpha/docs/closed';
+    const tree = treeOf({ ...alpha }, [link]);
+    const closed = Object.assign(new Error('permission denied'), { code: 'EACCES' });
+    const { exitCode, errors } = await run(
+      {},
+      {
+        links: [link],
+        disk: {
+          readdir: async (folder) =>
+            withSlashes(folder) === link ? Promise.reject(closed) : tree.readdir(folder),
+        },
+      },
+    );
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(
+      /^unreadable: .*\/docs\/closed could not be read \(EACCES\)/u,
+    );
+  });
+
   it('is passed over where it can hold no plan', async () => {
     const { exitCode } = await run({}, { links: ['/alpha/docs/licence'] });
 

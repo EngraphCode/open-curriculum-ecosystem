@@ -14,6 +14,7 @@ import type { CouldNotRunError } from './command-result.js';
 import { readOne, type PlanFileSystem } from './file-system.js';
 import { REPOSITORY_NAME } from './read-roots.js';
 import { readJson } from './read-json.js';
+import { isTurtle } from './turtle-page.js';
 
 /** The folder in which a repository keeps its plans, in folders of their own. */
 const HOME_OF_PLANS = '.agent/plans/';
@@ -41,13 +42,16 @@ const FORM =
   'It holds `read_with`, the names of the repositories that the plans are read with, its own among them. It may hold `register_of_requests`, the path of the file in which the requests stand that plans answer.';
 
 /**
- * The one folder of plans that is passed over, in every repository: old plans, which are to be deleted.
+ * The one folder of plans that is passed over, in every repository: old plans, which are pages and are to be deleted.
  * A template and a page of a case are in no list, since their endings are those of no plan.
  */
 export const PASSED_OVER = 'records/non-compliant-plans/';
 
-/** Whether a file, by its path from the top, lies in the folder that is passed over. */
-export const isNotRead = (file: string): boolean => file.startsWith(PASSED_OVER);
+/**
+ * Whether a file, by its path from the top, is passed over: it lies in that folder, and is no Turtle. A
+ * plan in Turtle is never an old one, so there it is read, and refused for its place as it is anywhere else.
+ */
+export const isNotRead = (file: string): boolean => file.startsWith(PASSED_OVER) && !isTurtle(file);
 
 const twiceIn = (names: readonly string[]): string | undefined =>
   names.find((name, index) => names.indexOf(name) !== index);

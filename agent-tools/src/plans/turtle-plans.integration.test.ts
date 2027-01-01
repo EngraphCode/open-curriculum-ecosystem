@@ -322,14 +322,14 @@ describe('a plan in Turtle', () => {
     expect(loaded.quads.map(({ object }) => object.value)).toContain('The terms load');
   });
 
-  it('is counted, and not judged, in the folder that is passed over', async () => {
-    const two = `${workPlanTurtle()} :two a p:DeliveryPlan ; p:colour "red" .`;
-    const { exitCode, output } = await run({
+  it('is judged in the folder in which old pages are passed over, as it is anywhere', async () => {
+    const two = `${workPlanTurtle()} :two a p:DeliveryPlan .`;
+    const { exitCode, errors } = await run({
       '/alpha/records/non-compliant-plans/a.ttl': two,
     });
 
-    expect(exitCode).toBe(0);
-    expect(output.join('\n')).toContain('passed over, 1 in records/non-compliant-plans/');
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^bad-plan: .*non-compliant-plans\/a\.ttl: .*2 plans/u);
   });
 
   it('is named where it cannot be read, though its folder is passed over', async () => {

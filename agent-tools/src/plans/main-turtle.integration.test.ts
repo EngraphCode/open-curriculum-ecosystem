@@ -264,14 +264,18 @@ describe('a plan in Turtle on main', () => {
     expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
   });
 
-  it('is counted in the folder that is passed over, where what holds no plan is not', async () => {
-    const left = planAt('ttl', {}, 'records/non-compliant-plans/plan');
-    const noPlan = {
-      'records/non-compliant-plans/a.ttl': `<${PLAN_BASE}a> <${PLAN}title> "A" .`,
-    };
-    const { output, errors } = await run({ ...left, ...noPlan }, left);
+  it('is missed where it went to the folder of old pages, or became a page there', async () => {
+    const old = 'records/non-compliant-plans/plan';
+    const asTurtle = await run(planAt('ttl'), planAt('ttl', { id: OTHER_ID }, old), {
+      [`${TIERS}/plan.ttl`]: `${old}.ttl`,
+    });
+    const asPage = await run(
+      planAt('ttl'),
+      { [`${old}.md`]: '---\ntype: DeliveryPlan\n---\n' },
+      { [`${TIERS}/plan.ttl`]: `${old}.md` },
+    );
 
-    expect(errors).toStrictEqual([]);
-    expect(output).toContain('alpha: passed over, 1 in records/non-compliant-plans/');
+    expect(asTurtle.output.join('\n')).toContain('it was agreed, and is gone');
+    expect(asPage.output.join('\n')).toContain('it was agreed, and is gone');
   });
 });

@@ -2353,7 +2353,7 @@
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:runsStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7487-bcaf-3677f5a1f4a4\" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`runs` of a proof\" ;\n  plan:staysBecause \"The file was there when the plan was accepted.\" ;\n  plan:whenLate \"The path of a file that has moved or gone since stays too: git shows where it went. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
+              "from": "plan:runsStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7487-bcaf-3677f5a1f4a4\" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ; plan:followsFile true ;\n  plan:fieldName \"`runs` of a proof\" ;\n  plan:staysBecause \"The file was there when the plan was accepted.\" ;\n  plan:whenLate \"Where the file has moved, give the path that it has now. While the file is there, its path stays. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
               "to": ""
             },
             {
@@ -2366,7 +2366,7 @@
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:toRequestStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7e84-bcd9-400009b3f095\" ; plan:ofProperty plan:toRequest ; plan:staysFrom plan:always ;\n  plan:fieldName \"`request` of an entry of `requests`\" ;\n  plan:staysBecause \"An entry keeps the request that it leads to, so that a request which a plan no longer answers is seen.\" ;\n  plan:whenLate \"If the plan does not answer that request, take the entry out. If it answers another one, write an entry of its own for that, with `id: new`.\" .\n",
+              "from": "plan:toRequestStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7e84-bcd9-400009b3f095\" ; plan:ofProperty plan:toRequest ; plan:staysFrom plan:always ;\n  plan:fieldName \"`request` of an entry of `requests`\" ;\n  plan:staysBecause \"An entry keeps the request that it leads to, so that a request which a plan no longer answers is seen.\" ;\n  plan:whenLate \"If the plan does not answer that request, take the entry out. If it answers another one, write an entry of its own for that, with a new `id` from `pnpm agent-tools:plans --ids 1`.\" .\n",
               "to": ""
             },
             {

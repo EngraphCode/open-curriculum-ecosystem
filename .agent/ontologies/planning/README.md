@@ -83,7 +83,8 @@ of plans against a number of our own ask: a passed number is a reason to look at
 Every other rule refuses, `cap-appetite`, `appetite-raised`, `cap-yielded`, `yielded-with-a-place-free`, `new-work-while-yielded`
 and `over-size` among them.
 
-**One folder of plans is passed over,** in every repository: `records/non-compliant-plans/`. No list can name another.
+**One folder of old plans is passed over,** in every repository: the Markdown in `records/non-compliant-plans/`. No list can name another.
+A plan in Turtle there is read, and refused for its place. One that `main` has as Turtle and that went there is not let off.
 The templates and the plans of the cases are no plans of a repository, and are known by their endings, `.md.template` and
 `.md.case`. A plan ends in `.ttl`, and a page in Markdown in `.md`, so neither is read as one. In the folder of plans a file with any other ending
 is refused, so a plan cannot be hidden there by its name. A case names a page without `.case`.
@@ -167,7 +168,8 @@ in `planning.ttl` says from when it stays as the main branch has it, with the re
 The one rule `stays-as-main-has-it` compares them all, and its message says the `plan:whenLate` of the line. Of a link it
 compares where the link leads, and not its `id`. Where the line says `plan:growsUntilEnded`, something may be added until
 the plan ends, and nothing taken away. A work plan that is opened again is `reopened`, which counts as started, so what
-stays once it has started stays then too. The rule `ontology-stays` refuses a property that has no line, so whoever
+stays once it has started stays then too. Where the line says `plan:followsFile`, the path may be another once the file is
+no longer where the main branch has it. The rule `ontology-stays` refuses a property that has no line, so whoever
 adds one decides. A line that is not for every class that has the property names its classes with `plan:ofHolder`. Write no
 rule for one property that stays: change its line.
 
@@ -275,7 +277,7 @@ plan that was dropped, since it never starts, so a chain ends there. A plan of a
 It does not say:
 
 - **what meets it.** A wait is met by `done` alone, and the boundary between two stages by a job that was stopped too.
-  `starts-too-early` holds this, for each step that a change makes and `main` does not hold yet;
+  `starts-too-early` holds this for each plan that has started or is done, also where `main` has it so already;
 - **whether a plan is named, or follows from its delivery plan or a stage.** `waits-for-dropped` and
   `one-relation-each` ask for what is named, so they read `waits_for` and `measured_by` themselves;
 - **the order by `place`** of delivery plans, or of the pull requests of one stage. `wait-cycle` compares it with both.
@@ -298,8 +300,9 @@ that looks for the place passes over a path that is wrong, so that a person is t
 folder of plans of a repository that is read. It looks at each `path`, `runs`, `script` and `writes`, at each link to a
 plan or to a criterion, and at the addresses in a wait that an entry tells, and its message says the field and where it leads.
 
-- **By a path,** a plan is known to lie elsewhere where the path leads into `records/non-compliant-plans/`, into a folder of
-  `.agent/plans/` that is not the folder of plans, or to a plan that was read from another place. So a file that is gone is
+- **By a path,** a plan is known to lie elsewhere where the place holds a plan that was not read, in whichever folder and of whichever
+  repository whose files are looked in, which the program says as `plan:holdsPlanNotRead`; where the path leads into a folder of
+  `.agent/plans/` that is not the folder of plans; or where it leads to a plan that was read from another place. So a file that is gone is
   refused too, and so is a page in such a folder that is no plan. A file at the top of `.agent/plans/`, such as its README, is let pass.
 - **By an `id`,** a link to a plan that was not read is refused before the rules run, as `links-nowhere`. This rule refuses a
   link to a plan that was read from elsewhere, and an `id` in `plan:firstThing` or `plan:thenThing` that nothing has.
@@ -411,8 +414,8 @@ cannot be forgotten. Three rules hold the plans to it:
   list, with its numbers.
 
 These things pass, and only a reader can see them: two statements in one paragraph or one sentence, a quotation beside a text with no empty line between them, and prose that is dressed as code.
-A plan that is a page is passed over, since a page has no word for an entry, so these
-rules do not say that every plan is free of blocks. The plans of the cases, and the vision of this repository, are pages. A record or a request is no plan, and is not looked at.
+Every plan of a repository is Turtle, and these rules look at it. The plans of the cases are pages, and a page has no word for an entry,
+so nothing in them is looked at but where a case writes entries itself. A record or a request is no plan, and is not looked at.
 
 ## Which files a job card speaks of
 
@@ -447,9 +450,7 @@ plan under way in it, nor on its main branch: a plan that ends there is merged f
 the name may go, and the limit on inactive initiatives is then counted without it. The `--root` for it goes in a later change, once the list on main no longer names it.
 
 A plan links only to what is in a repository that its own list names, since who checks that repository by itself finds
-nothing at the end of any other link. The folders that are left to another check only get fewer: a folder may leave the
-list, or be cut down to one inside it, and none is added. The print gives how many plans each holds, and how many it held
-on the main branch, since no rule reads them.
+nothing at the end of any other link. No list names a folder that is not read.
 
 ## Where the requests are read from
 
