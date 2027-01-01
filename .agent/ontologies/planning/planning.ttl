@@ -2050,6 +2050,7 @@ plan:initiativeInactiveToActive a plan:AllowedStep ; dcterms:identifier "01a2afb
 plan:initiativeInactiveToMet a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-709b-92ba-7ede45f136e1" ; plan:ofLevel plan:Initiative ; plan:fromState plan:inactive ; plan:toState plan:met .
 plan:initiativeInactiveToRetired a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7187-ab03-c71d27eb7867" ; plan:ofLevel plan:Initiative ; plan:fromState plan:inactive ; plan:toState plan:retired .
 
+plan:initiativeNewToActive plan:asksFor plan:newAgreement .
 plan:initiativeNewToRetired plan:asksFor plan:newAgreement .
 plan:initiativeActiveToInactive plan:asksFor plan:renewedAgreement .
 plan:initiativeActiveToMet plan:asksFor plan:newAgreement .
@@ -2071,6 +2072,7 @@ plan:strategicPlanActiveToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3
 plan:strategicPlanActiveToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7251-afb1-dfb4bb52a396" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:stopped .
 plan:strategicPlanDoneToActive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7eef-b15e-b624fed22ccf" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:done ; plan:toState plan:active .
 
+plan:strategicPlanNewToActive plan:asksFor plan:newAgreement .
 plan:strategicPlanSketchToActive plan:asksFor plan:newAgreement .
 plan:strategicPlanSketchToStopped plan:asksFor plan:renewedAgreement .
 plan:strategicPlanActiveToSketch plan:asksFor plan:renewedAgreement .

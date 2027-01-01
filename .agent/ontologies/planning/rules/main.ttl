@@ -8,7 +8,7 @@
 
 rule:started-left-main a plan:Rule ;
   dcterms:identifier "01a2b104-aa1e-7b38-8db4-764afec2c0aa" ;
-  rdfs:comment "Looks, for each plan that had started or ended on the main branch and is gone, whether it had ended, and whether the strategic plan that it was of, or what it restored, is gone too." ;
+  rdfs:comment "Looks, for each plan that had started or ended on the main branch and is gone, whether it had ended, and whether the strategic plan and the initiative that it was of, or what it restored, are gone too." ;
   sh:severity sh:Violation .
 
 rule:stays-as-main-has-it a plan:Rule ;

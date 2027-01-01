@@ -111,7 +111,7 @@ Before each commit that changes a plan, stage every change under that repository
 
 ### 7. Have it agreed
 
-**Ask for `agreed` only on a new strategic plan, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a changed text asks for a new one. Only `state`, `requests` and `paused` may change without one. An agreed outline on `main` may gain `checkpoints` and `stages`, and nothing else. A sketch that becomes `active`, and an `inactive` initiative that does, need a new yes: the earlier one started nothing. Work under a new strategic plan waits for it. Under an agreed strategic or delivery plan nothing needs its own `agreed`, but the owner signs each new delivery plan's list of objectives.
+**Ask for `agreed` only on an initiative or a strategic plan that becomes `active`, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a changed text asks for a new one. Only `state`, `requests` and `paused` may change without one. An agreed outline on `main` may gain `checkpoints` and `stages`, and nothing else. A sketch that becomes `active`, and an `inactive` initiative that does, need a new yes: the earlier one started nothing. Work under a new strategic plan waits for it. Under an agreed strategic or delivery plan nothing needs its own `agreed`, but the owner signs each new delivery plan's list of objectives.
 
 ### 8. Change it, and end it
 

@@ -126,6 +126,40 @@
         "write": "another/planning-vision.md",
         "text": "---\nid: {new1}\nversion: 01a2b941-3aee-7653-80f2-0bdd7d9760f2\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-7585-80f2-0bdd7d9760f2\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
       }
+    ],
+    "a second initiative": [
+      {
+        "copy": "example/initiatives/borrowing.md",
+        "to": "example/initiatives/more.md",
+        "title": "More neighbours"
+      },
+      {
+        "in": "example/initiatives/more.md",
+        "from": "priority: 1",
+        "to": "priority: 2"
+      }
+    ],
+    "the ladder serves the second initiative": [
+      {
+        "in": "example/strategic-plans/yard.md",
+        "from": "plan: {init}",
+        "to": "plan: b0000009-0000-7000-8000-000000000004"
+      }
+    ],
+    "the second initiative is met": [
+      {
+        "in": "example/initiatives/more.md",
+        "from": "state: active\n",
+        "to": "state: met\n"
+      },
+      {
+        "in": "example/initiatives/more.md",
+        "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+        "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+      },
+      {
+        "agree": "example/initiatives/more.md"
+      }
     ]
   },
   "cases": [
@@ -267,34 +301,105 @@
               "to": "    criterion: {strat-c2}\ncriteria:\n  - id: b0000009-0000-7000-8000-000000000025\n    text: The book lies on the table.\n    proofs:\n      - id: {new1}\n        kind: observation\n        shows: It lay there on an open morning.\n"
             }
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative"
+            },
+            {
+              "do": "the ladder serves the second initiative"
+            },
+            {
+              "do": "the second initiative is met"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/strategic-plans/yard.md"
+            },
+            {
+              "remove": "example/delivery-plans/ladder.md"
+            },
+            {
+              "remove": "example/work-plans/rail.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the strategic plan of the ladder is taken out with its work"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)",
+            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+          ],
+          "changes": [
+            {
+              "do": "the ladder is repaired by a work plan"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the strategic plan of the ladder is taken out with its work"
+            },
+            {
+              "remove": "example/work-plans/alone.md"
+            }
+          ]
         }
       ],
       "twins": [
         [
           {
-            "mainHeldThis": true
+            "do": "a second initiative"
           },
           {
-            "do": "the strategic plan of the ladder is taken out with its work"
-          }
-        ],
-        [
-          {
-            "do": "the ladder is repaired by a work plan"
+            "do": "the ladder serves the second initiative"
           },
           {
-            "in": "example/work-plans/alone.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
+            "do": "the second initiative is met"
           },
           {
             "mainHeldThis": true
           },
           {
-            "do": "the strategic plan of the ladder is taken out with its work"
+            "remove": "example/strategic-plans/yard.md"
           },
           {
-            "remove": "example/work-plans/alone.md"
+            "remove": "example/delivery-plans/ladder.md"
+          },
+          {
+            "remove": "example/work-plans/rail.md"
+          },
+          {
+            "remove": "example/initiatives/more.md"
           }
         ],
         [

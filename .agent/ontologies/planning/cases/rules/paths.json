@@ -1209,7 +1209,8 @@
             {
               "mainHeldThis": true
             }
-          ]
+          ],
+          "also": ["enters-with-nothing at example/initiatives/more.md"]
         },
         {
           "at": ["example/work-plans/label.md"],
@@ -1232,6 +1233,46 @@
             },
             {
               "do": "the sign is stopped"
+            }
+          ]
+        },
+        {
+          "at": ["example/strategic-plans/first-loans.md"],
+          "changes": [
+            {
+              "do": "a test that is not there proves the first loans"
+            }
+          ]
+        },
+        {
+          "at": ["example/strategic-plans/first-loans.md"],
+          "changes": [
+            {
+              "do": "a test that is not there proves the first loans"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the shelf and its open work are stopped"
+            }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "        kind: observation\n        shows: A household uses it.\n",
+              "to": "        kind: test\n        shows: A loan is written down.\n        runs: example/tests/loans.test.ts\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/initiatives/more.md"],
+          "changes": [
+            {
+              "do": "a test that is not there proves a second initiative"
             }
           ]
         }
@@ -1410,35 +1451,12 @@
         ],
         [
           {
-            "do": "a test that is not there proves the first loans"
-          }
-        ],
-        [
-          {
-            "do": "a test that is not there proves the first loans"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the shelf and its open work are stopped"
-          }
-        ],
-        [
-          {
             "do": "a test that is not there proves the shelf"
           },
           {
             "in": "example/work-plans/list.md",
             "from": "{{the page that the list writes}}",
             "to": "  - example/shelf/list.md\n  - example/tests/loans.test.ts\n"
-          }
-        ],
-        [
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "        kind: observation\n        shows: A household uses it.\n",
-            "to": "        kind: test\n        shows: A loan is written down.\n        runs: example/tests/loans.test.ts\n"
           }
         ],
         [
@@ -1451,11 +1469,6 @@
             "in": "example/work-plans/sign.md",
             "from": "{{what the proof runs}}",
             "to": "        runs: example/tests/loans.test.ts\n"
-          }
-        ],
-        [
-          {
-            "do": "a test that is not there proves a second initiative"
           }
         ],
         {

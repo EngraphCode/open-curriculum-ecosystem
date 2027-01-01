@@ -561,6 +561,9 @@
             {
               "do": "the second initiative is met"
             }
+          ],
+          "also": [
+            "started-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
           ]
         },
         {
@@ -577,6 +580,20 @@
             },
             {
               "mainHeldThis": true
+            }
+          ]
+        },
+        {
+          "at": ["example/initiatives/more.md"],
+          "changes": [
+            {
+              "do": "a second initiative"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the second initiative is met"
             }
           ]
         }
@@ -646,29 +663,6 @@
         },
         [
           {
-            "do": "a second initiative"
-          },
-          {
-            "do": "the ladder serves the second initiative"
-          },
-          {
-            "do": "the second initiative is met"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "remove": "example/strategic-plans/yard.md"
-          },
-          {
-            "remove": "example/delivery-plans/ladder.md"
-          },
-          {
-            "remove": "example/work-plans/rail.md"
-          }
-        ],
-        [
-          {
             "do": "no job of the shelf is done"
           },
           {
@@ -703,40 +697,36 @@
             "agree": "example/delivery-plans/shelf.md"
           }
         ],
-        [
-          {
-            "do": "a second initiative"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the second initiative is met"
-          }
-        ],
-        [
-          {
-            "do": "a second initiative"
-          },
-          {
-            "do": "the ladder serves the second initiative"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "remove": "example/strategic-plans/yard.md"
-          },
-          {
-            "remove": "example/delivery-plans/ladder.md"
-          },
-          {
-            "remove": "example/work-plans/rail.md"
-          },
-          {
-            "do": "the second initiative is met"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "do": "a second initiative"
+            },
+            {
+              "do": "the ladder serves the second initiative"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/strategic-plans/yard.md"
+            },
+            {
+              "remove": "example/delivery-plans/ladder.md"
+            },
+            {
+              "remove": "example/work-plans/rail.md"
+            },
+            {
+              "do": "the second initiative is met"
+            }
+          ],
+          "also": [
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)",
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)"
+          ]
+        }
       ]
     },
     {

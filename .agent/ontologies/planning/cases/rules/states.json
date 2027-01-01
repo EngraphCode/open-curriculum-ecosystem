@@ -548,7 +548,8 @@
               "from": "state: active\n",
               "to": "state: met\n"
             }
-          ]
+          ],
+          "also": ["enters-with-nothing at example/initiatives/more.md"]
         },
         {
           "at": ["example/strategic-plans/more.md"],
@@ -878,31 +879,34 @@
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
-        [
-          {
-            "copy": "example/initiatives/borrowing.md",
-            "to": "example/initiatives/more.md",
-            "title": "More neighbours"
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "priority: 1",
-            "to": "priority: 2"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
-            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "state: active\n",
-            "to": "state: met\n"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "copy": "example/initiatives/borrowing.md",
+              "to": "example/initiatives/more.md",
+              "title": "More neighbours"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "priority: 1",
+              "to": "priority: 2"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: met\n"
+            }
+          ],
+          "also": ["enters-with-nothing at example/initiatives/more.md"]
+        },
         [
           {
             "remove": "example/delivery-plans/book.md"

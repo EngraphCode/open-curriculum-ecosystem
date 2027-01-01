@@ -78,10 +78,7 @@
               "to": ""
             }
           ],
-          "also": [
-            "delivery-plan-parent at example/delivery-plans/book.md",
-            "delivery-plan-advances at example/delivery-plans/book.md"
-          ]
+          "also": ["delivery-plan-parent at example/delivery-plans/book.md"]
         }
       ],
       "twins": [
@@ -138,8 +135,7 @@
               "from": "kind: new work\n",
               "to": "kind: bug fix\n"
             }
-          ],
-          "also": ["delivery-plan-advances at example/delivery-plans/book.md"]
+          ]
         }
       ],
       "twins": [
@@ -375,15 +371,25 @@
             "advances-parent at example/delivery-plans/book.md",
             "ended-with-unmet at example/strategic-plans/yard.md"
           ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "advances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work",
+              "to": "kind: maintenance"
+            }
+          ]
         }
       ],
       "twins": [
         [
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "advances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": ""
-          },
           {
             "in": "example/delivery-plans/book.md",
             "from": "kind: new work",

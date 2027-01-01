@@ -1,4 +1,4 @@
-# Looks, for each initiative, strategic plan and delivery plan that ends with what it promised, for a plan that serves it and has ended so too, here or on the main branch. It passes over an initiative that nothing serves, here or on the main branch, since a finished strategic plan may leave the main branch before its initiative ends, and the human engineer has to agree to that end.
+# Looks, for each initiative, strategic plan and delivery plan that ends with what it promised, for a plan that serves it and has ended so too, here or on the main branch.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -15,9 +15,6 @@ WHERE {
     plan:state ?now .
   ?now rdf:type/rdfs:subClassOf* plan:EndedState .
   FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:DroppedState }
-  FILTER(?level != plan:Initiative
-    || EXISTS { ?serving plan:serves/plan:toPlan ?subject }
-    || EXISTS { GRAPH plan:onMain { ?serving plan:serves/plan:toPlan ?subject } })
   FILTER NOT EXISTS {
     { ?under plan:serves/plan:toPlan ?subject ; plan:state ?then }
     UNION

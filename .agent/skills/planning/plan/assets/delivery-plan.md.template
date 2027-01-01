@@ -85,7 +85,7 @@ advisory:
 # A delivery plan with `serves` has one `place`, a whole number from 1, and one with `restores` has none.
 place:
 # A criterion of its strategic plan that this delivery plan is meant to bring nearer.
-# A delivery plan of new work names in `advances` at least one criterion of its strategic plan, and one with `restores` has no `advances`.
+# A delivery plan with `serves` names in `advances` at least one criterion of its strategic plan, maintenance too, and one with `restores` has no `advances`.
 advances:
   - id: new
     # The `id` of the criterion that the link leads to.

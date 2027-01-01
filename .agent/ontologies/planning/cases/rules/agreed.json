@@ -191,7 +191,8 @@
               "from": "{{strategic plan agreed}}",
               "to": ""
             }
-          ]
+          ],
+          "also": ["enters-without-yes at example/strategic-plans/first-loans.md"]
         },
         {
           "at": ["example/delivery-plans/book.md"],
@@ -331,7 +332,8 @@
               "from": "state: open\n",
               "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
             }
-          ]
+          ],
+          "also": ["enters-without-yes at example/strategic-plans/first-loans.md"]
         },
         {
           "at": ["example/work-plans/more.md"],
@@ -2412,46 +2414,52 @@
             "remove": "example/strategic-plans/more.md"
           }
         ],
-        [
-          {
-            "do": "a second strategic plan, active, that is agreed"
-          },
-          {
-            "in": "example/strategic-plans/more.md",
-            "from": "state: active\n",
-            "to": "state: done\n"
-          },
-          {
-            "do": "the book is agreed while it is only named"
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "    plan: {strat}\n",
-            "to": "    plan: b0000009-0000-7000-8000-000000000009\n"
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "criterion: {strat-c2}",
-            "to": "criterion: b0000009-0000-7000-8000-00000000000d"
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "state: named\n",
-            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
-          },
-          {
-            "agree": "example/delivery-plans/book.md"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "remove": "example/strategic-plans/more.md"
-          },
-          {
-            "remove": "example/delivery-plans/book.md"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "do": "a second strategic plan, active, that is agreed"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    plan: {strat}\n",
+              "to": "    plan: b0000009-0000-7000-8000-000000000009\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "criterion: {strat-c2}",
+              "to": "criterion: b0000009-0000-7000-8000-00000000000d"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+            },
+            {
+              "agree": "example/delivery-plans/book.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/strategic-plans/more.md"
+            },
+            {
+              "remove": "example/delivery-plans/book.md"
+            }
+          ],
+          "also": [
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)",
+            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+          ]
+        },
         [
           {
             "do": "a second work plan like that of the list"
@@ -2700,7 +2708,8 @@
               "from": "state: done\n",
               "to": "state: met\n"
             }
-          ]
+          ],
+          "also": ["enters-with-nothing at example/initiatives/more.md"]
         },
         {
           "at": ["example/initiatives/more.md"],
@@ -2721,7 +2730,8 @@
               "from": "state: active\n",
               "to": "state: met\n"
             }
-          ]
+          ],
+          "also": ["enters-with-nothing at example/initiatives/more.md"]
         },
         {
           "at": ["example/initiatives/more.md"],
@@ -2768,7 +2778,7 @@
             }
           ],
           "says": {
-            "example/initiatives/more.md": "This plan is now `active`, and there is no new agreement of the human engineer to that. An initiative that stood idle starts only by their word, and an earlier yes to it left it idle or was given before that. An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
+            "example/initiatives/more.md": "This plan is now `active`, and there is no new agreement of the human engineer to that. An initiative becomes active only by their word, and a yes that it had while it stood idle started nothing. An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
           }
         },
         {
@@ -2790,8 +2800,47 @@
             }
           ],
           "says": {
-            "example/strategic-plans/more.md": "This plan is now `active`, and there is no new agreement of the human engineer to that. A sketch starts only by their word, and a yes to it as a sketch started nothing. An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
+            "example/strategic-plans/more.md": "This plan is now `active`, and there is no new agreement of the human engineer to that. A strategic plan becomes active only by their word, and a yes to it as a sketch started nothing. An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
           }
+        },
+        {
+          "at": ["example/initiatives/more.md"],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "{{another initiative agreed}}",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": ["example/strategic-plans/more.md"],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "place: 1",
+              "to": "place: 2"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "agreed:\n  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
+              "to": ""
+            }
+          ]
         }
       ],
       "twins": [
@@ -3042,22 +3091,25 @@
             "to": "state: inactive\n"
           }
         ],
-        [
-          {
-            "do": "a second initiative, with nothing under it"
-          },
-          {
-            "agree": "example/initiatives/more.md"
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "state: active\n",
-            "to": "state: met\n"
-          },
-          {
-            "mainHeldThis": true
-          }
-        ],
+        {
+          "changes": [
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "agree": "example/initiatives/more.md"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: met\n"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ],
+          "also": ["enters-with-nothing at example/initiatives/more.md"]
+        },
         [
           {
             "mainHeldThis": true
@@ -3170,35 +3222,38 @@
             "agree": "example/strategic-plans/more.md"
           }
         ],
-        [
-          {
-            "do": "a second initiative, with nothing under it"
-          },
-          {
-            "agree": "example/initiatives/more.md"
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "state: active\n",
-            "to": "state: done\n"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
-            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "state: done\n",
-            "to": "state: met\n"
-          },
-          {
-            "agree": "example/initiatives/more.md"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "agree": "example/initiatives/more.md"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: done\n",
+              "to": "state: met\n"
+            },
+            {
+              "agree": "example/initiatives/more.md"
+            }
+          ],
+          "also": ["enters-with-nothing at example/initiatives/more.md"]
+        },
         [
           {
             "do": "a second initiative, with nothing under it"

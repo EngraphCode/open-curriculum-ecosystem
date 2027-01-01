@@ -123,7 +123,7 @@
     "the same strategic plan has maintenance that is live": [
       {
         "write": "example/delivery-plans/upkeep.md",
-        "text": "---\nid: d0000007-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Sharpen the tools\nstate: live\nkind: maintenance\nplace: 3\nserves:\n  - id: d0000007-0000-7000-8000-000000000011\n    plan: {strat}\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000007-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000007-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000007-0000-7000-8000-000000000017\n      plan: d0000007-0000-7000-8000-000000000018\n  - id: d0000007-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000007-0000-7000-8000-00000000001a\n      stopping_criterion: d0000007-0000-7000-8000-000000000015\n  - id: d0000007-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000007-0000-7000-8000-00000000001d\n      pull_request: d0000007-0000-7000-8000-00000000001e\nstages:\n  - id: d0000007-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000007-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000007-0000-7000-8000-000000000023\n            plan: d0000007-0000-7000-8000-000000000018\n---\n\n# Sharpen the tools\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+        "text": "---\nid: d0000007-0000-7000-8000-000000000010\nversion: new\ntype: DeliveryPlan\ntitle: Sharpen the tools\nstate: live\nkind: maintenance\nplace: 3\nserves:\n  - id: d0000007-0000-7000-8000-000000000011\n    plan: {strat}\nadvances:\n  - id: d0000007-0000-7000-8000-000000000012\n    criterion: {strat-c}\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000007-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000007-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000007-0000-7000-8000-000000000017\n      plan: d0000007-0000-7000-8000-000000000018\n  - id: d0000007-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000007-0000-7000-8000-00000000001a\n      stopping_criterion: d0000007-0000-7000-8000-000000000015\n  - id: d0000007-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000007-0000-7000-8000-00000000001d\n      pull_request: d0000007-0000-7000-8000-00000000001e\nstages:\n  - id: d0000007-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000007-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000007-0000-7000-8000-000000000023\n            plan: d0000007-0000-7000-8000-000000000018\n---\n\n# Sharpen the tools\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
       },
       {
         "write": "example/work-plans/upkeep.md",
@@ -2598,51 +2598,54 @@
         }
       ],
       "twins": [
-        [
-          {
-            "copy": "example/initiatives/borrowing.md",
-            "to": "example/initiatives/more-1.md",
-            "title": "Neighbours lend 1"
-          },
-          {
-            "in": "example/initiatives/more-1.md",
-            "from": "state: active\npriority: 1",
-            "to": "state: inactive\npriority: 2"
-          },
-          {
-            "copy": "example/initiatives/borrowing.md",
-            "to": "example/initiatives/more-2.md",
-            "title": "Neighbours lend 2"
-          },
-          {
-            "in": "example/initiatives/more-2.md",
-            "from": "state: active\npriority: 1",
-            "to": "state: inactive\npriority: 3"
-          },
-          {
-            "copy": "example/initiatives/borrowing.md",
-            "to": "example/initiatives/more-3.md",
-            "title": "Neighbours lend 3"
-          },
-          {
-            "in": "example/initiatives/more-3.md",
-            "from": "priority: 1",
-            "to": "priority: 4"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/initiatives/more-3.md",
-            "from": "  - id: b000000b-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
-            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
-          },
-          {
-            "in": "example/initiatives/more-3.md",
-            "from": "state: active\n",
-            "to": "state: met\n"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "copy": "example/initiatives/borrowing.md",
+              "to": "example/initiatives/more-1.md",
+              "title": "Neighbours lend 1"
+            },
+            {
+              "in": "example/initiatives/more-1.md",
+              "from": "state: active\npriority: 1",
+              "to": "state: inactive\npriority: 2"
+            },
+            {
+              "copy": "example/initiatives/borrowing.md",
+              "to": "example/initiatives/more-2.md",
+              "title": "Neighbours lend 2"
+            },
+            {
+              "in": "example/initiatives/more-2.md",
+              "from": "state: active\npriority: 1",
+              "to": "state: inactive\npriority: 3"
+            },
+            {
+              "copy": "example/initiatives/borrowing.md",
+              "to": "example/initiatives/more-3.md",
+              "title": "Neighbours lend 3"
+            },
+            {
+              "in": "example/initiatives/more-3.md",
+              "from": "priority: 1",
+              "to": "priority: 4"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/more-3.md",
+              "from": "  - id: b000000b-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+            },
+            {
+              "in": "example/initiatives/more-3.md",
+              "from": "state: active\n",
+              "to": "state: met\n"
+            }
+          ],
+          "also": ["enters-with-nothing at example/initiatives/more-3.md"]
+        }
       ]
     },
     {

@@ -394,22 +394,25 @@
             "do": "main names another repository, and today's list does not"
           }
         ],
-        [
-          {
-            "do": "another repository is read"
-          },
-          {
-            "do": "another repository has an active initiative"
-          },
-          {
-            "in": "another/initiatives/lending.md",
-            "from": "state: active\n",
-            "to": "state: met\n"
-          },
-          {
-            "do": "main names another repository, and today's list does not"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "do": "another repository is read"
+            },
+            {
+              "do": "another repository has an active initiative"
+            },
+            {
+              "in": "another/initiatives/lending.md",
+              "from": "state: active\n",
+              "to": "state: met\n"
+            },
+            {
+              "do": "main names another repository, and today's list does not"
+            }
+          ],
+          "also": ["enters-with-nothing at another/initiatives/lending.md"]
+        },
         [
           {
             "do": "another repository is read"

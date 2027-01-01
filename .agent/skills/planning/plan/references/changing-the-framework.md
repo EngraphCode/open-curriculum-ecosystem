@@ -21,8 +21,8 @@ Green checks do not show that pages, messages and other repositories' plans stil
    some limits count across them. Ask the Coordinator which they are.
    - A rule lands only in the change in which every current plan of this repository passes it. Those of other
      repositories are brought into line as step 8 says. No rule compares with the main branch in
-     order to let a plan pass. Two read from it when something happened: `repair-of-paused`, whether a repair was carried out
-     before the initiative was paused, and `new-work-while-yielded`, whether new work was live before.
+     order to let a plan pass. One reads from it when something happened: `new-work-while-yielded`, whether new work was live
+     before.
    - No rule lets a plan pass because it is old. A plan that no longer passes is brought into line, or taken out where it
      has ended and nothing in the folder links to it, since git holds it.
 3. **List every place that states the word or the number.** Change every one of them in this pull request, or say in it
