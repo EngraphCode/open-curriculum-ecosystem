@@ -261,6 +261,16 @@
           "also": ["strategic-plan-place at example/strategic-plans/first-loans.md"]
         },
         {
+          "at": ["example/strategic-plans/first-loans.md"],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "appetite: 3\n",
+              "to": "appetite: 2.5\n"
+            }
+          ]
+        },
+        {
           "at": ["example/work-plans/list.md"],
           "changes": [
             {

@@ -43,11 +43,11 @@ rule:strategic-plan-place a sh:PropertyShape ;
 
 rule:strategic-plan-appetite a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa57-7710-a3cb-f879a0c72a1b" ;
-  rdfs:comment "Compares the number in `appetite` with 1." ;
+  rdfs:comment "Compares the number in `appetite`, where the plan states one, with 1." ;
   sh:targetClass plan:StrategicPlan ;
-  sh:path plan:appetite ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ;
+  sh:path plan:appetite ; sh:maxCount 1 ; sh:minInclusive 1 ;
   sh:severity sh:Violation ;
-  sh:message "`appetite` is one whole number from 1, without quotes. Over 10, the plan is not refused, and the check asks for a step back." .
+  sh:message "`appetite` may be left out. Where it is stated, it is one whole number from 1, without quotes. Over 10, the plan is not refused, and the check asks for a step back." .
 
 rule:strategic-plan-appetite-size a sh:PropertyShape ;
   dcterms:identifier "01a2d106-847d-7c83-8c38-430771ad469b" ;

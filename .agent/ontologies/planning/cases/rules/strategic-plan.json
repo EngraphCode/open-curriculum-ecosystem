@@ -158,9 +158,10 @@
             {
               "in": "example/strategic-plans/first-loans.md",
               "from": "appetite: 3\n",
-              "to": ""
+              "to": "appetite: 0\n"
             }
-          ]
+          ],
+          "alsoAsks": ["cap-appetite at example/strategic-plans/first-loans.md"]
         },
         {
           "at": ["example/strategic-plans/first-loans.md"],
@@ -168,10 +169,21 @@
             {
               "in": "example/strategic-plans/first-loans.md",
               "from": "appetite: 3\n",
-              "to": "appetite: 0\n"
+              "to": "appetite: three\n"
             }
           ],
-          "alsoAsks": ["cap-appetite at example/strategic-plans/first-loans.md"]
+          "also": ["field-datatype at example/strategic-plans/first-loans.md"],
+          "alsoAsks": ["strategic-plan-appetite-size at example/strategic-plans/first-loans.md"]
+        },
+        {
+          "at": ["example/strategic-plans/first-loans.md"],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "appetite: 3\n",
+              "to": "appetite:\n  - 3\n  - 4\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -180,6 +192,13 @@
             "in": "example/strategic-plans/first-loans.md",
             "from": "appetite: 3\n",
             "to": "appetite: 10\n"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "appetite: 3\n",
+            "to": ""
           }
         ]
       ]
