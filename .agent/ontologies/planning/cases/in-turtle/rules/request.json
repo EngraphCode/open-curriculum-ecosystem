@@ -1,0 +1,550 @@
+{
+  "cases": [
+    {
+      "name": "request-no-other, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "standing: open\n",
+            "to": "standing: open\nserves:\n  - id: {new1}\n    plan: {list}\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-no-other, refused 2",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "standing: open\n",
+            "to": "standing: open\nstate: open\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-no-other, refused 3",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "standing: open\n",
+            "to": "standing: open\ntitle: Tools stand under their names\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-no-other, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "# Tools stand under their names",
+            "to": "# The names of tools"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-replaced-by, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-number.md",
+            "from": "replaced_by: {request}\n",
+            "to": "replaced_by: [{request}, {request-old}]\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-replaced-by, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-number.md",
+            "from": "replaced_by: {request}\n",
+            "to": ""
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-replaced-by, twin 2",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-number.md",
+            "from": "    text: Every tool has a number.\n",
+            "to": "    text: Every tool has a number of its own.\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-standing, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "standing: open\n",
+            "to": ""
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-standing, refused 2",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "standing: open\n",
+            "to": "standing: [open, settled]\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-standing, refused 3",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "standing: open\n",
+            "to": "standing: done\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-standing, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "standing: open\n",
+            "to": "standing: holds for all work\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-standing, twin 2",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "standing: open\n",
+            "to": "standing: settled\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-wordings, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-number.md",
+            "from": "wordings:\n  - id: {request-old-w}\n    at: 2026-01-02T09:00:00Z\n    text: Every tool has a number.\n",
+            "to": ""
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-wordings, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "  - id: {request-w2}\n    at: 2026-01-05T10:30:00Z\n    text: Under the name, so that a visitor finds it.\n",
+            "to": ""
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "wording-at, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "    at: 2026-01-05T10:30:00Z\n",
+            "to": ""
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "wording-at, refused 2",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "    at: 2026-01-05T10:30:00Z\n",
+            "to": "    at: [2026-01-05T10:30:00Z, 2026-01-06T10:30:00Z]\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "wording-at, refused 3",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "    at: 2026-01-05T10:30:00Z\n",
+            "to": "    at: 2026-01-05T10:30:00Z\n    on: 2026-01-05\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "wording-at, refused 4",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "    at: 2026-01-05T10:30:00Z\n",
+            "to": "    on: [2026-01-05, 2026-01-06]\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "wording-at, refused 5",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "at: 2026-01-05T10:30:00Z",
+            "to": "on: 2026-01-05Z"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "wording-at, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "    at: 2026-01-05T10:30:00Z\n",
+            "to": "    at: 2026-01-06T10:30:00Z\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "wording-at, twin 2",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "at: 2026-01-05T10:30:00Z",
+            "to": "on: 2026-01-05"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "wording-no-other, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "    text: Under the name, so that a visitor finds it.\n",
+            "to": "    text: Under the name, so that a visitor finds it.\n    title: The names\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "wording-no-other, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "  - id: {request-w2}\n",
+            "to": "  - id: {new1}\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "wording-text, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "    text: Under the name, so that a visitor finds it.\n",
+            "to": ""
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "wording-text, refused 2",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "    text: Under the name, so that a visitor finds it.\n",
+            "to": "    text: [Under the name., By the name.]\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "wording-text, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-name.md",
+            "from": "    text: Under the name, so that a visitor finds it.\n",
+            "to": "    text: Under the name.\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    }
+  ]
+}

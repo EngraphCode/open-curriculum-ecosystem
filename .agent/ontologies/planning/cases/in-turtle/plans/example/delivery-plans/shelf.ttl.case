@@ -1,0 +1,185 @@
+@prefix : <https://example.org/oce/planning/> .
+@prefix p: <https://example.org/oce/planning#> .
+@prefix v: <https://example.org/oce/planning/version/> .
+
+:01a2b000-0000-7000-8000-000000000010
+  p:hasVersion v:01a2b929-0c4e-71c7-8925-d8c936affc93 ;
+  a p:DeliveryPlan ;
+  p:title "The shelf and its list" ;
+  p:state p:live ;
+  p:workKind p:newWork ;
+  p:place 1 ;
+  p:serves :01a2b000-0000-7000-8000-000000000011 ;
+  p:advances :01a2b000-0000-7000-8000-000000000012,
+    :01a2b000-0000-7000-8000-000000000051 ;
+  p:hasCriterion :01a2b000-0000-7000-8000-000000000013 ;
+  p:hasStoppingCriterion :01a2b000-0000-7000-8000-000000000015 ;
+  p:hasCheckpoint :01a2b000-0000-7000-8000-000000000016,
+    :01a2b000-0000-7000-8000-000000000019,
+    :01a2b000-0000-7000-8000-00000000001b,
+    :01a2b000-0000-7000-8000-00000000001c,
+    :01a2b000-0000-7000-8000-00000000001f ;
+  p:hasStage :01a2b000-0000-7000-8000-000000000022,
+    :01a2b000-0000-7000-8000-000000000026 ;
+  p:hasAgreement :01a2b000-0000-7000-8000-000000000029 ;
+  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010/gain/1> .
+
+:01a2b000-0000-7000-8000-000000000011
+  p:toPlan :01a2b000-0000-7000-8000-000000000009 .
+
+:01a2b000-0000-7000-8000-000000000012
+  p:place 1 ;
+  p:toCriterion :01a2b000-0000-7000-8000-00000000000b .
+
+:01a2b000-0000-7000-8000-000000000051
+  p:place 2 ;
+  p:toCriterion :01a2b000-0000-7000-8000-00000000000d .
+
+:01a2b000-0000-7000-8000-000000000013
+  p:hasProof :01a2b000-0000-7000-8000-000000000014 .
+
+:entry-d29f3629580073bd559e
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000013 ;
+  p:ofField p:text ;
+  p:place 1 ;
+  p:text "The result of this delivery is in use." .
+
+:01a2b000-0000-7000-8000-000000000014
+  p:proofKind p:observation .
+
+:entry-cd27bbd609b128b6e757
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000014 ;
+  p:ofField p:shows ;
+  p:place 1 ;
+  p:text "A household uses it." .
+
+:entry-35bc1bf4e589efd25f3c
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000015 ;
+  p:ofField p:text ;
+  p:place 1 ;
+  p:text "Nobody has used it after two open mornings." .
+
+:01a2b000-0000-7000-8000-000000000016
+  p:place 1 ;
+  p:checkpointKind p:afterFirstWorkPlan ;
+  p:comesAfter :01a2b000-0000-7000-8000-000000000017 .
+
+:01a2b000-0000-7000-8000-000000000017
+  p:toPlan :01a2b000-0000-7000-8000-000000000018 .
+
+:01a2b000-0000-7000-8000-000000000019
+  p:place 2 ;
+  p:checkpointKind p:tripwire ;
+  p:limitedBy :01a2b000-0000-7000-8000-00000000001a .
+
+:01a2b000-0000-7000-8000-00000000001a
+  p:toStoppingCriterion :01a2b000-0000-7000-8000-000000000015 .
+
+:01a2b000-0000-7000-8000-00000000001b
+  p:place 3 ;
+  p:checkpointKind p:midpoint .
+
+:01a2b000-0000-7000-8000-00000000001c
+  p:place 4 ;
+  p:checkpointKind p:beforePullRequest ;
+  p:comesBefore :01a2b000-0000-7000-8000-00000000001d .
+
+:01a2b000-0000-7000-8000-00000000001d
+  p:toPullRequest :01a2b000-0000-7000-8000-00000000001e .
+
+:01a2b000-0000-7000-8000-00000000001f
+  p:place 5 ;
+  p:checkpointKind p:beforePullRequest ;
+  p:comesBefore :01a2b000-0000-7000-8000-000000000020 .
+
+:01a2b000-0000-7000-8000-000000000020
+  p:toPullRequest :01a2b000-0000-7000-8000-000000000021 .
+
+:01a2b000-0000-7000-8000-000000000022
+  p:place 1 ;
+  p:hasPullRequest :01a2b000-0000-7000-8000-00000000001e .
+
+:01a2b000-0000-7000-8000-00000000001e
+  p:place 1 ;
+  p:carries :01a2b000-0000-7000-8000-000000000023,
+    :01a2b000-0000-7000-8000-000000000024 .
+
+:01a2b000-0000-7000-8000-000000000023
+  p:place 1 ;
+  p:toPlan :01a2b000-0000-7000-8000-000000000018 .
+
+:01a2b000-0000-7000-8000-000000000024
+  p:place 2 ;
+  p:toPlan :01a2b000-0000-7000-8000-000000000025 .
+
+:01a2b000-0000-7000-8000-000000000026
+  p:place 2 ;
+  p:hasPullRequest :01a2b000-0000-7000-8000-000000000021 .
+
+:01a2b000-0000-7000-8000-000000000021
+  p:place 1 ;
+  p:carries :01a2b000-0000-7000-8000-000000000027 .
+
+:01a2b000-0000-7000-8000-000000000027
+  p:toPlan :01a2b000-0000-7000-8000-000000000028 .
+
+:01a2b000-0000-7000-8000-000000000029
+  p:agreedAt "2026-01-07T09:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+  p:agreesTo v:01a2b929-0c4e-7213-82e1-b04353f0f76e .
+
+:entry-4ec6b66b67f30d346349
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000010 ;
+  p:ofField p:summary ;
+  p:place 1 ;
+  p:text "A loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use." .
+
+:entry-16eb68f2a636b74fb617
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000010 ;
+  p:ofField p:why ;
+  p:place 1 ;
+  p:text "The tools lie in four sheds, and two of them were lost last year." .
+
+:entry-42eb61f5e3c2d7a15f78
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000010 ;
+  p:ofField p:intent ;
+  p:place 1 ;
+  p:text "One thing that a household can use by itself." .
+
+<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010/gain/1>
+  a p:Gain ;
+  p:place 1 ;
+  p:who "A neighbour with one evening free" .
+
+:entry-7ec1e84454aa8a95f838
+  a p:Entry ;
+  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010/gain/1> ;
+  p:ofField p:when ;
+  p:place 1 ;
+  p:text "They want to mend a chair, and do not know who has a saw." .
+
+:entry-3432edcc89dfaf1e9aec
+  a p:Entry ;
+  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010/gain/1> ;
+  p:ofField p:value ;
+  p:place 1 ;
+  p:text "Find the saw in one place, and take it home." .
+
+:entry-12a6e2f7eac805b30949
+  a p:Entry ;
+  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010/gain/1> ;
+  p:ofField p:happened ;
+  p:place 1 ;
+  p:text "In May, one neighbour asked at five doors for a saw." .
+
+:entry-cc8da6d14b0fe9c2cda4
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000010 ;
+  p:ofField p:impact ;
+  p:place 1 ;
+  p:text "Neighbours borrow what they need once, and fewer tools are bought twice." .

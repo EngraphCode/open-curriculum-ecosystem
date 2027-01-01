@@ -1,0 +1,69 @@
+@prefix : <https://example.org/oce/planning/> .
+@prefix p: <https://example.org/oce/planning#> .
+@prefix v: <https://example.org/oce/planning/version/> .
+
+:01a2b000-0000-7000-8000-000000000001
+  p:hasVersion v:01a2b941-3aee-7653-80f2-0bdd7d9760f2 ;
+  a p:Vision ;
+  p:title "The vision of the tool library" ;
+  p:visionOf :01a2b000-0000-7000-8000-000000000002 ;
+  p:hasAgreement :01a2b000-0000-7000-8000-000000000003 ;
+  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001/gain/1> .
+
+:01a2b000-0000-7000-8000-000000000003
+  p:agreedAt "2026-01-05T09:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+  p:agreesTo v:01a2b941-3aee-7585-80f2-0bdd7d9760f2 .
+
+:entry-c2a0d3e388879e0693c1
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000001 ;
+  p:ofField p:summary ;
+  p:place 1 ;
+  p:text "A street that shares its tools." .
+
+:entry-3f3c8c2397390891e939
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000001 ;
+  p:ofField p:why ;
+  p:place 1 ;
+  p:text "Every shed on the street holds tools that stand idle, while next door somebody buys the same ones." .
+
+:entry-16f656da2e599bdb8338
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000001 ;
+  p:ofField p:theVision ;
+  p:place 1 ;
+  p:text "Every household on the street can borrow the tool that it needs, on the day that it needs it." .
+
+<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001/gain/1>
+  a p:Gain ;
+  p:place 1 ;
+  p:who "A household that owns few tools" .
+
+:entry-ce2835a54e00d243d908
+  a p:Entry ;
+  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001/gain/1> ;
+  p:ofField p:when ;
+  p:place 1 ;
+  p:text "Something breaks at home in the evening, when the shops are shut." .
+
+:entry-895b5ac528de336911bb
+  a p:Entry ;
+  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001/gain/1> ;
+  p:ofField p:value ;
+  p:place 1 ;
+  p:text "Borrow the right tool on the same day." .
+
+:entry-69d4598552fe84718764
+  a p:Entry ;
+  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001/gain/1> ;
+  p:ofField p:happened ;
+  p:place 1 ;
+  p:text "In March one family waited four days for a ladder." .
+
+:entry-dab72cba69229a54beff
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000001 ;
+  p:ofField p:impact ;
+  p:place 1 ;
+  p:text "The street buys less and throws away less, and its people know each other." .

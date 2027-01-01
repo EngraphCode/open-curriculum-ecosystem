@@ -1,0 +1,1090 @@
+{
+  "cases": [
+    {
+      "name": "advances-parent, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/delivery-plans/shelf.ttl": {
+            "of": "example/delivery-plans/shelf.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000010",
+              ":01a2b000-0000-7000-8000-000000000012",
+              ":01a2b000-0000-7000-8000-000000000029"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000010\n  p:hasVersion v:1a2b0000-0000-7000-8731-7325b917f23d ;\n  a p:DeliveryPlan ;\n  p:title \"The shelf and its list\" ;\n  p:state p:live ;\n  p:workKind p:newWork ;\n  p:place 1 ;\n  p:serves :01a2b000-0000-7000-8000-000000000011 ;\n  p:advances :01a2b000-0000-7000-8000-000000000012,\n    :01a2b000-0000-7000-8000-000000000051 ;\n  p:hasCriterion :01a2b000-0000-7000-8000-000000000013 ;\n  p:hasStoppingCriterion :01a2b000-0000-7000-8000-000000000015 ;\n  p:hasCheckpoint :01a2b000-0000-7000-8000-000000000016,\n    :01a2b000-0000-7000-8000-000000000019,\n    :01a2b000-0000-7000-8000-00000000001b,\n    :01a2b000-0000-7000-8000-00000000001c,\n    :01a2b000-0000-7000-8000-00000000001f ;\n  p:hasStage :01a2b000-0000-7000-8000-000000000022,\n    :01a2b000-0000-7000-8000-000000000026 ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000029 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000012\n  p:place 1 ;\n  p:toCriterion :b0000009-0000-7000-8000-00000000000b .",
+              ":01a2b000-0000-7000-8000-000000000029\n  p:agreedAt \"2026-01-07T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8196-c881605dd6a5 ."
+            ]
+          },
+          "example/strategic-plans/second.ttl": {
+            "takes": [
+              ""
+            ],
+            "puts": [
+              "@prefix : <https://example.org/oce/planning/> .\n@prefix p: <https://example.org/oce/planning#> .\n@prefix v: <https://example.org/oce/planning/version/> .",
+              ":b0000009-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-85e2-0eef2b9f3836 ;\n  a p:StrategicPlan ;\n  p:title \"More loans\" ;\n  p:state p:sketch ;\n  p:place 2 ;\n  p:appetite 3 ;\n  p:serves :b0000009-0000-7000-8000-00000000000a ;\n  p:hasCriterion :b0000009-0000-7000-8000-00000000000b,\n    :b0000009-0000-7000-8000-00000000000d ;\n  p:hasAgreement :b0000009-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009/gain/1> .",
+              ":b0000009-0000-7000-8000-00000000000a\n  p:toPlan :01a2b000-0000-7000-8000-000000000004 .",
+              ":b0000009-0000-7000-8000-00000000000b\n  p:place 1 ;\n  p:hasProof :b0000009-0000-7000-8000-00000000000c .",
+              ":entry-f4c2c23010dcc9f13e30\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-00000000000b ;\n  p:ofField p:text ;\n  p:place 1 ;\n  p:text \"A tool can be borrowed without asking its owner.\" .",
+              ":b0000009-0000-7000-8000-00000000000c\n  p:proofKind p:humanJudgement .",
+              ":entry-aeabc43f1ef52d0de8c1\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-00000000000c ;\n  p:ofField p:shows ;\n  p:place 1 ;\n  p:text \"Somebody who knows no owner borrows a tool.\" .",
+              ":b0000009-0000-7000-8000-00000000000d\n  p:place 2 ;\n  p:hasProof :b0000009-0000-7000-8000-00000000000e .",
+              ":entry-d5467bc2fbc5d72cab2a\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-00000000000d ;\n  p:ofField p:text ;\n  p:place 1 ;\n  p:text \"A tool that is lent can be found.\" .",
+              ":b0000009-0000-7000-8000-00000000000e\n  p:proofKind p:observation .",
+              ":entry-cf18039b21afdf39de7f\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-00000000000e ;\n  p:ofField p:shows ;\n  p:place 1 ;\n  p:text \"The loans book says who has each tool.\" .",
+              ":b0000009-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8309-b56d65c9c8bb .",
+              ":entry-86cd8ab2be37989fb4e7\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000009 ;\n  p:ofField p:summary ;\n  p:place 1 ;\n  p:text \"Nothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\" .",
+              ":entry-ab49856e56a64568b34b\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000009 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"The library has tools and no loans yet, so nobody knows whether a street will share.\" .",
+              ":entry-831d1525915d4051b8fb\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000009 ;\n  p:ofField p:outcome ;\n  p:place 1 ;\n  p:text \"A household borrows a tool and brings it back.\" .",
+              "<https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009/gain/1>\n  a p:Gain ;\n  p:place 1 ;\n  p:who \"A household with no drill\" .",
+              ":entry-455da21f6f6051796584\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009/gain/1> ;\n  p:ofField p:when ;\n  p:place 1 ;\n  p:text \"They have a shelf to hang this weekend.\" .",
+              ":entry-112fb708296f791bca79\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009/gain/1> ;\n  p:ofField p:value ;\n  p:place 1 ;\n  p:text \"Hang the shelf with a drill that is not theirs.\" .",
+              ":entry-5699ea2dd1f68a87548f\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009/gain/1> ;\n  p:ofField p:notYet ;\n  p:place 1 ;\n  p:text \"Nothing can be borrowed today, and six households have asked.\" .",
+              ":entry-92b981827f0389035e80\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000009 ;\n  p:ofField p:impact ;\n  p:place 1 ;\n  p:text \"Neighbours see that tools come back, and lend more of their own.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "advances-parent, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/delivery-plans/shelf.ttl": {
+            "of": "example/delivery-plans/shelf.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000010",
+              ":01a2b000-0000-7000-8000-000000000012",
+              ":01a2b000-0000-7000-8000-000000000029"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000010\n  p:hasVersion v:1a2b0000-0000-7000-8585-07d5b88daee9 ;\n  a p:DeliveryPlan ;\n  p:title \"The shelf and its list\" ;\n  p:state p:live ;\n  p:workKind p:newWork ;\n  p:place 1 ;\n  p:serves :01a2b000-0000-7000-8000-000000000011 ;\n  p:advances :01a2b000-0000-7000-8000-000000000012,\n    :01a2b000-0000-7000-8000-000000000051 ;\n  p:hasCriterion :01a2b000-0000-7000-8000-000000000013 ;\n  p:hasStoppingCriterion :01a2b000-0000-7000-8000-000000000015 ;\n  p:hasCheckpoint :01a2b000-0000-7000-8000-000000000016,\n    :01a2b000-0000-7000-8000-000000000019,\n    :01a2b000-0000-7000-8000-00000000001b,\n    :01a2b000-0000-7000-8000-00000000001c,\n    :01a2b000-0000-7000-8000-00000000001f ;\n  p:hasStage :01a2b000-0000-7000-8000-000000000022,\n    :01a2b000-0000-7000-8000-000000000026 ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000029 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000012\n  p:place 1 ;\n  p:toCriterion :01a2b000-0000-7000-8000-00000000000d .",
+              ":01a2b000-0000-7000-8000-000000000029\n  p:agreedAt \"2026-01-07T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8eb3-9378e40ba942 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "initiative-vision-elsewhere, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "repository": "another"
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/initiatives/borrowing.ttl": {
+            "of": "example/initiatives/borrowing.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000004",
+              ":01a2b000-0000-7000-8000-000000000005",
+              ":01a2b000-0000-7000-8000-000000000008"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000004\n  p:hasVersion v:1a2b0000-0000-7000-832e-361e0ab265bc ;\n  a p:Initiative ;\n  p:title \"Neighbours borrow before they buy\" ;\n  p:state p:active ;\n  p:priority 1 ;\n  p:serves :01a2b000-0000-7000-8000-000000000005 ;\n  p:hasCriterion :01a2b000-0000-7000-8000-000000000006 ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000008 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000004/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000005\n  p:toPlan :01a2b000-0000-7000-8000-000000000f01 .",
+              ":01a2b000-0000-7000-8000-000000000008\n  p:agreedAt \"2026-01-05T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8ca9-7a86ed8a0e9d ."
+            ]
+          },
+          "another/planning-vision.ttl": {
+            "of": "example/planning-vision.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000001",
+              ":01a2b000-0000-7000-8000-000000000003",
+              ":entry-c2a0d3e388879e0693c1",
+              ":entry-3f3c8c2397390891e939",
+              ":entry-16f656da2e599bdb8338",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001/gain/1>",
+              ":entry-ce2835a54e00d243d908",
+              ":entry-895b5ac528de336911bb",
+              ":entry-69d4598552fe84718764",
+              ":entry-dab72cba69229a54beff"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:hasVersion v:1a2b0000-0000-7000-8a01-26210d5492d8 ;\n  a p:Vision ;\n  p:title \"The vision of the tool library\" ;\n  p:visionOf :01a2b000-0000-7000-8000-000000000f02 ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000f03 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f03\n  p:agreedAt \"2026-01-05T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8a01-26210d5492d8 .",
+              ":entry-a89d1d270582015ba44d\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:summary ;\n  p:place 1 ;\n  p:text \"A street that shares its tools.\" .",
+              ":entry-353b6bcf61660193f05a\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.\" .",
+              ":entry-743b27f58e519b8ffb9a\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:theVision ;\n  p:place 1 ;\n  p:text \"Every household on the street can borrow the tool that it needs, on the day that it needs it.\" .",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1>\n  a p:Gain ;\n  p:place 1 ;\n  p:who \"A household that owns few tools\" .",
+              ":entry-6a718e8f5125ddd45db8\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> ;\n  p:ofField p:when ;\n  p:place 1 ;\n  p:text \"Something breaks at home in the evening, when the shops are shut.\" .",
+              ":entry-e3ba684d5c3311e609d4\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> ;\n  p:ofField p:value ;\n  p:place 1 ;\n  p:text \"Borrow the right tool on the same day.\" .",
+              ":entry-f751d6a7606ed3798d38\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> ;\n  p:ofField p:happened ;\n  p:place 1 ;\n  p:text \"In March one family waited four days for a ladder.\" .",
+              ":entry-b110fd4d885f7fc4084d\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:impact ;\n  p:place 1 ;\n  p:text \"The street buys less and throws away less, and its people know each other.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "initiative-vision-elsewhere, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "repository": "another"
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "another/planning-vision.ttl": {
+            "of": "example/planning-vision.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000001",
+              ":01a2b000-0000-7000-8000-000000000003",
+              ":entry-c2a0d3e388879e0693c1",
+              ":entry-3f3c8c2397390891e939",
+              ":entry-16f656da2e599bdb8338",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001/gain/1>",
+              ":entry-ce2835a54e00d243d908",
+              ":entry-895b5ac528de336911bb",
+              ":entry-69d4598552fe84718764",
+              ":entry-dab72cba69229a54beff"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:hasVersion v:1a2b0000-0000-7000-8a01-26210d5492d8 ;\n  a p:Vision ;\n  p:title \"The vision of the tool library\" ;\n  p:visionOf :01a2b000-0000-7000-8000-000000000f02 ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000f03 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f03\n  p:agreedAt \"2026-01-05T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8a01-26210d5492d8 .",
+              ":entry-a89d1d270582015ba44d\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:summary ;\n  p:place 1 ;\n  p:text \"A street that shares its tools.\" .",
+              ":entry-353b6bcf61660193f05a\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.\" .",
+              ":entry-743b27f58e519b8ffb9a\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:theVision ;\n  p:place 1 ;\n  p:text \"Every household on the street can borrow the tool that it needs, on the day that it needs it.\" .",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1>\n  a p:Gain ;\n  p:place 1 ;\n  p:who \"A household that owns few tools\" .",
+              ":entry-6a718e8f5125ddd45db8\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> ;\n  p:ofField p:when ;\n  p:place 1 ;\n  p:text \"Something breaks at home in the evening, when the shops are shut.\" .",
+              ":entry-e3ba684d5c3311e609d4\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> ;\n  p:ofField p:value ;\n  p:place 1 ;\n  p:text \"Borrow the right tool on the same day.\" .",
+              ":entry-f751d6a7606ed3798d38\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> ;\n  p:ofField p:happened ;\n  p:place 1 ;\n  p:text \"In March one family waited four days for a ladder.\" .",
+              ":entry-b110fd4d885f7fc4084d\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:impact ;\n  p:place 1 ;\n  p:text \"The street buys less and throws away less, and its people know each other.\" ."
+            ]
+          },
+          "another/initiatives/lending.ttl": {
+            "takes": [
+              ""
+            ],
+            "puts": [
+              "@prefix : <https://example.org/oce/planning/> .\n@prefix p: <https://example.org/oce/planning#> .\n@prefix v: <https://example.org/oce/planning/version/> .",
+              ":b000000a-0000-7000-8000-000000000004\n  p:hasVersion v:1a2b0000-0000-7000-8f67-af546f9b97ec ;\n  a p:Initiative ;\n  p:title \"Neighbours lend\" ;\n  p:state p:active ;\n  p:priority 2 ;\n  p:serves :b000000a-0000-7000-8000-000000000005 ;\n  p:hasCriterion :b000000a-0000-7000-8000-000000000006 ;\n  p:hasAgreement :b000000a-0000-7000-8000-000000000008 ;\n  p:hasGain <https://example.org/oce/planning/b000000a-0000-7000-8000-000000000004/gain/1> .",
+              ":b000000a-0000-7000-8000-000000000005\n  p:toPlan :01a2b000-0000-7000-8000-000000000f01 .",
+              ":b000000a-0000-7000-8000-000000000006\n  p:hasProof :b000000a-0000-7000-8000-000000000007 .",
+              ":entry-35a4ce55ef54198c6f3a\n  a p:Entry ;\n  p:entryOf :b000000a-0000-7000-8000-000000000006 ;\n  p:ofField p:text ;\n  p:place 1 ;\n  p:text \"Half of the households have borrowed a tool.\" .",
+              ":b000000a-0000-7000-8000-000000000007\n  p:proofKind p:observation .",
+              ":entry-7f48df2758bf06e32b43\n  a p:Entry ;\n  p:entryOf :b000000a-0000-7000-8000-000000000007 ;\n  p:ofField p:shows ;\n  p:place 1 ;\n  p:text \"The loans book names more than half of the households.\" .",
+              ":b000000a-0000-7000-8000-000000000008\n  p:agreedAt \"2026-01-05T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8a73-cd41ae5a47aa .",
+              ":entry-04b82282282fd86c5b68\n  a p:Entry ;\n  p:entryOf :b000000a-0000-7000-8000-000000000004 ;\n  p:ofField p:summary ;\n  p:place 1 ;\n  p:text \"Tools lie unused in every shed. Buying one that a neighbour has is waste. Lending makes one tool enough for many.\" .",
+              ":entry-1eec52db69d8ad9ace09\n  a p:Entry ;\n  p:entryOf :b000000a-0000-7000-8000-000000000004 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"Households spend money on tools that they use once, and then have nowhere to keep them.\" .",
+              "<https://example.org/oce/planning/b000000a-0000-7000-8000-000000000004/gain/1>\n  a p:Gain ;\n  p:place 1 ;\n  p:who \"A household with no shed\" .",
+              ":entry-e5cf035fac18dc240502\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b000000a-0000-7000-8000-000000000004/gain/1> ;\n  p:ofField p:when ;\n  p:place 1 ;\n  p:text \"They need a tool for one afternoon, and have no room to keep it.\" .",
+              ":entry-7c6e28dfb74912d01634\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b000000a-0000-7000-8000-000000000004/gain/1> ;\n  p:ofField p:value ;\n  p:place 1 ;\n  p:text \"Take the tool home, and bring it back the next day.\" .",
+              ":entry-96a92bdd94e6c15e5dd3\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b000000a-0000-7000-8000-000000000004/gain/1> ;\n  p:ofField p:happened ;\n  p:place 1 ;\n  p:text \"Last summer five households bought the same hedge trimmer.\" .",
+              ":entry-48a0aa8a2e488836a3c3\n  a p:Entry ;\n  p:entryOf :b000000a-0000-7000-8000-000000000004 ;\n  p:ofField p:impact ;\n  p:place 1 ;\n  p:text \"Neighbours look in the library before they look in a shop.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "kind-of-parent, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/work-plans/list.ttl": {
+            "of": "example/work-plans/list.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000025"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000025\n  p:hasVersion v:1a2b0000-0000-7000-8301-467981115569 ;\n  a p:WorkPlan ;\n  p:title \"List the tools\" ;\n  p:state p:open ;\n  p:workKind p:bugFix ;\n  p:serves :01a2b000-0000-7000-8000-000000000037 ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/list.md\",\n    \"example/docs/guide.md\" ;\n  p:hasDecision :01a2b000-0000-7000-8000-000000000038 ;\n  p:findsFirst :01a2b000-0000-7000-8000-000000000039 ;\n  p:updatesAfter :01a2b000-0000-7000-8000-00000000003c ;\n  p:waitsFor :01a2b000-0000-7000-8000-00000000003d ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000003e ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025/gain/1> ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "kind-of-parent, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/work-plans/list.ttl": {
+            "of": "example/work-plans/list.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000025"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000025\n  p:hasVersion v:1a2b0000-0000-7000-8ace-580457157b4a ;\n  a p:WorkPlan ;\n  p:title \"List the tools\" ;\n  p:state p:open ;\n  p:workKind p:maintenance ;\n  p:serves :01a2b000-0000-7000-8000-000000000037 ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/list.md\",\n    \"example/docs/guide.md\" ;\n  p:hasDecision :01a2b000-0000-7000-8000-000000000038 ;\n  p:findsFirst :01a2b000-0000-7000-8000-000000000039 ;\n  p:updatesAfter :01a2b000-0000-7000-8000-00000000003c ;\n  p:waitsFor :01a2b000-0000-7000-8000-00000000003d ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000003e ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025/gain/1> ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "link-to-itself, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/work-plans/list.ttl": {
+            "of": "example/work-plans/list.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000025"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000025\n  p:hasVersion v:1a2b0000-0000-7000-8a25-750c2adf2ef5 ;\n  a p:WorkPlan ;\n  p:title \"List the tools\" ;\n  p:conflictsWith :01a2b000-0000-7000-8000-000000000f01 ;\n  p:state p:open ;\n  p:workKind p:newWork ;\n  p:serves :01a2b000-0000-7000-8000-000000000037 ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/list.md\",\n    \"example/docs/guide.md\" ;\n  p:hasDecision :01a2b000-0000-7000-8000-000000000038 ;\n  p:findsFirst :01a2b000-0000-7000-8000-000000000039 ;\n  p:updatesAfter :01a2b000-0000-7000-8000-00000000003c ;\n  p:waitsFor :01a2b000-0000-7000-8000-00000000003d ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000003e ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toPlan :01a2b000-0000-7000-8000-000000000025 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "link-to-itself, refused 2",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/work-plans/list.ttl": {
+            "of": "example/work-plans/list.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000025"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000025\n  p:hasVersion v:1a2b0000-0000-7000-8eb6-df30ae76edac ;\n  a p:WorkPlan ;\n  p:title \"List the tools\" ;\n  p:sharesInterfaceWith :01a2b000-0000-7000-8000-000000000f01 ;\n  p:state p:open ;\n  p:workKind p:newWork ;\n  p:serves :01a2b000-0000-7000-8000-000000000037 ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/list.md\",\n    \"example/docs/guide.md\" ;\n  p:hasDecision :01a2b000-0000-7000-8000-000000000038 ;\n  p:findsFirst :01a2b000-0000-7000-8000-000000000039 ;\n  p:updatesAfter :01a2b000-0000-7000-8000-00000000003c ;\n  p:waitsFor :01a2b000-0000-7000-8000-00000000003d ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000003e ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toPlan :01a2b000-0000-7000-8000-000000000025 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "link-to-itself, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/work-plans/list.ttl": {
+            "of": "example/work-plans/list.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000025"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000025\n  p:hasVersion v:1a2b0000-0000-7000-8c32-ca388469480a ;\n  a p:WorkPlan ;\n  p:title \"List the tools\" ;\n  p:conflictsWith :01a2b000-0000-7000-8000-000000000f01 ;\n  p:state p:open ;\n  p:workKind p:newWork ;\n  p:serves :01a2b000-0000-7000-8000-000000000037 ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/list.md\",\n    \"example/docs/guide.md\" ;\n  p:hasDecision :01a2b000-0000-7000-8000-000000000038 ;\n  p:findsFirst :01a2b000-0000-7000-8000-000000000039 ;\n  p:updatesAfter :01a2b000-0000-7000-8000-00000000003c ;\n  p:waitsFor :01a2b000-0000-7000-8000-00000000003d ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000003e ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toPlan :01a2b000-0000-7000-8000-000000000028 ."
+            ]
+          },
+          "example/work-plans/sign.ttl": {
+            "of": "example/work-plans/sign.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000028",
+              ":01a2b000-0000-7000-8000-000000000045"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000028\n  p:hasVersion v:1a2b0000-0000-7000-857a-935f3443b565 ;\n  a p:WorkPlan ;\n  p:title \"Put up the sign\" ;\n  p:state p:open ;\n  p:workKind p:newWork ;\n  p:serves :01a2b000-0000-7000-8000-00000000003f ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/sign.md\",\n    \"example/docs/guide.md\" ;\n  p:hasDecision :01a2b000-0000-7000-8000-000000000040 ;\n  p:findsFirst :01a2b000-0000-7000-8000-000000000041 ;\n  p:updatesAfter :01a2b000-0000-7000-8000-000000000044 ;\n  p:hasCriterion :01a2b000-0000-7000-8000-000000000046 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028/gain/1> ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "one-vision, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/vision-2.ttl": {
+            "takes": [
+              ""
+            ],
+            "puts": [
+              "@prefix : <https://example.org/oce/planning/> .\n@prefix p: <https://example.org/oce/planning#> .\n@prefix v: <https://example.org/oce/planning/version/> .",
+              ":b0000009-0000-7000-8000-000000000001\n  p:hasVersion v:1a2b0000-0000-7000-85f8-4d59e7062bec ;\n  a p:Vision ;\n  p:title \"The vision of the tool library\" ;\n  p:visionOf :b0000009-0000-7000-8000-000000000002 ;\n  p:hasAgreement :b0000009-0000-7000-8000-000000000003 ;\n  p:hasGain <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000001/gain/1> .",
+              ":b0000009-0000-7000-8000-000000000003\n  p:agreedAt \"2026-01-05T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-85f8-4d59e7062bec .",
+              ":entry-3c25a11b6cda3ffa22ba\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000001 ;\n  p:ofField p:summary ;\n  p:place 1 ;\n  p:text \"A street that shares its tools.\" .",
+              ":entry-31ef212c29eeed9cae42\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000001 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.\" .",
+              ":entry-f814319709bb28f2c446\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000001 ;\n  p:ofField p:theVision ;\n  p:place 1 ;\n  p:text \"Every household on the street can borrow the tool that it needs, on the day that it needs it.\" .",
+              "<https://example.org/oce/planning/b0000009-0000-7000-8000-000000000001/gain/1>\n  a p:Gain ;\n  p:place 1 ;\n  p:who \"A household that owns few tools\" .",
+              ":entry-241d009853f2ff48ba4a\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000001/gain/1> ;\n  p:ofField p:when ;\n  p:place 1 ;\n  p:text \"Something breaks at home in the evening, when the shops are shut.\" .",
+              ":entry-fa138b5c29dec838a0b2\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000001/gain/1> ;\n  p:ofField p:value ;\n  p:place 1 ;\n  p:text \"Borrow the right tool on the same day.\" .",
+              ":entry-6faf02075988d1f69972\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000001/gain/1> ;\n  p:ofField p:happened ;\n  p:place 1 ;\n  p:text \"In March one family waited four days for a ladder.\" .",
+              ":entry-e7af05faa3bd77674a76\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000001 ;\n  p:ofField p:impact ;\n  p:place 1 ;\n  p:text \"The street buys less and throws away less, and its people know each other.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "one-vision, refused 2",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "repository": "another"
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "one-vision, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "repository": "another"
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "another/planning-vision.ttl": {
+            "of": "example/planning-vision.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000001",
+              ":01a2b000-0000-7000-8000-000000000003",
+              ":entry-c2a0d3e388879e0693c1",
+              ":entry-3f3c8c2397390891e939",
+              ":entry-16f656da2e599bdb8338",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001/gain/1>",
+              ":entry-ce2835a54e00d243d908",
+              ":entry-895b5ac528de336911bb",
+              ":entry-69d4598552fe84718764",
+              ":entry-dab72cba69229a54beff"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:hasVersion v:1a2b0000-0000-7000-8a01-26210d5492d8 ;\n  a p:Vision ;\n  p:title \"The vision of the tool library\" ;\n  p:visionOf :01a2b000-0000-7000-8000-000000000f02 ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000f03 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f03\n  p:agreedAt \"2026-01-05T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8a01-26210d5492d8 .",
+              ":entry-a89d1d270582015ba44d\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:summary ;\n  p:place 1 ;\n  p:text \"A street that shares its tools.\" .",
+              ":entry-353b6bcf61660193f05a\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.\" .",
+              ":entry-743b27f58e519b8ffb9a\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:theVision ;\n  p:place 1 ;\n  p:text \"Every household on the street can borrow the tool that it needs, on the day that it needs it.\" .",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1>\n  a p:Gain ;\n  p:place 1 ;\n  p:who \"A household that owns few tools\" .",
+              ":entry-6a718e8f5125ddd45db8\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> ;\n  p:ofField p:when ;\n  p:place 1 ;\n  p:text \"Something breaks at home in the evening, when the shops are shut.\" .",
+              ":entry-e3ba684d5c3311e609d4\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> ;\n  p:ofField p:value ;\n  p:place 1 ;\n  p:text \"Borrow the right tool on the same day.\" .",
+              ":entry-f751d6a7606ed3798d38\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> ;\n  p:ofField p:happened ;\n  p:place 1 ;\n  p:text \"In March one family waited four days for a ladder.\" .",
+              ":entry-b110fd4d885f7fc4084d\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:impact ;\n  p:place 1 ;\n  p:text \"The street buys less and throws away less, and its people know each other.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "path-to-vision, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/initiatives/borrowing.ttl": {
+            "of": "example/initiatives/borrowing.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000004",
+              ":01a2b000-0000-7000-8000-000000000005",
+              ":01a2b000-0000-7000-8000-000000000008"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000004\n  p:hasVersion v:1a2b0000-0000-7000-8167-1dc907a8066a ;\n  a p:Initiative ;\n  p:title \"Neighbours borrow before they buy\" ;\n  p:state p:active ;\n  p:priority 1 ;\n  p:serves :01a2b000-0000-7000-8000-000000000005 ;\n  p:hasCriterion :01a2b000-0000-7000-8000-000000000006 ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000008 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000004/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000005\n  p:toPlan :01a2b000-0000-7000-8000-000000000009 .",
+              ":01a2b000-0000-7000-8000-000000000008\n  p:agreedAt \"2026-01-05T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-89ed-31d064e6ed21 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "path-to-vision, refused 2",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "repository": "another"
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
+          },
+          {
+            "move": "example/opening-hours.md",
+            "to": "another/opening-hours.md"
+          },
+          {
+            "in": "another/opening-hours.md",
+            "from": "path: example/docs/guide.md",
+            "to": "path: another/docs/guide.md"
+          },
+          {
+            "place": "another/docs/guide.md"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/work-plans/alone.ttl": {
+            "takes": [
+              ""
+            ],
+            "puts": [
+              "@prefix : <https://example.org/oce/planning/> .\n@prefix p: <https://example.org/oce/planning#> .\n@prefix v: <https://example.org/oce/planning/version/> .",
+              ":b0000009-0000-7000-8000-000000000025\n  p:hasVersion v:1a2b0000-0000-7000-86bb-ca23be2d7a27 ;\n  a p:WorkPlan ;\n  p:title \"Mend the list\" ;\n  p:state p:open ;\n  p:workKind p:bugFix ;\n  p:restores :b0000009-0000-7000-8000-000000000037 ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000f09 ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/alone.md\" ;\n  p:hasDecision :b0000009-0000-7000-8000-000000000038 ;\n  p:findsFirst :b0000009-0000-7000-8000-000000000039 ;\n  p:updatesAfter :b0000009-0000-7000-8000-00000000003c ;\n  p:waitsFor :b0000009-0000-7000-8000-00000000003d ;\n  p:hasCriterion :b0000009-0000-7000-8000-00000000003e ;\n  p:hasGain <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025/gain/1> .",
+              ":b0000009-0000-7000-8000-000000000037\n  p:toThing :01a2b000-0000-7000-8000-000000000050 .",
+              ":01a2b000-0000-7000-8000-000000000f09\n  p:agreedAt \"2026-01-08T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8051-0cb0e84916ff .",
+              ":b0000009-0000-7000-8000-000000000038\n  p:question \"In which order do the tools stand?\" .",
+              ":entry-cfa3c49015b996bba6d7\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000038 ;\n  p:ofField p:answer ;\n  p:place 1 ;\n  p:text \"By name.\" .",
+              ":b0000009-0000-7000-8000-000000000039\n  p:path \"example/docs/guide.md\" .",
+              ":b0000009-0000-7000-8000-00000000003c\n  p:path \"example/shelf/alone.md\" .",
+              ":b0000009-0000-7000-8000-00000000003d\n  p:toPlan :01a2b000-0000-7000-8000-000000000018 .",
+              ":b0000009-0000-7000-8000-00000000003e\n  p:hasProof :b0000009-0000-7000-8000-00000000003b .",
+              ":entry-346a8806602d119bdc5a\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-00000000003e ;\n  p:ofField p:text ;\n  p:place 1 ;\n  p:text \"The page holds every tool.\" .",
+              ":b0000009-0000-7000-8000-00000000003b\n  p:proofKind p:test ;\n  p:runs \"example/tests/page.test.ts\" .",
+              ":entry-32294cc6964f7e8be62a\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-00000000003b ;\n  p:ofField p:shows ;\n  p:place 1 ;\n  p:text \"The test of the page passes.\" .",
+              ":entry-4187859c5b38e9596f7e\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000025 ;\n  p:ofField p:summary ;\n  p:place 1 ;\n  p:text \"The shelf is no use unread. A clear page saves a question. It is made from the list of tools.\" .",
+              ":entry-f2116fd2b4dc7ee30e27\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000025 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"Nobody can say which tools the library has.\" .",
+              ":entry-167f6f3f8680ebb56481\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000025 ;\n  p:ofField p:job ;\n  p:place 1 ;\n  p:text \"Write the page from the list of tools, by name.\" .",
+              "<https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025/gain/1>\n  a p:Gain ;\n  p:place 1 ;\n  p:who \"A household that plans a repair\" .",
+              ":entry-8517d6beb5ee3fdb5bb3\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025/gain/1> ;\n  p:ofField p:when ;\n  p:place 1 ;\n  p:text \"They choose at home what to borrow.\" .",
+              ":entry-77de596f82d999874641\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025/gain/1> ;\n  p:ofField p:value ;\n  p:place 1 ;\n  p:text \"Read which tools are there.\" .",
+              ":entry-1f96ebeb83a20f5e8bc1\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025/gain/1> ;\n  p:ofField p:happened ;\n  p:place 1 ;\n  p:text \"Three asked last week for a tool that is not there.\" .",
+              ":entry-07521a3db08fd5a8e7c0\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000025 ;\n  p:ofField p:impact ;\n  p:place 1 ;\n  p:text \"Fewer walks end with empty hands.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "path-to-vision, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/initiatives/borrowing.ttl": {
+            "of": "example/initiatives/borrowing.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000004",
+              ":01a2b000-0000-7000-8000-000000000008"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000004\n  p:hasVersion v:1a2b0000-0000-7000-8055-936a98d211f9 ;\n  a p:Initiative ;\n  p:title \"Neighbours borrow before they buy\" ;\n  p:hasTheme <https://example.org/oce/theme/lending> ;\n  p:state p:active ;\n  p:priority 1 ;\n  p:serves :01a2b000-0000-7000-8000-000000000005 ;\n  p:hasCriterion :01a2b000-0000-7000-8000-000000000006 ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000008 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000004/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000008\n  p:agreedAt \"2026-01-05T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8770-a0f8f26f2fde ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "path-to-vision, twin 2",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/work-plans/alone.ttl": {
+            "takes": [
+              ""
+            ],
+            "puts": [
+              "@prefix : <https://example.org/oce/planning/> .\n@prefix p: <https://example.org/oce/planning#> .\n@prefix v: <https://example.org/oce/planning/version/> .",
+              ":b0000009-0000-7000-8000-000000000025\n  p:hasVersion v:1a2b0000-0000-7000-86bb-ca23be2d7a27 ;\n  a p:WorkPlan ;\n  p:title \"Mend the list\" ;\n  p:state p:open ;\n  p:workKind p:bugFix ;\n  p:restores :b0000009-0000-7000-8000-000000000037 ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000f09 ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/alone.md\" ;\n  p:hasDecision :b0000009-0000-7000-8000-000000000038 ;\n  p:findsFirst :b0000009-0000-7000-8000-000000000039 ;\n  p:updatesAfter :b0000009-0000-7000-8000-00000000003c ;\n  p:waitsFor :b0000009-0000-7000-8000-00000000003d ;\n  p:hasCriterion :b0000009-0000-7000-8000-00000000003e ;\n  p:hasGain <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025/gain/1> .",
+              ":b0000009-0000-7000-8000-000000000037\n  p:toThing :01a2b000-0000-7000-8000-000000000050 .",
+              ":01a2b000-0000-7000-8000-000000000f09\n  p:agreedAt \"2026-01-08T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8051-0cb0e84916ff .",
+              ":b0000009-0000-7000-8000-000000000038\n  p:question \"In which order do the tools stand?\" .",
+              ":entry-cfa3c49015b996bba6d7\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000038 ;\n  p:ofField p:answer ;\n  p:place 1 ;\n  p:text \"By name.\" .",
+              ":b0000009-0000-7000-8000-000000000039\n  p:path \"example/docs/guide.md\" .",
+              ":b0000009-0000-7000-8000-00000000003c\n  p:path \"example/shelf/alone.md\" .",
+              ":b0000009-0000-7000-8000-00000000003d\n  p:toPlan :01a2b000-0000-7000-8000-000000000018 .",
+              ":b0000009-0000-7000-8000-00000000003e\n  p:hasProof :b0000009-0000-7000-8000-00000000003b .",
+              ":entry-346a8806602d119bdc5a\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-00000000003e ;\n  p:ofField p:text ;\n  p:place 1 ;\n  p:text \"The page holds every tool.\" .",
+              ":b0000009-0000-7000-8000-00000000003b\n  p:proofKind p:test ;\n  p:runs \"example/tests/page.test.ts\" .",
+              ":entry-32294cc6964f7e8be62a\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-00000000003b ;\n  p:ofField p:shows ;\n  p:place 1 ;\n  p:text \"The test of the page passes.\" .",
+              ":entry-4187859c5b38e9596f7e\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000025 ;\n  p:ofField p:summary ;\n  p:place 1 ;\n  p:text \"The shelf is no use unread. A clear page saves a question. It is made from the list of tools.\" .",
+              ":entry-f2116fd2b4dc7ee30e27\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000025 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"Nobody can say which tools the library has.\" .",
+              ":entry-167f6f3f8680ebb56481\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000025 ;\n  p:ofField p:job ;\n  p:place 1 ;\n  p:text \"Write the page from the list of tools, by name.\" .",
+              "<https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025/gain/1>\n  a p:Gain ;\n  p:place 1 ;\n  p:who \"A household that plans a repair\" .",
+              ":entry-8517d6beb5ee3fdb5bb3\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025/gain/1> ;\n  p:ofField p:when ;\n  p:place 1 ;\n  p:text \"They choose at home what to borrow.\" .",
+              ":entry-77de596f82d999874641\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025/gain/1> ;\n  p:ofField p:value ;\n  p:place 1 ;\n  p:text \"Read which tools are there.\" .",
+              ":entry-1f96ebeb83a20f5e8bc1\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025/gain/1> ;\n  p:ofField p:happened ;\n  p:place 1 ;\n  p:text \"Three asked last week for a tool that is not there.\" .",
+              ":entry-07521a3db08fd5a8e7c0\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000025 ;\n  p:ofField p:impact ;\n  p:place 1 ;\n  p:text \"Fewer walks end with empty hands.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-not-there, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/work-plans/list.ttl": {
+            "of": "example/work-plans/list.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000025"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000025\n  p:hasVersion v:1a2b0000-0000-7000-83c7-b285ef0ef5f2 ;\n  a p:WorkPlan ;\n  p:title \"List the tools\" ;\n  p:answersRequest :01a2b000-0000-7000-8000-000000000f01 ;\n  p:state p:open ;\n  p:workKind p:newWork ;\n  p:serves :01a2b000-0000-7000-8000-000000000037 ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/list.md\",\n    \"example/docs/guide.md\" ;\n  p:hasDecision :01a2b000-0000-7000-8000-000000000038 ;\n  p:findsFirst :01a2b000-0000-7000-8000-000000000039 ;\n  p:updatesAfter :01a2b000-0000-7000-8000-00000000003c ;\n  p:waitsFor :01a2b000-0000-7000-8000-00000000003d ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000003e ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toRequest :01a2b000-0000-7000-8000-000000000f02 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-not-there, refused 2",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/find-by-number.md",
+            "from": "replaced_by: {request}\n",
+            "to": ""
+          },
+          {
+            "remove": "example/find-by-name.md"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/delivery-plans/book.ttl": {
+            "of": "example/delivery-plans/book.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-00000000002a"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-00000000002a\n  p:hasVersion v:1a2b0000-0000-7000-8c88-42f0358e0a37 ;\n  a p:DeliveryPlan ;\n  p:title \"The loans book\" ;\n  p:answersRequest :01a2b000-0000-7000-8000-000000000f01 ;\n  p:state p:named ;\n  p:workKind p:newWork ;\n  p:place 2 ;\n  p:serves :01a2b000-0000-7000-8000-00000000002b ;\n  p:advances :01a2b000-0000-7000-8000-00000000002c ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000002d ;\n  p:hasStoppingCriterion :01a2b000-0000-7000-8000-00000000002f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toRequest :01a2b0de-6d9b-7edc-841a-d65c3f4129fa ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-not-there, refused 3",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/work-plans/list.ttl": {
+            "of": "example/work-plans/list.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000025"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000025\n  p:hasVersion v:1a2b0000-0000-7000-83c7-b285ef0ef5f2 ;\n  a p:WorkPlan ;\n  p:title \"List the tools\" ;\n  p:answersRequest :01a2b000-0000-7000-8000-000000000f01 ;\n  p:state p:open ;\n  p:workKind p:newWork ;\n  p:serves :01a2b000-0000-7000-8000-000000000037 ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/list.md\",\n    \"example/docs/guide.md\" ;\n  p:hasDecision :01a2b000-0000-7000-8000-000000000038 ;\n  p:findsFirst :01a2b000-0000-7000-8000-000000000039 ;\n  p:updatesAfter :01a2b000-0000-7000-8000-00000000003c ;\n  p:waitsFor :01a2b000-0000-7000-8000-00000000003d ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000003e ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toRequest :01a2b000-0000-7000-8000-000000000f02 ."
+            ]
+          },
+          "example/work-plans/sign.ttl": {
+            "of": "example/work-plans/sign.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000028"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000028\n  p:hasVersion v:1a2b0000-0000-7000-87fd-280ebbbf06e2 ;\n  a p:WorkPlan ;\n  p:title \"Put up the sign\" ;\n  p:answersRequest :01a2b000-0000-7000-8000-000000000f03 ;\n  p:state p:open ;\n  p:workKind p:newWork ;\n  p:serves :01a2b000-0000-7000-8000-00000000003f ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/sign.md\",\n    \"example/docs/guide.md\" ;\n  p:hasDecision :01a2b000-0000-7000-8000-000000000040 ;\n  p:findsFirst :01a2b000-0000-7000-8000-000000000041 ;\n  p:updatesAfter :01a2b000-0000-7000-8000-000000000044 ;\n  p:waitsFor :01a2b000-0000-7000-8000-000000000045 ;\n  p:hasCriterion :01a2b000-0000-7000-8000-000000000046 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f03\n  p:toRequest :99999999-9999-4999-8999-99999999999d ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-not-there, refused 4",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/planning-vision.ttl": {
+            "of": "example/planning-vision.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000001",
+              ":01a2b000-0000-7000-8000-000000000003"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000001\n  p:hasVersion v:1a2b0000-0000-7000-8e1f-3409e15c1d7c ;\n  a p:Vision ;\n  p:title \"The vision of the tool library\" ;\n  p:answersRequest :01a2b000-0000-7000-8000-000000000f01 ;\n  p:visionOf :01a2b000-0000-7000-8000-000000000002 ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000003 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toRequest :01a2b000-0000-7000-8000-000000000f02 .",
+              ":01a2b000-0000-7000-8000-000000000003\n  p:agreedAt \"2026-01-05T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-80f2-0bdd7d9760f2 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-not-there, refused 5",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/job-cards/which-names.ttl": {
+            "of": "example/job-cards/which-names.ttl",
+            "takes": [
+              ":01a2b929-0c4e-771c-82c0-3172a0bebaa2"
+            ],
+            "puts": [
+              ":01a2b929-0c4e-771c-82c0-3172a0bebaa2\n  p:hasVersion v:01a2b929-0c4e-771c-82c0-3172a0bebaa2 ;\n  a p:JobCard ;\n  p:title \"Find which tools have two names\" ;\n  p:answersRequest :01a2b000-0000-7000-8000-000000000f01 ;\n  p:serves :01a2b000-0000-7000-8000-000000000048 ;\n  p:estimateMinutes 2 ;\n  p:leftEmpty \"writes\" ;\n  p:hasStep :01a2b000-0000-7000-8000-000000000049,\n    :01a2b000-0000-7000-8000-00000000004a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000004b ;\n  p:hasGain <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toRequest :01a2b000-0000-7000-8000-000000000f02 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-not-there, refused 6",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/0001-by-name.md",
+            "from": "title: Tools stand by name\n",
+            "to": "title: Tools stand by name\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-not-there, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/work-plans/list.ttl": {
+            "of": "example/work-plans/list.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000025"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000025\n  p:hasVersion v:1a2b0000-0000-7000-8d69-de1d29cd3aea ;\n  a p:WorkPlan ;\n  p:title \"List the tools\" ;\n  p:answersRequest :01a2b000-0000-7000-8000-000000000f01 ;\n  p:state p:open ;\n  p:workKind p:newWork ;\n  p:serves :01a2b000-0000-7000-8000-000000000037 ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/list.md\",\n    \"example/docs/guide.md\" ;\n  p:hasDecision :01a2b000-0000-7000-8000-000000000038 ;\n  p:findsFirst :01a2b000-0000-7000-8000-000000000039 ;\n  p:updatesAfter :01a2b000-0000-7000-8000-00000000003c ;\n  p:waitsFor :01a2b000-0000-7000-8000-00000000003d ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000003e ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toRequest :01a2b0de-6d9b-7edc-841a-d65c3f4129fa ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-not-there, twin 2",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "remove": "example/find-by-name.md"
+          },
+          {
+            "remove": "example/find-by-number.md"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/work-plans/list.ttl": {
+            "of": "example/work-plans/list.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000025"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000025\n  p:hasVersion v:1a2b0000-0000-7000-83c7-b285ef0ef5f2 ;\n  a p:WorkPlan ;\n  p:title \"List the tools\" ;\n  p:answersRequest :01a2b000-0000-7000-8000-000000000f01 ;\n  p:state p:open ;\n  p:workKind p:newWork ;\n  p:serves :01a2b000-0000-7000-8000-000000000037 ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/list.md\",\n    \"example/docs/guide.md\" ;\n  p:hasDecision :01a2b000-0000-7000-8000-000000000038 ;\n  p:findsFirst :01a2b000-0000-7000-8000-000000000039 ;\n  p:updatesAfter :01a2b000-0000-7000-8000-00000000003c ;\n  p:waitsFor :01a2b000-0000-7000-8000-00000000003d ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000003e ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toRequest :01a2b000-0000-7000-8000-000000000f02 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-not-there, twin 3",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/planning-vision.ttl": {
+            "of": "example/planning-vision.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000001",
+              ":01a2b000-0000-7000-8000-000000000003"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000001\n  p:hasVersion v:1a2b0000-0000-7000-8b13-2abe3f64bbe7 ;\n  a p:Vision ;\n  p:title \"The vision of the tool library\" ;\n  p:answersRequest :01a2b000-0000-7000-8000-000000000f01 ;\n  p:visionOf :01a2b000-0000-7000-8000-000000000002 ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000003 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toRequest :01a2b0de-6d9b-7edc-841a-d65c3f4129fa .",
+              ":01a2b000-0000-7000-8000-000000000003\n  p:agreedAt \"2026-01-05T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-80f2-0bdd7d9760f2 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-not-there, twin 4",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/job-cards/which-names.ttl": {
+            "of": "example/job-cards/which-names.ttl",
+            "takes": [
+              ":01a2b929-0c4e-771c-82c0-3172a0bebaa2"
+            ],
+            "puts": [
+              ":01a2b929-0c4e-771c-82c0-3172a0bebaa2\n  p:hasVersion v:01a2b929-0c4e-771c-82c0-3172a0bebaa2 ;\n  a p:JobCard ;\n  p:title \"Find which tools have two names\" ;\n  p:answersRequest :01a2b000-0000-7000-8000-000000000f01 ;\n  p:serves :01a2b000-0000-7000-8000-000000000048 ;\n  p:estimateMinutes 2 ;\n  p:leftEmpty \"writes\" ;\n  p:hasStep :01a2b000-0000-7000-8000-000000000049,\n    :01a2b000-0000-7000-8000-00000000004a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000004b ;\n  p:hasGain <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toRequest :01a2b0de-6d9b-7edc-841a-d65c3f4129fa ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "request-not-there, twin 5",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/0001-by-name.md",
+            "from": "title: Tools stand by name\n",
+            "to": "title: Tools stand by name\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "theme-not-listed, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/work-plans/list.ttl": {
+            "of": "example/work-plans/list.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000025"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000025\n  p:hasVersion v:1a2b0000-0000-7000-8c83-46534f102a0f ;\n  a p:WorkPlan ;\n  p:title \"List the tools\" ;\n  p:hasTheme <https://example.org/oce/theme/growing> ;\n  p:state p:open ;\n  p:workKind p:newWork ;\n  p:serves :01a2b000-0000-7000-8000-000000000037 ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/list.md\",\n    \"example/docs/guide.md\" ;\n  p:hasDecision :01a2b000-0000-7000-8000-000000000038 ;\n  p:findsFirst :01a2b000-0000-7000-8000-000000000039 ;\n  p:updatesAfter :01a2b000-0000-7000-8000-00000000003c ;\n  p:waitsFor :01a2b000-0000-7000-8000-00000000003d ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000003e ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025/gain/1> ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "theme-not-listed, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/work-plans/list.ttl": {
+            "of": "example/work-plans/list.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000025"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000025\n  p:hasVersion v:1a2b0000-0000-7000-8092-2b1ba9716e1b ;\n  a p:WorkPlan ;\n  p:title \"List the tools\" ;\n  p:hasTheme <https://example.org/oce/theme/lending> ;\n  p:state p:open ;\n  p:workKind p:newWork ;\n  p:serves :01a2b000-0000-7000-8000-000000000037 ;\n  p:estimateMinutes 8 ;\n  p:writes \"example/shelf/list.md\",\n    \"example/docs/guide.md\" ;\n  p:hasDecision :01a2b000-0000-7000-8000-000000000038 ;\n  p:findsFirst :01a2b000-0000-7000-8000-000000000039 ;\n  p:updatesAfter :01a2b000-0000-7000-8000-00000000003c ;\n  p:waitsFor :01a2b000-0000-7000-8000-00000000003d ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000003e ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025/gain/1> ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "thing-of-another, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "repository": "another"
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
+          },
+          {
+            "in": "example/opening-hours.md",
+            "from": "path: example/docs/guide.md",
+            "to": "path: another/docs/guide.md"
+          },
+          {
+            "place": "another/docs/guide.md"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "another/planning-vision.ttl": {
+            "of": "example/planning-vision.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000001",
+              ":01a2b000-0000-7000-8000-000000000003",
+              ":entry-c2a0d3e388879e0693c1",
+              ":entry-3f3c8c2397390891e939",
+              ":entry-16f656da2e599bdb8338",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001/gain/1>",
+              ":entry-ce2835a54e00d243d908",
+              ":entry-895b5ac528de336911bb",
+              ":entry-69d4598552fe84718764",
+              ":entry-dab72cba69229a54beff"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:hasVersion v:1a2b0000-0000-7000-8a01-26210d5492d8 ;\n  a p:Vision ;\n  p:title \"The vision of the tool library\" ;\n  p:visionOf :01a2b000-0000-7000-8000-000000000f02 ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000f03 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f03\n  p:agreedAt \"2026-01-05T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8a01-26210d5492d8 .",
+              ":entry-a89d1d270582015ba44d\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:summary ;\n  p:place 1 ;\n  p:text \"A street that shares its tools.\" .",
+              ":entry-353b6bcf61660193f05a\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.\" .",
+              ":entry-743b27f58e519b8ffb9a\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:theVision ;\n  p:place 1 ;\n  p:text \"Every household on the street can borrow the tool that it needs, on the day that it needs it.\" .",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1>\n  a p:Gain ;\n  p:place 1 ;\n  p:who \"A household that owns few tools\" .",
+              ":entry-6a718e8f5125ddd45db8\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> ;\n  p:ofField p:when ;\n  p:place 1 ;\n  p:text \"Something breaks at home in the evening, when the shops are shut.\" .",
+              ":entry-e3ba684d5c3311e609d4\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> ;\n  p:ofField p:value ;\n  p:place 1 ;\n  p:text \"Borrow the right tool on the same day.\" .",
+              ":entry-f751d6a7606ed3798d38\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01/gain/1> ;\n  p:ofField p:happened ;\n  p:place 1 ;\n  p:text \"In March one family waited four days for a ladder.\" .",
+              ":entry-b110fd4d885f7fc4084d\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:impact ;\n  p:place 1 ;\n  p:text \"The street buys less and throws away less, and its people know each other.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "thing-of-another, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "in": "example/opening-hours.md",
+            "from": "path: example/docs/guide.md",
+            "to": "path: example/shelf/labels.md"
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    }
+  ]
+}

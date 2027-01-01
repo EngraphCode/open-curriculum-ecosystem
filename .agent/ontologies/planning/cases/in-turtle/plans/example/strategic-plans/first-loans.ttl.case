@@ -1,0 +1,119 @@
+@prefix : <https://example.org/oce/planning/> .
+@prefix p: <https://example.org/oce/planning#> .
+@prefix v: <https://example.org/oce/planning/version/> .
+
+:01a2b000-0000-7000-8000-000000000009
+  p:hasVersion v:01a2b941-3aee-7bb5-8db9-9fa2706944db ;
+  a p:StrategicPlan ;
+  p:title "The first loans" ;
+  p:state p:active ;
+  p:place 1 ;
+  p:appetite 3 ;
+  p:serves :01a2b000-0000-7000-8000-00000000000a ;
+  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,
+    :01a2b000-0000-7000-8000-00000000000d ;
+  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;
+  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .
+
+:01a2b000-0000-7000-8000-00000000000a
+  p:toPlan :01a2b000-0000-7000-8000-000000000004 .
+
+:01a2b000-0000-7000-8000-00000000000b
+  p:place 1 ;
+  p:hasProof :01a2b000-0000-7000-8000-00000000000c .
+
+:entry-75800958390250400ca1
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-00000000000b ;
+  p:ofField p:text ;
+  p:place 1 ;
+  p:text "A tool can be borrowed without asking its owner." .
+
+:01a2b000-0000-7000-8000-00000000000c
+  p:proofKind p:humanJudgement .
+
+:entry-fc548994792e24c0c9c3
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-00000000000c ;
+  p:ofField p:shows ;
+  p:place 1 ;
+  p:text "Somebody who knows no owner borrows a tool." .
+
+:01a2b000-0000-7000-8000-00000000000d
+  p:place 2 ;
+  p:hasProof :01a2b000-0000-7000-8000-00000000000e .
+
+:entry-5860f16c51025e8037f8
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-00000000000d ;
+  p:ofField p:text ;
+  p:place 1 ;
+  p:text "A tool that is lent can be found." .
+
+:01a2b000-0000-7000-8000-00000000000e
+  p:proofKind p:observation .
+
+:entry-a7c4f6d688b21d7042a4
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-00000000000e ;
+  p:ofField p:shows ;
+  p:place 1 ;
+  p:text "The loans book says who has each tool." .
+
+:01a2b000-0000-7000-8000-00000000000f
+  p:agreedAt "2026-01-06T09:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+  p:agreesTo v:01a2b941-3aee-7343-8ec7-a6efd60b8c8c .
+
+:entry-b7e7b72426c9bd874ff7
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;
+  p:ofField p:summary ;
+  p:place 1 ;
+  p:text "Nothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow." .
+
+:entry-e1e41bf3a4b77a6fb182
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;
+  p:ofField p:why ;
+  p:place 1 ;
+  p:text "The library has tools and no loans yet, so nobody knows whether a street will share." .
+
+:entry-fc9b7e5afbae20504cb6
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;
+  p:ofField p:outcome ;
+  p:place 1 ;
+  p:text "A household borrows a tool and brings it back." .
+
+<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1>
+  a p:Gain ;
+  p:place 1 ;
+  p:who "A household with no drill" .
+
+:entry-a6a823c1e26cd82d99f4
+  a p:Entry ;
+  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> ;
+  p:ofField p:when ;
+  p:place 1 ;
+  p:text "They have a shelf to hang this weekend." .
+
+:entry-0b262082fcea00808794
+  a p:Entry ;
+  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> ;
+  p:ofField p:value ;
+  p:place 1 ;
+  p:text "Hang the shelf with a drill that is not theirs." .
+
+:entry-b190929f70aed3e054e9
+  a p:Entry ;
+  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> ;
+  p:ofField p:notYet ;
+  p:place 1 ;
+  p:text "Nothing can be borrowed today, and six households have asked." .
+
+:entry-2dd55e9aeead43ae9230
+  a p:Entry ;
+  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;
+  p:ofField p:impact ;
+  p:place 1 ;
+  p:text "Neighbours see that tools come back, and lend more of their own." .

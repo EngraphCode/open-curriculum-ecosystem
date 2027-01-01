@@ -19,7 +19,7 @@ const line = z.union([
     name: z.string(),
     family: z.string(),
     outcome: z.string(),
-    made: z.unknown(),
+    made: z.unknown().optional(),
   }),
 ]);
 

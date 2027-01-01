@@ -1,0 +1,1358 @@
+{
+  "cases": [
+    {
+      "name": "strategic-plan-agreed, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:01a2b941-3aee-7bb5-8db9-9fa2706944db ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f,\n    :01a2b000-0000-7000-8000-000000000f01 ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:place 1 ;\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8ec7-a6efd60b8c8c .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:place 2 ;\n  p:agreedAt \"2026-01-08T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8ec7-a6efd60b8c8c ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-agreed, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-08T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8ec7-a6efd60b8c8c ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-appetite, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8a08-abb8704f1b94 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8577-4efdfa51bdf1 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-appetite, refused 2",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8a96-10edda6fdb1a ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 11 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-851f-d16cc80faa5b ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-appetite, refused 3",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-82b7-a7319098f984 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 0 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8c29-a02016ca31d3 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-appetite, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-89aa-f9410c2405fc ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 10 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-89d3-8b1aabc5b245 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-criteria, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/more-1.ttl": {
+            "takes": [
+              ""
+            ],
+            "puts": [
+              "@prefix : <https://example.org/oce/planning/> .\n@prefix p: <https://example.org/oce/planning#> .\n@prefix v: <https://example.org/oce/planning/version/> .",
+              ":b0000009-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8762-22b1657151e6 ;\n  a p:StrategicPlan ;\n  p:title \"More loans 1\" ;\n  p:state p:sketch ;\n  p:place 2 ;\n  p:appetite 3 ;\n  p:serves :b0000009-0000-7000-8000-00000000000a ;\n  p:hasAgreement :b0000009-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009/gain/1> .",
+              ":b0000009-0000-7000-8000-00000000000a\n  p:toPlan :01a2b000-0000-7000-8000-000000000004 .",
+              ":b0000009-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-85d1-a7920cc82431 .",
+              ":entry-86cd8ab2be37989fb4e7\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000009 ;\n  p:ofField p:summary ;\n  p:place 1 ;\n  p:text \"Nothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\" .",
+              ":entry-ab49856e56a64568b34b\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000009 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"The library has tools and no loans yet, so nobody knows whether a street will share.\" .",
+              ":entry-831d1525915d4051b8fb\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000009 ;\n  p:ofField p:outcome ;\n  p:place 1 ;\n  p:text \"A household borrows a tool and brings it back.\" .",
+              "<https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009/gain/1>\n  a p:Gain ;\n  p:place 1 ;\n  p:who \"A household with no drill\" .",
+              ":entry-455da21f6f6051796584\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009/gain/1> ;\n  p:ofField p:when ;\n  p:place 1 ;\n  p:text \"They have a shelf to hang this weekend.\" .",
+              ":entry-112fb708296f791bca79\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009/gain/1> ;\n  p:ofField p:value ;\n  p:place 1 ;\n  p:text \"Hang the shelf with a drill that is not theirs.\" .",
+              ":entry-5699ea2dd1f68a87548f\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009/gain/1> ;\n  p:ofField p:notYet ;\n  p:place 1 ;\n  p:text \"Nothing can be borrowed today, and six households have asked.\" .",
+              ":entry-92b981827f0389035e80\n  a p:Entry ;\n  p:entryOf :b0000009-0000-7000-8000-000000000009 ;\n  p:ofField p:impact ;\n  p:place 1 ;\n  p:text \"Neighbours see that tools come back, and lend more of their own.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-criteria, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":entry-75800958390250400ca1",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8e57-a7fb84293cd5 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":entry-75800958390250400ca1\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-00000000000b ;\n  p:ofField p:text ;\n  p:place 1 ;\n  p:text \"Any tool can be borrowed without asking its owner.\" .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8cf4-69ada9a16021 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-no-other, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-855d-c203026e81f4 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:workKind p:newWork ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8628-f3b74d6447b2 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-no-other, refused 2",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8425-6c78b62fc329 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:priority 1 ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8c53-f8c74f9ce0dd ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-no-other, refused 3",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8d6e-e0dd7f3b3bd9 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:estimateMinutes 5 ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-89b2-a476c4d846bc ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-no-other, refused 4",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8097-34817913c265 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8eff-07bdacc568dd .",
+              ":entry-227b7caed2d57365e06a\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;\n  p:ofField p:intent ;\n  p:place 1 ;\n  p:text \"Loans.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-no-other, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8716-69e7a3a0fb1e ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:hasStoppingCriterion :01a2b000-0000-7000-8000-000000000f01 ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":entry-72db3a66bd6300a9a1ae\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000f01 ;\n  p:ofField p:text ;\n  p:place 1 ;\n  p:text \"Nobody borrows for a year.\" .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8cde-921d420a83bd ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-no-other, twin 2",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8702-edf6d52dfb49 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:hasDocument :01a2b000-0000-7000-8000-000000000f01 ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:path \"example/docs/guide.md\" .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8c5d-e782f84effbf ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-no-other, twin 3",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8c7e-83b627f15f9a ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:answersRequest :01a2b000-0000-7000-8000-000000000f01 ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toRequest :01a2b0de-6d9b-7edc-841a-d65c3f4129fa ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-place, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-844b-9ce569dd23a3 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8068-183c633fa052 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-place, refused 2",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8699-2f2ddcf1e8c2 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 0 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8dcd-2bdfbd46322f ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-place, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8382-83367d837996 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 4 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-890e-7c5612612445 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-outcome, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-fc9b7e5afbae20504cb6"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8ad0-99670355415e ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8a71-424685619a86 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-outcome, refused 2",
+      "outcome": "differs",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-fc9b7e5afbae20504cb6"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8f23-5f33ec2dd392 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8476-8ff8f25b50f6 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-outcome, refused 3",
+      "outcome": "differs",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-fc9b7e5afbae20504cb6"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8f23-5f33ec2dd392 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8476-8ff8f25b50f6 .",
+              ":entry-fc9b7e5afbae20504cb6\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;\n  p:ofField p:outcome ;\n  p:place 1 ;\n  p:text \"<!-- to be written -->\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-outcome, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-fc9b7e5afbae20504cb6"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8d6d-dd2d244b5c76 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-809f-8c981a4159b7 .",
+              ":entry-fc9b7e5afbae20504cb6\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;\n  p:ofField p:outcome ;\n  p:place 1 ;\n  p:text \"One household borrows a tool and brings it back.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-who-gains, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1>",
+              ":entry-a6a823c1e26cd82d99f4",
+              ":entry-0b262082fcea00808794",
+              ":entry-b190929f70aed3e054e9"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-83f7-4e897256bc1b ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8dee-8eab22d8ccf7 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-who-gains, refused 2",
+      "outcome": "differs",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1>",
+              ":entry-a6a823c1e26cd82d99f4",
+              ":entry-0b262082fcea00808794",
+              ":entry-b190929f70aed3e054e9"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-81e8-a032cfcafe7a ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8bff-c0e8d2b6efb6 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-who-gains, refused 3",
+      "outcome": "differs",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1>",
+              ":entry-a6a823c1e26cd82d99f4",
+              ":entry-0b262082fcea00808794",
+              ":entry-b190929f70aed3e054e9"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-81e8-a032cfcafe7a ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8bff-c0e8d2b6efb6 .",
+              ":entry-ee80d647e0916cae8894\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;\n  p:ofField p:whoGains ;\n  p:place 1 ;\n  p:text \"<!-- to be written -->\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-who-gains, refused 4",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1>",
+              ":entry-a6a823c1e26cd82d99f4",
+              ":entry-0b262082fcea00808794",
+              ":entry-b190929f70aed3e054e9"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-867f-a434f3ca7deb ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8465-abffd5b9ce25 .",
+              ":entry-ee80d647e0916cae8894\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;\n  p:ofField p:whoGains ;\n  p:place 1 ;\n  p:layoutBefore \"- \" ;\n  p:text \"A household can borrow a tool.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-who-gains, refused 5",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Gain a owl:Class ;",
+            "to": "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009> plan:whoGains \"Something more\" .\n\nplan:Gain a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-who-gains, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1>"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-86cf-d7dbbac53dcc ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8b0d-5c4491150f29 .",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1>\n  a p:Gain ;\n  p:place 1 ;\n  p:who \"Any household with no drill\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-who-gains, twin 2",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8d7b-3b850a2e422d ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1>,\n    <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/2> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-81f2-d6a4357f5987 .",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/2>\n  a p:Gain ;\n  p:place 2 ;\n  p:who \"A neighbour with two saws\" .",
+              ":entry-44644e8dfcca7e1f0a72\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/2> ;\n  p:ofField p:when ;\n  p:place 1 ;\n  p:text \"They clear out their shed.\" .",
+              ":entry-888086a47ee2421043c2\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/2> ;\n  p:ofField p:value ;\n  p:place 1 ;\n  p:text \"Lend one of them, and get it back.\" .",
+              ":entry-e792da89b4304f1c6e91\n  a p:Entry ;\n  p:entryOf <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/2> ;\n  p:ofField p:notYet ;\n  p:place 1 ;\n  p:text \"The library is new.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-why, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-e1e41bf3a4b77a6fb182"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8a92-80c7c4ffca1a ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8726-370069773140 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-why, refused 2",
+      "outcome": "differs",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-e1e41bf3a4b77a6fb182"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8104-e76824b4a0f1 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8319-7a90379dbe0f ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-why, refused 3",
+      "outcome": "differs",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-e1e41bf3a4b77a6fb182"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8104-e76824b4a0f1 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8319-7a90379dbe0f .",
+              ":entry-e1e41bf3a4b77a6fb182\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"<!-- to be written -->\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-why, refused 4",
+      "outcome": "differs",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-e1e41bf3a4b77a6fb182"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8866-9b48569212c5 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-839a-de139022e26f .",
+              ":entry-e1e41bf3a4b77a6fb182\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"...\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-why, refused 5",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-e1e41bf3a4b77a6fb182"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8e0d-2463ac4a2973 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8758-4deeb6ca4f5b .",
+              ":entry-e1e41bf3a4b77a6fb182\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"1\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-why, refused 6",
+      "outcome": "differs",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-e1e41bf3a4b77a6fb182",
+              ":entry-2dd55e9aeead43ae9230"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8587-ac257ea0c48b ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8142-95ada5deaff2 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-why, refused 7",
+      "outcome": "same",
+      "made": {
+        "beside": [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Gain a owl:Class ;",
+            "to": "<https://example.org/oce/planning/{strat}> plan:why \"Something more\" .\n\nplan:Gain a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {},
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-why, refused 8",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-e1e41bf3a4b77a6fb182",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1>",
+              ":entry-a6a823c1e26cd82d99f4",
+              ":entry-0b262082fcea00808794",
+              ":entry-b190929f70aed3e054e9",
+              ":entry-2dd55e9aeead43ae9230"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8e95-f143258325e7 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8827-ec0468e9b3b0 .",
+              ":entry-ee80d647e0916cae8894\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;\n  p:ofField p:whoGains ;\n  p:place 1 ;\n  p:layoutBefore \"- \" ;\n  p:text \"A household with no drill can hang a shelf.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-why, refused 9",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-e1e41bf3a4b77a6fb182",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1>",
+              ":entry-a6a823c1e26cd82d99f4",
+              ":entry-0b262082fcea00808794",
+              ":entry-b190929f70aed3e054e9",
+              ":entry-2dd55e9aeead43ae9230"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8e95-f143258325e7 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-000000000f09 .",
+              ":01a2b000-0000-7000-8000-000000000f09\n  p:agreedAt \"2026-01-09T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8827-ec0468e9b3b0 .",
+              ":entry-ee80d647e0916cae8894\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;\n  p:ofField p:whoGains ;\n  p:place 1 ;\n  p:layoutBefore \"- \" ;\n  p:text \"A household with no drill can hang a shelf.\" ."
+            ]
+          }
+        },
+        "mainHeld": [
+          "example/delivery-plans/book.ttl",
+          "example/delivery-plans/shelf.ttl",
+          "example/initiatives/borrowing.ttl",
+          "example/job-cards/which-names.ttl",
+          "example/planning-vision.ttl",
+          "example/strategic-plans/first-loans.ttl",
+          "example/work-plans/label.ttl",
+          "example/work-plans/list.ttl",
+          "example/work-plans/sign.ttl"
+        ],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-section-why, refused 10",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-e1e41bf3a4b77a6fb182",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1>",
+              ":entry-a6a823c1e26cd82d99f4",
+              ":entry-0b262082fcea00808794",
+              ":entry-b190929f70aed3e054e9",
+              ":entry-2dd55e9aeead43ae9230"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8e95-f143258325e7 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8827-ec0468e9b3b0 .",
+              ":entry-ee80d647e0916cae8894\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;\n  p:ofField p:whoGains ;\n  p:place 1 ;\n  p:layoutBefore \"- \" ;\n  p:text \"A household with no drill can hang a shelf.\" ."
+            ]
+          }
+        },
+        "mainHeld": [
+          "example/delivery-plans/book.ttl",
+          "example/delivery-plans/shelf.ttl",
+          "example/initiatives/borrowing.ttl",
+          "example/job-cards/which-names.ttl",
+          "example/planning-vision.ttl",
+          "example/strategic-plans/first-loans.ttl",
+          "example/work-plans/label.ttl",
+          "example/work-plans/list.ttl",
+          "example/work-plans/sign.ttl"
+        ],
+        "main": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-e1e41bf3a4b77a6fb182",
+              "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1>",
+              ":entry-a6a823c1e26cd82d99f4",
+              ":entry-0b262082fcea00808794",
+              ":entry-b190929f70aed3e054e9",
+              ":entry-2dd55e9aeead43ae9230"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8e95-f143258325e7 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8827-ec0468e9b3b0 .",
+              ":entry-ee80d647e0916cae8894\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;\n  p:ofField p:whoGains ;\n  p:place 1 ;\n  p:layoutBefore \"- \" ;\n  p:text \"A household with no drill can hang a shelf.\" ."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "strategic-plan-section-why, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f",
+              ":entry-e1e41bf3a4b77a6fb182"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-87a3-b90ee458016e ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-863e-ba4888262ced .",
+              ":entry-e1e41bf3a4b77a6fb182\n  a p:Entry ;\n  p:entryOf :01a2b000-0000-7000-8000-000000000009 ;\n  p:ofField p:why ;\n  p:place 1 ;\n  p:text \"Something else, in other words.\" ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-serves, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000a",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8fd9-8529e30212dd ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8664-df667d0a0fe4 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-serves, refused 2",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000a",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-85e9-a32718651162 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000a\n  p:toPlan :01a2b000-0000-7000-8000-000000000001 .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8e7d-ce6357e4a2fc ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-serves, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000a",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8564-8c9105437a7b ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-000000000f01 ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-000000000f01\n  p:toPlan :01a2b000-0000-7000-8000-000000000004 .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8eed-20d1ab19175f ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-state, refused 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8ec7-a6efd60b8c8c ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8ec7-a6efd60b8c8c ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-state, refused 2",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8027-495894869a5b ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:live ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8ec7-a6efd60b8c8c ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    },
+    {
+      "name": "strategic-plan-state, twin 1",
+      "outcome": "same",
+      "made": {
+        "beside": [],
+        "takesOut": [
+          "example/delivery-plans/ladder.ttl",
+          "example/strategic-plans/yard.ttl",
+          "example/work-plans/rail.ttl"
+        ],
+        "today": {
+          "example/strategic-plans/first-loans.ttl": {
+            "of": "example/strategic-plans/first-loans.ttl",
+            "takes": [
+              ":01a2b000-0000-7000-8000-000000000009",
+              ":01a2b000-0000-7000-8000-00000000000f"
+            ],
+            "puts": [
+              ":01a2b000-0000-7000-8000-000000000009\n  p:hasVersion v:1a2b0000-0000-7000-8827-2ec2d588f465 ;\n  a p:StrategicPlan ;\n  p:title \"The first loans\" ;\n  p:state p:active ;\n  p:hasTheme <https://example.org/oce/theme/lending> ;\n  p:place 1 ;\n  p:appetite 3 ;\n  p:serves :01a2b000-0000-7000-8000-00000000000a ;\n  p:hasCriterion :01a2b000-0000-7000-8000-00000000000b,\n    :01a2b000-0000-7000-8000-00000000000d ;\n  p:hasAgreement :01a2b000-0000-7000-8000-00000000000f ;\n  p:hasGain <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000009/gain/1> .",
+              ":01a2b000-0000-7000-8000-00000000000f\n  p:agreedAt \"2026-01-06T09:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;\n  p:agreesTo v:1a2b0000-0000-7000-8fcf-db5f693401f8 ."
+            ]
+          }
+        },
+        "mainHeld": [],
+        "main": {}
+      }
+    }
+  ]
+}

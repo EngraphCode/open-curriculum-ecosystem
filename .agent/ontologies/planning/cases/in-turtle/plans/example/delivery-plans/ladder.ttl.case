@@ -1,0 +1,142 @@
+@prefix : <https://example.org/oce/planning/> .
+@prefix p: <https://example.org/oce/planning#> .
+@prefix v: <https://example.org/oce/planning/version/> .
+
+:01a2b0f0-7317-7728-8492-8b6372b4f76a
+  p:hasVersion v:01a2b929-0fc1-7018-884b-271ec4a209b3 ;
+  a p:DeliveryPlan ;
+  p:title "The ladder on its rail" ;
+  p:state p:done ;
+  p:workKind p:newWork ;
+  p:place 1 ;
+  p:serves :01a2b0f0-7317-7640-8afe-f92b3795e84e ;
+  p:advances :01a2b0f0-7317-7e60-8308-9d2eaee51f81 ;
+  p:hasCriterion :01a2b0f0-7317-74c5-846f-013b6b15202f ;
+  p:hasStoppingCriterion :01a2b0f0-7317-713a-8d21-a8e0862cd20a ;
+  p:hasCheckpoint :01a2b0f0-7317-7951-82c4-9121ba0bd5a2,
+    :01a2b0f0-7317-7fed-87f5-9c28c343c930,
+    :01a2b0f0-7317-7174-854c-fcdfd7bbf1f0 ;
+  p:hasStage :01a2b0f0-7317-7055-8b7d-193ae045adef ;
+  p:hasGain <https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a/gain/1> .
+
+:01a2b0f0-7317-7640-8afe-f92b3795e84e
+  p:toPlan :01a2b0f0-7317-77f4-8bd9-28e205c89660 .
+
+:01a2b0f0-7317-7e60-8308-9d2eaee51f81
+  p:toCriterion :01a2b0f0-7317-73a0-8180-0806cba53938 .
+
+:01a2b0f0-7317-74c5-846f-013b6b15202f
+  p:hasProof :01a2b0f0-7317-72d2-8467-a629122ba086 .
+
+:entry-66fa514b80f87ea8a6cb
+  a p:Entry ;
+  p:entryOf :01a2b0f0-7317-74c5-846f-013b6b15202f ;
+  p:ofField p:text ;
+  p:place 1 ;
+  p:text "The ladder hangs in the yard and is used." .
+
+:01a2b0f0-7317-72d2-8467-a629122ba086
+  p:proofKind p:observation .
+
+:entry-4736e972c75dcae5add7
+  a p:Entry ;
+  p:entryOf :01a2b0f0-7317-72d2-8467-a629122ba086 ;
+  p:ofField p:shows ;
+  p:place 1 ;
+  p:text "Two households took it in the first week." .
+
+:entry-bea0cdd315b8e65847ae
+  a p:Entry ;
+  p:entryOf :01a2b0f0-7317-713a-8d21-a8e0862cd20a ;
+  p:ofField p:text ;
+  p:place 1 ;
+  p:text "Nobody has taken it after two weeks." .
+
+:01a2b0f0-7317-7951-82c4-9121ba0bd5a2
+  p:place 1 ;
+  p:checkpointKind p:afterFirstWorkPlan ;
+  p:comesAfter :01a2b0f0-7317-7de1-879a-72355876a530 .
+
+:01a2b0f0-7317-7de1-879a-72355876a530
+  p:toPlan :01a2b0f0-7317-7dd3-814e-ab2465004f4b .
+
+:01a2b0f0-7317-7fed-87f5-9c28c343c930
+  p:place 2 ;
+  p:checkpointKind p:tripwire ;
+  p:limitedBy :01a2b0f0-7317-700a-82ae-078d1aaa478d .
+
+:01a2b0f0-7317-700a-82ae-078d1aaa478d
+  p:toStoppingCriterion :01a2b0f0-7317-713a-8d21-a8e0862cd20a .
+
+:01a2b0f0-7317-7174-854c-fcdfd7bbf1f0
+  p:place 3 ;
+  p:checkpointKind p:beforePullRequest ;
+  p:comesBefore :01a2b0f0-7317-7b8e-86fa-e4f5ca6db435 .
+
+:01a2b0f0-7317-7b8e-86fa-e4f5ca6db435
+  p:toPullRequest :01a2b0f0-7317-7ddb-859c-0ba0e3d860b9 .
+
+:01a2b0f0-7317-7055-8b7d-193ae045adef
+  p:place 1 ;
+  p:hasPullRequest :01a2b0f0-7317-7ddb-859c-0ba0e3d860b9 .
+
+:01a2b0f0-7317-7ddb-859c-0ba0e3d860b9
+  p:place 1 ;
+  p:carries :01a2b0f0-7317-71a9-8523-82667bd3fb25 .
+
+:01a2b0f0-7317-71a9-8523-82667bd3fb25
+  p:toPlan :01a2b0f0-7317-7dd3-814e-ab2465004f4b .
+
+:entry-6f27d43db5174fb20e2b
+  a p:Entry ;
+  p:entryOf :01a2b0f0-7317-7728-8492-8b6372b4f76a ;
+  p:ofField p:summary ;
+  p:place 1 ;
+  p:text "The ladder needs a place that all can reach. In a shed it helps one house. A rail in the yard holds it for everybody." .
+
+:entry-69194e798d99b4f3aee6
+  a p:Entry ;
+  p:entryOf :01a2b0f0-7317-7728-8492-8b6372b4f76a ;
+  p:ofField p:why ;
+  p:place 1 ;
+  p:text "The only ladder stands in a shed, and one house has the key." .
+
+:entry-43ad974a82938f5f8573
+  a p:Entry ;
+  p:entryOf :01a2b0f0-7317-7728-8492-8b6372b4f76a ;
+  p:ofField p:intent ;
+  p:place 1 ;
+  p:text "A ladder that any household can take by itself." .
+
+<https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a/gain/1>
+  a p:Gain ;
+  p:place 1 ;
+  p:who "A household with a full gutter" .
+
+:entry-7806d45dea92f942fd22
+  a p:Entry ;
+  p:entryOf <https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a/gain/1> ;
+  p:ofField p:when ;
+  p:place 1 ;
+  p:text "It rains, and the house with the key is empty." .
+
+:entry-4a6a823347617417e6cc
+  a p:Entry ;
+  p:entryOf <https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a/gain/1> ;
+  p:ofField p:value ;
+  p:place 1 ;
+  p:text "Take the ladder with no key." .
+
+:entry-0b921fa48c466cfedc8a
+  a p:Entry ;
+  p:entryOf <https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a/gain/1> ;
+  p:ofField p:happened ;
+  p:place 1 ;
+  p:text "Two gutters ran over in March while the ladder was locked in." .
+
+:entry-6638c1f338eb6c80bb53
+  a p:Entry ;
+  p:entryOf :01a2b0f0-7317-7728-8492-8b6372b4f76a ;
+  p:ofField p:impact ;
+  p:place 1 ;
+  p:text "Small repairs are done on the day, before they become large ones." .
