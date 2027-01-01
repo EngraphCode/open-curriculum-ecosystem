@@ -277,8 +277,7 @@
               "from": "    plan: {label}\n",
               "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
             }
-          ],
-          "also": ["not-agreed at example/work-plans/alone.md"]
+          ]
         },
         {
           "at": ["example/work-plans/list.md", "example/work-plans/sign.md"],
@@ -422,8 +421,7 @@
               "from": "    plan: {label}\n",
               "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
             }
-          ],
-          "also": ["not-agreed at example/work-plans/alone.md"]
+          ]
         },
         {
           "at": [
@@ -493,52 +491,46 @@
             "to": "title: The loans book\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
           }
         ],
-        {
-          "changes": [
-            {
-              "copy": "example/work-plans/sign.md",
-              "to": "example/work-plans/alone.md",
-              "title": "Mend the sign"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-00000000003f\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-00000000003f\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "plan: {list}",
-              "to": "plan: {label}"
-            },
-            {
-              "in": "example/work-plans/list.md",
-              "from": "    plan: {label}\n",
-              "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
-            }
-          ],
-          "also": ["not-agreed at example/work-plans/alone.md"]
-        },
-        {
-          "changes": [
-            {
-              "do": "a repair by itself waits for the sign"
-            },
-            {
-              "in": "example/work-plans/list.md",
-              "from": "    plan: {label}\n",
-              "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
-            },
-            {
-              "in": "example/work-plans/sign.md",
-              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-              "to": ""
-            },
-            {
-              "do": "the list was stopped"
-            }
-          ],
-          "also": ["not-agreed at example/work-plans/alone.md"]
-        },
+        [
+          {
+            "copy": "example/work-plans/sign.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the sign"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-00000000003f\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-00000000003f\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "plan: {list}",
+            "to": "plan: {label}"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    plan: {label}\n",
+            "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
+          }
+        ],
+        [
+          {
+            "do": "a repair by itself waits for the sign"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    plan: {label}\n",
+            "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          },
+          {
+            "do": "the list was stopped"
+          }
+        ],
         [
           {
             "do": "the sign and the list stand in one stage, in two pull requests"

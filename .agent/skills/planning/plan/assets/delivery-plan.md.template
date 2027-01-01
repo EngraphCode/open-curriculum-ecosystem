@@ -206,7 +206,7 @@ conflicts_with:
     # The `id` of the plan that the link leads to.
     # A link has one `plan`: the `id` of the plan that it leads to.
     plan:
-# The human engineer's agreement to this plan: when it was given, and to which text. Upkeep needs one as any other work does. Until they have agreed, leave the field out.
+# The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Until they have agreed, leave the field out.
 # A delivery plan has one `agreed` at most. Work goes on under a delivery plan that is agreed, or whose strategic plan is agreed.
 agreed:
   id: new

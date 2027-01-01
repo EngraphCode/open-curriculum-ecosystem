@@ -372,8 +372,7 @@
               "from": "  - **When:** They are about to leave home for the library.\n",
               "to": ""
             }
-          ],
-          "also": ["not-agreed at example/work-plans/hours.md"]
+          ]
         },
         {
           "at": ["example/job-cards/ladder-line.md"],
@@ -481,14 +480,11 @@
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
-        {
-          "changes": [
-            {
-              "do": "a repair is one work plan"
-            }
-          ],
-          "also": ["not-agreed at example/work-plans/hours.md"]
-        },
+        [
+          {
+            "do": "a repair is one work plan"
+          }
+        ],
         {
           "changes": [
             {

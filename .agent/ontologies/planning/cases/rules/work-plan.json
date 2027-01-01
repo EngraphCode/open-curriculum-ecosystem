@@ -944,8 +944,7 @@
               "from": "update_after:\n  - id: b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md\n",
               "to": ""
             }
-          ],
-          "also": ["not-agreed at example/work-plans/alone.md"]
+          ]
         }
       ],
       "twins": [
