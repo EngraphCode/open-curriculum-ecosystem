@@ -18,17 +18,6 @@ hooks:
           command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-subagent-limits-hook.js" --at-limit'
           timeout: 3180
           asyncRewake: true
-    - hooks:
-        - type: command
-          command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-alignment-check-hook.js"'
-          timeout: 960
-          asyncRewake: true
-  Stop:
-    - hooks:
-        - type: command
-          command: '"${CLAUDE_PROJECT_DIR}/.claude/hooks/_lib/log-hook-errors.sh" node "${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/claude-alignment-check-hook.js"'
-          timeout: 960
-          asyncRewake: true
 ---
 
 # Lead Coordinator

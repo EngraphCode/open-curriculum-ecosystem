@@ -57,13 +57,7 @@ const CLOSED_TASKS = [
 ];
 
 /** The definitions that judge no change, and so carry neither of the reviewers' own texts. */
-const NOT_REVIEWERS = [
-  'adjudicator',
-  'coordinator',
-  'goal-alignment-reporter',
-  ...EDITING_SUBAGENTS,
-  ...CLOSED_TASKS,
-];
+const NOT_REVIEWERS = ['adjudicator', 'coordinator', ...EDITING_SUBAGENTS, ...CLOSED_TASKS];
 
 /** This repository's bindings. */
 export const COMPONENT_RULES: ComponentRules = {
