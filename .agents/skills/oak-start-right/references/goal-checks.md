@@ -9,8 +9,8 @@ and the updating of checkouts.
 
 ## Look at the progress
 
-1. **Open the plans on that path, and read the criteria of the live delivery plan.** Where no agreed plan with
-   criteria stands there, write "cannot be measured", and have a planner draft one for the owner's agreement: that is the act for this goal.
+1. **Open the plans on that path, which the project's own records name, and read the criteria of the live delivery
+   plan.** Where no agreed plan with criteria stands there, write "cannot be measured", and have a planner draft one for the owner's agreement: that is the act for this goal.
 2. **Count a criterion as met only when you have opened its proof** on the default branch, or in the hands of the person it
    is for. Merges, open pull requests and hours are no progress. Whoever built a piece does not say alone that its
    criterion is met.
