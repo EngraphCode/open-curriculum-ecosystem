@@ -2,11 +2,12 @@
  * The query engine's store, held only while it is used.
  */
 
-import type { Quad, TripleTerm } from '@oaknational/graph-core/term';
+import type { Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 import { Store } from 'oxigraph';
 
 import { engineFailure } from './engine-failure.js';
+import type { PlainTerm } from './terms.js';
 import type { GraphError } from './types.js';
 
 /**
@@ -14,7 +15,7 @@ import type { GraphError } from './types.js';
  * form, and stands in the default graph, since a statement used as a term is in no graph.
  */
 export interface EngineStatement extends Omit<Quad, 'object'> {
-  readonly object: Exclude<Quad['object'], TripleTerm> | EngineStatement;
+  readonly object: PlainTerm | EngineStatement;
 }
 
 declare module 'oxigraph' {
