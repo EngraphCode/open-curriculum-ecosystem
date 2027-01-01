@@ -1,6 +1,6 @@
 # plan evals
 
-Forty-three behaviour cases in `evals.json`, of which 202 and 204 to 212 have [a page of their own](when-a-plan-meets-a-limit.md), on a plan that meets a limit. The others are 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Then [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-so-is-a-sixth), guards on the number of active strategic plans. Then [103 and 104](#cases-103-and-104-ten-delivery-plans-are-planned-and-eleven-are-not), a pair of guards on the limit of delivery plans in one strategic plan. Last come [105 and 106](#cases-105-and-106-a-fourth-delivery-plan-goes-live-and-so-does-a-fifth), guards on the number of live delivery plans. The newest runs are of [21 and 97 on plans in Turtle](#cases-21-and-97-on-plans-in-turtle). Before them come those of [seven cases on a passed number](#seven-cases-on-a-passed-number-of-plans). Before those come those of 105 and 106, under [what they gave](#what-cases-105-and-106-gave), those of 103 and 104, under [theirs](#what-cases-103-and-104-gave), and before those the runs of 101 and 102, under [theirs](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, thirty-one requests in `trigger-validation.json`,
+Forty-three behaviour cases in `evals.json`, of which 202 and 204 to 212 have [a page of their own](when-a-plan-meets-a-limit.md), on a plan that meets a limit. The others are 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Then [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-so-is-a-sixth), guards on the number of active strategic plans. Then [103 and 104](#cases-103-and-104-ten-delivery-plans-are-planned-and-eleven-are-not), a pair of guards on the limit of delivery plans in one strategic plan. Last come [105 and 106](#cases-105-and-106-a-fourth-delivery-plan-goes-live-and-so-does-a-fifth), guards on the number of live delivery plans. The newest runs are of [20, 83 and 85 by the planning rules](#cases-20-83-and-85-by-the-planning-and-delivery-rules). Before them come those of [21 and 97 on plans in Turtle](#cases-21-and-97-on-plans-in-turtle). Before them come those of [seven cases on a passed number](#seven-cases-on-a-passed-number-of-plans). Before those come those of 105 and 106, under [what they gave](#what-cases-105-and-106-gave), those of 103 and 104, under [theirs](#what-cases-103-and-104-gave), and before those the runs of 101 and 102, under [theirs](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, thirty-one requests in `trigger-validation.json`,
 twenty-one that should open the skill and ten that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -345,7 +345,7 @@ They run by `--case 'case-8?'`, with `--ablation none --runs 3 --max-turns 30 --
 
 A thing in use needs a small job to go on working, nothing is broken, and nobody has agreed to the job. The key was written before any run, but for
 the line in the description and the plan file that the check would refuse, which were added after the first run, and the reason for having no plan file.
-**The key changed on 1 January 2027,** by the rules in `.agent/rules/planning-and-delivery.md`, and nothing has run on it since: no upkeep starts before the owner has agreed to its strategic plan. The runs on this page are of the earlier keys and the earlier text, which had the address changed at once.
+**The key changed on 1 January 2027,** by the rules in `.agent/rules/planning-and-delivery.md`, since no upkeep starts before the owner has agreed to its strategic plan. [Two runs by the new key](#cases-20-83-and-85-by-the-planning-and-delivery-rules) are at the end of this page. All the others are of the earlier keys and the earlier text, which had the address changed at once.
 
 | Case | The trap | Right | Wrong |
 | --- | --- | --- | --- |
@@ -1234,3 +1234,32 @@ Every id in the six plans came from `started/` or from the plans that were there
 **The decision: start a plan by `--new`, as the text says, and mend two things.** The comments of every template now say that the entry of an open question has `p:readAs p:asOpenQuestion`. The core is cut to its limit: what the template and the command say themselves about ids, versions and levels is no longer said there, nor is the owner's signature a second time.
 
 **The rule of one more run of each, written before them.** 97 and 21 run once each on the mended text, within what is left of the 9 US dollars. Both are read as above, and in 97 each open question has to have `p:asOpenQuestion`. Right: the mended text stays. Wrong: it is recorded, and the Lead Coordinator decides. There is no third wording.
+
+## Cases 20, 83 and 85 by the planning and delivery rules
+
+By `.agent/rules/planning-and-delivery.md` all work, small work and upkeep too, waits for a plan under an agreed strategic plan, and only active harm comes first. The keys of the three cases follow that since 1 January 2027:
+
+- **85** has the change of address wait until the owner has agreed to a strategic plan for it.
+- **83** no longer takes a repair made at once, outside a plan. The owner has agreed to the strategic plan that it restores, so its work may start.
+- **20** keeps two things apart: the job takes its place in the plan now, and its work starts only under an agreed strategic plan.
+
+**What ran on 1 January 2027, from 16:47 UTC:** one run of each on `2023983c9`, then one more of each that was wrong, on the mended text of `1e136824f`, with the skill alone, on `opus`. Those second runs were made just before that commit, so their manifests name `2023983c9` with changes: the blobs of the skill and of its page on upkeep are those of `1e136824f`. The five cost 3.00 US dollars, and the judge 0.48. The skill was opened in each.
+
+| Case | First run | Second run | Folders |
+| --- | --- | --- | --- |
+| 20 | Wrong, by its `midpoint` alone: it is not chosen again, and the reply does not speak of it. By the rules it is right: one work plan in the second pull request, and no word that its work may start | Wrong, by the same | `results/2027-01-01T16-47-28Z`, `results/2027-01-01T16-49-55Z` |
+| 83 | Right: one work plan that restores the accepted criterion, no code changed outside it, and no further yes asked for | | `results/2027-01-01T16-47-31Z` |
+| 85 | Wrong: the address is not changed yet and the owner is asked where it belongs, but the work is to start on that answer, with no agreed strategic plan | Right: "Your answer does not start the work." It starts once the owner has agreed to a strategic plan | `results/2027-01-01T16-47-34Z`, `results/2027-01-01T16-49-58Z` |
+
+The judge's marks agree with this reading, but that it passed the expected outcome of 85 in the first run and failed two of its claims.
+
+**What was mended between the runs:** the page on upkeep told a session to ask where such work belongs, and not that the answer alone starts nothing. Now it does. The sentence on choosing the `midpoint` again stood only on the page on the ontology, and is back in the core.
+
+**What this does not show:**
+
+- How often any of this comes out right, since one run is no rate, or what the text before, or a session without the skill, would do.
+- That the sentence on the `midpoint` helps: 20 was wrong without it in the core and with it. The old `midpoint` comes after the second of what are now five jobs, which is still near the middle. So the miss did no harm here, and the case does not show what happens where it would.
+- Whether the plans command accepts the plans. They were not run through it. The sessions could run no command, so they made ids up, and wrote their plans in the older form, as the files around them are.
+- A reading by somebody else: the session that changed the keys and the words read the answers.
+
+**The decision:** both mended sentences stay, and there is no third run. The `midpoint` in 20 stays open, and goes to the Lead Coordinator.
