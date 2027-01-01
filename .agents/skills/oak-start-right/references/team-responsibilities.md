@@ -101,7 +101,7 @@ never force one into git. What must last from a handoff record is written into
 the tracked thread record.
 
 **The Coordinator and the other roles.** The Practice's roles — owner,
-Goal Alignment Reporter, Lead Coordinator, Coordinator, planner,
+Lead Coordinator, Coordinator, planner,
 Implementer, runner, reviewer and intake — are defined once, in
 [`.agent/sub-agents/roles.md`](../../../../.agent/sub-agents/roles.md): what each
 is for, what it owns and does not do, who starts it, how work and

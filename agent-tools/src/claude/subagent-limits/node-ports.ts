@@ -1,5 +1,5 @@
 /**
- * What a look at the subagents takes from the computer: the ports of the goal alignment check, and a
+ * What a look at the subagents takes from the computer: its files and its clock, and a
  * file read in pieces.
  *
  * @packageDocumentation
@@ -7,12 +7,12 @@
 
 import { closeSync, openSync, readSync } from 'node:fs';
 
-import { nodeCheckPorts } from '../alignment-check/node-io.js';
+import { nodeFilePorts } from '../node-files.js';
 import { linesOf } from './lines.js';
 import type { LookPorts } from './look.js';
 
 /** The real computer. */
-export const nodeLookPorts: LookPorts = { ...nodeCheckPorts, eachLine };
+export const nodeLookPorts: LookPorts = { ...nodeFilePorts, eachLine };
 
 function eachLine(path: string, take: (line: string) => void): boolean {
   let file: number | undefined;
