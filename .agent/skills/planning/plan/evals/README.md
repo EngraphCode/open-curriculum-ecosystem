@@ -16,6 +16,10 @@ earlier text did part of it well. In all three runs it saw that the work served 
 that the new initiative was its own wording and had to be accepted. But it wrote the plan files first: five in two
 runs, and three in the other. The text that merges writes none, and asks first.
 
+**Cases 105, 106 and 208 were written before the planning and delivery rules, and are not to be run until their keys follow them.** All three have a
+delivery plan start beside others that are unfinished, and none says that those are in another repository. By `.agent/rules/planning-and-delivery.md`, a new delivery
+plan in a repository waits until the work in progress there has been merged into the default branch. What is told of their runs below, and on the page of 208, is of the time before.
+
 ## The cases
 
 | Case | Drawn from | Expected decision |
