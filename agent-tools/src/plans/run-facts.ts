@@ -10,23 +10,11 @@ import type { Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlaceFinder } from './find-places.js';
-import { PLAN, PLANNING, RDF_TYPE, RDFS_RANGE, RDFS_SUB_PROPERTY_OF } from './vocabulary.js';
-
-const HOLDS = `${PLAN}holds`;
+import { partRelationships } from './part-relationships.js';
+import { PLAN, PLANNING, RDF_TYPE, RDFS_RANGE } from './vocabulary.js';
 
 const ofTheRun = (property: string, value: string): Quad =>
   quad(namedNode(PLANNING), namedNode(`${PLAN}${property}`), literal(value));
-
-/** Every relationship by which a plan, or a part of one, holds a part. */
-export const partRelationships = (terms: readonly Quad[]): ReadonlySet<string> =>
-  new Set(
-    terms
-      .filter(
-        ({ predicate, object }) =>
-          predicate.value === RDFS_SUB_PROPERTY_OF && object.value === HOLDS,
-      )
-      .map(({ subject }) => subject.value),
-  );
 
 /** The class in the range of each relationship by which a plan holds a part. */
 export function classesOfParts(terms: readonly Quad[]): ReadonlyMap<string, string> {
