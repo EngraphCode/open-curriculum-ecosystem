@@ -1403,3 +1403,12 @@ Each was seen once.
   names it twice, so one misspelt word left the other standing and the second rule that the case expected said nothing. The
   run of the cases showed it. Misspelling both words gave the case its old strength, where dropping the expectation would
   have passed too.
+
+## 2027-01-01: what the removal of `carried-once` let through (an Implementer for 4cc331)
+
+- **Two more true faults had rested on a rule that went, and two reviewers found them after the commit.** `carried-once` was the
+  rule by which a live plan with one stage, one job carried and two not, was refused. With it gone, that plan passed with no
+  midpoint, because `midpoint-placed` counted only the jobs that a pull request carries. The case of a job in two stages went
+  with the rule's cases, though `wait-cycle` still refuses it. With the entry above, this is the second rule that went and had
+  held more than its name says. What it changes: run each refused case of a rule that goes once more without the rule, give each
+  that another rule still refuses to that rule, and look at each that now passes.
