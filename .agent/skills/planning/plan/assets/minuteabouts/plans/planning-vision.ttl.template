@@ -7,7 +7,7 @@
 # The first comment on a term says what it is. The next is what the check answers where it is missing or wrong, and the check may call the term by the word in brackets. Where only some values are allowed, a line for each says what it means. What this example does not use stands at the end.
 # The check counts the prose, which has at most 30 lines and 2,000 characters, and apart from it all else, which has at most 1,000 characters.
 # The file lies at `planning-vision.ttl` in the folder of its repository's plans. To check it, run `pnpm agent-tools:plans` with `--root <repository>=<that folder>` for its repository, and for each that its plans are read with.
-# The limit of 2,000 characters holds until plans become data, unless the human engineer's review of the limits changes it first.
+# The limit of 2,000 characters holds until the human engineer's review of the limits changes it.
 
 @prefix v: <https://example.org/oce/planning/version/> .
 @prefix : <https://example.org/oce/planning/> .
@@ -23,7 +23,7 @@
   # p:title: The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
   # A plan has exactly one `title`, in words.
   p:title "The vision of Minuteabouts" ;
-  # p:visionOf (`repository`): The repository that the vision is for: the one that holds its file.
+  # p:visionOf (`repository`): The repository that the vision is for: the one that holds its file. Its id is made for it here, and is looked up nowhere: `pnpm agent-tools:plans --ids 1` prints one.
   # A vision has exactly one `repository`, with its `id`.
   p:visionOf :01a2b1d5-c527-7a6a-8317-d23f128b2f33 ;
   # p:hasAgreement (`agreed`): The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Until they have agreed, leave the field out.
@@ -49,7 +49,7 @@
   a p:Entry ;
   # p:place: The position in the order of its parent, counted from 1.
   p:place 1 ;
-  # p:text: The words of the criterion.
+  # p:text: The words of the criterion or of the entry.
   p:text "Minuteabouts is a map that shows people what they could enjoy within the time that they want to spend on the way, however they travel." ;
   # p:entryOf: The plan, or the part of one, whose field the entry stands in.
   p:entryOf :01a2b1d5-c527-752e-bca9-6513269e0d37 ;
@@ -111,7 +111,7 @@
   p:entryOf :01a2b1d5-c527-70ed-ba38-36f681e74ef5 ;
   p:ofField p:value .
 
-# p:happened: A time when somebody was in that situation, as it was seen.
+# p:happened: A time when somebody was in that situation, as it was seen. Where nobody has been seen in it yet, `p:notYet` stands in its place, with what makes you expect that it will happen.
 :01a2b1d5-c528-7f9e-8e26-8e810becd7b0
   a p:Entry ;
   p:place 1 ;

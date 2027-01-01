@@ -93,13 +93,13 @@
   # `p:humanJudgement`: Only the human engineer can decide it.
   p:proofKind p:observation .
 
-# p:text: The words of the criterion.
+# p:text: The words of the criterion or of the entry.
 # A criterion has one `text`: what is true once the plan is complete, in words.
 :01a2b1d5-c52e-7f3f-8808-dbf4b0c4312d
   # p:Entry: One smallest statement of a plan's prose, to the letter.
   a p:Entry ;
   p:place 1 ;
-  # p:text: The words of the criterion.
+  # p:text: The words of the criterion or of the entry.
   p:text "People who wait at Quilver Steps go out by the map." ;
   # p:entryOf: The plan, or the part of one, whose field the entry stands in.
   p:entryOf :01a2b1d5-c52d-7474-ad35-fc896a50df4d ;
@@ -121,7 +121,7 @@
 :01a2b1d5-c52d-75bd-abb1-6164e25a7605
   p:place 1 .
 
-# p:text: The words of the criterion.
+# p:text: The words of the criterion or of the entry.
 # A stopping criterion has one `text`: what ends the work early.
 :01a2b1d5-c52e-7ad1-af58-74e60dd27a65
   a p:Entry ;
@@ -258,7 +258,7 @@
   p:entryOf :01a2b1d5-c52d-7010-8952-88da6b4013ef ;
   p:ofField p:value .
 
-# p:happened: A time when somebody was in that situation, as it was seen.
+# p:happened: A time when somebody was in that situation, as it was seen. Where nobody has been seen in it yet, `p:notYet` stands in its place, with what makes you expect that it will happen.
 :01a2b1d5-c52f-75d3-9e58-1d871f7296ab
   a p:Entry ;
   p:place 1 ;

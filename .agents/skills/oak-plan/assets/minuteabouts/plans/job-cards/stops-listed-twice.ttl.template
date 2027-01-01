@@ -67,7 +67,7 @@
   a p:Entry ;
   # p:place: The position in the order of its parent, counted from 1.
   p:place 1 ;
-  # p:text: The words of the criterion.
+  # p:text: The words of the criterion or of the entry.
   p:text "The list of stops is there, in `data/stops.csv`." ;
   # p:entryOf: The plan, or the part of one, whose field the entry stands in.
   p:entryOf :01a2b1d5-c533-7387-8689-78573a12917c ;
@@ -164,7 +164,7 @@
   # Each proof of a job card has one `command`, and needs no `runs`. It is the whole line that gives the proof, as it is typed at the root of the card's own repository, with no `cd`. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named. Each file in `writes`, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes.
   p:command "awk -f scripts/pairs.awk data/stops.csv" .
 
-# p:text: The words of the criterion.
+# p:text: The words of the criterion or of the entry.
 # A criterion has one `text`: what is true once the plan is complete, in words.
 :01a2b1d5-c534-7256-a724-988ad39630d6
   a p:Entry ;
@@ -244,7 +244,7 @@
   p:entryOf :01a2b1d5-c533-7a72-9604-a4a4ccb573d9 ;
   p:ofField p:value .
 
-# p:happened: A time when somebody was in that situation, as it was seen.
+# p:happened: A time when somebody was in that situation, as it was seen. Where nobody has been seen in it yet, `p:notYet` stands in its place, with what makes you expect that it will happen.
 :01a2b1d5-c535-7d37-b7ee-072a3606defc
   a p:Entry ;
   p:place 1 ;
@@ -284,7 +284,7 @@
 # p:writes: A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed. A job card names files only, and says `writes: []` where it changes none.
 # A job card has `writes`: each file that it changes, as the repository, `/` and the path from there. A card that changes no file says `writes: []`. Where the card `serves` a work plan, each file lies within the `writes` of that plan, and no other card of the plan changes it.
 # p:hasStoppingCriterion (`stopping_criteria`): What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.
-# p:hasStoppingCriterion p:text: The words of the criterion.
+# p:hasStoppingCriterion p:text: The words of the criterion or of the entry.
 # A stopping criterion has one `text`: what ends the work early.
 # p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
 # p:answersRequest p:toRequest (`request`): The `id` of the request that the link leads to.

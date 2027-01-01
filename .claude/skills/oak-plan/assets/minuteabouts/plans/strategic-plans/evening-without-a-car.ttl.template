@@ -71,13 +71,13 @@
   # `p:humanJudgement`: Only the human engineer can decide it.
   p:proofKind p:humanJudgement .
 
-# p:text: The words of the criterion.
+# p:text: The words of the criterion or of the entry.
 # A criterion has one `text`: what is true once the plan is complete, in words.
 :01a2b1d5-c52b-7d70-85fd-451af1d69ed6
   # p:Entry: One smallest statement of a plan's prose, to the letter.
   a p:Entry ;
   p:place 1 ;
-  # p:text: The words of the criterion.
+  # p:text: The words of the criterion or of the entry.
   p:text "A person who does not know the town finds an outing within twenty minutes without asking anybody." ;
   # p:entryOf: The plan, or the part of one, whose field the entry stands in.
   p:entryOf :01a2b1d5-c52a-7c3b-a3b7-ca0292b1d3f2 ;
@@ -177,7 +177,7 @@
   p:entryOf :01a2b1d5-c52b-7b1f-9669-7f2698289fcd ;
   p:ofField p:value .
 
-# p:happened: A time when somebody was in that situation, as it was seen.
+# p:happened: A time when somebody was in that situation, as it was seen. Where nobody has been seen in it yet, `p:notYet` stands in its place, with what makes you expect that it will happen.
 :01a2b1d5-c52c-7211-af41-65dc3f63af83
   a p:Entry ;
   p:place 1 ;
@@ -219,7 +219,7 @@
 # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`.
 # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
 # p:hasStoppingCriterion (`stopping_criteria`): What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.
-# p:hasStoppingCriterion p:text: The words of the criterion.
+# p:hasStoppingCriterion p:text: The words of the criterion or of the entry.
 # A stopping criterion has one `text`: what ends the work early.
 # p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
 # p:answersRequest p:toRequest (`request`): The `id` of the request that the link leads to.

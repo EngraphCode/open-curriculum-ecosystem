@@ -10,6 +10,7 @@ import {
   numbered,
   ontologyOfTemplates,
   planTemplates,
+  strategicPlanTemplate,
 } from './test-helpers/plan-templates.js';
 import {
   lists,
@@ -428,9 +429,27 @@ describe('a new plan from the template of its level', () => {
   it('names the repository of a vision, and no plan above', async () => {
     const print = (await start('vision')).output.join('\n');
 
-    expect(print).toMatch(/- `p:visionOf`: .*repository/u);
+    expect(print).toMatch(/- `p:visionOf`: .*repository.*`pnpm agent-tools:plans --ids 1`/u);
     expect(print).toMatch(/No plan above is missing/u);
     expect(print).not.toMatch(/p:toPlan|p:hasStage/u);
+  });
+
+  it('says that a gain which has not happened yet has another term', async () => {
+    const print = (await start('strategic-plan', 0, strategicPlanTemplate)).output.join('\n');
+
+    expect(print).toMatch(/`p:text`, of `p:happened`, or of `p:notYet` /u);
+  });
+
+  it.each([
+    ['strategic-plan', /^It starts as `p:state p:sketch`.* no delivery plans until .*`p:active`/mu],
+    ['delivery-plan', /^It starts as `p:state p:named`/mu],
+    ['work-plan', /^It starts as `p:state p:open`/mu],
+  ])('says in which state a %s starts', async (level, said) => {
+    expect((await start(level, 0, strategicPlanTemplate)).output.join('\n')).toMatch(said);
+  });
+
+  it('speaks of no state where the level has none', async () => {
+    expect((await start('vision')).output.join('\n')).not.toContain('p:state');
   });
 
   it.each(['vision', 'delivery-plan', 'work-plan'])(

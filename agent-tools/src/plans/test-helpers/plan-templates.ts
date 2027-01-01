@@ -141,6 +141,27 @@ const workPlan = `${PREFIXES}
   p:who "The gardener" .
 `;
 
+const strategicPlan = `${PREFIXES}
+:${id('31')}
+  a p:StrategicPlan ;
+  p:hasVersion v:${id('f5')} ;
+  p:title "Beans in every street" ;
+  p:state p:active ;
+  p:hasGain :${id('32')} .
+
+:${id('32')}
+  a p:Gain ;
+  p:place 1 ;
+  p:who "A neighbour" .
+
+:${id('33')}
+  a p:Entry ;
+  p:place 1 ;
+  p:text "One asked for beans in May." ;
+  p:entryOf :${id('32')} ;
+  p:ofField p:happened .
+`;
+
 const at = (name: string): string => `/repo/${PROJECT_FOLDER}/plans/${name}.ttl.template`;
 
 /** The templates of a vision, a delivery plan and a work plan, under names that do not say which is which. */
@@ -148,6 +169,11 @@ export const planTemplates: Readonly<Record<string, string>> = {
   [at('beans')]: vision,
   [at('beds/one')]: deliveryPlan,
   [at('beds/two')]: workPlan,
+};
+
+/** The template of a strategic plan, with somebody who gains and a time when it happened. */
+export const strategicPlanTemplate: Readonly<Record<string, string>> = {
+  [at('streets')]: strategicPlan,
 };
 
 const CONTEXT = '/repo/.agent/ontologies/planning/context.jsonld';

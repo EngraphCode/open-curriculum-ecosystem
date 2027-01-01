@@ -82,7 +82,7 @@
   # p:Entry: One smallest statement of a plan's prose, to the letter.
   a p:Entry ;
   p:place 1 ;
-  # p:text: The words of the criterion.
+  # p:text: The words of the criterion or of the entry.
   p:text "Those of the day on which it is opened." ;
   # p:entryOf: The plan, or the part of one, whose field the entry stands in.
   p:entryOf :01a2b1d5-c530-715f-8939-bfea1a28f7b3 ;
@@ -120,7 +120,7 @@
   # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
   p:runs "minuteabouts/tests/times.test.ts" .
 
-# p:text: The words of the criterion.
+# p:text: The words of the criterion or of the entry.
 # A criterion has one `text`: what is true once the plan is complete, in words.
 :01a2b1d5-c531-742d-a12d-e8835de00997
   a p:Entry ;
@@ -143,7 +143,7 @@
 :01a2b1d5-c530-7873-9726-b0a82587be6b
   p:place 1 .
 
-# p:text: The words of the criterion.
+# p:text: The words of the criterion or of the entry.
 # A stopping criterion has one `text`: what ends the work early.
 :01a2b1d5-c531-7885-a2a9-80b0c7702420
   a p:Entry ;
@@ -226,7 +226,7 @@
   p:entryOf :01a2b1d5-c530-78b0-ba81-c21506ec41ad ;
   p:ofField p:value .
 
-# p:happened: A time when somebody was in that situation, as it was seen.
+# p:happened: A time when somebody was in that situation, as it was seen. Where nobody has been seen in it yet, `p:notYet` stands in its place, with what makes you expect that it will happen.
 :01a2b1d5-c532-7425-8c64-9aeab1491e24
   a p:Entry ;
   p:place 1 ;

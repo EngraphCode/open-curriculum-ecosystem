@@ -15,15 +15,32 @@ const READ_AS = /^ {2}(p:readAs p:\S+) [;.]$/u;
 const KIND = /^ {2}(p:(?:workKind|proofKind) p:\S+) [;.]$/u;
 
 const STAGES_COME =
-  'A delivery plan starts as `p:named`, with no checkpoints and no stages. `p:hasCheckpoint` and `p:hasStage` come, as in the template, when it is written in full.';
+  'A delivery plan that is `p:named` has no checkpoints and no stages. `p:hasCheckpoint` and `p:hasStage` come, as in the template, when it is written in full.';
 const NO_PLAN_ABOVE = 'No plan above is missing, since a vision has none.';
+
+const OR_NOT_YET =
+  ', or of `p:notYet` where nobody has been seen in it yet, with what makes you expect that it will happen';
+
+/** The field of an entry, and for a time that something happened what stands in its place. */
+const fieldWords = (field: string): string =>
+  `, of \`${field}\`${field === 'p:happened' ? OR_NOT_YET : ''}`;
+
+/** The state that a new plan has, and what that means for a strategic plan. */
+const stateWords = ({ type, state }: Level): readonly string[] => {
+  const more =
+    type === 'StrategicPlan' ? ', and has no delivery plans until it is agreed and `p:active`' : '';
+  return state === undefined ? [] : ['', `It starts as \`p:state p:${state}\`${more}.`];
+};
 
 /** What a link has to lead to, by the term that the plan has for it. */
 const linkWords = ({ above }: Level): ReadonlyMap<string, string> =>
   new Map([
     ['p:serves', `the plan above, which is of the level ${above ?? ''}`],
     ['p:advances', `the criterion of that ${above ?? ''} that this plan advances`],
-    ['p:visionOf', 'the repository that this is the vision of'],
+    [
+      'p:visionOf',
+      'the repository that this is the vision of, by a new id, which `pnpm agent-tools:plans --ids 1` prints',
+    ],
   ]);
 
 /** The line of each empty text, and for an entry the field that it is in and the kind that it keeps. */
@@ -35,7 +52,7 @@ function emptyTexts(lines: readonly string[]): readonly string[] {
     }
     const below = lines.slice(index, lines.indexOf('', index));
     const field = below.flatMap((one) => FIELD.exec(one)?.[1] ?? [])[0];
-    const of = field === undefined ? '' : `, of \`${field}\``;
+    const of = field === undefined ? '' : fieldWords(field);
     const readAs = below.flatMap((one) => READ_AS.exec(one)?.[1] ?? [])[0];
     const kept = readAs === undefined ? '' : `, kept as \`${readAs}\`, to confirm or to change`;
     return [`- line ${String(index + 1)}: \`${term}\`${of}${kept}`];
@@ -76,6 +93,7 @@ export function printMissing(
   const next = ['- `pnpm agent-tools:plans --stamp`', '- `pnpm agent-tools:plans`'];
   return [
     `Wrote ${file}, a new \`p:${level.type}\` with ids of its own. Each empty text named below has to be filled in or taken out, and the check does not find every one that is left empty.`,
+    ...stateWords(level),
     ...sections.flatMap(([title, found]) =>
       found.length === 0 ? [] : ['', ...section(title, found)],
     ),
