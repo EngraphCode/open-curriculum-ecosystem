@@ -527,7 +527,7 @@
               "to": "title: Put up the sign\ndocuments:\n  - id: {new1}\n    path: example/docs/label.md\n"
             }
           ],
-          "also": ["carried-once at example/docs/label.md", "wrong-place at example/docs/label.md"]
+          "also": ["wrong-place at example/docs/label.md"]
         },
         {
           "at": [

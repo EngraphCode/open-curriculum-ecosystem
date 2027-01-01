@@ -114,40 +114,12 @@
             "from": "          - id: {pr1w2}\n            plan: {list}\n",
             "to": "          - id: {new3}\n            plan: {list}\n"
           }
-        ]
-      ]
-    },
-    {
-      "rule": "carried-once",
-      "refused": [
-        {
-          "at": ["example/work-plans/list.md"],
-          "changes": [
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "          - id: {pr1w2}\n            plan: {list}\n",
-              "to": ""
-            }
-          ]
-        },
-        {
-          "at": ["example/work-plans/sign.md"],
-          "changes": [
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "            plan: {list}\n",
-              "to": "            plan: {list}\n          - id: {new1}\n            plan: {sign}\n"
-            }
-          ],
-          "also": ["wait-cycle at example/work-plans/sign.md"]
-        }
-      ],
-      "twins": [
+        ],
         [
           {
             "in": "example/delivery-plans/shelf.md",
             "from": "          - id: {pr1w2}\n            plan: {list}\n",
-            "to": "          - id: {new3}\n            plan: {list}\n"
+            "to": ""
           }
         ]
       ]

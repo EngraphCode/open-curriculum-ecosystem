@@ -521,10 +521,7 @@
           "says": {
             "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: List the tools (example/work-plans/list.md); Put up the sign (example/work-plans/sign.md); The loans book (example/delivery-plans/book.md); Hang the ladders (example/work-plans/ladder.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out one of these waits, or move a job to another stage."
           },
-          "also": [
-            "carried-once at example/work-plans/ladder.md",
-            "named-with-work-plans at example/work-plans/ladder.md"
-          ]
+          "also": ["named-with-work-plans at example/work-plans/ladder.md"]
         }
       ],
       "twins": [

@@ -7,11 +7,6 @@
 
 # The stages, the pull requests and the checkpoints of a delivery plan.
 
-rule:carried-once a plan:Rule ;
-  dcterms:identifier "01a2ae9d-fa6e-7130-9cb5-5927b909e999" ;
-  rdfs:comment "Counts, for each work plan, the pull requests of its delivery plan that carry it." ;
-  sh:severity sh:Violation .
-
 rule:first-work-plan-first a plan:Rule ;
   dcterms:identifier "01a2aea3-130b-774e-a420-ce9624663412" ;
   rdfs:comment "Compares the work plan of the checkpoint after the first one with the order of the stages, of the pull requests and of the waits." ;
