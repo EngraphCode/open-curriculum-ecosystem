@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
 import { ONTOLOGY, ontologyTree } from '../src/plans/test-helpers/ontology-tree';
-import { deliveryPlanText, workPlanText } from '../src/plans/test-helpers/samples';
+import { deliveryPlanTurtle, workPlanTurtle } from '../src/plans/test-helpers/turtle-samples';
 import { hermeticGitEnv } from './hermetic-git-env';
 
 /**
@@ -22,9 +22,9 @@ import { hermeticGitEnv } from './hermetic-git-env';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const PLANS = join(HERE, '..', 'dist', 'src', 'bin', 'plans.js');
-const WORK_PLAN = 'plans/work-plan.md';
+const WORK_PLAN = 'plans/work-plan.ttl';
 const FAULT = `Errors (1)
-- Lire (alpha/plans/work-plan.md): retitled: on main it was Écrire at work-plan.md
+- Lire (alpha/plans/work-plan.ttl): retitled: on main it was Écrire at work-plan.ttl
 `;
 
 const RETITLED = `PREFIX plan: <https://example.org/oce/planning#>
@@ -47,9 +47,7 @@ function put(file: string, text: string): void {
 }
 
 const titled = (title: string): string =>
-  workPlanText()
-    .replace('title: Write the terms', `title: ${title}`)
-    .replace('# Write the terms', `# ${title}`);
+  workPlanTurtle().replace('p:title "Write the terms"', `p:title "${title}"`);
 
 /** Run git in the throwaway repository, and give what it prints. */
 function git(...args: readonly string[]): string {
@@ -91,7 +89,7 @@ function layMain(): void {
   put(`${ONTOLOGY}/queries/rules/retitled.rq`, RETITLED);
   put('.agent/plans/repositories.json', JSON.stringify(LISTS));
   put('a page.md', 'é\0ü\n');
-  put('plans/delivery-plan.md', deliveryPlanText);
+  put('plans/delivery-plan.ttl', deliveryPlanTurtle);
   put(WORK_PLAN, titled('Écrire'));
   git('init', '--quiet', '--initial-branch', 'main');
   git('config', 'user.name', 'smoke');
