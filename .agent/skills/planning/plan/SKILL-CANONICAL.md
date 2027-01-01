@@ -61,12 +61,12 @@ Where a plan needs a parent, none exists that it can truly serve, and it restore
 
 | Tier | What it is | Folder, and a file name | Most |
 | --- | --- | --- | --- |
-| Vision | What the repository is for, changed by the owner | `planning-vision.md` itself | 30; 2,000 |
-| Initiative | One change that is wanted, for named people | `initiatives/library-hours.md` | 40; 2,000 |
-| Strategic plan | One bet that can be finished, for an initiative | `strategic-plans/library-hours.md` | 130; 10,000 |
-| Delivery plan | Steers work plans to a usable result or evidence | `delivery-plans/library-hours-2.md` | 120; 15,000 |
-| Work plan | One Implementer's ten minutes, nothing undecided | `work-plans/library-hours-2-03.md` | 40; 4,500 |
-| Job card | Closed steps for a small model | `job-cards/mark-tools.md` | 60; 4,000 |
+| Vision | What the repository is for, changed by the owner | `planning-vision.ttl` itself | 30; 2,000 |
+| Initiative | One change that is wanted, for named people | `initiatives/library-hours.ttl` | 40; 2,000 |
+| Strategic plan | One bet that can be finished, for an initiative | `strategic-plans/library-hours.ttl` | 130; 10,000 |
+| Delivery plan | Steers work plans to a usable result or evidence | `delivery-plans/library-hours-2.ttl` | 120; 15,000 |
+| Work plan | One Implementer's ten minutes, nothing undecided | `work-plans/library-hours-2-03.ttl` | 40; 4,500 |
+| Job card | Closed steps for a small model | `job-cards/mark-tools.ttl` | 60; 4,000 |
 
 A **bet** is an outcome pursued because it is expected to serve the initiative. Its `p:appetite` is how many delivery plans it may start, and is never raised.
 
@@ -80,7 +80,7 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 ### 3. Make the file
 
-1. Copy the tier's template from `assets/minuteabouts/plans/`, name it `<name>.ttl`, and fill it in by its comments. Use no other term. Take every id from `pnpm agent-tools:plans --ids <number>`, and keep none of the template's. `--stamp` writes the version: run it after each change.
+1. Start it with `pnpm agent-tools:plans --new <level> <file>`, by the folder and the name of step 2, and [with the tools built](#only-in-this-repository). The level is `vision`, `initiative`, `strategic-plan`, `delivery-plan`, `work-plan` or `job-card`. The file has ids of its own, and the command prints what is missing. Fill it in by the comments of the tier's template in `assets/minuteabouts/plans/`, and use no other term. For each thing that you add, take an id from `pnpm agent-tools:plans --ids <number>`. `--stamp` writes the version: run it after each change. It refuses a new file until the title is written, and the text of each decision, criterion and proof.
 2. **A delivery plan stays `named`,** with no `p:hasCheckpoint` or `p:hasStage`, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan and its list of objectives with it. It is next to write when none before it, by `p:place`, is still `named`.
 3. **A work plan gets its file only when each thing that it waits for has one,** so that `p:waitsFor` can name it. Until then, see [the page on waiting](references/waiting.md).
 4. **Where a new work plan `p:serves` a delivery plan, write its id there too,** in what the pull request `p:carries`. With one stage, choose the `midpoint` again, near the middle, at each work plan added.

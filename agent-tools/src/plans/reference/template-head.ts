@@ -12,11 +12,11 @@ import type { TierEntries } from './template-entries.js';
 import type { SizeLimits } from './tier-facts.js';
 
 const HEAD = [
-  'This is a plan of a made-up project, and it is right as it stands. Copy the file into the folder of your plans, to a name of your own without `.template`.',
-  'Put your own words in the place of each text, and your own plan above this one in the place of the one that it serves. Take out what you have no use for, and every comment.',
-  'Give each thing of your plan an id of its own, the same one wherever this file names it, and keep none of the example: `pnpm agent-tools:plans --ids 40` prints forty. A link to another plan, or to a part of one, names the id that stands there.',
-  'Write `v:new` as the version. `pnpm agent-tools:plans --stamp` puts the version in its place: run it after each change.',
-  "Take out `p:hasAgreement`, where it stands here, with the thing that it names. Only the human engineer's own answer puts one there.",
+  'This is a plan of a made-up project, and it is right as it stands. Do not copy it by hand: `pnpm agent-tools:plans --new <level> <file>` starts a plan of your own from it, and prints what is missing.',
+  'In the new file, write your own words in each empty text, and put in each link, path and number that the print names. Take out what you have no use for. The comments are here alone, and say what each thing is for.',
+  'The new file has ids of its own. For each thing that you add, `pnpm agent-tools:plans --ids 1` prints one: use the same wherever your plan names the thing, and none of this example. A link to another plan, or to a part of one, names the id that stands there.',
+  'The new file has `v:new` as its version. `pnpm agent-tools:plans --stamp` puts the version in its place: run it once the plan is filled in, and after each change.',
+  "The new file has no `p:hasAgreement`, also where one stands here. Only the human engineer's own answer puts one there.",
   'Prose stands in entries, one for each sentence or item. Each names what holds it and the field that it is in, and has its place there. Where a list has several parts, each part has its place too.',
   'The first comment on a term says what it is. The next is what the check answers where it is missing or wrong, and the check may call the term by the word in brackets. Where only some values are allowed, a line for each says what it means. What this example does not use stands at the end.',
 ];

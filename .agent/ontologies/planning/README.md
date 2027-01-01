@@ -32,8 +32,8 @@ what each thing that a plan holds is for.
    what each thing is for. The new file has ids of its own. For a thing that you add, `pnpm agent-tools:plans --ids 1`
    prints one: use the same wherever the thing is named. Each plan names the one above it by its id.
 3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the version. Do this after each change.
-   It also writes, for a job card, whose id is its version, the address of the card. Take every other id
-   from `--ids`. In a page, write `id: new` for each new id, and the stamp puts one there.
+   It also writes, for a job card, whose id is its version, the address of the card. It refuses a new file until
+   the title is written, and the text of each decision, criterion and proof.
 4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
    prints which work is ready.
 
@@ -132,7 +132,7 @@ No initiative, strategic plan or delivery plan ends in the change that brings it
 
 ## A plan whose work is paused
 
-`plan:hasPause`, which an author types as `paused`, says of a strategic plan or a delivery plan that its work is paused,
+`plan:hasPause` says of a strategic plan or a delivery plan that its work is paused,
 with `plan:pausedOn`, the day from which it is paused, and the `plan:path` of the record that paused it. It is no state,
 and lets nothing off: no rule on states and no limit reads it, and the plan counts by its `plan:state` as before. An agreement
 does not cover it. It is taken out when the work goes on, and when the plan ends.
@@ -214,7 +214,7 @@ the statements of what was accepted are the same there, each with its place and 
 Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:textMark`. It is worked out from what is
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
 comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
-which is of all but the `state`, the `requests` and the `paused`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
+which is of all but the `plan:state`, the `plan:answersRequest` and the `plan:hasPause`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
 `--stamp` writes both.
 
 A term is in a mark by its two names: the word that an author types for it, and its own name, which is what follows the
@@ -409,7 +409,7 @@ what stands between backticks holds a space, it is read as a command, and a word
 `path-not-named` asks about those alone. The rules that look for a file in a command, `command-runs-script` and `proofs-cover-writes`,
 take every word.
 
-An empty list gives no statement, so `writes: []` could not be told from a field left out. For the field that may be empty the
+An empty list gives no statement, so an empty list of what a page writes could not be told from a field left out. For the field that may be empty the
 program says `plan:leftEmpty` of a page. A plan in Turtle says it itself, as `plan:leftEmpty "writes"`.
 
 A fact of the program for which `planning.ttl` has no term stops the run, since no rule could ask for it.
@@ -475,7 +475,7 @@ and `plan:leftOutWord` gives the word of a field that has no property today.
 
 So a rule on something that was taken out asks three things of main: that it had it, that `plan:leftOut` names its
 property, and that there is any `plan:leftOutWord`. The word cannot be told to be another thing's: a field that was
-renamed since gives only its old word, and a second front matter only "something under no field". This finds each plan
+renamed since gives only its old word, and a second block of fields at the head of a page only "something under no field". This finds each plan
 that had an agreement on main, or may have had one, and has none today:
 
 ```sparql
