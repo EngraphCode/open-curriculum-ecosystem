@@ -17,8 +17,8 @@ type Tree = Readonly<Record<string, string>>;
 const ONTOLOGY = '/repo/.agent/ontologies/planning';
 const TERMS = `${ONTOLOGY}/planning.ttl`;
 const SHAPES = `${ONTOLOGY}/shapes/tiers.ttl`;
-const GARDEN = `${TEMPLATES_FOLDER}/garden-plan.md`;
-const NOTE = `${TEMPLATES_FOLDER}/note-plan.md`;
+const GARDEN = `${TEMPLATES_FOLDER}/garden-plan.md.template`;
+const NOTE = `${TEMPLATES_FOLDER}/note-plan.md.template`;
 
 const PREFIXES = `
 @prefix plan: <${PLAN}> .

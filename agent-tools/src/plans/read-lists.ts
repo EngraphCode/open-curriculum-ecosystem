@@ -12,7 +12,7 @@ import { readFilesOf } from './checkout-files.js';
 import type { CouldNotRunError } from './command-result.js';
 import type { PlanFile, PlanFileSystem, TextFile } from './file-system.js';
 import { findLate, tellInFolder, tellPlan, type Late, type Untold } from './find-plans.js';
-import { FOLDERS_NOT_READ, listsOf } from './plan-lists.js';
+import { isNotRead, listsOf } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import type { ReadLists } from './print-lists.js';
 import { onOneLine } from './print.js';
@@ -50,8 +50,8 @@ export function checkoutOf(
 interface Survey {
   /** Every plan that is to be read and lies outside the folder of plans, or in a README there, by its path from the top. */
   readonly elsewhere: readonly PlanFile[];
-  /** How many plans lie in each folder that is not read, by the folder. */
-  readonly passedOver: ReadonlyMap<string, number>;
+  /** How many plans lie in the folder that is passed over. */
+  readonly passedOver: number;
   /** Each file that is taken for a plan and has no type of one, in words. */
   readonly untold: readonly string[];
   /** Each file with a front matter that something stands before, in words. */
@@ -99,7 +99,7 @@ function judge({ path }: TextFile, told: ReturnType<typeof tellPlan>, late?: Lat
 
 /** Say of each file what it is. */
 function survey({ inFolder, others }: Files, plansFolder: string, words: PlanWords): Survey {
-  const passedOver = new Map<string, number>();
+  let passedOver = 0;
   const isRead = new Set(inFolder);
   const judged: (readonly [PlanFile, Judged])[] = [];
   for (const file of [...inFolder, ...others]) {
@@ -107,11 +107,10 @@ function survey({ inFolder, others }: Files, plansFolder: string, words: PlanWor
     const told = isHere
       ? tellInFolder(file.text, isRead.has(file), words)
       : tellPlan(file.text, words);
-    const folder = FOLDERS_NOT_READ.find((one) => file.path.startsWith(one));
-    if (folder === undefined) {
-      judged.push([file, judge(file, told, findLate(file.text, words, isHere))]);
+    if (isNotRead(file.path)) {
+      passedOver += Number(told !== undefined);
     } else {
-      passedOver.set(folder, (passedOver.get(folder) ?? 0) + Number(told !== undefined));
+      judged.push([file, judge(file, told, findLate(file.text, words, isHere))]);
     }
   }
   return {

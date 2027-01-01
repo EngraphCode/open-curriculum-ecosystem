@@ -443,6 +443,20 @@ describe('a plan on main', () => {
     expect(output.join('\n')).not.toContain(OTHER_ID);
   });
 
+  it.each(['docs/a.md.template', 'docs/a.md.case'])(
+    'is missed nowhere where it was a page outside the folder of plans, and is now %s',
+    async (now) => {
+      const { output, errors } = await run({
+        today: { ...asOnMain, [now]: withOtherIds() },
+        onMain: { ...asOnMain, 'docs/a.md': withOtherIds() },
+        moved: { 'docs/a.md': now },
+      });
+
+      expect(errors).toStrictEqual([]);
+      expect(output.join('\n')).not.toContain(OTHER_ID);
+    },
+  );
+
   it.each(['{}', '{'])('is refused where the lists on main are %s', async (text) => {
     const { exitCode, errors } = await run({ onMain: { ...asOnMain, [LISTS]: text } });
 

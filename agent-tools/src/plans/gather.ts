@@ -84,7 +84,7 @@ async function withMain(
 
 /** The folder of plans of a repository that is passed over, where it holds any, with the repository before it. */
 const leftOutOf = ({ repository, lists: { passedOver } }: Read): readonly string[] =>
-  (passedOver.get(PASSED_OVER) ?? 0) === 0 ? [] : [`${repository}/${PASSED_OVER}`];
+  passedOver === 0 ? [] : [`${repository}/${PASSED_OVER}`];
 
 /** The files of goals of every repository, today and on main. */
 const goalsOf = (all: readonly Read[]): GoalsOfRun => ({

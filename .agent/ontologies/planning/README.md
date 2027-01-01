@@ -13,17 +13,18 @@ The file is a Markdown page, whose name ends in `.md`, or it is Turtle, whose na
 both. A plan stands in one form: a page and a Turtle file with the same `id`, both there together, are refused as
 `duplicate-id`. The templates below are pages.
 
-1. **Choose the level, and copy its template** into the folder of that level, under a file name of your own. The
-   folders lie in the folder of plans of your repository, which is `.agent/plans/tiers/` here.
+1. **Choose the level, and copy its template** into the folder of that level, under a file name of your own that
+   ends in `.md`, without `.template`. The folders lie in the folder of plans of your repository, which is
+   `.agent/plans/tiers/` here.
 
    | Level          | What it is                                    | Template                                                                   | Where the plan goes         |
    | -------------- | --------------------------------------------- | -------------------------------------------------------------------------- | --------------------------- |
-   | Vision         | What the repository is for                    | [`vision.md`](../../skills/planning/plan/assets/vision.md)                 | `planning-vision.md`        |
-   | Initiative     | A change that is wanted, and for whom         | [`initiative.md`](../../skills/planning/plan/assets/initiative.md)         | `initiatives/<name>.md`     |
-   | Strategic plan | One bet on how to bring that change about     | [`strategic-plan.md`](../../skills/planning/plan/assets/strategic-plan.md) | `strategic-plans/<name>.md` |
-   | Delivery plan  | One result that people can use, and its jobs  | [`delivery-plan.md`](../../skills/planning/plan/assets/delivery-plan.md)   | `delivery-plans/<name>.md`  |
-   | Work plan      | One job of a few minutes for an agent         | [`work-plan.md`](../../skills/planning/plan/assets/work-plan.md)           | `work-plans/<name>.md`      |
-   | Job card       | A small piece of a job that leaves no choices | [`job-card.md`](../../skills/planning/plan/assets/job-card.md)             | `job-cards/<name>.md`       |
+   | Vision         | What the repository is for                    | [`vision.md.template`](../../skills/planning/plan/assets/vision.md.template)                 | `planning-vision.md`        |
+   | Initiative     | A change that is wanted, and for whom         | [`initiative.md.template`](../../skills/planning/plan/assets/initiative.md.template)         | `initiatives/<name>.md`     |
+   | Strategic plan | One bet on how to bring that change about     | [`strategic-plan.md.template`](../../skills/planning/plan/assets/strategic-plan.md.template) | `strategic-plans/<name>.md` |
+   | Delivery plan  | One result that people can use, and its jobs  | [`delivery-plan.md.template`](../../skills/planning/plan/assets/delivery-plan.md.template)   | `delivery-plans/<name>.md`  |
+   | Work plan      | One job of a few minutes for an agent         | [`work-plan.md.template`](../../skills/planning/plan/assets/work-plan.md.template)           | `work-plans/<name>.md`      |
+   | Job card       | A small piece of a job that leaves no choices | [`job-card.md.template`](../../skills/planning/plan/assets/job-card.md.template)             | `job-cards/<name>.md`       |
 
    In Turtle, the file has the same path but for its ending, `.ttl`.
 
@@ -86,6 +87,9 @@ Every other rule refuses, `cap-appetite`, `appetite-raised`, `cap-yielded`, `yie
 and `over-size` among them.
 
 **One folder of plans is passed over,** in every repository: `records/non-compliant-plans/`. No list can name another.
+The templates and the plans of the cases are no plans of a repository, and are known by their endings, `.md.template` and
+`.md.case`. A plan ends in `.md` or `.ttl`, so neither is read as one. In the folder of plans a file with any other ending
+is refused, so a plan cannot be hidden there by its name. A case names a page without `.case`.
 
 **A plan that is a Markdown page is refused,** by `prose-not-in-entries`, since a page has no word for an entry. The templates and
 the cases are still pages.

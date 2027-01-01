@@ -21,12 +21,14 @@ export interface Past {
 
 /** How alike two files have to be for one to be the other, moved, however many files there are. */
 const DIFF = ['diff', '--name-status', '-z', '--find-renames=90%', '-l0'] as const;
-/** The files that may hold a plan, by their endings: the pages, and Turtle. */
+/** The files that may hold a plan, by their endings, the pages and Turtle, and those that one may have been moved to. */
 const MAY_HOLD_PLANS = [
   ':(icase)*.md',
   ':(icase)*.markdown',
   ':(icase)*.mdx',
   ':(icase)*.ttl',
+  ':(icase)*.template',
+  ':(icase)*.case',
 ] as const;
 
 /** The files of a commit, from lines of `<mode> <type> <id>`, a tab and the path. A link holds no plan itself. */

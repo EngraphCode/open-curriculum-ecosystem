@@ -6,24 +6,22 @@
 
 import { inOrder } from './in-order.js';
 import { onOneLine } from './print.js';
-import type { PlanLists } from './plan-lists.js';
+import { PASSED_OVER, type PlanLists } from './plan-lists.js';
 
 /** The lists of one repository, with what was passed over. */
 export interface ReadLists {
   readonly repository: string;
   readonly lists: PlanLists;
-  /** How many plans lie in each folder that is not read, by the folder. */
-  readonly passedOver: ReadonlyMap<string, number>;
+  /** How many plans lie in the folder that is passed over. */
+  readonly passedOver: number;
 }
 
 function linesOf({ repository, lists, passedOver }: ReadLists): readonly string[] {
   return [
     `${repository}: read with ${lists.read_with.toSorted(inOrder).join(', ')}`,
-    ...[...passedOver]
-      .filter(([, count]) => count > 0)
-      .map(([folder, count]) =>
-        onOneLine(`${repository}: passed over, ${String(count)} in ${folder}`),
-      ),
+    ...(passedOver === 0
+      ? []
+      : [`${repository}: passed over, ${String(passedOver)} in ${PASSED_OVER}`]),
     ...(lists.register_of_requests === undefined
       ? []
       : [onOneLine(`${repository}: the requests are read from ${lists.register_of_requests}`)]),

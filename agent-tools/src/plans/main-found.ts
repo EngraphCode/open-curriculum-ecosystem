@@ -119,9 +119,16 @@ export function filesThen(
   if (!goals.ok) {
     return goals;
   }
-  // A plan that now lies where none is read is no plan of main either, so none is missed.
-  const isOut = (file: string): boolean =>
-    isGoalFile(file, plansFolder) || isNotRead(past.moved.get(file) ?? file);
+  // A plan that now lies where none is read is no plan of main either, so none is missed. Nor is a page
+  // outside the folder of plans that now has the ending of a template or a case, which no plan has.
+  const isOut = (file: string): boolean => {
+    const now = past.moved.get(file) ?? file;
+    return (
+      isGoalFile(file, plansFolder) ||
+      isNotRead(now) ||
+      (!mayHoldPlan(now) && !file.startsWith(plansFolder))
+    );
+  };
   return map(plansThen(past, today, isOut, words), (plans) => ({
     lists: lists.value,
     goals: goals.value,

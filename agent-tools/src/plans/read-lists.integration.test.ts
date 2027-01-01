@@ -90,6 +90,26 @@ describe('the lists of a repository', () => {
     },
   );
 
+  it.each(['docs/plan.md.template', 'docs/plan.md.case'])(
+    'read no template and no page of a case as a plan, such as %s',
+    async (file) => {
+      const { exitCode, output } = await runWith(JSON.stringify(NO_ENTRY), {
+        more: { [`/alpha/${file}`]: deliveryPlanText },
+      });
+
+      expect(exitCode).toBe(0);
+      expect(output.join('\n')).toContain(`passed over, 1 in ${OLD}/`);
+    },
+  );
+
+  it('refuse a file with the ending of a template in the folder of plans, where a plan could hide', async () => {
+    const { errors } = await runWith(JSON.stringify(NO_ENTRY), {
+      more: { '/alpha/.agent/plans/tiers/plan.md.template': deliveryPlanText },
+    });
+
+    expect(errors.join('\n')).toMatch(/^stray-file: .*plan\.md\.template is no plan/u);
+  });
+
   it('miss no plan of main that now lies in the folder that is passed over', async () => {
     const lists = JSON.stringify(NO_ENTRY);
     const { exitCode } = await runWith(lists, {

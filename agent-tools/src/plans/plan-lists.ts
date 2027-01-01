@@ -40,23 +40,14 @@ export type PlanLists = z.output<typeof planLists>;
 const FORM =
   'It holds `read_with`, the names of the repositories that the plans are read with, its own among them. It may hold `register_of_requests`, the path of the file in which the requests stand that plans answer.';
 
-/** The one folder of plans that is passed over, in every repository: old plans, which are to be deleted. */
+/**
+ * The one folder of plans that is passed over, in every repository: old plans, which are to be deleted.
+ * A template and a page of a case are in no list, since their endings are those of no plan.
+ */
 export const PASSED_OVER = 'records/non-compliant-plans/';
 
-/** Where the framework keeps the invented plans of its cases and its templates, which are no plans of anybody. */
-const NO_PLANS = [
-  '.agent/ontologies/planning/cases/',
-  '.agent/skills/planning/plan/assets/',
-  '.agents/skills/oak-plan/assets/',
-  '.claude/skills/oak-plan/assets/',
-] as const;
-
-/** Every folder that is not read, by its path from the top. */
-export const FOLDERS_NOT_READ: readonly string[] = [PASSED_OVER, ...NO_PLANS];
-
-/** Whether a file, by its path from the top, lies in a folder that is not read. */
-export const isNotRead = (file: string): boolean =>
-  FOLDERS_NOT_READ.some((folder) => file.startsWith(folder));
+/** Whether a file, by its path from the top, lies in the folder that is passed over. */
+export const isNotRead = (file: string): boolean => file.startsWith(PASSED_OVER);
 
 const twiceIn = (names: readonly string[]): string | undefined =>
   names.find((name, index) => names.indexOf(name) !== index);
