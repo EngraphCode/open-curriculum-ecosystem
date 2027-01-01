@@ -23,7 +23,7 @@ import {
 } from './test-helpers/samples.js';
 import { deliveryPlanTurtle } from './test-helpers/turtle-samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
-import { pageFromTurtle } from './turtle-page.js';
+import { pageAsRead, pageFromTurtle } from './turtle-page.js';
 import { PLAN, PLAN_BASE } from './vocabulary.js';
 
 type Tree = Readonly<Record<string, string>>;
@@ -171,6 +171,29 @@ describe('a plan in Turtle', () => {
     const ofThePage = await marks(`${workPlanText()}\n## Intent\n\nEverybody uses *one* list.\n`);
     expect(await marks(page?.text)).toStrictEqual(ofThePage);
     expect(ofThePage).not.toStrictEqual(await marks(workPlanText()));
+  });
+
+  it.each([
+    ['no comment', 'p:title "Write the terms" ;', 0],
+    ['the mark of one in a text', 'p:title "Write # 2: the terms" ;', 0],
+    ['one on a line of its own', '# Agreed.\n  p:title "Write the terms" ;', 1],
+    ['one that ends a line', 'p:title "Write the terms" ; # Agreed.', 1],
+    ['three', '# One.\n  #\n  p:title "Write the terms" ; # Two: "three".', 3],
+  ])('is counted with its comments, where it has %s', async (_, title, count) => {
+    const ontology = unwrap(readOntology(ontologyFiles));
+    const text = workPlanTurtle().replace('p:title "Write the terms" ;', title);
+    const { page: terms } = planWordsOf(ontology);
+    const page = unwrap(await pageAsRead({ path: 'a.ttl', text }, terms, 'a.ttl'));
+    const files = [{ repository: 'alpha', path: 'a.ttl', text: page?.text ?? '' }];
+    const { quads } = unwrap(
+      await loadFrontMatter(files, { ...formsOf(ontology), isPartOfSet: true }),
+    );
+
+    expect(
+      quads
+        .filter(({ predicate }) => predicate.value === `${PLAN}frontMatterCommentCount`)
+        .map(({ object }) => object.value),
+    ).toStrictEqual([String(count)]);
   });
 
   it.each([

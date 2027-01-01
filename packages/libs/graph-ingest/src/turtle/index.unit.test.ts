@@ -9,7 +9,7 @@ import type { Quad } from '@oaknational/graph-core/term';
 import { unwrap, unwrapOr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { parseTurtle, turtleTokens } from './index.js';
+import { parseTurtle, turtleComments, turtleTokens } from './index.js';
 
 // A minimal SKOS Turtle fixture. Five quads represent the smallest
 // SKOS scheme that exercises the invariants the parser must preserve:
@@ -222,6 +222,33 @@ describe('parseTurtle, of a statement that has an id of its own', () => {
       { kind: 'turtle-location', line: 1, column: null },
       { kind: 'turtle-location', line: 2, column: null },
     ]);
+  });
+});
+
+describe('turtleComments', () => {
+  it('gives the text of each comment in its order, wherever it stands', () => {
+    const text = '# One.\n<urn:a> # Two.\r\n  <urn:p> 1 , #three\n  # Four # five.\n  2 .\n#';
+
+    expect(turtleComments(text)).toStrictEqual({
+      ok: true,
+      value: [' One.', ' Two.', 'three', ' Four # five.', ''],
+    });
+  });
+
+  it.each([
+    ['an address', '<urn:a#b> <urn:p> <urn:c#> .'],
+    ['a text', '<urn:a> <urn:p> "a # b", \'a # b\' .'],
+    ['a text of several lines', '<urn:a> <urn:p> """a\n# b\n""", \'\'\'a\n# b\'\'\' .'],
+    ['a name', '@prefix x: <urn:> . x:a\\#b x:p 1 .'],
+  ])('gives none for the mark of one in %s', (_, text) => {
+    expect(turtleComments(text)).toStrictEqual({ ok: true, value: [] });
+  });
+
+  it('says why, for a text that has no tokens of Turtle', () => {
+    expect(turtleComments('# One.\nx:a "no end')).toMatchObject({
+      ok: false,
+      error: { kind: 'turtle-syntax' },
+    });
   });
 });
 
