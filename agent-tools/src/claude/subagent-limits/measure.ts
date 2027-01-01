@@ -6,7 +6,7 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import type { CheckPorts } from '../alignment-check/ports.js';
+import type { FilePorts } from '../node-files.js';
 import { agentFolderOf, agentIdsIn, metaOf, transcriptOf } from './agent-files.js';
 import { endingsOf } from './endings.js';
 import { type AgentRun, lastRunOf } from './last-run.js';
@@ -15,7 +15,7 @@ import { limitsOf } from './settings.js';
 import { type AgentTranscript, readAgent, readEnds } from './transcript.js';
 
 /** What the measure takes from the computer. */
-export type MeasurePorts = Pick<CheckPorts, 'now' | 'readText' | 'list'> & {
+export type MeasurePorts = Pick<FilePorts, 'now' | 'readText' | 'list'> & {
   readonly eachLine: EachLine;
 };
 

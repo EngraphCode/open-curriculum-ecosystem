@@ -8,7 +8,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { engineFailure } from './engine-failure.js';
 import { toEngineTerm } from './open-graph.js';
 import { PLACE, type QueryPart } from './query-text.js';
-import { isPlainTerm } from './terms.js';
+import { isHeldTerm } from './terms.js';
 import type { GraphError } from './types.js';
 
 /**
@@ -56,7 +56,7 @@ function writeValue(name: string, values: QueryValues): Result<string, GraphErro
     });
   }
   try {
-    if (!isPlainTerm(value)) {
+    if (!isHeldTerm(value)) {
       return err({ name: 'bad-term', message: `The value "${name}" has a base direction.` });
     }
     return ok(toEngineTerm(value).toString());

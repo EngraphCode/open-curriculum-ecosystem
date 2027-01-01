@@ -10,7 +10,7 @@ import { deriveIdentity } from '../../src/core/agent-identity';
 const EXPORT_LINE = /^export ([A-Z_]+)='([^']*)'\n$/u;
 
 /** No agent file is there to read: none of these tests is about a role's page. */
-const noFiles = { readText: () => undefined, list: () => [] };
+const noFiles = { readText: () => undefined };
 
 describe('agent identity session cache', () => {
   it('re-derives the same identity from the Claude hook-emitted seed alone (no pinned name)', () => {
