@@ -563,7 +563,8 @@
             }
           ],
           "also": [
-            "started-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
+            "started-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)",
+            "agreement-replaced at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
           ]
         },
         {
@@ -724,7 +725,8 @@
           "also": [
             "started-left-main at in no plan (https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)",
             "started-left-main at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
-            "started-left-main at in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)"
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)",
+            "agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)"
           ]
         }
       ]
