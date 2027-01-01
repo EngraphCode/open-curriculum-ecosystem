@@ -80,7 +80,7 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 ### 3. Make the file
 
-1. Start it with `pnpm agent-tools:plans --new <level> <file>`, by the folder and the name of step 2, and [with the tools built](#only-in-this-repository). The level is `vision`, `initiative`, `strategic-plan`, `delivery-plan`, `work-plan` or `job-card`. The command prints what is missing. Fill it in by the comments of the tier's template in `assets/minuteabouts/plans/`, and use no other term. For each thing that you add, take an id from `pnpm agent-tools:plans --ids <number>`. `--stamp` writes the version: run it after each change.
+1. Start it with `pnpm agent-tools:plans --new <level> <file>`, [once the tools are built](#only-in-this-repository). The level is the tier, such as `job-card`. It prints what is missing. Fill it in by the comments of its template in `assets/minuteabouts/plans/`, with no other term. Take each further id from `--ids <number>`, and run `--stamp` after each change.
 2. **A delivery plan stays `named`,** with no `p:hasCheckpoint` or `p:hasStage`, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan and its list of objectives with it. It is next to write when none before it, by `p:place`, is still `named`.
 3. **A work plan gets its file only when each thing that it waits for has one,** so that `p:waitsFor` can name it. Until then, see [the page on waiting](references/waiting.md).
 4. **Where a new work plan `p:serves` a delivery plan, write its id there too,** in what the pull request `p:carries`.
@@ -106,7 +106,7 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 ### 6. Check it
 
-Before each commit that changes a plan, stage every change under that repository's `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error: one about a limit goes by the page on limits. A pass is no leave to start: the check does not hold the rules yet.
+Before each commit that changes a plan, stage every change under its `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error: one about a limit goes by the page on limits. A pass is no leave to start: the check does not hold the rules yet.
 
 ### 7. Have it agreed
 
@@ -128,7 +128,7 @@ When a decision changes a plan, change it in the decision's own pull request, ne
 
 ## Done When
 
-- **Written or changed:** it is committed, and its check names no error in it: the plans command, or for an older node the estate validator.
+- **Written or changed:** it is committed, and its check names no error: the plans command, or for an older node the estate validator.
 - **Made live:** its `p:state` says so, and the Goal lets its work start.
 - **Ended:** its `p:state` says how.
 - **No file:** whoever asked knows where it is settled, or the owner has the question of its place.

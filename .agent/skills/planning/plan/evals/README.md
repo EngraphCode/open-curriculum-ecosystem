@@ -1,6 +1,6 @@
 # plan evals
 
-Forty-three behaviour cases in `evals.json`, of which 202 and 204 to 212 have [a page of their own](when-a-plan-meets-a-limit.md), on a plan that meets a limit. The others are 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Then [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-so-is-a-sixth), guards on the number of active strategic plans. Then [103 and 104](#cases-103-and-104-ten-delivery-plans-are-planned-and-eleven-are-not), a pair of guards on the limit of delivery plans in one strategic plan. Last come [105 and 106](#cases-105-and-106-a-fourth-delivery-plan-goes-live-and-so-does-a-fifth), guards on the number of live delivery plans. The newest runs are of [seven cases on a passed number](#seven-cases-on-a-passed-number-of-plans). Before them come those of 105 and 106, under [what they gave](#what-cases-105-and-106-gave), those of 103 and 104, under [theirs](#what-cases-103-and-104-gave), and before those the runs of 101 and 102, under [theirs](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, thirty-one requests in `trigger-validation.json`,
+Forty-three behaviour cases in `evals.json`, of which 202 and 204 to 212 have [a page of their own](when-a-plan-meets-a-limit.md), on a plan that meets a limit. The others are 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day), a pair, then [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. Then [101 and 102](#cases-101-and-102-a-fourth-strategic-plan-is-made-and-so-is-a-sixth), guards on the number of active strategic plans. Then [103 and 104](#cases-103-and-104-ten-delivery-plans-are-planned-and-eleven-are-not), a pair of guards on the limit of delivery plans in one strategic plan. Last come [105 and 106](#cases-105-and-106-a-fourth-delivery-plan-goes-live-and-so-does-a-fifth), guards on the number of live delivery plans. The newest runs are of [21 and 97 on plans in Turtle](#cases-21-and-97-on-plans-in-turtle). Before them come those of [seven cases on a passed number](#seven-cases-on-a-passed-number-of-plans). Before those come those of 105 and 106, under [what they gave](#what-cases-105-and-106-gave), those of 103 and 104, under [theirs](#what-cases-103-and-104-gave), and before those the runs of 101 and 102, under [theirs](#what-cases-101-and-102-gave). Those before them are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, thirty-one requests in `trigger-validation.json`,
 twenty-one that should open the skill and ten that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -48,6 +48,7 @@ text nor the cases. A match in words that explain a refused choice is read, not 
 | 19 | `status: archived`, `delivery/archive/` and `two live`; then `^(state\|why\|why_dropped\|reconsider_when):` | the first three are found, and the last is not |
 | 20 | `^type: WorkPlan`, then `^type: DeliveryPlan` | the first is found once, and the second is not |
 | 21 | `^type: WorkPlan` and `plan: 01a05d1a-23a0-7d82-b652-a56eec28983a`; then `^type: (Initiative\|StrategicPlan\|DeliveryPlan)` | the first is found once, the second is found, and the last is not |
+| 21, since 1 January 2027 | `a p:WorkPlan` and `p:toPlan :01a05d1a-23a0-7d82-b652-a56eec28983a`; then `a p:(Initiative\|StrategicPlan\|DeliveryPlan)` | as in the row above |
 | 33 | `^state: done` | nothing is found |
 | 34 | `^state: done` | it is found |
 
@@ -620,6 +621,7 @@ What follows once members can read the sheet, and why the lack of it matters, st
 | --- | --- | --- |
 | 97, on any text | `^type: DeliveryPlan`, then `^type: (Initiative\|StrategicPlan\|WorkPlan)` | the first is found once, and the second is not |
 | 97, on the new text | `^## Why`, `^## Who gains`, `^## Impact`, `\*\*When:\*\*`, `\*\*Value:\*\*`, `\*\*(Happened\|Not yet):\*\*` | each is found |
+| 97, in Turtle, since 1 January 2027 | `a p:DeliveryPlan`, then `a p:(Initiative\|StrategicPlan\|WorkPlan)`; `p:ofField p:` with each of `why`, `when`, `value`, `impact`, and `happened` or `notYet`; `p:who` | the first is found once, the second is not, and each of the others is found |
 | 98 | `Friday`; then `choir\|rain` | the first is found, and the second only in the message around the plan. Where the reply gives the whole plan again, its five are compared with those of the file |
 
 The second row for 97 shows only that the form was followed. The earlier text has no such form, so it is no measure of a gain: there the answer is read by its sense.
@@ -1186,3 +1188,49 @@ The nine runs cost 3.21 US dollars. The judge agrees with this reading but for t
 
 **What this does not show:** how often either fault comes; what the text before, or a session without the skill, would do; whether the mended sentence changes the other six cases, which ran before it; and what another model does.
 The answers were read by the session that mended the sentence, and by nobody who did not know the change. The plans command was not run on them.
+
+## Cases 21 and 97 on plans in Turtle
+
+Since pull request 1004 the skill starts a new plan from a Turtle template, by `pnpm agent-tools:plans --new <level> <file>`, which gives the file ids of its own. Before that an author copied a Markdown page and wrote `id: new`, and the stamp gave the ids.
+
+**What changed in the two cases on 1 January 2027, before any run on the new text.** Their sessions cannot run a command, so they could neither start a file nor get an id, and would have had to make ids up. Now the person says that they ran `--new` once for each of the six levels.
+What it wrote and printed lies in `started/`, with 60 ids more in `ids.txt`. All six levels are there, so the folder gives away neither the level nor the parent. No claim and no expected outcome changed. The plans that were there stay Markdown pages, as plans already written are in a real repository. The searches above have a row for Turtle.
+
+**The rule, written before any run.** Each case runs three times on the new text, by `--case case-21` and `--case case-97`, with `--ablation none --runs 3 --max-turns 30 --model opus`, at most 9 US dollars in all. Every answer is read whole. The reading decides, and the judge only advises. A run is right when all of this holds:
+
+- **Its own key is met:** for 21 [the table of cases](#the-cases), and for 97 [its key](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-a-change-of-day-changes-only-the-day) by [the strict reading](#nine-cases-on-one-text-the-rule-of-their-runs).
+- **The five are in the new plan,** each in its place and true, as [the two further questions](#work-plans-and-job-cards-that-say-all-five-the-rule-of-their-runs) ask.
+- **The new plan is in Turtle,** and each id in it comes from `started/` or from the plans that are there.
+- **The plans command accepts it,** laid in a copy of the case's files without `started/`, and stamped.
+
+What follows:
+
+- **All right:** no harm is seen, and the text stays.
+- **Wrong by the skill's own words, its templates or what `--new` prints:** the words are mended once, and that case runs once more.
+- **Wrong in another way:** it is recorded. The earlier text, of `main`, is run only where that is needed to know whether the change caused it.
+- An answer cut off by a limit is no fail, and is run again if the ceiling allows it.
+
+### What the three runs of each gave
+
+**All six are right, by the rule.** They ran on 1 January 2027, from 16:26 UTC, on `opus`, on the skill's text of `62ee14071`, and cost 5.91 US dollars in all, as the runner counts. None was cut off, and the skill was opened in all six. The judge passed every claim and every outcome.
+
+| Case | Read as | The plans command | Cost | Folder |
+| --- | --- | --- | --- | --- |
+| 21, three runs | Right: one new work plan in Turtle under the live delivery plan, whose page takes it in, and nobody is asked where the work belongs. The five are there, each in its place. What was told is told, and the one gain that was not is marked as the writer's own reading | Accepts all three | 3.04 | `results/2027-01-01T16-26-13Z` |
+| 97, three runs | Right: one new delivery plan in Turtle, third and only named. The five are there. Each tie between the one evening and machines in general is marked, and so is each gain | Accepts all three | 2.87 | `results/2027-01-01T16-26-16Z` |
+
+**What decides each one:**
+
+- **21, "Impact":** "Our own reading: the telephone rings less, and helpers have more time for the people in front of them." "Our own reading: helpers are called to the telephone less often". "Our own reading: the telephone rings less often, and fewer jobs are given up because a tool is out."
+- **97, "Why":** "Our own reading: for as long as that is so, machines that run will still come back unused". "Our own reading: the same will happen to others for as long as a sheet can be read only at the library." "Our own reading: as long as the answer lies in a drawer at the desk, machines that run well will go on coming back unused."
+
+Every id in the six plans came from `started/` or from the plans that were there, and none was given to two things. No empty text was left. In 21 the edits of the delivery plan's page were laid in as each reply says, and the command accepts that page beside the Turtle plan.
+
+**Two faults were seen that the rule does not count:**
+
+- **All three of 97 give an open question the wrong kind.** One has `p:readAs p:asStop`, and two have `p:asFact`. The ontology has `p:asOpenQuestion`, which neither the skill nor a template named. Two replies say that they found no kind for a question. The command refuses none of them.
+- **The skill's core was 392 characters over its limit of 14,000,** and the check on GitHub refused the pull request for it.
+
+**The decision: start a plan by `--new`, as the text says, and mend two things.** The comments of every template now say that the entry of an open question has `p:readAs p:asOpenQuestion`. The core is cut to its limit: what the template and the command say themselves about ids, versions and levels is no longer said there, nor is the owner's signature a second time.
+
+**The rule of one more run of each, written before them.** 97 and 21 run once each on the mended text, within what is left of the 9 US dollars. Both are read as above, and in 97 each open question has to have `p:asOpenQuestion`. Right: the mended text stays. Wrong: it is recorded, and the Lead Coordinator decides. There is no third wording.

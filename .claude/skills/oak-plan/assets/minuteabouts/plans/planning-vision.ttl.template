@@ -42,7 +42,7 @@
   p:agreesTo v:01a2d0fd-6ba9-79f6-8436-ecc70991c2b0 .
 
 # p:summary: about 80 words in all: what the repository holds, and whom it is for. The vision itself stands in `p:theVision`. Write it for somebody who has nothing else open. Nothing below repeats it.
-# Something that matters and is not known is an open question. It stands once, in the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Until there is such a plan, write the question in the description of the pull request that brings this one, and put it to the owner when they are asked to agree to it.
+# Something that matters and is not known is an open question. It stands once, in the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Its entry has `p:readAs p:asOpenQuestion`. Until there is such a plan, write the question in the description of the pull request that brings this one, and put it to the owner when they are asked to agree to it.
 # No plan stands above this one. Its five hold for the whole repository, for as long as it is there: why it exists at all, who gains from everything in it, and what then changes for them.
 :01a2b1d5-c527-7099-8580-6b0d6f03675a
   # p:Entry: One smallest statement of a plan's prose, to the letter.

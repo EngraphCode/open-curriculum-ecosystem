@@ -18,7 +18,10 @@ import { nodeFileSystem, type PlanFileSystem } from './file-system.js';
 export interface PlanWriter extends PlanFileSystem {
   /** Put a text in the place of a file that is there: all of it, or none, and then the file is as it was. */
   readonly writeFile: (file: string, text: string) => Promise<void>;
-  /** Write a new file, with the folders that it lies in. It fails where anything is there already. */
+  /**
+   * Write a new file, with the folders that it lies in. It fails where anything is there already. A
+   * disk that fails midway can leave a part of the file.
+   */
   readonly createFile: (file: string, text: string) => Promise<void>;
 }
 
@@ -88,7 +91,11 @@ export async function createOne(
             message: 'It is there already, and is as it was. Name a file that is not there.',
             cause,
           }
-        : { name: 'unwritable', message: `It could not be written (${code}).`, cause },
+        : {
+            name: 'unwritable',
+            message: `It could not be written (${code}), and may be there in part. If it is, the next try says that it is there already: look at it, and take it out before you try again.`,
+            cause,
+          },
     );
   }
 }
