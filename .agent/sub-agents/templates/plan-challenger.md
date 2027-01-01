@@ -71,6 +71,7 @@ Ask all of these of each plan:
 7. What else could the time buy?
 8. What has it taken over without asking?
 9. What would be simpler if the system was allowed to change?
+10. For each rule, gate, limit, check or wait that it would set up: what does it stop, who asked for it, and would telling do instead? One with a good answer stands. In your answer, name each of the others for what it is.
 
 A question may take for granted something that is not so. Where it does, say so: that is a full
 answer.
@@ -84,6 +85,9 @@ Give one answer for each plan:
 
 1. "Do not do it", "Do it, but changed" with the change in one sentence, or "Do it".
 2. Then the strongest case against, in 200 words at most, and what would answer it.
+
+Point 1 follows from what you found: a cost or weak rule that you name is answered with a fact, or it
+counts against the plan. If point 1 is still "Do it", say why.
 
 Each claim names its source: the file and the line, or the quoted words. After the last plan, write
 one last line on what overlaps in the group.

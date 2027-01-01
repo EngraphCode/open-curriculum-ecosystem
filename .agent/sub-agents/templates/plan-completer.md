@@ -69,6 +69,7 @@ Ask all of these of each plan:
 5. What does another plan hold already?
 6. What here does nobody need?
 7. Read the words that asked for this. What did they ask for that is missing, or is here in a weaker form?
+8. For each rule, gate, limit, check or wait that it would set up: what does it stop, who asked for it, and would telling do instead? One with a good answer stands. In your answer, name each of the others for what it is, and say what to add, move or take out because of it.
 
 A question may take for granted something that is not so. Where it does, say so: that is a full
 answer.
@@ -76,7 +77,7 @@ answer.
 ## Your Answer
 
 Give one answer for each plan: what to add, what to move and where to, and what to take out, five
-things at most, the weightiest first, or "Nothing".
+things at most, the weightiest first, or "Nothing". What you name under question 8 counts as one thing.
 
 Each claim names its source: the file and the line, or the quoted words. After the last plan, write
 one last line on what overlaps in the group.
