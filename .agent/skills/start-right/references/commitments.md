@@ -56,13 +56,8 @@ This section is the standing rule's doctrine home.
 
 ## Work Shape and Simple Plan
 
-Before the first non-planning edit, leave a small observable plan
-artefact whose size matches the work:
-
-- **A change that is quicker to make than its plan is to write, and that also has a low impact**:
-  the landing target or no-landing reason is enough. Both halves hold, or there is a plan.
-- **All other work, small or agreed work too**: use the `plan` skill, which says where the plan
-  goes and when work may start.
+Before the first non-planning edit, all work, small or agreed work too, has a plan
+(`.agent/rules/planning-and-delivery.md`). The `plan` skill says where it goes.
 
 Harm to people that is happening now is ended first, before any plan.
 

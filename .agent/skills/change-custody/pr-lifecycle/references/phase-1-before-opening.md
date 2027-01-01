@@ -30,8 +30,8 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
    - List `origin/<base>..HEAD` first: this story's own commits and its merges of the base, and nothing else. While the
      parent has not landed, list against the parent. Once it has landed by a merge commit, merge the default branch in; by
      a squash, cut again and bring your own commits across.
-   - Where another branch's commits show, cut a new branch from the base, bring your commits across, close the old pull
-     request with a pointer to its successor, and open that.
+   - Where another branch's commits show, cut a new branch from the base, bring your commits across, and open its pull
+     request. The old one closes only as [phase 8](phase-8-after-merge.md) says of a superseded one.
 4. **Size it for review,** by [the sizes that a plan is cut to](../../../planning/plan/references/special-cases.md#small-by-design):
    past what is acceptable there, split it before opening. Past about 300 added lines or 8 files, look for a second story in it now; records
    are exempt from this second test (PDR-132). About eight claims settle in two rounds of review. What invites a deep review, such as a design or a rewritten rule,

@@ -135,11 +135,8 @@ Thorough grounding is for high-risk, architectural, cross-workspace, or planning
 Before the first non-planning edit, leave an observable work-shape
 artefact:
 
-- a change that is quicker to make than its plan is to write, and that also has a low
-  impact, uses the landing target or explicit no-landing reason: both halves hold, or
-  there is a plan;
-- all other work, small or agreed work too, uses the `plan` skill, which says where the
-  plan goes and when work may start.
+- all work, small or agreed work too, has a plan (`.agent/rules/planning-and-delivery.md`). The
+  `plan` skill says where it goes.
 
 Harm to people that is happening now is ended first, before any plan.
 

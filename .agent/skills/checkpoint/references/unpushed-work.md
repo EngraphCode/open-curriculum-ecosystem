@@ -6,7 +6,7 @@ First run `git fetch origin` and `git remote set-head origin --auto`.
 
 - **The ids differ:** `git log --oneline <remote id>..<branch>` lists what is at risk. What `<branch>..<remote id>` lists, another seat pushed: merge it in first.
 - **No remote id:** all its commits are at risk.
-- **It is safe after all** if `git merge-base --is-ancestor <branch> origin/HEAD` exits 0; or if its pull request was merged or closed out, and after `git fetch origin refs/pull/<number>/head` the same test exits 0 against its `headRefOid`.
+- **It is safe after all** if `git merge-base --is-ancestor <branch> origin/HEAD` exits 0.
 - **A detached head:** run `git switch -c <branch>` there, unless `HEAD` passes the first test, or `git ls-remote origin` lists its id or a branch that `git branch -r --contains HEAD` names.
 
 Push your own work that is meant to merge at once, with a draft pull request, by `pr-lifecycle`, phase 1. Your branch that is not meant to merge is not pushed: it goes by [leaving a worktree](../../set-up-worktree-lane/references/leaving-a-worktree.md). Report another seat's branch to that seat; never commit, copy or push it without its yes or the owner's. Alarm the owner only after the remote confirms it.

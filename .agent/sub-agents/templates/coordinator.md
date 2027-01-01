@@ -234,11 +234,11 @@ goal to work towards, that is what they work on, nothing else". This is the way 
    with them first.
 2. **Gather evidence** of what is there and what was tried: a scout, by `coordinator-job.md`.
 3. **Before you plan, ask the skill `worth-doing`.**
-4. **Plan at each level,** by the skill `plan`, with the reasons and every decision made. A small piece is
-   planned in one sentence, as `worth-doing` says. No work starts before its plan.
+4. **Plan at each level,** by the skill `plan`, with the reasons and every decision made. What
+   must be there before work starts is in `.agent/rules/planning-and-delivery.md`.
 5. **Have two agents challenge the plan, each alone:** `assumptions-expert` tries to tear it down, and a `reviewer` asks what
    is missing and what belongs somewhere else. Somebody other than its author settles it: you, or a fresh `reviewer` where
-   you wrote it. A piece planned in one sentence needs no challenger.
+   you wrote it.
 6. **Get the owner's agreement** where the skill `plan` asks for it.
 7. **Choose the piece that moves what the goal needs most.** Before a large one starts, have a fresh agent answer
    `worth-doing` from the owner's words and the piece alone, without your reasons. For a small one, ask it yourself.
