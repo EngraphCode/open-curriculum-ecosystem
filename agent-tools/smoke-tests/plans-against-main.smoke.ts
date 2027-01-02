@@ -23,8 +23,8 @@ import { hermeticGitEnv } from './hermetic-git-env';
  * words of the refusal, also in a clone of another branch alone. While a merge of main waits to be committed,
  * it is the main that it brings, also where main is the second of two branches that are merged at once, and a tag
  * called `MERGE_HEAD` is no merge. On main, or with a commit of it checked out by its id, a change in no commit
- * is held against that commit. Where git was told to say nothing of a file there, changed or not, the run is refused. A commit that main has only by a branch that it
- * merged is refused.
+ * is held against that commit. Where git was told to say nothing of a file there, changed or not, the run is
+ * refused. A commit that main has only by a branch that it merged is refused.
  */
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
