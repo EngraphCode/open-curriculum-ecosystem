@@ -38,11 +38,11 @@ export interface Checkout {
  * A plan of a checkout, today or on main. A person is told its path from the top of the checkout. The
  * rules, which hold the form of the paths of each level, are told the path from the folder of plans.
  */
-export const planIn = (
+export const planIn = <TFile extends Pick<PlanFile, 'path'>>(
   repository: string,
   { plansFolder }: Checkout,
-  file: PlanFile,
-): PlanWithEntries => ({
+  file: TFile,
+): TFile & Required<Pick<PlanText, 'repository' | 'pathInGraph'>> => ({
   ...file,
   repository,
   pathInGraph: posix.relative(plansFolder, file.path),
@@ -69,6 +69,8 @@ export interface PlanSet {
   readonly unread?: readonly UnreadIn[];
   /** Those of main. Each may be a plan that can be read today. */
   readonly unreadOnMain?: readonly UnreadIn[];
+  /** The files with a fault that were left out. What can be read of them is given to the rules. */
+  readonly withFault?: readonly PlanWithEntries[];
   /** True where the links were looked up before, with files that are now left out. */
   readonly isPartOfSet?: boolean;
   /** The ids that stand in files which are left out, to which a link may lead. */

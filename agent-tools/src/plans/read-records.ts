@@ -54,11 +54,12 @@ export async function readRecords(
         })),
     );
     unread.push(
-      ...read.value.unread.map((one) => ({
-        ...one,
-        repository: root.repository,
-        path: posix.join(plansFolder, one.path),
-      })),
+      ...read.value.unread.map((one) =>
+        planIn(root.repository, checkout.value, {
+          ...one,
+          path: posix.join(plansFolder, one.path),
+        }),
+      ),
     );
   }
   return ok({ records, unread });

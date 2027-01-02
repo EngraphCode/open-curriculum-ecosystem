@@ -8,9 +8,12 @@
 import { idsStandingIn, type PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 
 import type { PlanningGraph, RunSet } from './build-graph.js';
+import { isRecordText } from './find-plans.js';
 import { inOrder } from './in-order.js';
 import { linksUpward } from './links-upward.js';
 import { fileOf, placeInFile, type Place } from './places.js';
+import { isTurtle } from './turtle-page.js';
+import type { UnreadIn } from './unread.js';
 import { PLAN_BASE } from './vocabulary.js';
 import { addressesOf, withoutFiles } from './without-files.js';
 
@@ -35,11 +38,34 @@ const idsLeftOut = (files: readonly LeftOut[], main: RunSet['main']): ReadonlySe
     }),
   );
 
-/** A run without the files that are known from the start not to be read, and with the ids that stand in them. */
-export const withoutUnread = (run: RunSet): RunSet => ({
-  ...withoutFiles(run, run.unread ?? []),
-  idsElsewhere: idsLeftOut(run.unread ?? [], run.main),
+/** A file that is known from the start not to be a plan, as a page. Turtle of which no page was made has no text of one. */
+const asPage = ({
+  repository,
+  path,
+  pathInGraph,
+  idBefore,
+  text = '',
+}: UnreadIn): RunSet['plans'][number] => ({
+  repository,
+  path,
+  ...(pathInGraph !== undefined && { pathInGraph }),
+  ...(idBefore !== undefined && { idBefore }),
+  text: isTurtle(path) ? '' : text,
+  isRecord: isRecordText(text),
 });
+
+/**
+ * A run without the files that are known from the start not to be read, with the ids that stand in them, and
+ * with each of them apart, for what can be read of it.
+ */
+export function withoutUnread(run: RunSet): RunSet {
+  const { unread = [], main } = run;
+  return {
+    ...withoutFiles(run, unread),
+    withFault: unread.map(asPage),
+    idsElsewhere: idsLeftOut(unread, main),
+  };
+}
 
 /** The files of a run that are not in what is left of it. */
 function filesLeftOut(whole: RunSet, left: RunSet): readonly LeftOut[] {
@@ -66,7 +92,7 @@ function filesBelow(addresses: readonly string[], graph: PlanningGraph): readonl
     under.set(nodeOf(to), [...(under.get(nodeOf(to)) ?? []), from]);
   }
   const below: PlanOrigin[] = [];
-  const reached = new Set(addresses);
+  const reached = new Set(addresses.map(nodeOf));
   // A set that grows while it is gone through gives what was added too, so a file below a file is found.
   for (const node of reached) {
     for (const file of under.get(node) ?? []) {
@@ -79,7 +105,8 @@ function filesBelow(addresses: readonly string[], graph: PlanningGraph): readonl
 
 /**
  * Each file of a graph that is linked with one that was left out of its run, whichever of the two names the
- * other, and each that stands below such a one, in the order of the names.
+ * other, and each that stands below such a one, in the order of the names. One that was read in part is in the
+ * graph, and counts as left out all the same, since not all that it says is known.
  */
 export function linkedWithLeftOut(
   whole: RunSet,
@@ -87,16 +114,21 @@ export function linkedWithLeftOut(
   graph: PlanningGraph,
 ): readonly Place[] {
   const { origins, stated } = graph;
-  const ids = idsLeftOut(filesLeftOut(whole, left), whole.main);
-  const addresses = [...ids].map((id) => `${PLAN_BASE}${id}`);
-  // A link to what stands in a file of the graph leads to that file, and not to the one that is left out.
-  const elsewhere = new Set(addresses.filter((address) => !origins.has(address)));
+  const leftOut = filesLeftOut(whole, left);
+  const out = new Set(leftOut.map(fileOf));
+  const isIn = (origin: PlanOrigin | undefined): origin is PlanOrigin =>
+    origin !== undefined && !out.has(fileOf(origin));
+  const addresses = [...idsLeftOut(leftOut, whole.main)].map((id) => `${PLAN_BASE}${id}`);
+  // A link to what stands in another file of the graph leads to that file, and not to the one that is left out.
+  const elsewhere = new Set(addresses.filter((address) => !isIn(origins.get(address))));
   const holders = stated
     .filter(({ object }) => elsewhere.has(object.value))
     .map(({ subject }) => subject.value);
-  const linked = [...addresses, ...holders].flatMap((address) => origins.get(address) ?? []);
+  const linked = [...addresses, ...holders].map((address) => origins.get(address));
   const files = new Map(
-    [...linked, ...filesBelow([...elsewhere], graph)].map((origin) => [fileOf(origin), origin]),
+    [...linked, ...filesBelow([...elsewhere], graph)]
+      .filter(isIn)
+      .map((origin) => [fileOf(origin), origin]),
   );
   return [...files]
     .toSorted(([a], [b]) => inOrder(a, b))

@@ -88,6 +88,17 @@ function mendFirst(ofReading: readonly PlanFault[]): readonly string[] {
       ];
 }
 
+/** Name each file that was read in part, since nothing that the rules find in it is told. */
+const inPartLines = (inPart: readonly Place[]): readonly string[] =>
+  inPart.length === 0
+    ? []
+    : [
+        'Each of these has a fault, and was read as far as it goes, so that the other plans are judged with what it says. What the rules find in the file itself is not told until it is mended:',
+        ...inPart
+          .map(({ title, place }) => onOneLine(`- ${titled(title, place)}`))
+          .toSorted(inOrder),
+      ];
+
 /** Name what is linked with a file that could not be read, since what is found in it may follow from that. */
 const linkedLines = (linked: readonly Place[]): readonly string[] =>
   linked.length === 0
@@ -106,6 +117,7 @@ export function printCheck({
   rulesRan,
   faults,
   ofReading = [],
+  readInPart = [],
   linkedWithUnread = [],
   toReview,
   graph,
@@ -119,6 +131,7 @@ export function printCheck({
     ? [
         ...errors,
         ...mendFirst(ofReading),
+        ...inPartLines(readInPart),
         ...linkedLines(linkedWithUnread),
         '',
         ...section('To review', linesOf(toReview)),

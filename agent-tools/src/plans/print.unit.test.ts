@@ -107,6 +107,22 @@ describe('printCheck', () => {
     ]);
   });
 
+  it('names each file that was read in part, and says that what the rules find in it is not told', () => {
+    const unread = { place: 'alpha/b.ttl', rule: 'unknown-key', message: 'it has `priority`' };
+    const readInPart = [{ place: 'alpha/b.ttl', title: 'The\nshelf' }];
+    const checked = { rulesRan: true, faults: [unread], ofReading: [unread], toReview: [] };
+
+    expect(printCheck({ ...checked, readInPart })).toStrictEqual([
+      'Errors (1)',
+      '- alpha/b.ttl: unknown-key: it has `priority`',
+      '',
+      'Mend first what is told by unknown-key. No rule sees what could not be read, so an error of another plan may follow from it.',
+      'Each of these has a fault, and was read as far as it goes, so that the other plans are judged with what it says. What the rules find in the file itself is not told until it is mended:',
+      String.raw`- The\nshelf (alpha/b.ttl)`,
+      ...NONE_TO_REVIEW,
+    ]);
+  });
+
   it('says that no rule was run', () => {
     expect(printCheck({ rulesRan: false, faults: [fault], toReview: [] })).toStrictEqual([
       'Errors (1)',

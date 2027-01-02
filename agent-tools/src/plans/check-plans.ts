@@ -7,27 +7,24 @@
 
 import { literal, namedNode } from '@oaknational/graph-core/data-factory';
 import type { Literal } from '@oaknational/graph-core/term';
-import type { FileFault } from '@oaknational/graph-ingest/front-matter';
 import { check, type Finding, type GraphError } from '@oaknational/graph-validate';
-import { err, ok, type Result } from '@oaknational/result';
+import { ok, type Result } from '@oaknational/result';
 
 import {
   buildGraph,
   ruleName,
-  type GraphFault,
   type PlanningGraph,
   type PlanningOntology,
   type RunSet,
 } from './build-graph.js';
 import { dataOf } from './main-facts.js';
 import type { PlaceFinder } from './find-places.js';
-import type { GoalFault } from './goals/read-goals.js';
 import { inWords } from './in-words.js';
 import { linkedWithLeftOut, withoutUnread } from './linked-with-unread.js';
-import { fileOf, placesOf, type Place } from './places.js';
+import { fileOf, placeInFile, placesOf, type Place } from './places.js';
 import type { NoTermError } from './run-facts.js';
+import { faultsOfFiles, toLoaderFault, toUnreadFault, toUnreadOnMain } from './told-of-reading.js';
 import { toldOnce, type OfReading } from './told-once.js';
-import type { UnreadIn } from './unread.js';
 import { beginningOfId } from './uuid-v7.js';
 import { XSD_DATE_TIME } from './vocabulary.js';
 import { countOfFiles, withoutFiles } from './without-files.js';
@@ -59,6 +56,8 @@ export interface PlanCheck extends Found {
   readonly ofReading?: readonly PlanFault[];
   /** Each file that is linked with one that could not be read, so that what the rules find in it may be wrong. */
   readonly linkedWithUnread?: readonly Place[];
+  /** Each file with a fault that was read as far as it goes. What the rules find in it is not told. */
+  readonly readInPart?: readonly Place[];
   /** What the rules ran over. None when no rule was run. */
   readonly graph?: PlanningGraph;
 }
@@ -71,58 +70,6 @@ export interface RulesError {
   readonly cause?: Error;
 }
 
-/** Said after an id that is missing or wrong. The loader cannot say it, since it knows nothing of the command. */
-const HOW_TO_WRITE_AN_ID =
-  'Take one from `pnpm agent-tools:plans --ids 1`, which prints a new one.';
-
-/** A fault that belongs to one file, and not to the whole run. */
-type FaultOfFile = FileFault | GoalFault;
-
-/** The faults of files, or the one that belongs to no file. */
-function faultsOfFiles(errors: readonly GraphFault[]): Result<readonly FaultOfFile[], RulesError> {
-  const faults: FaultOfFile[] = [];
-  for (const error of errors) {
-    if (
-      error.name === 'bad-context' ||
-      error.name === 'bad-repository' ||
-      error.name === 'bad-relation' ||
-      error.name === 'no-term'
-    ) {
-      return err(error);
-    }
-    faults.push(error);
-  }
-  return ok(faults);
-}
-
-/** What is said of a file by what loads it. */
-function toLoaderFault(error: FaultOfFile): OfReading<PlanFault> {
-  const { name, message, key } = error;
-  const place = fileOf(error);
-  const fault = {
-    place,
-    rule: name,
-    message: name === 'bad-id' ? `${message} ${HOW_TO_WRITE_AN_ID}` : message,
-  };
-  return {
-    fault: key === undefined ? fault : { ...fault, field: key },
-    ...('isOnMain' in error && { placeNowOfMain: place }),
-  };
-}
-
-/** What is said of a file that is no plan as it stands. */
-const toUnreadFault = ({ error: { name, message }, ...file }: UnreadIn): PlanFault => ({
-  place: fileOf(file),
-  rule: name,
-  message,
-});
-
-/** The same for a file of main, with where that file is today. */
-const toUnreadOnMain = (file: UnreadIn): OfReading<PlanFault> => ({
-  fault: toUnreadFault(file),
-  placeNowOfMain: fileOf({ ...file, path: file.pathNow ?? file.path }),
-});
-
 /** One graph of all that can be read, and what is wrong with the files that it was made without. */
 interface Built {
   readonly ofReading: readonly OfReading<PlanFault>[];
@@ -133,9 +80,9 @@ interface Built {
 }
 
 /**
- * Make the graph of a run, and then without each file that has a fault, until all that are left can
- * be read. A plan whose link leads nowhere can itself be read, so it stays. Links are looked up the first
- * time alone, and after that there are fewer files each time, so this ends.
+ * Make the graph of a run, and then with no more than can be read of each file that has a fault, until all
+ * the others can be read. A plan whose link leads nowhere can itself be read, so it stays. Links are looked
+ * up the first time alone, and after that there are fewer files to be read whole each time, so this ends.
  */
 async function buildFromReadable(
   run: RunSet,
@@ -180,7 +127,10 @@ export const valuesOfTime = (now: string): Readonly<Record<'now' | 'newestId', L
   newestId: literal(beginningOfId(Date.parse(now))),
 });
 
-/** Run the rules over a graph. */
+/**
+ * Run the rules over a graph. What they find in a file that was read in part is not told, since more may
+ * stand in it.
+ */
 export async function findFaults(
   graph: PlanningGraph,
   { shapes, ruleQueries }: Pick<PlanningOntology, 'shapes' | 'ruleQueries'>,
@@ -195,10 +145,12 @@ export async function findFaults(
   if (!found.ok) {
     return found;
   }
+  const inPart = new Set((graph.inPart ?? []).map(fileOf));
   const ofKind = (kind: Finding['severity']): readonly PlanFault[] =>
     found.value
       .filter(({ severity }) => severity === kind)
-      .flatMap((finding) => toRuleFaults(finding, graph));
+      .flatMap((finding) => toRuleFaults(finding, graph))
+      .filter(({ place }) => !inPart.has(place));
   return ok({ faults: ofKind('error'), toReview: ofKind('warning') });
 }
 
@@ -209,8 +161,8 @@ export async function findFaults(
  * rule whose query cannot be filled is always an error.
  *
  * A file that cannot be read is an error, one also where main has it so too, and the rules are run over
- * all the others. A rule that looks at several plans then judges a part of them, so an error of another
- * plan may follow from that file. Each plan that is linked with one, or stands below it, is therefore named.
+ * all the others, with what can be read of that one. An error of another plan may still follow from what cannot
+ * be. Each plan that is linked with such a file, or stands below it, is therefore named.
  *
  * @param places - Where the places that the plans name are looked for.
  * @param now - The time that a rule may ask for, as an `xsd:dateTime`. A rule
@@ -243,6 +195,7 @@ export async function checkPlans(
         faults: [...ofReading, ...found.value.faults],
         ofReading,
         linkedWithUnread: linkedWithLeftOut(runSet, built.value.run, graph),
+        readInPart: (graph.inPart ?? []).map((file) => placeInFile(file, graph)),
         toReview: found.value.toReview,
         graph,
       })
