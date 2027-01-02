@@ -237,7 +237,8 @@
             {
               "do": "another repository is read, and its plans may link to this one"
             }
-          ]
+          ],
+          "also": ["plan-not-in-folder at other/strategic-plans/anew.md"]
         },
         {
           "at": ["example/strategic-plans/anew.md"],
@@ -290,7 +291,8 @@
             {
               "do": "another repository is read, and its plans may link to this one"
             }
-          ]
+          ],
+          "also": ["plan-not-in-folder at other/strategic-plans/anew.md"]
         },
         {
           "at": ["example/strategic-plans/anew.md"],
