@@ -392,7 +392,57 @@
 [{"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {new1}\n    criterion: {sign-c}\n"}],
 [{"ontology": "planning.ttl", "from": "plan:Entry a owl:Class ;", "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"}, {"stampOntology": true}],
 [{"ontology": "planning.ttl", "from": "plan:Place a owl:Class ;", "to": "plan:aPlace a plan:Place ; plan:placeName \"the shed\" ; plan:placeKey \"the shed\" ; plan:fileOf <https://example.org/oce/planning/{record}> .\n\nplan:Place a owl:Class ;"}, {"stampOntology": true}],
-[{"in": "example/delivery-plans/book.md", "from": "title: The loans book\n", "to": "title: The loans book\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"}]
+[{"in": "example/delivery-plans/book.md", "from": "title: The loans book\n", "to": "title: The loans book\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"}],
+{
+  "changes": [
+    {
+      "in": "example/delivery-plans/shelf.md",
+      "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+      "to": "      - id: {pr2}\n        place: 2\n"
+    },
+    {
+      "in": "example/delivery-plans/shelf.md",
+      "from": "    when: midpoint\n",
+      "to": "    when: midpoint\n    after:\n      id: {new1}\n      plan: {list}\n"
+    },
+    {
+      "in": "example/work-plans/sign.md",
+      "from": "type: WorkPlan\n",
+      "to": "type: WorkPlan\ntype: WorkPlan\n"
+    }
+  ],
+  "also": [
+    "bad-front-matter at example/work-plans/sign.md"
+  ],
+  "notCertain": [
+    "prose-not-in-entries at example/delivery-plans/shelf.md",
+    "prose-not-in-entries at example/work-plans/list.md",
+    "pull-request-carries-own at example/delivery-plans/shelf.md",
+    "relationship-range at example/delivery-plans/shelf.md",
+    "relationship-range at example/work-plans/label.md",
+    "relationship-range at example/work-plans/list.md"
+  ]
+},
+{
+  "changes": [
+    {
+      "in": "example/work-plans/sign.md",
+      "from": "type: WorkPlan\n",
+      "to": "type: WorkPlan\ntype: WorkPlan\n"
+    }
+  ],
+  "also": [
+    "bad-front-matter at example/work-plans/sign.md"
+  ],
+  "notCertain": [
+    "prose-not-in-entries at example/delivery-plans/shelf.md",
+    "prose-not-in-entries at example/work-plans/list.md",
+    "pull-request-carries-own at example/delivery-plans/shelf.md",
+    "relationship-range at example/delivery-plans/shelf.md",
+    "relationship-range at example/work-plans/label.md",
+    "relationship-range at example/work-plans/list.md"
+  ]
+}
       ]
     },
     {

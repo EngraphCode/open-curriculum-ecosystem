@@ -223,8 +223,9 @@ lane commits by path in its own worktree, with an index of its own. The primary
 checkout receives no commit. In the coordination worktree one seat at a time runs
 git.
 
-Peer-pair review is not commit authorship: implementers own staging/commit;
-reviewers gate by verdict.
+Peer-pair review is not commit authorship: implementers own staging/commit.
+Reviewers inform, and whoever is responsible for the work decides
+(`.agent/rules/ways-of-working.md`, "Feedback from agent reviewers").
 
 The load-bearing coordination rules are explicit pathspec staging and commit,
 whole-tree hook respect, durable `.agent` state when it belongs to the current

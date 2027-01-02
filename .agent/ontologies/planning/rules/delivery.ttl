@@ -8,6 +8,7 @@
 # The stages, the pull requests and the checkpoints of a delivery plan.
 
 rule:first-work-plan-first a plan:Rule ;
+  plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2aea3-130b-774e-a420-ce9624663412" ;
   rdfs:comment "Compares the work plan of the checkpoint after the first one with the order of the stages, of the pull requests and of the waits." ;
   sh:severity sh:Violation .
@@ -18,6 +19,7 @@ rule:midpoint-in-the-middle a plan:Rule ;
   sh:severity sh:Violation .
 
 rule:midpoint-placed a plan:Rule ;
+  plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2ae9d-fa70-75f4-9ded-d8f2103d1eff" ;
   rdfs:comment "Compares the midpoint of a delivery plan with the number of its stages and of its work plans." ;
   sh:severity sh:Violation .

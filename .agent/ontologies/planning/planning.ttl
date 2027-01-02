@@ -2003,6 +2003,24 @@ plan:meansStateBecause a owl:DatatypeProperty ;
   rdfs:domain owl:Axiom ;
   rdfs:range xsd:string .
 
+plan:judgesOver a owl:ObjectProperty ;
+  dcterms:identifier "01a2d4f3-00c3-7ac6-beda-e7566534a7f6" ;
+  rdfs:label "judges over"@en ;
+  skos:definition "What a rule judges over besides a plan and those that are linked with it. While a file there cannot be read whole, nothing that the rule finds is certain, wherever it finds it."@en ;
+  rdfs:domain rdfs:Resource ;
+  rdfs:range plan:Breadth .
+
+plan:Breadth a owl:Class ;
+  dcterms:identifier "01a2d4f3-00c3-78c9-96e5-08479e820091" ;
+  rdfs:label "Breadth"@en ;
+  skos:definition "How far a rule looks past the links of the plan in which it finds something."@en ;
+  rdfs:subClassOf plan:ListedValue .
+
+plan:everyPlan a plan:Breadth ;
+  dcterms:identifier "01a2d4f3-00c3-7c4a-b478-e89ad91c51a2" ;
+  rdfs:label "every plan"@en ;
+  skos:definition "Any file of the run may change what the rule finds in a plan, also one that no link leads to from there."@en .
+
 # ---------------- the steps from one state to another
 
 plan:AllowedStep a owl:Class ;

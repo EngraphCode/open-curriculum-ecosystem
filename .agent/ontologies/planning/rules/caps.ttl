@@ -80,6 +80,7 @@ rule:cap-work-plans a plan:Rule ;
   sh:severity sh:Warning .
 
 rule:cap-yielded a plan:Rule ;
+  plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2aeed-37c4-7676-8525-790314f66f1f" ;
   rdfs:comment "Counts the delivery plans that have yielded, and compares the number with that of the live delivery plans of upkeep." ;
   plan:meansState plan:yielded , plan:live ;
@@ -90,6 +91,7 @@ rule:cap-yielded a plan:Rule ;
   plan:meansStateBecause "A plan yields to a plan of upkeep that has its live place, so those are what the number is held against." .
 
 rule:new-work-while-yielded a plan:Rule ;
+  plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2b0b5-074b-7afb-9c3b-026cbf02d0ff" ;
   rdfs:comment "Looks for a delivery plan that has yielded, for each one of new work that is live in the same strategic plan, or that was not live on the main branch and has a place that the other could take. It passes over one that conflicts with another live plan, since that one cannot take a place." ;
   plan:meansState plan:live , plan:yielded ;
@@ -105,6 +107,7 @@ rule:over-size a plan:Rule ;
   sh:severity sh:Warning .
 
 rule:yielded-with-a-place-free a plan:Rule ;
+  plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2b0b5-074b-7b6c-8979-d90e11e9b3eb" ;
   rdfs:comment "Counts the live places that are taken over every repository read, and looks whether the one of its own strategic plan is, for each delivery plan that has yielded." ;
   plan:meansState plan:yielded , plan:live ;
