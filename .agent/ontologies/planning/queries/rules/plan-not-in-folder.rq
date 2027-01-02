@@ -1,4 +1,4 @@
-# Looks at each path that a plan names, and refuses one that leads to a plan which does not lie in the folder of plans of the same repository, wherever that plan lies and in whatever form, to the folder of plans of another repository or a folder that holds it, or to another folder where a repository keeps its plans. Follows each link to a plan or a criterion, and each address in a wait that an entry tells, to a plan, a part of one or an entry of one that lies elsewhere, in another repository too, or to nothing that was read. It asks this of every plan, also of one that has ended.
+# Looks at each path that a plan names, and refuses one that leads to a plan which does not lie in the folder of plans of the same repository, wherever that plan lies and in whatever form, to the folder of plans of another repository or a folder that holds it, or to another folder where a repository keeps its plans. Follows each link to a plan or a criterion, and each address in a wait that an entry tells, to a plan, a part of one, or an entry, a wait or the order of a list in one, that lies elsewhere, in another repository too, or to nothing that was read. It asks this of every plan, also of one that has ended.
 # What each plan holds is worked out once, each time in braces of its own. `NOT EXISTS`, or a path from each link to its plan, would be worked out again for every link.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -65,10 +65,10 @@ WHERE {
     }
     FILTER(LCASE(?own) != ?there)
   } UNION {
-    # A link, or a wait that an entry tells, to a plan, to a part of one or to an entry of one.
+    # A link, or a wait that an entry tells, to a plan, to a part of one, or to an entry, a wait or the order of a list in one.
     VALUES ?field { plan:toPlan plan:toCriterion plan:firstWithin plan:thenWithin plan:firstThing plan:thenThing }
     ?subject ?field ?named .
-    OPTIONAL { ?named plan:entryOf ?entered }
+    OPTIONAL { ?named plan:entryOf|plan:orderIn|(^(plan:tellsWait|plan:tellsNoWait)/plan:entryOf) ?entered }
     BIND(COALESCE(?entered, ?named) AS ?linked)
     {
       SELECT DISTINCT ?linked ?file ?there
@@ -143,5 +143,5 @@ WHERE {
     ?holder ?holds ?subject .
   }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The field `", IF(BOUND(?part), CONCAT(REPLACE(?part, " ", "_"), ": "), ""), STR(?word), "` leads to `", ?where, "`, and that is no plan in the folder of plans of the repository that this plan stands in, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or take the field out. A change to a plan of another repository is planned in that repository. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out.") AS ?message)
+  BIND(CONCAT("The field `", IF(BOUND(?part), CONCAT(REPLACE(?part, " ", "_"), ": "), ""), STR(?word), "` leads to `", ?where, "`, and that is no plan in the folder of plans of the repository that this plan stands in, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or ", IF(?field IN (plan:firstWithin, plan:thenWithin, plan:firstThing, plan:thenThing), "change the text and take the wait out", "take the field out"), ". A change to a plan of another repository is planned in that repository. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out.") AS ?message)
 }

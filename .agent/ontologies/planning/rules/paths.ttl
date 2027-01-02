@@ -33,7 +33,7 @@ rule:place-not-held-then a plan:Rule ;
 
 rule:plan-not-in-folder a plan:Rule ;
   dcterms:identifier "01a2d057-fac3-7b57-8445-4f967cc23e58" ;
-  rdfs:comment "Looks at each path that a plan names, and refuses one that leads to a plan which does not lie in the folder of plans of the same repository, wherever that plan lies and in whatever form, to the folder of plans of another repository or a folder that holds it, or to another folder where a repository keeps its plans. Follows each link to a plan or a criterion, and each address in a wait that an entry tells, to a plan, a part of one or an entry of one that lies elsewhere, in another repository too, or to nothing that was read. It asks this of every plan, also of one that has ended." ;
+  rdfs:comment "Looks at each path that a plan names, and refuses one that leads to a plan which does not lie in the folder of plans of the same repository, wherever that plan lies and in whatever form, to the folder of plans of another repository or a folder that holds it, or to another folder where a repository keeps its plans. Follows each link to a plan or a criterion, and each address in a wait that an entry tells, to a plan, a part of one, or an entry, a wait or the order of a list in one, that lies elsewhere, in another repository too, or to nothing that was read. It asks this of every plan, also of one that has ended." ;
   sh:severity sh:Violation .
 
 rule:repository-not-read a plan:Rule ;
