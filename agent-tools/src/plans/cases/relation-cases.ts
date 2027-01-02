@@ -113,7 +113,7 @@ function judgeSet(
   if (!laid.ok) {
     return [`cannot be run: ${laid.error}`];
   }
-  const { faults, toReview, graph } = laid.value;
+  const { faults, toReview, notCertain = [], graph } = laid.value;
   if (graph === undefined) {
     const why = faults.map(({ place, message }) => `${place} ${message}`).join(' ');
     return [`cannot be run: ${why}`];
@@ -121,7 +121,7 @@ function judgeSet(
   // A set is plans that may stand, as a twin of a rule is, but for what the case itself names.
   return [
     ...otherwiseThan(
-      { faults: notOfPages(faults, set.also), toReview },
+      { faults: notOfPages(faults, set.also), toReview, notCertain },
       { ...NOTHING, faults: set.also },
     ),
     ...relationDifferences(set, statementsOf(madeIn(graph.derived, relation)), ids),

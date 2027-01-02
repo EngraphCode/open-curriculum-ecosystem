@@ -121,6 +121,20 @@ describe('the cases of a relation', () => {
     ]);
   });
 
+  it('are refused where something is found that may follow from a file not read whole', async () => {
+    const broken = {
+      in: 'alpha/delivery-plan.md',
+      from: 'title: The terms',
+      to: 'colour: red\ntitle: The terms',
+    };
+    const changes = [...RESTING.changes, ...BAD_PROOF.changes, broken];
+    const also = ['unknown-key at alpha/delivery-plan.md'];
+
+    expect(await wrongIn([SAID, { ...RESTING, changes, also }])).toStrictEqual([
+      'carries, set 2, is told, as not certain, of proof-kind at alpha/work-plan.md',
+    ]);
+  });
+
   it('are not run where two relations in two folders have one name', async () => {
     const more = { [`${IN}/queries/relations/more/carries.rq`]: RELATION };
     const input = { argv: [], cwd: '/repo', fileSystem: treeWith([SAID, RESTING], more) };

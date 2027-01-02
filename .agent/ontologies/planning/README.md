@@ -572,6 +572,12 @@ change on a line of its own.
 `at` names the places where the rule refuses, and `asksAt` those where it asks for a review. What other rules find in the
 same set stands in `also` and in `alsoAsks`. So a rule that goes back to refusing is seen.
 
+Where a file of the set cannot be read whole, what the rules find in it, in a plan that is linked with it, or in one below
+that, may follow from that file alone. It stands in `notCertain`, in the same form, with `, for a review` behind it where
+that is what the rule asks for. All of it is named, also the prose of a page, which in any other set only a case about prose
+has to name. What is found in a plan that has no link to such a file is refused as ever, and stands in `also`. A print, and
+a set of a relation, has no `notCertain`: nothing that is not certain may be found there.
+
 Each is compared by its rule and its place alone. Where a part of the rule is there for what the message says, `says`
 gives for a place the message of the rule there, word for word. The program that takes out parts compares it too.
 

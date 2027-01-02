@@ -29,17 +29,6 @@ interface CheckedSet extends PlanCheck {
   readonly laid: readonly PlanText[];
 }
 
-/**
- * A set in which something could not be read is held to that alone, and not to what the rules find in the
- * rest of it, which follows from that.
- */
-const heldToReading = (checked: PlanCheck): PlanCheck => {
-  const { ofReading = [] } = checked;
-  return ofReading.length === 0
-    ? checked
-    : { rulesRan: checked.rulesRan, faults: ofReading, ofReading, toReview: [] };
-};
-
 /** Lay a set and check it, or say why it cannot be. */
 async function checkSet(
   ground: Ground,
@@ -66,7 +55,7 @@ async function checkSet(
     ground.facts.now,
   );
   return checked.ok
-    ? ok({ ...heldToReading(checked.value), laid: [...plans, ...laid.value.main] })
+    ? ok({ ...checked.value, laid: [...plans, ...laid.value.main] })
     : err(checked.error.message);
 }
 
@@ -74,7 +63,7 @@ async function checkSet(
 async function judge(
   name: string,
   changes: readonly Change[],
-  { faults, toReview, says }: Wanted,
+  { faults, toReview, notCertain, says }: Wanted,
   ground: Ground,
   ontologies: Ontologies,
 ): Promise<readonly string[]> {
@@ -88,8 +77,13 @@ async function judge(
   const wanted = withIdsOfFiles(faults);
   const held = notOfPages(found.faults, wanted);
   const wrong = otherwiseThan(
-    { faults: held, toReview: found.toReview },
-    { faults: wanted, toReview: withIdsOfFiles(toReview), says },
+    { faults: held, toReview: found.toReview, notCertain: found.notCertain ?? [] },
+    {
+      faults: wanted,
+      toReview: withIdsOfFiles(toReview),
+      notCertain: withIdsOfFiles(notCertain),
+      says,
+    },
   );
   return wrong.map((line) => `${name} ${line}`);
 }
@@ -104,10 +98,11 @@ function judgesOfRule(
 ): readonly Judge[] {
   const nameAt = (place: string): string => `${rule} at ${place}`;
   return [
-    ...refused.map(({ at, asksAt, changes, also, alsoAsks, says }, index): Judge => {
+    ...refused.map(({ at, asksAt, changes, also, alsoAsks, notCertain, says }, index): Judge => {
       const wanted = {
         faults: [...at.map(nameAt), ...also],
         toReview: [...asksAt.map(nameAt), ...alsoAsks],
+        notCertain,
         says: Object.fromEntries(
           typeSafeEntries(says).map(([place, message]) => [nameAt(place), message]),
         ),
@@ -115,9 +110,9 @@ function judgesOfRule(
       const name = `${rule}, refused ${String(index + 1)},`;
       return async () => judge(name, changes, wanted, ground, ontologies);
     }),
-    ...twins.map(({ changes, also, alsoAsks }, index): Judge => {
+    ...twins.map(({ changes, also, alsoAsks, notCertain }, index): Judge => {
       const name = `${rule}, twin ${String(index + 1)},`;
-      const wanted = { ...NOTHING, faults: also, toReview: alsoAsks };
+      const wanted = { ...NOTHING, faults: also, toReview: alsoAsks, notCertain };
       return async () => judge(name, changes, wanted, ground, ontologies);
     }),
   ];
@@ -135,10 +130,10 @@ async function runPrint(
   if (!checked.ok) {
     return [`${name} cannot be made: ${checked.error}`];
   }
-  const { graph, toReview } = checked.value;
+  const { graph, toReview, notCertain = [] } = checked.value;
   const faults = notOfPages(checked.value.faults, also);
   const found = otherwiseThan(
-    { faults, toReview },
+    { faults, toReview, notCertain },
     { ...NOTHING, faults: also, toReview: alsoAsks },
   );
   if (found.length > 0 || graph === undefined) {

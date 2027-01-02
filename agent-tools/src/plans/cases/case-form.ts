@@ -72,6 +72,12 @@ export type Step = z.output<typeof step>;
 
 const places = z.array(z.string());
 
+/**
+ * What the rules find that may follow from a file of the set that could not be read whole, as `<rule> at <place>`, and
+ * with `, for a review` behind it where that is what the rule asks for.
+ */
+const notCertain = places.default([]);
+
 const refusal = z.strictObject({
   /**
    * Where the rule refuses, with an error: a file, `all plans`, or the address of a part of the ontology. For a
@@ -85,6 +91,7 @@ const refusal = z.strictObject({
   also: places.default([]),
   /** For what else a review is asked, as `<rule> at <place>`. */
   alsoAsks: places.default([]),
+  notCertain,
   /** For a place, the message of the rule there, word for word. Without it, the message is not looked at. */
   says: z.record(z.string(), z.string()).default({}),
 });
@@ -96,22 +103,26 @@ const finding = refusal.refine(
 );
 
 /**
- * A near twin, which the rule lets pass. Where another rule refuses it, `also` names that, and where another asks for a
- * review of it, `alsoAsks` does. Then `changes` holds the steps.
+ * A near twin, which the rule lets pass. Where another rule refuses it, `also` names that, where another asks for a
+ * review of it, `alsoAsks` does, and what is not certain in it stands in `notCertain`. Then `changes` holds the steps.
  */
 const twin = z.union([
-  z
-    .array(step)
-    .transform((changes) => ({ changes, also: Array<string>(), alsoAsks: Array<string>() })),
+  z.array(step).transform((changes) => ({
+    changes,
+    also: Array<string>(),
+    alsoAsks: Array<string>(),
+    notCertain: Array<string>(),
+  })),
   z
     .strictObject({
       changes: z.array(step),
       also: places.default([]),
       alsoAsks: places.default([]),
+      notCertain,
     })
     .refine(
-      ({ also, alsoAsks }) => also.length + alsoAsks.length > 0,
-      'the twin names nothing in `also` or `alsoAsks`, so it is a list of its steps',
+      (twin) => twin.also.length + twin.alsoAsks.length + twin.notCertain.length > 0,
+      'the twin names nothing in `also`, `alsoAsks` or `notCertain`, so it is a list of its steps',
     ),
 ]);
 
@@ -143,6 +154,8 @@ export interface RuleCases {
     readonly also: readonly string[];
     /** For what another rule asks for a review of it, as `<rule> at <place>`. */
     readonly alsoAsks: readonly string[];
+    /** What is found in it and may follow from a file that could not be read whole. */
+    readonly notCertain: readonly string[];
   }[];
 }
 

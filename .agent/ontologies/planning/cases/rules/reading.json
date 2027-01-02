@@ -11,6 +11,19 @@
               "from": "---\nid: {list}",
               "to": "id: {list}"
             }
+          ],
+          "notCertain": [
+            "job-card-serves at example/job-cards/which-names.md",
+            "path-to-vision at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "pull-request-carries-own at example/delivery-plans/shelf.md",
+            "relationship-range at example/delivery-plans/shelf.md",
+            "relationship-range at example/job-cards/which-names.md",
+            "relationship-range at example/work-plans/sign.md",
+            "work-plan-waits-for at example/work-plans/sign.md"
           ]
         }
       ],
@@ -35,6 +48,19 @@
               "from": "title: List the tools\n",
               "to": "title: List the tools\ntitle: List them\n"
             }
+          ],
+          "notCertain": [
+            "job-card-serves at example/job-cards/which-names.md",
+            "path-to-vision at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "pull-request-carries-own at example/delivery-plans/shelf.md",
+            "relationship-range at example/delivery-plans/shelf.md",
+            "relationship-range at example/job-cards/which-names.md",
+            "relationship-range at example/work-plans/sign.md",
+            "work-plan-waits-for at example/work-plans/sign.md"
           ]
         },
         {
@@ -45,6 +71,19 @@
               "from": "title: List the tools\n",
               "to": "title: List: the tools\n"
             }
+          ],
+          "notCertain": [
+            "job-card-serves at example/job-cards/which-names.md",
+            "path-to-vision at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "pull-request-carries-own at example/delivery-plans/shelf.md",
+            "relationship-range at example/delivery-plans/shelf.md",
+            "relationship-range at example/job-cards/which-names.md",
+            "relationship-range at example/work-plans/sign.md",
+            "work-plan-waits-for at example/work-plans/sign.md"
           ]
         },
         {
@@ -55,6 +94,19 @@
               "from": "state: open\n",
               "to": "state: open\n...\n"
             }
+          ],
+          "notCertain": [
+            "job-card-serves at example/job-cards/which-names.md",
+            "path-to-vision at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "pull-request-carries-own at example/delivery-plans/shelf.md",
+            "relationship-range at example/delivery-plans/shelf.md",
+            "relationship-range at example/job-cards/which-names.md",
+            "relationship-range at example/work-plans/sign.md",
+            "work-plan-waits-for at example/work-plans/sign.md"
           ]
         },
         {
@@ -65,6 +117,14 @@
               "from": "  - id: {list-d}\n    question: In which order do the tools stand?\n    answer: By name.\n",
               "to": "  - { id: {list-d}, question: In which order, answer: By name. }\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         }
       ],
@@ -108,6 +168,16 @@
               "from": "---\n\n# List the tools",
               "to": "---\n\n---\nplace: 1\n---\n\n# List the tools"
             }
+          ],
+          "notCertain": [
+            "page-title at example/work-plans/list.md",
+            "plan-summary at example/work-plans/list.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         }
       ],
@@ -132,6 +202,14 @@
               "from": "  - id: {list-d}\n",
               "to": "  - id: d1\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         },
         {
@@ -142,6 +220,14 @@
               "from": "  - id: {list-d}\n",
               "to": "  - id: 10d08b81-8299-43fe-b03a-3dbfab1374af\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         },
         {
@@ -152,6 +238,14 @@
               "from": "  - id: {list-d}\n    question",
               "to": "  - question"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         },
         {
@@ -208,6 +302,19 @@
               "from": "  - id: {list-d}\n",
               "to": "  - id: {list-f}\n"
             }
+          ],
+          "notCertain": [
+            "job-card-serves at example/job-cards/which-names.md",
+            "path-to-vision at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "pull-request-carries-own at example/delivery-plans/shelf.md",
+            "relationship-range at example/delivery-plans/shelf.md",
+            "relationship-range at example/job-cards/which-names.md",
+            "relationship-range at example/work-plans/sign.md",
+            "work-plan-waits-for at example/work-plans/sign.md"
           ]
         },
         {
@@ -218,6 +325,16 @@
               "from": "  - id: {list-d}\n",
               "to": "  - id: {sign-d}\n"
             }
+          ],
+          "notCertain": [
+            "job-card-serves at example/job-cards/which-names.md",
+            "path-to-vision at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "pull-request-carries-own at example/delivery-plans/shelf.md",
+            "relationship-range at example/delivery-plans/shelf.md",
+            "relationship-range at example/job-cards/which-names.md"
           ]
         }
       ],
@@ -242,6 +359,13 @@
               "from": "title: List the tools\n",
               "to": "title: List the tools\nowner: A neighbour\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         },
         {
@@ -252,6 +376,13 @@
               "from": "title: List the tools\n",
               "to": "title: List the tools\ntaken_by: A neighbour\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         },
         {
@@ -262,6 +393,13 @@
               "from": "state: open\n",
               "to": "state: stopped\nwhy: Nobody asked for a sign.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
             }
+          ],
+          "notCertain": [
+            "plan-why-dropped at example/work-plans/sign.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/sign.md"
           ]
         },
         {
@@ -272,6 +410,13 @@
               "from": "    answer: By name.\n",
               "to": "    answer: By name.\n    reason: It is known.\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         },
         {
@@ -282,6 +427,15 @@
               "from": "estimate_minutes: 8\n",
               "to": "<<: 8\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md",
+            "work-plan-estimate-minutes at example/work-plans/list.md"
           ]
         },
         {
@@ -292,6 +446,13 @@
               "from": "title: List the tools\n",
               "to": "title: List the tools\nmust_end_before:\n  - id: {new1}\n    plan: {sign}\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         },
         {
@@ -302,6 +463,13 @@
               "from": "title: List the tools\n",
               "to": "title: List the tools\nmustEndBefore:\n  - id: {new1}\n    plan: {sign}\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         },
         {
@@ -312,6 +480,13 @@
               "from": "title: List the tools\n",
               "to": "title: List the tools\nplan:mustEndBefore:\n  - id: {new1}\n    plan: {sign}\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         },
         {
@@ -322,6 +497,18 @@
               "from": "state: active\n",
               "to": "state: active\npriority: 1\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/book.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/initiatives/borrowing.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/planning-vision.md",
+            "prose-not-in-entries at example/strategic-plans/first-loans.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/loans.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         }
       ],
@@ -353,6 +540,13 @@
               "from": "title: List the tools\n",
               "to": "title: List the tools\nlines: 4\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         },
         {
@@ -363,6 +557,13 @@
               "from": "    question: In which order do the tools stand?\n",
               "to": "    question: In which order do the tools stand?\n    type: Decision\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         }
       ],
@@ -387,6 +588,13 @@
               "from": "title: List the tools\n",
               "to": "title: List the tools\nJob: Write it.\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         }
       ],
@@ -411,6 +619,15 @@
               "from": "title: List the tools\n",
               "to": "title:\n"
             }
+          ],
+          "notCertain": [
+            "plan-title at example/work-plans/list.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         },
         {
@@ -421,6 +638,15 @@
               "from": "kind: new work\n",
               "to": "kind: a new job\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md",
+            "work-plan-kind at example/work-plans/list.md"
           ]
         },
         {
@@ -431,6 +657,18 @@
               "from": "    at: 2026-01-06T09:00:00Z\n",
               "to": "    at: 2026-02-30T09:00:00Z\n"
             }
+          ],
+          "notCertain": [
+            "agreement-at at example/strategic-plans/first-loans.md",
+            "prose-not-in-entries at example/delivery-plans/book.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/initiatives/borrowing.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/strategic-plans/first-loans.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/loans.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         },
         {
@@ -441,6 +679,18 @@
               "from": "    at: 2026-01-06T09:00:00Z\n",
               "to": "    at: 2026-01-06T09:00:00\n"
             }
+          ],
+          "notCertain": [
+            "agreement-at at example/strategic-plans/first-loans.md",
+            "prose-not-in-entries at example/delivery-plans/book.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/initiatives/borrowing.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/strategic-plans/first-loans.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/loans.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         },
         {
@@ -451,6 +701,13 @@
               "from": "state: open\n",
               "to": "state: stopped\nwhy_dropped: \"\"\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
             }
+          ],
+          "notCertain": [
+            "plan-why-dropped at example/work-plans/sign.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/sign.md"
           ]
         },
         {
@@ -461,6 +718,15 @@
               "from": "estimate_minutes: 8\n",
               "to": "estimate_minutes: 08\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md",
+            "work-plan-estimate-minutes at example/work-plans/list.md"
           ]
         },
         {
@@ -471,6 +737,15 @@
               "from": "    text: The page holds every tool.\n",
               "to": "    text: \"\\u200b\"\n"
             }
+          ],
+          "notCertain": [
+            "criterion-text at example/work-plans/list.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         },
         {
@@ -481,6 +756,15 @@
               "from": "    text: The page holds every tool.\n",
               "to": "    text: \"...\"\n"
             }
+          ],
+          "notCertain": [
+            "criterion-text at example/work-plans/list.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         }
       ],
@@ -519,6 +803,10 @@
               "from": "    plan: {list}\n",
               "to": "    plan: {new1}\n"
             }
+          ],
+          "also": [
+            "relationship-range at example/work-plans/sign.md",
+            "work-plan-waits-for at example/work-plans/sign.md"
           ]
         },
         {
@@ -529,7 +817,8 @@
               "from": "title: List the tools\n",
               "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {new2}\n"
             }
-          ]
+          ],
+          "also": ["relationship-range at example/work-plans/list.md"]
         }
       ],
       "twins": [
@@ -553,6 +842,13 @@
               "from": "## Job",
               "to": "## Notes\n\nSome.\n\n## Job"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         },
         {
@@ -563,6 +859,15 @@
               "from": "## Job\n",
               "to": "## The job\n"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md",
+            "work-plan-section-job at example/work-plans/list.md"
           ]
         },
         {
@@ -573,6 +878,13 @@
               "from": "## Who gains",
               "to": "Progress\n--------\n\nHalf is done.\n\n## Who gains"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
           ]
         },
         {
@@ -586,7 +898,19 @@
           ],
           "says": {
             "example/initiatives/borrowing.md": "No plan has the heading \"The change wanted\". Its text goes under `## Impact`. The template of its level, in `.agent/skills/planning/plan/assets/` of the repository that the command is run in, has all that it may hold."
-          }
+          },
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/book.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/initiatives/borrowing.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/planning-vision.md",
+            "prose-not-in-entries at example/strategic-plans/first-loans.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/loans.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
+          ]
         },
         {
           "at": ["example/initiatives/borrowing.md"],
@@ -599,7 +923,19 @@
           ],
           "says": {
             "example/initiatives/borrowing.md": "No plan has the heading \"For whom\". Each of its people gets an entry under `## Who gains`. The template of its level, in `.agent/skills/planning/plan/assets/` of the repository that the command is run in, has all that it may hold."
-          }
+          },
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/book.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/initiatives/borrowing.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/planning-vision.md",
+            "prose-not-in-entries at example/strategic-plans/first-loans.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/loans.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
+          ]
         },
         {
           "at": ["example/initiatives/borrowing.md"],
@@ -612,7 +948,19 @@
           ],
           "says": {
             "example/initiatives/borrowing.md": "No plan has the heading \"How it would be seen\". Its text goes in the front matter, in the `shows` of a proof of its `criteria`. The template of its level, in `.agent/skills/planning/plan/assets/` of the repository that the command is run in, has all that it may hold."
-          }
+          },
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/book.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/initiatives/borrowing.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/planning-vision.md",
+            "prose-not-in-entries at example/strategic-plans/first-loans.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/loans.md",
+            "prose-not-in-entries at example/work-plans/sign.md"
+          ]
         }
       ],
       "twins": [
@@ -636,6 +984,15 @@
               "from": "## Who gains",
               "to": "## Job\n\nAgain.\n\n## Who gains"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md",
+            "work-plan-section-job at example/work-plans/list.md"
           ]
         },
         {
@@ -646,6 +1003,14 @@
               "from": "## Who gains",
               "to": "# Progress\n\nHalf is done.\n\n## Who gains"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         }
       ],
@@ -670,6 +1035,16 @@
               "from": "## Who gains",
               "to": "```text\nA list.\n\n## Who gains"
             }
+          ],
+          "notCertain": [
+            "plan-impact at example/work-plans/list.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md",
+            "work-plan-section-who-gains at example/work-plans/list.md"
           ]
         },
         {
@@ -680,6 +1055,16 @@
               "from": "## Who gains",
               "to": "<!-- A list.\n\n## Who gains"
             }
+          ],
+          "notCertain": [
+            "plan-impact at example/work-plans/list.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md",
+            "work-plan-section-who-gains at example/work-plans/list.md"
           ]
         }
       ],
@@ -704,6 +1089,14 @@
               "from": "## Who gains",
               "to": "| Tool | Shelf |\n| ---- | ----- |\n| Saw | Top | Mended |\n\n## Who gains"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         }
       ],
@@ -728,6 +1121,14 @@
               "from": "## Who gains",
               "to": "<p hidden>A list.</p>\n\n## Who gains"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         },
         {
@@ -738,6 +1139,14 @@
               "from": "## Who gains",
               "to": "A <b>list</b>.\n\n## Who gains"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         },
         {
@@ -748,6 +1157,14 @@
               "from": "## Who gains",
               "to": "<?log done?>\n\n## Who gains"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         },
         {
@@ -758,6 +1175,14 @@
               "from": "## Who gains",
               "to": "<h2>Progress</h2>\n\n## Who gains"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         },
         {
@@ -768,6 +1193,14 @@
               "from": "## Who gains",
               "to": "<div>\n\nHalf is done.\n\n</div>\n\n## Who gains"
             }
+          ],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "version-matches at example/work-plans/list.md"
           ]
         }
       ],
