@@ -1,0 +1,119 @@
+/**
+ * The `graph-check` command: checks files of Turtle against every rule of an ontology.
+ *
+ * @packageDocumentation
+ */
+
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+
+import { err, ok, type Result } from '@oaknational/result';
+
+import type { GitRunner } from '../coordination/git.js';
+import type { CommandRun } from '../core/terminal-output.js';
+import { checkFiles } from './check-files.js';
+import { findFiles, readOntologyFolder, type Disk } from './find-files.js';
+import type { Finding } from './types.js';
+
+const USAGE = `graph-check --ontology <folder> [--against <commit or branch>] <glob>...
+
+Checks each Turtle file that a glob finds against every rule of an ontology, and prints every error of every file.
+A glob starts at the root of the repository. Put it in quotes, so that the shell leaves it as it is.
+
+  --ontology  The folder of the ontology: its terms, its \`shapes/\` and its \`queries/\`.
+  --against   What the rules compare with. Default: origin/main.
+
+Ends with 0 where no error is found, 1 with any error, and 2 where nothing could be checked.`;
+
+/** What the command is run with. */
+export interface CommandInput {
+  readonly argv: readonly string[];
+  readonly cwd: string;
+  /** The present time, as an `xsd:dateTime`. */
+  readonly now: string;
+  readonly runGit: GitRunner;
+  readonly disk: Disk;
+}
+
+/** What was asked for. */
+interface Asked {
+  readonly ontology: string;
+  readonly against: string;
+  readonly globs: readonly string[];
+}
+
+function readArguments(argv: readonly string[]): Result<Asked, string> {
+  try {
+    const { values, positionals } = parseArgs({
+      args: [...argv],
+      allowPositionals: true,
+      options: {
+        ontology: { type: 'string' },
+        against: { type: 'string', default: 'origin/main' },
+      },
+    });
+    const { ontology, against } = values;
+    return ontology === undefined || positionals.length === 0
+      ? err('Give the folder of an ontology, and one glob or more.')
+      : ok({ ontology, against, globs: positionals });
+  } catch (error) {
+    return err(error instanceof Error ? error.message : String(error));
+  }
+}
+
+const couldNotRun = (...errors: readonly string[]): CommandRun => ({
+  exitCode: 2,
+  output: [],
+  errors,
+});
+
+/** A finding as one line, whatever its parts hold. */
+const lineOf = ({ rule, severity, subject, files, message }: Finding): string =>
+  [severity, files.join(', ') || '(no file)', rule, subject, message]
+    .join(': ')
+    .replaceAll(/[\r\n]+/gu, ' ');
+
+const counted = (count: number, what: string): string =>
+  `${count} ${what}${count === 1 ? '' : 's'}`;
+
+/** Print every finding, and then how many there are. */
+function report(findings: readonly Finding[], files: number): CommandRun {
+  const errors = findings.filter(({ severity }) => severity === 'error').length;
+  const warnings = findings.length - errors;
+  return {
+    exitCode: errors === 0 ? 0 : 1,
+    output: [
+      ...findings.map(lineOf),
+      `${counted(files, 'file')} checked: ${counted(errors, 'error')}, ${counted(warnings, 'warning')}.`,
+    ],
+    errors: [],
+  };
+}
+
+/** Run the command. */
+export async function runGraphCheck(input: CommandInput): Promise<CommandRun> {
+  const { argv, cwd, now, runGit, disk } = input;
+  const asked = readArguments(argv);
+  if (!asked.ok) {
+    return couldNotRun(asked.error, '', USAGE);
+  }
+  const { against, globs } = asked.value;
+  const ontology = await readOntologyFolder(path.resolve(cwd, asked.value.ontology), disk);
+  if (!ontology.ok) {
+    return couldNotRun(`The ontology could not be read: ${ontology.error.message}`);
+  }
+  const top = runGit(['rev-parse', '--show-toplevel'], cwd);
+  if (!top.ok) {
+    return couldNotRun(`This is no checkout of a repository: ${top.error.message}`);
+  }
+  const found = await findFiles({ top: top.value.trimEnd(), globs, against, runGit, disk });
+  if (!found.ok) {
+    return couldNotRun(`git gave no answer: ${found.error.message}`);
+  }
+  const { files, before, faults } = found.value;
+  const checked = await checkFiles({ ontology: ontology.value, files, before, now });
+  if (!checked.ok) {
+    return couldNotRun(checked.error.message);
+  }
+  return report([...faults, ...checked.value.findings], files.length);
+}

@@ -32,6 +32,7 @@
     "context-cost": "cd .. && node agent-tools/dist/src/bin/agent-tools.js context-cost",
     "session-metadata": "cd .. && node agent-tools/dist/src/bin/agent-tools.js session-metadata",
     "arc-metrics": "cd .. && node agent-tools/dist/src/bin/agent-tools.js arc-metrics",
+    "graph-check": "cd .. && node agent-tools/dist/src/bin/graph-check.js",
     "plans": "cd .. && node agent-tools/dist/src/bin/plans.js",
     "session-cost": "cd .. && node agent-tools/dist/src/bin/session-cost.js",
     "statusline-cost": "tsx smoke-tests/statusline-cost.ts",
