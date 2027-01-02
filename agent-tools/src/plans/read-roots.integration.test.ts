@@ -40,8 +40,9 @@ describe('readRoots', () => {
       '/one/work/b.md': 'B',
       '/one/a.md': 'A',
       '/one/c.MD': 'C',
-      '/one/README.md': 'not a plan',
-      '/one/work/README.md': 'not a plan',
+      '/one/README.md': 'Words',
+      '/one/work/README.md': 'More words',
+      '/one/work/d.mdx': 'D',
       '/one/.DS_Store': 'left by macOS',
       '/one/work/.DS_Store': 'left by macOS',
       '/two/a.md': 'another A',
@@ -57,9 +58,12 @@ describe('readRoots', () => {
         goals: [],
         repositories: ['alpha', 'beta'],
         plans: [
+          { repository: 'alpha', path: 'README.md', text: 'Words' },
           { repository: 'alpha', path: 'a.md', text: 'A' },
           { repository: 'alpha', path: 'c.MD', text: 'C' },
+          { repository: 'alpha', path: 'work/README.md', text: 'More words' },
           { repository: 'alpha', path: 'work/b.md', text: 'B' },
+          { repository: 'alpha', path: 'work/d.mdx', text: 'D' },
           { repository: 'beta', path: 'a.md', text: 'another A' },
         ],
         unread: [],
@@ -95,7 +99,7 @@ describe('readRoots', () => {
     },
   );
 
-  it.each(['/one/plan.txt', '/one/work/plan.mdx', '/one/work/plan', '/one/README.txt'])(
+  it.each(['/one/plan.txt', '/one/work/plan.rst', '/one/work/plan', '/one/README.txt'])(
     'gives %s, which may be a plan under another ending, as one that is not read',
     async (stray) => {
       const tree = treeOf({ '/one/a.md': 'A', '/one/work/b.md': 'B', [stray]: 'C' });

@@ -20,7 +20,7 @@ const LISTS = {
   '.agent/plans/repositories.json': JSON.stringify({
     read_with: ['alpha'],
   }),
-  [`${PLANS}/README.md`]: 'Words about plans.',
+  [`${PLANS}/.DS_Store`]: 'left by macOS',
 };
 
 const ontology: Tree = {

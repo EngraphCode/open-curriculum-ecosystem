@@ -96,8 +96,8 @@ says what each kind of plan is for, and the shapes and rule queries say what eac
 must hold.
 
 A plan is Turtle. Every file whose name ends in `.ttl` in `tiers/`, at any depth, is
-read as a plan. A page in Markdown has no place there: words about the plans stand on
-this page, and notes go elsewhere.
+read as a plan. Every page in Markdown there is refused, whatever it is called and whatever
+it says: words about the plans stand on this page, and notes go elsewhere.
 
 A file elsewhere in the repository is a plan too, where its type is one of the six
 kinds: one in Turtle is refused for its place, and one in Markdown for its form. A template

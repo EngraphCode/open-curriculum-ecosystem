@@ -139,7 +139,9 @@ as `main`, since main never stood there. Only a page of Markdown is told no more
 repository with no remote: there it takes the branch `main`, and no other. Where there is a remote, the plans are compared
 with `origin/main` alone, as it was last fetched. Until it has been fetched the command does nothing but say how to fetch
 it, and a branch that is given is refused where it stands at another commit. A plan of today that cannot be
-read, or that is in Markdown, is an error too, which also says what is wrong with it on main. So is a file that
+read, or that is in Markdown, is an error too, which also says what is wrong with it on main. So is every page of
+Markdown in the folder of plans, a `README.md` too, also one that does not say that it is a plan: words about the plans stand
+outside that folder. So is a file that
 the disk does not give, one that is not UTF-8, one with another ending in the folder of plans, and a symbolic link, which is
 never followed. The rules get what can be read of each such file. What they find in it, in each plan that is linked with it,
 and in each that stands below it at any depth, may follow from what could not be read. So it is no error: the print has it

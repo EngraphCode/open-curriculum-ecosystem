@@ -41,8 +41,8 @@ advisories, small maintenance, also where it was stopped, and maintenance of a c
 whether the agreement to the strategic plan above covers it. That list and the one of the goals are
 printed under errors too.
 A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .ttl,
-since a plan is Turtle. A README.md with words about the plans is passed over, and so is a .DS_Store. Any
-other file in a root is refused, and so is a plan in Markdown, wherever it lies. A Turtle file
+since a plan is Turtle. A .DS_Store is passed over, and so is repositories.json. Any other file in a root is
+refused, a README.md too, and so is a plan in Markdown, wherever it lies. A Turtle file
 elsewhere in the same checkout is a plan too where its type is a level of plan. Markdown is taken for a
 plan where it says at its head that it is one, or has there what only a plan has. A symbolic link that could lead to a plan is refused.
 Old plans in Markdown under records/non-compliant-plans/ are passed over, and the print says how many
