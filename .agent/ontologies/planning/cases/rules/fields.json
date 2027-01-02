@@ -354,7 +354,10 @@
               "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: by-name\n"
             }
           ]
-        }
+        },
+{"at": ["example/work-plans/sign.md"], "changes": [{"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {new1}\n    criterion: {sign-p}\n"}], "says": {"example/work-plans/sign.md": "The value `01a2b000-0000-7000-8000-000000000043` of `toCriterion` is no Criterion. Give the `id`, or a word of the closed list, that belongs there."}, "also": ["stopped-names-unmet at example/work-plans/sign.md"]},
+{"at": ["in no plan (https://example.org/oce/planning#workPlanDoneToReopened)"], "changes": [{"ontology": "planning.ttl", "from": "plan:ofLevel plan:WorkPlan ; plan:fromState plan:done ; plan:toState plan:reopened .", "to": "plan:ofLevel plan:WorkPlan ; plan:fromState plan:done ; plan:toState plan:reopened ; plan:asksFor plan:done ."}, {"stampOntology": true}], "also": ["state-step-whole at in no plan (https://example.org/oce/planning#workPlanDoneToReopened)"]},
+{"at": ["example/delivery-plans/book.md"], "changes": [{"ontology": "planning.ttl", "from": "plan:Entry a owl:Class ;", "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait plan:done .\n\nplan:Entry a owl:Class ;"}, {"stampOntology": true}], "also": ["entry-whole at in no plan (https://example.org/oce/planning#anEntry)"]}
       ],
       "twins": [
         [
@@ -379,7 +382,9 @@
             }
           ],
           "also": ["request-not-there at example/work-plans/list.md"]
-        }
+        },
+[{"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {new1}\n    criterion: {sign-c}\n"}],
+[{"ontology": "planning.ttl", "from": "plan:Entry a owl:Class ;", "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"}, {"stampOntology": true}]
       ]
     },
     {

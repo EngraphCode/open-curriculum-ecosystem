@@ -1254,7 +1254,8 @@
             {
               "stampOntology": true
             }
-          ]
+          ],
+"also": ["relationship-range at in no plan (https://example.org/oce/planning#workPlanDoneToNew)"]
         },
         {
           "at": ["in no plan (https://example.org/oce/planning#workPlanOpenToDone)"],
@@ -1421,7 +1422,8 @@
             {
               "stampOntology": true
             }
-          ]
+          ],
+"also": ["relationship-range at in no plan (https://example.org/oce/planning#initiativeActiveToMet)"]
         }
       ],
       "twins": [
@@ -2605,7 +2607,8 @@
             {
               "stampOntology": true
             }
-          ]
+          ],
+"also": ["relationship-range at in no plan (https://example.org/oce/planning#workKindStays)"]
         },
         {
           "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
