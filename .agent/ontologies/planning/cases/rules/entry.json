@@ -1598,7 +1598,8 @@
           {
             "stampOntology": true
           }
-        ]
+        ],
+[{"ontology": "planning.ttl", "from": "plan:ListOrder a owl:Class ;", "to": "plan:anOrder a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{book}> ; plan:orderOf plan:hasGain ; plan:orderMeans plan:noMeaning .\n\nplan:ListOrder a owl:Class ;"}, {"stampOntology": true}]
       ]
     }
   ]

@@ -99,7 +99,7 @@ rule:list-order-whole a sh:NodeShape ;
   sh:ignoredProperties ( rdf:type plan:orderIn plan:orderOf plan:orderMeans plan:inOrder ) ;
   sh:node [ sh:property
     [ sh:path plan:orderIn ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
-    [ sh:path plan:orderOf ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:node [ sh:property [ sh:path rdfs:subPropertyOf ; sh:hasValue plan:holds ] ] ] ,
+    [ sh:path plan:orderOf ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:or ( [ sh:in ( plan:hasGain ) ] [ sh:property [ sh:path rdfs:subPropertyOf ; sh:hasValue plan:holds ] ] ) ] ,
     [ sh:path plan:orderMeans ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:OrderMeaning ] ,
     [ sh:path plan:inOrder ; sh:maxCount 1 ] ] ,
     [ sh:or (
