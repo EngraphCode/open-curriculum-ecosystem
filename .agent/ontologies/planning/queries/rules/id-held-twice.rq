@@ -1,0 +1,15 @@
+# Looks for a thing that two files each say something of. Two plans that give one id to two parts make one part of them.
+PREFIX own: <https://example.org/oce/graph-check#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT ?subject (COUNT(DISTINCT ?file) AS ?files) (MIN(?path) AS ?first) (MAX(?path) AS ?last)
+    WHERE { ?file own:holds ?subject ; own:path ?path . }
+    GROUP BY ?subject
+  }
+  FILTER(?files > 1 && !isBlank(?subject))
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`", ?first, "` and `", ?last, "` each say something of the one id `", REPLACE(STR(?subject), "^.*/", ""), "`. An id is of one thing, and each thing stands in one file. Give the newer of the two a new id from `pnpm agent-tools:plans --ids <number>`, and keep the other, which may be named elsewhere.") AS ?message)
+}

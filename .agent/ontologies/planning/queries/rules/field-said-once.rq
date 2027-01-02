@@ -1,0 +1,26 @@
+# Looks for a field of prose that is said twice: as one whole text beside its entries, or by two entries in one place.
+# The whole text is looked for only where a file is known to hold what has the field. The program that reads the pages
+# of the cases joins the entries into a whole text, and says nothing of `own:holds`, so there it is no fault.
+PREFIX own: <https://example.org/oce/graph-check#>
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    ?file own:holds ?subject .
+    ?entry plan:entryOf ?subject ; plan:ofField ?field .
+    ?subject ?field ?whole .
+    BIND("has both a whole text and entries" AS ?how)
+  } UNION {
+    {
+      SELECT ?subject ?field ?place (COUNT(DISTINCT ?entry) AS ?entries)
+      WHERE { ?entry plan:entryOf ?subject ; plan:ofField ?field ; plan:place ?place . }
+      GROUP BY ?subject ?field ?place
+    }
+    FILTER(?entries > 1)
+    BIND(CONCAT("has ", STR(?entries), " entries in place ", STR(?place)) AS ?how)
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("The field `plan:", REPLACE(STR(?field), "^.*#", ""), "` ", ?how, ", so nobody can tell which is meant, or which comes first. Say it once: each statement is an entry, and the places of the entries run from 1.") AS ?message)
+}

@@ -1,0 +1,11 @@
+# Reads the address of each thing that a file says something of: a plan, a part, a gain, an entry, a wait, a version and a request. A part with no address of its own is refused too.
+PREFIX own: <https://example.org/oce/graph-check#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?file own:holds ?subject .
+  FILTER(isBlank(?subject) || !REGEX(STR(?subject), "^https://example[.]org/oce/planning/(version/)?[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"))
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT(IF(isBlank(?subject), "This part has no address of its own", CONCAT("The address `", STR(?subject), "` is no id")), ". Each plan, and each part of one, has an address of its own: `https://example.org/oce/planning/` and a UUIDv7 in lower case, with nothing after it. Take a new one from `pnpm agent-tools:plans --ids <number>`, and name the part by it wherever it is meant.") AS ?message)
+}

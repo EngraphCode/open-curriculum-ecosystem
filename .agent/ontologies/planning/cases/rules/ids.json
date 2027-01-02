@@ -1229,6 +1229,133 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "id-form",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/d1)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> , <https://example.org/oce/planning/d1> .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/10d08b81-8299-43fe-b03a-3dbfab1374af)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> , <https://example.org/oce/planning/10d08b81-8299-43fe-b03a-3dbfab1374af> .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000038/answer)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000038/answer> .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01A2B000-0000-7000-8000-000000000F01)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> , <https://example.org/oce/planning/01A2B000-0000-7000-8000-000000000F01> .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (a part with no name)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "_:part plan:question \"Who reads the list?\" .\n<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> , _:part .\n<https://example.org/oce/graph-check/file/example/work-plans/sign.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/sign.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028> , _:part .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000038> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01> , <https://example.org/oce/planning/version/01a2b929-0c4e-76d4-846b-598d11b180e8> .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "id-held-twice",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000038> .\n<https://example.org/oce/graph-check/file/example/work-plans/sign.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/sign.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000038> .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "example/work-plans/list.md": "`example/work-plans/list.ttl` and `example/work-plans/sign.ttl` each say something of the one id `01a2b000-0000-7000-8000-000000000038`. An id is of one thing, and each thing stands in one file. Give the newer of the two a new id from `pnpm agent-tools:plans --ids <number>`, and keep the other, which may be named elsewhere."
+          }
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000038> .\n<https://example.org/oce/graph-check/file/example/work-plans/sign.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/sign.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000040> .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
     }
   ]
 }

@@ -42,6 +42,11 @@ rule:known-level a plan:Rule ;
   rdfs:comment "Counts the levels of each file, from its `type`, against the six levels of the ontology and the three other kinds of file: a decision record, a thing in use and a request." ;
   sh:severity sh:Violation .
 
+rule:one-plan-in-each-file a plan:Rule ;
+  dcterms:identifier "01a2d606-ac56-77ce-936f-8d85d17a0897" ;
+  rdfs:comment "Counts the plans, the records, the things in use and the requests in each file but one of goals." ;
+  sh:severity sh:Violation .
+
 rule:page-title a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa72-7870-be7e-6e3802ed9520" ;
   rdfs:comment "Compares the heading at the top of the page with the title." ;
