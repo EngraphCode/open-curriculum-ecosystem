@@ -161,7 +161,7 @@
   # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
   p:runs "minuteabouts/scripts/pairs.awk" ;
   # p:command: The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
-  # Each proof of a job card has one `command`, and needs no `runs`. It is the whole line that gives the proof, as it is typed at the root of the card's own repository, with no `cd`. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named. Each file in `writes`, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes.
+  # Each proof of a job card has one `command`. It is the whole line that gives the proof, as it is typed at the root of the card's own repository, with no `cd`. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named. Each file in `writes`, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes.
   p:command "awk -f scripts/pairs.awk data/stops.csv" .
 
 # p:text: The words of the criterion or of the entry.
