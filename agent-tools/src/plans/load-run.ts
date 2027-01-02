@@ -11,9 +11,15 @@ import { err, mapErr, ok, type Result } from '@oaknational/result';
 
 import { entriesTwice, type PlanWithEntries } from './entry-facts.js';
 import { formsOf } from './forms.js';
-import { readGoals, type GoalFault, type GoalFile, type GoalsRead } from './goals/read-goals.js';
+import {
+  readGoals,
+  type GoalFault,
+  type GoalFile,
+  type GoalFileThen,
+  type GoalsRead,
+} from './goals/read-goals.js';
 import { loadPlans } from './load-plans.js';
-import { CANNOT_BE_COMPARED } from './main-unread.js';
+import { CANNOT_BE_COMPARED, goneHere } from './main-unread.js';
 import { fileOf } from './places.js';
 import { readInPart } from './read-in-part.js';
 import type { PlanSet } from './read-roots.js';
@@ -22,7 +28,7 @@ import type { PlanSet } from './read-roots.js';
 export interface GoalsOfRun {
   readonly goals?: readonly GoalFile[];
   /** Those that main held. */
-  readonly goalsOnMain?: readonly GoalFile[];
+  readonly goalsOnMain?: readonly GoalFileThen[];
 }
 
 /** The files of a run. */
@@ -64,14 +70,19 @@ interface LoadedRun {
 
 /** Read the goals of main. A fault in one is told as that of main, which is an error while main has it so. */
 function readGoalsThen(
-  files: readonly GoalFile[],
+  files: readonly GoalFileThen[],
+  today: readonly GoalFile[],
   terms: readonly Quad[],
 ): Result<GoalsRead, readonly GoalFault[]> {
+  const now = new Set(today.map(fileOf));
+  const gone = new Set(
+    files.filter((file) => file.isGone === true && !now.has(fileOf(file))).map(fileOf),
+  );
   return mapErr(readGoals(files, terms), (faults) =>
     faults.map((fault) => ({
       ...fault,
       isOnMain: true,
-      message: `${CANNOT_BE_COMPARED} There: ${fault.message}`,
+      message: `${gone.has(fileOf(fault)) ? goneHere(fault.path) : CANNOT_BE_COMPARED} There: ${fault.message}`,
     })),
   );
 }
@@ -82,7 +93,7 @@ function readGoalsOf(
   terms: readonly Quad[],
 ): Result<Pick<LoadedRun, 'goals' | 'goalsThen'>, readonly GoalFault[]> {
   const today = readGoals(goals, terms);
-  const then = readGoalsThen(goalsOnMain, terms);
+  const then = readGoalsThen(goalsOnMain, goals, terms);
   return today.ok && then.ok
     ? ok({ goals: today.value, goalsThen: then.value.quads })
     : // Those of main go with them, since a file that is left out today is then read on main no more.

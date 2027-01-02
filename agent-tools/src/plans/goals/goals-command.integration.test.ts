@@ -121,6 +121,15 @@ describe('the plans command over a file of goals', () => {
     expect(output.join('\n')).not.toContain('--against');
   });
 
+  it('says of one of main that cannot be read and is gone here to put it back', async () => {
+    const { exitCode, output } = await run({ [FILE]: '' }, {});
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain(
+      `alpha/${FILE}: bad-goals: Main has the file "${FILE}" so that it cannot be read, and here it is gone. Put it back. It stays an error while main has it so, also once it is mended here. There: The file has 0 sets of goals.`,
+    );
+  });
+
   it('writes the mark of a signature that waits for it, and leaves a signed file alone', async () => {
     const waiting = await run({}, { [FILE]: GOALS }, '--stamp');
     const done = await run({}, { [FILE]: signed(GOALS) }, '--stamp');

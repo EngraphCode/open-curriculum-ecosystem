@@ -14,7 +14,7 @@ import type { CouldNotRunError } from './command-result.js';
 import { tellPlan } from './find-plans.js';
 import { isGoalFile } from './goals/goal-files.js';
 import { goalsThen } from './goals/goals-on-main.js';
-import type { GoalFile } from './goals/read-goals.js';
+import type { GoalFileThen } from './goals/read-goals.js';
 import { textsThen, type Past } from './main-files.js';
 import { noKnownType, type PlansThen } from './main-graph.js';
 import { mayHoldPlan, pagesThen } from './main-pages.js';
@@ -100,7 +100,7 @@ function plansThen(
 /** What one commit of main held, by the kinds of file. */
 interface FilesThen {
   readonly lists: ListsThen;
-  readonly goals: readonly GoalFile[];
+  readonly goals: readonly GoalFileThen[];
   readonly plans: PlansThen;
 }
 

@@ -34,6 +34,10 @@ const howToMend = (path: string): string =>
     ? `Move it, unchanged, to \`${PASSED_OVER}\`.`
     : 'Put it back. It stays an error while main has it so, also once it is mended here.';
 
+/** Said of a file that main has so, and that is gone here. */
+export const goneHere = (path: string): string =>
+  `Main has the file "${path}" so that it cannot be read, and here it is gone. ${howToMend(path)}`;
+
 /** Say that a file of main cannot be read, with where it is here and what is wrong with it there. */
 export function unreadOnMain(
   { commit, gone }: Past,
@@ -42,9 +46,7 @@ export function unreadOnMain(
 ): Unread {
   const pathNow = moved.get(path);
   const isGone = pathNow === undefined && gone.has(path) && !now.has(path);
-  const said = isGone
-    ? `Main has the file "${path}" so that it cannot be read, and here it is gone. ${howToMend(path)}`
-    : CANNOT_BE_COMPARED;
+  const said = isGone ? goneHere(path) : CANNOT_BE_COMPARED;
   return {
     path,
     error: { name: 'unreadable-on-main', message: `${said} At ${commit}: ${why}` },

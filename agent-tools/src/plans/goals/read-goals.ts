@@ -20,6 +20,12 @@ import { markOfSigned, signaturesIn } from './goal-marks.js';
 /** A file of goals, by its repository and its path. */
 export type GoalFile = Pick<PlanText, 'repository' | 'path' | 'text'>;
 
+/** A file of goals as main has it. */
+export interface GoalFileThen extends GoalFile {
+  /** True where git says that it is gone since, and was not moved. */
+  readonly isGone?: boolean;
+}
+
 /** A file that cannot be read as one set of goals, and why. */
 export interface GoalFault extends PlanOrigin {
   readonly name: 'bad-goals';

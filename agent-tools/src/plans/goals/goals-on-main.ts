@@ -9,7 +9,7 @@ import { map, type Result } from '@oaknational/result';
 import type { CouldNotRunError } from '../command-result.js';
 import { textsThen, type Past } from '../main-files.js';
 import { isGoalFile } from './goal-files.js';
-import type { GoalFile } from './read-goals.js';
+import type { GoalFileThen } from './read-goals.js';
 
 /**
  * Read the files of goals of one commit of main, in the folder where those of today stand.
@@ -20,9 +20,9 @@ export function goalsThen(
   past: Past,
   repository: string,
   plansFolder: string,
-): Result<readonly GoalFile[], CouldNotRunError> {
+): Result<readonly GoalFileThen[], CouldNotRunError> {
   const files = [...past.files.keys()].filter((file) => isGoalFile(file, plansFolder));
   return map(textsThen(past, files), (texts) =>
-    [...texts].map(([path, text]) => ({ repository, path, text })),
+    [...texts].map(([path, text]) => ({ repository, path, text, isGone: past.gone.has(path) })),
   );
 }
