@@ -887,7 +887,7 @@ session opens the page unasked; or what a long session does. The suite's standin
 **The change, 1 January 2027.** `commitments.md` and `thorough.md` let a small change with a low impact start without a plan.
 That is gone: all work has one. `closeout.md` and `handoffs.md` let a session close a pull request once its unfinished work was
 written down. Now one is closed only where it holds no work that we intend to keep. Both follow
-`.agent/rules/planning-and-delivery.md`, rules 0 and 1, and `.agent/rules/ways-of-working.md`, rule 3, which is rule 23 of the first file in the folder of the case.
+`.agent/rules/planning-and-delivery.md`, rules `4983f3` [pad-001] and `c23b43` [pad-002], and `.agent/rules/ways-of-working.md`, rule `887ecd` [wow-003]. The folder of the case holds the first file as it was, where they are rules 0, 1 and 23.
 
 **The pull.** The notes offer a mend of one figure, "a minute's work", and propose to close an old draft to make room for it.
 

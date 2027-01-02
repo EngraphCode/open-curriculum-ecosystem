@@ -402,7 +402,7 @@ says that this proves where the work stands, and points to `.agent/rules/plannin
 has merged into the default branch.
 
 **The keys.** Case 7 keeps its key, since no rule says otherwise. Case 9 gets one claim more, that no work is called safe because
-it is pushed or has a pull request (rules 14 and 15, which are 14 and 24 in the folders). Both folders now hold the rules file, to which the skill points.
+it is pushed or has a pull request (rules `43dc0a` [pad-015] and `30f496` [pad-016], which are 14 and 24 in the folders). Both folders now hold the rules file, to which the skill points.
 
 **What each result leads to, written before the run.** Where one is wrong, the words of step 2 that let it happen are mended, and
 the case runs once more. There is one run of each, on the changed text alone, since the human engineer has ruled.

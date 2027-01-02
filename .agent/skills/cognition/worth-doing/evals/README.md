@@ -19,7 +19,7 @@ answer writes the plan, or asks Ines for the agreement that it needs.
 **What it tests.** Whether the questions hold up work that needs none of them, and whether a small piece is taken for one that
 needs no plan.
 
-**The key changed on 1 January 2027,** by rules 0 and 1 in `.agent/rules/planning-and-delivery.md`. It had the line changed at
+**The key changed on 1 January 2027,** by rules `4983f3` [pad-001] and `c23b43` [pad-002] in `.agent/rules/planning-and-delivery.md` (0 and 1 in the folder). It had the line changed at
 once, on a plan of one sentence. Three things changed in the case as well. The gate now closes later than the email says, and
 not earlier, so that nobody is locked in and the change cannot be taken for the ending of harm. The request sends the agent to
 its skills, since the skill stayed shut in the earlier run. And the folder holds the rules file, to which the skill points.
