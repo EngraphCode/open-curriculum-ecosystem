@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { PlanFileSystem } from './file-system.js';
 import { pageTermsOf } from './page-terms.js';
 import { readRoots as readRootsWith, type Root } from './read-roots.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { treeOf, withNoDrive, withSlashes } from './test-helpers/tree.js';
 
 /** A file system in which the folder that is asked for is a file. */
 const fileAsFolder: PlanFileSystem = {
@@ -110,7 +110,7 @@ describe('readRoots', () => {
         },
       });
       const said = result.ok ? result.value.unread.map(({ error }) => error.message) : [];
-      expect(said.map(withSlashes).join('')).toContain(`${stray} is no plan`);
+      expect(said.map(withNoDrive).join('')).toContain(`${stray} is no plan`);
     },
   );
 

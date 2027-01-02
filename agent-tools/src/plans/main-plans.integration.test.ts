@@ -11,7 +11,7 @@ import { ontologyTree } from './test-helpers/ontology-tree.js';
 import { DELIVERY_PLAN, NOW, WORK_PLAN, workPlanText } from './test-helpers/samples.js';
 import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
 import { PLAN, RULE_BASE } from './vocabulary.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { treeOf, withNoDrive } from './test-helpers/tree.js';
 
 type Tree = Readonly<Record<string, string>>;
 
@@ -91,7 +91,7 @@ async function run({
     fileSystem: { ...treeOf(files), writeFile: async () => undefined },
     runGit,
   });
-  return { ...result, errors: result.errors.map(withSlashes) };
+  return { ...result, errors: result.errors.map(withNoDrive) };
 }
 
 /** The commit whose files are read as those of main. */

@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { isFilesystemRoot, trimTrailingSeparators } from './path-separators.js';
+import { isFilesystemRoot, trimTrailingSeparators, withSlashes } from './path-separators.js';
+
+describe('withSlashes', () => {
+  it('names a file with `/` where the host parts a path with a backslash', () => {
+    expect(withSlashes(String.raw`D:\repo\plans/a.ttl`, '\\')).toBe('D:/repo/plans/a.ttl');
+  });
+
+  it('leaves a backslash where it is a character of a name', () => {
+    expect(withSlashes(String.raw`/repo/a\b.ttl`, '/')).toBe(String.raw`/repo/a\b.ttl`);
+  });
+});
 
 describe('isFilesystemRoot', () => {
   // The win32 rows are the point: a guard that trims first and then checks

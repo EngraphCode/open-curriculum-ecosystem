@@ -7,7 +7,7 @@ import { runPlansCommand } from './command.js';
 import { gitOver } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
 import { DELIVERY_PLAN, NOW, ontologyFiles } from './test-helpers/samples.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { treeOf, withNoDrive } from './test-helpers/tree.js';
 import { PLAN, PLAN_BASE } from './vocabulary.js';
 
 type Tree = Readonly<Record<string, string>>;
@@ -136,7 +136,7 @@ async function run(onMain: Tree, today: Tree, moved: Tree = {}): Promise<Command
     fileSystem: { ...treeOf(files), writeFile: async () => undefined },
     runGit: gitOver({ tops: ['/alpha/'], files, onMain: { ...lists, ...onMain }, moved }),
   });
-  return { ...result, errors: result.errors.map(withSlashes) };
+  return { ...result, errors: result.errors.map(withNoDrive) };
 }
 
 const inPageNames = ({ exitCode, output, errors }: CommandResult): CommandResult => ({

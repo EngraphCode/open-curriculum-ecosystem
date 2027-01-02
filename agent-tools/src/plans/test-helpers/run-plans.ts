@@ -10,7 +10,7 @@ import type { Mint } from '../uuid-v7.js';
 import { gitOver } from './git.js';
 import { NOW } from './samples.js';
 import { deliveryPlanTurtle, workPlanTurtle } from './turtle-samples.js';
-import { treeOf, withSlashes } from './tree.js';
+import { treeOf, withNoDrive, withSlashes } from './tree.js';
 
 export type Tree = Readonly<Record<string, string>>;
 
@@ -97,7 +97,7 @@ export async function runWith(
       },
     },
   });
-  return { ...result, errors: result.errors.map(withSlashes), written };
+  return { ...result, errors: result.errors.map(withNoDrive), written };
 }
 
 /** Run it over these files, with what each checkout says of itself. */

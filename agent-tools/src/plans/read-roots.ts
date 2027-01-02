@@ -10,6 +10,7 @@ import type { FrontMatterGraph, PlanText } from '@oaknational/graph-ingest/front
 import { err, ok, type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
+import { withSlashes } from '../core/path-separators.js';
 import type { CouldNotRunError } from './command-result.js';
 import type { PlanWithEntries } from './entry-facts.js';
 import {
@@ -133,7 +134,7 @@ async function asPages(
   const pages: PlanFile[] = [];
   const unread: Unread[] = [];
   for (const file of files) {
-    const place = path.join(folder, file.path);
+    const place = withSlashes(path.join(folder, file.path));
     const page = isTurtle(file.path) ? await pageAsRead(file, terms, place) : ok(file);
     if (!page.ok) {
       unread.push({ ...file, error: page.error });

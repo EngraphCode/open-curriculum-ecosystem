@@ -8,6 +8,7 @@ import path from 'node:path';
 
 import { ok, type Result } from '@oaknational/result';
 
+import { withSlashes } from '../core/path-separators.js';
 import { entriesIn, type FolderEntry, type PlanFileSystem, type ReadError } from './file-system.js';
 import { isMarkdown } from './find-plans.js';
 import { isTurtle } from './turtle-page.js';
@@ -34,7 +35,7 @@ async function faultOfLink(
   return isMarkdown(link) || isTurtle(link) || behind.value !== undefined
     ? {
         name: 'link',
-        message: `${link} is a symbolic link, and none is followed, so a plan behind it would not be seen. Put the file or the folder itself there, or take the link out.`,
+        message: `${withSlashes(link)} is a symbolic link, and none is followed, so a plan behind it would not be seen. Put the file or the folder itself there, or take the link out.`,
       }
     : undefined;
 }

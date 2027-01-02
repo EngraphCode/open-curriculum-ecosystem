@@ -1,4 +1,4 @@
-import { withSlashes } from './path-scope.js';
+import { withSlashes } from '../core/path-separators.js';
 
 /**
  * What the policy's list of the files that no subagent changes holds against one

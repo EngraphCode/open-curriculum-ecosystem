@@ -14,6 +14,7 @@ import type { Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
+import { withSlashes } from '../core/path-separators.js';
 
 /** What macOS writes into a folder that somebody opens. It is passed over wherever it stands. */
 export const LEFT_BY_MACOS = '.DS_Store';
@@ -88,6 +89,7 @@ export interface ReadError {
     | 'not-utf-8'
     | 'link'
     | 'stray-file';
+  /** Names a file with `/` between its parts on every system, as each message of the planning commands does. */
   readonly message: string;
   /** What of the text is whole where letters of it are lost, for the ids that stand in it. */
   readonly textInPart?: string;
@@ -109,10 +111,10 @@ async function attempt<T>(place: string, read: Promise<T>): Promise<Result<T, Re
     const code = errorCodeOf(cause);
     return err(
       code === 'ENOENT' || code === 'ENOTDIR'
-        ? { name: 'missing-file', message: `${place} is not there.`, cause }
+        ? { name: 'missing-file', message: `${withSlashes(place)} is not there.`, cause }
         : {
             name: 'unreadable',
-            message: `${place} could not be read (${code ?? 'no code'}).`,
+            message: `${withSlashes(place)} could not be read (${code ?? 'no code'}).`,
             cause,
           },
     );
@@ -122,7 +124,7 @@ async function attempt<T>(place: string, read: Promise<T>): Promise<Result<T, Re
 /** Say of a symbolic link that it is not followed. */
 export const linkError = (place: string): ReadError => ({
   name: 'link',
-  message: `${place} is a symbolic link, and none is followed. Put the file or the folder itself there.`,
+  message: `${withSlashes(place)} is a symbolic link, and none is followed. Put the file or the folder itself there.`,
 });
 
 /** List what a folder holds, links among it, in the order of the names' code units. */
@@ -134,7 +136,7 @@ export async function listFolder(
   if (!entries.ok) {
     const { cause } = entries.error;
     return cause !== undefined && errorCodeOf(cause) === 'ENOTDIR'
-      ? err({ name: 'unreadable', message: `${folder} is not a folder.`, cause })
+      ? err({ name: 'unreadable', message: `${withSlashes(folder)} is not a folder.`, cause })
       : entries;
   }
   return ok(entries.value.toSorted((a, b) => (a.name < b.name ? -1 : 1)));
@@ -162,7 +164,7 @@ function decode(file: string, bytes: Uint8Array): Result<string, ReadError> {
   } catch (error) {
     return err({
       name: 'not-utf-8',
-      message: `${file} is not saved as UTF-8, so letters of it would be lost. Save it as UTF-8.`,
+      message: `${withSlashes(file)} is not saved as UTF-8, so letters of it would be lost. Save it as UTF-8.`,
       // In UTF-16 a null stands beside each letter of an id.
       textInPart: new TextDecoder().decode(bytes).replaceAll('\0', ''),
       ...(error instanceof Error && { cause: error }),

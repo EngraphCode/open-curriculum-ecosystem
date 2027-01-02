@@ -9,6 +9,21 @@
  * @packageDocumentation
  */
 
+import { sep } from 'node:path';
+
+/** What parts the names of a path on this host. */
+export function hostSeparator(): '/' | '\\' {
+  return sep === '\\' ? '\\' : '/';
+}
+
+/**
+ * The path with the host's separators read as `/`, so that it compares, and is told to a person, in
+ * one way on every host. On a POSIX host a backslash is a character of a name, and stays.
+ */
+export function withSlashes(filePath: string, separator: '/' | '\\' = hostSeparator()): string {
+  return separator === '\\' ? filePath.replaceAll('\\', '/') : filePath;
+}
+
 /**
  * Whether `value` is a filesystem ROOT — the POSIX `/` (or a run of them), a
  * Windows drive root (`C:\`, `c:/`), or a UNC host/share root

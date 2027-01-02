@@ -22,7 +22,7 @@ import {
   workPlanText,
 } from './test-helpers/samples.js';
 import { deliveryPlanTurtle } from './test-helpers/turtle-samples.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { treeOf, withNoDrive, withSlashes } from './test-helpers/tree.js';
 import { pageAsRead, pageFromTurtle } from './turtle-page.js';
 import { PLAN, PLAN_BASE } from './vocabulary.js';
 
@@ -123,7 +123,7 @@ async function run(
     },
     runGit: gitOver({ tops: ['/alpha/'], files: { ...files, ...linked } }),
   });
-  return { ...result, errors: result.errors.map(withSlashes), written };
+  return { ...result, errors: result.errors.map(withNoDrive), written };
 }
 
 const PLACES = [
@@ -133,7 +133,7 @@ const PLACES = [
 
 /** The lines on the files that could not be read. */
 const unreadIn = ({ output }: CommandResult): readonly string[] =>
-  output.filter((line) => /: bad-(?:turtle|plan): /u.test(line));
+  output.filter((line) => /: bad-(?:turtle|plan): /u.test(line)).map(withNoDrive);
 
 describe('a plan in Turtle', () => {
   it.each(PLACES)('is read and spoken of, %s', async (_, file) => {
@@ -232,7 +232,7 @@ describe('a plan in Turtle', () => {
 
     expect(result).toMatchObject({ exitCode: 1, errors: [] });
     expect(unreadIn(result)).toStrictEqual([
-      expect.stringContaining(`- ${file.slice(1)}: ${name}: `),
+      expect.stringContaining(`- ${file.slice(1)}: ${name}: ${file}: `),
     ]);
     expect(unreadIn(result)[0]).toContain(words);
   });

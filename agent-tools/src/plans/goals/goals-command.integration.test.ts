@@ -8,7 +8,7 @@ import { gitOver } from '../test-helpers/git.js';
 import { GOALS, GOAL_TERMS } from '../test-helpers/goals.js';
 import { ONTOLOGY, ontologyTree } from '../test-helpers/ontology-tree.js';
 import { NOW } from '../test-helpers/samples.js';
-import { treeOf, withSlashes } from '../test-helpers/tree.js';
+import { treeOf, withNoDrive, withSlashes } from '../test-helpers/tree.js';
 import { PLAN } from '../vocabulary.js';
 import { stampGoals } from './stamp-goals.js';
 
@@ -63,7 +63,7 @@ async function run(onMain: Tree, today: Tree, ...flags: readonly string[]): Prom
     },
     runGit: gitOver({ tops: ['/alpha/'], files, onMain: { ...LISTS, ...onMain } }),
   });
-  return { ...result, errors: result.errors.map(withSlashes), written };
+  return { ...result, errors: result.errors.map(withNoDrive), written };
 }
 
 describe('the plans command over a file of goals', () => {

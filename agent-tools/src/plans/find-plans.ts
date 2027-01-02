@@ -12,6 +12,7 @@ import { mapErr, ok, type Result } from '@oaknational/result';
 import { isAlias, isMap, isScalar, isSeq, parseAllDocuments } from 'yaml';
 
 import type { GitRunner } from '../coordination/git.js';
+import { withSlashes } from '../core/path-separators.js';
 import type { CouldNotRunError } from './command-result.js';
 import { readOne, type PlanFile, type PlanFileSystem, type TextFile } from './file-system.js';
 import type { PageTerms } from './page-terms.js';
@@ -195,7 +196,7 @@ async function asPage(
   if (!speaksOfPlans(file.text)) {
     return ok(undefined);
   }
-  return pageAsRead(file, terms, path.join(checkout, file.path));
+  return pageAsRead(file, terms, withSlashes(path.join(checkout, file.path)));
 }
 
 /**
