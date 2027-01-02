@@ -1481,3 +1481,13 @@ Seen once.
   family of cases were green, while `smoke-tests/plans-cli.smoke.ts` still expected a link among the plans to end the run
   with 2. It is now one error beside the others, and the run ends with 1. What it changes: when you change how a command
   ends, or what it goes on past, build it and run its own file in `agent-tools/smoke-tests/` before you call the job done.
+
+## 2027-01-02: a new sample plan and the cases that list it (an Implementer for 4cc331)
+
+Seen once.
+
+- **A new sample plan also changes what the cases of other families find.** A work plan was added to the base set, and the
+  19 families whose files were changed with it were run and were green. The family `initiative` was not among them. Its
+  case of `initiative-serves` lists every plan below the initiative, and lacked the new one, so the push hook refused the
+  push. What it changes: after a change to the base set, run `validate-planning-ontology` with no option before you call
+  the job done, and not only the families that you think of.
