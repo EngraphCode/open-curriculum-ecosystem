@@ -4,7 +4,7 @@
 # A text is refused when each of its words is on the list, so signs beside them change nothing. One other word lets it pass, and a number is one: "14 pending → 0 pending" is an answer.
 # Only a `Why` and an `Impact` may be the writer's own reading, so the message tells the writer of those two alone how to mark one.
 # It is a comparison of whole texts. A short answer passes, and whether an answer is a good one is for a person to judge.
-# An entry is one whole statement, so each entry of a field is judged by itself: one that answers nothing is refused, also where another beside it is an answer.
+# An entry is one whole statement, so each entry of a field is judged by itself: one that answers nothing is refused, also where another beside it is an answer. Only an entry that says "Our own reading." and no more passes where another comes after it in its field, since it opens what follows.
 # A field as one text is asked for too. It is there for the pages of the cases, and goes with them.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -101,6 +101,11 @@ WHERE {
     || BOUND(?isMessageWords)
     || BOUND(?isDefinition)
   )
+  FILTER(!(BOUND(?entry) && ?said = "" && EXISTS {
+    ?entry plan:entryOf ?holder ; plan:place ?at .
+    ?after plan:entryOf ?holder ; plan:ofField ?part ; plan:place ?later .
+    FILTER(?later > ?at)
+  }))
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("`", ?name, "` says \"", ?text, "\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing.", IF(?part IN (plan:why, plan:impact), " Where nobody wrote it down, work it out from the plan and, where it has them, its commits, and begin with `Our own reading:`.", IF(?part = plan:notYet, " Say what makes you expect that it will happen.", ""))) AS ?message)
 }
