@@ -3,7 +3,12 @@ import { describe, expect, it } from 'vitest';
 import { validateRuleProjections } from './rule-projection-validation.js';
 import { fakeProjectionRepo } from './test-helpers/fake-projection-repo.js';
 
-const CORE_RULE = '---\nclassification: core\ndescription: Alpha does a.\n---\n\n# Alpha\n';
+/** A rule file that every session loads, with one rule that begins with the given ids. */
+function coreRule(ids: string): string {
+  return `---\nclassification: core\ndescription: Alpha does a.\n---\n\n# Alpha\n\n- ${ids} Do a.\n`;
+}
+
+const CORE_RULE = coreRule('[one-001] `3fa0ac`');
 const SCOPED_RULE = [
   '---',
   'classification: situational',
@@ -14,6 +19,8 @@ const SCOPED_RULE = [
   '---',
   '',
   '# Beta',
+  '',
+  '- [two-001] `00beef` Do b.',
   '',
 ].join('\n');
 
@@ -70,7 +77,7 @@ describe('validateRuleProjections', () => {
   it('refuses a list that leaves out a rule that every session loads, and restores it in fix mode', async () => {
     const repo = bareRepo();
     await validateRuleProjections(true, repo);
-    repo.files.set('.agent/rules/delta.md', CORE_RULE);
+    repo.files.set('.agent/rules/delta.md', coreRule('[one-002] `123456`'));
     repo.files.set('.agents/rules/delta.md', 'Read and follow `.agent/rules/delta.md`.\n');
     expect((await validateRuleProjections(false, repo)).issues).toContain(
       ".claude/rules/_every-session.md: drifted from the rule's declaration; projections are never hand-edited (run `pnpm portability:fix`)",
@@ -340,5 +347,19 @@ describe('validateRuleProjections', () => {
     const fix = await validateRuleProjections(true, repo);
     expect(fix.written).toEqual([]);
     expect(repo.files.has('RULES_INDEX.md')).toBe(false);
+  });
+});
+
+describe('validateRuleProjections, on the ids of the rules', () => {
+  it('refuses an id that two rule files use, and writes nothing in fix mode', async () => {
+    const repo = bareRepo();
+    repo.files.set('.agent/rules/gamma.md', coreRule('[one-002] `3fa0ac`'));
+    const fix = await validateRuleProjections(true, repo);
+    expect(fix.issues).toStrictEqual([
+      expect.stringContaining(
+        '.agent/rules/gamma.md:8: `3fa0ac` is used at .agent/rules/alpha.md:8',
+      ),
+    ]);
+    expect(fix.written).toStrictEqual([]);
   });
 });

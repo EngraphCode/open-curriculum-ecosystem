@@ -49,6 +49,9 @@ describe('a file of main that cannot be read', () => {
       const { stood } = unwrap(await commitOfMain(compared, treeOf({})));
 
       expect(sayUnread('docs/a.md', stood, false)).toBe(
+        `${main} this file so that it cannot be read, so nobody can compare it with what it was. Move it, with the text that main has, to \`records/non-compliant-plans/\`, leave no other new copy of it, and stage it. ${ends}`,
+      );
+      expect(sayUnread('docs/a.ttl', stood, false)).toBe(
         `${main} this file so that it cannot be read, so nobody can compare it with what it was. ${ends}`,
       );
       expect(sayUnread('docs/a.ttl', stood, true)).toBe(

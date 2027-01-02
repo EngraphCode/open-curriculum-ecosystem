@@ -27,7 +27,7 @@ Every pull request, from before it is opened until it is merged and read once mo
 - **A text that stays is read for six qualities, one at a time:** correct, complete, relevant, proportionate, cogent and cohesive.
 - **No other Practice repository is named in this one,** Castr excepted.  A person's e-mail address goes into no text.
 - **A text that stays cites no plan and no ticket,** and holds no value that will change. No swear word stands in `.agent/` or the key documents, the owner's quoted words included.
-- **Reviewing one?** Post the first verified finding on it as soon as you have it, and say what follows. The review is what stands on the pull request, and not your notes.
+- **Reviewing one?** If whoever is responsible for the work started you, report to them. Otherwise post the first verified finding on it as soon as you have it, and say what follows. The review is what stands on the pull request, and not your notes.
 
 ## Drafts and branches
 

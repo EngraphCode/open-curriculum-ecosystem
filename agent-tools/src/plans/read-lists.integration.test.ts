@@ -32,7 +32,7 @@ WHERE {
 }
 `;
 
-/** The checkout of `alpha`, with its plans in their folder and one in the folder that is passed over. */
+/** The checkout of `alpha`, with its plans in their folder, and an old plan and a page of words in the folder that is passed over. */
 const alpha: Tree = {
   ...ontologyTree,
   '/alpha/.agent/plans/tiers/delivery-plan.ttl': deliveryPlanTurtle,
@@ -66,7 +66,7 @@ const withLists = async (changes: object): Promise<CommandResult> =>
   runWith(JSON.stringify({ ...NO_ENTRY, ...changes }));
 
 describe('the lists of a repository', () => {
-  it('are told, with how many plans are passed over in the one folder that is not read', async () => {
+  it('are told, with how many pages are passed over in the one folder that is not read, whatever they say', async () => {
     const lists = JSON.stringify({ read_with: ['beta', 'alpha'] });
     const { exitCode, output } = await runWith(lists, { onMain: lists });
 
@@ -74,7 +74,7 @@ describe('the lists of a repository', () => {
     expect(output.slice(0, 4)).toStrictEqual([
       'alpha = /alpha/.agent/plans/tiers',
       'alpha: read with alpha, beta',
-      'alpha: passed over, 1 in records/non-compliant-plans/',
+      'alpha: passed over, 2 pages in records/non-compliant-plans/',
       'alpha: compared with main as it stood at base',
     ]);
   });
@@ -102,7 +102,7 @@ describe('the lists of a repository', () => {
       });
 
       expect(exitCode).toBe(0);
-      expect(output.join('\n')).toContain(`passed over, 1 in ${OLD}/`);
+      expect(output.join('\n')).toContain(`passed over, 2 pages in ${OLD}/`);
     },
   );
 
@@ -157,7 +157,7 @@ describe('the lists of a repository', () => {
       more: { [`/alpha/${OLD}/odd.md`]: text },
     });
 
-    expect(output.join('\n')).toContain('passed over, 2 in records/non-compliant-plans/');
+    expect(output.join('\n')).toContain('passed over, 3 pages in records/non-compliant-plans/');
   });
 
   it.each<[string, object, RegExp]>([

@@ -54,7 +54,7 @@ new detailed OCE nodes remain sketches until properly ratified._
 | `strategic/` | Strategic nodes |
 | `delivery/` | Delivery plans (steps of the live lanes) |
 | `runbooks/` | Operational procedures |
-| [`tiers/`](tiers/README.md) | Plans governed by the shapes and rule queries in `.agent/ontologies/planning/` |
+| [`tiers/`](#the-plans-in-tiers) | Plans governed by the shapes and rule queries in `.agent/ontologies/planning/` |
 | [`templates/`](templates/README.md) | The three authoring templates, each opening with its ratification block |
 | `archive/` | Terminal plans (completed or abandoned, each with its disposition); a superseded `*.plan.md` node keeps its place and names its successor (the schema's status axis) |
 
@@ -78,3 +78,30 @@ and the archive tier of the generation before it, in
 absorption is governed by the
 [`planning-and-intent-estate`](strategic/planning-and-intent-estate.plan.md)
 strategic node.
+
+## The plans in tiers/
+
+Every plan in `tiers/` leads up to the vision of this repository,
+[`planning-vision.ttl`](tiers/planning-vision.ttl). The check refuses this repository
+without it.
+
+One file for each plan: the vision, the initiatives, the strategic plans, the
+delivery plans, the work plans and the job cards. Each kind has one folder in `tiers/`,
+but for the vision, which is `planning-vision.ttl` in `tiers/` itself;
+[`planning.ttl`](../ontologies/planning/planning.ttl) holds the folders, and
+how long a plan of each kind may be.
+
+The [planning ontology](../skills/planning/plan/references/planning-ontology.md)
+says what each kind of plan is for, and the shapes and rule queries say what each
+must hold.
+
+A plan is Turtle. Every file whose name ends in `.ttl` in `tiers/`, at any depth, is
+read as a plan. Every page in Markdown there is refused, whatever it is called and whatever
+it says: words about the plans stand on this page, and notes go elsewhere.
+
+A file elsewhere in the repository is a plan too, where its type is one of the six
+kinds: one in Turtle is refused for its place, and one in Markdown for its form. A template
+ends in `.ttl.template`, and is read as no plan of this repository. The pages in Markdown
+under `records/non-compliant-plans/`, where old plans stand, are passed over, and any other page
+outside `tiers/` that gives neither such a type nor a field that only a plan has is not seen as
+a plan.

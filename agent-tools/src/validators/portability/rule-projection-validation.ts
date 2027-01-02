@@ -22,7 +22,8 @@
  * accepts it in both modes and touches nothing. Whoever retires the last rule removes the index
  * and the adapters by hand, in the same change; `--fix` never does it.
  * A canonical rule whose name a code span, a table cell or a path cannot carry is refused at
- * this boundary (`rule-name.ts`), before any projection is rendered from it.
+ * this boundary (`rule-name.ts`), before any projection is rendered from it. So is a rule without
+ * its two ids, or with one that another rule has (`rule-ids.ts`), from the same read.
  *
  * The comparison is byte for byte after one normalisation: every read is LF-normalised
  * (`toLfText`), so a CRLF checkout compares its content, never its line endings, and the
@@ -46,6 +47,7 @@ import type { RuleDeclaration } from '../../rule-declarations/rule-declaration.j
 
 import { applyProjectionDrift, diffProjections } from './projection-drift.js';
 import { driftIssues, filesOf, refusing, RULE_SUBJECT, textOf } from './projection-issues.js';
+import { ruleIdIssues, type RuleText } from './rule-ids.js';
 import type { RuleProjectionFs } from './rule-projection-fs.js';
 
 /** The projection surfaces and the extension each carries. */
@@ -123,24 +125,31 @@ async function readDeclarations(projectionFs: RuleProjectionFs): Promise<Canonic
     const issue = `${CANONICAL_RULES_DIR}: no canonical rules; ${REFUSING} from an empty set`;
     return { declarations: [], issues: [issue], canonicalRuleCount: 0, noRules: true };
   }
-  const declarations: RuleDeclaration[] = [];
+  const rules: CanonicalRule[] = [];
   const issues: string[] = [];
   for (const ruleFile of files.value) {
-    const declaration = await readOneDeclaration(ruleFile, projectionFs);
-    if (declaration.ok) {
-      declarations.push(declaration.value);
+    const rule = await readOneRule(ruleFile, projectionFs);
+    if (rule.ok) {
+      rules.push(rule.value);
     } else {
-      issues.push(declaration.error);
+      issues.push(rule.error);
     }
   }
+  issues.push(...ruleIdIssues(rules));
+  const declarations = rules.map(({ declaration }) => declaration);
   return { declarations, issues, canonicalRuleCount: files.value.length, noRules: false };
 }
 
-/** One canonical rule's declaration: its name admitted, its text read, its block parsed. */
-async function readOneDeclaration(
+/** One canonical rule: its text, and the declaration in it. */
+interface CanonicalRule extends RuleText {
+  readonly declaration: RuleDeclaration;
+}
+
+/** One canonical rule: its name admitted, its text read, its declaration parsed. */
+async function readOneRule(
   ruleFile: string,
   projectionFs: RuleProjectionFs,
-): Promise<Result<RuleDeclaration, string>> {
+): Promise<Result<CanonicalRule, string>> {
   const name = path.basename(ruleFile, '.md');
   const refusal = ruleNameRefusal(name);
   if (refusal !== undefined) {
@@ -152,7 +161,7 @@ async function readOneDeclaration(
   }
   const declaration = readRuleDeclaration(name, text.value);
   return declaration.ok
-    ? declaration
+    ? ok({ path: ruleFile, text: text.value, declaration: declaration.value })
     : err(`${declaration.error} (declare it in the rule's frontmatter)`);
 }
 
