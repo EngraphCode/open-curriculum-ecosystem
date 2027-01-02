@@ -308,6 +308,8 @@ plan or to a criterion, and at the addresses in a wait that an entry tells, and 
   repository whose files are looked in, which the program says as `plan:holdsPlanNotRead`; where the path leads into a folder of
   `.agent/plans/` that is not the folder of plans; or where it leads to a plan that was read from another place. So a file that is gone is
   refused too, and so is a page in such a folder that is no plan. A file at the top of `.agent/plans/`, such as its README, is let pass.
+  A folder is looked at to its bottom, among the files that git lists. No link is followed, so a place is refused too where a link
+  to a folder, or one that a plan could be read by, is at, in or above it.
 - **By an id,** a link to a plan that was not read is refused before the rules run, as `links-nowhere`. This rule refuses a
   link to a plan that was read from elsewhere, and an id in `plan:firstThing` or `plan:thenThing` that nothing has.
 
@@ -410,11 +412,14 @@ cannot be forgotten. Three rules hold the plans to it:
   dashes stand in the layout. A block of code is no statement: the code stands in a file that the plan names, or is one short command in a sentence.
   The words of a heading are an entry, and its `#` marks stand in the layout. A line is taken for a heading only where a space
   or a tab follows its one to six `#` signs, also in a block of code. A heading
-  marked by a line of one or two signs under it (`X\n--`) is not seen. Three or more (`X\n---`, `X\n===`) are refused as a line that is a rule.
+  marked by a line of one or two signs under it (`X\n--`, `X\n=`) is refused too. Three or more (`X\n---`, `X\n===`) are refused as a line that is a rule.
+  A heading and a fence are refused however far in they stand, as in a list below a list. Code that is only indented is refused where it opens the text:
+  further down, an empty line stands before it, or another form that is refused. A quotation is one statement where each of its lines has
+  as many marks as the first, so `> Somebody said:\n> > no` is refused too.
 - `layout-holds-words` refuses a layout with more in it than space, line breaks, bars, lines of dashes, and the marks of a heading, a quotation, a task and a
   list, with its numbers.
 
-These things pass, and only a reader can see them: two statements in one paragraph or one sentence, and code that is only indented.
+One thing passes, and only a reader can see it: two statements in one paragraph or one sentence.
 Every plan of a repository is Turtle, and these rules look at it. The plans of the cases are pages, and a page has no word for an entry,
 so nothing in them is looked at but where a case writes entries itself. A record or a request is no plan, and is not looked at.
 

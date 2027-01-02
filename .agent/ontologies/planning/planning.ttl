@@ -1479,7 +1479,7 @@ plan:fileOf a owl:ObjectProperty ;
 plan:holdsPlanNotRead a owl:DatatypeProperty ;
   dcterms:identifier "01a2d08f-5dd3-75b6-8da9-d5c7ca5afd02" ;
   rdfs:label "holds plan not read"@en ;
-  skos:definition "Whether the place is a file that holds a plan, or a folder with such a file straight in it, where this run did not read that plan. So it is of every place among the old plans that are passed over."@en ;
+  skos:definition "Whether the place is a file that holds a plan, or a folder with such a file in it, at any depth, among the files that git lists, where this run did not read that plan. So it is of every place among the old plans that are passed over. So it is too of a place with a link at, in or above it that leads to a folder, or that a plan could be read by, since no link is followed."@en ;
   rdfs:domain plan:Place ;
   rdfs:range xsd:boolean .
 
