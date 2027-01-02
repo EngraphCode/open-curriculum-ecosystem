@@ -12,8 +12,8 @@ import {
   type CommandInput,
   type CommandResult,
   type CouldNotRunError,
-} from '../../plans/command-result.js';
-import { onOneLine } from '../../plans/print.js';
+} from '../../core/command-result.js';
+import { onOneLine } from '../../core/on-one-line.js';
 import { checkEvent, refusalLine } from '../../usage-events/check-event.js';
 import { readEventOntology, type EventOntology } from '../../usage-events/event-ontology.js';
 import { RULES } from '../../usage-events/types.js';

@@ -62,11 +62,8 @@ Before the first plan of a new repository can be checked, that repository needs 
 - **Upkeep needs no bet of its own, and stands under one as all other work does.** It starts only under an agreed strategic plan; with none, ask the owner. Beside the plan that it serves, upkeep may name what it `p:restores`, and a delivery plan for a bug fix or a critical advisory has to: a criterion of a strategic plan, or a thing in use. That is no parent, and no way up to the vision.
 - **The review rounds of a pull request** are PDR-132's, and bind when the plan is written. Its size is cut then too: [small by design](special-cases.md#small-by-design).
 - **A theme is no tier.** It is a label for finding plans, and nothing serves it.
-- **What is no prose has a size limit of its own,** beside the lines and characters of the prose in the skill's table. The command says when it is passed.
+- **What is no prose has a size limit of its own,** beside the lines and characters of the prose in the skill's table.
 - **`p:hasPause` says that the work of a strategic plan or a delivery plan is paused,** with the day in `p:pausedOn`, as the record gives it, and the record that paused it in `p:path`. The `p:state` stays, and the plan counts against every limit as before. It is taken out when the work goes on, and when the plan ends.
-- **`--stamp` refuses a new file** until the title is written, and the text of each decision, criterion and proof.
-- **`--root`** gives the plans command another repository's plans, such as `--root seed-library=/work/seed-library/.agent/plans/tiers`.
-- **`--files` and `--records`** give the plans command another repository's checkout, and the folders of decision records and things in use: see `--help`.
 - **A plan holds the present intent alone.** Who takes the work, who reviews it, how it went and what it said before stand on the pull request and in git.
 
 ## Limits that no program checks

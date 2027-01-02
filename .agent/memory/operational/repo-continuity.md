@@ -35,8 +35,8 @@ given name a project's own records, start there.** Then, or where they name none
    the one an open pull request carries is live. Its records can be ahead of `main`:
    `git diff origin/main...origin/<branch> -- .agent/memory`.
 4. **The claims**, for the seats on this computer only: `.agent/state/collaboration/active-claims.json`.
-5. **The plans**: `pnpm agent-tools:plans` prints those under `.agent/plans/tiers/` that are in progress,
-   and the skill [`plan`](../../skills/planning/plan/SKILL-CANONICAL.md) says when work under one may
+5. **The plans**: those under `.agent/plans/tiers/` say their own state, no command lists them while the new check is
+   being built, and the skill [`plan`](../../skills/planning/plan/SKILL-CANONICAL.md) says when work under one may
    start. A `*.plan.md` node in [`.agent/plans/`](../../plans/README.md) governs work once it is `ratified`;
    a `sketch` starts nothing.
 

@@ -498,46 +498,19 @@ task-level, `turbo.json`) and remove the clamp.
 
 ### Cached tasks (fast on repeat runs)
 
-| Task                         | Cached | Notes                                                                    |
-| ---------------------------- | ------ | ------------------------------------------------------------------------ |
-| `build`                      | ✅     | Rebuilds only when inputs change                                         |
-| `sdk-codegen`                | ✅     | Regenerates only when _committed_ inputs change                          |
-| `type-check`                 | ✅     | Re-checks only when source changes                                       |
-| `lint`                       | ✅     | Re-lints only when source changes                                        |
-| `test`                       | ✅     | Re-runs only when source/tests change                                    |
-| `test:e2e`                   | ✅     | Re-runs only when e2e tests change                                       |
-| `test:ui`                    | ✅     | Re-runs only when UI tests change                                        |
-| `validate-planning-ontology` | ✅     | Re-runs only when a file that the planning cases read changes: see below |
+| Task          | Cached | Notes                                           |
+| ------------- | ------ | ----------------------------------------------- |
+| `build`       | ✅     | Rebuilds only when inputs change                |
+| `sdk-codegen` | ✅     | Regenerates only when _committed_ inputs change |
+| `type-check`  | ✅     | Re-checks only when source changes              |
+| `lint`        | ✅     | Re-lints only when source changes               |
+| `test`        | ✅     | Re-runs only when source/tests change           |
+| `test:e2e`    | ✅     | Re-runs only when e2e tests change              |
+| `test:ui`     | ✅     | Re-runs only when UI tests change               |
 
-### The inputs of `validate-planning-ontology` name what its run reads
+### A pnpm patch is in no hash
 
-The planning cases take minutes, so the task does not hash the whole of
-`agent-tools`: its `inputs` in `turbo.json` name the source files that the run
-imports, its configuration, the planning ontology and the page of themes. The
-workspace packages that it imports are in its hash through `^build`.
-`validate-workspace-config-isolation`, a leg of `repo-validators:check`, compares
-the list with the run: it follows the run's imports and records the files that the
-run opens through its file system, and fails with the name of each one that the
-inputs leave out. It cannot see what an external import opens, so it refuses a new
-one until somebody has added it to the list in `planning-run-reads.ts`. No turbo
-task runs that validator, so no cache replays its verdict.
-
-In CI the job `planning-ontology` judges the cases in shares, each on a runner of
-its own. It gives the task `--share <at>/<of>`, from the runner's place in the
-job's matrix and the number of runners in it, so the matrix alone says how many
-shares there are. Turbo hashes a task's arguments, so each share has a hash of its
-own, and the whole run, which has no such argument, has another. A share fails
-unless it judged each of its own cases once, and when it has none.
-
-That job does not use the remote cache. Each push to
-`main` runs the cases in full, and each share that passes stores turbo's local
-cache in GitHub's own cache, under a key that names the share. A pull request
-brings the newest store of each share back, so it replays
-that pass while the task's hash is the same, and runs the share when the hash
-differs or no store is found. Turbo does not hash `ci.yml` or the setup action,
-so a change to either asks for a new store and the cases run. A pull request
-stores nothing: one that changes what the cases read runs them at each push.
-Turbo does not hash the content of a pnpm patch either, for any stored task:
+Turbo does not hash the content of a pnpm patch, for any stored task:
 whoever adds the first patch adds its folder to `globalDependencies` in
 `turbo.json`.
 

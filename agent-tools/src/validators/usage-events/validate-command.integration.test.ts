@@ -3,7 +3,7 @@
 import { typeSafeEntries } from '@oaknational/type-helpers';
 import { describe, expect, it } from 'vitest';
 
-import { treeOf } from '../../plans/test-helpers/tree.js';
+import { treeOf } from '../../core/test-helpers/file-tree.js';
 import { AGENT_EVENT } from '../../usage-events/test-helpers/sample-event.js';
 import {
   inOntology,

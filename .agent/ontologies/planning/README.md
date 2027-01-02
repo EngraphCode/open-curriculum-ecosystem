@@ -3,18 +3,18 @@
 ## Writing a plan
 
 **First, look for a vision.** Every plan leads up to the vision of its repository, so as long as there is no
-`.agent/plans/tiers/planning-vision.ttl` in it, the check refuses the repository, and no other plan in it passes.
+`.agent/plans/tiers/planning-vision.ttl` in it, no other plan in it passes.
 So where there is none, first ask the owner for a vision: it stands only once they have agreed to it. Every
 other plan waits for it. A repair goes by [the page on upkeep](../../skills/planning/plan/references/upkeep.md).
 
-You need nothing else on this page to write a plan. A plan is one file, and a program checks it.
+You need nothing else on this page to write a plan. A plan is one file.
+The new check of the plans is being built, and until it is there no command checks a plan.
 The file is Turtle, and its name ends in `.ttl`. A plan in Markdown is refused, as `plan-not-turtle`. The templates below are
 Turtle too: the plans of one small made-up project, one of each level, and every rule passes them. Comments in them say
 what each thing that a plan holds is for.
 
 1. **Choose the level, and start the plan** in the folder of that level, under a file name of your own that ends in
-   `.ttl`: `pnpm agent-tools:plans --new <level> <file>` writes it from the template of the level, and prints what is
-   missing. The level is `vision`, `initiative`, `strategic-plan`, `delivery-plan`, `work-plan` or `job-card`.
+   `.ttl`, from a copy of the template of the level. The level is `vision`, `initiative`, `strategic-plan`, `delivery-plan`, `work-plan` or `job-card`.
    The folders lie in the folder of plans of your repository, which is `.agent/plans/tiers/` here.
 
    | Level          | What it is                                    | Template                                                                                                                                             | Where the plan goes          |
@@ -26,25 +26,13 @@ what each thing that a plan holds is for.
    | Work plan      | One job of a few minutes for an agent         | [`evening-without-a-car-1-01.ttl.template`](../../skills/planning/plan/assets/minuteabouts/plans/work-plans/evening-without-a-car-1-01.ttl.template) | `work-plans/<name>.ttl`      |
    | Job card       | A small piece of a job that leaves no choices | [`stops-listed-twice.ttl.template`](../../skills/planning/plan/assets/minuteabouts/plans/job-cards/stops-listed-twice.ttl.template)                  | `job-cards/<name>.ttl`       |
 
-2. **Fill it in:** put your words into each empty text, and put in what the print names. The comments in the template say
-   what each thing is for. The new file has ids of its own. For a thing that you add, `pnpm agent-tools:plans --ids 1`
-   prints one: use the same wherever the thing is named. Each plan names the one above it by its id.
-3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the version. Do this after each change.
-   It also writes, for a job card, whose id is made from all in it but its requests, the address of the card. Take every other id
-   from `--ids`. It refuses a new file until the title is written, and the text of each decision, criterion and proof.
-4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
-   prints what is in progress, and which work plans wait for another or conflict with one.
+2. **Fill it in:** the comments in the template say what each thing is for. Give each thing in the new file a new UUIDv7 as its
+   id: use the same wherever the thing is named. Each plan names the one above it by its id.
 
-The commands are run from the root of this repository, and need `pnpm agent-tools:build` first, and again after a pull.
-After a pull that changes the packages below it, run `pnpm turbo run build --filter=@oaknational/agent-tools...`
-instead, since `pnpm agent-tools:build` builds only its own workspace.
-For the plans of another repository, add `--root <its name>=<whole path of its folder of plans>` to both.
-
-**A new repository first needs three things,** before the first stamp: a git checkout, as `git init -b main` makes; the
+**A new repository first needs three things:** a git checkout, as `git init -b main` makes; the
 list of the repositories that its plans are read with, in `.agent/plans/repositories.json`, which for a repository by
 itself is `{ "read_with": ["<its name>"] }`; and a first commit on `main`
-with that list in it, since the check compares the plans with those of main. While it has no remote, add
-`--against main` to the check.
+with that list in it, since the check compares the plans with those of main.
 
 ## What the ontology holds
 
@@ -57,15 +45,14 @@ program holds them to. To change anything here, follow
 | `planning.ttl`       | The terms, in OWL: classes, properties, listed values and sizes                                     |
 | `borrowed-terms.ttl` | Every term of another vocabulary that a query or a shape may name, with its reason                  |
 | `states-meant.ttl`   | The states that a shape, an answer or a relation means by name, and why                             |
-| `context.jsonld`     | The short word for each term, which the messages and the pages of the cases use                     |
+| `context.jsonld`     | The short word for each term, which the messages use                     |
 | `shapes/`            | The rules that are shapes, in SHACL, a file for each level, and what is said of each                |
 | `queries/rules/`     | The rules that are queries, in SPARQL, a file for each rule                                         |
 | `queries/relations/` | The relations that are derived before the rules run, a `CONSTRUCT` for each                         |
 | `rules/`             | What each rule of `queries/rules/` calculates, a file for each family                               |
-| `queries/answers/`   | The queries that the command prints the answers of                                                  |
+| `queries/answers/`   | The queries whose answers are printed                                                  |
 | `themes.ttl`         | The themes of this repository                                                                       |
 | `version.ttl`        | The version, of the text of every file above but the answers and the themes                         |
-| `cases/`             | For each rule, sets of plans that it refuses, or for which it asks for a review, and near twins that pass. In `made-up-project/`, a whole example to read, from a vision to a job card, which no rule's cases use. Two things there are laid out as cases are: in a repository, an ended plan stays in its folder, and requests stand in the register, not in pages. |
 
 All that a plan names, and each term, rule, shape and theme that the ontology names, has a UUIDv7. Of a plan, the fault `bad-id`
 refuses the plan itself, a part of it, an entry, a wait, a `plan:ToldNoWait`, the order of a list and a gain without one. A
@@ -76,10 +63,9 @@ result, and has none.
 
 ## The families of rules
 
-Each rule that is a query is in one family: what is said of it is in `rules/<family>.ttl`, and its
-cases are in `cases/rules/<family>.json`. The rules that are shapes are in a family too, which has the name of their
-file in `shapes/`, and the faults that stop a page from being read are in the family `reading`. A rule whose cases are
-in the file of another family is refused by name.
+Each rule that is a query is in one family: what is said of it is in `rules/<family>.ttl`. The rules that are
+shapes are in a family too, which has the name of their file in `shapes/`, and the faults that stop a page from being
+read are in the family `reading`.
 
 **A rule refuses, or it asks for a review.** Its severity says which, in its query and in what is said of it: `sh:Violation` is an
 error, and `sh:Warning` is printed under "To review" and changes no exit code. A rule that holds the
@@ -95,18 +81,15 @@ a plan is certain unless the plan itself, one that is linked with it or one abov
 look past them without the mark, `goal-agreement-stays`, so what it finds can be wrong then. A rule that counts plans, follows
 a chain of them, or looks for one that no link names, can be made wrong by any file. So nothing that it finds is certain while
 there is a file that cannot be read whole. Give a rule the mark where a spoilt file that is out of reach makes it find what is
-not so, and show that by a near twin with such a file. No rule finds one that lacks the mark.
+not so. No rule finds one that lacks the mark.
 
 **One folder of old plans is passed over,** in every repository: the Markdown in `records/non-compliant-plans/`. No list can name another.
 A plan in Turtle there is read, and refused for its place. One that `main` has as Turtle and that went there is not let off.
-The templates and the plans of the cases are no plans of a repository, and are known by their endings, `.ttl.template` and
-`.md.case`. The command passes over both, so each has a check of its own: that of the templates, `validate-planning-reference`,
-holds them to every rule as the plans of one project. A plan ends in `.ttl`, and a page in Markdown in `.md`, so neither is read as one. In the folder of plans a file with any other ending
-is refused, so a plan cannot be hidden there by its name. A case names a page without `.case`.
+The templates are no plans of a repository, and are known by their ending, `.ttl.template`. A plan ends in `.ttl`. In the folder of plans a file with any other ending
+is refused, so a plan cannot be hidden there by its name.
 
 **A plan that is a Markdown page is refused,** wherever it lies, by the one error `plan-not-turtle`, before any rule is run. In the
-folder of plans, every page of Markdown is, whatever it is called. The cases are still pages, and the rules are told the
-path of a case's page with the ending `.ttl`.
+folder of plans, every page of Markdown is, whatever it is called.
 
 **So is a plan in another form of the same data,** which is a file whose name ends in `.nt`, `.nq`, `.trig`, `.n3`, `.jsonld`, `.rdf`
 or `.owl`. In the folder of plans a file with such an ending is refused unread, as `stray-file`. Outside it, each of these is parsed
@@ -223,12 +206,12 @@ set, and gives each part an address of its own and its class.
 
 **Where the files stand:** in a folder `goals/` beside the folders of the levels, one file for each set, named by its day,
 such as `2026-12-30.ttl`. A second set of one day has a letter as well: `2026-12-30-b.ttl`. A repository with no such folder has
-no goals, which is no fault. The plans command reads and checks the files with the plans. To write one, take its ids from
-`pnpm agent-tools:plans --ids <number>`, give each signature `plan:signedMark "new"`, and run `--stamp`, which writes the mark.
+no goals, which is no fault.  To write one, give each
+thing in it a new UUIDv7 as its id, and each signature `plan:signedMark "new"`.
 
 **The set in force** is worked out, and no file says it: the human engineer signed it, no signed set replaces it, and it is
 not accepted as complete. `goal-sets-in-force` refuses two such sets, so it is the newest. Another program finds it by
-`queries/answers/goals-in-force.rq`, and the command prints its goals. A set that is replaced or complete keeps its file.
+`queries/answers/goals-in-force.rq`. A set that is replaced or complete keeps its file.
 `goal-agreement-stays` holds each set, the signature of the human engineer and each acceptance to what the main branch has. The
 goals of that branch are compared only in the folder of plans that the check is given today. If that folder moves, its signed
 goals are not compared, and that is for a reviewer to see.
@@ -243,7 +226,7 @@ Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:tex
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
 comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
 which is of all but its `plan:hasAgreement`, `plan:state`, `plan:answersRequest` and `plan:hasPause`. The mark of a delivery plan carries a `plan:outlineMark` too, which no rule reads.
-`--stamp` writes both, that of an agreement first, since the version covers the agreement too: a plan that is agreed to
+The version covers the agreement too: a plan that is agreed to
 gets another version, and the agreement stands. The version also covers what a file of Turtle says and no page can: the
 entries that a text is cut into, what each is read as, the waits and the orders that they tell, and the id of each gain.
 An agreement covers the text that they make, and none of this.
@@ -255,9 +238,6 @@ but for the state, the requests, the pause, the version and the agreement itself
 then asked again. The context gives each word its whole address, and each address one word, or it is refused. The
 sections of a page count in no order. What a changed definition does to an agreed plan is not in its mark, so whoever
 reviews the change to the ontology looks for that.
-
-The program that runs the cases stamps each plan that a case changes, so a case says only what it
-changes.
 
 ## Naming a term
 
@@ -281,14 +261,6 @@ the program gives it its place in the closed list of each class of that domain: 
 A relation leads from one plan to another, so a query that follows any property at all from a plan, as `?plan ?any ?part`,
 finds other plans among its parts. For the parts alone, ask for a property that is under `plan:holds`:
 `?any rdfs:subPropertyOf plan:holds`.
-
-A relation that finds nothing breaks no rule, so each relation has cases of its own, in `cases/relations.json`: sets of
-plans, with statements that it has to make of them (`makes`) and that it may not (`makesNot`), each as
-`{name} property {name}`, by the names of the ids in `cases/ground.json`. A statement that the relation could never make,
-of an id that is not there or of a property that it does not make, is refused, since a twin that says one always passes.
-So is a set that breaks a rule.
-`pnpm agent-tools:plans:parts --relation <name>` names each part of it that no set misses. The `plans` command prints how
-many facts each relation made.
 
 ## What must end before what
 
@@ -366,7 +338,7 @@ Each level asks for its why, for its impact, and for a gain, of every plan, in w
 Why is asked in the words of the level. `plan-why` asks it of a delivery plan, a work plan and a job card. An initiative and a strategic plan last longer, so theirs ask what goes on for as long as nothing changes. That of a vision asks what people would have to live with, or go without, if nobody worked on the repository, since a vision may take up a chance and mend no fault. Its answer also stays true once much is done.
 
 `five-not-answered` refuses a text that holds the place of an answer. It reads the words of the form from the messages of the shapes, so a message that shows the form
-keeps its spelling: `` `- **When:** the situation in which they need it` ``, or a sentence that opens with ``Under `## Why`, write``. A case goes red when the words can no longer be found.
+keeps its spelling: `` `- **When:** the situation in which they need it` ``, or a sentence that opens with ``Under `## Why`, write``.
 Its list of words and phrases is matched over the whole text: `TBD, TODO`, `Not known yet.` and `See the plan above.` are refused, and one word that is not on the list lets a text pass. A number is such a word.
 
 `five-say-five` compares the five with each other, and `five-say-other-text` compares each of them, and `plan:happened` and `plan:notYet`, with the title, with `plan:summary`, with the `plan:text` and the `plan:shows` of each criterion, and with `plan:theVision`, `plan:outcome`, `plan:intent` or `plan:job`. All three leave out the words `Our own reading:` that open a text, and judge what follows. `five-not-answered` reads the `plan:text` and the `plan:shows` of each criterion too.
@@ -440,8 +412,7 @@ what it holds back, and of a `plan:ToldNoWait` its two things. Where a thing of 
 the id of that plan or job card. Of a `plan:ListOrder` it asks which plan or part
 holds the list, and what the order means. Of that and of an entry it asks for
 `plan:inOrder` where the order is ranked or done in turn, and nowhere else. Of all four classes it asks that their values are of the right kind.
-Whatever else is missing is let pass. One passing case reads an entry as all 19 kinds, each a `plan:EntryKind`, so it fails if one of them
-is no longer declared. And 19 cases each show that one kind is refused where the meaning of an order belongs.
+Whatever else is missing is let pass.
 
 **No field of a plan in Turtle holds a block of prose.** `plan:isProse` says in `planning.ttl` of each field whose value is a
 text whether it is prose. `ontology-prose` refuses a field of a plan, a part or a gain that does not say it, so a new one
@@ -472,8 +443,7 @@ cannot be forgotten. Three rules hold the plans to it:
   list, with its numbers.
 
 Two things pass, and only a reader can see them: two statements in one paragraph or one sentence, and a form that is set in another way than those named here, since the rule looks for patterns and does not read Markdown as a page does.
-Every plan of a repository is Turtle, and these rules look at it. The plans of the cases are pages, and a page has no word for an entry,
-so nothing in them is looked at but where a case writes entries itself. A record or a request is no plan, and is not looked at.
+Every plan of a repository is Turtle, and these rules look at it. A record or a request is no plan, and is not looked at.
 
 ## Which files a job card speaks of
 
@@ -545,7 +515,7 @@ A plan is read there as a page or as Turtle, as today's are. One that was the on
 for the ending, counts as moved. So does a file that one commit moved whole and a later one edited, as git tells it
 commit by commit since main, but not a page moved to `records/non-compliant-plans/`. So move a file in one commit, and
 edit it in the next: both in one commit, or in a branch that is squashed to one, may leave the file too little alike,
-and then it counts as gone. A plan that lay in `.agent/plans/` and is now a template or a case is gone too, however it
+and then it counts as gone. A plan that lay in `.agent/plans/` and is now a template is gone too, however it
 was moved. A Turtle file there that cannot be read stops the run, by the name `unreadable-on-main`.
 
 A plan there may have a field or a heading that no plan has today. What of it cannot be read is left out, and is said of the plan:
@@ -570,66 +540,12 @@ SELECT ?plan WHERE {
 }
 ```
 
-In a case, the plans lie at the top of their repository, until a change such as
-`{ "plansOf": "example", "lieIn": ".agent/plans/tiers/" }` puts them in the folder that a real repository has.
-
-In a case, main held nothing until a change says `"mainHeldThis": true`. It then held the plans and the lists as the changes
-before that one leave them, and the changes after it are today's.
-
-## Writing a case
-
-A case says only what it changes in the base set, and a block that several cases of a file share stands once, at the
-head of that file, under a name in plain words that says what the block does:
-
-- `texts` holds texts. A change names one in its `from`, `to` or `text`, as `{{shelf agreed}}`.
-- `steps` holds rows of changes. A case names one among its changes, as `{ "do": "the book is written out" }`.
-
-A repair restores what was delivered before, and nothing of the base set has been. So `cases/plans-that-ended/` holds a
-strategic plan that is done, with its work. A case that names one of its files or ids, such as `{yard-c}`, its
-criterion, has those plans too, on main as well as today. No other case has them.
-
-A name with one curly bracket on each side, such as `{shelf}`, is that of an id in `cases/ground.json`. A name that the
-file does not have is refused, and so are a block that no case uses and a text that names another. When a block is
-wanted for the second time, move it to the head of the file. `cases/rules/agreed.json` is written so, with each
-change on a line of its own.
-
-`at` names the places where the rule refuses, and `asksAt` those where it asks for a review. What other rules find in the
-same set stands in `also` and in `alsoAsks`. So a rule that goes back to refusing is seen.
-
-Where a file of the set cannot be read whole, what the rules find in it, in a plan that is linked with it, or in one below
-that, may follow from that file alone. It stands in `notCertain`, in the same form, with `, for a review` behind it where
-that is what the rule asks for. All of it is named, also the prose of a page, which in any other set only a case about prose
-has to name. What a rule finds that
-judges over every plan stands there too, wherever it finds it. What else is found in a plan that has no link to such a file is
-refused as ever, and stands in `also`. A print, and
-a set of a relation, has no `notCertain`: nothing that is not certain may be found there.
-
-Each is compared by its rule and its place alone. Where a part of the rule is there for what the message says, `says`
-gives for a place the message of the rule there, word for word. The program that takes out parts compares it too.
-
 ## Speaking of the human engineer
 
 These texts are public, so none speaks of the human engineer as a man, as a woman or as one known person. Write "the human
-engineer", "they" or "the agreement". `pnpm --filter @oaknational/agent-tools validate-planning-reference`, which CI runs,
-refuses a pronoun of one person, in a comment or inside a name in camel case too. It reads every file here but the cases,
-the pages of the plan skill but its evals, and the program in `agent-tools/src/plans/`. It reads no plan, which may quote
-somebody.
-
-## Running the cases
-
-The time of every case is the `now` of `cases/ground.json`. It is far ahead, so that the ids that a case makes up are of a
-time that is past.
-
-`pnpm planning-ontology:check` runs every case. CI runs every case too, in shares, each on a runner of its own. While you work on some of the rules, run theirs alone:
-
-```sh
-pnpm --filter @oaknational/agent-tools validate-planning-ontology --family order
-pnpm --filter @oaknational/agent-tools validate-planning-ontology --rule wait-cycle
-```
-
-Each may be given more than once, and both together. A name that is no rule's or no family's is an error.
+engineer", "they" or "the agreement". That holds for every file here
+and for the pages of the plan skill.
 
 ## Joining two lanes
 
 Take either `version.ttl`, since both lanes have stamped it and it holds nothing else.
-Then stamp again, with `pnpm agent-tools:plans --stamp-ontology`.

@@ -16,7 +16,7 @@ import { typeSafeEntries, typeSafeKeys } from '@oaknational/type-helpers';
 import { z } from 'zod';
 
 import { isJsonObject, parseJsonTextResult, type JsonObject } from '../core/json.js';
-import { keyHeldTwice } from '../plans/key-held-twice.js';
+import { keyHeldTwice } from '../core/key-held-twice.js';
 import {
   MAY_BE_NOT_KNOWN,
   type EventRefusal,

@@ -11,7 +11,7 @@ Two texts say what the node must hold, and this page does not repeat them:
 
 A strategic node lives in `.agent/plans/strategic/`, a delivery node in `delivery/` there, and a runbook in `runbooks/`. Its type never changes, and its file does not move while it is live.
 
-The estate validator checks the node when you push, and in CI. The plans command does not read it. The skill's last part has the command that runs the validator alone.
+The estate validator checks the node when you push, and in CI. The skill's last part has the command that runs the validator alone.
 
 What they leave unsaid:
 

@@ -105,83 +105,10 @@ pnpm agent-tools context-cost --glob '.agent/directives/*.md'
 pnpm agent-tools --log-json agent-identity --seed example-session-id-001
 ```
 
-`pnpm agent-tools:plans` checks plan files against the rules of the planning
-ontology. It prints which folder each repository's plans are read from, and what
-is wrong, from the vision down: a plan stands before those that it is above, and what is wrong in
-its own fields before what follows from its links. So mend the first fault first. Then it prints which delivery plans are in progress; which work plans wait
-for another or conflict with one, and with which;
-what is stated with nobody acting on it; and which proofs nobody writes yet, since they
-name no file, or one that is not there and that no plan writes. `--map` adds what serves
-what. With an error it prints only the requests, and the goals that no delivery plan advances yet. By itself it reads this repository's own plans. For another repository's,
-give `--root <repository>=<whole path>`, with the folder that holds them.
-`--files` gives the checkout of a repository whose files the plans name. A folder that a plan names is searched to its
-bottom, among the files that git lists, and may hold no plan that was not read. No link is followed, so a link to a folder
-counts as such a plan, and so does each place behind it.
-`--records` gives a folder of decision records or things in use. Each file there is one of these, as a page of Markdown or
-as Turtle, or is refused, also a `README.md`, and a page with a second record further down. Three things are passed over:
-`.DS_Store`, which macOS makes by itself; what is neither Turtle nor a record in `records/non-compliant-plans/`, since the
-human engineer had that one folder left out of the check; and a file that the run reads as something else, such as a plan.
-The command compares
-the plans with those of `origin/main` where the branch left it, and prints that commit. A merge that waits to be committed
-counts as made, of however many branches. A plan there in an older
-form is read as far as it goes, and the print names what could not be compared. One that cannot be read there is
-an error, also once it is mended here, since nobody can compare it with what it was. If main has been mended since, merge
-main into the branch. On main itself the plans are compared with those before its last merge, so there the error ends with
-the next merge after the mend. While a file that git tracks is changed there and in no commit, they are compared with those
-of its last commit. Where git tells of no change there and was told to say nothing of a file (`git update-index
---assume-unchanged` or `--skip-worktree`), the command does nothing but say how to undo that, since nobody can tell
-whether main is as committed.
-A local main that is ahead of `origin/main` is compared as a branch is, with main where it left that.
-A commit that main has only by a branch that it merged is refused where it is checked out by its id or
-as `main`, since main never stood there. Only a page of Markdown is told no more once it is moved, with the text that
-main has, to `records/non-compliant-plans/`, and the move counts once its new place is staged with `git add` and no other
-new file has that text. `--against` is for a
-repository with no remote: there it takes the branch `main`, and no other. Where there is a remote, the plans are compared
-with `origin/main` alone, as it was last fetched. Until it has been fetched the command does nothing but say how to fetch
-it, and a branch that is given is refused where it stands at another commit. A plan of today that cannot be
-read, or that is in Markdown, is an error too, which also says what is wrong with it on main. So is every page of
-Markdown in the folder of plans, a `README.md` too, also one that does not say that it is a plan: words about the plans stand
-outside that folder. So is a file that
-the disk does not give, one that is not UTF-8, one with another ending in the folder of plans, and a symbolic link, which is
-never followed. So, wherever it lies, is a file of Turtle that cannot be read, and the same data in another form (`.nt`, `.nq`,
-`.trig`, `.n3`, `.jsonld`, `.rdf` or `.owl`) that holds a plan or cannot be read. Outside the folder of plans a file with any
-other ending is not looked into. The rules get what can be read of each such file. What they find in it, in each plan that is linked with it,
-and in each that stands below it at any depth, may follow from what could not be read. So it is no error: the print has it
-under "Not certain until the files above are mended", with the files that it may follow from, and the other counts then say
-"at least". The print names each such file, and says of which ones no rule has judged
-anything. Where a file read whole shares an id with another, as far as that one can be read, neither is believed and both
-are told. One refused from the start (Markdown, or Turtle with no page) is left out alone, and the shared id is not told.
-Only where Markdown has the id of an entry, a gain or the like of the file read whole are both told, and neither is believed.
-A link to an id that stands in no file, those with such a fault among them, is an error. While one of these gives no id, and
-main knew none at its path, nobody can say where such a link leads. So it is not certain then, and nor is what is found in
-its plan, in those below that, or of a plan that only main has. What is found of a plan that stands in no file that was read
-is as certain as what is found in the files that name it. While any file
-cannot be read whole, nothing is certain that a rule finds which judges over every plan: the ontology says of a rule that it
-does, by `plan:judgesOver`. An error of another rule that rests on plans with no link to such a file may
-still follow from what could not be read, so the print says which errors to mend first, and names each plan that is linked
-with such a file, or that stands below it. A file with such a fault is known by the id that its text gives its plan, and by the one that
-its path had on main only where the text gives none: a started plan whose file holds another plan now is told as gone.
-The list of repositories and the register of requests stop the run where they cannot be read, since nobody then knows
-which plans and requests there are. `--stamp` writes into
-each plan a new version where its text has
-changed, and `--ids` prints new ids. The Coordinator who runs a delivery plan, or a repair that is in none,
-gives its work out, and who has taken it stands in no plan. It is a
-command of its own, and no topic of the unified entrypoint, which would
-otherwise load the graph engines for every topic. It reads the rules from
-`.agent/ontologies/planning` in the checkout that it is run in, and it needs
-`pnpm agent-tools:build` first. `--help` has the rest.
-
-`pnpm repo-validators:check` runs the same command from source over this
-repository's own plans, in `.agent/plans/tiers`. An error in one fails the check. Without a vision
-there, `planning-vision.ttl`, it is refused.
-
-The templates of the tiers of plan, in `.agent/skills/planning/plan/assets/minuteabouts`, are the plans of one made-up
-project, in Turtle. What they say is edited there. Their comments are made from the planning ontology: to change the
-words of one, change `.agent/ontologies/planning`.
-`pnpm --filter @oaknational/agent-tools validate-planning-reference` names the first line of each template that is not as
-the ontology makes it, and runs every rule over the plans. `pnpm repo-validators:check` runs it too.
-`validate-planning-reference:fix` writes the comments and the versions; run `pnpm skills:generate` after it, which copies
-the files beside the adapters of the skill.
+The new check of the plans is being built, and until it is there no command checks a plan. The rules stand in
+`.agent/ontologies/planning`. The templates of the tiers of plan, in
+`.agent/skills/planning/plan/assets/minuteabouts`, are the plans of one made-up project, in Turtle. Run
+`pnpm skills:generate` after a change to one, which copies it beside the adapters of the skill.
 
 `pnpm agent-tools:session-cost <session id> --project <folder>` prints what a Claude Code session has cost so far, at list price: the main session, each agent below it, and the sum. It writes no file and prints no text of a transcript. It needs `pnpm agent-tools:build` first. `--help` has the rest.
 

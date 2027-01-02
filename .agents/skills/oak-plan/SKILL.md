@@ -81,7 +81,7 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 ### 3. Make the file
 
-1. Start it with `pnpm agent-tools:plans --new <level> <file>`, [once the tools are built](#only-in-this-repository). The level is the tier, such as `job-card`. It prints what is missing. Fill it in by the comments of its template in `assets/minuteabouts/plans/`, with no other term. Take each further id from `--ids <number>`, and run `--stamp` after each change.
+1. Start it from a copy of the template of its tier in `assets/minuteabouts/plans/`. Fill it in by the comments there, with no other term. Give each thing in it a new UUIDv7 as its id.
 2. **A delivery plan stays `named`,** with its `p:hasCheckpoint` and `p:hasStage`, until it is written in full, before it starts, with its list of objectives. It has its first work plan from the start. No plan has a number for its turn: none starts before each plan in its `p:waitsFor` is `done`. Those that can safely run in parallel do so (rule `fd1269`). Otherwise take one (rule `3a4169`).
 3. **A work plan gets its file only when each thing that it waits for has one,** so that `p:waitsFor` can name it. Until then, see [the page on waiting](../../../.agent/skills/planning/plan/references/waiting.md).
 4. **Where a new work plan `p:serves` a delivery plan, write its id there too,** in what the pull request of a stage `p:carries`. With one stage, choose the `midpoint` again, near the middle, at each work plan added.
@@ -107,7 +107,7 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 ### 6. Check it
 
-Before each commit that changes a plan, stage every change under its `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error: one about a limit goes by the page on limits. A pass is no leave to start: the check does not hold the rules yet.
+Before each commit that changes a plan, read it against the shapes and the rules in `.agent/ontologies/planning/`: one about a limit goes by the page on limits. The new check of the plans is being built, and until it is there no command checks a plan.
 
 ### 7. Have it agreed
 
@@ -129,14 +129,13 @@ When a decision changes a plan, change it in the decision's own pull request, ne
 
 ## Done When
 
-- **Written or changed:** it is committed, and its check names no error: the plans command, or for an older node the estate validator.
+- **Written or changed:** it is committed, and for an older node the estate validator names no error.
 - **Made live:** its `p:state` says so, and the Goal lets its work start.
 - **Ended:** its `p:state` says how.
 - **No file:** whoever asked knows where it is settled, or the owner has the question of its place.
 
 ## Only in this repository
 
-- **The plans command** is `pnpm agent-tools:plans`, run in this checkout. It needs `pnpm agent-tools:build` first, and again after a pull.
-- **For another repository's plans,** give `--root <repository>=<path>`: its name without its owner, and the whole path of its `tiers` folder.
+- **No command checks a plan yet:** the new check is being built.
 - **The estate validator** is `pnpm --filter @oaknational/agent-tools validate-plan-corpus`.
 - **In `.agent/`:** `tiers/` is in `plans/`; the two strategies in `directives/`; reviewers in `memory/executive/invoke-code-experts.md`.

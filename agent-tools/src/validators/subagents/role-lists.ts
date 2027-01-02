@@ -15,9 +15,9 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import { readTurtle } from '../../plans/read-turtle.js';
-import type { TextFile } from '../../plans/file-system.js';
-import { RDF_TYPE, RDFS_LABEL } from '../../plans/vocabulary.js';
+import { readTurtle } from '../../rdf/read-turtle.js';
+import type { TextFile } from '../../core/read-files.js';
+import { RDF_TYPE, RDFS_LABEL } from '../../rdf/vocabulary.js';
 import { USAGE } from '../../usage-events/vocabulary.js';
 
 import {

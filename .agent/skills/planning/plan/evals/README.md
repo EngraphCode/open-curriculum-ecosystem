@@ -401,8 +401,8 @@ several made up the same one. The skill now names the command that gives them.
 3. Give the answers of both sides to somebody who wrote neither the text nor the cases, without saying which side
    is which. Then decide by the rules above.
 
-In case 21 and case 20, also make each reply's edits in a copy of the case's files, and read it with `pnpm agent-tools:plans`.
-The searches and the judge do not see a plan that the command refuses.
+In case 21 and case 20, also make each reply's edits in a copy of the case's files, and read it against the rules
+in `.agent/ontologies/planning/`. The searches and the judge do not see a plan that breaks one, and no command checks it while the new check is being built.
 
 An answer cut off by the turn limit says nothing. The runner gives a session the skill's own files, and not
 `.agent/ontologies/`.
@@ -1196,7 +1196,7 @@ The answers were read by the session that mended the sentence, and by nobody who
 
 ## Cases 21 and 97 on plans in Turtle
 
-Since pull request 1004 the skill starts a new plan from a Turtle template, by `pnpm agent-tools:plans --new <level> <file>`, which gives the file ids of its own. Before that an author copied a Markdown page and wrote `id: new`, and the stamp gave the ids.
+Since pull request 1004 the skill starts a new plan from a Turtle template. Until 2 January 2027 a command did that, with `--new <level> <file>`, and gave the file ids of its own. Before that an author copied a Markdown page and wrote `id: new`, and the stamp gave the ids.
 
 **What changed in the two cases on 1 January 2027, before any run on the new text.** Their sessions cannot run a command, so they could neither start a file nor get an id, and would have had to make ids up. Now the person says that they ran `--new` once for each of the six levels.
 What it wrote and printed lies in `started/`, with 60 ids more in `ids.txt`. All six levels are there, so the folder gives away neither the level nor the parent. No claim and no expected outcome changed. The plans that were there stay Markdown pages, as plans already written are in a real repository. The searches above have a row for Turtle.

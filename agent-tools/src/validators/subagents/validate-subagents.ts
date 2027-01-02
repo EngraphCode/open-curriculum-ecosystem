@@ -6,7 +6,7 @@ import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 
 import { resolveRepoRoot } from '../../core/repo-root.js';
-import type { TextFile } from '../../plans/file-system.js';
+import type { TextFile } from '../../core/read-files.js';
 import { readSubagentDeclaration } from '../../subagent-declarations/read-subagent-declaration.js';
 
 import {
