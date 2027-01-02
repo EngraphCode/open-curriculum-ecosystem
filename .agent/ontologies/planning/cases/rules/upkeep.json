@@ -121,14 +121,7 @@
     {
       "rule": "restores-accepted",
       "refused": [
-        {
-          "at": ["example/work-plans/alone.md"],
-          "changes": [
-            {
-              "do": "work on the first loans that is not done is repaired"
-            }
-          ]
-        },
+        {"at": ["example/work-plans/alone.md"], "changes": [{"do": "work on the first loans that is not done is repaired"}], "says": {"example/work-plans/alone.md": "This work restores a criterion of the strategic plan \"The first loans\" that nobody has accepted yet: that plan is not `done`, and no delivery plan that is `done` has the criterion in its `advances`. A repair puts back what worked before. What has not been delivered yet is new work: write it as a work plan that `serves` the delivery plan which is to bring it. If this repairs something that is in use, name that as the `thing` in `restores`. If the repair is not wanted any more, and the main branch does not have it, take the plan out."}},
         {
           "at": ["example/work-plans/alone.md"],
           "changes": [
@@ -526,21 +519,7 @@
     {
       "rule": "repair-of-paused",
       "refused": [
-        {
-          "at": ["example/work-plans/alone.md"],
-          "changes": [
-            {
-              "do": "the initiative of the ladder is paused"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "do": "the ladder is repaired by a work plan"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        },
+        {"at": ["example/work-plans/alone.md"], "changes": [{"do": "the initiative of the ladder is paused"}, {"mainHeldThis": true}, {"do": "the ladder is repaired by a work plan"}], "also": ["ended-with-unmet at example/strategic-plans/yard.md"], "says": {"example/work-plans/alone.md": "This repairs something of the initiative \"Every household reaches its roof\", which is `inactive`. Upkeep of what is paused waits until the initiative is `active` again. Until then, take it out if the main branch does not have it. Else make it `stopped`, with the reason. A job card cannot be stopped yet. If it cannot wait, ask the human engineer whether to make the initiative `active`."}},
         {
           "at": ["example/job-cards/ladder-line.md"],
           "changes": [

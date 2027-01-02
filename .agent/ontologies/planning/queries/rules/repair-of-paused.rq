@@ -25,5 +25,5 @@ WHERE {
     ?was rdf:type/rdfs:subClassOf* plan:EndedState .
   }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This repairs something of the initiative \"", ?title, "\", which is `", REPLACE(STR(?paused), "^.*#", ""), "`. Upkeep of what is paused waits until the initiative is `active` again. Until then, take a plan that has not started out again. If the work was started, make it `stopped`, with the reason. If it cannot wait, ask the human engineer whether to make the initiative `active`.") AS ?message)
+  BIND(CONCAT("This repairs something of the initiative \"", ?title, "\", which is `", REPLACE(STR(?paused), "^.*#", ""), "`. Upkeep of what is paused waits until the initiative is `active` again. Until then, take it out if the main branch does not have it. Else make it `stopped`, with the reason. A job card cannot be stopped yet. If it cannot wait, ask the human engineer whether to make the initiative `active`.") AS ?message)
 }

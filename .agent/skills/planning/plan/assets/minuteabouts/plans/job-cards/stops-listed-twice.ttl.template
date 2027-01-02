@@ -7,7 +7,7 @@
 # The first comment on a term says what it is. The next is what the check answers where it is missing or wrong, and the check may call the term by the word in brackets. Where only some values are allowed, a line for each says what it means. What this example does not use stands at the end.
 # The check counts the prose, which has at most 60 lines and 4,000 characters, and apart from it all else, which has at most 5,000 characters.
 # The file lies at `job-cards/<name>.ttl` in the folder of its repository's plans. To check it, run `pnpm agent-tools:plans` with `--root <repository>=<that folder>` for its repository, and for each that its plans are read with.
-# Where a card falls short, take its file out, and write a better card with an id of its own. A card with a step that writes code or a test names the skill `write-code` in `p:hasDocument`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first.
+# Where a card falls short, take its file out where the main branch does not have it, and write a better card with an id of its own. A card with a step that writes code or a test names the skill `write-code` in `p:hasDocument`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first.
 
 @prefix v: <https://example.org/oce/planning/version/> .
 @prefix : <https://example.org/oce/planning/> .

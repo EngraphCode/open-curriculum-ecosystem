@@ -99,7 +99,7 @@ plan:JobCard a owl:Class ;
   plan:maxCharacters 4000 ;
   plan:maxFrontMatter 5000 ;
   plan:ownAnswers "What the five add here to the plan above: what goes wrong without these steps, who uses their result, and what is different for them as soon as the card has been run. Repeat none of what stands above." ;
-  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an id of its own. A card with a step that writes code or a test names the skill `write-code` in `p:hasDocument`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first."@en .
+  skos:scopeNote "Where a card falls short, take its file out where the main branch does not have it, and write a better card with an id of its own. A card with a step that writes code or a test names the skill `write-code` in `p:hasDocument`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first."@en .
 
 # ---------------- what a plan holds
 

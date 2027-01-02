@@ -20,5 +20,5 @@ WHERE {
     FILTER NOT EXISTS { ?ended rdf:type/rdfs:subClassOf* plan:DroppedState }
   }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This work restores a criterion of the strategic plan \"", ?title, "\" that nobody has accepted yet: that plan is not `done`, and no delivery plan that is `done` has the criterion in its `advances`. A repair puts back what worked before. What has not been delivered yet is new work: write it as a work plan that `serves` the delivery plan which is to bring it. If this repairs something that is in use, name that as the `thing` in `restores`. If the repair is not wanted any more, take the plan out, since git holds it.") AS ?message)
+  BIND(CONCAT("This work restores a criterion of the strategic plan \"", ?title, "\" that nobody has accepted yet: that plan is not `done`, and no delivery plan that is `done` has the criterion in its `advances`. A repair puts back what worked before. What has not been delivered yet is new work: write it as a work plan that `serves` the delivery plan which is to bring it. If this repairs something that is in use, name that as the `thing` in `restores`. If the repair is not wanted any more, and the main branch does not have it, take the plan out.") AS ?message)
 }
