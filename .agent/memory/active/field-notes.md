@@ -1491,3 +1491,12 @@ Seen once.
   case of `initiative-serves` lists every plan below the initiative, and lacked the new one, so the push hook refused the
   push. What it changes: after a change to the base set, run `validate-planning-ontology` with no option before you call
   the job done, and not only the families that you think of.
+
+## 2027-01-02: timing a query of the plans check (an Implementer for 4cc331)
+
+Seen once.
+
+- **A query that is quick over plans with no fault can be very slow as soon as there is one.** `wait-cycle` took a few
+  milliseconds over a large set of plans in which nothing waited in a ring. With a ring planted among them it had not ended
+  after 100 seconds: its `FILTER NOT EXISTS`, with a path in it, ran once for each row that the ring gave. What it changes:
+  time a changed query twice over a large set of plans, as they are and with the query's own fault planted in them.
