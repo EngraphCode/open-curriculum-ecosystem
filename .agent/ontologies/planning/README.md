@@ -321,9 +321,10 @@ one place, or one into the other, compare their `plan:placeKey`: a folder has th
 and so has a path in another letter case. The key of what lies in a folder starts with the key of the folder.
 `plan:foundAs` says that the place is there, in the letter case that it is typed in. `plan:fileOf` leads to the plan whose
 own file the place is. Never compare a place with `plan:filePath`, which starts at the folder of plans, while a place
-starts at the name of the repository. What is wrong with a path is said by
-the program, as a `plan:PlaceFault`, and refused by the one rule `path-form`, so no shape has a pattern for a path. A rule
-that looks for the place passes over a path that is wrong, so that a person is told the cause alone.
+starts at the name of the repository. What is wrong with a path is refused by
+the one rule `path-form`, which reads it in the path itself. What can be told only from the files on the disk comes from the
+program still, as a `plan:PlaceFault`. A rule that looks for the place passes over a path that is wrong, so that a person is
+told the cause alone.
 
 ## A plan names only plans that are in the folder of plans
 

@@ -8,8 +8,8 @@ WHERE {
     plan:writes ?where .
   OPTIONAL { [] plan:placeName ?where ; plan:placeKey ?key }
   BIND(COALESCE(?key, CONCAT(REPLACE(REPLACE(LCASE(?where), "/+", "/"), "^/|/$", ""), "/")) AS ?file)
-  # A path is right where no fault of `path-form` can be read from its words.
-  FILTER(REGEX(?where, "^[A-Za-z0-9][A-Za-z0-9._-]*/.") && !REGEX(?where, "[*?\\\\#:]|%[0-9A-Fa-f]{2}|(^|/) | (/|$)|/([.]{0,2}/|[.]{1,2}$)|[\\p{Default_Ignorable_Code_Point}\\p{C}\\p{Zl}\\p{Zp}\\u2800]|[^ \\P{Zs}]"))
+  # A path is right where no fault of `path-form` can be read from its words. Where the program has named the place, its own faults below count alone, since it knows characters that are newer than the Unicode of this engine.
+  FILTER(BOUND(?key) || REGEX(?where, "^[A-Za-z0-9][A-Za-z0-9._-]*/.") && !REGEX(?where, "[*?\\\\#:]|%[0-9A-Fa-f]{2}|(^|/) | (/|$)|/([.]{0,2}/|[.]{1,2}$)|[\\p{Default_Ignorable_Code_Point}\\p{C}\\p{Zl}\\p{Zp}\\u2800]|[^ \\P{Zs}]"))
   FILTER NOT EXISTS { ?fault plan:faultOf ?subject ; plan:faultIn/plan:placeName ?where }
   # The path from the root of its repository as a pattern, in which each part may be left out from the end, so that it fits the file and each folder that holds it: `a(/b(/c)?)?`.
   BIND(REPLACE(REPLACE(LCASE(STRAFTER(?where, "/")), "/$", ""), "([.+()\\[\\]{}^$|])", "\\$1") AS ?typed)
@@ -24,13 +24,12 @@ WHERE {
       plan:mayMean ?around .
     FILTER(STRSTARTS(?file, ?around))
   }
-  # Where the program has taken the words of a command apart, its answer above counts alone.
-  FILTER NOT EXISTS {
+  # Where the program has read the card, its answer above counts alone, also for a command in which it found no word.
+  FILTER(BOUND(?key) || NOT EXISTS {
     ?subject plan:hasCriterion/plan:hasProof ?shown .
     ?shown plan:command ?command .
-    FILTER NOT EXISTS { ?word plan:saidBy ?shown ; plan:saidIn plan:command }
     FILTER(REGEX(LCASE(?command), ?pattern, "s"))
-  }
+  })
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("The card changes `", ?where, "`, and no `command` of a proof names that file, or a folder that holds it, as a word of its own. Name it in the `command` of a proof that looks at it, by its path from the root of the card's own repository. Where a proof reads it only inside a script in quotes, such as `node -e \"…\"`, add the path after the script too, as a word of its own at the end of the command.") AS ?message)
 }

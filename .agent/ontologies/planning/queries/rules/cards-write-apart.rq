@@ -13,9 +13,9 @@ WHERE {
   OPTIONAL { [] plan:placeName ?where ; plan:placeKey ?told }
   BIND(COALESCE(?told, CONCAT(REPLACE(REPLACE(LCASE(?where), "/+", "/"), "^/|/$", ""), "/")) AS ?there)
   FILTER(STRSTARTS(?here, ?there) || STRSTARTS(?there, ?here))
-  # A path is right where no fault of `path-form` can be read from its words. Which the faults are stands there.
-  FILTER(REGEX(?mine, "^[A-Za-z0-9][A-Za-z0-9._-]*/.") && !REGEX(?mine, "[*?\\\\#:]|%[0-9A-Fa-f]{2}|(^|/) | (/|$)|/([.]{0,2}/|[.]{1,2}$)|[\\p{Default_Ignorable_Code_Point}\\p{C}\\p{Zl}\\p{Zp}\\u2800]|[^ \\P{Zs}]"))
-  FILTER(REGEX(?where, "^[A-Za-z0-9][A-Za-z0-9._-]*/.") && !REGEX(?where, "[*?\\\\#:]|%[0-9A-Fa-f]{2}|(^|/) | (/|$)|/([.]{0,2}/|[.]{1,2}$)|[\\p{Default_Ignorable_Code_Point}\\p{C}\\p{Zl}\\p{Zp}\\u2800]|[^ \\P{Zs}]"))
+  # A path is right where no fault of `path-form` can be read from its words. Which the faults are stands there. Where the program has named the place, its own faults below count alone, since it knows characters that are newer than the Unicode of this engine.
+  FILTER(BOUND(?said) || REGEX(?mine, "^[A-Za-z0-9][A-Za-z0-9._-]*/.") && !REGEX(?mine, "[*?\\\\#:]|%[0-9A-Fa-f]{2}|(^|/) | (/|$)|/([.]{0,2}/|[.]{1,2}$)|[\\p{Default_Ignorable_Code_Point}\\p{C}\\p{Zl}\\p{Zp}\\u2800]|[^ \\P{Zs}]"))
+  FILTER(BOUND(?told) || REGEX(?where, "^[A-Za-z0-9][A-Za-z0-9._-]*/.") && !REGEX(?where, "[*?\\\\#:]|%[0-9A-Fa-f]{2}|(^|/) | (/|$)|/([.]{0,2}/|[.]{1,2}$)|[\\p{Default_Ignorable_Code_Point}\\p{C}\\p{Zl}\\p{Zp}\\u2800]|[^ \\P{Zs}]"))
   # The program also finds the faults that need the files themselves.
   FILTER NOT EXISTS { ?fault plan:faultOf ?subject ; plan:faultIn/plan:placeName ?mine }
   FILTER NOT EXISTS { ?fault plan:faultOf ?other ; plan:faultIn/plan:placeName ?where }
