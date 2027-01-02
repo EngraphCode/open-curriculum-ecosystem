@@ -7,7 +7,7 @@
 import path from 'node:path';
 
 import { select, withGraph, type OpenGraph, type Row } from '@oaknational/graph-validate';
-import { err, ok, type Result } from '@oaknational/result';
+import { err, map, ok, type Result } from '@oaknational/result';
 
 import { answersOf, readUnderErrors, type Answers, type AnswersUnderErrors } from './answers.js';
 import type { PlanningGraph } from './build-graph.js';
@@ -23,6 +23,7 @@ import {
 import { refuseUnknownGraphs } from './named-graphs.js';
 import { LIST_NAMES, linesOfLists, listOf, type ListLines, type ListName } from './own-lists.js';
 import type { ListContext, ReadRegisters } from './plan-line.js';
+import { fileOf } from './places.js';
 import { ONTOLOGY_FOLDER, QUERY_ENDING } from './read-ontology.js';
 
 /** Where the answer queries are, from the repository's root. */
@@ -150,7 +151,10 @@ function withLists<TAnswers>(
 /** The registers of a run that names no repository's lists. */
 const NONE_READ: ReadRegisters = { registers: [], withoutRegister: [], leftOut: [] };
 
-/** Ask only what is known also where a plan breaks a rule: the requests, and the upkeep with no agreement of its own. */
+/**
+ * Ask only what is known also where a plan breaks a rule: the requests, and the upkeep with no agreement of its own.
+ * A plan that was read in part is not told as having none, since an agreement may stand in what was not read.
+ */
 export function askUnderErrors(
   graph: PlanningGraph,
   queries: AnswerQueries,
@@ -162,7 +166,12 @@ export function askUnderErrors(
   if (!rows.ok) {
     return rows;
   }
-  const answers = readUnderErrors(underErrorRows(rows.value), graph.origins);
+  const read = readUnderErrors(underErrorRows(rows.value), graph.origins);
+  const inPart = new Set((graph.inPart ?? []).map(fileOf));
+  const answers = map(read, ({ withoutAgreement, ...requests }) => ({
+    ...requests,
+    withoutAgreement: withoutAgreement.filter(({ plan }) => !inPart.has(plan.place)),
+  }));
   return withLists(answers, known, rows.value, graph.origins, {
     ...registers,
     isUnderErrors: true,
