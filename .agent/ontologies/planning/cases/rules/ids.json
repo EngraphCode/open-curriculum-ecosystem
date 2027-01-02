@@ -442,16 +442,7 @@
     {
       "rule": "id-time",
       "refused": [
-        {
-          "at": ["example/work-plans/list.md"],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "{list-d}",
-              "to": "01941f29-7bff-7000-8000-000000000038"
-            }
-          ]
-        },
+        {"at": ["example/work-plans/list.md"], "changes": [{"in": "example/work-plans/list.md", "from": "{list-d}", "to": "01941f29-7bff-7000-8000-000000000038"}], "says": {"example/work-plans/list.md": "The `id` 01941f29-7bff-7000-8000-000000000038 says that it was made before 2025, or at a time that is still to come. An `id` begins with the time at which it was made, so it is made by the program and never typed by hand. Take a new one from `pnpm agent-tools:plans --ids 1`, and write it in every place that names the old one. For a job card, then run `pnpm agent-tools:plans --stamp` with the same roots, and use the `id` it gives."}},
         {
           "at": ["example/work-plans/list.md"],
           "changes": [
