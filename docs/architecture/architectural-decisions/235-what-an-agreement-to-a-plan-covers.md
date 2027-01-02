@@ -59,7 +59,8 @@ beside them in `queries/rules/`. What they decide, but that points 1 and 2 follo
 - **An agreed initiative as enough.** A strategic plan is a bet on how to bring a change about. To agree that the
   change is wanted is not to agree to the bet, and an agent could read "ready" on work that nobody had agreed.
 - **An agreement for all upkeep.** Small repairs then waited for a person while something was broken. The price of
-  the choice is that new work may pass as upkeep. The list is there so that the Coordinator and the reviewer look.
+  the choice was that new work might pass as upkeep, so the check listed what went ahead. No upkeep does now, by point 2, and
+  the list is gone.
 - **The kind of work as the plan gives it now.** A job of a plan that nobody agreed to could be renamed a bug fix,
   and started. So the check also asks what `main` has the work as.
 - **No question about finished work.** Work could then be done with no agreement, and pass once it had ended.

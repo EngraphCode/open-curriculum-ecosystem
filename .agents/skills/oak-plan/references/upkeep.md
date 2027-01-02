@@ -13,12 +13,12 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 
 | The work                                           | What it points to                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| One repair, or what an advisory still asks for     | A work plan, which `p:serves` a delivery plan                                      |
+| One repair, or what an advisory still asks for     | A work plan, which `p:serves` a delivery plan of the same `p:workKind`                                      |
 | A repair of closed steps, of two minutes at most   | A job card, which `p:serves` a work plan of upkeep                                 |
 | A repair too large for one work plan               | A delivery plan that `p:serves` a strategic plan. Its work plans serve it          |
 | Maintenance that a live plan's own work needs      | An ordinary work plan, which `p:serves` that delivery plan                         |
 | A batch of maintenance the size of a delivery plan | A delivery plan that `p:serves` the strategic plan it keeps, while that is open    |
-| Other maintenance of one thing                     | A work plan, which `p:serves` a delivery plan, or a job card under one where its steps are closed |
+| Other maintenance of one thing                     | A work plan, which `p:serves` a delivery plan of the same `p:workKind`, or a job card under one where its steps are closed |
 
 - **Upkeep stands under a plan, as all other work does.** Every delivery plan has `p:serves` and `p:advances`, and every work plan and job card has `p:serves`, whatever its `p:workKind`. If no delivery plan holds the work, write one first, under a strategic plan that the owner has agreed to. If no strategic plan can hold it, ask the owner where it belongs.
 - **`p:restores` may stand beside `p:serves`, and never in its place.** It says what the upkeep puts right or keeps, and only upkeep has it. It leads to one thing, by its id: by `p:toCriterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or by `p:toThing`, a thing in use. A thing in use is no plan. It has a page of its own in Markdown, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`. In this repository CI gives the command no such folder, and so refuses each plan that restores a thing in use, with `links-nowhere`. As long as that is so, leave `p:restores` out there, and name the thing in the words of the plan.

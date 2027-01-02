@@ -1,6 +1,6 @@
 # What has happened, and is no fault: a strategic plan under way has started as many delivery plans as its appetite allows,
 # an initiative has ended, and one thing is repaired for the third time or more. The thing is one in use, or a criterion of a
-# strategic plan. A repair counts from the time when it is to be carried out, so that a third is told while it is still in
+# strategic plan. What a plan and the one above it both restore is one repair, that of the one above. A repair counts from the time when it is to be carried out, so that a third is told while it is still in
 # hand. Maintenance keeps a thing in which nothing is broken, so it is no repair.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -47,6 +47,12 @@ WHERE {
         ?repair plan:workKind ?kind ;
           plan:state ?now .
         FILTER(?kind != plan:maintenance)
+        FILTER NOT EXISTS {
+          ?repair plan:serves/plan:toPlan ?whole .
+          ?whole plan:restores/(plan:toThing|plan:toCriterion) ?thing ;
+            plan:state ?nowOfWhole .
+          FILTER(?nowOfWhole IN (plan:open, plan:reopened, plan:live, plan:yielded, plan:done))
+        }
         OPTIONAL {
           ?repair plan:state plan:done .
           BIND(?repair AS ?made)

@@ -1,6 +1,6 @@
 /**
  * What the requests are, what is in progress, what waits for what and what conflicts with what, what is stated with
- * nobody acting on it, which proofs nobody writes yet, what goes ahead with no agreement, and what serves what: the rows of the answer queries, joined.
+ * nobody acting on it, which proofs nobody writes yet, and what serves what: the rows of the answer queries, joined.
  *
  * What a query already says is not judged again here.
  *

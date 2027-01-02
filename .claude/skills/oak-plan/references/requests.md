@@ -6,7 +6,8 @@ Read this before you write any plan or decision record. "The owner" is the human
 ideas on it too, as step 2 of that skill says.
 
 1. **Find the register.** `register_of_requests` in `.agent/plans/repositories.json` names its file. Where the
-   repository names none, ask whoever gave you the work for the ids of the requests that it answers.
+   repository names none, ask whoever gave you the work for the requests that it answers, and for the register that holds them. Where
+   the check reads no register, each request that a plan names is refused, and the print gives its id, with its plan.
 2. **Search it for each request that the plan would answer,** and read every wording of it. A later wording often says
    more. Where a later request took its place, follow that one.
 3. **Name each request that the plan or the record answers in `p:answersRequest`,** by its id. Where the plan answers only a part of one, say

@@ -512,9 +512,10 @@ is made up. One that was replaced is `settled` there, and has its `plan:replaced
 surely later: where both are of one day, each needs its time. What else the file holds is not
 read. A register that is named and is not there, or cannot be read, stops the run.
 
-A public repository names no register where the requests are private. Its plans still name a request by its id. The
+A public repository names no register where the requests are private. So a plan there names a request only where each run
+that checks it also reads the register of the repository that holds it. The
 program says as `plan:readsRequestsOf` of which repositories the register was read. Where one was, a plan that names a
-request which is in none is refused. Where none was, the print gives each id that could not be looked up, with its plan.
+request which is in none is refused. Where none was, each is refused too, and the print gives its id, with its plan.
 
 The print says how many requests each register holds, and first how many of the open ones no plan that was read names, or
 only plans that were stopped or retired, also where a plan breaks a rule. A decision record counts as a plan here. That

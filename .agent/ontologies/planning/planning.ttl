@@ -2275,7 +2275,7 @@ plan:servesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7223-a128-3d
   plan:whenLate "If the plan above is to be split, move only what has not started to the new one. If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
 plan:restoresStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-708e-a9de-2372be9e336b" ; plan:ofProperty plan:restores ; plan:staysFrom plan:onceStarted ;
   plan:fieldName "`criterion` or `thing` in `restores`" ;
-  plan:staysBecause "What a repair restores says whether it needs an agreement, and how often one thing was repaired." ;
+  plan:staysBecause "What a repair restores says how often one thing was repaired." ;
   plan:whenLate "If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
 plan:advancesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7941-a074-b7d596a34724" ; plan:ofProperty plan:advances ; plan:staysFrom plan:onceStarted ; plan:growsUntilEnded true ;
   plan:fieldName "`criterion` in `advances`" ;
