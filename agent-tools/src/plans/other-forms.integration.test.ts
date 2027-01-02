@@ -144,6 +144,28 @@ describe('a file of which nobody can tell whether it holds a plan', () => {
       json({ '@context': 'https://example.org/words.jsonld', '@type': 'WorkPlan' }),
       'form-not-read',
     ],
+    [
+      'has a space in the address of a plan, as JSON-LD',
+      'a.jsonld',
+      json({ '@id': 'the work', '@type': `${PLAN}WorkPlan` }),
+      'form-not-read',
+    ],
+    [
+      'has a space in its base address, as JSON-LD',
+      'a.jsonld',
+      json({
+        '@context': { '@base': 'https://example.org/our plans/' },
+        '@id': 'the-work',
+        '@type': `${PLAN}WorkPlan`,
+      }),
+      'form-not-read',
+    ],
+    [
+      'has a space in the name of a graph, as JSON-LD',
+      'a.jsonld',
+      json({ '@id': 'our plans', '@graph': [{ '@id': 'the-work', '@type': `${PLAN}WorkPlan` }] }),
+      'form-not-read',
+    ],
     ['is RDF/XML, which no program here reads', 'a.rdf', '<rdf:RDF/>', 'form-not-read'],
     ['is an ontology under the ending of OWL', 'a.owl', '<rdf:RDF/>', 'form-not-read'],
   ])('is refused where it %s', async (_, name, text, fault) => {

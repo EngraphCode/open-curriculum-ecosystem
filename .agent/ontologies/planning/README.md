@@ -102,10 +102,11 @@ folder of plans, every page of Markdown is, whatever it is called. The cases are
 path of a case's page with the ending `.ttl`.
 
 **So is a plan in another form of the same data,** which is a file whose name ends in `.nt`, `.nq`, `.trig`, `.n3`, `.jsonld`, `.rdf`
-or `.owl`. Each file of Turtle and of these, wherever it lies, is parsed and judged by what it says, however it writes its
-addresses. One that cannot be read is refused, since nobody can tell whether it holds a plan: as `bad-turtle` where it is Turtle,
-and else as `form-not-read`. No program here reads `.rdf` and `.owl`. Outside the folder of plans a file with any other ending is
-not looked into.
+or `.owl`. In the folder of plans a file with such an ending is refused unread, as `stray-file`. Outside it, each of these is parsed
+and judged by what it says, and so is each file of Turtle, wherever it lies, however it writes its addresses. One that cannot be
+read is refused, since nobody can tell whether it holds a plan: as `bad-turtle` where it is Turtle, and else as `form-not-read`.
+No program here reads `.rdf` and `.owl`. Outside the folder of plans a file with any other ending, such as `.json` or `.turtle`,
+is not looked into.
 
 The families of the rules that are queries:
 
