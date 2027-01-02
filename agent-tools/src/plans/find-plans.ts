@@ -132,20 +132,17 @@ export function tellPlan(
     : { field, types: typesIn(fields) };
 }
 
-/**
- * Whether a page of Markdown in the folder of plans is more than words about them: it gives a `type`,
- * whichever that is, or holds what only a plan has.
- */
-export const isMoreThanWords = (text: string, words: PlanWords): boolean =>
-  typesIn(readTop(text)).length > 0 || tellPlan(text, words) !== undefined;
-
 /** The words of the `type` of each front matter that something stands before. */
 const lateTypesIn = (text: string): readonly string[] =>
   lateFrontMatters(laidBare(text)).flatMap(({ typed }) => typesIn(readYaml(typed)));
 
-/** Whether a text has such a front matter that gives a level of plan or, where any type is refused, a type. */
-export const hasLatePlan = (text: string, { levels }: PlanWords, isAnyRefused: boolean): boolean =>
-  lateTypesIn(text).some((type) => isAnyRefused || levels.has(type));
+/** Whether a text has such a front matter that gives a level of plan. */
+const hasLatePlan = (text: string, { levels }: PlanWords): boolean =>
+  lateTypesIn(text).some((type) => levels.has(type));
+
+/** Whether a page of Markdown says that it is a plan, or has what only a plan has, at its head or further down. */
+export const isPlanPage = (text: string, words: PlanWords): boolean =>
+  tellPlan(text, words) !== undefined || hasLatePlan(text, words);
 
 /** Whether a text has such a front matter that gives the type of a record. */
 export const hasLateRecord = (text: string): boolean =>
@@ -157,7 +154,7 @@ export async function holdsPlan(
   words: PlanWords,
 ): Promise<boolean> {
   if (isMarkdown(file)) {
-    return tellPlan(text, words) !== undefined || hasLatePlan(text, words, false);
+    return isPlanPage(text, words);
   }
   // One that cannot be read is taken for a plan, so that it is not passed over in silence.
   if (isOtherForm(file)) {

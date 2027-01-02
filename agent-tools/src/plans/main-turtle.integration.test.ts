@@ -123,7 +123,7 @@ const planAt = (form: Form, said?: Said, place = `${TIERS}/plan`): Tree => ({
 
 /** Run over `alpha`, with these files on main and those today. Git says of none that it was moved, unless it is told. */
 async function run(onMain: Tree, today: Tree, moved: Tree = {}): Promise<CommandResult> {
-  const lists = { [LISTS]: LISTED, [`${TIERS}/README.md`]: 'Words about plans.' };
+  const lists = { [LISTS]: LISTED, [`${TIERS}/.DS_Store`]: 'left by macOS' };
   const there = Object.entries({ ...lists, ...today });
   const files = {
     ...ontology,

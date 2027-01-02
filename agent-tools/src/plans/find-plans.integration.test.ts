@@ -115,9 +115,13 @@ describe('a plan', () => {
   });
 });
 
-/** What is said of a file that is a plan in Markdown. */
+/** What is said of a page of Markdown that is refused: in the folder of plans, and elsewhere. */
 const notTurtle = (file: string): string =>
-  `- alpha/${file}: plan-not-turtle: A plan is Turtle, in a file whose name ends in .ttl, and this one is Markdown. Write it as Turtle at the same path but for the ending, and take the Markdown file out.`;
+  `- alpha/${file}: plan-not-turtle: A plan is Turtle, in a file whose name ends in .ttl, and this one is Markdown. ${
+    `/alpha/${file}`.startsWith(`${PLANS}/`)
+      ? 'Write it as a plan in Turtle, or move it out of the folder of plans.'
+      : 'Write it as Turtle at the same path but for the ending, and take the Markdown file out.'
+  }`;
 
 /** Every line on a plan in Markdown. */
 const onMarkdown = ({ output }: CommandResult): readonly string[] =>
@@ -132,6 +136,12 @@ describe('a plan in Markdown', () => {
     ['there under an ending in capitals', `${PLANS}/a.MD`, page],
     ['there in the README', `${PLANS}/README.md`, page],
     ['there with no front matter', `${PLANS}/a.md`, '# Words'],
+    ['there with no front matter, deep in it', `${PLANS}/work-plans/old/a.md`, '# Words'],
+    ['there in a README with words about the plans', `${PLANS}/README.md`, '# Our plans'],
+    ['there in a README deep in it', `${PLANS}/work-plans/README.md`, '# Our plans'],
+    ['there in a README that gives no type', `${PLANS}/README.md`, '---\ntitle: Ours\n---\n'],
+    ['there with no front matter, as .markdown', `${PLANS}/a.markdown`, '# Words'],
+    ['there with no front matter, as .mdx', `${PLANS}/a.MDX`, '# Words'],
     ['there with a front matter that is no good YAML', `${PLANS}/a.md`, '---\nid: [\n---\n'],
     ['there with no type', `${PLANS}/a.md`, page.replace('type: WorkPlan\n', '')],
     ['there with the type of a record', `${PLANS}/a.md`, '---\ntype: DecisionRecord\n---\n'],
@@ -190,13 +200,18 @@ describe('a plan whose front matter comes late', () => {
     ['a code fence that is never closed', under('# How\n\n```sh\npnpm check\n\n')],
     ['a fence in a list that is never closed', '1. Run:\n\n   ~~~\n   ---\n   type: WorkPlan\n   '],
   ])('is refused by its file, under %s', async (_, text) => {
-    for (const file of [`${PLANS}/README.md`, `${PLANS}/a.md`, '/alpha/docs/a.md']) {
-      const { exitCode, output } = await run({ [file]: text });
+    for (const [file, toDo] of [
+      [`${PLANS}/README.md`, 'move it out of the folder of plans'],
+      [`${PLANS}/a.md`, 'move it out of the folder of plans'],
+      ['/alpha/docs/a.md', 'code fence'],
+    ] as const) {
+      const result = await run({ [file]: text });
 
-      expect(exitCode).toBe(1);
-      expect(output.join('\n')).toMatch(
-        /^- alpha\/\S*(?:README|a)\.md: plan-not-turtle: .*code fence/mu,
-      );
+      expect(result.exitCode).toBe(1);
+      expect(onMarkdown(result)).toStrictEqual([
+        expect.stringContaining(notTurtle(file.slice('/alpha/'.length))),
+      ]);
+      expect(onMarkdown(result).join('')).toContain(toDo);
     }
   });
 
@@ -241,19 +256,37 @@ describe('a plan whose front matter comes late', () => {
     ['by four spaces', '# How\n\n    ---\n    type: WorkPlan\n    ---\n'],
     ['with lines across the page', '# How\n\n---\n\nThe `type` is WorkPlan.\n\n---\n\nMore.\n'],
   ])('is no fault of a page that shows one %s', async (_, text) => {
-    const files = { [`${PLANS}/README.md`]: text, '/alpha/docs/a.md': text };
+    const files = { '/alpha/.agent/plans/README.md': text, '/alpha/docs/a.md': text };
     const { exitCode, errors } = await run(files);
 
     expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
   });
 });
 
-describe('a page about the plans in their folder', () => {
-  it('may be a README with a front matter that gives no type', async () => {
-    const { exitCode } = await run({ [`${PLANS}/README.md`]: '---\ntitle: Ours\n---\n\n# Ours\n' });
+describe('a page that does not say that it is a plan', () => {
+  it.each<[string, string]>([
+    ['in the folder above that of the plans', '/alpha/.agent/plans'],
+    ['in the folder of old plans', '/alpha/records/non-compliant-plans'],
+    ['deep in the folder of old plans', '/alpha/records/non-compliant-plans/work-plans'],
+  ])('is no fault %s', async (_, folder) => {
+    const result = await run({
+      [`${folder}/README.md`]: '---\ntitle: Ours\n---\n\n# Ours\n',
+      [`${folder}/a.md`]: '# Words',
+    });
 
-    expect(exitCode).toBe(0);
+    expect(onMarkdown(result)).toStrictEqual([]);
+    expect(result).toMatchObject({ exitCode: 0, errors: [] });
   });
+
+  it.each(['non-compliant-plans', 'records/non-compliant-plans', 'archive'])(
+    'is refused in a folder %s that lies in the folder of plans',
+    async (folder) => {
+      const result = await run({ [`${PLANS}/${folder}/a.md`]: '# Words' });
+
+      expect(result.exitCode).toBe(1);
+      expect(onMarkdown(result)).toHaveLength(1);
+    },
+  );
 });
 
 describe('a page that is no plan', () => {
