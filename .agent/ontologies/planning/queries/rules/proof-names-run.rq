@@ -16,7 +16,7 @@ WHERE {
   OPTIONAL { ?subject a ?job . FILTER(?job = plan:WorkPlan) }
   # The words of the criterion are asked for to name it alone, so a criterion without any is judged too. Where its text stands in entries, the first names it. One text is there for the pages of the cases, and goes with them.
   OPTIONAL { ?criterion plan:text ?text }
-  OPTIONAL { ?entry plan:entryOf ?criterion ; plan:ofField plan:text ; plan:place 1 ; plan:text ?opening }
+  OPTIONAL { ?entry a plan:Entry ; plan:entryOf ?criterion ; plan:ofField plan:text ; plan:place 1 ; plan:text ?opening }
   BIND(COALESCE(CONCAT("The criterion \"", COALESCE(?text, ?opening), "\""), "A criterion with no text") AS ?named)
   BIND(BOUND(?file) AS ?given)
   BIND(BOUND(?line) AS ?told)

@@ -4,7 +4,7 @@
 # Where a text stands in an entry, the message names the who of that entry, since a plan may have several.
 # The words "Our own reading:" that open a text are left out.
 # It asks whether one field stands in for another, so each is compared whole: the entries of a field are joined in the order of their places. A copy is found however it is cut into entries, and two fields that share one statement pass.
-# A field as one text is asked for too. It is there for the pages of the cases, and goes with them. The who is one text everywhere.
+# A field as one text is asked for too, and where it is there it decides alone. It is there for the pages of the cases, and goes with them. The who is one text everywhere.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
@@ -27,7 +27,8 @@ WHERE {
         WHERE {
           SELECT ?holder ?first ?piece
           WHERE {
-            ?entry plan:entryOf ?holder ; plan:ofField ?first ; plan:place ?at ; plan:text ?piece .
+            ?entry a plan:Entry ; plan:entryOf ?holder ; plan:ofField ?first ; plan:place ?at ; plan:text ?piece .
+            FILTER NOT EXISTS { ?holder ?first ?whole }
           }
           ORDER BY ?at
         }
@@ -52,7 +53,8 @@ WHERE {
         WHERE {
           SELECT ?holder ?second ?piece
           WHERE {
-            ?entry plan:entryOf ?holder ; plan:ofField ?second ; plan:place ?at ; plan:text ?piece .
+            ?entry a plan:Entry ; plan:entryOf ?holder ; plan:ofField ?second ; plan:place ?at ; plan:text ?piece .
+            FILTER NOT EXISTS { ?holder ?second ?whole }
           }
           ORDER BY ?at
         }

@@ -1,6 +1,6 @@
 # Compares each property that the ontology says stays, always, once the plan has started or once it has ended, with what the main branch has for it: in a plan, in a criterion of it, in a proof of that, and in an entry that leads to a request.
 # A text that stands in entries is compared entry by entry: each has to be there at the same place, with the same words and the same layout beside them. One that moved to another place is told at both.
-# A field as one text is asked for too. It is there for the pages of the cases, and goes with them.
+# A field as one text is asked for too. Where a side has that text, it decides alone for that side, and its entries are passed over. It is there for the pages of the cases, and goes with them.
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -40,15 +40,17 @@ WHERE {
   } UNION {
     ?line plan:whenLate ?instead ; plan:ofProperty ?property .
     VALUES ?piece { plan:text plan:layoutBefore plan:layoutAfter }
-    GRAPH plan:onMain { ?entry plan:ofField ?property ; plan:entryOf ?holder ; plan:place ?place ; ?piece ?value }
-    FILTER NOT EXISTS { ?same plan:entryOf ?holder ; plan:ofField ?property ; plan:place ?place ; ?piece ?value }
-    OPTIONAL { ?other plan:entryOf ?holder ; plan:ofField ?property ; plan:place ?place ; ?piece ?stands }
+    GRAPH plan:onMain { ?entry a plan:Entry ; plan:ofField ?property ; plan:entryOf ?holder ; plan:place ?place ; ?piece ?value }
+    FILTER NOT EXISTS { GRAPH plan:onMain { ?holder ?property ?whole } }
+    FILTER NOT EXISTS { ?same a plan:Entry ; plan:entryOf ?holder ; plan:ofField ?property ; plan:place ?place ; ?piece ?value }
+    OPTIONAL { ?other a plan:Entry ; plan:entryOf ?holder ; plan:ofField ?property ; plan:place ?place ; ?piece ?stands }
     BIND(true AS ?lost)
   } UNION {
     ?line plan:whenLate ?instead ; plan:ofProperty ?property .
     VALUES ?piece { plan:text plan:layoutBefore plan:layoutAfter }
-    ?entry plan:ofField ?property ; plan:entryOf ?holder ; plan:place ?place ; ?piece ?value .
-    FILTER NOT EXISTS { GRAPH plan:onMain { ?same plan:entryOf ?holder ; plan:ofField ?property ; plan:place ?place ; ?piece ?value } }
+    ?entry a plan:Entry ; plan:ofField ?property ; plan:entryOf ?holder ; plan:place ?place ; ?piece ?value .
+    FILTER NOT EXISTS { ?holder ?property ?whole }
+    FILTER NOT EXISTS { GRAPH plan:onMain { ?same a plan:Entry ; plan:entryOf ?holder ; plan:ofField ?property ; plan:place ?place ; ?piece ?value } }
     BIND(false AS ?lost)
   }
   {
@@ -75,8 +77,8 @@ WHERE {
   ?line plan:fieldName ?field ; plan:staysBecause ?because .
   OPTIONAL { GRAPH plan:onMain { ?value plan:title|plan:text|plan:shows ?said } }
   OPTIONAL { ?value plan:title|plan:text|plan:shows|rdfs:label ?says }
-  OPTIONAL { GRAPH plan:onMain { ?opening plan:entryOf ?value ; plan:ofField ?in ; plan:place 1 ; plan:text ?opened } FILTER(?in IN (plan:text, plan:shows)) }
-  OPTIONAL { ?first plan:entryOf ?value ; plan:ofField ?within ; plan:place 1 ; plan:text ?opens . FILTER(?within IN (plan:text, plan:shows)) }
+  OPTIONAL { GRAPH plan:onMain { ?opening a plan:Entry ; plan:entryOf ?value ; plan:ofField ?in ; plan:place 1 ; plan:text ?opened } FILTER(?in IN (plan:text, plan:shows)) }
+  OPTIONAL { ?first a plan:Entry ; plan:entryOf ?value ; plan:ofField ?within ; plan:place 1 ; plan:text ?opens . FILTER(?within IN (plan:text, plan:shows)) }
   BIND(IF(isLiteral(?value), STR(?value), COALESCE(STR(?said), STR(?says), STR(?opened), STR(?opens), REPLACE(STR(?value), "^.*/planning/", ""))) AS ?shown)
   BIND(COALESCE(IF(?piece = plan:layoutBefore, "layout before an entry in the ", IF(?piece = plan:layoutAfter, "layout after an entry in the ", "")), "") AS ?beside)
   BIND(sh:Violation AS ?severity)
