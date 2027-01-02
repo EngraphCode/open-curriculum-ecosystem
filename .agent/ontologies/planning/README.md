@@ -380,8 +380,9 @@ An entry says in which field of which plan or part it stands, by `plan:ofField` 
 after the last entry of the field. `plan:readAs` says what it does in the plan, by a `plan:EntryKind`.
 
 `shapes/plan.ttl` and `shapes/gain.ttl` show how a rule asks for a field of prose, such as `plan:why`: it looks for an entry of
-that field with words in it. For now it takes the text of the field too, since the plans of the cases are pages, which
-have a text and no entry. That half goes with those pages. A rule that lets no such field stand refuses its text and its entries alike.
+that field with words in it or, in a rule that asks for less, one that is not empty. Where the text of the field is there, it
+decides alone, and no entry makes up for it. That half is there for the plans of the cases, which are pages, with a text and
+no entry, and it goes with them. A rule that lets no such field stand refuses its text and its entries alike.
 
 An entry leads to each wait by `plan:tellsWait`, and to each `plan:ToldNoWait` by `plan:tellsNoWait`. Both name their two things
 by `plan:firstThing` and `plan:thenThing`: in the one `thenThing` waits for `firstThing`, and in the other it does not. A

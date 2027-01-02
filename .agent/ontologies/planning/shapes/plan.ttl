@@ -6,9 +6,10 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # What holds for a plan at any of the six levels.
-# A plan in Turtle holds its prose in entries, so a rule on a field of prose here asks for an entry of that field with words in it.
-# Each such rule takes the text of the field too. That is there for the plans of the cases alone, which are pages, with a text and no
-# entry, and it goes with them.
+# A plan in Turtle holds its prose in entries, so a rule on a field of prose here asks for an entry of that field: one with words in
+# it where the pattern is `\\p{L}`, and one that is not empty where it is `\\S`.
+# Where the text of the field is there, it decides alone, and no entry makes up for it. That half of each rule is there for the plans
+# of the cases, which are pages, with a text and no entry, and it goes with them.
 
 rule:plan-title a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa54-76a1-9f44-9f4d7a0bc1c2" ;
@@ -32,9 +33,10 @@ rule:plan-summary a sh:NodeShape ;
   sh:targetClass plan:Plan ;
   sh:or (
     [ sh:path plan:summary ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
-    [ sh:path [ sh:inversePath plan:entryOf ] ;
-      sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:summary ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
-      sh:qualifiedMinCount 1 ]
+    [ sh:property [ sh:path plan:summary ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:summary ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
   ) ;
   sh:severity sh:Violation ;
   sh:message "Under the title, and above the first `##`, stands a paragraph that says what the plan is, to a reader who has nothing else open. In a vision: what the repository holds, and whom it is for. The vision itself stands under `## The vision`. In any other plan: the change, and how it will be done. Why it matters stands under `## Why`." .
@@ -45,9 +47,10 @@ rule:plan-why a sh:NodeShape ;
   sh:targetClass plan:DeliveryPlan , plan:WorkPlan , plan:JobCard ;
   sh:or (
     [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
-    [ sh:path [ sh:inversePath plan:entryOf ] ;
-      sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:why ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
-      sh:qualifiedMinCount 1 ]
+    [ sh:property [ sh:path plan:why ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:why ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
   ) ;
   sh:severity sh:Violation ;
   sh:message "Under `## Why`, write why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done." .
@@ -58,9 +61,10 @@ rule:plan-impact a sh:NodeShape ;
   sh:targetClass plan:Plan ;
   sh:or (
     [ sh:path plan:impact ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
-    [ sh:path [ sh:inversePath plan:entryOf ] ;
-      sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:impact ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
-      sh:qualifiedMinCount 1 ]
+    [ sh:property [ sh:path plan:impact ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:impact ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
   ) ;
   sh:severity sh:Violation ;
   sh:message "Under `## Impact`, write what changes for people, or in the world, once those who gain can do what their `Value` says." .
@@ -74,9 +78,10 @@ rule:plan-why-dropped a sh:NodeShape ;
       [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ;
       sh:or (
         [ sh:path plan:whyDropped ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
-        [ sh:path [ sh:inversePath plan:entryOf ] ;
-          sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:whyDropped ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
-          sh:qualifiedMinCount 1 ]
+        [ sh:property [ sh:path plan:whyDropped ; sh:maxCount 0 ] ,
+          [ sh:path [ sh:inversePath plan:entryOf ] ;
+            sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:whyDropped ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+            sh:qualifiedMinCount 1 ] ]
       ) ]
     [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ; sh:property
       [ sh:path plan:whyDropped ; sh:maxCount 0 ] ,
@@ -94,9 +99,10 @@ rule:plan-reconsider-when a sh:NodeShape ;
       [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ;
       sh:or (
         [ sh:path plan:reconsiderWhen ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
-        [ sh:path [ sh:inversePath plan:entryOf ] ;
-          sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:reconsiderWhen ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
-          sh:qualifiedMinCount 1 ]
+        [ sh:property [ sh:path plan:reconsiderWhen ; sh:maxCount 0 ] ,
+          [ sh:path [ sh:inversePath plan:entryOf ] ;
+            sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:reconsiderWhen ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+            sh:qualifiedMinCount 1 ] ]
       ) ]
     [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ; sh:property
       [ sh:path plan:reconsiderWhen ; sh:maxCount 0 ] ,
