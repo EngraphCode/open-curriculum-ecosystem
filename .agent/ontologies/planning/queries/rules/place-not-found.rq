@@ -64,6 +64,6 @@ WHERE {
   BIND(IF(?hasEnded,
     IF(?isProof && !?isDropped,
       CONCAT(?who, " has ended with what it promised, and one of ", IF(BOUND(?job), "the card's", "its"), " proofs runs `", ?where, "`, which is not there.", ?cure, " Until the file is there, leave the `state` ", IF(BOUND(?job), "of the job ", ""), "as it was."),
-      CONCAT(?who, " has ended, so nothing of it is still to be written, and it names `", ?where, "`, which is not there.", ?cure, " If the file was never made, ", IF(?isProof, "give this proof the `kind` `observation`, with no `runs` and no `command`.", "take its path out."))),
+      CONCAT(?who, " has ended, so nothing of it is still to be written, and it names `", ?where, "`, which is not there.", ?cure, " If the file was never made, ", IF(BOUND(?job), "take the card out, since nothing in it is changed.", IF(?isProof, "give this proof the `kind` `observation`, with no `runs` and no `command`.", "take its path out.")))),
     CONCAT("There is no `", ?where, "`, and no plan that is still to be carried out writes it: not this one, nor one under it, nor one that it waits for, nor the work plan of a job card. Mend the path, its capital letters too, or name the file in `writes` of the plan that makes it. If the file was there and is meant as it was then, add `at_commit` beside it, with the whole id of a commit at which git holds it.")) AS ?message)
 }

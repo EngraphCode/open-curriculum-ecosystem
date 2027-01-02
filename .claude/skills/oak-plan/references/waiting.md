@@ -23,4 +23,4 @@ Each of the three names a plan of the same level, by its id, through a link with
 
 ## Work that waits for something with no plan
 
-Such work has no file, whether it waits for a person's yes, for a pull request of others, or for a work plan that is not written yet. It is an entry of `p:intent` in its delivery plan, which says what the work is and what it waits for. Where all the work of a delivery plan waits so, that delivery plan has no file yet either, since it has its first work plan from the start: it is an entry of `p:intent` in its strategic plan.
+Such work has no file, whether it waits for a person's yes, for a pull request of others, or for a work plan that is not written yet. It is an entry of `p:intent` in its delivery plan, which says what the work is and what it waits for. Where all the work of a delivery plan waits so, that delivery plan has no file yet either, since it has its first work plan from the start: it is an entry of `p:summary`, with `p:readAs p:asPartToCome`, in its strategic plan.
