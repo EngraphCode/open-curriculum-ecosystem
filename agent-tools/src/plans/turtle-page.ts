@@ -54,7 +54,7 @@ function pageOf(plan: string, walk: Walk, comments: readonly string[]): string {
   refuseUnplaced(walk);
   // No line is folded, and no list is set in, so that the front matter is as short as it can be read.
   const yaml = stringify(front, { lineWidth: 0, indentSeq: false, singleQuote: true });
-  const noted = comments.map((comment) => `#${comment}\n`).join('');
+  const noted = comments.map((comment) => `# ${comment.trim()}\n`).join('');
   return `---\n${noted}${yaml}---\n\n${body}\n`;
 }
 

@@ -177,6 +177,7 @@ describe('a plan in Turtle', () => {
     ['no comment', 'p:title "Write the terms" ;', 0],
     ['the mark of one in a text', 'p:title "Write # 2: the terms" ;', 0],
     ['one on a line of its own', '# Agreed.\n  p:title "Write the terms" ;', 1],
+    ['one with no space', '#Agreed.\n  p:title "Write the terms" ;', 1],
     ['one that ends a line', 'p:title "Write the terms" ; # Agreed.', 1],
     ['three', '# One.\n  #\n  p:title "Write the terms" ; # Two: "three".', 3],
   ])('is counted with its comments, where it has %s', async (_, title, count) => {

@@ -1,4 +1,4 @@
-# Reads the number of comments in the front matter.
+# Reads the number of comments in the plan.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -7,5 +7,5 @@ WHERE {
   ?subject plan:frontMatterCommentCount ?count .
   FILTER(?count > 0)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("Comments in the front matter: ", STR(?count), ". No reader of the page sees one, and no rule reads it. Say it in a field or in the page, or take it out.") AS ?message)
+  BIND(CONCAT("Comments in this plan: ", STR(?count), ". No rule reads one. Say it in a field, or take it out.") AS ?message)
 }

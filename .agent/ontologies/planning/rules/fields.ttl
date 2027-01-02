@@ -9,7 +9,7 @@
 
 rule:comment-left a plan:Rule ;
   dcterms:identifier "01a2b074-ebed-7864-85de-f7d5887d76a0" ;
-  rdfs:comment "Reads the number of comments in the front matter." ;
+  rdfs:comment "Reads the number of comments in the plan." ;
   sh:severity sh:Violation .
 
 rule:field-datatype a plan:Rule ;

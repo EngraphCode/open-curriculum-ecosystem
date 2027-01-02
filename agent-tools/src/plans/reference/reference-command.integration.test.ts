@@ -210,6 +210,14 @@ describe('the comparison of the templates with the ontology', () => {
     expect(errors.join('\n')).toContain(NOTE);
   });
 
+  it('tells a fault in the Turtle by its line in the file, the comments counted', async () => {
+    const faulty = planOf('NotePlan', '2', 'Rain').replace('"Rain"', 'Rain');
+    const { exitCode, errors } = await run(await withNote(() => `# One.\n# Two.\n${faulty}`), []);
+
+    expect(exitCode).toBe(1);
+    expect(errors).toContainEqual(expect.stringMatching(/note\.ttl.* on line 10\b/u));
+  });
+
   it('takes the line ends of a Windows checkout for what they are', async () => {
     const windows = await withNote((text) => text.replaceAll('\n', '\r\n'));
 
