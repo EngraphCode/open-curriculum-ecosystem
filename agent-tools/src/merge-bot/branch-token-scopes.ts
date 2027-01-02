@@ -35,6 +35,30 @@ export const BRANCH_TOKEN_SCOPES = {
   },
 
   /**
+   * Reading a branch's pull requests and `refs/pull/N/head` of each: what
+   * `merge-bot retire` mints whenever a delete is due, a purely local one
+   * too. It requests no write of any kind, so the token that may delete is
+   * still minted only for a remote delete.
+   *
+   * ## Provenance, 2026-12-30
+   *
+   * One live read in the repository where this row was authored, under a
+   * token minted with this row alone, by the command's own reader: the mint
+   * was granted, and GitHub answered every pull request from one branch, the
+   * open ones into it, and `refs/pull/N/head` of a merged one and of a closed
+   * one. The repository is public, so this does not show that both
+   * permissions are needed, nor was a write tried under this row.
+   *
+   * On the same day the reader, under this row, also read the open pull
+   * requests of the repository that this one is a fork of, and found one
+   * that is there. That parent is public too: a private one was not tried.
+   */
+  'branch-retire-read': {
+    pull_requests: 'read',
+    contents: 'read',
+  },
+
+  /**
    * Reading one repository's refs through GitHub: its id, its default
    * branch's name and tip, and one branch ref, in one GraphQL query. It
    * requests no write of any kind.

@@ -262,7 +262,8 @@ are defined in `agent-tools/src/merge-bot/token-scopes.ts`:
 | `workflow-dispatch`         | `actions: write`                                              | dispatching the upstream carrier workflow; re-running a failed job                                                                                                                           |
 | `upstream-mirror-dispatch`  | `actions: write`, `contents: write`                           | dispatching the upstream mirror workflow: a dispatched run's own token is capped at the dispatching token's permissions, and the mirror run moves a reference with it                        |
 | `issue-work`                | `issues: write`                                               | opening, commenting on, labelling and closing an issue ([the commands](../../.agent/reference/merge-bot.md#on-an-issue))                                                                     |
-| `branch-retire`             | `contents: write`                                             | deleting one merged branch ref (what `merge-bot retire` mints itself, and only when its proof has planned a remote delete)                                                                   |
+| `branch-retire`             | `contents: write`                                             | deleting one proven branch ref (what `merge-bot retire` mints itself, and only when a remote delete is due)                                                                                  |
+| `branch-retire-read`        | `pull_requests: read`, `contents: read`                       | reading a branch's pull requests and the heads they keep, before a delete (what `merge-bot retire` mints itself, whenever a delete is due)                                                   |
 
 That table is a **mirror**, kept inline because a reader choosing a scope
 needs the read/write levels in front of them. `token-scopes.ts` is
@@ -635,53 +636,40 @@ as an operational failure:
 
 ## Retiring a merged branch
 
-`merge-bot retire` deletes every name a merged branch has: the local
-branch, its cached `origin` tracking ref and the remote branch. It deletes
-them only once each is proven an ancestor of the remote default branch's tip:
+`merge-bot retire` deletes every name a finished branch has: the local
+branch, its cached `origin` tracking ref and the remote branch.
 
 ```bash
 pnpm agent-tools merge-bot retire --branch <name>
+pnpm agent-tools merge-bot retire --branch <name> --abandoned-by "<where it was said>"
 ```
 
-- Every proof runs before any delete. No read writes a ref the command may
-  delete: a remote branch's objects arrive by an objects-only fetch.
-- Every read and write of the branch's names and commits runs with
-  replacement refs and grafts off (`GIT_NO_REPLACE_OBJECTS=1`,
-  `GIT_GRAFT_FILE=/dev/null`). Either can give a commit parents it does not
-  have, and a planted one would make an unmerged tip read as merged. The two
-  git reads before those, the `--branch` check's ref-format oracle and the
-  primary-checkout lookup, read no commit.
-- The remote branch goes first, as the bot, through GraphQL `updateRefs`
-  with the proven sha as `beforeOid`. That is a compare-and-swap on the
-  server, so a push landing after the proof is kept. The token is minted
-  only when a remote delete is due, with the `branch-retire` scope.
-- At the mint, GitHub must read the branch tip, and the default branch's
-  name and tip, in the bot's repository exactly as they were proven. This
-  binds the proofs to the repository the delete lands in, even when git's
-  traffic to `origin` is rewritten (`insteadOf`).
-- The remote delete's outcome is read back through GitHub, never taken from
-  GitHub's answer to the delete. The local names are deleted by
-  compare-and-swap (`update-ref --no-deref`) only once the remote reads back
-  absent, so a failure part-way leaves a state a re-run finishes. The
-  branch's config section goes once the branch has no local ref, as
-  `git branch -d` removes it; a section a failed removal left goes on the
-  re-run. The local name is read again just before the removal, once and
-  raw (`show-ref --exists`, so a dangling symbolic name counts), and a name
-  made since the proof keeps its section. The window between that read and
-  the removal is git's own: `git branch -d` has it too, since git keeps refs
-  and config in two stores with no joint write.
-- It refuses (exit 3, nothing deleted) a branch not proven merged, in use by
-  a worktree, or whose name or `origin` git could resolve to another ref or
-  repository; the list, the `--json` output and the exit map are the
-  command's own to state: `merge-bot retire --help`. It does not look for
-  open pull requests: that a branch is merged and unwanted is the caller's
-  judgement. It has no form for an unmerged branch: an explicitly abandoned
-  one, the other circumstance in which an agent may delete a remote branch
-  ([leaving a worktree](../../.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md)), is refused here and deleted singly, its tip
-  recorded and read again just before. The `coordination-fold` skill's cut step here has done these
-  proofs and deletes by hand (`git merge-base --is-ancestor` twice, a REST
-  delete as the bot, `git branch -d`); this command is that recipe with its
-  proofs made structural.
+**Before you run it, look whether the branch holds something that the human
+engineer asked for.** Such a branch never goes before that is on the default
+branch. No program can see it, so whoever runs the command answers for having
+looked.
+
+- Before any delete, each name needs a proof of its own that its commits are
+  kept. Either its tip is an ancestor of the remote default branch's tip, or it
+  is exactly `refs/pull/N/head` of a merged or closed pull request of the bot's
+  repository that had this branch as its head.
+- `--abandoned-by` is needed when the remote branch will be deleted and its tip
+  rests on a pull request that was closed without a merge, or merged into
+  another branch than the present default. It names a place that can be cited,
+  where somebody with the standing to say so abandoned the branch explicitly.
+- It refuses (exit 3, nothing deleted), among others, a tip with neither proof
+  and a branch in use by a worktree. It also refuses, whatever proves the tips,
+  while a pull request is open from the branch, into it, or from it into the
+  repository that the bot's is a fork of. It does not see one from the branch
+  into any other repository: whoever runs it looks for that.
+- It has no form for a tip that neither the default branch nor a finished pull
+  request keeps, abandoned or not.
+  [Leaving a worktree](../../.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md)
+  says what may be done then.
+
+How it proves, reads again and deletes, and every refusal, are in
+[the reference page](../../.agent/reference/merge-bot.md#retiring-a-merged-branch);
+the `--json` output and the exit map are in `merge-bot retire --help`.
 
 ## Running a gh command as the bot
 

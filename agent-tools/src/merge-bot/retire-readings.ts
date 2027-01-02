@@ -1,6 +1,6 @@
 import { err, ok, type Result } from '@oaknational/result';
 
-import type { RetireReadings, TipState } from './retire-decision.js';
+import type { RetireReadings } from './retire-decision.js';
 import {
   fetchRemoteObjects,
   isOnBase,
@@ -11,6 +11,7 @@ import {
 } from './retire-git-read.js';
 import type { RetireGit } from './retire-git-run.js';
 import { caseCollisionsOf, type ListedRef } from './retire-parse.js';
+import type { TipState } from './retire-proof.js';
 import { worktreesUsing } from './retire-worktrees.js';
 
 /**

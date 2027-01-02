@@ -1,4 +1,6 @@
+import type { RetirePlan } from './retire-decision.js';
 import type { DefaultBranchReading } from './retire-parse.js';
+import { describePullRequest, type Proof } from './retire-proof.js';
 
 /**
  * The outcome of `merge-bot retire`, its exit code, and how it is written.
@@ -29,22 +31,36 @@ export interface NameReports {
   readonly local: NameReport;
 }
 
+/** What each planned name rested on, and the citation the caller gave, if any. The program does not judge it. */
+export interface ProofReports {
+  readonly proofs: Readonly<Record<keyof NameReports, Proof | undefined>>;
+  readonly abandonedBy: string | undefined;
+}
+
+/** The proofs and the citation of a plan, as the report carries them. */
+export function proofReports(plan: RetirePlan): ProofReports {
+  return {
+    proofs: {
+      remote: plan.remote?.proof,
+      tracking: plan.tracking?.proof,
+      local: plan.local?.proof,
+    },
+    abandonedBy: plan.abandonedBy,
+  };
+}
+
+/** What a run that reached its deletes reports. */
+interface NamedOutcome extends ProofReports {
+  readonly branch: string;
+  readonly base: DefaultBranchReading;
+  readonly names: NameReports;
+}
+
 export type RetireOutcome =
-  | {
-      readonly kind: 'retired';
-      readonly branch: string;
-      readonly base: DefaultBranchReading;
-      readonly names: NameReports;
-    }
+  | ({ readonly kind: 'retired' } & NamedOutcome)
   | { readonly kind: 'absent'; readonly branch: string }
   | { readonly kind: 'refused'; readonly branch: string; readonly reason: string }
-  | {
-      readonly kind: 'partial';
-      readonly branch: string;
-      readonly base: DefaultBranchReading;
-      readonly names: NameReports;
-      readonly reason: string;
-    }
+  | ({ readonly kind: 'partial'; readonly reason: string } & NamedOutcome)
   | { readonly kind: 'failed'; readonly branch: string; readonly reason: string };
 
 const EXIT_CODES: Readonly<Record<RetireOutcome['kind'], number>> = {
@@ -64,10 +80,21 @@ function describeName(report: NameReport): string {
   return 'sha' in report ? `${report.state} at ${report.sha}` : report.state;
 }
 
-function nameLines(names: NameReports): string {
-  return (['remote', 'tracking', 'local'] as const)
-    .map((key) => `  ${key}: ${describeName(names[key])}\n`)
-    .join('');
+function describeProof(proof: Proof | undefined): string {
+  if (proof === undefined) {
+    return '';
+  }
+  return proof.kind === 'ancestor'
+    ? ' (proof: on the default branch)'
+    : ` (proof: ${describePullRequest(proof)})`;
+}
+
+/** One line for each name, with what became of it and its proof, then the citation when one was given. */
+function nameLines({ names, proofs, abandonedBy }: NamedOutcome): string {
+  const lines = (['remote', 'tracking', 'local'] as const).map(
+    (key) => `  ${key}: ${describeName(names[key])}${describeProof(proofs[key])}\n`,
+  );
+  return [...lines, abandonedBy === undefined ? '' : `  abandoned by: ${abandonedBy}\n`].join('');
 }
 
 /** The outcome as the two streams carry it. */
@@ -83,7 +110,7 @@ export function renderRetireOutcome(outcome: RetireOutcome, json: boolean): Rend
   }
   if (outcome.kind === 'retired') {
     return {
-      stdout: `retired: ${outcome.branch} (on ${outcome.base.name}@${outcome.base.sha})\n${nameLines(outcome.names)}`,
+      stdout: `retired: ${outcome.branch} (default ${outcome.base.name}@${outcome.base.sha})\n${nameLines(outcome)}`,
       stderr: '',
     };
   }
@@ -99,7 +126,7 @@ export function renderRetireOutcome(outcome: RetireOutcome, json: boolean): Rend
   return outcome.kind === 'partial'
     ? {
         stdout: '',
-        stderr: `merge-bot retire: ${outcome.branch} partly retired: ${outcome.reason}\n${nameLines(outcome.names)}`,
+        stderr: `merge-bot retire: ${outcome.branch} partly retired: ${outcome.reason}\n${nameLines(outcome)}`,
       }
     : { stdout: '', stderr: `merge-bot retire: ${outcome.reason}\n` };
 }

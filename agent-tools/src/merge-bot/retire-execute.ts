@@ -1,4 +1,5 @@
-import type { CasOutcome, PlannedDelete, RetirePlan } from './retire-decision.js';
+import type { CasOutcome } from './retire-classify.js';
+import type { PlannedDelete, RetirePlan } from './retire-decision.js';
 import {
   ABSENT,
   partialOutcome,
@@ -7,7 +8,12 @@ import {
   type ExecuteSeams,
   type Proven,
 } from './retire-execute-remote.js';
-import type { NameReport, NameReports, RetireOutcome } from './retire-report.js';
+import {
+  proofReports,
+  type NameReport,
+  type NameReports,
+  type RetireOutcome,
+} from './retire-report.js';
 
 /**
  * The retire command's writes, fail-secure: the remote first
@@ -123,13 +129,13 @@ export async function executePlan(
     local: local.report,
   };
   const reasons = problems.filter((problem) => problem !== undefined);
+  const { branch, base } = context;
+  const reported = { branch, base, names, ...proofReports(plan) };
   return reasons.length === 0
-    ? { kind: 'retired', branch: context.branch, base: context.base, names }
+    ? { kind: 'retired', ...reported }
     : {
         kind: 'partial',
-        branch: context.branch,
-        base: context.base,
-        names,
+        ...reported,
         reason: reasons.join('; '),
       };
 }

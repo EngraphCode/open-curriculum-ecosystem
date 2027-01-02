@@ -2,20 +2,24 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { BranchArgSeams } from '../branch-arg.js';
 import { runMergeBotCli } from '../cli.js';
-import type { GithubApiFetch } from '../mint-installation-token.js';
 import type { PushMint } from '../push-mint.js';
-import type { CasOutcome, RetireReadings, TipState } from '../retire-decision.js';
+import type { CasOutcome } from '../retire-classify.js';
+import type { RetireReadings } from '../retire-decision.js';
 import type { RetireGitPort } from '../retire-git-port.js';
+import type { TipState } from '../retire-proof.js';
 import { mintAnswering, mintFailing } from './push-cli-double.js';
+import { githubAnswering, type PullRequestAnswers } from './retire-pull-requests-double.js';
 
 /**
  * The doubles behind the `merge-bot retire` front-door tests. git is the
  * command's own port, answered by a constant world: what origin is set to,
  * what the readings are, who uses the branch, and what each ref's
  * compare-and-swap leaves, looked up by its full name. No argv, and no call
- * is recorded. GitHub gives one constant GraphQL answer for the run. The
- * mint is a fake that fails unless a case gives it one that answers, so a
- * run that must mint nothing proves it by its outcome, never by a count.
+ * is recorded. GitHub answers the reads of the pull requests from a table,
+ * and every other GraphQL call with one constant answer for the run. The mint
+ * always answers for the token that only reads, and fails for the one that
+ * deletes unless a case gives it one that answers, so a run that must not
+ * mint that one proves it by its outcome, never by a count.
  * Paths that need git or GitHub to change between calls run against real
  * git in the smokes.
  */
@@ -95,7 +99,7 @@ export const UNREADABLE: GitWorld = {
 };
 
 /** The port over a constant world. A ref the world holds no swap for answers a failure naming it. */
-function portOver(world: GitWorld): RetireGitPort {
+export function portOver(world: GitWorld): RetireGitPort {
   return {
     originUrls: () => Promise.resolve(world.originUrls),
     readings: () => Promise.resolve(world.readings),
@@ -125,11 +129,6 @@ export const GRAPHQL_ERROR: unknown = {
   errors: [{ message: 'Something went wrong while executing your query' }],
 };
 
-/** GitHub answering every call, all of them GraphQL once the mint is injected, with `graphql` at 200. */
-function githubAnswering(graphql: unknown): GithubApiFetch {
-  return () => Promise.resolve({ status: 200, json: () => Promise.resolve(graphql) });
-}
-
 /** A mint that answers `TOKEN`: what a run that must delete on the remote is given. */
 export const MINT_ANSWERING: PushMint = mintAnswering(TOKEN);
 
@@ -138,6 +137,11 @@ export const MINT_FAILING: PushMint = mintFailing();
 
 /** The mint every other run has: reaching it fails the run, so a refusal that reached it would not read as one. */
 const MINT_UNREACHED: PushMint = () => Promise.resolve(err(new Error('the mint was reached')));
+
+/** The two tokens: the one that reads as `read` answers, and the one that deletes as `remove` does. */
+function mintByScope(read: PushMint, remove: PushMint): PushMint {
+  return (config) => (config.scope === 'branch-retire-read' ? read : remove)(config);
+}
 
 export interface RetireRun {
   readonly exit: number;
@@ -149,8 +153,12 @@ export interface RetireRun {
 export interface RetireRunOptions {
   /** GitHub's one answer to every GraphQL call. */
   readonly graphql?: unknown;
-  /** The token mint; {@link MINT_UNREACHED} unless the run must delete on the remote. */
+  /** What it answers about the branch's pull requests; none unless told. */
+  readonly pullRequests?: PullRequestAnswers;
+  /** The mint of the token that deletes; {@link MINT_UNREACHED} unless the run must delete on the remote. */
   readonly mint?: PushMint;
+  /** The mint of the token that only reads; answers unless told. */
+  readonly readMint?: PushMint;
   readonly readConfigFileImpl?: (path: string) => string;
   /** The `--branch` check's seams; defaults to an oracle that accepts every name. */
   readonly branchArgSeams?: BranchArgSeams;
@@ -175,8 +183,8 @@ export async function runRetire(
     env: { HOME: '/test-home' },
     stdout: { write: (chunk: string) => out.push(chunk) > 0 },
     stderr: { write: (chunk: string) => errText.push(chunk) > 0 },
-    fetchImpl: githubAnswering(options.graphql ?? {}),
-    mintImpl: options.mint ?? MINT_UNREACHED,
+    fetchImpl: githubAnswering(options.graphql ?? {}, options.pullRequests),
+    mintImpl: mintByScope(options.readMint ?? MINT_ANSWERING, options.mint ?? MINT_UNREACHED),
     readConfigFileImpl: options.readConfigFileImpl ?? (() => IDENTITY_CONFIG),
     repoRoot: '/srv/repo',
     runGitImpl: () => 'worktree /srv/repo\n',

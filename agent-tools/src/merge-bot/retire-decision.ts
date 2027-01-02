@@ -1,5 +1,14 @@
-import { printable } from '../pr-watch/printable.js';
-import type { DefaultBranchReading, RemoteRefReading } from './retire-parse.js';
+import type { DefaultBranchReading } from './retire-parse.js';
+import {
+  asksForCitation,
+  describePullRequest,
+  proofOf,
+  proofStands,
+  pullRequestRefusal,
+  type Proof,
+  type PullRequestReadings,
+  type TipState,
+} from './retire-proof.js';
 
 /**
  * The retire decision: every reading `merge-bot retire` gathered, in; a
@@ -14,14 +23,16 @@ import type { DefaultBranchReading, RemoteRefReading } from './retire-parse.js';
  * things in.
  */
 
-/** One ref the decision proved on the default branch, with the sha it was proven at. */
+/** One ref the decision proved, with the sha it was proven at and the proof. */
 class Planned {
   readonly #ref: string;
   readonly #expectedSha: string;
+  readonly #proof: Proof;
 
-  constructor(ref: string, expectedSha: string) {
+  constructor(ref: string, expectedSha: string, proof: Proof) {
     this.#ref = ref;
     this.#expectedSha = expectedSha;
+    this.#proof = proof;
   }
 
   /** The full refname to delete. */
@@ -33,15 +44,14 @@ class Planned {
   get expectedSha(): string {
     return this.#expectedSha;
   }
+
+  /** What the delete rests on. */
+  get proof(): Proof {
+    return this.#proof;
+  }
 }
 
 export type PlannedDelete = Planned;
-
-/** A tip as read: its sha, and whether it is an ancestor of the default branch's tip. */
-export interface TipState {
-  readonly sha: string;
-  readonly onBase: boolean;
-}
 
 /** Everything the decision reads. A tip that does not exist is undefined. */
 export interface RetireReadings {
@@ -66,16 +76,14 @@ export interface RetirePlan {
   readonly remote: PlannedDelete | undefined;
   readonly tracking: PlannedDelete | undefined;
   readonly local: PlannedDelete | undefined;
+  /** Where the branch was said to be abandoned, as the caller cites it. */
+  readonly abandonedBy: string | undefined;
 }
 
 export type RetireDecision =
   | { readonly kind: 'refused'; readonly reason: string }
   | { readonly kind: 'absent' }
   | { readonly kind: 'plan'; readonly plan: RetirePlan };
-
-function planned(ref: string, tip: TipState | undefined): PlannedDelete | undefined {
-  return tip === undefined ? undefined : new Planned(ref, tip.sha);
-}
 
 /** A refusal decided before the tips are looked at, or undefined when none applies. */
 function standingRefusal(readings: RetireReadings): string | undefined {
@@ -100,132 +108,111 @@ const TIP_LABELS = [
   ['remote', 'the remote branch'],
 ] as const;
 
-/** Decide what to retire. */
-export function decideRetirement(readings: RetireReadings): RetireDecision {
+type Refused = Extract<RetireDecision, { kind: 'refused' }>;
+
+/** What git's readings settle alone, before GitHub is asked: a refusal, nothing to retire, or undefined. */
+export function decideFromGit(
+  readings: RetireReadings,
+): Exclude<RetireDecision, { kind: 'plan' }> | undefined {
   const standing = standingRefusal(readings);
   if (standing !== undefined) {
     return { kind: 'refused', reason: standing };
   }
-  const base = `${readings.base.name}@${readings.base.sha}`;
+  return TIP_LABELS.every(([key]) => readings[key] === undefined) ? { kind: 'absent' } : undefined;
+}
+
+/** The proof of each existing tip, or the refusal of the first that has none. */
+function proveTips(
+  readings: RetireReadings,
+  pulls: PullRequestReadings,
+): Omit<RetirePlan, 'abandonedBy'> | Refused {
+  const { branch, base } = readings;
+  const plan: Record<'local' | 'tracking' | 'remote', PlannedDelete | undefined> = {
+    local: undefined,
+    tracking: undefined,
+    remote: undefined,
+  };
   for (const [key, label] of TIP_LABELS) {
     const tip = readings[key];
-    if (tip !== undefined && !tip.onBase) {
+    if (tip === undefined) {
+      continue;
+    }
+    const proof = proofOf(tip, pulls);
+    if (proof === undefined) {
       return {
         kind: 'refused',
-        reason: `${label} is at ${tip.sha}, which is not an ancestor of ${base}: it holds commits the default lacks; surface it, never delete it`,
+        reason: `${label} is at ${tip.sha}, which is not an ancestor of ${base.name}@${base.sha}, nor exactly the head of a merged or closed pull request of this branch: it may hold commits kept nowhere else; surface it, never delete it`,
       };
     }
+    const ref = `refs/${key === 'tracking' ? 'remotes/origin' : 'heads'}/${branch}`;
+    plan[key] = new Planned(ref, tip.sha, proof);
   }
-  if (
-    readings.local === undefined &&
-    readings.tracking === undefined &&
-    readings.remote === undefined
-  ) {
-    return { kind: 'absent' };
-  }
-  return {
-    kind: 'plan',
-    plan: {
-      remote: planned(`refs/heads/${readings.branch}`, readings.remote),
-      tracking: planned(`refs/remotes/origin/${readings.branch}`, readings.tracking),
-      local: planned(`refs/heads/${readings.branch}`, readings.local),
-    },
-  };
+  return plan;
 }
 
-/** The remote ref re-read just before its delete, against the sha it was proven at. */
-export function classifyRemoteReread(
-  target: PlannedDelete,
-  reread: RemoteRefReading,
-): 'same' | 'absent' | 'moved' {
-  if (reread.kind === 'absent') {
-    return 'absent';
-  }
-  return reread.sha === target.expectedSha ? 'same' : 'moved';
-}
-
-/** What the remote delete left, read back after GitHub answered. */
-export type RemoteDeleteOutcome =
-  | { readonly kind: 'deleted' }
-  | { readonly kind: 'absent' }
-  | { readonly kind: 'unchanged' }
-  | { readonly kind: 'moved'; readonly sha: string }
-  | { readonly kind: 'replaced'; readonly sha: string };
-
-/**
- * Classify the remote delete by the ref read back, never by GitHub's answer
- * alone: a stale `beforeOid` answers a generic error, and a 5xx can follow a
- * delete that happened. The ref gone after an accepted delete is this
- * command's delete; gone after a refused one is reported absent, since
- * either another writer removed it or the delete happened behind an error.
- * A ref at another sha after an ACCEPTED delete was deleted and then
- * re-created (replaced); after a refused one, it moved after its proof, or
- * was re-created after a delete that happened behind the error, and which
- * is not known (moved).
- */
-export function classifyRemoteReadback(
-  target: PlannedDelete,
-  accepted: boolean,
-  readback: RemoteRefReading,
-): RemoteDeleteOutcome {
-  if (readback.kind === 'absent') {
-    return { kind: accepted ? 'deleted' : 'absent' };
-  }
-  if (readback.sha === target.expectedSha) {
-    return { kind: 'unchanged' };
-  }
-  return { kind: accepted ? 'replaced' : 'moved', sha: readback.sha };
-}
-
-/**
- * Whether the identity's repository, read through GitHub at the mint, has
- * the default branch the proofs were made on, by name and by tip. `origin`'s
- * traffic can be rewritten (`insteadOf`), so the repository git read may not
- * be the one the bot deletes in; equal shas make the proofs hold in both,
- * because ancestry is a fact about commits, not about repositories. That
- * holds because the proofs read the commits as they are: replacement refs
- * and grafts, which can give a commit other parents, are off for every read.
- */
-export function baseMismatch(
-  proven: DefaultBranchReading,
-  read: DefaultBranchReading | undefined,
+/** Why the remote delete needs a citation, or undefined when its proof stands without one. */
+function citationRefusal(
+  remote: PlannedDelete | undefined,
+  { base }: RetireReadings,
 ): string | undefined {
-  if (read?.name === proven.name && read.sha === proven.sha) {
-    return undefined;
-  }
-  const seen = read === undefined ? 'no default branch' : `${printable(read.name)}@${read.sha}`;
-  return `the bot's repository reads ${seen} as its default, not ${proven.name}@${proven.sha} as proven: origin's traffic reaches another repository, or the default moved; re-run`;
+  const proof = remote?.proof;
+  return proof?.kind === 'pull-request' && asksForCitation(proof, base.name)
+    ? `the remote branch rests on ${describePullRequest(proof)}, so its work is not shown to be on ${base.name}; give --abandoned-by <where it was said>: a place that can be cited, where somebody with the standing to say so abandoned it explicitly`
+    : undefined;
 }
 
-/** What a local compare-and-swap delete left behind. */
-export type CasOutcome =
-  | { readonly kind: 'deleted' }
-  | { readonly kind: 'absent' }
-  | { readonly kind: 'kept'; readonly sha: string }
-  | { readonly kind: 'unchanged'; readonly detail: string };
-
-/** A local compare-and-swap delete as run: its exit, the ref re-read after a failure, git's words. */
-export interface CasReading {
-  readonly exitedClean: boolean;
-  /** The ref's sha re-read after a non-zero exit; undefined when it is gone. */
-  readonly rereadSha: string | undefined;
-  readonly detail: string;
+/** Decide what to retire, from git's readings, GitHub's pull requests and the caller's citation. */
+export function decideRetirement(
+  readings: RetireReadings,
+  pulls: PullRequestReadings,
+  abandonedBy?: string,
+): RetireDecision {
+  const early = decideFromGit(readings);
+  if (early !== undefined) {
+    return early;
+  }
+  const open = pullRequestRefusal(readings.base, pulls);
+  if (open !== undefined) {
+    return { kind: 'refused', reason: open };
+  }
+  const proven = proveTips(readings, pulls);
+  if ('kind' in proven) {
+    return proven;
+  }
+  const uncited = abandonedBy === undefined ? citationRefusal(proven.remote, readings) : undefined;
+  if (uncited !== undefined) {
+    return { kind: 'refused', reason: uncited };
+  }
+  return { kind: 'plan', plan: { ...proven, abandonedBy } };
 }
 
-/**
- * Classify `update-ref -d <ref> <expected>` by the ref it left, never by its
- * text: git exits 1 when the ref was already gone, when it had moved, and
- * when it could not be locked. Only a ref at ANOTHER sha moved; one still at
- * the proven sha is a delete that failed, reported with git's words.
- */
-export function classifyCasOutcome(target: PlannedDelete, reading: CasReading): CasOutcome {
-  if (reading.exitedClean) {
-    return { kind: 'deleted' };
+/** The deletes a plan names, in the order they run. */
+const plannedDeletes = (plan: RetirePlan): readonly PlannedDelete[] =>
+  [plan.remote, plan.tracking, plan.local].filter((target) => target !== undefined);
+
+/** The numbers of the pull requests that a plan's deletes rest on. */
+export function pullRequestsRestedOn(plan: RetirePlan): ReadonlySet<number> {
+  return new Set(
+    plannedDeletes(plan).flatMap(({ proof }) =>
+      proof.kind === 'pull-request' ? [proof.number] : [],
+    ),
+  );
+}
+
+/** Why a plan no longer holds against the pull requests read again just before its deletes, or undefined. */
+export function pullRequestChange(
+  plan: RetirePlan,
+  base: DefaultBranchReading,
+  pulls: PullRequestReadings,
+): string | undefined {
+  const open = pullRequestRefusal(base, pulls);
+  if (open !== undefined) {
+    return open;
   }
-  if (reading.rereadSha === undefined) {
-    return { kind: 'absent' };
-  }
-  return reading.rereadSha === target.expectedSha
-    ? { kind: 'unchanged', detail: reading.detail }
-    : { kind: 'kept', sha: reading.rereadSha };
+  const fallen = plannedDeletes(plan).find(
+    ({ proof, expectedSha }) => !proofStands(proof, expectedSha, pulls),
+  );
+  return fallen?.proof.kind === 'pull-request'
+    ? `the ${describePullRequest(fallen.proof)} no longer reads as it did when it proved ${fallen.expectedSha}; re-run`
+    : undefined;
 }

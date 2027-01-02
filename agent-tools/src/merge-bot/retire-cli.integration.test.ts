@@ -149,7 +149,7 @@ describe('merge-bot retire, front door', () => {
     expect(run.err).toContain('the remote is unreadable');
   });
 
-  it('retires the local names with exit 0 and no mint when the remote has no such branch', async () => {
+  it('retires the local names with exit 0, minting no token that deletes, when the remote has no such branch', async () => {
     const run = await runRetire(['--branch', BRANCH, '--json'], LOCAL_WORLD);
 
     expect(run.exit).toBe(0);
@@ -162,6 +162,7 @@ describe('merge-bot retire, front door', () => {
         tracking: { state: 'deleted', sha: TRACKING_TIP },
         local: { state: 'deleted', sha: LOCAL_TIP },
       },
+      proofs: { tracking: { kind: 'ancestor' }, local: { kind: 'ancestor' } },
     });
   });
 

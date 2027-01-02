@@ -40,10 +40,11 @@ import type { MergeBotResolveInput } from './resolve-identity.js';
  * environment), no force, no `--no-verify`, default-branch targets refused
  * by name.
  *
- * `merge-bot retire` deletes a merged branch's names (local, cached
+ * `merge-bot retire` deletes a finished branch's names (local, cached
  * tracking, remote) once each is proven an ancestor of the remote default
- * branch's tip: the remote one as the bot by compare-and-swap, under the
- * `branch-retire` scope, minted only when that delete is due.
+ * branch's tip, or exactly the head that a finished pull request keeps: the
+ * remote one as the bot by compare-and-swap, under the `branch-retire`
+ * scope, minted only when that delete is due.
  *
  * `merge-bot pull-request` makes the bot's writes on a pull request's
  * conversation — open a draft, comment, reply, resolve a thread, mark

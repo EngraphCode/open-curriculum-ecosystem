@@ -357,7 +357,8 @@ merging, never by overwriting. It never touches branch tracking (its git argv
 is `push <remote> <commit>^{commit}:refs/heads/<branch>`): a lane branch cut with
 `--no-track` (no branch but the default tracks the default) shows
 no upstream in `git status -sb`, and the closeout retires it with `merge-bot retire
---branch <name>`, which proves its tip an ancestor of the default with no upstream set.
+--branch <name>`, which needs no upstream set to prove that its tip is on the default, or is
+exactly the head of a finished pull request.
 A fresh worktree needs its workspaces built before the pre-push gates pass
 (the standards ESLint plugin's `dist/` for lint; the agent-tools `dist/` for
 the CLI itself). Undraft; declare the review tally at open (pr-lifecycle

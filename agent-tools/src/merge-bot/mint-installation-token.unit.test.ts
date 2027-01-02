@@ -9,6 +9,7 @@ import {
   signAppJwt,
   type GithubApiFetch,
 } from './mint-installation-token.js';
+import { failureMessage } from './test-helpers/result-failure.js';
 import { TOKEN_SCOPES } from './token-scopes.js';
 
 const { privateKey, publicKey } = generateKeyPairSync('rsa', {
@@ -204,6 +205,21 @@ describe('mintInstallationToken', () => {
     }
   });
 
+  it.each([
+    { what: 'its lines apart', message: 'Not granted.\r\n\n  Ask an owner.' },
+    { what: 'nothing a terminal would obey', message: 'Not \u001Bgranted. Ask\u202E an owner.' },
+  ])("gives GitHub's explanation on one line, with $what", async ({ message }) => {
+    const result = await mintInstallationToken({
+      appJwt: 'j',
+      installationId: 1,
+      repoName: 'r',
+      permissions: TOKEN_SCOPES['pull-request-work'],
+      fetchImpl: fakeFetch([{ status: 422, body: { message } }], []),
+    });
+
+    expect(failureMessage(result)).toContain('Not granted. Ask an owner.');
+  });
+
   it('still reports the status when the error body is not the documented shape', async () => {
     const result = await mintInstallationToken({
       appJwt: 'j',
@@ -241,11 +257,11 @@ describe('mintInstallationToken', () => {
       repoName: 'r',
       permissions: TOKEN_SCOPES['pull-request-work'],
       fetchImpl: () =>
-        Promise.resolve({ status: 201, json: () => Promise.reject(new Error('bad body')) }),
+        Promise.resolve({ status: 201, json: () => Promise.reject(new Error('bad\n\u001Bbody')) }),
     });
     expect(result.ok).toBe(false);
     if (!result.ok) {
-      expect(result.error.message).toContain('non-JSON body');
+      expect(result.error.message).toContain('non-JSON body: bad body');
     }
   });
 

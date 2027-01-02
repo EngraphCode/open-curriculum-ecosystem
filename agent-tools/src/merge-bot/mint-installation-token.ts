@@ -3,6 +3,7 @@ import { createSign } from 'node:crypto';
 import { z } from 'zod';
 
 import { parseWithSchema } from '../core/schema-parse.js';
+import { printable } from '../pr-watch/printable.js';
 import { err, ok, type Result } from '@oaknational/result';
 import { readTokenAnswer, type TokenAnswer } from './mint-token-answer.js';
 import type { TokenPermissions } from './token-scopes.js';
@@ -102,6 +103,11 @@ export async function sendGithubRequest(
   }
 }
 
+/** Text from outside on one line: each run of white space is one space, and nothing a terminal would obey stays. */
+function onOneLine(text: string): string {
+  return printable(text.replaceAll(/\s+/gu, ' '));
+}
+
 /** Result-translating body read — the one boundary where a response body's rejection becomes a value. */
 export async function readJsonBody(
   response: { readonly json: () => Promise<unknown> },
@@ -112,7 +118,7 @@ export async function readJsonBody(
   } catch (error) {
     return err(
       new Error(
-        `${label} returned a non-JSON body: ${error instanceof Error ? error.message : String(error)}`,
+        `${label} returned a non-JSON body: ${onOneLine(error instanceof Error ? error.message : String(error))}`,
       ),
     );
   }
@@ -134,10 +140,10 @@ export async function githubErrorDetail(response: {
   return body.ok ? githubErrorDetailOf(body.value) : '';
 }
 
-/** {@link githubErrorDetail} for a body already read. */
+/** {@link githubErrorDetail} for a body already read, with nothing in it that a terminal would obey. */
 export function githubErrorDetailOf(body: unknown): string {
   const parsed = GITHUB_ERROR_BODY_SCHEMA.safeParse(body);
-  return parsed.success ? ` — ${parsed.data.message}` : '';
+  return parsed.success ? ` — ${onOneLine(parsed.data.message)}` : '';
 }
 
 /** The headers every bot call to GitHub's API sends: the media type, the bearer, a user agent, the pinned API version. */

@@ -4,6 +4,7 @@ import type { GithubApiFetch } from './mint-installation-token.js';
 import { decideRetirement, type PlannedDelete } from './retire-decision.js';
 import { readRemoteRefByApi, requestRefDelete } from './retire-github-api.js';
 import { failureMessage } from './test-helpers/result-failure.js';
+import { noPullRequests } from './test-helpers/retire-pull-requests-double.js';
 
 /**
  * The retire command's two GraphQL calls against GitHub: the re-read of the
@@ -23,16 +24,19 @@ function fetchAnswering(status: number, body: unknown): GithubApiFetch {
 const refusing: GithubApiFetch = () => Promise.reject(new Error('connection reset'));
 
 function plannedRemote(): PlannedDelete {
-  const decision = decideRetirement({
-    branch: 'feat/x',
-    base: { name: 'main', sha: 'b'.repeat(40) },
-    local: undefined,
-    tracking: undefined,
-    remote: { sha: SHA_A, onBase: true },
-    inUseBy: [],
-    caseCollisions: [],
-    symbolic: [],
-  });
+  const decision = decideRetirement(
+    {
+      branch: 'feat/x',
+      base: { name: 'main', sha: 'b'.repeat(40) },
+      local: undefined,
+      tracking: undefined,
+      remote: { sha: SHA_A, onBase: true },
+      inUseBy: [],
+      caseCollisions: [],
+      symbolic: [],
+    },
+    noPullRequests({ name: 'main', sha: 'b'.repeat(40) }),
+  );
   assert(
     decision.kind === 'plan' && decision.plan.remote !== undefined,
     'the fixture plans a remote delete',

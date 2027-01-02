@@ -3,22 +3,21 @@ import { err, ok, type Result } from '@oaknational/result';
 import { DEFAULT_BRANCH_NAMES } from './branch-arg.js';
 import type { GitActionInput } from './git-action-input.js';
 import { scrubbedCredentialEnv } from './git-credential-chain.js';
-import { realFetch } from './github-fetch.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
 import { namesGithubRepository, trustedOriginRepository } from './origin-repository.js';
 import { resolveGitContext } from './push-git.js';
 import { RefFormatOracleUnavailableError } from './ref-format.js';
 import { resolveBotIdentity, type BotIdentity } from './resolve-identity.js';
-import { parseRetireArgs, RETIRE_USAGE } from './retire-args.js';
-import { decideRetirement } from './retire-decision.js';
-import { executePlan } from './retire-execute.js';
+import { parseRetireArgs, RETIRE_USAGE, type RetireArgs } from './retire-args.js';
+import { decideFromGit } from './retire-decision.js';
 import { gitRetirePort, type RetireGitPort } from './retire-git-port.js';
+import { retireProven } from './retire-proven.js';
 import { exitCodeFor, writeRetireOutcome, type RetireOutcome } from './retire-report.js';
 
 /**
  * The `merge-bot retire` action: parse, bind, read, decide, write, report.
  * The argv contract and the usage text are in `retire-args.ts`; the proof is
- * `retire-decision.ts`; the writes are `retire-execute.ts`. Every read and
+ * `retire-decision.ts`, joined to GitHub in `retire-proven.ts`; the writes are `retire-execute.ts`. Every read and
  * write of the branch's names reaches git only through `retire-git-port.ts`.
  * Two git reads come before it and are the merge bot's shared seams, not the
  * port's: the `--branch` check's ref-format oracle (`branch-arg.ts`), and the
@@ -30,8 +29,10 @@ import { exitCodeFor, writeRetireOutcome, type RetireOutcome } from './retire-re
  * can still be rewritten (`insteadOf`), so the proofs are bound to that
  * repository again at the mint, by sha: the branch tip and the default
  * branch's name and tip must read there, through GitHub, exactly as proven.
- * When no remote delete is due nothing is minted, and the local names are
- * deleted on the proofs of the repository git's traffic reached.
+ * When no remote delete is due no token that can write is minted. The pull
+ * requests are always read through the bot's repository, under a read-only
+ * token of their own, and the default branch's name and tip with them, so a
+ * purely local delete is bound to that repository too.
  */
 
 /** Branch names refused before anything is read, compared case-insensitively: the default names, and HEAD. */
@@ -50,15 +51,6 @@ export interface RetireActionInput extends GitActionInput {
   readonly fetchImpl?: GithubApiFetch;
   /** git, as the command asks of it; defaults to real git in `repoRoot`. */
   readonly gitPort?: RetireGitPort;
-}
-
-/** Mint the `branch-retire` token: contents alone, asked for only when a remote delete is due. */
-async function mintToken(
-  identity: BotIdentity,
-  input: RetireActionInput,
-): Promise<Result<string, Error>> {
-  const minted = await input.mint({ ...identity, scope: 'branch-retire' });
-  return minted.ok ? ok(minted.value.token) : minted;
 }
 
 /**
@@ -152,12 +144,13 @@ async function retireAbsent(branch: string, port: RetireGitPort): Promise<Retire
       };
 }
 
-/** Everything after the argv: bind, read, decide, write. */
+/** Everything after the argv: bind, read git, and go on where git's readings leave a delete due. */
 async function retire(
-  branch: string,
+  args: RetireArgs,
   identity: BotIdentity,
   input: RetireActionInput,
 ): Promise<RetireOutcome> {
+  const { branch } = args;
   const port = await bindPort(branch, identity, input);
   if ('kind' in port) {
     return port;
@@ -166,22 +159,11 @@ async function retire(
   if (!readings.ok) {
     return { kind: 'failed', branch, reason: readings.error.message };
   }
-  const decision = decideRetirement(readings.value);
-  if (decision.kind !== 'plan') {
-    return decision.kind === 'absent'
-      ? retireAbsent(branch, port)
-      : { kind: 'refused', branch, reason: decision.reason };
+  const early = decideFromGit(readings.value);
+  if (early === undefined) {
+    return retireProven({ args, identity, input, port, readings: readings.value });
   }
-  return executePlan(
-    decision.plan,
-    { branch, base: readings.value.base },
-    {
-      git: port,
-      mintToken: () => mintToken(identity, input),
-      fetchImpl: input.fetchImpl ?? realFetch(),
-      repo: identity,
-    },
-  );
+  return early.kind === 'absent' ? retireAbsent(branch, port) : { ...early, branch };
 }
 
 export async function runRetireAction(
@@ -211,7 +193,7 @@ export async function runRetireAction(
       input.stderr.write(`merge-bot retire: ${identity.error.message}\n`);
       return 2;
     }
-    outcome = await retire(branch, identity.value, input);
+    outcome = await retire(parsed.value, identity.value, input);
   }
   writeRetireOutcome(outcome, json, input);
   return exitCodeFor(outcome);

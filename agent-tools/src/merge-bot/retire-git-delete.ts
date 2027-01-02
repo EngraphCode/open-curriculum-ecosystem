@@ -1,6 +1,7 @@
 import { err, ok, type Result } from '@oaknational/result';
 
-import { classifyCasOutcome, type CasOutcome, type PlannedDelete } from './retire-decision.js';
+import { classifyCasOutcome, type CasOutcome } from './retire-classify.js';
+import type { PlannedDelete } from './retire-decision.js';
 import { existsReading } from './retire-git-read.js';
 import { gitFailure, runGit, type RetireGit } from './retire-git-run.js';
 import { gitWords, parseRefListing, REF_LISTING_FORMAT } from './retire-parse.js';

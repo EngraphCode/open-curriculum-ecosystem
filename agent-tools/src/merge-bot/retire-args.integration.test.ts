@@ -7,7 +7,8 @@ import { ok } from '@oaknational/result';
 
 /**
  * The `merge-bot retire` argv contract: one required `--branch`, legal by
- * git's grammar AND inside the command's URL-safe name list, and `--json`.
+ * git's grammar AND inside the command's URL-safe name list, `--json`, and
+ * `--abandoned-by`, one printable line.
  * The ref-format oracle is an injected fake (a constant answer), so git's
  * grammar here is a table.
  */
@@ -22,8 +23,32 @@ describe('parseRetireArgs', () => {
   it('parses the full flag line', () => {
     expect(parseRetireArgs(['--branch', 'feat/branch-retire', '--json'], seams)).toEqual({
       ok: true,
-      value: { branch: 'feat/branch-retire', json: true },
+      value: { branch: 'feat/branch-retire', json: true, abandonedBy: undefined },
     });
+  });
+
+  it('reads where the branch was abandoned', () => {
+    const argv = ['--branch', 'a', '--abandoned-by', ' the comment that closed it '];
+
+    expect(parseRetireArgs(argv, seams)).toMatchObject({
+      ok: true,
+      value: { abandonedBy: 'the comment that closed it' },
+    });
+  });
+
+  it.each([
+    { what: 'missing', argv: [] },
+    { what: 'blank', argv: ['  '] },
+    { what: 'the next flag', argv: ['--json'] },
+    { what: 'two lines', argv: ['a\nb'] },
+    { what: 'two lines by a separator', argv: ['a\u2028b'] },
+    { what: 'a control character', argv: ['a\u001b[2J'] },
+    { what: 'given twice', argv: ['a', '--abandoned-by', 'b'] },
+  ])('refuses a citation that is $what', ({ argv }) => {
+    const parsed = parseRetireArgs(['--branch', 'a', '--abandoned-by', ...argv], seams);
+
+    expect(failureMessage(parsed)).toContain('--abandoned-by');
+    expect(failureMessage(parsed)).not.toContain('\u001b');
   });
 
   it('requires --branch: there is no current-branch default for a delete', () => {
