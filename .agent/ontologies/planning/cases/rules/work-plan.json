@@ -599,18 +599,7 @@
     {
       "rule": "work-plan-estimate-size",
       "refused": [
-        {
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "estimate_minutes: 8\n",
-              "to": "estimate_minutes: 11\n"
-            }
-          ],
-          "asksAt": [
-            "example/work-plans/list.md"
-          ]
-        }
+        {"changes": [{"in": "example/work-plans/list.md", "from": "estimate_minutes: 8\n", "to": "estimate_minutes: 11\n"}], "asksAt": ["example/work-plans/list.md"], "says": {"example/work-plans/list.md": "The `estimate_minutes` is over its limit, which is 10. Below 20, the plan is not refused. From 20, it is refused. Whoever goes past the limit stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does the job hold more than one concept, and is anything in it still undecided? Say in the pull request what came of it."}}
       ],
       "twins": [
         [
