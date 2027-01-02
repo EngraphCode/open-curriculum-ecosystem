@@ -1,7 +1,7 @@
 /** Git over a tree in memory: which checkout holds a folder, which files it has, and what main held. */
 
 import { err, ok, type Result } from '@oaknational/result';
-import { typeSafeEntries, typeSafeKeys } from '@oaknational/type-helpers';
+import { typeSafeEntries, typeSafeKeys, typeSafeValues } from '@oaknational/type-helpers';
 
 import type { GitRunner } from '../../coordination/git.js';
 import { withSlashes } from './tree.js';
@@ -19,6 +19,11 @@ export interface GitTree {
   readonly onMain?: Tree;
   /** Where files of main are now, by their paths there. */
   readonly moved?: Tree;
+  /**
+   * Where each commit since main moved files, by their paths before it, the first commit first, with nothing for one
+   * that it took out. Git then says of a file that was edited since that it is gone, and of its new place that it is new.
+   */
+  readonly steps?: readonly Tree[];
   /** What git says in place of that, by the first of its words that is a key here. */
   readonly says?: Readonly<Partial<Record<string, Result<string, Error>>>>;
 }
@@ -59,13 +64,34 @@ function changeOf(file: string, isThere: boolean, now: string | undefined): stri
   return isThere ? `M\0${file}` : `D\0${file}`;
 }
 
+/** What git prints of the files of today that main did not have, and to which it says that none was moved. */
+const newIn = (
+  { files, untracked = [], onMain = {}, moved = {} }: GitTree,
+  top: string,
+): string[] =>
+  typeSafeKeys(files)
+    .filter((file) => file.startsWith(top) && !untracked.includes(file))
+    .map((file) => file.slice(top.length))
+    .filter((file) => onMain[file] === undefined && !typeSafeValues(moved).includes(file));
+
+/** What git prints of a file that one commit moved or took out. */
+const stepOf = ([file, now]: readonly [string, string]): string =>
+  now === '' ? `D\0${file}` : `R100\0${file}\0${now}`;
+
+/** Whether a file is among those that are asked for after `--`, each asked for by its ending. */
+const isAskedFor = (file: string, flags: readonly string[]): boolean =>
+  flags
+    .slice(flags.indexOf('--') + 1)
+    .some((spec) => file.toLowerCase().endsWith(spec.slice(spec.lastIndexOf('*') + 1)));
+
 /** What git says of the files, where that is what it is asked. */
 function ofFiles(
-  { files, untracked = [], onMain = {}, moved = {} }: GitTree,
+  tree: GitTree,
   top: string,
   [verb = '', ...flags]: readonly string[],
   input: string,
 ): Result<string, Error> | undefined {
+  const { files, untracked = [], onMain = {}, moved = {}, steps = [] } = tree;
   const verbs: Readonly<Partial<Record<string, () => Result<string, Error>>>> = {
     'ls-files': () =>
       print(
@@ -76,22 +102,21 @@ function ofFiles(
       ),
     'ls-tree': () =>
       print(typeSafeKeys(onMain).map((file) => `100644 blob ${idOf(file)}\t${file}`)),
+    'diff-tree': () => print(steps.flatMap((step) => typeSafeEntries(step)).map(stepOf)),
     diff: () =>
-      print(
-        typeSafeEntries(onMain)
-          // Only the files that are asked for after `--`, each asked for by its ending.
-          .filter(([file]) =>
-            flags
-              .slice(flags.indexOf('--') + 1)
-              .some((spec) => file.toLowerCase().endsWith(spec.slice(spec.lastIndexOf('*') + 1))),
-          )
+      print([
+        ...typeSafeEntries(onMain)
+          .filter(([file]) => isAskedFor(file, flags))
           .filter(([file, text]) => files[`${top}${file}`] !== text)
           .map(([file]) => {
             const findsMoves = flags.some((one) => one.startsWith('--find-renames'));
             const isThere = files[`${top}${file}`] !== undefined;
             return changeOf(file, isThere, findsMoves ? moved[file] : undefined);
           }),
-      ),
+        ...newIn(tree, top)
+          .filter((file) => isAskedFor(file, flags))
+          .map((file) => `A\0${file}`),
+      ]),
     'cat-file': () => {
       const texts = new Map(typeSafeEntries(onMain).map(([file, text]) => [idOf(file), text]));
       return print(

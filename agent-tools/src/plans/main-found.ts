@@ -19,7 +19,13 @@ import { textsThen, type Past } from './main-files.js';
 import { noKnownType, type PlansThen } from './main-graph.js';
 import { mayHoldPlan, pagesThen } from './main-pages.js';
 import type { OnMain } from './on-main.js';
-import { isNotRead, LIST_PATH, readListsOnMain, type PlanLists } from './plan-lists.js';
+import {
+  HOME_OF_PLANS,
+  isNotRead,
+  LIST_PATH,
+  readListsOnMain,
+  type PlanLists,
+} from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import { isPlanFile, type Checkout } from './read-roots.js';
 import { isTurtle } from './turtle-page.js';
@@ -120,14 +126,16 @@ export function filesThen(
     return goals;
   }
   // A page that now lies where none is read is no plan of main either, so none is missed. What main had as
-  // Turtle is a plan of today's form, and going there does not take it out. Nor is a page outside the
-  // folder of plans a plan that now has the ending of a template or a case, which no plan has.
+  // Turtle is a plan of today's form, and going there does not take it out. Nor is a page that lay in
+  // no folder of plans, of today's or of an older one, a plan that now has the ending of a template or a case.
+  const isAmongPlans = (file: string): boolean =>
+    file.startsWith(HOME_OF_PLANS) || file.startsWith(plansFolder);
   const isOut = (file: string): boolean => {
     const now = past.moved.get(file) ?? file;
     return (
       isGoalFile(file, plansFolder) ||
       (isNotRead(now) && !isTurtle(file)) ||
-      (!mayHoldPlan(now) && !file.startsWith(plansFolder))
+      (!mayHoldPlan(now) && !isAmongPlans(file))
     );
   };
   return map(plansThen(past, today, isOut, words), (plans) => ({

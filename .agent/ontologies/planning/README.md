@@ -525,7 +525,11 @@ the plans of main, with the marks and the derived relations of them, and the lis
 places: what is asked of those stands outside.
 
 A plan is read there as a page or as Turtle, as today's are. One that was the one and is now the other, at the same path but
-for the ending, counts as moved. A Turtle file there that cannot be read stops the run, by the name `unreadable-on-main`.
+for the ending, counts as moved. So does a file that one commit moved whole and a later one edited, as git tells it
+commit by commit since main, but not a page moved to `records/non-compliant-plans/`. So move a file in one commit, and
+edit it in the next: both in one commit, or in a branch that is squashed to one, may leave the file too little alike,
+and then it counts as gone. A plan that lay in `.agent/plans/` and is now a template or a case is gone too, however it
+was moved. A Turtle file there that cannot be read stops the run, by the name `unreadable-on-main`.
 
 A plan there may have a field or a heading that no plan has today. What of it cannot be read is left out, and is said of the plan:
 `GRAPH plan:onMain { ?plan plan:leftOut plan:hasAgreement }` finds a plan whose agreement was there and could not be read,

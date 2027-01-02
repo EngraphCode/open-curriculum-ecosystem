@@ -4,36 +4,21 @@
  * @packageDocumentation
  */
 
-import { ok, type Result } from '@oaknational/result';
+import { map, ok, type Result } from '@oaknational/result';
 
 import { gitFails, type Compared } from './ask-of-main.js';
 import type { CouldNotRunError } from './command-result.js';
 import type { Stood } from './main-commit.js';
+import { movesSince, type Moves } from './main-moves.js';
 
 /** A commit of main, with how today's files differ from it. */
-export interface Past {
+export interface Past extends Moves {
   readonly compared: Compared;
   readonly commit: string;
   readonly stood: Stood;
   /** The name that git has for what each file held, by the file's path. */
   readonly files: ReadonlyMap<string, string>;
-  /** Where each file that was moved is now, by its path before. */
-  readonly moved: ReadonlyMap<string, string>;
-  /** The path of each file that is gone, and was not moved. */
-  readonly gone: ReadonlySet<string>;
 }
-
-/** How alike two files have to be for one to be the other, moved, however many files there are. */
-const DIFF = ['diff', '--name-status', '-z', '--find-renames=90%', '-l0'] as const;
-/** The files that may hold a plan, by their endings, the pages and Turtle, and those that one may have been moved to. */
-const MAY_HOLD_PLANS = [
-  ':(icase)*.md',
-  ':(icase)*.markdown',
-  ':(icase)*.mdx',
-  ':(icase)*.ttl',
-  ':(icase)*.template',
-  ':(icase)*.case',
-] as const;
 
 /** The files of a commit, from lines of `<mode> <type> <id>`, a tab and the path. A link holds no plan itself. */
 const filesIn = (printed: string): Past['files'] =>
@@ -47,28 +32,6 @@ const filesIn = (printed: string): Past['files'] =>
       }),
   );
 
-/**
- * Which files were moved since a commit, and where to, and which are gone. Each change is a letter and a path, or, for
- * a move, a letter and the two paths.
- */
-function changesIn(printed: string): Pick<Past, 'moved' | 'gone'> {
-  const parts = printed.split('\0');
-  const moved = new Map<string, string>();
-  const gone = new Set<string>();
-  for (let at = 0; at + 1 < parts.length;) {
-    const [change = '', file = '', now = ''] = parts.slice(at, at + 3);
-    const isMove = change.startsWith('R');
-    if (isMove) {
-      moved.set(file, now);
-    }
-    if (change === 'D') {
-      gone.add(file);
-    }
-    at += isMove ? 3 : 2;
-  }
-  return { moved, gone };
-}
-
 /** Read which files a commit of main had, where those are now that were moved, and which are gone. */
 export function pastOf(
   compared: Compared,
@@ -80,10 +43,13 @@ export function pastOf(
   if (!listed.ok) {
     return gitFails(compared, `which files main had at ${commit}`, listed.error);
   }
-  const differs = runGit([...DIFF, commit, '--', ...MAY_HOLD_PLANS], top);
-  return differs.ok
-    ? ok({ compared, commit, stood, files: filesIn(listed.value), ...changesIn(differs.value) })
-    : gitFails(compared, `what changed since ${commit}`, differs.error);
+  return map(movesSince(compared, commit), (moves) => ({
+    compared,
+    commit,
+    stood,
+    files: filesIn(listed.value),
+    ...moves,
+  }));
 }
 
 /** How many files git is asked for at once, so that what it prints stays well under the most that it may. */

@@ -18,7 +18,7 @@ import { readJson } from './read-json.js';
 import { isTurtle } from './turtle-page.js';
 
 /** The folder in which a repository keeps its plans, in folders of their own. */
-const HOME_OF_PLANS = '.agent/plans/';
+export const HOME_OF_PLANS = '.agent/plans/';
 
 /** Where the file is, from the top folder of the repository. */
 export const LIST_PATH = `${HOME_OF_PLANS}repositories.json`;
