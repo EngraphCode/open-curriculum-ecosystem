@@ -2,23 +2,28 @@
  * Finds the files of a repository that some globs name, as they are now and as they were at a commit.
  *
  * Both are found by the same globs, each from the root of the repository, among the files that git knows or could
- * take. So a file that git ignores is not found.
+ * take. So a file that git ignores is not found. A name that begins with a dot is found like any other.
  *
  * @packageDocumentation
  */
 
 import { posix } from 'node:path';
 
-import { collect, err, map, ok, type Result } from '@oaknational/result';
+import { err, map, ok, type Result } from '@oaknational/result';
 
 import { resolveRefToCommitSha, type GitRunner } from '../coordination/git.js';
-import { fileNotRead } from './read-files.js';
-import { OWN_RULES, type Finding, type TextFile } from './types.js';
+import { OWN_RULES, type Finding, type RefusedFile, type TextFile } from './types.js';
+
+/** A file, or a link to one or to a folder. */
+interface Listed {
+  readonly path: string;
+  readonly isLink: boolean;
+}
 
 /** The files of a disk. */
 export interface Disk {
-  /** The path of every file under a folder, each from that folder. */
-  readonly list: (folder: string) => Promise<Result<readonly string[], Error>>;
+  /** Every file and every link under a folder, each with its path from that folder. */
+  readonly list: (folder: string) => Promise<Result<readonly Listed[], Error>>;
   /** What a file holds. `missing` where there is no such file. */
   readonly read: (path: string) => Promise<Result<string, Error | 'missing'>>;
 }
@@ -35,12 +40,23 @@ export interface Search {
 }
 
 /** What the globs find, now and then. */
-interface Found {
-  readonly files: readonly TextFile[];
-  readonly before: readonly TextFile[];
-  /** Each file that could not be read, and each glob that finds no file. */
+export interface Found {
+  readonly files: readonly (TextFile | RefusedFile)[];
+  readonly before: readonly (TextFile | RefusedFile)[];
+  /** The whole id of the commit to compare with. */
+  readonly commit: string;
+  /** Each glob that finds no file. */
   readonly faults: readonly Finding[];
 }
+
+/** Why a link is not read: what it leads to would be read as two files. */
+export const IS_LINK = 'it is a link. Name the file that it leads to.';
+
+/** A dot in the eyes of a glob: `*` and `**` pass over a name that begins with a real one. */
+const DOT = '\u{e000}';
+
+const matches = (path: string, glob: string): boolean =>
+  posix.matchesGlob(path.replaceAll('.', DOT), glob.replaceAll('.', DOT));
 
 const split = (printed: string): readonly string[] => printed.split('\0').filter(Boolean);
 
@@ -54,41 +70,40 @@ const globFindsNothing = (glob: string): Finding => ({
 });
 
 /** Read the files that the globs find now. One that git knows and that is gone from the disk is not there. */
-async function findNow(
-  { top, disk }: Search,
-  paths: readonly string[],
-): Promise<Omit<Found, 'before'>> {
-  const files: TextFile[] = [];
-  const faults: Finding[] = [];
+async function findNow({ top, disk }: Search, paths: readonly string[]): Promise<Found['files']> {
+  const files: (TextFile | RefusedFile)[] = [];
   for (const path of paths) {
     const text = await disk.read(posix.join(top, path));
     if (text.ok) {
       files.push({ path, text: text.value });
     } else if (text.error !== 'missing') {
-      faults.push(fileNotRead(path, text.error.message));
+      files.push({ path, refused: text.error.message });
     }
   }
-  return { files, faults };
+  return files;
 }
 
-/** The files of a commit that are files, and no links, by what `git ls-tree -z` prints of them. */
-const filesIn = (printed: string): readonly string[] =>
+/** The files and the links of a commit, by what `git ls-tree -z` prints of them. */
+const filesIn = (printed: string): readonly Listed[] =>
   split(printed)
-    .filter((line) => line.startsWith('100'))
-    .map((line) => line.slice(line.indexOf('\t') + 1));
+    .filter((line) => /^1[02]0/u.test(line))
+    .map((line) => ({
+      path: line.slice(line.indexOf('\t') + 1),
+      isLink: line.startsWith('120'),
+    }));
 
 /** Read what the globs find at the commit. What has not changed since is as it is now, and git is not asked for it. */
 function findThen(
   { top, against, runGit }: Search,
   isWanted: (path: string) => boolean,
-  now: readonly TextFile[],
-): Result<readonly TextFile[], Error> {
+  now: Found['files'],
+): Result<Pick<Found, 'before' | 'commit'>, Error> {
   const commit = resolveRefToCommitSha({ ref: against, cwd: top, runGit });
   if (!commit.ok) {
     return commit;
   }
   const listed = map(runGit(['ls-tree', '-r', '-z', '--full-tree', commit.value], top), (printed) =>
-    filesIn(printed).filter(isWanted),
+    filesIn(printed).filter(({ path }) => isWanted(path)),
   );
   const changed = runGit(['diff', '--name-only', '--no-renames', '-z', commit.value], top);
   if (!listed.ok) {
@@ -99,22 +114,26 @@ function findThen(
   }
   const hasChanged = new Set(split(changed.value));
   const same = new Map(
-    now.filter(({ path }) => !hasChanged.has(path)).map(({ path, text }) => [path, text]),
+    now.flatMap((file) =>
+      'text' in file && !hasChanged.has(file.path) ? [[file.path, file]] : [],
+    ),
   );
-  return collect(
-    listed.value.map((path) => {
-      const known = same.get(path);
-      const text =
-        known === undefined ? runGit(['show', `${commit.value}:${path}`], top) : ok(known);
-      return map(text, (held) => ({ path, text: held }));
-    }),
-  );
+  const readThen = (path: string): TextFile | RefusedFile => {
+    const text = runGit(['show', `${commit.value}:${path}`], top);
+    return text.ok ? { path, text: text.value } : { path, refused: text.error.message };
+  };
+  return ok({
+    commit: commit.value,
+    before: listed.value.map(({ path, isLink }) =>
+      isLink ? { path, refused: IS_LINK } : (same.get(path) ?? readThen(path)),
+    ),
+  });
 }
 
 /** Find the files that the globs name. An error is given only where git gives no answer. */
 export async function findFiles(search: Search): Promise<Result<Found, Error>> {
   const { top, globs, runGit } = search;
-  const isWanted = (path: string) => globs.some((glob) => posix.matchesGlob(path, glob));
+  const isWanted = (path: string) => globs.some((glob) => matches(path, glob));
   const listed = map(
     runGit(['ls-files', '-z', '--cached', '--others', '--exclude-standard'], top),
     (printed) => [...new Set(split(printed))].filter(isWanted),
@@ -122,20 +141,19 @@ export async function findFiles(search: Search): Promise<Result<Found, Error>> {
   if (!listed.ok) {
     return listed;
   }
-  const { files, faults } = await findNow(search, listed.value);
-  const there = [...files, ...faults.map(({ subject }) => ({ path: subject }))];
-  const empty = globs.filter((glob) => !there.some(({ path }) => posix.matchesGlob(path, glob)));
-  return map(findThen(search, isWanted, files), (before) => ({
+  const files = await findNow(search, listed.value);
+  const empty = globs.filter((glob) => !files.some(({ path }) => matches(path, glob)));
+  return map(findThen(search, isWanted, files), (then) => ({
     files,
-    before,
-    faults: [...faults, ...empty.map(globFindsNothing)],
+    ...then,
+    faults: empty.map(globFindsNothing),
   }));
 }
 
 const isOfOntology = (path: string): boolean =>
   /\.(?:ttl|rq)$/u.test(path) && !path.startsWith('cases/');
 
-/** Read the files of an ontology, but for its cases. */
+/** Read the files of an ontology, but for its cases. A link is refused: a rule behind it would be passed over. */
 export async function readOntologyFolder(
   folder: string,
   disk: Disk,
@@ -144,8 +162,13 @@ export async function readOntologyFolder(
   if (!listed.ok) {
     return listed;
   }
+  const link = listed.value.find(({ path, isLink }) => isLink && !path.startsWith('cases/'));
+  if (link !== undefined) {
+    return err(new Error(`${link.path} is a link. Put the file or the folder itself there.`));
+  }
   const files: TextFile[] = [];
   for (const path of listed.value
+    .map((file) => file.path)
     .filter(isOfOntology)
     .toSorted((one, other) => one.localeCompare(other))) {
     const text = await disk.read(posix.join(folder, path));

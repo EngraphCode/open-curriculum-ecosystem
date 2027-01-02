@@ -12,18 +12,20 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { GitRunner } from '../coordination/git.js';
 import type { CommandRun } from '../core/terminal-output.js';
 import { checkFiles } from './check-files.js';
-import { findFiles, readOntologyFolder, type Disk } from './find-files.js';
+import { findFiles, readOntologyFolder, type Disk, type Found } from './find-files.js';
 import { lastWord } from './read-turtle.js';
-import type { Finding } from './types.js';
+import type { Checked, Finding } from './types.js';
 
 const USAGE = `graph-check --ontology <folder> [--against <commit or branch>] <glob>...
 
 Checks each Turtle file that a glob finds against every rule of an ontology, and prints every error of every file.
-A glob starts at the root of the repository. Put it in quotes, so that the shell leaves it as it is.
+A glob starts at the root of the repository. Put it in quotes, so that the shell leaves it as it is. It finds names
+that begin with a dot too. A file that git ignores is not found, even by its own name.
 
   --ontology  The folder of the ontology: its terms, its \`shapes/\` and its \`queries/\`.
   --against   What the rules compare with. Default: origin/main.
 
+The last line says how many files there were, now and at the commit, and how many rules ran.
 Ends with 0 where no error is found, 1 with any error, and 2 where nothing could be checked.`;
 
 /** What the command is run with. */
@@ -83,15 +85,28 @@ const lineOf = ({ rule, severity, subject, files, message, property }: Finding):
 const counted = (count: number, what: string): string =>
   `${count} ${what}${count === 1 ? '' : 's'}`;
 
-/** Print every finding, and then how many there are. */
-function report(findings: readonly Finding[], files: number): CommandRun {
+/** Say what was checked, so that nobody takes an empty comparison for a clean one. */
+function amountOf({ files, before, commit }: Found, { rulesRun, compares }: Checked): string {
+  const at = `at the commit ${commit.slice(0, 9)}`;
+  return [
+    `${counted(files.length, 'file')} of today`,
+    compares
+      ? `${counted(before.length, 'file')} ${at}`
+      : `none ${at}, since the ontology declares no graph for it`,
+    `${counted(rulesRun, 'rule')} run`,
+  ].join(', ');
+}
+
+/** Print every finding, and then how much was checked and how many there are. */
+function report(found: Found, checked: Checked): CommandRun {
+  const findings = [...found.faults, ...checked.findings];
   const errors = findings.filter(({ severity }) => severity === 'error').length;
   const warnings = findings.length - errors;
   return {
     exitCode: errors === 0 ? 0 : 1,
     output: [
       ...findings.map(lineOf),
-      `${counted(files, 'file')} checked: ${counted(errors, 'error')}, ${counted(warnings, 'warning')}.`,
+      `${amountOf(found, checked)}: ${counted(errors, 'error')}, ${counted(warnings, 'warning')}.`,
     ],
     errors: [],
   };
@@ -117,10 +132,10 @@ export async function runGraphCheck(input: CommandInput): Promise<CommandRun> {
   if (!found.ok) {
     return couldNotRun(`git gave no answer: ${found.error.message}`);
   }
-  const { files, before, faults } = found.value;
+  const { files, before } = found.value;
   const checked = await checkFiles({ ontology: ontology.value, files, before, now });
   if (!checked.ok) {
     return couldNotRun(checked.error.message);
   }
-  return report([...faults, ...checked.value.findings], files.length);
+  return report(found.value, checked.value);
 }

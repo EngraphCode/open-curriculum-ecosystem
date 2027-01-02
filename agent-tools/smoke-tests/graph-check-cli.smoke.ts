@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,7 +8,8 @@ import { hermeticGitEnv } from './hermetic-git-env.js';
 
 /**
  * CLI smoke for the built `graph-check` command, over a made-up ontology and a repository on disk: it prints what
- * breaks a rule and ends with 1, and answers a wrong call with how it is called.
+ * breaks a rule and ends with 1, refuses a link among the files and in the ontology, and answers a wrong call with how it
+ * is called.
  */
 
 const COMMAND = fileURLToPath(new URL('../dist/src/bin/graph-check.js', import.meta.url));
@@ -56,14 +57,17 @@ try {
     '-m',
     'books',
   );
+  symlinkSync('untitled.ttl', join(repository, 'shelf/link.ttl'));
   const faults = [
     ...judge(
       ['--ontology', 'rules', '--against', 'HEAD', 'shelf/*.ttl'],
       1,
-      'A book has a title.\n1 file checked: 1 error, 0 warnings.\n',
+      '1 rule run: 2 errors, 0 warnings.\n',
     ),
     ...judge([], 2, 'graph-check --ontology'),
   ];
+  symlinkSync('book.ttl', join(repository, 'rules/shapes/link.ttl'));
+  faults.push(...judge(['--ontology', 'rules', 'shelf/*.ttl'], 2, 'shapes/link.ttl is a link'));
   faults.forEach((fault) => process.stderr.write(`graph-check CLI smoke: ${fault}\n`));
   if (faults.length === 0) {
     process.stdout.write('graph-check CLI smoke OK: a fault printed, a wrong call answered\n');

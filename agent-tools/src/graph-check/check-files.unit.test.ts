@@ -45,12 +45,18 @@ const SERIES: TextFile = {
   text: `${ASKS}CONSTRUCT { ?book b:inSeries ?series } WHERE { ?book b:partOf ?part . ?part b:partOf ?series }`,
 };
 
+const LOST = rule(
+  'lost',
+  'GRAPH b:asItWas { ?subject a b:Book } FILTER NOT EXISTS { ?subject a b:Book }',
+);
+
 const GOOD = turtle('shelf/good.ttl', 'b:emma a b:Book ; b:title "Emma" .');
 const NO_TITLE = turtle('shelf/no-title.ttl', 'b:untitled a b:Book .');
+const AS_TERM = turtle('shelf/as-term.ttl', 'b:emma b:says <<( b:one b:partOf b:series )>> .');
 
 /** Check some files by the terms, the shapes and some more files of the ontology. */
 async function findingsOf(
-  files: readonly TextFile[],
+  files: CheckInput['files'],
   rules: readonly TextFile[] = [],
   more: Partial<CheckInput> = {},
 ) {
@@ -63,6 +69,9 @@ async function findingsOf(
   });
   return unwrapOrThrow(checked).findings;
 }
+
+/** Any message that holds a text. */
+const saying = (text: string): unknown => expect.stringContaining(text);
 
 const noTitle = {
   rule: `${RULES}has-title`,
@@ -108,6 +117,31 @@ it('tells a thing with no address by what leads to it', async () => {
   const file = turtle('a.ttl', 'b:emma b:hasLoan [ b:hasFine [ b:unpaid true ] ] .');
   const found = await findingsOf([file], [rule('unpaid', '?subject b:unpaid true .')]);
   expect(found).toMatchObject([{ subject: `${BOOKS}emma > hasLoan > hasFine`, files: ['a.ttl'] }]);
+});
+
+it('names the file of a finding that is about a file', async () => {
+  const empty: TextFile = { path: 'shelf/empty.ttl', text: '' };
+  const asks = rule(
+    'empty',
+    '?subject own:path ?path . FILTER NOT EXISTS { ?subject own:holds ?x }',
+  );
+  expect(await findingsOf([empty, GOOD], [asks])).toMatchObject([
+    { rule: `${RULES}empty`, files: ['shelf/empty.ttl'] },
+  ]);
+});
+
+it.each([
+  ['a shape and a query', [LOST], 2],
+  ['no rule that cannot be run', [LOST, { path: 'queries/rules/no-query.rq', text: 'SELECT' }], 2],
+  ['no shape where one is at fault', [LOST, turtle('shapes/x.ttl', 'rule:x sh:misspelt 1 .')], 1],
+])('counts the rules that ran: %s', async (_, rules, rulesRun) => {
+  const checked = await checkFiles({
+    ontology: [TERMS, SHAPES, ...rules],
+    files: [GOOD],
+    before: [],
+    now: '2027-01-02T10:00:00Z',
+  });
+  expect(unwrapOrThrow(checked)).toMatchObject({ rulesRun, compares: true });
 });
 
 it('runs no answer and no case of the ontology', async () => {
@@ -186,20 +220,87 @@ describe('what cannot be read or run', () => {
     ]);
   });
 
-  it('is not taken for something that was there before and is gone', async () => {
-    const lost = rule(
-      'lost',
-      'GRAPH b:asItWas { ?subject a b:Book } FILTER NOT EXISTS { ?subject a b:Book }',
-    );
-    const before = [turtle(broken.path, 'b:emma a b:Book .')];
-    expect(await findingsOf([broken], [lost], { before })).toMatchObject([
-      { rule: OWN_RULES.fileNotRead },
+  it('is an error for a file with what the engines of the rules refuse, and the others are checked', async () => {
+    const found = await findingsOf([AS_TERM, NO_TITLE]);
+    expect(found).toMatchObject([
+      { rule: OWN_RULES.fileNotRead, severity: 'error', files: ['shelf/as-term.ttl'] },
+      noTitle,
     ]);
   });
 
-  it('is a warning for a file as it was before, which nobody can mend there', async () => {
-    expect(await findingsOf([GOOD], [], { before: [broken] })).toMatchObject([
-      { rule: OWN_RULES.fileNotRead, severity: 'warning' },
+  it('is an error for a file that the disk refuses, with the reason', async () => {
+    const found = await findingsOf([{ path: 'shelf/shut.ttl', refused: 'it is shut.' }, NO_TITLE]);
+    expect(found).toMatchObject([
+      {
+        rule: OWN_RULES.fileNotRead,
+        files: ['shelf/shut.ttl'],
+        message: saying('it is shut.'),
+      },
+      noTitle,
+    ]);
+  });
+
+  it.each([
+    ['is no Turtle', broken],
+    ['holds what the engines refuse', AS_TERM],
+    ['git does not give', { path: 'shelf/shut.ttl', refused: 'it is shut.' }],
+  ])(
+    'is an error for a file at the commit that %s, and the others are compared',
+    async (_, file) => {
+      const found = await findingsOf([GOOD], [LOST], { before: [file, NO_TITLE] });
+      expect(found).toMatchObject([
+        {
+          rule: OWN_RULES.fileNotRead,
+          severity: 'error',
+          files: [file.path],
+          message: saying('At the commit'),
+        },
+        { rule: `${RULES}lost`, subject: `${BOOKS}untitled` },
+      ]);
+    },
+  );
+
+  it('leaves to the ontology what a file that cannot be read today means for what was there before', async () => {
+    const before = [turtle(broken.path, 'b:emma a b:Book .')];
+    const lenient = rule(
+      'lost-for-sure',
+      `GRAPH b:asItWas { ?subject a b:Book . ?file own:holds ?subject } FILTER NOT EXISTS { ?subject a b:Book }
+       FILTER NOT EXISTS { ?file own:notRead true }`,
+    );
+    expect(await findingsOf([broken], [LOST, lenient], { before })).toMatchObject([
+      { rule: OWN_RULES.fileNotRead },
+      { rule: `${RULES}lost`, files: [broken.path] },
+    ]);
+  });
+
+  it('is told to the rules on the side where it could not be read, with its path', async () => {
+    const rules = [
+      rule('unread-now', '?subject own:notRead true ; own:path ?path .'),
+      rule('unread-then', 'GRAPH b:asItWas { ?subject own:notRead true ; own:path ?path }'),
+    ];
+    const unread = { rule: OWN_RULES.fileNotRead };
+    expect(await findingsOf([broken], rules)).toMatchObject([
+      unread,
+      { rule: `${RULES}unread-now`, files: [broken.path] },
+    ]);
+    expect(await findingsOf([GOOD], rules, { before: [broken] })).toMatchObject([
+      unread,
+      { rule: `${RULES}unread-then`, files: [broken.path] },
+    ]);
+  });
+
+  it('is an error for a relation that fails over some files, and says over which', async () => {
+    const odd = turtle('a.ttl', 'b:one b:partOf b:part . b:part b:partOf "a text" .');
+    const failed = (side: string) => ({
+      rule: OWN_RULES.ruleNotRun,
+      files: [SERIES.path],
+      message: saying(side),
+    });
+    expect(await findingsOf([odd], [SERIES], { before: [GOOD] })).toMatchObject([
+      failed('over the files of today'),
+    ]);
+    expect(await findingsOf([GOOD], [SERIES], { before: [odd] })).toMatchObject([
+      failed('over the files at the commit'),
     ]);
   });
 

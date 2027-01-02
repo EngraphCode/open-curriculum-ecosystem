@@ -6,6 +6,7 @@
 
 import type { Quad } from '@oaknational/graph-core/term';
 
+import { addressOfFile } from './read-files.js';
 import { lastWord, type ReadFile } from './read-turtle.js';
 
 /** The part of a term that tells it from others. */
@@ -27,6 +28,7 @@ class Index {
 
   constructor(files: readonly ReadFile[]) {
     for (const { path, quads } of files) {
+      Index.#add(this.#holders, keyOf(addressOfFile(path)), path);
       for (const statement of quads) {
         const { subject, object } = statement;
         Index.#add(this.#holders, keyOf(subject), path);

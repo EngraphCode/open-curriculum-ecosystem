@@ -12,66 +12,53 @@ import {
   check,
   derive,
   type Finding as RuleFinding,
-  type GraphError,
   type QueryValues,
+  type ReadyRelation,
 } from '@oaknational/graph-validate';
 import { map, ok, type Result } from '@oaknational/result';
 
 import { placeFinder } from './places.js';
-import { addressOfFile, factsOf, inGraph, readFiles } from './read-files.js';
+import { addressOfFile, factsOf, inGraph, readFiles, unreadOf } from './read-files.js';
 import { notRun, readOntology, valuesAt, type Ontology } from './read-ontology.js';
 import type { ReadFile } from './read-turtle.js';
-import type { CheckInput, Finding, OntologyError, TextFile } from './types.js';
+import { runEach, type Ran } from './run-each.js';
+import type { Checked, CheckInput, Finding, OntologyError, TextFile } from './types.js';
 
-/** What was found by running parts of the ontology, and the parts that could not be run. */
-interface Ran<T> {
-  readonly found: readonly T[];
-  readonly notRun: readonly Finding[];
-}
-
-/**
- * Run some parts of the ontology together. Where that fails, run each half, so that one that fails is named and
- * the others are run.
- */
-async function runEach<P, T>(
-  parts: readonly P[],
-  run: (some: readonly P[]) => Promise<Result<readonly T[], GraphError>>,
-  nameOf: (part: P) => string,
-): Promise<Ran<T>> {
-  const [first] = parts;
-  if (first === undefined) {
-    return { found: [], notRun: [] };
-  }
-  const all = await run(parts);
-  if (all.ok) {
-    return { found: all.value, notRun: [] };
-  }
-  if (parts.length === 1) {
-    return { found: [], notRun: [notRun(nameOf(first), [], all.error.message)] };
-  }
-  const middle = Math.ceil(parts.length / 2);
-  const left = await runEach(parts.slice(0, middle), run, nameOf);
-  const right = await runEach(parts.slice(middle), run, nameOf);
-  return {
-    found: [...left.found, ...right.found],
-    notRun: [...left.notRun, ...right.notRun],
-  };
-}
+const MESSAGE = 'http://www.w3.org/ns/shacl#message';
 
 const quadsOf = (files: readonly ReadFile[]): readonly Quad[] =>
   files.flatMap(({ quads }) => quads);
 
 /** What some files say, where each thing stands, and what the relations make of it. */
-async function graphOf(files: readonly ReadFile[], ontology: Ontology): Promise<Ran<Quad>> {
+async function graphOf(
+  files: readonly ReadFile[],
+  ontology: Ontology,
+): Promise<Ran<ReadyRelation, Quad>> {
   const stated = [...quadsOf(files), ...files.flatMap(factsOf)];
   const data = [...quadsOf(ontology.terms), ...stated];
-  const derived = await runEach(
-    ontology.relations,
-    (some) =>
-      Promise.resolve(map(derive(data, some), (made) => made.flatMap(({ quads }) => quads))),
-    ({ name }) => name,
+  const { found, failed } = await runEach(ontology.relations, (some) =>
+    Promise.resolve(map(derive(data, some), (made) => made.flatMap(({ quads }) => quads))),
   );
-  return { found: [...stated, ...derived.found], notRun: derived.notRun };
+  return { found: [...stated, ...found], failed };
+}
+
+/** Say which relations failed, and over which files: a relation can fail over those of one side alone. */
+const notDerived = ({ failed }: Ran<ReadyRelation, Quad>, over: string): readonly Finding[] =>
+  failed.map(({ part: { name }, why }) => notRun(name, [name], `It failed over ${over}. ${why}`));
+
+/** How many rules some shapes hold. Each shape that can report has a message, and no other has to. */
+const rulesIn = (shapes: readonly Quad[]): number =>
+  new Set(
+    shapes
+      .filter(({ predicate }) => predicate.value === MESSAGE)
+      .map(({ subject }) => subject.value),
+  ).size;
+
+/** What the rules found, which of them could not be run, and how many ran. */
+interface RanRules {
+  readonly found: readonly RuleFinding[];
+  readonly notRun: readonly Finding[];
+  readonly count: number;
 }
 
 /** Run the shapes, and then the queries. */
@@ -79,20 +66,21 @@ async function runRules(
   data: readonly Quad[],
   { shapes, rules }: Ontology,
   values: QueryValues,
-): Promise<Ran<RuleFinding>> {
-  const byShapes = await runEach(
-    shapes.length === 0 ? [] : [shapes],
-    () => check({ data, shapes, ruleQueries: [], values }),
-    () => 'shapes',
+): Promise<RanRules> {
+  const byShapes = await runEach(shapes.length === 0 ? [] : [shapes], () =>
+    check({ data, shapes, ruleQueries: [], values }),
   );
-  const byQueries = await runEach(
-    rules,
-    (some) => check({ data, shapes: [], ruleQueries: some, values }),
-    ({ rule }) => rule,
+  const byQueries = await runEach(rules, (some) =>
+    check({ data, shapes: [], ruleQueries: some, values }),
   );
   return {
     found: [...byShapes.found, ...byQueries.found],
-    notRun: [...byShapes.notRun, ...byQueries.notRun],
+    notRun: [
+      ...byShapes.failed.map(({ why }) => notRun('shapes', [], why)),
+      ...byQueries.failed.map(({ part, why }) => notRun(part.rule, [], why)),
+    ],
+    count:
+      (byShapes.failed.length === 0 ? rulesIn(shapes) : 0) + rules.length - byQueries.failed.length,
   };
 }
 
@@ -106,54 +94,38 @@ function ontologyOf(files: readonly TextFile[]): Promise<Result<Ontology, Ontolo
   return known;
 }
 
-/** What held before, without each file that cannot be read today: nothing can be said of how it changed. */
-function readBefore(before: readonly TextFile[], unreadToday: readonly Finding[]) {
-  const unread = new Set(unreadToday.map(({ subject }) => subject));
-  const read = readFiles(before.filter(({ path }) => !unread.has(path)));
-  return {
-    files: read.files,
-    // What stands at a commit cannot be mended there, so it refuses nothing.
-    unread: read.unread.map(({ message, ...finding }) => ({
-      ...finding,
-      severity: 'warning' as const,
-      message: `At the commit to compare with. ${message}`,
-    })),
-  };
-}
-
 /**
  * Check files against every rule of an ontology, and give every finding of every file.
  *
- * A file that cannot be read, and a rule that cannot be run, are findings too, and the rest is checked. An error
- * is given only where the ontology cannot be used at all.
+ * A file that cannot be read, now or at the commit to compare with, and a rule that cannot be run, are errors too,
+ * and the rest is checked. This gives an error itself only where the ontology cannot be used at all.
  */
-export async function checkFiles(
-  input: CheckInput,
-): Promise<Result<{ readonly findings: readonly Finding[] }, OntologyError>> {
+export async function checkFiles(input: CheckInput): Promise<Result<Checked, OntologyError>> {
   const read = await ontologyOf(input.ontology);
   if (!read.ok) {
     return read;
   }
   const ontology = read.value;
-  const today = readFiles(input.files);
-  const then = readBefore(ontology.before === undefined ? [] : input.before, today.unread);
-  const now = await graphOf(today.files, ontology);
-  const before = await graphOf(then.files, ontology);
+  const compares = ontology.before !== undefined;
+  const today = await readFiles(input.files);
+  const then = compares ? await readFiles(input.before) : [];
+  const now = await graphOf(today, ontology);
+  const before = compares ? await graphOf(then, ontology) : { found: [], failed: [] };
   const data = [
     ...quadsOf(ontology.terms),
     ...now.found,
-    ...today.files.flatMap(({ path, quads }) => inGraph(quads, addressOfFile(path))),
+    ...today.flatMap(({ path, quads }) => inGraph(quads, addressOfFile(path))),
     ...(ontology.before === undefined ? [] : inGraph(before.found, ontology.before)),
   ];
   const ran = await runRules(data, ontology, valuesAt(input.now));
-  const placeOf = placeFinder([today.files, then.files, ontology.terms]);
+  const placeOf = placeFinder([today, then, ontology.terms]);
   return ok({
     findings: [
-      ...today.unread,
-      ...then.unread,
+      ...unreadOf(today),
+      ...unreadOf(then, 'At the commit to compare with. '),
       ...ontology.notRun,
-      ...now.notRun,
-      ...before.notRun,
+      ...notDerived(now, 'the files of today'),
+      ...notDerived(before, 'the files at the commit to compare with'),
       ...ran.notRun,
       ...ran.found.map(({ rule, severity, subject, message, path }) => ({
         rule,
@@ -163,5 +135,7 @@ export async function checkFiles(
         ...(path !== undefined && { property: path }),
       })),
     ],
+    rulesRun: ran.count,
+    compares,
   });
 }

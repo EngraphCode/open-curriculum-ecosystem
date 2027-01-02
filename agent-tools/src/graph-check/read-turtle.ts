@@ -14,6 +14,8 @@ import type { TextFile } from './types.js';
 export interface ReadFile {
   readonly path: string;
   readonly quads: readonly Quad[];
+  /** Why it could not be read. It then holds no statement. */
+  readonly notRead?: string;
 }
 
 /** Read a file as Turtle, or say in words why it is none. */

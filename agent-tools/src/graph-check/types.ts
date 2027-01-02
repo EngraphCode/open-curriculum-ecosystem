@@ -10,14 +10,21 @@ export interface TextFile {
   readonly text: string;
 }
 
+/** A file that is there, and that could not be had as text. */
+export interface RefusedFile {
+  readonly path: string;
+  /** Why it could not be had. */
+  readonly refused: string;
+}
+
 /** The files to check, the ontology that holds every rule, and what the rules may compare with. */
 export interface CheckInput {
   /** Each path is from the folder of the ontology. */
   readonly ontology: readonly TextFile[];
   /** Each path is from the root of the repository. */
-  readonly files: readonly TextFile[];
+  readonly files: readonly (TextFile | RefusedFile)[];
   /** What the same globs find at the commit to compare with. */
-  readonly before: readonly TextFile[];
+  readonly before: readonly (TextFile | RefusedFile)[];
   /** The time that a rule may ask for, as an `xsd:dateTime`. */
   readonly now: string;
 }
@@ -34,6 +41,15 @@ export interface Finding {
   readonly message: string;
   /** The address of the property at fault, where a shape names one. */
   readonly property?: string;
+}
+
+/** What a check found, and how much it ran. */
+export interface Checked {
+  readonly findings: readonly Finding[];
+  /** How many rules ran to their end, over every file that could be read. */
+  readonly rulesRun: number;
+  /** Whether the ontology declares a graph for what the files held before. If not, nothing was compared. */
+  readonly compares: boolean;
 }
 
 /** The ontology cannot be used at all, so nothing was checked. */
