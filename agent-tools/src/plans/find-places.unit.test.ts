@@ -12,6 +12,7 @@ import { gitOver } from './test-helpers/git.js';
 import { ontologyFiles } from './test-helpers/samples.js';
 import { treeOf } from './test-helpers/tree.js';
 import { workPlanTurtle } from './test-helpers/turtle-samples.js';
+import { PLAN, PLAN_BASE, RDF_TYPE } from './vocabulary.js';
 
 /** A commit that held a file and a folder which are gone. */
 const COMMIT = '9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0';
@@ -32,6 +33,10 @@ const LISTED = {
   '/work/alpha/docs-2/plan.md': PLAN_PAGE,
   '/work/alpha/caf\u00E9/deep/plan.md': PLAN_PAGE,
   '/work/alpha/terms.ttl': '<a:a> <a:b> "c" .',
+  '/work/alpha/data/plan.nt': `<${PLAN_BASE}a> <${RDF_TYPE}> <${PLAN}WorkPlan> .`,
+  '/work/alpha/data/plan.ttl': `@base <${PLAN_BASE}> . <a> a <../planning#WorkPlan> .`,
+  '/work/alpha/data/terms.nt': '<a:a> <a:b> "c" .',
+  '/work/alpha/data/terms.rdf': '<rdf:RDF/>',
 };
 const LINK = '/work/alpha/linked/deep/plan.md';
 /** A link to a folder, which git lists as a file, and the plan behind it, which git does not list. */
@@ -77,6 +82,8 @@ describe('the plans at a place', () => {
     ['alpha/docs/deep/plan.ttl', ['alpha/docs/deep/plan.ttl']],
     ['alpha/docs/page.md', []],
     ['alpha/terms.ttl', []],
+    ['alpha/data/', ['alpha/data/plan.nt', 'alpha/data/plan.ttl', 'alpha/data/terms.rdf']],
+    ['alpha/data/terms.nt', []],
     ['alpha/src/One.ts', []],
     ['alpha/docs/gone.md', []],
     ['beta/docs/plan.md', []],

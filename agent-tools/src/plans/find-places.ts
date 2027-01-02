@@ -11,12 +11,11 @@ import { ok, type Result } from '@oaknational/result';
 import type { GitRunner } from '../coordination/git.js';
 import type { CouldNotRunError } from './command-result.js';
 import { readOneUnlinked, type FolderEntry, type PlanFileSystem } from './file-system.js';
-import { filesOf, holdsPlan, isMarkdown } from './find-plans.js';
+import { filesOf, holdsPlan, mayBePlan } from './find-plans.js';
 import { keyOf } from './place-key.js';
 import { PASSED_OVER } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import { linksNotRead } from './refuse-links.js';
-import { isTurtle } from './turtle-page.js';
 
 /** The repositories whose files can be looked in, and a way to look. */
 export interface PlaceFinder {
@@ -114,7 +113,7 @@ function plansIn(
   const isPlanAt = askedOnce(async (place) => {
     const at = place.indexOf('/');
     const top = checkouts.get(place.slice(0, at))?.top;
-    if (top === undefined || !(isMarkdown(place) || isTurtle(place))) {
+    if (top === undefined || !mayBePlan(place)) {
       return false;
     }
     const file = await readOneUnlinked(fileSystem, top, place.slice(at + 1));

@@ -43,8 +43,12 @@ printed under errors too.
 A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .ttl,
 since a plan is Turtle. A .DS_Store is passed over. Any other file in a root is refused, a README.md
 and a repositories.json too, and so is a plan in Markdown, wherever it lies. A Turtle file
-elsewhere in the same checkout is a plan too where its type is a level of plan. Markdown is taken for a
-plan where it says at its head that it is one, or has there what only a plan has. A symbolic link that could lead to a plan is refused.
+elsewhere in the same checkout is a plan too where its type is a level of plan, however it writes its
+addresses. Markdown is taken for a plan where it says at its head that it is one, or has there what only
+a plan has. The same data in another form (.nt, .nq, .trig, .n3, .jsonld, .rdf or .owl) is refused where
+it holds a plan. So is each file of these, and each of Turtle, that cannot be read, since nobody can tell
+whether it holds one. No program here reads .rdf and .owl. Outside the folder of plans a file with any
+other ending is not looked into. A symbolic link that could lead to a plan is refused.
 Every page of Markdown under records/non-compliant-plans/, where old plans stand, is passed over, and the
 print says how many there are. A plan in Turtle there is refused, as anywhere outside the folder of plans.
 Each repository says in .agent/plans/repositories.json which repositories its plans are read with.

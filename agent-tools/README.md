@@ -144,7 +144,9 @@ read, or that is in Markdown, is an error too, which also says what is wrong wit
 Markdown in the folder of plans, a `README.md` too, also one that does not say that it is a plan: words about the plans stand
 outside that folder. So is a file that
 the disk does not give, one that is not UTF-8, one with another ending in the folder of plans, and a symbolic link, which is
-never followed. The rules get what can be read of each such file. What they find in it, in each plan that is linked with it,
+never followed. So, wherever it lies, is a file of Turtle that cannot be read, and the same data in another form (`.nt`, `.nq`,
+`.trig`, `.n3`, `.jsonld`, `.rdf` or `.owl`) that holds a plan or cannot be read. Outside the folder of plans a file with any
+other ending is not looked into. The rules get what can be read of each such file. What they find in it, in each plan that is linked with it,
 and in each that stands below it at any depth, may follow from what could not be read. So it is no error: the print has it
 under "Not certain until the files above are mended", with the files that it may follow from, and the other counts then say
 "at least". The print names each such file, and says of which ones no rule has judged
