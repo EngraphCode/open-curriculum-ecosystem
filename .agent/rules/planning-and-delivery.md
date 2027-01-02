@@ -55,7 +55,10 @@ In their words, or in words that they agreed to, where "I" and "me" are the huma
 
 ## The active path
 
-- [pad-026] `e59c96` Work only on the active path. Only active harm overrides this, and a critical security risk counts as active harm: end the harm first, then plan whatever is left.
+A critical security risk is active harm.
+
+- [pad-026] `e59c96` Work only on the active path.
+- [pad-031] `10326e` Write a rapid response plan as soon as active harm is found.
 - [pad-027] `a6ab14` Each project checkout has one path lock, in its primary checkout and outside version control. Every worktree respects it.
 
 ## Checks
