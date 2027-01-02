@@ -68,17 +68,15 @@ function afterId(id: Pair | undefined, head: Head, version: string): readonly Ed
   return [{ from: at, to: at, text: `\nversion: ${version}` }];
 }
 
-/** Put a version in the place of the plan's own, and of its id too where it is a job card. */
-function ownEdits(head: Head, version: string, isCard: boolean): readonly Edit[] {
-  const [own, id] = [pairOf(head.fields, 'version'), pairOf(head.fields, 'id')];
-  const [ownPlace, idPlace] = [placeOf(own, head), isCard ? placeOf(id, head) : undefined];
-  return [
-    ...(ownPlace === undefined ? afterId(id, head, version) : [{ ...ownPlace, text: version }]),
-    ...(idPlace === undefined ? [] : [{ ...idPlace, text: version }]),
-  ];
+/** Put a version in the place of the plan's own. */
+function ownEdits(head: Head, version: string): readonly Edit[] {
+  const place = placeOf(pairOf(head.fields, 'version'), head);
+  return place === undefined
+    ? afterId(pairOf(head.fields, 'id'), head, version)
+    : [{ ...place, text: version }];
 }
 
-/** The type of a job card, which is another card once its text is another, so that its id is its version. */
+/** The type of a job card, which is another card once what may not change in it has, so that its id is made from that. */
 const CARD = 'JobCard';
 
 /** The front matter that a version can be put into, or nothing where the plan's own is no single value. */
@@ -92,7 +90,8 @@ function headForVersion(text: string): Head | undefined {
 
 /** What a plan is to be given, by its text. */
 export interface Due {
-  readonly isCard: boolean;
+  /** The mark for an id, for a job card whose id is not of what may not change in it. */
+  readonly id: string | undefined;
   /** The mark for a version of its own, where the one that it has is not of this text. */
   readonly own: string | undefined;
   /** The mark for the version of what is agreed, for an agreement that asks for it. */
@@ -101,10 +100,12 @@ export interface Due {
 
 function dueOf(head: Head, { text: ofText, agreement = ofText }: Marks): Due {
   const typed = (name: string): string => textOf(pairOf(head.fields, name));
-  const own = typed('version');
-  const isCard = typed('type') === CARD;
-  const isOfThisText = markIn(own) === ofText && (!isCard || typed('id') === own);
-  return { isCard, own: isOfThisText ? undefined : ofText, agreed: agreement };
+  const isAnotherCard = typed('type') === CARD && markIn(typed('id')) !== agreement;
+  return {
+    id: isAnotherCard ? agreement : undefined,
+    own: markIn(typed('version')) === ofText ? undefined : ofText,
+    agreed: agreement,
+  };
 }
 
 /** The front matter of a plan, and what the plan is to be given. */
@@ -114,21 +115,22 @@ interface Judged {
 }
 
 /**
- * Give a text the version of what is agreed, where an agreement asks for it. A version that an
- * agreement already has says what was agreed to, and is left alone.
+ * Give a text the version of what is agreed, where an agreement asks for it, and a job card its id.
+ * A version that an agreement already has says what was agreed to, and is left alone.
  */
-function withAgreed(text: string, { head, due: { agreed } }: Judged, mint: Mint): string {
+function withAgreed(text: string, { head, due: { agreed, id } }: Judged, mint: Mint): string {
   const agreements = pairOf(head.fields, 'agreed')?.value;
   const places = isNode(agreements) ? toBeGiven(agreements, 'version', head) : [];
-  return edited(
-    text,
-    places.map((place) => ({ ...place, text: versionOf(agreed, mint) })),
-  );
+  const ofCard = id === undefined ? undefined : placeOf(pairOf(head.fields, 'id'), head);
+  return edited(text, [
+    ...places.map((place) => ({ ...place, text: versionOf(agreed, mint) })),
+    ...(id === undefined || ofCard === undefined ? [] : [{ ...ofCard, text: versionOf(id, mint) }]),
+  ]);
 }
 
 /** Give a text a version of its own, where the one that it has is not of this text. */
-const withOwn = (text: string, { head, due: { isCard, own } }: Judged, mint: Mint): string =>
-  own === undefined ? text : edited(text, ownEdits(head, versionOf(own, mint), isCard));
+const withOwn = (text: string, { head, due: { own } }: Judged, mint: Mint): string =>
+  own === undefined ? text : edited(text, ownEdits(head, versionOf(own, mint)));
 
 /** Say of a file that its version has a form in which none can be put. */
 const noPlaceForVersion = ({ repository, path }: PlanText): FrontMatterError => ({

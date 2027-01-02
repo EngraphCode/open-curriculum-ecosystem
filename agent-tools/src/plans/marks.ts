@@ -36,12 +36,12 @@ const NOT_IN_OUTLINE = ofPlan('hasCheckpoint', 'hasStage');
 /** The marks of a plan, or of a part of one. */
 export interface Marks {
   /**
-   * Of the text. That of a plan is of all but its own `id` and `version`, and that of a
-   * job card of all but its `agreed`, its `state`, its `requests`, each `at_commit` and a `paused` too, which no card may have, the text of its parts included. That of a part is of what the part itself says, but for its own `id`: a part
+   * Of the text. That of a plan is of all but its own `id` and `version`, the text of its parts
+   * included. That of a part is of what the part itself says, but for its own `id`: a part
    * that it holds is named there by its id, and has a mark of its own.
    */
   readonly text: string;
-  /** That of what an agreement to a plan covers: its text without its `agreed`, its `state`, its `requests`, its `paused` and each `at_commit`. A part has none. */
+  /** That of what an agreement to a plan covers, and of what the id of a job card is made from: its text without its `agreed`, its `state`, its `requests`, its `paused` and each `at_commit`. A part has none. */
   readonly agreement?: string;
   /** That of what an agreement to a plan covers, without its `checkpoints` and its `stages`. A part has none. */
   readonly outline?: string;
@@ -130,13 +130,6 @@ class Marker {
     );
   }
 
-  /** Whether a plan is of a level. */
-  isOf(address: string, level: string): boolean {
-    return this.#of(address).some(
-      ({ predicate, object }) => predicate.value === RDF_TYPE && object.value === level,
-    );
-  }
-
   #of(address: string): readonly Quad[] {
     return this.#statements.get(address) ?? [];
   }
@@ -178,15 +171,11 @@ class Marker {
 const isSaid = (property: string): boolean =>
   !OF_THE_FILE.has(property) && !OF_THE_TEXT.has(property);
 
-const JOB_CARD = `${PLAN}JobCard`;
-
 /** Give the marks of one plan or record, by what is left out of each. */
 function marksOfWhole(address: string, marker: Marker): Marks {
-  // A job card is the same card when it is done, and its id is made from the mark of its text.
-  const isCard = marker.isOf(address, JOB_CARD);
   const isAgreed = (property: string): boolean => marker.isAgreed(property);
   return {
-    text: marker.markOf(address, isCard ? isAgreed : isSaid),
+    text: marker.markOf(address, isSaid),
     agreement: marker.markOf(address, isAgreed),
     outline: marker.markOf(
       address,

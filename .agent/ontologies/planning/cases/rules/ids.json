@@ -116,7 +116,8 @@
             }
           ]
         },
-{"at": ["example/delivery-plans/book.md"], "changes": [{"in": "example/delivery-plans/book.md", "from": "    text: Nobody has used it after two open mornings.\n", "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"}, {"keep": "version", "of": "example/delivery-plans/book.md"}]}
+{"at": ["example/delivery-plans/book.md"], "changes": [{"in": "example/delivery-plans/book.md", "from": "    text: Nobody has used it after two open mornings.\n", "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"}, {"keep": "version", "of": "example/delivery-plans/book.md"}]},
+{"at": ["example/job-cards/which-names.md"], "changes": [{"in": "example/job-cards/which-names.md", "from": "type: JobCard\n", "to": "type: JobCard\nrequests:\n  - id: {new1}\n    request: {request}\n"}, {"keep": "version", "of": "example/job-cards/which-names.md"}]}
       ],
       "twins": [
         [
@@ -137,7 +138,8 @@
             "of": "example/work-plans/list.md"
           }
         ],
-[{"in": "example/delivery-plans/book.md", "from": "    text: Nobody has used it after two open mornings.\n", "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"}]
+[{"in": "example/delivery-plans/book.md", "from": "    text: Nobody has used it after two open mornings.\n", "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"}],
+[{"in": "example/job-cards/which-names.md", "from": "type: JobCard\n", "to": "type: JobCard\nrequests:\n  - id: {new1}\n    request: {request}\n"}, {"keep": "card id", "of": "example/job-cards/which-names.md"}]
       ]
     },
     {

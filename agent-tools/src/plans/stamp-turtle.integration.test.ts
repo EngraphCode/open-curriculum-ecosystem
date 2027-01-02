@@ -297,13 +297,14 @@ describe('the stamp of a plan in Turtle', () => {
     );
   });
 
-  it('gives a job card its version for its address, wherever that stands', async () => {
+  it('gives a job card an address from its text, wherever that stands, and keeps it while the text is the same', async () => {
     const card = `${TURTLE.replace('WorkPlan', 'JobCard')}:${PLAN_ID} p:intent "It works." .\n`;
     const text = await stamped(card);
-    const version = newIn(text) ?? 'none';
+    const id = newIn(text, '\\n:') ?? 'none';
 
     expect(text).not.toContain(PLAN_ID);
-    expect(text.split(`\n:${version}`)).toHaveLength(3);
+    expect(text.split(`\n:${id}`)).toHaveLength(3);
+    expect(markIn(id)).toBe(markIn(newIn(text)));
     expect(await stamp(text)).toMatchObject({ exitCode: 0, written: {} });
   });
 

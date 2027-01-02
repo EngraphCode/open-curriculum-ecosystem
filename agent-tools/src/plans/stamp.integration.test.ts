@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { readOntology } from './build-graph.js';
 import { stamp as stampPlan } from './stamp.js';
 import { ontologyFiles } from './test-helpers/samples.js';
-import type { Mint } from './uuid-v7.js';
+import { markIn, type Mint } from './uuid-v7.js';
 import { PLAN as TERM } from './vocabulary.js';
 
 /** The types and the fields that the stamp treats in a way of their own. */
@@ -99,13 +99,18 @@ describe('a stamp', () => {
     );
   });
 
-  it('gives a job card its version for its id', async () => {
-    const card = await stamp(PLAN.replace('WorkPlan', 'JobCard'));
+  it('gives a job card an id from its text, and another only where more than its state has changed', async () => {
+    const card = await stamp(PLAN.replace('WorkPlan', 'JobCard\nstate: open'));
+    const done = await stamp(card.replace('state: open', 'state: done'));
     const changed = await stamp(card.replace('It is so', 'It is not so'));
 
-    expect(lineOf(card, 'id')).toBe(lineOf(card, 'version'));
-    expect(lineOf(changed, 'id')).toBe(lineOf(changed, 'version'));
+    expect(lineOf(done, 'id')).toBe(lineOf(card, 'id'));
+    expect(lineOf(done, 'version')).not.toBe(lineOf(card, 'version'));
     expect(lineOf(changed, 'id')).not.toBe(lineOf(card, 'id'));
+    expect(lineOf(changed, 'version')).not.toBe(lineOf(card, 'version'));
+    for (const text of [card, done, changed]) {
+      expect(await stamp(text)).toBe(text);
+    }
   });
 
   it('writes what is agreed where the author asks, and changes no agreement that is there', async () => {
@@ -176,7 +181,7 @@ describe('a stamp', () => {
     expect(await agreedAs('"DeliveryPlan"', 'live')).toBe(
       await agreedAs('"DeliveryPlan"', 'written'),
     );
-    expect(lineOf(card, 'id')).toBe(lineOf(card, 'version'));
+    expect(markIn(lineOf(card, 'id') ?? '')).toBe(markIn(lineOf(card, 'version') ?? 'none'));
   });
 
   it('gives an id and a version that are asked for in quotes, or beside a comment', async () => {

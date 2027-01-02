@@ -107,14 +107,14 @@ async function readDue(
   return due.ok ? ok({ address, quads: quads.value, due: due.value }) : due;
 }
 
-/** The version for each agreement of the plan that asks for one. */
-function toAgreements({ address, quads, due }: Read, mint: Mint): Given {
+/** The version for each agreement of the plan that asks for one, and the id that a job card is due. */
+function beforeVersion({ address, quads, due }: Read, mint: Mint): Given {
   const asking = valuesOf(quads, address, HAS_AGREEMENT).filter((one) =>
     valuesOf(quads, one, AGREES_TO).includes(NEW_VERSION),
   );
   return {
     plan: address,
-    isCard: due.isCard,
+    id: due.id === undefined ? undefined : versionOf(due.id, mint),
     agreed: new Map(asking.map((one) => [one, versionOf(due.agreed, mint)])),
     own: undefined,
   };
@@ -123,7 +123,7 @@ function toAgreements({ address, quads, due }: Read, mint: Mint): Given {
 /** The version of its own that the plan is due. */
 const toItself = ({ address, due }: Read, mint: Mint): Given => ({
   plan: address,
-  isCard: due.isCard,
+  id: undefined,
   agreed: new Map(),
   own: due.own === undefined ? undefined : versionOf(due.own, mint),
 });
@@ -158,7 +158,7 @@ export async function stampTurtle(
   if (!first.ok || first.value === undefined) {
     return first.ok ? ok(plan.text) : first;
   }
-  const text = put(plan.text, first.value, toAgreements(first.value, mint));
+  const text = put(plan.text, first.value, beforeVersion(first.value, mint));
   if (!text.ok) {
     return text;
   }

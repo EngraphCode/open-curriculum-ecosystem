@@ -271,19 +271,18 @@ describe('what the marks of a plan leave out', () => {
     expect(after?.text).not.toBe(before?.text);
   });
 
-  it('is the state of a job card in every way, since its id is made from its text', async () => {
+  it.each([
+    ['its state', 'state: done'],
+    [
+      'a request that it answers',
+      `state: open\nrequests:\n  - id: ${REQUEST_LINK}\n    request: a list`,
+    ],
+  ])('is %s in a job card too, for what its id is made from alone', async (_what, to) => {
     const card = changed('type: WorkPlan', 'type: JobCard');
+    const [before, after] = [await markOf(card), await markOf(card.replace('state: open', to))];
 
-    expect(await markOf(card.replace('state: open', 'state: done'))).toStrictEqual(
-      await markOf(card),
-    );
-  });
-
-  it('stays that of a job card when a request is found later that it answers', async () => {
-    const card = changed('type: WorkPlan', 'type: JobCard');
-    const more = `state: open\nrequests:\n  - id: ${REQUEST_LINK}\n    request: a list`;
-
-    expect(await markOf(card.replace('state: open', more))).toStrictEqual(await markOf(card));
+    expect(after?.agreement).toBe(before?.agreement);
+    expect(after?.text).not.toBe(before?.text);
   });
 
   it.each([
