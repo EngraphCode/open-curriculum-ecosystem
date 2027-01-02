@@ -63,12 +63,12 @@ WHERE {
       }
     }
     ?subject a ?level ; plan:state ?now .
-    # A state that is none of the level is asked above, and so is a step that asks for an agreement.
+    # A step that asks for an agreement is asked above. So is a state of the main branch that is none of the level, where a step to the state now asks for one. Where none does, as for `done` of a strategic plan, it is asked here.
     GRAPH plan:onMain { ?subject plan:state ?was }
-    ?known plan:ofLevel ?level ; plan:toState ?was .
+    FILTER(EXISTS { ?known plan:ofLevel ?level ; plan:toState ?was } || NOT EXISTS { ?to plan:ofLevel ?level ; plan:toState ?now ; plan:asksFor ?any })
     FILTER NOT EXISTS { ?asking plan:ofLevel ?level ; plan:fromState ?was ; plan:toState ?now ; plan:asksFor ?any }
     FILTER NOT EXISTS { ?subject plan:hasAgreement/plan:agreedAt ?when }
-    BIND(CONCAT("This plan is now `", REPLACE(STR(?now), "^.*#", ""), "`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. Write their agreement in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`.") AS ?message)
+    BIND(CONCAT("This plan is now `", REPLACE(STR(?now), "^.*#", ""), "`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch`, and an active initiative `inactive`.") AS ?message)
   }
   BIND(sh:Violation AS ?severity)
 }
