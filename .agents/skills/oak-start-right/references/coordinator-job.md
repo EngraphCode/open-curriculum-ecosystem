@@ -31,6 +31,21 @@ for a review, `light` for a mechanical check, `medium` for judgement inside a gi
 unavailable, try once more, then take the next more capable one the owner allows, at lower effort (for
 an adjudicator, see `roles.md` §Reviewer). With none, the job waits, and you say so.
 
+## Before work that ends when nothing is left
+
+Some work is finished only when a thing is complete: no exception left, every rule there, every page mended. The owner,
+2 January 2027: "We shouldn't be searching we should be measuring."
+
+- **Before its first brief, have a table made of what is required:** each requirement, what meets it, and what shows that
+  it is met. For a check, that is the requirement, the rule that enforces it, and a planted fault that the rule refuses.
+- **A program reads the table and prints what is missing.** That print is the work, and the work ends when it is empty.
+- **If an agent finds a gap by reading the code, the table was not complete.** Mend the table first, and ask what else of
+  that kind it lacks. Do not start another round that looks for more.
+- **No excuse, special case, carve-out or exception gets a line in it.** The owner, the same day: "none are permitted".
+- **Once, without such a table,** a list of exceptions in a check of ours grew from 26 to 47 in one night, since each
+  round mended some and looked for more. What was required had stood on a page since that morning, and no line of it was
+  tied to a rule. One instance. It would be shown wrong by a piece that began from such a table, and whose list still grew.
+
 ## The brief
 
 **The brief, with the skills that it names, is most of what your colleague will know,** so write it for
