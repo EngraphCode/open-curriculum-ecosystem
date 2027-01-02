@@ -55,10 +55,11 @@ In their words, or in words that they agreed to, where "I" and "me" are the huma
 
 ## The active path
 
-A critical security risk is active harm.
+A critical security risk is active harm. Rushing in a rapid response situation causes more harm than good.
 
 - [pad-026] `e59c96` Work only on the active path.
 - [pad-031] `10326e` Write a rapid response plan as soon as active harm is found.
+- [pad-032] `257818` Implementation work must not start under a rapid response plan until the human engineer has signed it off.
 - [pad-027] `a6ab14` Each project checkout has one path lock, in its primary checkout and outside version control. Every worktree respects it.
 
 ## Checks
