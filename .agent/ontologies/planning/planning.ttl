@@ -2215,13 +2215,6 @@ plan:growsUntilEnded a owl:DatatypeProperty ;
   rdfs:domain plan:Staying ;
   rdfs:range xsd:boolean .
 
-plan:followsFile a owl:DatatypeProperty ;
-  dcterms:identifier "01a2d08f-5dd3-74e7-8507-20017924cc0c" ;
-  rdfs:label "follows file"@en ;
-  skos:definition "Whether it is the path of a file that it goes with: where the file is no longer at the path that the main branch has, the path of today may be another."@en ;
-  rdfs:domain plan:Staying ;
-  rdfs:range xsd:boolean .
-
 plan:fieldName a owl:DatatypeProperty ;
   dcterms:identifier "01a2b163-3da2-7173-8ec1-044b1793f060" ;
   rdfs:label "field name"@en ;
@@ -2293,10 +2286,10 @@ plan:showsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-76d9-858d-beb
   plan:fieldName "`shows` of a proof" ;
   plan:staysBecause "The plan ended with proofs that show this." ;
   plan:whenLate "A slip of spelling stays as it is. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
-plan:runsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7487-bcaf-3677f5a1f4a4" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ; plan:followsFile true ;
+plan:runsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7487-bcaf-3677f5a1f4a4" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`runs` of a proof" ;
   plan:staysBecause "The plan ended with this file as its proof." ;
-  plan:whenLate "Where the file has moved, give the path that it has now, or leave the path and say in `at_commit` at which commit it was there. While the file is there, its path stays. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
+  plan:whenLate "Where the file has moved or gone, leave the path, and say in `at_commit` at which commit it was there. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:commandStays a plan:Staying ; dcterms:identifier "01a2b2ce-c411-7a99-b60a-0b4ac54b7d3d" ; plan:ofProperty plan:command ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`command` of a proof" ;
   plan:staysBecause "The plan ended with this command as its proof." ;

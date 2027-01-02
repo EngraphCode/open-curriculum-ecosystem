@@ -1202,7 +1202,8 @@
             }
           ]
         },
-{"at": ["example/work-plans/sign.md"], "changes": [{"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "text: The page holds every tool.", "to": "text: The page holds each tool."}]}
+{"at": ["example/work-plans/sign.md"], "changes": [{"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "text: The page holds every tool.", "to": "text: The page holds each tool."}]},
+{"at": ["example/work-plans/label.md"], "changes": [{"place": "example/tests/loans.test.ts"}, {"in": "example/work-plans/label.md", "from": "        runs: example/tests/page.test.ts\n", "to": "        runs: example/tests/loans.test.ts\n"}, {"mainHeldThis": true}, {"noPlace": "example/tests/loans.test.ts"}, {"place": "example/tests/lending.test.ts"}, {"in": "example/work-plans/label.md", "from": "        runs: example/tests/loans.test.ts\n", "to": "        runs: example/tests/lending.test.ts\n"}]}
       ],
       "twins": [
         [
@@ -1477,21 +1478,11 @@
           {"mainHeldThis": true},
 {"in": "example/work-plans/label.md", "from": "state: reopened\n", "to": "state: done\n"}
         ],
-        [
-          {"place": "example/tests/loans.test.ts"},
-          {
-            "in": "example/work-plans/label.md",
-            "from": "        runs: example/tests/page.test.ts\n",
-            "to": "        runs: example/tests/loans.test.ts\n"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {"noPlace": "example/tests/loans.test.ts"},
+        [{"in": "example/work-plans/sign.md", "from": "criteria:\n", "to": "criteria:\n{{a second criterion}}"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "    criterion: {sign-c}\n", "to": "    criterion: {sign-c}\n  - id: {new7}\n    criterion: {new5}\n"}],
+        [{"place": "example/tests/loans.test.ts"}, {"in": "example/work-plans/label.md", "from": "        runs: example/tests/page.test.ts\n", "to": "        runs: example/tests/loans.test.ts\n"}, {"mainHeldThis": true}, {"noPlace": "example/tests/loans.test.ts"},
 {"place": "example/tests/lending.test.ts"},
-{"in": "example/work-plans/label.md", "from": "        runs: example/tests/loans.test.ts\n", "to": "        runs: example/tests/lending.test.ts\n"}
-        ],
-        [{"in": "example/work-plans/sign.md", "from": "criteria:\n", "to": "criteria:\n{{a second criterion}}"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "    criterion: {sign-c}\n", "to": "    criterion: {sign-c}\n  - id: {new7}\n    criterion: {new5}\n"}]
+{"place": "example/tests/loans.test.ts", "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"},
+{"in": "example/work-plans/label.md", "from": "        runs: example/tests/loans.test.ts\n", "to": "        runs: example/tests/loans.test.ts\n        at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"}]
       ]
     }
   ]

@@ -178,8 +178,8 @@ in `planning.ttl` says from when it stays as the main branch has it, with the re
 The one rule `stays-as-main-has-it` compares them all, and its message says the `plan:whenLate` of the line. Of a link it
 compares where the link leads, and not its id. Where the line says `plan:growsUntilEnded`, something may be added until
 the plan ends, and nothing taken away. A work plan that is opened again is `reopened`, which counts as started, so what
-stays once it has started stays then too. Where the line says `plan:followsFile`, the path may be another once the file is
-no longer where the main branch has it. The rule `ontology-stays` refuses a property that has no line, so whoever
+stays once it has started stays then too. The path of a file that proved a plan stays when the file moves or goes, and
+`at_commit` beside it says where it was. The rule `ontology-stays` refuses a property that has no line, so whoever
 adds one decides. A line that is not for every class that has the property names its classes with `plan:ofHolder`. Write no
 rule for one property that stays: change its line.
 
