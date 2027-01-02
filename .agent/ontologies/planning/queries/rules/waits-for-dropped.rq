@@ -15,6 +15,7 @@ WHERE {
     MINUS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
     BIND("This plan waits" AS ?says)
     BIND("Take the wait out" AS ?cure)
+    BIND("" AS ?stays)
   } UNION {
     {
       SELECT DISTINCT ?other ?first
@@ -84,9 +85,10 @@ WHERE {
     }
     BIND("The text of this plan says that something waits" AS ?says)
     BIND("Change the text and take the wait out" AS ?cure)
+    BIND(" In a plan that is `done` or `met`, these stay: the text of a criterion, and what its proof shows. Correct the mark alone, by what came to pass, or ask the human engineer." AS ?stays)
   }
   ?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState .
   OPTIONAL { ?other plan:title ?title }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT(?says, " for the plan \"", COALESCE(?title, STR(?other)), "\", and that was stopped. ", ?cure, " or, if this plan has not ended, stop it too.") AS ?message)
+  BIND(CONCAT(?says, " for the plan \"", COALESCE(?title, STR(?other)), "\", and that was stopped or retired. ", ?cure, " or, if this plan has not ended, stop it too.", ?stays) AS ?message)
 }

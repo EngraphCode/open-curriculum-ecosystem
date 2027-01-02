@@ -1874,7 +1874,7 @@ plan:ownersYes a plan:WaitEnd ;
 plan:withinPlan a plan:WaitEnd ;
   dcterms:identifier "01a2c437-6fe1-7ba3-81d3-a90efd0ea0f0" ;
   rdfs:label "within a plan"@en ;
-  skos:definition "A step, a part, a goal or a moment, such as \"goes live\", of a plan or a job card that has an id, where the thing has no address of its own, or nobody has said which one it is. That id stands beside it, by `firstWithin` or `thenWithin`. A whole plan is its own address, and not this. So is a step or a part that has an address of its own, where it is known which one it is."@en .
+  skos:definition "A step, a part, a goal or a moment, such as \"goes live\", of a plan or a job card that has an id, where the thing has no address of its own. That id stands beside it, by `firstWithin` or `thenWithin`. A whole plan is its own address, and not this. So is a step or a part that has an address of its own. Where nobody has said which part of a plan is meant, the whole plan is named."@en .
 
 plan:outsideEvent a plan:WaitEnd ;
   dcterms:identifier "01a2c437-6fe1-7d06-8aa9-40f0917d5241" ;

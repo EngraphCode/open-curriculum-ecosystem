@@ -608,7 +608,7 @@
         {
           "at": ["example/work-plans/sign.md"],
           "says": {
-            "example/work-plans/sign.md": "The text of this plan says that something waits for the plan \"List the tools\", and that was stopped. Change the text and take the wait out or, if this plan has not ended, stop it too."
+            "example/work-plans/sign.md": "The text of this plan says that something waits for the plan \"List the tools\", and that was stopped or retired. Change the text and take the wait out or, if this plan has not ended, stop it too. In a plan that is `done` or `met`, these stay: the text of a criterion, and what its proof shows. Correct the mark alone, by what came to pass, or ask the human engineer."
           },
           "changes": [
             {

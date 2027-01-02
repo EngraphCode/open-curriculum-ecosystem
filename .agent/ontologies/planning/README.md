@@ -363,20 +363,24 @@ by `plan:firstThing` and `plan:thenThing`: in the one `thenThing` waits for `fir
 `plan:ToldNoWait` has no `plan:holdsBack`. It is no `plan:ToldWait`, so a query for waits does not find it.
 
 Each of the two things is the address of a thing, which may be the plan itself, or a `plan:WaitEnd` where it is no id.
-A step or a part that has an address of its own, such as a criterion, is that address too, where it is known which one it
-is. Where nobody has said which one, it is `plan:withinPlan`.
+A step or a part that has an address of its own, such as a criterion, is that address too. Where nobody has said which part of
+a plan is meant, the thing is the whole plan, by its own address.
 None is left out, nor is what is held back. The ends of a wait are:
 
-| End                 | The thing is                                                                                                                                             |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `plan:withinPlan`   | A step, a part, a goal or a moment of a plan or a job card that has an id, where the thing has no address of its own, or nobody has said which one it is |
-| `plan:outsideEvent` | An event or a state outside all plans, which somebody could see has happened or holds                                                                    |
-| `plan:ownersYes`    | The human engineer's yes, signature, answer or order                                                                                                     |
+| End                 | The thing is                                                                                                         |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `plan:withinPlan`   | A step, a part, a goal or a moment of a plan or a job card that has an id, where the thing has no address of its own |
+| `plan:outsideEvent` | An event or a state outside all plans, which somebody could see has happened or holds                                |
+| `plan:ownersYes`    | The human engineer's yes, signature, answer or order                                                                 |
 
 An act of the human engineer that is no yes, signature, answer or order, such as reading a page, is a `plan:outsideEvent`.
 
 No word says that a thing cannot be named, that it is not clear what is held back, or that an order is not decided. Where that
-is so, the text is changed until it says what is known, or the sentence goes.
+is so, the text is changed until it says what is known, or the sentence goes. Only a reader can judge whether somebody could see a
+`plan:outsideEvent`, or whether a text leaves an order open, also as `plan:asOpenQuestion`.
+
+In a plan that is `done` or `met`, the text of a criterion and what its proof shows stay as they are. There only the mark is corrected,
+by what came to pass, or the human engineer is asked.
 
 `waits-for-dropped` refuses a wait for a plan that was stopped or retired, or for a part of one, in a field of a plan and in its text
 alike. An entry of that plan is a part of it here. The rule asks every plan, also one that is `done` or `met`. A plan that was itself
