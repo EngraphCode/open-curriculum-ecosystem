@@ -1,4 +1,4 @@
-# Compares the last fifteen digits of the id of each job card with the mark of what may not change in it, which leaves out its `state` and its `requests`. So a changed card is another card.
+# Compares the last fifteen digits of the id of each job card with the mark of what may not change in it, which leaves out its `requests`. So a changed card is another card.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -10,5 +10,5 @@ WHERE {
   BIND(STRAFTER(STR(?subject), "/planning/") AS ?uuid)
   FILTER(CONCAT(SUBSTR(?uuid, 20, 4), SUBSTR(?uuid, 25)) != CONCAT("8", ?mark))
   BIND(sh:Violation AS ?severity)
-  BIND("Nothing in a job card is changed but its `state` and its `requests`, since somebody may be working from it, and the last digits of its `id` are made from all the rest. This card is not as it was when it was given its `id`. Put it back as it was, and write what has changed as another card, with an `id` of its own." AS ?message)
+  BIND("Nothing in a job card is changed but its `requests`, since somebody may be working from it, and the last digits of its `id` are made from all the rest. This card is not as it was when it was given its `id`. Put it back as it was, and write what has changed as another card, with an `id` of its own." AS ?message)
 }

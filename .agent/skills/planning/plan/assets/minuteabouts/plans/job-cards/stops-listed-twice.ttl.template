@@ -15,7 +15,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 :01a2d0fd-6ba9-70a5-88b8-2b23c1b0d002
-  # p:JobCard: A closed list of steps for near-deterministic work: one thing to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `state` and its `requests`, and it is replaced by another card.
+  # p:JobCard: A closed list of steps for near-deterministic work: one thing to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `requests`, and it is replaced by another card.
   a p:JobCard ;
   # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
   # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
@@ -276,7 +276,7 @@
 # p:restores p:toThing (`thing`): The `id` of the thing in use that the link leads to.
 # An entry of `restores` has either one `criterion` or one `thing`, by its `id`.
 # p:advisory: The critical advisory, by its number or its address on a public list of advisories.
-# A job card with `kind: critical advisory` has exactly one `advisory`, and any other has none.
+# A job card has no `advisory`: its work plan has it. Take the field out.
 # Such as `https://github.com/advisories/GHSA-c2qf-rxjj-qqgw`.
 # p:writes: A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed. A job card names files only, and says `writes: []` where it changes none.
 # A job card has `writes`: each file that it changes, as the repository, `/` and the path from there. A card that changes no file says `writes: []`. Where the card `serves` a work plan, each file lies within the `writes` of that plan, and no other card of the plan changes it.

@@ -30,7 +30,7 @@ what each thing that a plan holds is for.
    what each thing is for. The new file has ids of its own. For a thing that you add, `pnpm agent-tools:plans --ids 1`
    prints one: use the same wherever the thing is named. Each plan names the one above it by its id.
 3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the version. Do this after each change.
-   It also writes, for a job card, whose id is made from all in it but its state and its requests, the address of the card. Take every other id
+   It also writes, for a job card, whose id is made from all in it but its requests, the address of the card. Take every other id
    from `--ids`. It refuses a new file until the title is written, and the text of each decision, criterion and proof.
 4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
    prints what is in progress, and which work plans wait for another or conflict with one.

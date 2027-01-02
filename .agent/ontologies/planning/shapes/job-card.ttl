@@ -56,18 +56,13 @@ rule:job-card-restores a sh:NodeShape ;
   sh:severity sh:Violation ;
   sh:message "`restores` has one entry at most: the `criterion` of a strategic plan, or a `thing` in use, by its `id`." .
 
-rule:job-card-advisory a sh:NodeShape ;
+rule:job-card-advisory a sh:PropertyShape ;
   dcterms:identifier "01a2b0fd-b000-7acb-86f0-8360783f4430" ;
-  rdfs:comment "Compares the kind of the work with whether an advisory is given." ;
+  rdfs:comment "Counts the advisories of the card." ;
   sh:targetClass plan:JobCard ;
-  sh:or (
-    [ sh:property
-      [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ] ,
-      [ sh:path plan:advisory ; sh:minCount 1 ; sh:maxCount 1 ] ]
-    [ sh:not [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ] ; sh:property [ sh:path plan:advisory ; sh:maxCount 0 ] ]
-  ) ;
+  sh:path plan:advisory ; sh:maxCount 0 ;
   sh:severity sh:Violation ;
-  sh:message "A job card with `kind: critical advisory` has exactly one `advisory`, and any other has none." .
+  sh:message "A job card has no `advisory`: its work plan has it. Take the field out." .
 
 rule:job-card-estimate-minutes a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5d-7a13-8df1-e12a19cc5e7a" ;

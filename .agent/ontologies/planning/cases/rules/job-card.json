@@ -294,13 +294,16 @@
             {
               "in": "example/job-cards/ladder-line.md",
               "from": "serves:\n",
-              "to": "kind: critical advisory\nserves:\n"
+              "to": "kind: critical advisory\nadvisory: CVE-2022-25883\nserves:\n"
             }
           ],
           "also": [
             "ended-with-unmet at example/strategic-plans/yard.md",
             "job-card-kind at example/job-cards/ladder-line.md"
-          ]
+          ],
+          "says": {
+            "example/job-cards/ladder-line.md": "A job card has no `advisory`: its work plan has it. Take the field out."
+          }
         },
         {
           "at": ["example/job-cards/ladder-line.md"],
@@ -349,8 +352,28 @@
       ],
       "twins": [
         {
-          "changes": [{ "do": "a line of the guide is put back by one job card" }],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            }
+          ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "serves:\n",
+              "to": "kind: critical advisory\nserves:\n"
+            }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "job-card-kind at example/job-cards/ladder-line.md"
+          ]
         }
       ]
     },
