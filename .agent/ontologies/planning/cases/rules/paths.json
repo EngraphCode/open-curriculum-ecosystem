@@ -1305,7 +1305,7 @@
         {
           "at": ["example/job-cards/which-names.md"],
           "says": {
-            "example/job-cards/which-names.md": "The job of this card has ended, so nothing of it is still to be written, and it names `example/tests/loans.test.ts`, which is not there. Put the file there, or mend its path, the capital letters too. If the file has moved or gone since, leave the path and add `at_commit` beside it, with the whole id of a commit at which git holds the file. If the file was never made, take the card out, since nothing in it is changed."
+            "example/job-cards/which-names.md": "The job of this card has ended, so nothing of it is still to be written, and it names `example/tests/loans.test.ts`, which is not there. Put the file there, or mend its path, the capital letters too. If the file has moved or gone since, leave the path and add `at_commit` beside it, with the whole id of a commit at which git holds the file. If the file was never made, the card was wrong from the start, and nothing in it is changed. One that the main branch does not have is taken out. One that it has cannot leave, and it cannot be stopped yet."
           },
           "changes": [
             {
@@ -1368,7 +1368,7 @@
         {
           "at": ["example/job-cards/which-names.md"],
           "says": {
-            "example/job-cards/which-names.md": "The job of this card has ended, so nothing of it is still to be written, and it names `example/scripts/none.ts`, which is not there. Put the file there, or mend its path, the capital letters too. If the file has moved or gone since, leave the path and add `at_commit` beside it, with the whole id of a commit at which git holds the file. If the file was never made, take the card out, since nothing in it is changed."
+            "example/job-cards/which-names.md": "The job of this card has ended, so nothing of it is still to be written, and it names `example/scripts/none.ts`, which is not there. Put the file there, or mend its path, the capital letters too. If the file has moved or gone since, leave the path and add `at_commit` beside it, with the whole id of a commit at which git holds the file. If the file was never made, the card was wrong from the start, and nothing in it is changed. One that the main branch does not have is taken out. One that it has cannot leave, and it cannot be stopped yet."
           },
           "changes": [
             {

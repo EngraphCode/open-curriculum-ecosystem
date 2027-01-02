@@ -1,0 +1,22 @@
+# Looks for each plan that the main branch has, of every level and in every state or with none, and that is gone here.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  # In the graph of the main branch, a plan has `plan:readFrom`, and nothing else has.
+  GRAPH plan:onMain { ?subject plan:readFrom ?repository ; plan:filePath ?file }
+  # Its id may stand on a part of another plan.
+  FILTER NOT EXISTS { ?subject a/rdfs:subClassOf* plan:Plan }
+  # What the main branch has may be of an older form, with no title or no type that is known today.
+  OPTIONAL { GRAPH plan:onMain { ?subject plan:title ?title } }
+  OPTIONAL { GRAPH plan:onMain { ?subject a ?level } }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("The main branch has the plan ", COALESCE(CONCAT("\"", ?title, "\" in "), ""), ?repository, "/", ?file, ", and here it is gone. Put the file back. If it was moved, it keeps its `id`, and lies in a folder that is read. ",
+    COALESCE(
+      IF(?level = plan:JobCard, "It cannot leave, and it cannot be stopped yet.", ?none),
+      IF(?level = plan:Vision, "A vision always stays, and is changed in its own file, with a new agreement.", ?none),
+      "No plan leaves the main branch, whatever its state. If it is not wanted, make it `stopped`, or `retired` for an initiative, with the reason.")) AS ?message)
+}

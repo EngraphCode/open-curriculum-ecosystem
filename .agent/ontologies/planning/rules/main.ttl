@@ -6,9 +6,9 @@
 
 # What has to stay on the main branch, which is the memory of every rule that compares.
 
-rule:started-left-main a plan:Rule ;
+rule:plan-left-main a plan:Rule ;
   dcterms:identifier "01a2b104-aa1e-7b38-8db4-764afec2c0aa" ;
-  rdfs:comment "Looks, for each plan that had started or ended on the main branch and is gone, whether it had ended, and whether the strategic plan and the initiative that it was of, or what it restored, are gone too." ;
+  rdfs:comment "Looks for each plan that the main branch has, of every level and in every state or with none, and that is gone here." ;
   sh:severity sh:Violation .
 
 rule:stays-as-main-has-it a plan:Rule ;

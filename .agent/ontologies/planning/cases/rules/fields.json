@@ -797,7 +797,8 @@
               "keep": "agreement",
               "of": "example/delivery-plans/shelf.md"
             }
-          ]
+          ],
+"also": ["plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)", "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000005b)"]
         },
         {
           "at": ["example/job-cards/which-names.md"],

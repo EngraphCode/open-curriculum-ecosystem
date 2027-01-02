@@ -42,7 +42,7 @@ rule:job-card-state a sh:PropertyShape ;
   sh:targetClass plan:JobCard ;
   sh:path plan:state ; sh:maxCount 1 ; sh:class plan:JobCardState ;
   sh:severity sh:Violation ;
-  sh:message "Only a card that `restores` something has a `state`, which is one of: `open`, `done`. A card that `serves` a work plan has none: take the field out. A card that is not wanted any more is taken out." .
+  sh:message "Only a card that `restores` something has a `state`, which is one of: `open`, `done`. A card that `serves` a work plan has none: take the field out. A card that the main branch has cannot leave, and it cannot be stopped yet." .
 
 rule:job-card-kind a sh:PropertyShape ;
   dcterms:identifier "01a2b0fd-b000-7233-8739-823c3b085cdf" ;

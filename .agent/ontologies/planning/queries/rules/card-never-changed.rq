@@ -8,5 +8,5 @@ WHERE {
     plan:hasVersion ?version .
   FILTER(STRAFTER(STR(?version), "/planning/version/") != STRAFTER(STR(?subject), "/planning/"))
   BIND(sh:Violation AS ?severity)
-  BIND("Nothing in a job card is changed but its `state` and its `requests`: a card is replaced, so its `version` is the same as its `id`. Put the card back as it was, or take it out and write another card, with an `id` of its own." AS ?message)
+  BIND("Nothing in a job card is changed but its `state` and its `requests`: a card is replaced, so its `version` is the same as its `id`. Put the card back as it was, and write another card, with an `id` of its own. One that the main branch has cannot leave, and it cannot be stopped yet. One that it does not have may be taken out." AS ?message)
 }

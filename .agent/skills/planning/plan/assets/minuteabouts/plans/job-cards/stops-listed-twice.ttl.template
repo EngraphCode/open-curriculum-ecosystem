@@ -264,7 +264,7 @@
 
 # What this example has no use for:
 # p:state: What is now intended of the plan.
-# Only a card that `restores` something has a `state`, which is one of: `open`, `done`. A card that `serves` a work plan has none: take the field out. A card that is not wanted any more is taken out.
+# Only a card that `restores` something has a `state`, which is one of: `open`, `done`. A card that `serves` a work plan has none: take the field out. A card that the main branch has cannot leave, and it cannot be stopped yet.
 # `p:open`: To be carried out.
 # `p:done`: Ended with every criterion met.
 # p:workKind (`kind`): Whether the work is new or is upkeep.

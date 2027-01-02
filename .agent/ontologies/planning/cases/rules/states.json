@@ -204,55 +204,7 @@
             "remove": "example/job-cards/which-names.md"
           }
         ],
-        [
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/initiatives/borrowing.md",
-            "from": "state: active\n",
-            "to": "state: inactive\n"
-          },
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "state: active\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "state: live\n",
-            "to": "state: done\n"
-          },
-          {
-            "remove": "example/delivery-plans/book.md"
-          },
-{
-"remove": "example/work-plans/loans.md"
-},
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/initiatives/borrowing.md",
-            "from": "  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n",
-            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
-          },
-          {
-            "keep": "agreement",
-            "of": "example/delivery-plans/shelf.md"
-          },
-          {
-            "keep": "agreement",
-            "of": "example/strategic-plans/first-loans.md"
-          }
-        ]
+        {"changes": [{"mainHeldThis": true}, {"in": "example/initiatives/borrowing.md", "from": "state: active\n", "to": "state: inactive\n"}, {"in": "example/strategic-plans/first-loans.md", "from": "state: active\n", "to": "state: done\n"}, {"in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: done\n"}, {"remove": "example/delivery-plans/book.md"}, {"remove": "example/work-plans/loans.md"}, {"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n"}, {"in": "example/initiatives/borrowing.md", "from": "  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n", "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"}, {"keep": "agreement", "of": "example/delivery-plans/shelf.md"}, {"keep": "agreement", "of": "example/strategic-plans/first-loans.md"}], "also": ["plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)", "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000005b)"]}
       ]
     },
     {

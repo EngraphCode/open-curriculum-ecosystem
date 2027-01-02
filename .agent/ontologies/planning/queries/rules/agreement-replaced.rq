@@ -21,7 +21,7 @@ WHERE {
       { ?subject plan:hasAgreement ?old . FILTER NOT EXISTS { ?old plan:agreedAt ?time ; plan:agreesTo ?version } }
     }
     ?subject a ?level .
-    BIND("The main branch has an agreement of the human engineer to this plan that is not in the form of today, or a second front matter that may hold one, so no program can hold the plan to it. Such a plan is not brought over. Take this plan out, and write it as another plan, in a file and with an `id` of its own. Do the two in two changes, one merged after the other: in one change, a new file that is much like the old one is read as the old one moved, and is refused. Ask the human engineer to agree to the new plan. Write that agreement there with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`." AS ?message)
+    BIND("The main branch has an agreement of the human engineer to this plan that is not in the form of today, or a second front matter that may hold one, so no program can hold the plan to it. Such a plan is not brought over, and no plan leaves the main branch. Where it is a page of Markdown, move the page as it is to `records/non-compliant-plans/`, where old pages are kept, and write it as another plan, in a file and with an `id` of its own. Do the two in two changes, one merged after the other: in one change, a new file that is much like the old one is read as the old one moved, and is refused. Ask the human engineer to agree to the new plan. Write that agreement there with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`." AS ?message)
   } UNION {
     GRAPH plan:onMain { ?subject plan:hasAgreement ?was . ?was plan:agreedAt ?before }
     ?subject a ?level .
@@ -45,17 +45,7 @@ WHERE {
       ?lost plan:agreedAt ?then ; plan:agreesTo ?text .
     }
     FILTER NOT EXISTS { ?subject a ?still }
-    # One that has ended may go, but not before the strategic plan and the initiative that it is of.
-    FILTER NOT EXISTS {
-      GRAPH plan:onMain { ?subject plan:state ?last }
-      ?last rdf:type/rdfs:subClassOf* plan:EndedState .
-      FILTER NOT EXISTS {
-        GRAPH plan:onMain { ?subject ((plan:serves/plan:toPlan)|(plan:restores/plan:toCriterion/^plan:hasCriterion))+ ?above }
-        ?above a ?high .
-        FILTER(?high IN (plan:StrategicPlan, plan:Initiative))
-      }
-    }
-    BIND(CONCAT("The human engineer agreed to this plan, which the main branch has in ", ?file, ". Here the plan is gone, and the agreement with it. Put the file back. If the plan was moved, it keeps its `id`. A vision always stays, and is changed in its own file, with a new agreement. If another plan is not wanted any more, ask the human engineer, and when they agree, write that agreement in it and make it `stopped`, or `retired` for an initiative. A plan that has ended is taken out only in the change that takes out the strategic plan and the initiative that it is of.") AS ?message)
+    BIND(CONCAT("The human engineer agreed to this plan, which the main branch has in ", ?file, ". Here the plan is gone, and the agreement with it. Put the file back. If the plan was moved, it keeps its `id`. A vision always stays, and is changed in its own file, with a new agreement. If another plan is not wanted any more, ask the human engineer, and when they agree, write that agreement in it and make it `stopped`, or `retired` for an initiative.") AS ?message)
   } UNION {
     ?subject plan:hasAgreement ?moved .
     GRAPH plan:onMain { ?other plan:hasAgreement ?moved }
