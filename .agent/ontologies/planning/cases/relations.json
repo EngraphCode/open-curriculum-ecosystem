@@ -123,6 +123,42 @@
           ]
         }
       ]
+    },
+    {
+      "relation": "carried-before",
+      "sets": [
+        {
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+              "to": "      - id: {pr2}\n        place: 2\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: midpoint\n",
+              "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            }
+          ],
+          "makes": ["{label} carriedBefore {sign}", "{list} carriedBefore {sign}"],
+          "makesNot": [
+            "{sign} carriedBefore {label}",
+            "{label} carriedBefore {list}",
+            "{sign} carriedBefore {sign}"
+          ]
+        },
+        {
+          "makes": [],
+          "makesNot": [
+            "{label} carriedBefore {sign}",
+            "{list} carriedBefore {sign}",
+            "{label} carriedBefore {loans}"
+          ]
+        }
+      ]
     }
   ]
 }

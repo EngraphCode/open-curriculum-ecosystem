@@ -365,7 +365,7 @@
             "first-work-plan-first at example/delivery-plans/book.md"
           ],
           "says": {
-            "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: The shelf and its list (example/delivery-plans/shelf.md); Label the shelf (example/work-plans/label.md); List the tools (example/work-plans/list.md); Put up the sign (example/work-plans/sign.md); The loans book (example/delivery-plans/book.md); Write down the loans (example/work-plans/loans.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out one of these waits, or move a job to another stage."
+            "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: The shelf and its list (example/delivery-plans/shelf.md); Label the shelf (example/work-plans/label.md); List the tools (example/work-plans/list.md); Put up the sign (example/work-plans/sign.md); The loans book (example/delivery-plans/book.md); Write down the loans (example/work-plans/loans.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out waits until no ring is left, or move a job to another stage."
           }
         },
         {
@@ -499,12 +499,74 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: List the tools (example/work-plans/list.md); Put up the sign (example/work-plans/sign.md); The loans book (example/delivery-plans/book.md); Write down the loans (example/work-plans/loans.md); Hang the ladders (example/work-plans/ladder.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out one of these waits, or move a job to another stage."
+            "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: List the tools (example/work-plans/list.md); Put up the sign (example/work-plans/sign.md); The loans book (example/delivery-plans/book.md); Write down the loans (example/work-plans/loans.md); Hang the ladders (example/work-plans/ladder.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out waits until no ring is left, or move a job to another stage."
           },
           "also": [
             "first-work-plan-first at example/delivery-plans/book.md",
             "first-work-plan-first at example/delivery-plans/ladders.md"
           ]
+        },
+        {
+          "at": ["example/work-plans/list.md", "example/work-plans/loans.md"],
+          "changes": [
+            {
+              "do": "the sign and the list stand in one stage, in two pull requests"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "writes:\n  - example/shelf/sign.md\n  - example/docs/guide.md\n",
+              "to": "writes:\n  - example/shelf/sign.md\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "  - id: {sign-u}\n    path: example/docs/guide.md\n",
+              "to": "  - id: {sign-u}\n    path: example/shelf/sign.md\n"
+            },
+            {
+              "copy": "example/work-plans/loans.md",
+              "to": "example/work-plans/more.md",
+              "title": "Count the loans"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "writes:\n  - example/shelf/loans.md\n",
+              "to": "writes:\n  - example/shelf/count.md\n"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "5f\n    path: example/shelf/loans.md\n",
+              "to": "5f\n    path: example/shelf/count.md\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "stages:\n",
+              "to": "  - id: {new1}\n    when: midpoint\n    after:\n      id: {new8}\n      plan: {loans}\n  - id: {new2}\n    when: before pull request\n    before:\n      id: {new3}\n      pull_request: {new4}\nstages:\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "            plan: {loans}\n",
+              "to": "            plan: {loans}\n      - id: {new4}\n        place: 2\n        work_plans:\n          - id: {new5}\n            plan: b000000a-0000-7000-8000-00000000005b\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "title: Write down the loans\n",
+              "to": "title: Write down the loans\nwaits_for:\n  - id: {new6}\n    plan: {sign}\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: {label}\n  - id: {new7}\n    plan: b000000a-0000-7000-8000-00000000005b\n"
+            }
+          ],
+          "says": {
+            "example/work-plans/list.md": "This plan has to wait for Put up the sign (example/work-plans/sign.md), which a later pull request of the same stage carries. Take out a wait on the way from the one to the other, or change the `place` of a pull request.",
+            "example/work-plans/loans.md": "This plan has to wait for Count the loans (example/work-plans/more.md), which a later pull request of the same stage carries. Take out a wait on the way from the one to the other, or change the `place` of a pull request."
+          }
         }
       ],
       "twins": [
@@ -597,6 +659,106 @@
             "in": "example/delivery-plans/book.md",
             "from": "title: The loans book\n",
             "to": "title: The loans book\nwaits_for:\n  - id: {new1}\n    plan: b000000a-0000-7000-8000-00000000002a\n"
+          }
+        ],
+        [
+          {
+            "do": "the sign and the list stand in one stage, in two pull requests"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "writes:\n  - example/shelf/sign.md\n  - example/docs/guide.md\n",
+            "to": "writes:\n  - example/shelf/sign.md\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "  - id: {sign-u}\n    path: example/docs/guide.md\n",
+            "to": "  - id: {sign-u}\n    path: example/shelf/sign.md\n"
+          },
+          {
+            "copy": "example/work-plans/loans.md",
+            "to": "example/work-plans/more.md",
+            "title": "Count the loans"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "writes:\n  - example/shelf/loans.md\n",
+            "to": "writes:\n  - example/shelf/count.md\n"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "5f\n    path: example/shelf/loans.md\n",
+            "to": "5f\n    path: example/shelf/count.md\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "stages:\n",
+            "to": "  - id: {new1}\n    when: midpoint\n    after:\n      id: {new8}\n      plan: {loans}\n  - id: {new2}\n    when: before pull request\n    before:\n      id: {new3}\n      pull_request: {new4}\nstages:\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "            plan: {loans}\n",
+            "to": "            plan: {loans}\n      - id: {new4}\n        place: 2\n        work_plans:\n          - id: {new5}\n            plan: b000000a-0000-7000-8000-00000000005b\n"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "title: Write down the loans\n",
+            "to": "title: Write down the loans\nwaits_for:\n  - id: {new6}\n    plan: {sign}\n"
+          }
+        ],
+        [
+          {
+            "do": "the sign and the list stand in one stage, in two pull requests"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "writes:\n  - example/shelf/sign.md\n  - example/docs/guide.md\n",
+            "to": "writes:\n  - example/shelf/sign.md\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "  - id: {sign-u}\n    path: example/docs/guide.md\n",
+            "to": "  - id: {sign-u}\n    path: example/shelf/sign.md\n"
+          },
+          {
+            "copy": "example/work-plans/loans.md",
+            "to": "example/work-plans/more.md",
+            "title": "Count the loans"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "writes:\n  - example/shelf/loans.md\n",
+            "to": "writes:\n  - example/shelf/count.md\n"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "5f\n    path: example/shelf/loans.md\n",
+            "to": "5f\n    path: example/shelf/count.md\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "stages:\n",
+            "to": "  - id: {new1}\n    when: midpoint\n    after:\n      id: {new8}\n      plan: {loans}\n  - id: {new2}\n    when: before pull request\n    before:\n      id: {new3}\n      pull_request: {new4}\nstages:\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "            plan: {loans}\n",
+            "to": "            plan: {loans}\n      - id: {new4}\n        place: 2\n        work_plans:\n          - id: {new5}\n            plan: b000000a-0000-7000-8000-00000000005b\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    plan: {label}\n",
+            "to": "    plan: {label}\n  - id: {new7}\n    plan: b000000a-0000-7000-8000-00000000005b\n"
           }
         ]
       ]

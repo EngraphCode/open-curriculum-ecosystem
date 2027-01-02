@@ -1968,6 +1968,13 @@ plan:mustEndBefore a owl:ObjectProperty ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] .
 
+plan:carriedBefore a owl:ObjectProperty ;
+  dcterms:identifier "01a2d4d3-42f1-7d13-b564-dd297fe7775b" ;
+  rdfs:label "carried before"@en ;
+  skos:definition "A pull request carries the work plan, and a later one of the same stage carries the other. It is derived, by `queries/relations/carried-before.rq`, from the places of the pull requests, and no plan states it. It is no wait."@en ;
+  rdfs:domain plan:WorkPlan ;
+  rdfs:range plan:WorkPlan .
+
 # ---------------- what is said of a rule
 
 plan:namesTerm a owl:ObjectProperty ;
@@ -2399,6 +2406,8 @@ plan:filePathStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-713d-a983-
   plan:staysBecause "A plan may move to another file, and keeps its `id`." .
 plan:mustEndBeforeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-747e-89f7-c3f469582d2f" ; plan:ofProperty plan:mustEndBefore ; plan:staysFrom plan:never ;
   plan:staysBecause "No plan states it. It follows from the waits and the stages." .
+plan:carriedBeforeStays a plan:Staying ; dcterms:identifier "01a2d4d3-42ff-76e1-8274-eeb5dd6abe25" ; plan:ofProperty plan:carriedBefore ; plan:staysFrom plan:never ;
+  plan:staysBecause "No plan states it. It follows from the places of the pull requests." .
 
 # ---------------- the goals, which stand above the plans and are no level of them
 #

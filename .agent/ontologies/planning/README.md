@@ -290,7 +290,9 @@ It does not say:
 - **whether a plan is named, or follows from its delivery plan or a stage.** `waits-for-dropped` and
   `one-relation-each` ask for what is named, so they read `plan:waitsFor` and `plan:measuredBy` themselves, and the first also
   the waits that entries tell;
-- **the order by `plan:place`** of the pull requests of one stage. `wait-cycle` compares it with what must end first.
+- **the order by `plan:place`** of the pull requests of one stage. `plan:carriedBefore` says it, from each job that one
+  carries to each that a later one carries, by `queries/relations/carried-before.rq`. `wait-cycle` follows the two together,
+  so it also finds a ring that goes through several stages.
 
 ## Comparing two places
 
