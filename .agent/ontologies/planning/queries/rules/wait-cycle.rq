@@ -1,5 +1,5 @@
 # Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.
-# Where a delivery plan is in a ring, each of its work plans is too, so only the delivery plans are named.
+# Where a delivery plan is in a ring, each of its work plans that has not been dropped is too, and each is named.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -11,10 +11,8 @@ WHERE {
       SELECT DISTINCT ?subject (CONCAT(STR(?member), ";") AS ?one)
       WHERE {
         ?subject plan:mustEndBefore+ ?subject .
-        FILTER NOT EXISTS { ?subject plan:serves/plan:toPlan ?above . ?above plan:mustEndBefore+ ?above }
         ?subject plan:mustEndBefore+ ?member .
         ?member plan:mustEndBefore+ ?subject .
-        FILTER NOT EXISTS { ?member plan:serves/plan:toPlan ?over . ?over plan:mustEndBefore+ ?over }
       }
       ORDER BY ?one
     }
