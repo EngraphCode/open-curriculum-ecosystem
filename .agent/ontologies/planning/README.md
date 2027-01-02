@@ -97,8 +97,9 @@ The templates and the plans of the cases are no plans of a repository, and are k
 holds them to every rule as the plans of one project. A plan ends in `.ttl`, and a page in Markdown in `.md`, so neither is read as one. In the folder of plans a file with any other ending
 is refused, so a plan cannot be hidden there by its name. A case names a page without `.case`.
 
-**A plan that is a Markdown page is refused,** wherever it lies, by the one error `plan-not-turtle`, before any rule is run. The
-cases are still pages, and the rules are told the path of a case's page with the ending `.ttl`.
+**A plan that is a Markdown page is refused,** wherever it lies, by the one error `plan-not-turtle`, before any rule is run. In the
+folder of plans, every page of Markdown is, whatever it is called. The cases are still pages, and the rules are told the
+path of a case's page with the ending `.ttl`.
 
 The families of the rules that are queries:
 

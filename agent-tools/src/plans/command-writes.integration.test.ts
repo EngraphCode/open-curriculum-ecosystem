@@ -179,7 +179,7 @@ describe('what the command writes', () => {
     });
     expect(output).toStrictEqual([
       'alpha: read with alpha',
-      'alpha: passed over, 1 in records/non-compliant-plans/',
+      'alpha: passed over, 1 page in records/non-compliant-plans/',
       'Stamped 1 of 1 plans',
       '- alpha/docs/a.ttl',
     ]);

@@ -12,7 +12,7 @@ import { withSlashes } from '../core/path-separators.js';
 import { readFilesOf } from './checkout-files.js';
 import type { CouldNotRunError } from './command-result.js';
 import type { PlanFile, PlanFileSystem } from './file-system.js';
-import { isMarkdown, isPlanPage, tellPlan } from './find-plans.js';
+import { isMarkdown, isPlanPage } from './find-plans.js';
 import { isNotRead, listsOf, PASSED_OVER } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import type { ReadLists } from './print-lists.js';
@@ -56,7 +56,7 @@ interface RefusedPage {
 interface Survey {
   /** Every plan that is to be read and lies outside the folder of plans, by its path from the top. */
   readonly elsewhere: readonly PlanFile[];
-  /** How many plans lie in the folder that is passed over. */
+  /** How many pages of Markdown lie in the folder that is passed over, whatever they say. */
   readonly passedOver: number;
   /** Each page of Markdown that is refused: every one in the folder of plans, and elsewhere one that is a plan. */
   readonly pages: readonly RefusedPage[];
@@ -83,9 +83,7 @@ function survey({ inFolder, others }: Files, words: PlanWords): Survey {
   const all = [...inFolder, ...others];
   const read = all.filter(({ path }) => !isNotRead(path));
   return {
-    passedOver: all.filter(
-      ({ path, text }) => isNotRead(path) && tellPlan(text, words) !== undefined,
-    ).length,
+    passedOver: all.filter(({ path }) => isNotRead(path)).length,
     elsewhere: read.filter((file) => !isMarkdown(file.path) && !isRead.has(file)),
     pages: read
       .filter((file) => isMarkdown(file.path))
@@ -103,7 +101,7 @@ const notTurtle = ({ file: { path, text }, isInFolder }: RefusedPage): Unread =>
   error: {
     name: 'plan-not-turtle',
     message: isInFolder
-      ? `${NOT_TURTLE} Write it as a plan in Turtle, or move it out of the folder of plans. The Turtle stands at the same path but for the ending, and the Markdown file goes. Where you move one that main has too, move it, unchanged, to \`${PASSED_OVER}\`: the plans of main are compared.`
+      ? `${NOT_TURTLE} Write it as a plan in Turtle, or move it out of the folder of plans. The Turtle stands at the same path but for the ending, and the Markdown file goes. Where you move one that main has too, move it, with the text that main has, to \`${PASSED_OVER}\`, and stage it: the plans of main are compared.`
       : `${NOT_TURTLE} Write it as Turtle at the same path but for the ending, and take the Markdown file out. If it is no plan, take out of it the \`type\` or the field that only a plan has, or put an example in a code fence.`,
   },
 });

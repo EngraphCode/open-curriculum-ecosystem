@@ -48,10 +48,10 @@ describe('a file of main that cannot be read', () => {
       const compared = { top: '/alpha', against: 'origin/main', runGit };
       const { stood } = unwrap(await commitOfMain(compared, treeOf({})));
 
-      expect(sayUnread('docs/a.md', stood, false)).toBe(
+      expect(sayUnread('docs/a.md', stood, undefined)).toBe(
         `${main} this file so that it cannot be read, so nobody can compare it with what it was. ${ends}`,
       );
-      expect(sayUnread('docs/a.ttl', stood, true)).toBe(
+      expect(sayUnread('docs/a.ttl', stood, 'gone')).toBe(
         `${main} the file "docs/a.ttl" so that it cannot be read, and here it is gone. Put it back. It stays an error, also once it is mended here. ${ends}`,
       );
     },

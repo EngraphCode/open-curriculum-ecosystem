@@ -78,7 +78,7 @@ export function readGoalsThen(
   const said = new Map(
     files.map((file) => {
       const isGone = file.isGone === true && !now.has(fileOf(file));
-      return [fileOf(file), sayUnread(file.path, file.stood, isGone)];
+      return [fileOf(file), sayUnread(file.path, file.stood, isGone ? 'gone' : undefined)];
     }),
   );
   return mapErr(readGoals(files, terms), (faults) =>

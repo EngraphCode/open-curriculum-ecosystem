@@ -103,15 +103,12 @@ function judgeNames(repositories: readonly string[]): Result<undefined, ReadErro
   return ok(undefined);
 }
 
-/** What a root may hold beside its plans: the lists of the repository, and what macOS writes into a folder. */
-const PASSED_OVER: ReadonlySet<string> = new Set(['repositories.json', LEFT_BY_MACOS]);
-
 /** Whether a file of this name in a folder of plans is read as one. Each of Markdown is, a `README.md` too, and is then refused. */
 export const isPlanFile = (name: string): boolean => isMarkdown(name) || isTurtle(name);
 
-/** Why something in a root is refused, when it is no plan and is not passed over. */
+/** Why something in a root is refused that is no plan. Only what macOS writes into a folder by itself is passed over. */
 const whyNoPlan = (name: string): string | undefined =>
-  PASSED_OVER.has(name)
+  name === LEFT_BY_MACOS
     ? undefined
     : 'is no plan, which is Turtle in a file whose name ends in .ttl. Write it so if it is a plan, or move it out of the root.';
 
@@ -179,8 +176,8 @@ interface PlansOfRoots extends Pick<PlanSet, 'plans' | 'repositories'> {
 /**
  * Read every plan under each root: each file, at any depth, whose name ends in `.ttl`, which is given
  * as its page. One of Markdown, whatever it is called, is given as it stands, and whoever surveys the
- * checkout refuses it. A `.DS_Store` is passed over, and so are the lists of the repository. Anything else is
- * given as unread, since it may be a plan saved under another ending.
+ * checkout refuses it. A `.DS_Store` is passed over. Anything else is given as unread, since it may be a plan
+ * saved under another ending.
  *
  * The names of the roots are judged before anything is read. The first root that the disk does not give
  * ends the reading. Each thing in one that cannot be read as a plan is given with why, and is an error

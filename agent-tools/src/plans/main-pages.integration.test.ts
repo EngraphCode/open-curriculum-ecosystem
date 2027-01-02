@@ -6,7 +6,7 @@ import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
 import { gitOver } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
-import { NOW } from './test-helpers/samples.js';
+import { DELIVERY_PLAN, NOW } from './test-helpers/samples.js';
 import { deliveryPlanTurtle } from './test-helpers/turtle-samples.js';
 import { treeOf } from './test-helpers/tree.js';
 
@@ -18,18 +18,27 @@ const OLD_PAGES = 'records/non-compliant-plans';
 /** A page that does not say that it is a plan. */
 const WORDS = '# Words';
 
+/** Another plan than the one that main and the branch have both. */
+const ANOTHER_PLAN = deliveryPlanTurtle.replaceAll(
+  DELIVERY_PLAN,
+  '01900000-0000-7000-8000-0000000000aa',
+);
+
 /** What main and the branch have both. It has no fault. */
 const SHARED: Tree = {
   '.agent/plans/repositories.json': JSON.stringify({ read_with: ['alpha'] }),
   [`${TIERS}/delivery-plan.ttl`]: deliveryPlanTurtle,
 };
 
-/** Run over `alpha`, where main has one page and the branch has it at this place, or has it no more. */
-async function run(onMain: string, today?: string): Promise<CommandResult> {
-  const now: Tree = { ...SHARED, ...(today !== undefined && { [today]: WORDS }) };
+/**
+ * Run over `alpha`, where main has one page and the branch has this text at this place, or has the page no more. Git
+ * calls the page moved where the text is the same.
+ */
+async function run(onMain: string, today?: string, text = WORDS): Promise<CommandResult> {
+  const now: Tree = { ...SHARED, ...(today !== undefined && { [today]: text }) };
   const files = {
     ...ontologyTree,
-    ...Object.fromEntries(Object.entries(now).map(([file, text]) => [`/alpha/${file}`, text])),
+    ...Object.fromEntries(Object.entries(now).map(([file, held]) => [`/alpha/${file}`, held])),
   };
   return runPlansCommand({
     argv: ['--root', `alpha=/alpha/${TIERS}`],
@@ -40,7 +49,7 @@ async function run(onMain: string, today?: string): Promise<CommandResult> {
       tops: ['/alpha/'],
       files,
       onMain: { ...SHARED, [onMain]: WORDS },
-      moved: today !== undefined && today !== onMain ? { [onMain]: today } : {},
+      moved: today !== undefined && today !== onMain && text === WORDS ? { [onMain]: today } : {},
     }),
   });
 }
@@ -56,7 +65,7 @@ describe('a page that main has in the folder of plans, and that does not say tha
       expect(output).toContain('Errors (at least 1)');
       expect(output.join('\n')).toContain(`- alpha/${file}: plan-not-turtle: `);
       expect(output.join('\n')).toContain(
-        `move it out of the folder of plans. The Turtle stands at the same path but for the ending, and the Markdown file goes. Where you move one that main has too, move it, unchanged, to \`${OLD_PAGES}/\``,
+        `move it out of the folder of plans. The Turtle stands at the same path but for the ending, and the Markdown file goes. Where you move one that main has too, move it, with the text that main has, to \`${OLD_PAGES}/\`, and stage it: the plans of main are compared.`,
       );
     },
   );
@@ -66,15 +75,22 @@ describe('a page that main has in the folder of plans, and that does not say tha
 
     expect(exitCode).toBe(1);
     expect(output).toContain('Errors (at least 1)');
-    expect(output.join('\n')).toContain(`Move it, unchanged, to \`${OLD_PAGES}/\`.`);
+    expect(output.join('\n')).toContain(
+      `Move it, with the text that main has, to \`${OLD_PAGES}/\`, and stage it.`,
+    );
   });
 
-  it('is still told where it went to another folder than that of the old plans', async () => {
-    const before = `${TIERS}/README.md`;
-    const { exitCode, output } = await run(before, '.agent/plans/README.md');
+  it.each([
+    ['went to another folder than that of the old plans', '.agent/plans/old.md', WORDS],
+    ['was written anew as Turtle', `${TIERS}/old.ttl`, ANOTHER_PLAN],
+  ])('is still told, with what to do, where it %s', async (_, now, text) => {
+    const before = `${TIERS}/old.md`;
+    const { exitCode, output } = await run(before, now, text);
 
     expect(exitCode).toBe(1);
-    expect(output.join('\n')).toContain(`- alpha/${before}: unreadable-on-main: `);
+    expect(output.join('\n')).toContain(
+      `- alpha/${before}: unreadable-on-main: Main, where this checkout left it, has this file so that it cannot be read, so nobody can compare it with what it was. Move it, with the text that main has, to \`${OLD_PAGES}/\`, and stage it. If main`,
+    );
   });
 
   it('is told no more where it went to the folder of the old plans', async () => {

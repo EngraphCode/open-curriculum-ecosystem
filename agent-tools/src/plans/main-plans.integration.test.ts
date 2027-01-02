@@ -624,7 +624,7 @@ describe('a file of main that cannot be read', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(
-      `and here it is gone. Move it, unchanged, to \`${OLD_PAGES}\`. A move counts once its new place is staged with \`git add\`. `,
+      `and here it is gone. Move it, with the text that main has, to \`${OLD_PAGES}\`, and stage it. If main`,
     );
   });
 
@@ -661,16 +661,25 @@ describe('a file of main that cannot be read', () => {
       `${TIERS}/new.ttl`,
       { [`${TIERS}/old.ttl`]: `${TIERS}/new.ttl` },
     ],
-    ['as Turtle where it was a page', broken, `${TIERS}/old.ttl`, {}],
   ])('is still an error where it is mended here, %s', async (_, before, now, moved) => {
     const { exitCode, output } = await run({
       today: mainWith(now, MENDED),
-      onMain: mainWith(before, before.endsWith('.md') ? BROKEN : 'a b'),
+      onMain: mainWith(before, 'a b'),
       moved,
     });
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(`- alpha/${before}${NOBODY_CAN_COMPARE}`);
+  });
+
+  it('is told to go to the folder of old pages where it was a bad page, and was written anew as Turtle', async () => {
+    const { exitCode, output } = await run({
+      today: mainWith(`${TIERS}/old.ttl`, MENDED),
+      onMain: mainWith(broken, BROKEN),
+    });
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain(`what it was. Move it, with the text that main has, to`);
   });
 
   it('is not said to be gone where its file is there, and holds no plan now', async () => {

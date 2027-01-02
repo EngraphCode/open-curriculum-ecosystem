@@ -366,28 +366,28 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       ...ontologyTree,
       [`/one/${LIST}`]: listed,
       [`/two/${LIST}`]: listed,
-      '/one/a.ttl': unread('a'),
-      '/two/b.ttl': unread('b'),
+      '/one/plans/a.ttl': unread('a'),
+      '/two/plans/b.ttl': unread('b'),
     };
 
     const { output } = await runWith(treeOf(files), gitOver({ tops: ['/one/', '/two/'], files }), [
       '--root',
-      'beta=/two',
+      'beta=/two/plans',
       '--root',
-      'alpha=../one',
+      'alpha=../one/plans',
     ]);
 
     expect(output.slice(0, 12)).toStrictEqual([
-      'alpha = ../one',
-      'beta = /two',
+      'alpha = ../one/plans',
+      'beta = /two/plans',
       'alpha: read with alpha, beta',
       'beta: read with alpha, beta',
       ...comparedWithMain('alpha'),
       ...comparedWithMain('beta'),
       '',
       'Errors (at least 2)',
-      expect.stringMatching(/^- alpha\/a\.ttl: unknown-key: /u),
-      expect.stringMatching(/^- beta\/b\.ttl: unknown-key: /u),
+      expect.stringMatching(/^- alpha\/plans\/a\.ttl: unknown-key: /u),
+      expect.stringMatching(/^- beta\/plans\/b\.ttl: unknown-key: /u),
     ]);
   });
 });

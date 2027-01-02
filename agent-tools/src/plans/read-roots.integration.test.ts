@@ -99,7 +99,14 @@ describe('readRoots', () => {
     },
   );
 
-  it.each(['/one/plan.txt', '/one/work/plan.rst', '/one/work/plan', '/one/README.txt'])(
+  it.each([
+    '/one/plan.txt',
+    '/one/work/plan.rst',
+    '/one/work/plan',
+    '/one/README.txt',
+    '/one/repositories.json',
+    '/one/work/deep/repositories.json',
+  ])(
     'gives %s, which may be a plan under another ending, as one that is not read',
     async (stray) => {
       const tree = treeOf({ '/one/a.md': 'A', '/one/work/b.md': 'B', [stray]: 'C' });

@@ -80,7 +80,7 @@ const NOT_READ: readonly (readonly [string, NonNullable<GitTree['says']>, string
 describe('a repository with no plan', () => {
   it.each([
     ['no folder for them', {}],
-    ['only a page about them', { '.agent/plans/README.md': '# Plans' }],
+    ['a folder for them that holds none', { [`${TIERS}/.DS_Store`]: 'left by macOS' }],
   ])('is refused by a rule that asks for one, where there is %s', async (_, today) => {
     const { exitCode, output } = await run({ today });
 
