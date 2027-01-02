@@ -115,6 +115,9 @@
               "stampOntology": true
             }
           ],
+          "also": [
+            "field-said-once at example/job-cards/which-names.ttl"
+          ],
           "says": {
             "example/job-cards/which-names.ttl": "`plan:action` holds a block of prose, whose statements no program can tell apart. Give each statement a `plan:Entry` of its own, also where there is only one: `plan:entryOf` names what has the field, `plan:ofField` is `plan:action`, `plan:place` counts from 1, and `plan:text` holds the words. Line breaks, spaces and list marks between two of them go into `plan:layoutBefore`. Then take the whole text out. Entries that join into the same text, to the letter, change no agreement."
           }
@@ -133,6 +136,9 @@
             {
               "stampOntology": true
             }
+          ],
+          "also": [
+            "field-said-once at example/job-cards/which-names.ttl"
           ],
           "says": {
             "example/job-cards/which-names.ttl": "`plan:action` holds a block of prose, whose statements no program can tell apart. Give each statement a `plan:Entry` of its own, also where there is only one: `plan:entryOf` names what has the field, `plan:ofField` is `plan:action`, `plan:place` counts from 1, and `plan:text` holds the words. Line breaks, spaces and list marks between two of them go into `plan:layoutBefore`. Then take the whole text out. Entries that join into the same text, to the letter, change no agreement."
