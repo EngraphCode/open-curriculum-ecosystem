@@ -1472,3 +1472,12 @@ Each was seen once.
 - **No formatter looks after the files of cases.** Prettier passes over them, and when it was made to format one, it also
   changed 26 lines that were not part of the work. What it changes: type a new case in the form of its neighbours, and read
   the difference before the commit.
+
+## 2027-01-02: joining the strict check for a push (an Implementer for 4cc331)
+
+Seen once.
+
+- **Only the push hook runs the smoke tests of the built commands.** The unit and integration tests in `src/plans` and every
+  family of cases were green, while `smoke-tests/plans-cli.smoke.ts` still expected a link among the plans to end the run
+  with 2. It is now one error beside the others, and the run ends with 1. What it changes: when you change how a command
+  ends, or what it goes on past, build it and run its own file in `agent-tools/smoke-tests/` before you call the job done.
