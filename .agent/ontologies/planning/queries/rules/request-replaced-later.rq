@@ -20,5 +20,5 @@ WHERE {
     FILTER(?from > ?until || (?from = ?until && ?isDay))
   }
   BIND(sh:Violation AS ?severity)
-  BIND("A request is replaced only by one that was surely made after it, and no wording of the one in `replaced_by` is surely later than the last of this one. Give the `id` of the later request, or mend the `at` or `on` of the wording that is wrong. Where both are from one day, give the time of each in `at`, since a day alone does not say which came first. Make up no time: where none is recorded, or where this request still holds, take `replaced_by` out." AS ?message)
+  BIND("A request is replaced only by one that was surely made after it, and no wording of the one in `replaced_by` is surely later than the last of this one. Give the `id` of the later request, or mend the `at` or `on` of the wording that is wrong. Where both are from one day, give the time of each in `at`, since a day alone does not say which came first. Make up no time: where none is recorded, or where this request still holds, take `replaced_by` out and, in a register in JSON, change its `state`." AS ?message)
 }

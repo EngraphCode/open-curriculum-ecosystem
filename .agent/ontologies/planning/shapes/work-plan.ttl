@@ -104,7 +104,7 @@ rule:work-plan-estimate-size a sh:PropertyShape ;
   sh:targetClass plan:WorkPlan ;
   sh:path plan:estimateMinutes ; sh:maxInclusive 10 ;
   sh:severity sh:Warning ;
-  sh:message "The `estimate_minutes` is over its limit, which is 10. The plan is not refused. From 20, it is refused. Whoever goes past the limit stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does the job hold more than one concept, and is anything in it still undecided? Say in the pull request what came of it." .
+  sh:message "The `estimate_minutes` is over its limit, which is 10. Below 20, the plan is not refused. From 20, it is refused. Whoever goes past the limit stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does the job hold more than one concept, and is anything in it still undecided? Say in the pull request what came of it." .
 
 rule:work-plan-under-twenty a sh:PropertyShape ;
   dcterms:identifier "01a2d4ad-9861-738c-9627-ed06e5175e44" ;
