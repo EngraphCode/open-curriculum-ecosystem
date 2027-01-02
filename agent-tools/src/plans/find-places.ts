@@ -15,6 +15,7 @@ import { filesOf, holdsPlan, isMarkdown } from './find-plans.js';
 import { keyOf } from './place-key.js';
 import { PASSED_OVER } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
+import { linksNotRead } from './refuse-links.js';
 import { isTurtle } from './turtle-page.js';
 
 /** The repositories whose files can be looked in, and a way to look. */
@@ -25,8 +26,9 @@ export interface PlaceFinder {
   /** Whether git holds `<repository>/<path>` at a commit: a folder where it ends in `/`, and a file where it does not. */
   readonly wasThere: (place: string, commit: string) => boolean;
   /**
-   * The plans at a place, each as `<repository>/<path>`: the file itself, or those in the folder, at any depth,
-   * among the files that git lists.
+   * The plans at a place, each as `<repository>/<path>`: the file itself, and those in the folder of that name, at
+   * any depth, among the files that git lists, in whatever letter case and with or without its `/`.
+   * No link is followed, so one to a folder, or to what may be a plan, counts as a plan, also for each place behind it.
    * A place among the old plans that are passed over is given as it is, whether it is there or not.
    */
   readonly plansAt: (place: string) => Promise<readonly string[]>;
@@ -81,6 +83,28 @@ function askedOnce<T>(ask: (text: string) => Promise<T>): (text: string) => Prom
   };
 }
 
+/** A file as `<repository>/<path>`, with the form in which it is compared. */
+interface Keyed {
+  readonly file: string;
+  readonly key: string;
+}
+
+const keyed = (repository: string, file: string): Keyed => ({
+  file: `${repository}/${file}`,
+  key: keyOf(`${repository}/${file}`),
+});
+
+/** Give for a repository what of its checkout is not looked into: each link that is not followed, and each folder that cannot be listed. */
+const unseenIn = (
+  checkouts: ReadonlyMap<string, ListedCheckout>,
+  fileSystem: PlanFileSystem,
+): ((repository: string) => Promise<readonly Keyed[]>) =>
+  askedOnce(async (repository) => {
+    const { top, files } = checkouts.get(repository) ?? { top: '', files: [] };
+    const unread = await linksNotRead(top, files, fileSystem);
+    return unread.map((one) => keyed(repository, one.path));
+  });
+
 /** Look for the plans at a place in the checkout of its repository. */
 function plansIn(
   checkouts: ReadonlyMap<string, ListedCheckout>,
@@ -98,25 +122,28 @@ function plansIn(
     return file.ok ? holdsPlan(file.value, words) : file.error.name !== 'missing-file';
   });
   const listed = [...checkouts].flatMap(([repository, { files }]) =>
-    files.map((file) => ({ file: `${repository}/${file}`, key: keyOf(`${repository}/${file}`) })),
+    files.map((file) => keyed(repository, file)),
   );
-  const filesAt = (place: string): readonly string[] => {
-    const folder = keyOf(place);
-    return place.endsWith('/')
-      ? listed.filter(({ key }) => key.startsWith(folder)).map(({ file }) => file)
-      : [place];
-  };
+  const unseen = unseenIn(checkouts, fileSystem);
   return async (place) => {
     if (isOfOldPlans(place)) {
       return [place];
     }
-    const plans: string[] = [];
-    for (const file of filesAt(place)) {
+    const at = keyOf(place);
+    const plans = new Set<string>();
+    const inside = listed.filter(({ key }) => key.startsWith(at)).map(({ file }) => file);
+    for (const file of new Set([place, ...inside])) {
       if (await isPlanAt(file)) {
-        plans.push(file);
+        plans.add(file);
       }
     }
-    return plans;
+    const [repository = ''] = place.split('/');
+    for (const { file, key } of await unseen(repository)) {
+      if (key.startsWith(at) || at.startsWith(key)) {
+        plans.add(file);
+      }
+    }
+    return [...plans];
   };
 }
 

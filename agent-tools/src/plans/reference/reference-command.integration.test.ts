@@ -10,7 +10,7 @@ import { LOADER_WORDS } from '../test-helpers/samples.js';
 import { treeOf } from '../test-helpers/tree.js';
 import { PLAN, PLAN_BASE, RULE_BASE, VERSION_BASE } from '../vocabulary.js';
 import { runReferenceCommand } from './reference-command.js';
-import { ASSETS_FOLDER, PROJECT_FOLDER } from './template-files.js';
+import { ASSETS_FOLDER, PROJECT, PROJECT_FOLDER } from './template-files.js';
 
 type Tree = Readonly<Record<string, string>>;
 
@@ -43,6 +43,9 @@ const FOUND_TERMS = [
   'agreementMark',
   'outlineMark',
 ];
+
+/** The terms in which it says what it found out about a place that a plan names. */
+const PLACE_TERMS = ['Place', 'placeName', 'placeKey', 'foundAs', 'holdsPlanNotRead'];
 
 /** What the program adds to each plan that it reads, which a closed level must allow. */
 const COUNTED = `plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
@@ -201,6 +204,35 @@ describe('the comparison of the templates with the ontology', () => {
 
     expect(exitCode).toBe(1);
     expect(errors).toStrictEqual([expect.stringMatching(/note\.ttl.*plan-title: A short name\./u)]);
+  });
+
+  it('refuses a template that names a folder in which a plan that is no template lies, at any depth', async () => {
+    const files = {
+      ...plain,
+      [`${ONTOLOGY}/context.jsonld`]: JSON.stringify({
+        '@context': { ...WORDS, writes: `${PLAN}writes` },
+      }),
+      [TERMS]: `${plain[TERMS] ?? ''}plan:writes skos:definition "What it changes." .
+${PLACE_TERMS.map((name) => `plan:${name} a rdfs:Resource .`).join('\n')}
+`,
+      [SHAPES]: `${(plain[SHAPES] ?? '').replaceAll('plan:title plan:hasVersion', '$& plan:writes')}
+rule:plan-writes a sh:PropertyShape ; sh:targetClass plan:GardenPlan , plan:NotePlan ;
+  sh:path plan:writes ; sh:maxCount 9 ; sh:severity sh:Violation ; sh:message "A few paths." .
+`,
+      [`${ONTOLOGY}/queries/rules/plan-not-read.rq`]: `PREFIX plan: <${PLAN}>
+SELECT ?subject (<http://www.w3.org/ns/shacl#Violation> AS ?severity) ("A plan lies there." AS ?message)
+WHERE { ?place plan:holdsPlanNotRead true ; plan:placeName ?where . ?subject plan:writes ?where }`,
+      [`/repo/${NOTE}`]: planOf('NotePlan', '2', 'Rain').replace(
+        '"Rain" .',
+        `"Rain" ;\n  p:writes "${PROJECT}/docs/" .`,
+      ),
+      [`/repo/${PROJECT_FOLDER}/docs/deep/plan.md`]: '---\ntype: NotePlan\n---\n',
+    };
+    const { errors } = await run(files, [], '--fix');
+
+    expect(errors).toStrictEqual([
+      expect.stringMatching(/note\.ttl.*plan-not-read: A plan lies there\./u),
+    ]);
   });
 
   it('refuses a template that is no Turtle', async () => {

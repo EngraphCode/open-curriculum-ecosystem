@@ -178,7 +178,7 @@ export function filesOf(
     ? ok([...new Set(listed.value.split('\0'))].filter((file) => file !== ''))
     : mapErr(listed, (cause): CouldNotRunError => ({
         name: 'no-list-of-files',
-        message: `git does not list the files of ${checkout}, so a plan could be there and not be seen. Run \`git status\` there, and mend what it says.`,
+        message: `git does not list the files of ${withSlashes(checkout)}, so a plan could be there and not be seen. Run \`git status\` there, and mend what it says.`,
         cause,
       }));
 }

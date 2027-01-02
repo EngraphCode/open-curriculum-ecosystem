@@ -116,7 +116,8 @@ what. With an error it prints only the requests, the goals that no delivery plan
 ahead without an agreement of its own. By itself it reads this repository's own plans. For another repository's,
 give `--root <repository>=<whole path>`, with the folder that holds them.
 `--files` gives the checkout of a repository whose files the plans name. A folder that a plan names is searched to its
-bottom, among the files that git lists, and may hold no plan that was not read.
+bottom, among the files that git lists, and may hold no plan that was not read. No link is followed, so a link to a folder
+counts as such a plan, and so does each place behind it.
 `--records` gives a folder of decision records or things in use. Each file there is one of these, as a page of Markdown or
 as Turtle, or is refused, also a `README.md`, and a page with a second record further down. Three things are passed over:
 `.DS_Store`, which macOS makes by itself; what is neither Turtle nor a record in `records/non-compliant-plans/`, since the
