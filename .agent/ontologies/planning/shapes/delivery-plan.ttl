@@ -33,16 +33,16 @@ rule:delivery-plan-agreed a sh:PropertyShape ;
 
 rule:delivery-plan-parent a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa58-74a0-b3b9-04188dda36a6" ;
-  rdfs:comment "Looks whether the plan serves, whatever the kind of its work, and whether new work restores." ;
+  rdfs:comment "Looks whether the plan serves, whatever the kind of its work, and compares that kind with whether the plan restores." ;
   sh:targetClass plan:DeliveryPlan ;
   sh:node [
     sh:property [ sh:path plan:serves ; sh:minCount 1 ] ;
     sh:or (
-      [ sh:property [ sh:path plan:restores ; sh:maxCount 0 ] ]
-      [ sh:property [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix plan:maintenance ) ] ]
+      [ sh:property [ sh:path plan:restores ; sh:maxCount 0 ] , [ sh:path plan:workKind ; sh:in ( plan:newWork plan:maintenance ) ] ]
+      [ sh:property [ sh:path plan:restores ; sh:minCount 1 ] , [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix plan:maintenance ) ] ]
     ) ] ;
   sh:severity sh:Violation ;
-  sh:message "Every delivery plan has `serves`, with the strategic plan that it stands under, whatever its `kind`: a critical advisory, a bug fix and maintenance too. For those three `restores` may stand beside it, and never in its place. New work has no `restores`. Where no strategic plan can hold the work, ask the human engineer where it belongs." .
+  sh:message "Every delivery plan has `serves`, with the strategic plan that it stands under, whatever its `kind`: a critical advisory, a bug fix and maintenance too. A critical advisory and a bug fix have `restores` beside it, and maintenance may have it, never in its place. New work has no `restores`. Where no strategic plan can hold the work, ask the human engineer where it belongs." .
 
 rule:delivery-plan-serves a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa58-79f9-a910-d5c8b37cd7c2" ;

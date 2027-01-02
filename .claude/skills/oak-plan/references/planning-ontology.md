@@ -59,7 +59,7 @@ Before the first plan of a new repository can be checked, that repository needs 
     p:ofField p:happened .
   ```
 
-- **Upkeep needs no bet of its own, and stands under one as all other work does.** It starts only under an agreed strategic plan; with none, ask the owner. Beside the plan that it serves, a repair may name what it `p:restores`: a criterion of a strategic plan, or a thing in use. That is no parent, and no way up to the vision.
+- **Upkeep needs no bet of its own, and stands under one as all other work does.** It starts only under an agreed strategic plan; with none, ask the owner. Beside the plan that it serves, upkeep may name what it `p:restores`, and a delivery plan for a bug fix or a critical advisory has to: a criterion of a strategic plan, or a thing in use. That is no parent, and no way up to the vision.
 - **The review rounds of a pull request** are PDR-132's, and bind when the plan is written. Its size is cut then too: [small by design](special-cases.md#small-by-design).
 - **A theme is no tier.** It is a label for finding plans, and nothing serves it.
 - **What is no prose has a size limit of its own,** beside the lines and characters of the prose in the skill's table. The command says when it is passed.

@@ -62,7 +62,7 @@ beside them in `queries/rules/`. What they decide, but that points 1 and 2 follo
   the choice was that new work might pass as upkeep, so the check listed what went ahead. No upkeep does now, by point 2, and
   the list is gone.
 - **The kind of work as the plan gives it now.** A job of a plan that nobody agreed to could be renamed a bug fix,
-  and started. So the check also asks what `main` has the work as.
+  and started. So the check also asked what `main` had the work as, until point 2 asked all upkeep for an agreement.
 - **No question about finished work.** Work could then be done with no agreement, and pass once it had ended.
 - **A mark of the file.** Each change of layout would end an agreement, though the plan said the same.
 - **A mark of the words without their fields.** A sentence could then move from what ends the work to what

@@ -231,6 +231,36 @@
             "path-to-vision at example/delivery-plans/book.md",
             "path-to-vision at example/work-plans/loans.md"
           ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: bug fix\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: bug fix\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -274,18 +304,6 @@
             "in": "example/work-plans/loans.md",
             "from": "kind: new work\n",
             "to": "kind: maintenance\n"
-          }
-        ],
-        [
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "kind: new work\n",
-            "to": "kind: bug fix\n"
-          },
-          {
-            "in": "example/work-plans/loans.md",
-            "from": "kind: new work\n",
-            "to": "kind: bug fix\n"
           }
         ],
         [
@@ -467,7 +485,7 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\n",
-              "to": "kind: critical advisory\n"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\n"
             },
             {
               "in": "example/work-plans/loans.md",
@@ -497,7 +515,7 @@
           {
             "in": "example/delivery-plans/book.md",
             "from": "kind: new work\n",
-            "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
           },
           {
             "in": "example/work-plans/loans.md",
