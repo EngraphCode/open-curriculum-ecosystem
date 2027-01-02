@@ -6,6 +6,9 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # What holds for a plan at any of the six levels.
+# A plan in Turtle holds its prose in entries, so a rule on a field of prose here asks for an entry of that field with words in it.
+# Each such rule takes the text of the field too. That is there for the plans of the cases alone, which are pages, with a text and no
+# entry, and it goes with them.
 
 rule:plan-title a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa54-76a1-9f44-9f4d7a0bc1c2" ;
@@ -23,52 +26,81 @@ rule:plan-version a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots." .
 
-rule:plan-summary a sh:PropertyShape ;
+rule:plan-summary a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa54-79c2-8c7b-2c0bf835b267" ;
-  rdfs:comment "Reads the text between the title and the first section." ;
+  rdfs:comment "Reads the summary: its entries or, in a page, the text between the title and the first section." ;
   sh:targetClass plan:Plan ;
-  sh:path plan:summary ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:or (
+    [ sh:path plan:summary ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+    [ sh:path [ sh:inversePath plan:entryOf ] ;
+      sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:summary ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+      sh:qualifiedMinCount 1 ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "Under the title, and above the first `##`, stands a paragraph that says what the plan is, to a reader who has nothing else open. In a vision: what the repository holds, and whom it is for. The vision itself stands under `## The vision`. In any other plan: the change, and how it will be done. Why it matters stands under `## Why`." .
 
-rule:plan-why a sh:PropertyShape ;
+rule:plan-why a sh:NodeShape ;
   dcterms:identifier "01a2b83a-2797-770a-8dfa-7356ce8d7305" ;
-  rdfs:comment "Reads the text under `## Why` of a delivery plan, a work plan or a job card. Each other level lasts longer, and has a rule of its own that asks for it in other words." ;
+  rdfs:comment "Reads why a delivery plan, a work plan or a job card is done: the entries of `plan:why` or, in a page, the text under `## Why`. Each other level lasts longer, and has a rule of its own that asks for it in other words." ;
   sh:targetClass plan:DeliveryPlan , plan:WorkPlan , plan:JobCard ;
-  sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:or (
+    [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
+    [ sh:path [ sh:inversePath plan:entryOf ] ;
+      sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:why ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+      sh:qualifiedMinCount 1 ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "Under `## Why`, write why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done." .
 
-rule:plan-impact a sh:PropertyShape ;
+rule:plan-impact a sh:NodeShape ;
   dcterms:identifier "01a2b83a-2797-7d0d-837a-07a39fa37dc8" ;
-  rdfs:comment "Reads the text under `## Impact`." ;
+  rdfs:comment "Reads the impact: its entries or, in a page, the text under `## Impact`." ;
   sh:targetClass plan:Plan ;
-  sh:path plan:impact ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:or (
+    [ sh:path plan:impact ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
+    [ sh:path [ sh:inversePath plan:entryOf ] ;
+      sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:impact ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+      sh:qualifiedMinCount 1 ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "Under `## Impact`, write what changes for people, or in the world, once those who gain can do what their `Value` says." .
 
 rule:plan-why-dropped a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa54-7cb5-a9a0-9935a5370168" ;
-  rdfs:comment "Compares the state of the plan with whether it has `why_dropped`." ;
+  rdfs:comment "Compares the state of the plan with whether it has `why_dropped`, in entries or as a text." ;
   sh:targetClass plan:Plan ;
   sh:or (
     [ sh:property
-      [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ,
-      [ sh:path plan:whyDropped ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ]
-    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ; sh:property [ sh:path plan:whyDropped ; sh:maxCount 0 ] ]
+      [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ;
+      sh:or (
+        [ sh:path plan:whyDropped ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+        [ sh:path [ sh:inversePath plan:entryOf ] ;
+          sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:whyDropped ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+          sh:qualifiedMinCount 1 ]
+      ) ]
+    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ; sh:property
+      [ sh:path plan:whyDropped ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ; sh:qualifiedValueShape [ sh:path plan:ofField ; sh:hasValue plan:whyDropped ] ; sh:qualifiedMaxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
   sh:message "A plan with `state: stopped` or `state: retired` has exactly one `why_dropped`, and any other plan has none." .
 
 rule:plan-reconsider-when a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa54-7016-af4f-b1a7ec9b426d" ;
-  rdfs:comment "Compares the state of the plan with whether it has `reconsider_when`." ;
+  rdfs:comment "Compares the state of the plan with whether it has `reconsider_when`, in entries or as a text." ;
   sh:targetClass plan:Plan ;
   sh:or (
     [ sh:property
-      [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ,
-      [ sh:path plan:reconsiderWhen ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ]
-    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ; sh:property [ sh:path plan:reconsiderWhen ; sh:maxCount 0 ] ]
+      [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ;
+      sh:or (
+        [ sh:path plan:reconsiderWhen ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+        [ sh:path [ sh:inversePath plan:entryOf ] ;
+          sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:reconsiderWhen ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+          sh:qualifiedMinCount 1 ]
+      ) ]
+    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ; sh:property
+      [ sh:path plan:reconsiderWhen ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ; sh:qualifiedValueShape [ sh:path plan:ofField ; sh:hasValue plan:reconsiderWhen ] ; sh:qualifiedMaxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
   sh:message "A plan with `state: stopped` or `state: retired` has exactly one `reconsider_when`, and any other plan has none." .
