@@ -10,6 +10,7 @@
 # name both their things, and a wait what it holds back. A thing that is within a plan has the id of that plan beside it. A thing
 # that is a word of the ontology is a declared end of a wait. The order of a list says what it means. Where an order is ranked or
 # done in turn, `plan:inOrder` says whether the items stand in it. Any other field may be missing.
+# No shape here asks for the id of one in the file of a plan: one that is no UUIDv7 is the fault `bad-id`, as it is for every part of a plan.
 
 rule:entry-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-7b46-8925-ec270af5dec0" ;

@@ -32,6 +32,11 @@ const LISTS = JSON.stringify({
   read_with: ['alpha'],
 });
 const OTHER_PLAN = '01900000-0000-7000-8000-0000000000b2';
+/** The ids of the two gains of the plan, and of the two entries of a text of the first. */
+const G1 = '01900000-0000-7000-8000-0000000000a1';
+const G2 = '01900000-0000-7000-8000-0000000000a2';
+const W1 = '01900000-0000-7000-8000-0000000000a3';
+const W2 = '01900000-0000-7000-8000-0000000000a4';
 
 const TERMS = `
 plan:whoGains rdfs:label "Who gains"@en ; rdfs:subPropertyOf plan:section .
@@ -89,20 +94,20 @@ const BLOCK = planWith(String.raw`
 `);
 
 const SECOND = `
-:g2 a p:Gain ; p:place 2 ; p:who "An *agent* here" ; p:when "Nobody answers." ; p:value "Go on." ; p:happened "Nine came." .
+:${G2} a p:Gain ; p:place 2 ; p:who "An *agent* here" ; p:when "Nobody answers." ; p:value "Go on." ; p:happened "Nine came." .
 `;
 
 const GAINS = planWith(`${SECOND}
-:${WORK_PLAN} p:hasGain :g2 , :g1 .
-:g1 a p:Gain ; p:place 1 ; p:who "A member" ; p:when "It is late, and it rains." ;
+:${WORK_PLAN} p:hasGain :${G2} , :${G1} .
+:${G1} a p:Gain ; p:place 1 ; p:who "A member" ; p:when "It is late, and it rains." ;
   p:value "See which drills are in." ; p:notYet "The page is new." .
 `);
 
 const IN_ENTRIES = planWith(`${SECOND}
-:${WORK_PLAN} p:hasGain :g1 , :g2 .
-:g1 a p:Gain ; p:place 1 ; p:who "A member" ; p:value "See which drills are in." ; p:notYet "The page is new." .
-:w2 a p:Entry ; p:entryOf :g1 ; p:ofField p:when ; p:place 2 ; p:layoutBefore " " ; p:text "and it rains." .
-:w1 a p:Entry ; p:entryOf :g1 ; p:ofField p:when ; p:place 1 ; p:text "It is late," .
+:${WORK_PLAN} p:hasGain :${G1} , :${G2} .
+:${G1} a p:Gain ; p:place 1 ; p:who "A member" ; p:value "See which drills are in." ; p:notYet "The page is new." .
+:${W2} a p:Entry ; p:entryOf :${G1} ; p:ofField p:when ; p:place 2 ; p:layoutBefore " " ; p:text "and it rains." .
+:${W1} a p:Entry ; p:entryOf :${G1} ; p:ofField p:when ; p:place 1 ; p:text "It is late," .
 `);
 
 const FORMS: readonly (readonly [string, string])[] = [
@@ -217,10 +222,10 @@ describe.each(FORMS)('a plan whose gains are data, with their texts %s,', (_form
     expect(stated).toHaveLength(new Set(stated).size);
     expect(stated).toStrictEqual(
       expect.arrayContaining([
-        `${WORK_PLAN} hasGain g1`,
-        `${WORK_PLAN} hasGain g2`,
-        'g1 when It is late, and it rains.',
-        'g2 value Go on.',
+        `${WORK_PLAN} hasGain ${G1}`,
+        `${WORK_PLAN} hasGain ${G2}`,
+        `${G1} when It is late, and it rains.`,
+        `${G2} value Go on.`,
       ]),
     );
     expect(stated.filter((one) => one.includes('hasGain'))).toHaveLength(2);
@@ -229,11 +234,11 @@ describe.each(FORMS)('a plan whose gains are data, with their texts %s,', (_form
 
 /** The plan with its first gain at the address that the program makes for the first of the plan with this id. */
 const withFirstAt = (id: string): string =>
-  GAINS.replaceAll(/:g1(?= )/gu, `<${PLAN_BASE}${id}/gain/1>`);
+  GAINS.replaceAll(`:${G1}`, `<${PLAN_BASE}${id}/gain/1>`);
 
 describe('a plan whose gains are data', () => {
   it('has the address of a gain that an entry of it names', async () => {
-    expect(await gainsInGraph(IN_ENTRIES)).toContain('w1 entryOf g1');
+    expect(await gainsInGraph(IN_ENTRIES)).toContain(`${W1} entryOf ${G1}`);
   });
 
   it.each([
@@ -251,7 +256,7 @@ describe('a plan whose gains are data', () => {
       const { exitCode, output } = await answers(GAINS.replace(from, to));
 
       expect(exitCode).toBe(1);
-      expect(output.join('\n')).toContain(`work-plan.ttl) at g2: ${told}`);
+      expect(output.join('\n')).toContain(`work-plan.ttl) at ${G2}: ${told}`);
     },
   );
 
@@ -265,25 +270,42 @@ describe('a plan whose gains are data', () => {
   it('is refused where another plan has one of its gains', async () => {
     const { exitCode, output } = await answers(GAINS, {
       [`${PLANS}/other-plan.ttl`]: planWith(
-        `:${OTHER_PLAN} p:hasGain :g1 . :g1 a p:Gain ; p:place 1 ; p:who "A" ; p:value "See." .`,
+        `:${OTHER_PLAN} p:hasGain :${G1} . :${G1} a p:Gain ; p:place 1 ; p:who "A" ; p:value "See." .`,
         OTHER_PLAN,
       ),
     });
 
     expect(exitCode).toBe(1);
-    expect(output.join('\n')).toContain('duplicate-id: The id g1 is taken by');
+    expect(output.join('\n')).toContain(`duplicate-id: The id ${G1} is taken by`);
   });
 
-  it('leaves to a gain of another plan the address that a block of its own would give, since no gain is made for it', async () => {
+  it.each([
+    ['a name', 'why-one'],
+    ['the id that the program makes for a gain of a page', `${WORK_PLAN}/gain/1`],
+  ])('is refused where the id of a gain is %s', async (_, id) => {
+    const { exitCode, output } = await answers(GAINS.replaceAll(`:${G1}`, `<${PLAN_BASE}${id}>`));
+
+    expect(exitCode).toBe(1);
+    expect(output.filter((line) => line.includes('-id: '))).toStrictEqual([
+      expect.stringMatching(
+        /work-plan\.ttl: bad-id: This part of a plan has no UUIDv7 as its id\./u,
+      ),
+    ]);
+    expect(output.join('\n')).toContain(` [${id}]`);
+  });
+
+  it('is refused for its id alone where that is the address that a block of another plan would give, since no gain is made for that plan', async () => {
     const made = `<${PLAN_BASE}${WORK_PLAN}/gain/1>`;
-    const given = await answers(GAINS, {
+    const { output } = await answers(GAINS, {
       [`${PLANS}/other-plan.ttl`]: planWith(
         `:${OTHER_PLAN} p:hasGain ${made} . ${made} a p:Gain ; p:place 1 ; p:who "A" ; p:value "See." .`,
         OTHER_PLAN,
       ),
     });
 
-    expect(given).toMatchObject({ exitCode: 0, errors: [] });
+    expect(output.filter((line) => line.includes('-id: '))).toStrictEqual([
+      expect.stringContaining('/other-plan.ttl: bad-id: '),
+    ]);
   });
 
   describe('beside a plan with a block, whose gains have addresses that are made', () => {
@@ -303,19 +325,12 @@ describe('a plan whose gains are data', () => {
       expect(told).toContain(`work-plan.ttl: ${taken}/other-plan.ttl as well.`);
       expect(told).toContain(`other-plan.ttl: ${taken}/work-plan.ttl as well.`);
     });
-
-    it('may have its own gains at addresses of that form', async () => {
-      expect(await answers(withFirstAt(WORK_PLAN), others)).toMatchObject({
-        exitCode: 0,
-        errors: [],
-      });
-    });
   });
 
   it('is refused by the rule where a gain has the address of its criterion, which loses its text', async () => {
     const { exitCode, output } = await answers(
-      `${GAINS} :${WORK_PLAN} p:hasCriterion :g1 . :g1 p:text "The terms load" .`.replaceAll(
-        ':g1 ',
+      `${GAINS} :${WORK_PLAN} p:hasCriterion :${G1} . :${G1} p:text "The terms load" .`.replaceAll(
+        `:${G1} `,
         `:${CRITERION} `,
       ),
     );
@@ -379,8 +394,8 @@ WHERE {
     );
 
     expect(exitCode).toBe(1);
-    expect(output.join('\n')).toContain('at g2: gain-changed: its when was another');
-    expect(output.join('\n')).not.toContain('at g1');
+    expect(output.join('\n')).toContain(`at ${G2}: gain-changed: its when was another`);
+    expect(output.join('\n')).not.toContain(`at ${G1}`);
   });
 });
 

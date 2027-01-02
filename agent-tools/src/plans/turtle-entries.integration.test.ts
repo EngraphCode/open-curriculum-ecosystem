@@ -55,6 +55,21 @@ const planWith = (prose: string): string => `
 ${prose}
 `;
 
+/** The ids of its entries, of what they tell and of the order of its list, by what the tests call each. */
+const ID = {
+  i1: '01900000-0000-7000-8000-0000000000e0',
+  i2: '01900000-0000-7000-8000-0000000000e1',
+  i3: '01900000-0000-7000-8000-0000000000e2',
+  c1: '01900000-0000-7000-8000-0000000000e3',
+  c2: '01900000-0000-7000-8000-0000000000e4',
+  s1: '01900000-0000-7000-8000-0000000000e5',
+  s2: '01900000-0000-7000-8000-0000000000e6',
+  wait: '01900000-0000-7000-8000-0000000000e7',
+  noWait: '01900000-0000-7000-8000-0000000000e8',
+  order: '01900000-0000-7000-8000-0000000000e9',
+} as const;
+type PartName = keyof typeof ID;
+
 const WHOLE = planWith(String.raw`
 :${WORK_PLAN} p:intent "They agree:\n\n- one *list*,\n- after the meeting.\n" .
 :${CRITERION} p:text "The terms load. All of them." .
@@ -62,21 +77,21 @@ const WHOLE = planWith(String.raw`
 `);
 
 const IN_ENTRIES = planWith(String.raw`
-:i3 a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 3 ;
+:${ID.i3} a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 3 ;
   p:layoutBefore "\n- " ; p:text "after the meeting." ; p:layoutAfter "\n" ;
-  p:readAs p:asOrder ; p:tellsWait :wait .
-:i1 a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 1 ; p:text "They agree:" .
-:i2 a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 2 ;
-  p:layoutBefore "\n\n- " ; p:text "one *list*," ; p:tellsNoWait :noWait .
-:c1 a p:Entry ; p:entryOf :${CRITERION} ; p:ofField p:text ; p:place 1 ; p:text "The terms load." .
-:c2 a p:Entry ; p:entryOf :${CRITERION} ; p:ofField p:text ; p:place 2 ;
+  p:readAs p:asOrder ; p:tellsWait :${ID.wait} .
+:${ID.i1} a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 1 ; p:text "They agree:" .
+:${ID.i2} a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 2 ;
+  p:layoutBefore "\n\n- " ; p:text "one *list*," ; p:tellsNoWait :${ID.noWait} .
+:${ID.c1} a p:Entry ; p:entryOf :${CRITERION} ; p:ofField p:text ; p:place 1 ; p:text "The terms load." .
+:${ID.c2} a p:Entry ; p:entryOf :${CRITERION} ; p:ofField p:text ; p:place 2 ;
   p:layoutBefore " " ; p:text "All of them." .
-:s1 a p:Entry ; p:entryOf :${PROOF} ; p:ofField p:shows ; p:place 1 ; p:text "A test is green," .
-:s2 a p:Entry ; p:entryOf :${PROOF} ; p:ofField p:shows ; p:place 2 ;
+:${ID.s1} a p:Entry ; p:entryOf :${PROOF} ; p:ofField p:shows ; p:place 1 ; p:text "A test is green," .
+:${ID.s2} a p:Entry ; p:entryOf :${PROOF} ; p:ofField p:shows ; p:place 2 ;
   p:layoutBefore " " ; p:text "and stays so." .
-:wait a p:ToldWait ; p:firstThing :meeting ; p:thenThing :${WORK_PLAN} ; p:holdsBack p:toStart .
-:noWait a p:ToldNoWait ; p:firstThing :${DELIVERY_PLAN} ; p:thenThing :${WORK_PLAN} .
-:order a p:ListOrder ; p:orderIn :${WORK_PLAN} ; p:orderOf p:hasCriterion ; p:inOrder false .
+:${ID.wait} a p:ToldWait ; p:firstThing :meeting ; p:thenThing :${WORK_PLAN} ; p:holdsBack p:toStart .
+:${ID.noWait} a p:ToldNoWait ; p:firstThing :${DELIVERY_PLAN} ; p:thenThing :${WORK_PLAN} .
+:${ID.order} a p:ListOrder ; p:orderIn :${WORK_PLAN} ; p:orderOf p:hasCriterion ; p:inOrder false .
 `);
 
 const fileOf = (text: string) => ({ path: 'work-plan.ttl', text });
@@ -140,9 +155,12 @@ const answers = async (text: string, more: Readonly<Record<string, string>> = {}
 const PART = '01900000-0000-7000-8000-0000000000b1';
 const OTHER_PLAN = '01900000-0000-7000-8000-0000000000b2';
 
-/** Another work plan, with an entry, a wait, one that is none and an order of a list, one of which has the given id. */
-const otherPlan = (id: string): string => {
-  const named = (one: string): string => (one === id ? id : `other-${one}`);
+/** The id of a part of the other plan. */
+const otherId = (one: PartName): string => ID[one].replace('0e', '0f');
+
+/** Another work plan, with an entry, a wait, one that is none and an order of a list, one of which has the id that it has in the first. */
+const otherPlan = (shared?: PartName): string => {
+  const named = (one: PartName): string => (one === shared ? ID[one] : otherId(one));
   return `
 @prefix : <${PLAN_BASE}> .
 @prefix p: <${PLAN}> .
@@ -160,6 +178,14 @@ const otherPlan = (id: string): string => {
 :${named('order')} a p:ListOrder ; p:orderIn :${OTHER_PLAN} ; p:orderOf p:hasCriterion ; p:inOrder false .
 `;
 };
+
+/** What a plan gives an id beside itself, its parts and its gains, each with one in the two plans. */
+const KINDS: readonly (readonly [string, PartName])[] = [
+  ['an entry', 'i1'],
+  ['a wait', 'wait'],
+  ['what does not wait', 'noWait'],
+  ['the order of a list', 'order'],
+];
 
 /** What the command prints of a file, one id of which stands in another file too. */
 const takenBy = (file: string, id: string, other: string): string =>
@@ -230,24 +256,25 @@ describe('a plan whose prose stands in entries', () => {
     const { setAside = [] } = (await read(IN_ENTRIES)) ?? {};
 
     expect(new Set(setAside.map(({ subject }) => subject.value))).toStrictEqual(
-      new Set(
-        ['i1', 'i2', 'i3', 'c1', 'c2', 's1', 's2', 'wait', 'noWait', 'order'].map(
-          (id) => PLAN_BASE + id,
-        ),
-      ),
+      new Set(Object.values(ID).map((id) => PLAN_BASE + id)),
     );
     expect(setAside.map(({ object }) => object.value)).toContain(`${PLAN}asOrder`);
     expect((await read(WHOLE))?.setAside).toStrictEqual([]);
   });
 
   it.each([
-    ['a field that is misspelt', 'p:layoutBefore " "', 'p:layoutBefor " "', 'c2'],
-    ['a wait that is none', 'p:tellsWait :wait', `p:tellsWait :wait, :${CRITERION}`, 'i3'],
+    ['a field that is misspelt', 'p:layoutBefore " "', 'p:layoutBefor " "', ID.c2],
+    [
+      'a wait that is none',
+      `p:tellsWait :${ID.wait}`,
+      `p:tellsWait :${ID.wait}, :${CRITERION}`,
+      ID.i3,
+    ],
     [
       'a wait where it says that there is none',
-      'p:tellsNoWait :noWait',
-      'p:tellsNoWait :noWait, :wait',
-      'i2',
+      `p:tellsNoWait :${ID.noWait}`,
+      `p:tellsNoWait :${ID.noWait}, :${ID.wait}`,
+      ID.i2,
     ],
   ])('is refused by its file and the id of the entry with %s', async (_, from, to, id) => {
     expect(IN_ENTRIES).toContain(from);
@@ -258,8 +285,8 @@ describe('a plan whose prose stands in entries', () => {
   });
 
   it.each([
-    ['its wait', 'ToldWait', 'wait'],
-    ['what does not wait', 'ToldNoWait', 'noWait'],
+    ['its wait', 'ToldWait', ID.wait],
+    ['what does not wait', 'ToldNoWait', ID.noWait],
   ])('has %s in the graph, where a query for a %s finds it alone', async (_, type, id) => {
     const { output } = await answers(IN_ENTRIES, {
       [`/repo/${ONTOLOGY}/queries/rules/agreed-later.rq`]: each(type),
@@ -270,38 +297,25 @@ describe('a plan whose prose stands in entries', () => {
     expect(found[0]).toContain(` at ${id}: `);
   });
 
-  it('is refused by its file where an entry with no address has a field that is misspelt', async () => {
-    const text = IN_ENTRIES.replace(':c2 a p:Entry', '[] a p:Entry').replace(
-      'p:layoutBefore " "',
-      'p:layoutBefor " "',
-    );
-    const { exitCode, output } = await answers(text);
+  it.each(KINDS)(
+    'is refused where %s has an id that another plan gives one too',
+    async (_, part) => {
+      const id = ID[part];
+      const { exitCode, output } = await answers(IN_ENTRIES, {
+        [`${PLANS}/other-plan.ttl`]: otherPlan(part),
+      });
 
-    expect(exitCode).toBe(1);
-    expect(output.join('\n')).toContain('/work-plan.ttl): entry-whole: ');
-    expect(output.join('\n')).not.toContain('in no plan');
-  });
-
-  it.each([
-    ['an entry', 'i1'],
-    ['a wait', 'wait'],
-    ['what does not wait', 'noWait'],
-    ['the order of a list', 'order'],
-  ])('is refused where %s has an address that another plan gives one too', async (_, id) => {
-    const { exitCode, output } = await answers(IN_ENTRIES, {
-      [`${PLANS}/other-plan.ttl`]: otherPlan(id),
-    });
-
-    expect(exitCode).toBe(1);
-    expect(output).toContain(takenBy('other-plan.ttl', id, 'work-plan.ttl'));
-    expect(output).toContain(takenBy('work-plan.ttl', id, 'other-plan.ttl'));
-  });
+      expect(exitCode).toBe(1);
+      expect(output).toContain(takenBy('other-plan.ttl', id, 'work-plan.ttl'));
+      expect(output).toContain(takenBy('work-plan.ttl', id, 'other-plan.ttl'));
+    },
+  );
 
   it.each([
     ['another plan', DELIVERY_PLAN],
     ['a part of another plan', PART],
   ])('is refused where an entry has the address of %s', async (_, id) => {
-    const { exitCode, output } = await answers(IN_ENTRIES.replace(':i1 a', `:${id} a`), {
+    const { exitCode, output } = await answers(IN_ENTRIES.replace(`:${ID.i1} a`, `:${id} a`), {
       [`${PLANS}/delivery-plan.ttl`]: `${deliveryPlanTurtle}
 :${DELIVERY_PLAN} p:hasCriterion :${PART} . :${PART} p:text "It ends" .`,
     });
@@ -319,5 +333,71 @@ describe('a plan whose prose stands in entries', () => {
     expect(output.join('\n')).toMatch(
       /^- alpha\/\S*work-plan\.ttl: bad-plan: .*both whole and in entries/mu,
     );
+  });
+});
+
+/** What the command prints of each file with a fault in an id. */
+const toldOf = (output: readonly string[]): readonly string[] =>
+  output.filter((line) => line.includes(': bad-id: '));
+
+describe('a plan with a part whose id is no UUIDv7', () => {
+  const WHERE = 'Take one from `pnpm agent-tools:plans --ids 1`, which prints a new one.';
+  const noId = (given: string): string =>
+    `- alpha/.agent/plans/tiers/work-plan.ttl: bad-id: This part of a plan has no UUIDv7 as its id. Write one, as \`:<id>\`, wherever this file names the part. ${WHERE} [${given}]`;
+
+  /** The plan with this written in place of the id of one of its parts, wherever it stands. */
+  const withNamed = (part: PartName, written: string): string =>
+    IN_ENTRIES.replaceAll(`:${ID[part]}`, written);
+
+  it.each(KINDS)('is refused where %s has a name for its id', async (_, part) => {
+    const { exitCode, output } = await answers(withNamed(part, ':why-one'));
+
+    expect(exitCode).toBe(1);
+    expect(toldOf(output)).toStrictEqual([noId('why-one')]);
+  });
+
+  it.each(KINDS)('is refused where %s has no address', async (_, part) => {
+    const { exitCode, output } = await answers(withNamed(part, '_:one'));
+
+    expect(exitCode).toBe(1);
+    expect(toldOf(output)).toStrictEqual([
+      expect.stringMatching(/work-plan\.ttl: bad-id: This part of a plan has no id, .*`_:`/u),
+    ]);
+  });
+
+  it.each([
+    ['is of version 4', `${PLAN_BASE}10d08b81-8299-43fe-b03a-3dbfab1374af`],
+    ['is in capitals', `${PLAN_BASE}01900000-0000-7000-8000-0000000000E0`],
+    ['has more after it', `${PLAN_BASE}${ID.i1}/1`],
+    ['has another base', `https://example.org/elsewhere/${ID.i1}`],
+  ])('is refused where the id of an entry %s', async (_, address) => {
+    const { exitCode, output } = await answers(withNamed('i1', `<${address}>`));
+
+    expect(exitCode).toBe(1);
+    expect(toldOf(output)).toStrictEqual([noId(address.replace(PLAN_BASE, ''))]);
+  });
+
+  it('is refused beside another with the same fault, and each file is told', async () => {
+    const other = otherPlan().replace(`:${otherId('i1')} a`, '[] a');
+    const { exitCode, output } = await answers(IN_ENTRIES.replace(`:${ID.i1} a`, '[] a'), {
+      [`${PLANS}/other-plan.ttl`]: other,
+    });
+    const told = toldOf(output);
+
+    expect(other).toContain('[] a p:Entry');
+    expect(exitCode).toBe(1);
+    expect(told).toHaveLength(2);
+    expect(told).toStrictEqual(
+      expect.arrayContaining([
+        expect.stringContaining('/other-plan.ttl: '),
+        expect.stringContaining('/work-plan.ttl: '),
+      ]),
+    );
+  });
+
+  it('passes with a UUIDv7 for each part of both plans', async () => {
+    const given = await answers(IN_ENTRIES, { [`${PLANS}/other-plan.ttl`]: otherPlan() });
+
+    expect(given).toMatchObject({ exitCode: 0, errors: [] });
   });
 });

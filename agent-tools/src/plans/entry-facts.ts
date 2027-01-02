@@ -15,6 +15,7 @@ import type {
 import type { WithEntries } from './file-system.js';
 import { gainFacts, gainOrigins } from './gain-facts.js';
 import { fileOf } from './places.js';
+import { isIdAddress } from './uuid-v7.js';
 import { PLAN_BASE } from './vocabulary.js';
 
 /** A plan as the text of its page, with what its file says of its entries. */
@@ -44,14 +45,49 @@ function madeOrigins(
   return gainOrigins(gainFacts(inBlocks), origins);
 }
 
-/** The addresses that a file gives to its entries, its waits, what does not wait, its orders of lists and its gains. */
-function addressesIn({ setAside = [], gains = [] }: PlanWithEntries): ReadonlySet<string> {
-  return new Set(
-    [...setAside.map(({ subject }) => subject), ...gains.map(({ object }) => object)]
-      .filter(({ termType }) => termType === 'NamedNode')
-      .map(({ value }) => value),
-  );
-}
+/** What a file calls its entries, its waits, what does not wait, its orders of lists and its gains, each once. */
+const namesIn = ({
+  setAside = [],
+  gains = [],
+}: PlanWithEntries): readonly (Quad['subject'] | Quad['object'])[] => [
+  ...new Map(
+    [...setAside.map(({ subject }) => subject), ...gains.map(({ object }) => object)].map(
+      (name) => [name.value, name] as const,
+    ),
+  ).values(),
+];
+
+/** The addresses among these names. */
+const addressesIn = (plan: PlanWithEntries): readonly string[] =>
+  namesIn(plan)
+    .filter(({ termType }) => termType === 'NamedNode')
+    .map(({ value }) => value);
+
+/** An address as a file of a plan writes it after its `:`, or the whole of one with another base. */
+const shortOf = (address: string): string =>
+  address.startsWith(PLAN_BASE) ? address.slice(PLAN_BASE.length) : address;
+
+const NO_ID =
+  'This part of a plan has no UUIDv7 as its id. Write one, as `:<id>`, wherever this file names the part.';
+const NO_NAME =
+  'This part of a plan has no id, since it stands in `[ ]` or has a name that begins with `_:`. Give it a UUIDv7, and write that, as `:<id>`, wherever this file names the part.';
+
+/**
+ * Refuse each entry, wait, thing that does not wait, order of a list and gain of a file whose id is no UUIDv7 in
+ * lower case, or that has none. Each has its fault, with its file. Where to take an id from is said of every
+ * `bad-id`, when it is told.
+ */
+export const withNoId = (plans: readonly PlanWithEntries[]): readonly FileFault[] =>
+  plans.flatMap((plan) => {
+    const { repository, path } = plan;
+    return namesIn(plan)
+      .filter(({ value }) => !isIdAddress(value))
+      .map(({ termType, value }): FileFault => {
+        const told =
+          termType === 'NamedNode' ? { key: shortOf(value), message: NO_ID } : { message: NO_NAME };
+        return { name: 'bad-id', ...told, repository, path };
+      });
+  });
 
 /** The files that say something of an address, by the address. */
 type FilesByAddress = ReadonlyMap<string, ReadonlyMap<string, PlanOrigin>>;
@@ -59,7 +95,7 @@ type FilesByAddress = ReadonlyMap<string, ReadonlyMap<string, PlanOrigin>>;
 /** Tell each file of an address that another file has too, in the words that the loader has for the id of two plans. */
 export const toldTwice = (shared: FilesByAddress): readonly FileFault[] =>
   [...shared].flatMap(([address, files]) => {
-    const id = address.startsWith(PLAN_BASE) ? address.slice(PLAN_BASE.length) : address;
+    const id = shortOf(address);
     return [...files].flatMap(([file, origin]): readonly FileFault[] => {
       const others = [...files.keys()].filter((other) => other !== file);
       const message = `The id ${id} is taken by ${others.join(' and ')} as well.`;

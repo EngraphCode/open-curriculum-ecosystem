@@ -14,6 +14,7 @@ import type { Stood } from '../main-commit.js';
 import { fileOf } from '../places.js';
 import { readTurtle } from '../read-turtle.js';
 import { reach, saidIn, shown, type Said } from '../turtle-subjects.js';
+import { isIdAddress } from '../uuid-v7.js';
 import { PLAN, PLAN_BASE, RDF_TYPE, RDFS_SUB_CLASS_OF } from '../vocabulary.js';
 import { isNamedByDay } from './goal-files.js';
 import { markOfSigned, signaturesIn } from './goal-marks.js';
@@ -49,8 +50,6 @@ const GOAL_SET = `${PLAN}GoalSet`;
 const GOAL_PART = `${PLAN}GoalPart`;
 const PRESENT_MARK = `${PLAN}presentGoalMark`;
 
-const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u;
-
 /** The class of a set of goals, and that of each part that one may hold, as the ontology has them. */
 const classesOfGoals = (terms: readonly Quad[]): ReadonlySet<string> =>
   new Set([
@@ -74,8 +73,7 @@ function faultsOfSubject(own: readonly Quad[], classes: ReadonlySet<string>): re
   }
   const { subject } = first;
   const name = shown(subject);
-  const hasId =
-    subject.value.startsWith(PLAN_BASE) && ID.test(subject.value.slice(PLAN_BASE.length));
+  const hasId = isIdAddress(subject.value);
   const types = typesOf(own);
   const isOne = types.length === 1 && types.every((type) => classes.has(type));
   return [

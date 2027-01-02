@@ -9,7 +9,7 @@ import type { Quad } from '@oaknational/graph-core/term';
 import type { FrontMatterError, FrontMatterGraph } from '@oaknational/graph-ingest/front-matter';
 import { err, mapErr, ok, type Result } from '@oaknational/result';
 
-import { entriesTwice, type PlanWithEntries } from './entry-facts.js';
+import { entriesTwice, withNoId, type PlanWithEntries } from './entry-facts.js';
 import { formsOf } from './forms.js';
 import {
   readGoals,
@@ -44,7 +44,7 @@ interface OntologyOfRun {
   readonly terms: readonly Quad[];
 }
 
-/** Load the pages of a run, and refuse an address of an entry or a gain that another file has too. */
+/** Load the pages of a run, and refuse an entry, a gain or the like whose id another file has too, or is no UUIDv7. */
 async function loadPages(
   { plans, records, isPartOfSet = false, idsElsewhere = new Set() }: FilesOfRun,
   ontology: OntologyOfRun,
@@ -54,8 +54,8 @@ async function loadPages(
     isPartOfSet,
     idsElsewhere,
   });
-  const twice = loaded.ok ? entriesTwice(plans, loaded.value) : [];
-  return twice.length > 0 ? err(twice) : loaded;
+  const faults = loaded.ok ? [...entriesTwice(plans, loaded.value), ...withNoId(plans)] : [];
+  return faults.length > 0 ? err(faults) : loaded;
 }
 
 /** What the files of a run say: its pages, and its goals. */

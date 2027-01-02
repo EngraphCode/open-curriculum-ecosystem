@@ -67,8 +67,9 @@ program holds them to. To change anything here, follow
 | `version.ttl`        | The version, of the text of every file above but the answers and the themes                         |
 | `cases/`             | For each rule, sets of plans that it refuses, or for which it asks for a review, and near twins that pass. In `made-up-project/`, a whole example to read, from a vision to a job card, which no rule's cases use. Two things there are laid out as cases are: in a repository, an ended plan stays in its folder, and requests stand in the register, not in pages. |
 
-All that a plan names, and each term, rule, shape and theme that the ontology names, has a UUIDv7, and the rule
-`ontology-ids` refuses one of the ontology's without it. A term borrowed from another vocabulary keeps its own name, and a note on an
+All that a plan names, and each term, rule, shape and theme that the ontology names, has a UUIDv7. Of a plan, the fault `bad-id`
+refuses the plan itself, a part of it, an entry, a wait, a `plan:ToldNoWait`, the order of a list and a gain without one. Of the
+ontology, the rule `ontology-ids` does. A term borrowed from another vocabulary keeps its own name, and a note on an
 axiom is no entity, so neither has one. What the program works out in a run, such as a place, a fault or a mark, is a
 result, and has none.
 
@@ -416,7 +417,7 @@ cannot be forgotten. Three rules hold the plans to it:
 
 - `prose-not-in-entries` refuses a text in a field of prose with no entry beside it, also a text of one sentence. The
   text of `plan:whoGains` becomes gains, whose `plan:when`, `plan:value`, `plan:happened` and `plan:notYet` are prose, and whose `plan:who` is a name.
-  A gain may have any address, also the one that the program would make, such as `<plan>/gain/1`. If no gain of the plan has an entry, `plan:whoGains` is refused, once for all of them.
+  Each gain has a UUIDv7 as its id, and the address that the program makes for a gain of a page, such as `<plan>/gain/1`, is refused there. If no gain of the plan has an entry, `plan:whoGains` is refused, once for all of them.
 - `entry-holds-more` refuses an entry whose own text has a paragraph break, a heading, a quotation beside a text, a block of code, a list, a line that is a rule, two rows of a table, or its line of dashes, also inside a quotation.
   The same forms are refused in a name, which needs no entry:
   each field that `plan:isProse` says is no prose, such as `plan:title`, `plan:who` and `plan:question`. Its query lists those that are left out: paths, commands, scripts, and what the program works out.

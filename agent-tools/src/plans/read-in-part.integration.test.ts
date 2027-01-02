@@ -39,7 +39,11 @@ const below = inAlpha('work.md', planText(WORK_PLAN, 'WorkPlan', `serves: ${DELI
 const withEntry = <T>(file: T) => ({
   ...file,
   setAside: [
-    quad(namedNode(`${PLAN_BASE}entry`), namedNode(`${PLAN}text`), literal('It is an entry.')),
+    quad(
+      namedNode(`${PLAN_BASE}01900000-0000-7000-8000-0000000000e1`),
+      namedNode(`${PLAN}text`),
+      literal('It is an entry.'),
+    ),
   ],
 });
 
