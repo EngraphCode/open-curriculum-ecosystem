@@ -6,6 +6,8 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # What an initiative holds.
+# A rule on a field of prose takes the text of the field, or an entry of it. The text is there for the pages of the cases,
+# and goes with them.
 
 rule:initiative-serves a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa55-7a56-82bc-43ca5d2931b6" ;
@@ -41,11 +43,16 @@ rule:initiative-criteria a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "It has at least one of `criteria`, with its `id`, its `text` and its `proofs`." .
 
-rule:initiative-section-why a sh:PropertyShape ;
+rule:initiative-section-why a sh:NodeShape ;
   dcterms:identifier "01a2bc44-9066-7061-830e-20428968aa50" ;
   rdfs:comment "Reads the text under `## Why`." ;
   sh:targetClass plan:Initiative ;
-  sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:or (
+    [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
+    [ sh:path [ sh:inversePath plan:entryOf ] ;
+      sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:why ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+      sh:qualifiedMinCount 1 ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "Under `## Why`, write why this change is wanted. Say what is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes." .
 

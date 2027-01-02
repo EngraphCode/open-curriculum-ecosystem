@@ -6,6 +6,8 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # What a work plan holds.
+# A rule on a field of prose takes the text of the field, or an entry of it. The text is there for the pages of the cases,
+# and goes with them.
 
 rule:work-plan-state a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5a-730b-90ff-93f09e53418b" ;
@@ -141,11 +143,16 @@ rule:work-plan-conflicts-with a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "The `plan` of each entry of `conflicts_with` is the `id` of another work plan." .
 
-rule:work-plan-section-job a sh:PropertyShape ;
+rule:work-plan-section-job a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5c-7f22-8570-32c66197d889" ;
   rdfs:comment "Reads the text under `## Job`." ;
   sh:targetClass plan:WorkPlan ;
-  sh:path plan:job ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:or (
+    [ sh:path plan:job ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+    [ sh:path [ sh:inversePath plan:entryOf ] ;
+      sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:job ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+      sh:qualifiedMinCount 1 ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "The page has the heading `## Job`, with what is to be done under it." .
 

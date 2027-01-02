@@ -6,6 +6,8 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # What a vision holds.
+# A rule on a field of prose takes the text of the field, or an entry of it. The text is there for the pages of the cases,
+# and goes with them.
 
 rule:vision-repository a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa55-7146-86f1-1d14da25fb06" ;
@@ -23,19 +25,29 @@ rule:vision-agreed a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A vision stands only by the word of the human engineer. Give the time at which they agreed to it, once, in `agreed`. Until they have agreed, leave `agreed` out, put the page to them, and keep it off the main branch: this error stands until then." .
 
-rule:vision-section-why a sh:PropertyShape ;
+rule:vision-section-why a sh:NodeShape ;
   dcterms:identifier "01a2bc44-9066-7231-86ec-2254447461da" ;
   rdfs:comment "Reads the text under `## Why`." ;
   sh:targetClass plan:Vision ;
-  sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:or (
+    [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
+    [ sh:path [ sh:inversePath plan:entryOf ] ;
+      sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:why ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+      sh:qualifiedMinCount 1 ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "Under `## Why`, write why this repository is there. Say what people would have to live with, or go without, if nobody worked on it." .
 
-rule:vision-section-the-vision a sh:PropertyShape ;
+rule:vision-section-the-vision a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa55-713e-9108-663b4316a9a7" ;
   rdfs:comment "Reads the text under `## The vision`." ;
   sh:targetClass plan:Vision ;
-  sh:path plan:theVision ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:or (
+    [ sh:path plan:theVision ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+    [ sh:path [ sh:inversePath plan:entryOf ] ;
+      sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:theVision ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+      sh:qualifiedMinCount 1 ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "The page has the heading `## The vision`, with what the repository is for under it." .
 

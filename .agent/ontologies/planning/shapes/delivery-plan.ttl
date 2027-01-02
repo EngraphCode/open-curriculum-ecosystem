@@ -6,6 +6,8 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # What a delivery plan holds.
+# A rule on a field of prose takes the text of the field, or an entry of it. The text is there for the pages of the cases,
+# and goes with them.
 
 rule:delivery-plan-state a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa57-758b-94c0-937a5d38ab68" ;
@@ -152,11 +154,16 @@ rule:delivery-plan-conflicts-with a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "The `plan` of each entry of `conflicts_with` is the `id` of another delivery plan." .
 
-rule:delivery-plan-section-intent a sh:PropertyShape ;
+rule:delivery-plan-section-intent a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa59-7e45-b6cb-2f5dc6f3782d" ;
   rdfs:comment "Reads the text under `## Intent`." ;
   sh:targetClass plan:DeliveryPlan ;
-  sh:path plan:intent ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:or (
+    [ sh:path plan:intent ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+    [ sh:path [ sh:inversePath plan:entryOf ] ;
+      sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:intent ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+      sh:qualifiedMinCount 1 ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "Under `## Intent`, write what will be there when the delivery is done." .
 

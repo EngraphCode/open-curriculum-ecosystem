@@ -6,6 +6,8 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # What a strategic plan holds.
+# A rule on a field of prose takes the text of the field, or an entry of it. The text is there for the pages of the cases,
+# and goes with them.
 
 rule:strategic-plan-serves a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa56-779e-994a-b154e93e41ef" ;
@@ -57,19 +59,29 @@ rule:strategic-plan-criteria a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "It has at least one of `criteria`, with its `id`, its `text` and its `proofs`." .
 
-rule:strategic-plan-section-why a sh:PropertyShape ;
+rule:strategic-plan-section-why a sh:NodeShape ;
   dcterms:identifier "01a2bc44-9066-7c41-8ba2-f21b9696b08b" ;
   rdfs:comment "Reads the text under `## Why`." ;
   sh:targetClass plan:StrategicPlan ;
-  sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:or (
+    [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
+    [ sh:path [ sh:inversePath plan:entryOf ] ;
+      sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:why ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+      sh:qualifiedMinCount 1 ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "Under `## Why`, write why this bet is made. Say what is wrong or missing, and what goes on, or gets worse, for as long as nothing is done." .
 
-rule:strategic-plan-section-outcome a sh:PropertyShape ;
+rule:strategic-plan-section-outcome a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa57-7fa0-a2af-c14e6020c771" ;
   rdfs:comment "Reads the text under `## Outcome`." ;
   sh:targetClass plan:StrategicPlan ;
-  sh:path plan:outcome ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:or (
+    [ sh:path plan:outcome ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+    [ sh:path [ sh:inversePath plan:entryOf ] ;
+      sh:qualifiedValueShape [ sh:property [ sh:path plan:ofField ; sh:hasValue plan:outcome ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+      sh:qualifiedMinCount 1 ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "The page has the heading `## Outcome`, with one outcome under it." .
 
