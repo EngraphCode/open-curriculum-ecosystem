@@ -37,14 +37,17 @@ const BASE = 'file:///';
 const isDocument = (value: unknown): value is JsonLdDocument =>
   Array.isArray(value) ? value.every(isJsonObject) : isJsonObject(value);
 
-/** The statements of a document in which every word is an address, also those about what a relative address names. */
+/**
+ * The statements of a document in which every word is an address, also those about what a relative address names.
+ * It is read in safe mode: without that, each statement whose address is none, as one with a space, is left out in silence.
+ */
 async function statementsOf(
   document: ExpandedJsonLdDocument,
 ): Promise<Result<readonly Quad[], string>> {
-  const parsed = await parseJsonLdCompatible({
-    '@context': { '@base': BASE },
-    '@graph': document,
-  });
+  const parsed = await parseJsonLdCompatible(
+    { '@context': { '@base': BASE }, '@graph': document },
+    { safe: true },
+  );
   if (parsed.ok) {
     return ok([...parsed.value.dataset]);
   }
