@@ -3,20 +3,66 @@
 # Only letters and digits count, and a capital is the same as a small letter. Two entries may have the same who, when or value.
 # Where a text stands in an entry, the message names the who of that entry, since a plan may have several.
 # The words "Our own reading:" that open a text are left out.
+# It asks whether one field stands in for another, so each is compared whole: the entries of a field are joined in the order of their places. A copy is found however it is cut into entries, and two fields that share one statement pass.
+# A field as one text is asked for too. It is there for the pages of the cases, and goes with them. The who is one text everywhere.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject a ?level .
-  ?level rdfs:subClassOf plan:Plan .
-  { ?subject plan:impact ?one . BIND(plan:impact AS ?first) }
-  UNION { ?subject plan:hasGain ?gain . ?gain ?first ?one ; plan:who ?firstWho . FILTER(?first IN (plan:who, plan:when, plan:value)) }
-  { ?subject plan:why ?other . BIND(plan:why AS ?second) }
-  UNION { ?subject plan:hasGain ?another . ?another ?second ?other ; plan:who ?secondWho . FILTER(?second IN (plan:who, plan:when, plan:value)) }
+  # Each field is made plain once, in a group of its own, and the two groups meet on it.
+  {
+    SELECT ?subject ?first ?firstWho ?plain
+    WHERE {
+      ?subject a ?level .
+      ?level rdfs:subClassOf plan:Plan .
+      # The plan itself, and each entry of its gains.
+      ?subject plan:hasGain? ?holder .
+      VALUES ?first { plan:impact plan:who plan:when plan:value }
+      OPTIONAL { ?holder plan:who ?firstWho }
+      { ?holder ?first ?one }
+      UNION {
+        SELECT ?holder ?first (GROUP_CONCAT(?piece) AS ?one)
+        WHERE {
+          SELECT ?holder ?first ?piece
+          WHERE {
+            ?entry plan:entryOf ?holder ; plan:ofField ?first ; plan:place ?at ; plan:text ?piece .
+          }
+          ORDER BY ?at
+        }
+        GROUP BY ?holder ?first
+      }
+      BIND(LCASE(REPLACE(REPLACE(STR(?one), "^[^\\p{L}\\p{N}]*our own reading[^\\p{L}\\p{N}]*", "", "i"), "[^\\p{L}\\p{N}]+", "")) AS ?plain)
+      FILTER(BOUND(?plain))
+    }
+  }
+  {
+    SELECT ?subject ?second ?secondWho ?plain
+    WHERE {
+      ?subject a ?level .
+      ?level rdfs:subClassOf plan:Plan .
+      # The plan itself, and each entry of its gains.
+      ?subject plan:hasGain? ?holder .
+      VALUES ?second { plan:who plan:when plan:value plan:why }
+      OPTIONAL { ?holder plan:who ?secondWho }
+      { ?holder ?second ?other }
+      UNION {
+        SELECT ?holder ?second (GROUP_CONCAT(?piece) AS ?other)
+        WHERE {
+          SELECT ?holder ?second ?piece
+          WHERE {
+            ?entry plan:entryOf ?holder ; plan:ofField ?second ; plan:place ?at ; plan:text ?piece .
+          }
+          ORDER BY ?at
+        }
+        GROUP BY ?holder ?second
+      }
+      BIND(LCASE(REPLACE(REPLACE(STR(?other), "^[^\\p{L}\\p{N}]*our own reading[^\\p{L}\\p{N}]*", "", "i"), "[^\\p{L}\\p{N}]+", "")) AS ?plain)
+      FILTER(BOUND(?plain))
+    }
+  }
   FILTER(STR(?first) < STR(?second))
-  FILTER(LCASE(REPLACE(REPLACE(STR(?one), "^[^\\p{L}\\p{N}]*our own reading[^\\p{L}\\p{N}]*", "", "i"), "[^\\p{L}\\p{N}]+", "")) = LCASE(REPLACE(REPLACE(STR(?other), "^[^\\p{L}\\p{N}]*our own reading[^\\p{L}\\p{N}]*", "", "i"), "[^\\p{L}\\p{N}]+", "")))
   ?first rdfs:label ?firstName .
   ?second rdfs:label ?secondName .
   BIND(sh:Violation AS ?severity)
