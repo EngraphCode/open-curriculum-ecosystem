@@ -1981,33 +1981,8 @@
     {
       "rule": "place-fault-whole",
       "refused": [
-        {
-          "at": ["in no plan (https://example.org/oce/planning#aFault)"],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ]
-        },
-        {
-          "at": ["in no plan (https://example.org/oce/planning#aFault)"],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan , plan:Vision ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ],
-          "also": ["path-form at all plans"]
-        },
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["relationship-range at in no plan (https://example.org/oce/planning#aFault)"]},
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan , plan:Vision ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["path-form at all plans", "relationship-range at in no plan (https://example.org/oce/planning#aFault)"]},
         {
           "at": ["in no plan (https://example.org/oce/planning#aFault)"],
           "changes": [
@@ -2022,75 +1997,11 @@
           ],
           "also": ["path-form at all plans"]
         },
-        {
-          "at": ["in no plan (https://example.org/oce/planning#aFault)"],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision , plan:Plan ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ],
-          "also": ["path-form at all plans"]
-        },
-        {
-          "at": ["in no plan (https://example.org/oce/planning#aFault)"],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ]
-        },
-        {
-          "at": ["in no plan (https://example.org/oce/planning#aFault)"],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" , \"It is bad.\" .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ],
-          "also": ["path-form at all plans"]
-        },
-        {
-          "at": ["in no plan (https://example.org/oce/planning#aFault)"],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" ; plan:appetite 1 .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ],
-          "also": ["path-form at all plans"]
-        },
-        {
-          "at": ["in no plan (https://example.org/oce/planning#aFault)"],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault .\n\nplan:wholeFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ],
-          "also": ["path-form at all plans"]
-        }
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision , plan:Plan ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["path-form at all plans", "relationship-range at in no plan (https://example.org/oce/planning#aFault)"]},
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["relationship-range at in no plan (https://example.org/oce/planning#aFault)"]},
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" , \"It is bad.\" .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["path-form at all plans", "relationship-range at in no plan (https://example.org/oce/planning#aFault)"]},
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" ; plan:appetite 1 .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["path-form at all plans", "relationship-range at in no plan (https://example.org/oce/planning#aFault)"]},
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault .\n\nplan:wholeFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["path-form at all plans", "relationship-range at in no plan (https://example.org/oce/planning#wholeFault)"]}
       ],
       "twins": [
         [

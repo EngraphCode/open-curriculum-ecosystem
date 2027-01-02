@@ -102,20 +102,7 @@
     {
       "rule": "version-matches",
       "refused": [
-        {
-          "at": ["example/work-plans/list.md"],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "saves a question",
-              "to": "saves two questions"
-            },
-            {
-              "keep": "version",
-              "of": "example/work-plans/list.md"
-            }
-          ]
-        },
+        {"at": ["example/work-plans/list.md"], "changes": [{"in": "example/work-plans/list.md", "from": "saves a question", "to": "saves two questions"}, {"keep": "version", "of": "example/work-plans/list.md"}], "says": {"example/work-plans/list.md": "The text of this file has changed and its `version` has not. Run `pnpm agent-tools:plans --stamp` with the same roots. If a job card that the main branch has was changed in more than its `state` and its `requests`, put it back instead."}},
 {"at": ["example/delivery-plans/book.md"], "changes": [{"in": "example/delivery-plans/book.md", "from": "    text: Nobody has used it after two open mornings.\n", "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"}, {"keep": "version", "of": "example/delivery-plans/book.md"}]},
 {"at": ["example/job-cards/which-names.md"], "changes": [{"in": "example/job-cards/which-names.md", "from": "type: JobCard\n", "to": "type: JobCard\nrequests:\n  - id: {new1}\n    request: {request}\n"}, {"keep": "version", "of": "example/job-cards/which-names.md"}]}
       ],

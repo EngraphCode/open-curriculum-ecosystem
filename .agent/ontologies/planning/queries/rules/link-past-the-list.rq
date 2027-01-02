@@ -25,6 +25,8 @@ WHERE {
   BIND(COALESCE(?three, ?two, ?one) AS ?subject)
   ?subject plan:readFrom ?from .
   FILTER NOT EXISTS { ?list plan:listOf ?from ; plan:readWith ?to }
+  # A plan of another repository is refused by `plan-not-in-folder` too, whatever `read_with` names.
+  OPTIONAL { ?link plan:toPlan|plan:toCriterion ?end }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This plan has a link to \"", ?title, "\" (", ?to, "/", ?file, "), and `", ?from, "/.agent/plans/repositories.json` does not name `", ?to, "` in `read_with`. Who checks `", ?from, "` by itself finds nothing at the end of the link. If `", ?from, "` is public and `", ?to, "` is not, take the link out, or move this plan to `", ?to, "`. If both may name each other, add `", ?to, "` to `read_with`.") AS ?message)
+  BIND(CONCAT("This plan has a link to \"", ?title, "\" (", ?to, "/", ?file, "), and `", ?from, "/.agent/plans/repositories.json` does not name `", ?to, "` in `read_with`. Who checks `", ?from, "` by itself finds nothing at the end of the link. ", IF(BOUND(?end), "Name a plan of this repository, or take the link out.", CONCAT("If `", ?from, "` is public and `", ?to, "` is not, take the link out. If both may name each other, add `", ?to, "` to `read_with`."))) AS ?message)
 }
