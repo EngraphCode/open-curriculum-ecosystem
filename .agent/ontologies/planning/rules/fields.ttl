@@ -67,3 +67,8 @@ rule:ticked-box a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa77-7938-a555-749309e0d945" ;
   rdfs:comment "Reads the number of boxes that the page shows as ticked." ;
   sh:severity sh:Violation .
+
+rule:time-in-form a plan:Rule ;
+  dcterms:identifier "01a2d606-ac56-76a3-a887-6481ae3fb674" ;
+  rdfs:comment "Reads the day, the time and the zone of each value that is a time." ;
+  sh:severity sh:Violation .

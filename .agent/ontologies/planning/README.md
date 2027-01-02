@@ -236,6 +236,7 @@ goals are not compared, and that is for a reviewer to see.
 **Each part has one place.** `goal-part-held-once` refuses a goal, a statement, a carrier, a signature or an acceptance that
 two things hold, so one acceptance ends one goal or one set. `goal-accepted-after-signed` refuses an acceptance that is
 dated before the human engineer signed the set, so a set with an acceptance is not signed again. Each time gives its zone.
+`time-in-form` refuses a time with no zone, or of a day that is not in the calendar, here and in an agreement.
 
 ## Comparing two texts of a plan
 
