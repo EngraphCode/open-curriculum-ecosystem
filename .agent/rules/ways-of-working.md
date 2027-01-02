@@ -8,7 +8,7 @@ description: "How everyone handles work on its way to being delivered: what is p
 These rules say how we handle work, whatever the work is.
 What work is for, when it starts and when it counts as delivered is in `.agent/rules/planning-and-delivery.md`, and is not repeated here.
 
-Each rule has two ids. The six characters in code type are its canonical id: use that one to cite it, since it never changes. The one in square brackets is for reading, and says which file the rule came into. Numbers are not an order, and none is used twice. A rule that moves to another file keeps both, and gets one more in brackets from that file.
+Every rule must have two ids, and a new rule gets both when it is written. The six random hex characters in code type are its canonical id: no two rules share one, it never changes, and it is the one to cite. The one in square brackets is for reading, and says which file the rule came into. Numbers are not an order, and none is used twice. A rule that moves to another file keeps both, and gets one more in brackets from that file.
 
 ## Pushes and pull requests
 

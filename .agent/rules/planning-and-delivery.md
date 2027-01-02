@@ -9,7 +9,7 @@ These rules are part of the Planning and Delivery framework. They say how we act
 What a plan must be is defined and enforced by the ontology, in `.agent/ontologies/planning/`, and is not repeated here.
 How we handle pushes, pull requests, branches, worktrees and reviews is in `.agent/rules/ways-of-working.md`.
 
-Each rule has two ids. The six characters in code type are its canonical id: use that one to cite it, since it never changes. The one in square brackets is for reading, and says which file the rule came into. Numbers are not an order, and none is used twice. A rule that moves to another file keeps both, and gets one more in brackets from that file.
+Every rule must have two ids, and a new rule gets both when it is written. The six random hex characters in code type are its canonical id: no two rules share one, it never changes, and it is the one to cite. The one in square brackets is for reading, and says which file the rule came into. Numbers are not an order, and none is used twice. A rule that moves to another file keeps both, and gets one more in brackets from that file.
 
 ## The human engineer's rules
 
