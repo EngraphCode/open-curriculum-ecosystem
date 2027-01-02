@@ -30,3 +30,8 @@ rule:heading-in-a-field a plan:Rule ;
   dcterms:identifier "01a2d606-ac56-7dd3-9c36-5cb1ad79e5e2" ;
   rdfs:comment "Looks in the layout of each entry for a heading of the first or the second level." ;
   sh:severity sh:Violation .
+
+rule:row-past-the-head a plan:Rule ;
+  dcterms:identifier "01a2d606-ac56-72ea-9bfe-ef7c4e9004d9" ;
+  rdfs:comment "Counts the cells of each row of a table, and compares them with those of its head." ;
+  sh:severity sh:Violation .

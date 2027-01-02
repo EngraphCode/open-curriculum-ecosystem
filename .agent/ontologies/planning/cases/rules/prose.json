@@ -2626,6 +2626,93 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "row-past-the-head",
+      "refused": [
+        {
+          "at": ["in no plan (https://example.org/oce/planning#cardWhyBelow)"],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"| Tool | Shelf |\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n| ---- | ----- |\\n\" ; plan:text \"| Saw | Top | Mended |\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhyBelow)": "This row has 3 cells, and the head of its table has 2. Where the table is shown, the cells past the head are left out, so a person does not see them. Give the head a cell for each, or take them out of the row. Put a backslash before a bar that is part of the words."
+          }
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#cardWhyThird)"],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"| Tool | Shelf |\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n| ---- | ----- |\\n\" ; plan:text \"| Saw | Top |\" .\nplan:cardWhyThird a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 3 ; plan:layoutBefore \"\\n\" ; plan:text \"| Axe | Top | Mended | New |\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhyThird)": "This row has 4 cells, and the head of its table has 2. Where the table is shown, the cells past the head are left out, so a person does not see them. Give the head a cell for each, or take them out of the row. Put a backslash before a bar that is part of the words."
+          }
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#cardWhyBelow)"],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Tool | Shelf\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n--- | ---\\n\" ; plan:text \"Saw | Top | Mended\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"| Tool | Shelf |\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n| ---- | ----- |\\n\" ; plan:text \"| Saw \\\\| axe | `a|b` |\" .\nplan:cardWhyThird a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 3 ; plan:layoutBefore \"\\n\" ; plan:text \"| Saw | Top |\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"| Tool | Shelf |\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n| ---- | ----- |\\n\" ; plan:text \"| Saw |\" .\nplan:cardWhyThird a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 3 ; plan:layoutBefore \"\\n\\n\" ; plan:text \"| Axe | Top | Mended |\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
     }
   ]
 }
