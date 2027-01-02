@@ -4,16 +4,30 @@
  * @packageDocumentation
  */
 
-import { lstat, readdir, readFile } from 'node:fs/promises';
+import { open, readdir } from 'node:fs/promises';
 import path from 'node:path';
 
 import { err, ok } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
+import { NO_FOLLOW_READ_FLAGS } from '../core/no-follow-read.js';
 import { IS_LINK, type Disk } from './find-files.js';
 
 const asError = (error: unknown): Error =>
   error instanceof Error ? error : new Error(String(error), { cause: error });
+
+/**
+ * Read a file through one opening, which refuses a link, so that the file cannot change between a check and the read.
+ * Windows has no such refusal: there a link is followed, and what it leads to is read.
+ */
+async function readOnce(file: string): Promise<string> {
+  const handle = await open(file, NO_FOLLOW_READ_FLAGS);
+  try {
+    return await handle.readFile('utf8');
+  } finally {
+    await handle.close();
+  }
+}
 
 /** Files as Node reads them. A link is listed, and is refused when it is read. */
 export const nodeDisk: Disk = {
@@ -34,12 +48,14 @@ export const nodeDisk: Disk = {
   },
   read: async (file) => {
     try {
-      return (await lstat(file)).isSymbolicLink()
-        ? err(new Error(IS_LINK))
-        : ok(await readFile(file, 'utf8'));
+      return ok(await readOnce(file));
     } catch (error) {
       const failure = asError(error);
-      return err(errorCodeOf(failure) === 'ENOENT' ? 'missing' : failure);
+      const code = errorCodeOf(failure);
+      if (code === 'ELOOP') {
+        return err(new Error(IS_LINK, { cause: failure }));
+      }
+      return err(code === 'ENOENT' ? 'missing' : failure);
     }
   },
 };
