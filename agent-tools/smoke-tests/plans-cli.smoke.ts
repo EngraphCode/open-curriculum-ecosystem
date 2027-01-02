@@ -126,14 +126,14 @@ function layPlans(): void {
 const check = (folder: string): SpawnSyncReturns<string> =>
   run(PLANS, '--root', `alpha=${folder}`, '--against', 'HEAD');
 
-/** Check a folder in which one plan is a link: it is an error beside that of a plan that can be read. */
+/** Check a folder in which a plan is a link: it is an error beside that of a plan elsewhere in the checkout. */
 function checkWithLink(): readonly string[] {
-  put('with-link/delivery-plan.ttl', deliveryPlanTurtle);
+  put('with-link/README.md', 'Words.');
   symlinkSync(join(root, 'plans', 'work-plan.ttl'), join(root, 'with-link', 'work-plan.ttl'));
   const ran = check('with-link');
   return [
-    ...judge('a link in a root', ran, 1, '- alpha/with-link/work-plan.ttl: link: '),
-    ...judge('a plan beside a link', ran, 1, FAULT),
+    ...judge('a link in a root', ran, 1, 'Errors (2)\n- alpha/with-link/work-plan.ttl: link: '),
+    ...judge('a plan elsewhere in the checkout', ran, 1, FAULT),
   ];
 }
 
