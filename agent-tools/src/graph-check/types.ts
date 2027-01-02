@@ -25,6 +25,13 @@ export interface CheckInput {
   readonly files: readonly (TextFile | RefusedFile)[];
   /** What the same globs find at the commit to compare with. */
   readonly before: readonly (TextFile | RefusedFile)[];
+  /**
+   * Every file of the checkout, a link among them, by its path from the root. The folders are worked out from these.
+   * The rules are told of them only where the ontology asks. Left out, a rule that asks finds none of them there.
+   */
+  readonly there?: readonly string[];
+  /** The same at the commit to compare with. */
+  readonly thereBefore?: readonly string[];
   /** The time that a rule may ask for, as an `xsd:dateTime`. */
   readonly now: string;
 }

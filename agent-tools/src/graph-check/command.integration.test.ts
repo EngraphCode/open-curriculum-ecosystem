@@ -72,6 +72,7 @@ function run(
       'ls-files -z --cached --others --exclude-standard',
       listOf([...Object.keys(now), ...gone, ...shut]),
     ],
+    ['ls-files -z --deleted', listOf(gone)],
     [
       `ls-tree -r -z --full-tree ${COMMIT}`,
       listOf([
@@ -153,6 +154,52 @@ it('compares with what the same globs find at the commit, gone and changed files
   expect(printed).toContain('shelf/two.ttl: https://example.org/books-rules#lost: ');
   expect(output.at(-1)).toBe(
     '1 file of today, 2 files at the commit aaaaaaaaa, 2 rules run: 2 errors, 0 warnings.',
+  );
+});
+
+/** A rule that says which of the paths that a book names are not in a pattern. */
+const pathsNotIn = (
+  pattern: string,
+  says: string,
+): string => `PREFIX b: <https://example.org/books#>
+PREFIX own: <https://example.org/oce/graph-check#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?subject ?severity ?message WHERE {
+  ?subject b:printedIn ?path . FILTER NOT EXISTS { ${pattern} }
+  BIND(sh:Violation AS ?severity) BIND(CONCAT("${says} ", ?path) AS ?message)
+}`;
+
+it('tells the rules which files of the whole checkout are there, now and at the commit', async () => {
+  const names = '"tracked", "untracked", "gone", "ignored", "nested", "nested/", "link"';
+  const book = { 'shelf/emma.ttl': `${PREFIXES}b:emma b:printedIn ${names} .` };
+  const { output } = await run({
+    now: { ...book, tracked: '', untracked: '', 'nested/': '' },
+    then: { ...book, tracked: '', gone: '' },
+    gone: ['gone'],
+    linked: ['link'],
+    ontology: {
+      ...ONTOLOGY,
+      '/rules/there.ttl': `${PREFIXES}<https://example.org/oce/graph-check#fileThere> a b:Term .`,
+      '/rules/queries/rules/now.rq': pathsNotIn('?any own:fileThere ?path', 'not now'),
+      '/rules/queries/rules/then.rq': pathsNotIn(
+        'GRAPH b:asItWas { ?any own:fileThere ?path }',
+        'not then',
+      ),
+    },
+  });
+  const said = output.flatMap((line) => /not (?:now|then) .*$/u.exec(line) ?? []);
+  expect(new Set(said)).toStrictEqual(
+    new Set([
+      'not now gone',
+      'not now ignored',
+      'not now nested',
+      'not now nested/',
+      'not now link',
+      'not then untracked',
+      'not then ignored',
+      'not then nested',
+      'not then nested/',
+    ]),
   );
 });
 

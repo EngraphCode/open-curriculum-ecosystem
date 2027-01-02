@@ -8,8 +8,16 @@
  * - `<file> own:holds <thing>`: each thing that the file says something of. It is said of the file and not of
  *   the thing, so that a closed shape meets no property that it does not know.
  *
+ * Two more tell which paths are there in the whole checkout, whatever files are checked. They are many, so each is
+ * given only where the ontology asks for it, by declaring the word in its terms with any type:
+ *
+ * - `<file> own:fileThere "the/path.ts"`: each file, and each link, wherever it leads.
+ * - `<folder> own:folderThere "the"`: each folder that holds a file at any depth, but for the root, which has no path.
+ *
  * @packageDocumentation
  */
+
+import { posix } from 'node:path';
 
 import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { NamedNode, Quad } from '@oaknational/graph-core/term';
@@ -23,8 +31,11 @@ const PATH = namedNode(`${OWN}path`);
 const NOT_READ = namedNode(`${OWN}notRead`);
 const TRUE = literal('true', namedNode('http://www.w3.org/2001/XMLSchema#boolean'));
 const HOLDS = namedNode(`${OWN}holds`);
+const FILE_THERE = namedNode(`${OWN}fileThere`);
+const FOLDER_THERE = namedNode(`${OWN}folderThere`);
+const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
 
-/** The address of a file, which is also the name of its own graph. */
+/** The address of a file or a folder. That of a file is also the name of its own graph. */
 export const addressOfFile = (path: string): NamedNode =>
   namedNode(`https://example.org/oce/graph-check/file/${encodeURI(path)}`);
 
@@ -83,6 +94,34 @@ export function factsOf({ path, quads, notRead: why }: ReadFile): readonly Quad[
     ...(why === undefined ? [] : [quad(file, NOT_READ, TRUE)]),
     ...[...things.values()].map((thing) => quad(file, HOLDS, thing)),
   ];
+}
+
+/** Every folder that holds one of these files at any depth, but for the root. */
+function foldersOf(files: readonly string[]): ReadonlySet<string> {
+  const folders = new Set<string>();
+  for (const file of files) {
+    let folder = posix.dirname(file);
+    while (folder !== '.' && !folders.has(folder)) {
+      folders.add(folder);
+      folder = posix.dirname(folder);
+    }
+  }
+  return folders;
+}
+
+/**
+ * Which files and folders are there, in those of the two words that the terms of an ontology declare.
+ *
+ * Git still lists a file that a folder has taken the place of. So a path with a file below it is a folder alone.
+ */
+export function thereOf(files: readonly string[], terms: readonly Quad[]): readonly Quad[] {
+  const asks = ({ value }: NamedNode): boolean =>
+    terms.some(({ subject, predicate }) => predicate.value === RDF_TYPE && subject.value === value);
+  const say = (word: NamedNode, paths: readonly string[]): readonly Quad[] =>
+    asks(word) ? paths.map((path) => quad(addressOfFile(path), word, literal(path))) : [];
+  const folders = foldersOf(files);
+  const notFolders = files.filter((path) => !folders.has(path));
+  return [...say(FILE_THERE, notFolders), ...say(FOLDER_THERE, [...folders])];
 }
 
 /** The same statements, in a graph with a name. */

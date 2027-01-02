@@ -113,7 +113,9 @@ git ignores. The last line says how many files there were now and at the commit,
 with 0 where no error is found, 1 with any error, and 2 where nothing could be checked.
 What each folder of an ontology is for is told in
 [`read-ontology.ts`](src/graph-check/read-ontology.ts), and the facts that a rule can ask for beside the files in
-[`read-files.ts`](src/graph-check/read-files.ts). Nothing uses it yet: `pnpm agent-tools:plans` is what counts for plans.
+[`read-files.ts`](src/graph-check/read-files.ts). Among these is which files and folders are there in the whole
+checkout, now and at the commit: each of the two is given only where the terms of the ontology declare its word,
+`fileThere` or `folderThere`. Nothing uses the command yet: `pnpm agent-tools:plans` is what counts for plans.
 
 `pnpm agent-tools:plans` checks plan files against the rules of the planning
 ontology. It prints which folder each repository's plans are read from, and what

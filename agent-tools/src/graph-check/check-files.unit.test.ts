@@ -209,6 +209,73 @@ describe('what a rule can ask for', () => {
   });
 });
 
+describe('which files and folders are there', () => {
+  const ASKED = turtle(
+    'there.ttl',
+    'own:fileThere a owl:DatatypeProperty . own:folderThere a owl:DatatypeProperty .',
+  );
+  const noFile = rule(
+    'no-file',
+    '?subject b:printedIn ?path . FILTER NOT EXISTS { ?any own:fileThere ?path }',
+  );
+  const noFolder = rule(
+    'no-folder',
+    '?subject b:printedIn ?path . FILTER NOT EXISTS { ?any own:folderThere ?path }',
+  );
+  const printed = (path: string) => turtle('a.ttl', `b:emma b:printedIn "${path}" .`);
+
+  it.each([
+    ['a file', 'hall/press/one.txt', ['no-folder']],
+    ['a file at the root', 'two words.txt', ['no-folder']],
+    ['the folder of a file', 'hall/press', ['no-file']],
+    ['a folder above it', 'hall', ['no-file']],
+    ['a folder that stands where a file was', 'attic', ['no-file']],
+    ['nothing', 'hall/press/two.txt', ['no-file', 'no-folder']],
+    ['a folder with a slash at its end', 'hall/', ['no-file', 'no-folder']],
+  ])('tells a rule of %s', async (_, path, broken) => {
+    const there = ['hall/press/one.txt', 'two words.txt', 'attic', 'attic/box.txt'];
+    const found = await findingsOf([printed(path)], [ASKED, noFile, noFolder], { there });
+    expect(found.map((finding) => finding.rule)).toStrictEqual(broken.map((name) => RULES + name));
+  });
+
+  it('says it of the address that the path has, as a file that is checked has it', async () => {
+    const asks = rule('checked', '?subject own:path ?path ; own:fileThere ?path .');
+    const found = await findingsOf([GOOD], [ASKED, asks], { there: [GOOD.path, 'hall/x.txt'] });
+    expect(found).toMatchObject([{ rule: `${RULES}checked`, files: [GOOD.path] }]);
+  });
+
+  it('tells what was there before in the graph of before alone', async () => {
+    const asks = rule(
+      'thrown-out',
+      `?subject b:printedIn ?path . GRAPH b:asItWas { ?file own:fileThere ?path . ?folder own:folderThere "hall" }
+       FILTER NOT EXISTS { ?file own:fileThere ?path }`,
+    );
+    const files = [printed('hall/one.txt')];
+    const [one, other] = [['hall/one.txt'], ['attic/box.txt']];
+    expect(
+      await findingsOf(files, [ASKED, asks], { there: other, thereBefore: one }),
+    ).toMatchObject([{ rule: `${RULES}thrown-out` }]);
+    expect(
+      await findingsOf(files, [ASKED, asks], { there: one, thereBefore: other }),
+    ).toStrictEqual([]);
+  });
+
+  it.each([
+    ['neither', [], []],
+    ['files alone', ['own:fileThere'], ['file']],
+    ['folders alone', ['own:folderThere'], ['folder']],
+  ])('tells only what the ontology declares: %s', async (_, declared, told) => {
+    const rules = [
+      turtle('there.ttl', declared.map((term) => `${term} a owl:DatatypeProperty .`).join(' ')),
+      rule('file', '?subject own:fileThere ?path .'),
+      rule('folder', '?subject own:folderThere ?path .'),
+    ];
+    const there = ['hall/one.txt'];
+    const found = await findingsOf([GOOD], rules, { there, thereBefore: there });
+    expect(found.map((finding) => finding.rule)).toStrictEqual(told.map((name) => RULES + name));
+  });
+});
+
 describe('what cannot be read or run', () => {
   const broken: TextFile = { path: 'shelf/broken.ttl', text: 'b:emma b:title' };
 

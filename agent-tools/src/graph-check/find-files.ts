@@ -43,6 +43,10 @@ export interface Search {
 export interface Found {
   readonly files: readonly (TextFile | RefusedFile)[];
   readonly before: readonly (TextFile | RefusedFile)[];
+  /** Every file and every link of the checkout, whatever the globs are. */
+  readonly there: readonly string[];
+  /** The same at the commit. */
+  readonly thereBefore: readonly string[];
   /** The whole id of the commit to compare with. */
   readonly commit: string;
   /** Each glob that finds no file. */
@@ -97,14 +101,12 @@ function findThen(
   { top, against, runGit }: Search,
   isWanted: (path: string) => boolean,
   now: Found['files'],
-): Result<Pick<Found, 'before' | 'commit'>, Error> {
+): Result<Pick<Found, 'before' | 'thereBefore' | 'commit'>, Error> {
   const commit = resolveRefToCommitSha({ ref: against, cwd: top, runGit });
   if (!commit.ok) {
     return commit;
   }
-  const listed = map(runGit(['ls-tree', '-r', '-z', '--full-tree', commit.value], top), (printed) =>
-    filesIn(printed).filter(({ path }) => isWanted(path)),
-  );
+  const listed = map(runGit(['ls-tree', '-r', '-z', '--full-tree', commit.value], top), filesIn);
   const changed = runGit(['diff', '--name-only', '--no-renames', '-z', commit.value], top);
   if (!listed.ok) {
     return listed;
@@ -124,27 +126,52 @@ function findThen(
   };
   return ok({
     commit: commit.value,
-    before: listed.value.map(({ path, isLink }) =>
-      isLink ? { path, refused: IS_LINK } : (same.get(path) ?? readThen(path)),
-    ),
+    before: listed.value
+      .filter(({ path }) => isWanted(path))
+      .map(({ path, isLink }) =>
+        isLink ? { path, refused: IS_LINK } : (same.get(path) ?? readThen(path)),
+      ),
+    thereBefore: listed.value.map(({ path }) => path),
   });
 }
 
-/** Find the files that the globs name. An error is given only where git gives no answer. */
+/**
+ * What is there, of the paths that git lists: not what is gone from the disk, nor another repository inside this one,
+ * which git lists by its folder alone, with a slash at its end.
+ */
+function thereNow(
+  { top, runGit }: Search,
+  paths: readonly string[],
+): Result<readonly string[], Error> {
+  return map(runGit(['ls-files', '-z', '--deleted'], top), (printed) => {
+    const gone = new Set(split(printed));
+    return paths.filter((path) => !gone.has(path) && !path.endsWith('/'));
+  });
+}
+
+/**
+ * Find the files that the globs name, and say what is there beside them. An error is given only where git gives no
+ * answer.
+ */
 export async function findFiles(search: Search): Promise<Result<Found, Error>> {
   const { top, globs, runGit } = search;
   const isWanted = (path: string) => globs.some((glob) => matches(path, glob));
   const listed = map(
     runGit(['ls-files', '-z', '--cached', '--others', '--exclude-standard'], top),
-    (printed) => [...new Set(split(printed))].filter(isWanted),
+    (printed) => [...new Set(split(printed))],
   );
   if (!listed.ok) {
     return listed;
   }
-  const files = await findNow(search, listed.value);
+  const there = thereNow(search, listed.value);
+  if (!there.ok) {
+    return there;
+  }
+  const files = await findNow(search, listed.value.filter(isWanted));
   const empty = globs.filter((glob) => !files.some(({ path }) => matches(path, glob)));
   return map(findThen(search, isWanted, files), (then) => ({
     files,
+    there: there.value,
     ...then,
     faults: empty.map(globFindsNothing),
   }));

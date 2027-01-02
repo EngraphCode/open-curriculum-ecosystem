@@ -25,6 +25,9 @@ that begin with a dot too. A file that git ignores is not found, even by its own
   --ontology  The folder of the ontology: its terms, its \`shapes/\` and its \`queries/\`.
   --against   What the rules compare with. Default: origin/main.
 
+A rule can ask whether a path is there in the checkout, now or at the commit. For that the terms of the ontology
+declare <https://example.org/oce/graph-check#fileThere>, for files and links, or the same with \`folderThere\`.
+
 The last line says how many files there were, now and at the commit, and how many rules ran.
 Ends with 0 where no error is found, 1 with any error, and 2 where nothing could be checked.`;
 
@@ -132,8 +135,15 @@ export async function runGraphCheck(input: CommandInput): Promise<CommandRun> {
   if (!found.ok) {
     return couldNotRun(`git gave no answer: ${found.error.message}`);
   }
-  const { files, before } = found.value;
-  const checked = await checkFiles({ ontology: ontology.value, files, before, now });
+  const { files, before, there, thereBefore } = found.value;
+  const checked = await checkFiles({
+    ontology: ontology.value,
+    files,
+    before,
+    there,
+    thereBefore,
+    now,
+  });
   if (!checked.ok) {
     return couldNotRun(checked.error.message);
   }

@@ -18,7 +18,7 @@ import {
 import { map, ok, type Result } from '@oaknational/result';
 
 import { placeFinder } from './places.js';
-import { addressOfFile, factsOf, inGraph, readFiles, unreadOf } from './read-files.js';
+import { addressOfFile, factsOf, inGraph, readFiles, thereOf, unreadOf } from './read-files.js';
 import { notRun, readOntology, valuesAt, type Ontology } from './read-ontology.js';
 import type { ReadFile } from './read-turtle.js';
 import { runEach, type Ran } from './run-each.js';
@@ -29,13 +29,15 @@ const MESSAGE = 'http://www.w3.org/ns/shacl#message';
 const quadsOf = (files: readonly ReadFile[]): readonly Quad[] =>
   files.flatMap(({ quads }) => quads);
 
-/** What some files say, where each thing stands, and what the relations make of it. */
+/** What some files say, where each thing stands, what is there, and what the relations make of it. */
 async function graphOf(
   files: readonly ReadFile[],
   ontology: Ontology,
+  there: readonly string[] = [],
 ): Promise<Ran<ReadyRelation, Quad>> {
-  const stated = [...quadsOf(files), ...files.flatMap(factsOf)];
-  const data = [...quadsOf(ontology.terms), ...stated];
+  const terms = quadsOf(ontology.terms);
+  const stated = [...quadsOf(files), ...files.flatMap(factsOf), ...thereOf(there, terms)];
+  const data = [...terms, ...stated];
   const { found, failed } = await runEach(ontology.relations, (some) =>
     Promise.resolve(map(derive(data, some), (made) => made.flatMap(({ quads }) => quads))),
   );
@@ -109,8 +111,10 @@ export async function checkFiles(input: CheckInput): Promise<Result<Checked, Ont
   const compares = ontology.before !== undefined;
   const today = await readFiles(input.files);
   const then = compares ? await readFiles(input.before) : [];
-  const now = await graphOf(today, ontology);
-  const before = compares ? await graphOf(then, ontology) : { found: [], failed: [] };
+  const now = await graphOf(today, ontology, input.there);
+  const before = compares
+    ? await graphOf(then, ontology, input.thereBefore)
+    : { found: [], failed: [] };
   const data = [
     ...quadsOf(ontology.terms),
     ...now.found,
