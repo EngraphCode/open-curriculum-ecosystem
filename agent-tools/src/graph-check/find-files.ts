@@ -53,7 +53,7 @@ export interface Found {
   readonly before: readonly (TextFile | RefusedFile)[];
   /** The versions of a path, from the one at the commit to the first, newest first. git is asked as they are taken. */
   readonly olderOf: (path: string) => Iterable<OlderVersion>;
-  /** Every file and every link of the checkout, whatever the globs are. */
+  /** Every file and every link of the checkout, whatever the globs are, but for those that git ignores. */
   readonly there: readonly string[];
   /** The same at the commit. */
   readonly thereBefore: readonly string[];
@@ -170,14 +170,16 @@ function findThen(
 }
 
 /**
- * What is there, of the paths that git lists: not what is gone from the disk, nor another repository inside this one,
- * which git lists by its folder alone, with a slash at its end.
+ * What is there, of the paths that git lists, which are none that it ignores: not what is gone from the disk, nor
+ * another repository inside this one, which git lists by its folder alone, with a slash at its end.
+ *
+ * `git ls-files --deleted` would leave out a file whose place a folder has taken. `git diff-files` names it.
  */
 function thereNow(
   { top, runGit }: Search,
   paths: readonly string[],
 ): Result<readonly string[], Error> {
-  return map(runGit(['ls-files', '-z', '--deleted'], top), (printed) => {
+  return map(runGit(['diff-files', '--name-only', '--diff-filter=D', '-z'], top), (printed) => {
     const gone = new Set(split(printed));
     return paths.filter((path) => !gone.has(path) && !path.endsWith('/'));
   });

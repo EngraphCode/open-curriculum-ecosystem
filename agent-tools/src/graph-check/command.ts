@@ -28,6 +28,8 @@ that begin with a dot too. A file that git ignores is not found, even by its own
 
 A rule can ask whether a path is there in the checkout, now or at the commit. For that the terms of the ontology
 declare <https://example.org/oce/graph-check#fileThere>, for files and links, or the same with \`folderThere\`.
+A file that git ignores is not told as there. What was there at the commit is told only where the ontology also
+declares a graph for what was there before, as an \`sd:Graph\`.
 
 A file that cannot be read today is an error. One that cannot be read at the commit is compared by its newest version
 before it that can, and a warning names the commit of that one. So a branch can mend it, and not lose what it held.

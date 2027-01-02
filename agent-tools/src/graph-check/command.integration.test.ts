@@ -3,6 +3,8 @@
  * ontology about the books of a lending library and a git and a disk that are held in memory.
  */
 
+import path from 'node:path';
+
 import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
@@ -16,12 +18,17 @@ const PREFIXES = `@prefix b: <https://example.org/books#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 `;
 
+/** The folder `/rules`, as the computer that this runs on names it. */
+const RULES = path.resolve('/rules');
+const inRules = (name: string): string => path.posix.join(RULES, name);
+
+/** The files of the ontology, each by its path from that folder. */
 const ONTOLOGY = {
-  '/rules/books.ttl': `${PREFIXES}b:asItWas a sd:Graph .`,
-  '/rules/cases/broken.ttl': 'this is no Turtle',
-  '/rules/shapes/book.ttl': `${PREFIXES}rule:book a sh:NodeShape ; sh:targetClass b:Book ; sh:property rule:has-title .
+  'books.ttl': `${PREFIXES}b:asItWas a sd:Graph .`,
+  'cases/broken.ttl': 'this is no Turtle',
+  'shapes/book.ttl': `${PREFIXES}rule:book a sh:NodeShape ; sh:targetClass b:Book ; sh:property rule:has-title .
 rule:has-title a sh:PropertyShape ; sh:path b:title ; sh:minCount 1 ; sh:message "A book\\nhas a title." .`,
-  '/rules/queries/rules/lost.rq': `PREFIX b: <https://example.org/books#>
+  'queries/rules/lost.rq': `PREFIX b: <https://example.org/books#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT ?subject ?severity ?message WHERE {
   GRAPH b:asItWas { ?subject a b:Book } FILTER NOT EXISTS { ?subject a b:Book }
@@ -38,8 +45,10 @@ type Texts = Readonly<Record<string, string>>;
 interface Repository {
   readonly now: Texts;
   readonly then?: Texts;
-  /** Files that git knows and that are gone from the disk. */
+  /** Files that git knows and that are gone from the disk, whether or not a folder has taken their place. */
   readonly gone?: readonly string[];
+  /** Those of them whose place a folder has taken, all of whose files git ignores. */
+  readonly giveWay?: readonly string[];
   /** Files that the disk does not give, now. */
   readonly shut?: readonly string[];
   /** Files that are links at the commit. */
@@ -106,6 +115,7 @@ function run(repository: Repository, argv = ['--ontology', '/rules', 'shelf/**/*
     now,
     then = now,
     gone = [],
+    giveWay,
     shut = [],
     linked = [],
     ontology = ONTOLOGY,
@@ -119,7 +129,8 @@ function run(repository: Repository, argv = ['--ontology', '/rules', 'shelf/**/*
       'ls-files -z --cached --others --exclude-standard',
       listOf([...Object.keys(now), ...gone, ...shut]),
     ],
-    ['ls-files -z --deleted', listOf(gone)],
+    ['ls-files -z --deleted', listOf(gone.filter((name) => !giveWay?.includes(name)))],
+    ['diff-files --name-only --diff-filter=D -z', listOf(gone)],
     [
       `ls-tree -r -z --full-tree ${COMMIT}`,
       listOf([
@@ -134,8 +145,9 @@ function run(repository: Repository, argv = ['--ontology', '/rules', 'shelf/**/*
     const answer = answers.get(args.join(' '));
     return answer === undefined ? err(new Error(`git has no ${args.join(' ')}`)) : ok(answer);
   };
+  const links = ontologyLinks.map(inRules);
   const disk = new Map([
-    ...Object.entries(ontology),
+    ...Object.entries(ontology).map(([name, text]): [string, string] => [inRules(name), text]),
     ...Object.entries(now).map(([name, text]): [string, string] => [`/repo/${name}`, text]),
   ]);
   return runGraphCheck({
@@ -147,11 +159,11 @@ function run(repository: Repository, argv = ['--ontology', '/rules', 'shelf/**/*
       list: (folder) =>
         Promise.resolve(
           ok(
-            [...disk.keys(), ...ontologyLinks]
+            [...disk.keys(), ...links]
               .filter((name) => name.startsWith(`${folder}/`))
               .map((name) => ({
                 path: name.slice(folder.length + 1),
-                isLink: ontologyLinks.includes(name),
+                isLink: links.includes(name),
               })),
           ),
         ),
@@ -217,18 +229,20 @@ SELECT ?subject ?severity ?message WHERE {
 }`;
 
 it('tells the rules which files of the whole checkout are there, now and at the commit', async () => {
-  const names = '"tracked", "untracked", "gone", "ignored", "nested", "nested/", "link"';
+  const names =
+    '"tracked", "untracked", "gone", "gave-way", "ignored", "nested", "nested/", "link"';
   const book = { 'shelf/emma.ttl': `${PREFIXES}b:emma b:printedIn ${names} .` };
   const { output } = await run({
     now: { ...book, tracked: '', untracked: '', 'nested/': '' },
-    then: { ...book, tracked: '', gone: '' },
-    gone: ['gone'],
+    then: { ...book, tracked: '', gone: '', 'gave-way': '' },
+    gone: ['gone', 'gave-way'],
+    giveWay: ['gave-way'],
     linked: ['link'],
     ontology: {
       ...ONTOLOGY,
-      '/rules/there.ttl': `${PREFIXES}<https://example.org/oce/graph-check#fileThere> a b:Term .`,
-      '/rules/queries/rules/now.rq': pathsNotIn('?any own:fileThere ?path', 'not now'),
-      '/rules/queries/rules/then.rq': pathsNotIn(
+      'there.ttl': `${PREFIXES}<https://example.org/oce/graph-check#fileThere> a b:Term .`,
+      'queries/rules/now.rq': pathsNotIn('?any own:fileThere ?path', 'not now'),
+      'queries/rules/then.rq': pathsNotIn(
         'GRAPH b:asItWas { ?any own:fileThere ?path }',
         'not then',
       ),
@@ -238,6 +252,7 @@ it('tells the rules which files of the whole checkout are there, now and at the 
   expect(new Set(said)).toStrictEqual(
     new Set([
       'not now gone',
+      'not now gave-way',
       'not now ignored',
       'not now nested',
       'not now nested/',
@@ -332,10 +347,10 @@ describe('where a file cannot be read at the commit', () => {
 });
 
 it('says that nothing was compared, where the ontology declares no graph for it', async () => {
-  const { '/rules/shapes/book.ttl': shapes } = ONTOLOGY;
+  const { 'shapes/book.ttl': shapes } = ONTOLOGY;
   const { output } = await run({
     now: { 'shelf/emma.ttl': EMMA },
-    ontology: { '/rules/shapes/book.ttl': shapes },
+    ontology: { 'shapes/book.ttl': shapes },
   });
   expect(output).toStrictEqual([
     '1 file of today, none at the commit aaaaaaaaa, since the ontology declares no graph for it, 1 rule run: 0 errors, 0 warnings.',
@@ -367,13 +382,13 @@ it('says which glob finds no file', async () => {
 });
 
 describe('ends with 2, and says why, where nothing can be checked', () => {
-  it.each(['/rules/shapes/more.ttl', '/rules/queries/more'])(
+  it.each(['shapes/more.ttl', 'queries/more'])(
     'when %s of the ontology is a link',
     async (link) => {
       const now = { 'shelf/emma.ttl': EMMA };
       const { exitCode, errors } = await run({ now, ontologyLinks: [link] });
       expect(exitCode).toBe(2);
-      expect(errors.join('\n')).toContain(`${link.slice('/rules/'.length)} is a link`);
+      expect(errors.join('\n')).toContain(`${link} is a link`);
     },
   );
 
