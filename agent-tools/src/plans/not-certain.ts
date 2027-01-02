@@ -8,6 +8,7 @@
 import type { Finding } from '@oaknational/graph-validate';
 
 import type { PlanningGraph } from './build-graph.js';
+import { inOrder } from './in-order.js';
 import { unreadOfNoFile } from './in-no-file.js';
 import { filesBelowFiles, type LinkedWithUnread } from './linked-with-unread.js';
 import { fileOf, placeInFile, type Place } from './places.js';
@@ -27,9 +28,19 @@ interface BesideUnread {
   readonly withNoId: readonly Place[];
   /** Each file with a link that leads nowhere. */
   readonly nowhere: readonly string[];
+  /** Each file that the rules were given nothing of. */
+  readonly leftOutWhole: readonly Place[];
+  /** The address of each rule that judges over every plan. */
+  readonly overEveryPlan: ReadonlySet<string>;
 }
 
-const ALL_READ: BesideUnread = { linked: [], withNoId: [], nowhere: [] };
+const ALL_READ: BesideUnread = {
+  linked: [],
+  withNoId: [],
+  nowhere: [],
+  leftOutWhole: [],
+  overEveryPlan: new Set(),
+};
 
 /** From which files that could not be read whole a finding may follow. */
 export interface Doubt {
@@ -37,12 +48,14 @@ export interface Doubt {
   readonly at: ReadonlyMap<string, readonly Place[]>;
   /** The same for what is found of a plan that only main has. */
   readonly ofMainAlone: readonly Place[];
+  /** The same for what a rule finds that judges over every plan, wherever that is, by the address of the rule. */
+  readonly ofRule: ReadonlyMap<string, readonly Place[]>;
 }
 
 /** Say of each file of a graph from which others that could not be read whole a finding in it may follow. */
 export function doubtIn(
   graph: PlanningGraph,
-  { linked, withNoId, nowhere }: BesideUnread = ALL_READ,
+  { linked, withNoId, nowhere, leftOutWhole, overEveryPlan }: BesideUnread = ALL_READ,
 ): Doubt {
   const at = new Map<string, readonly Place[]>(
     linked.map(({ place, unread }) => [place, unread] as const),
@@ -57,22 +70,30 @@ export function doubtIn(
     at.set(fileOf(file), [placeInFile(file, graph)]);
   }
   unreadOfNoFile(graph, at).forEach((unread, place) => at.set(place, unread));
-  return { at, ofMainAlone: withNoId };
+  const inPart = (graph.inPart ?? []).map((file) => placeInFile(file, graph));
+  const all = [...inPart, ...leftOutWhole].toSorted((a, b) => inOrder(a.place, b.place));
+  const ofRule = new Map([...overEveryPlan].map((rule) => [rule, all] as const));
+  return { at, ofMainAlone: withNoId, ofRule };
 }
 
 /**
  * Tell of a finding in a file from which others it may follow, of which there are none where it is certain. One of a
  * plan that only main has is placed where a plan of today names it, and is true whatever more stands in
- * that file. One of a rule whose query cannot be filled is a fault of the query.
+ * that file. One of a rule that judges over every plan may follow from any file. One of a rule whose query cannot be
+ * filled is a fault of the query.
  */
 export function followsFrom(
   { onMain, origins }: Pick<PlanningGraph, 'onMain' | 'origins'>,
-  { at, ofMainAlone }: Doubt,
-): (finding: Pick<Finding, 'subject' | 'notFilled'>, place: string) => readonly Place[] {
+  { at, ofMainAlone, ofRule }: Doubt,
+): (finding: Pick<Finding, 'rule' | 'subject' | 'notFilled'>, place: string) => readonly Place[] {
   const then = new Set(onMain.map(({ subject }) => subject.value));
-  return ({ subject, notFilled }, place) => {
+  return ({ rule, subject, notFilled }, place) => {
     if (notFilled === true) {
       return [];
+    }
+    const ofAny = ofRule.get(rule) ?? [];
+    if (ofAny.length > 0) {
+      return ofAny;
     }
     const isOfMainAlone = then.has(subject.value) && !origins.has(subject.value);
     return isOfMainAlone ? ofMainAlone : (at.get(place) ?? []);

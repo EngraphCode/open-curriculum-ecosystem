@@ -27,11 +27,13 @@ rule:link-to-itself a plan:Rule ;
   sh:severity sh:Violation .
 
 rule:one-vision a plan:Rule ;
+  plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2ae9d-fa71-73a6-8baf-5eba1f834c42" ;
   rdfs:comment "Counts the visions of each repository that was read." ;
   sh:severity sh:Violation .
 
 rule:path-to-vision a plan:Rule ;
+  plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2ae9d-fa72-7df4-9b50-595ae36531a2" ;
   rdfs:comment "Follows the path up from each plan, by what it serves and by what it restores, and looks for a vision at its end. A thing in use leads to the vision of the repository that holds it." ;
   sh:severity sh:Violation .

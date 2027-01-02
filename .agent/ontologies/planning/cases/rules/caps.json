@@ -2902,8 +2902,38 @@
           {
             "do": "the garden tools have yielded"
           }
-        ]
-      ]
+        ],
+{
+  "changes": [
+    {
+      "do": "another repository is read with this one, and each names the other"
+    },
+    {
+      "do": "the shelf has yielded"
+    },
+    {
+      "do": "the same strategic plan has maintenance that is live"
+    },
+    {
+      "in": "example/delivery-plans/upkeep.md",
+      "from": "type: DeliveryPlan\n",
+      "to": "type: DeliveryPlan\ntype: DeliveryPlan\n"
+    }
+  ],
+  "also": [
+    "bad-front-matter at example/delivery-plans/upkeep.md"
+  ],
+  "notCertain": [
+    "cap-yielded at example/delivery-plans/shelf.md, for a review",
+    "path-to-vision at example/work-plans/upkeep.md",
+    "prose-not-in-entries at example/strategic-plans/first-loans.md",
+    "prose-not-in-entries at example/work-plans/upkeep.md",
+    "relationship-range at example/work-plans/upkeep.md",
+    "work-plan-serves at example/work-plans/upkeep.md",
+    "yielded-with-a-place-free at example/delivery-plans/shelf.md, for a review"
+  ]
+}
+]
     },
     {
       "rule": "new-work-while-yielded",
@@ -3196,8 +3226,45 @@
             }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        }
-      ]
+        },
+{
+  "changes": [
+    {
+      "do": "another repository is read with this one, and each names the other"
+    },
+    {
+      "mainHeldThis": true
+    },
+    {
+      "do": "the shelf has yielded"
+    },
+    {
+      "do": "the same strategic plan has maintenance that is live"
+    },
+    {
+      "do": "the garden tools have a strategic plan, with new work that is live"
+    },
+    {
+      "in": "example/delivery-plans/upkeep.md",
+      "from": "type: DeliveryPlan\n",
+      "to": "type: DeliveryPlan\ntype: DeliveryPlan\n"
+    }
+  ],
+  "also": [
+    "bad-front-matter at example/delivery-plans/upkeep.md"
+  ],
+  "notCertain": [
+    "cap-yielded at example/delivery-plans/shelf.md, for a review",
+    "new-work-while-yielded at example/delivery-plans/garden.md",
+    "path-to-vision at example/work-plans/upkeep.md",
+    "prose-not-in-entries at example/strategic-plans/first-loans.md",
+    "prose-not-in-entries at example/work-plans/upkeep.md",
+    "relationship-range at example/work-plans/upkeep.md",
+    "work-plan-serves at example/work-plans/upkeep.md",
+    "yielded-with-a-place-free at example/delivery-plans/shelf.md, for a review"
+  ]
+}
+]
     },
     {
       "rule": "over-size",
@@ -3380,8 +3447,47 @@
             }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        }
-      ]
+        },
+{
+  "changes": [
+    {
+      "do": "another repository is read with this one, and each names the other"
+    },
+    {
+      "do": "the first repair is live"
+    },
+    {
+      "do": "the garden tools have a strategic plan, with new work that is live"
+    },
+    {
+      "do": "the kitchen tools have a strategic plan, with new work that is live"
+    },
+    {
+      "do": "the painting tools have a strategic plan, with new work that is live"
+    },
+    {
+      "do": "the shelf has yielded"
+    },
+    {
+      "in": "example/delivery-plans/garden.md",
+      "from": "type: DeliveryPlan\n",
+      "to": "type: DeliveryPlan\ntype: DeliveryPlan\n"
+    }
+  ],
+  "also": [
+    "bad-front-matter at example/delivery-plans/garden.md"
+  ],
+  "notCertain": [
+    "ended-with-unmet at example/strategic-plans/yard.md",
+    "path-to-vision at example/work-plans/garden.md",
+    "prose-not-in-entries at example/strategic-plans/garden.md",
+    "prose-not-in-entries at example/work-plans/garden.md",
+    "relationship-range at example/work-plans/garden.md",
+    "work-plan-serves at example/work-plans/garden.md",
+    "yielded-with-a-place-free at example/delivery-plans/shelf.md, for a review"
+  ]
+}
+]
     }
   ]
 }

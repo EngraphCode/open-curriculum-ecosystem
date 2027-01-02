@@ -1781,8 +1781,35 @@
             "from": "h:51 a plan:GoalSignature ;",
             "to": "h:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-01-05T09:00:00Z\"^^xsd:dateTime ; plan:signedWords \"All of it is done.\" .\nh:51 a plan:GoalSignature ;"
           }
-        ]
-      ]
+        ],
+{
+  "changes": [
+    {
+      "do": "goals"
+    },
+    {
+      "do": "main has the whole set as accepted"
+    },
+    {
+      "write": "example/goals/2027-02-06.ttl",
+      "text": "@prefix g: <https://example.org/oce/planning/01a2d100-0000-7000-8000-0000000000> .\n@prefix plan: <https://example.org/oce/planning#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\ng:00 a plan:GoalSet ;\n  plan:hasGoal g:01 ;\n  plan:hasGoalSignature g:51 .\n\ng:01 a plan:Goal ; plan:goalPlace 1 ;\n  plan:hasGoalStatement g:11 ;\n  plan:metWhen g:13 .\ng:11 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Every bicycle has a stand.\" .\ng:13 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"No bicycle leans on a wall.\" .\n\ng:51 a plan:GoalSignature ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-02-06T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"Yes.\" ;\n  plan:coversGoal g:01 ; plan:signedMark \"new\" .\n"
+    },
+    {
+      "in": "example/goals/2027-01-05.ttl",
+      "from": " a plan:GoalSet ;\n",
+      "to": " a plan:GoalSet\n"
+    }
+  ],
+  "also": [
+    "bad-goals at example/goals/2027-01-05.ttl"
+  ],
+  "notCertain": [
+    "goal-sets-in-force at example/goals/2027-01-04.ttl",
+    "goal-sets-in-force at example/goals/2027-02-06.ttl",
+    "prose-not-in-entries at example/strategic-plans/first-loans.md"
+  ]
+}
+]
     },
     {
       "rule": "goal-agreement-stays",

@@ -10,17 +10,14 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import {
-  buildGraph,
-  readOntology,
-  type PlanningGraph,
-  type PlanningOntology,
-} from '../build-graph.js';
+import { readOntology, type PlanningGraph, type PlanningOntology } from '../build-graph.js';
+import { buildFromReadable } from '../check-plans.js';
 import type { Change, RuleCases } from '../cases/case-form.js';
 import { layCase, type Ground } from '../cases/lay-case.js';
 import { readMain } from '../cases/read-main.js';
 import type { ReadsOntology } from '../cases/stamp-case.js';
 import type { CouldNotRunError } from '../command-result.js';
+import { withoutUnread } from '../linked-with-unread.js';
 import type { NotMade, Part, PartSeen } from './part.js';
 import { readParts, type RuleParts } from './read-parts.js';
 import { refusedByEach, type Refused } from './try-rule.js';
@@ -55,7 +52,7 @@ export function toFound(
   };
 }
 
-/** What a case changes, and the places where its rule finds something, an error or not. */
+/** What a case changes, and the places where its rule finds something, an error or not, certain or not. */
 interface CaseSet {
   readonly name: string;
   readonly changes: readonly Change[];
@@ -67,29 +64,27 @@ interface CaseSet {
 /** The sets of one rule's cases. */
 function setsOf({ rule, refused, twins }: RuleCases): readonly CaseSet[] {
   const start = `${rule} at `;
+  const ofThis = (names: readonly string[]): readonly string[] =>
+    names
+      .filter((one) => one.startsWith(start))
+      .map((one) => one.slice(start.length).replace(/, for a review$/u, ''));
   return [
-    ...refused.map(({ at, asksAt, changes, also, alsoAsks, says }, index) => ({
+    ...refused.map(({ at, asksAt, changes, also, alsoAsks, notCertain, says }, index) => ({
       name: `${rule}, refused ${String(index + 1)},`,
       changes,
-      wanted: new Set([
-        ...at,
-        ...asksAt,
-        ...[...also, ...alsoAsks]
-          .filter((one) => one.startsWith(start))
-          .map((one) => one.slice(start.length)),
-      ]),
+      wanted: new Set([...at, ...asksAt, ...ofThis([...also, ...alsoAsks, ...notCertain])]),
       says,
     })),
-    ...twins.map(({ changes }, index) => ({
+    ...twins.map(({ changes, notCertain }, index) => ({
       name: `${rule}, twin ${String(index + 1)},`,
       changes,
-      wanted: new Set<string>(),
+      wanted: new Set(ofThis(notCertain)),
       says: {},
     })),
   ];
 }
 
-/** Lay one case over the base set, and make its graph. */
+/** Lay one case over the base set, and make its graph of what can be read of it. */
 export async function graphOf(
   changes: readonly Change[],
   ground: Ground,
@@ -101,7 +96,7 @@ export async function graphOf(
   if (!laid.ok) {
     return laid;
   }
-  const { plans, records, repositories, registers, lists, places, ontology: files } = laid.value;
+  const { places, ontology: files } = laid.value;
   const ontology = reads(files);
   if (!ontology.ok) {
     return err(ontology.error.message);
@@ -110,12 +105,13 @@ export async function graphOf(
   if (!main.ok) {
     return main;
   }
-  const graph = await buildGraph(
-    { plans, records, repositories, registers, lists, main: main.value },
-    ontology.value,
-    places,
-  );
-  return graph.ok ? graph : err(graph.error.map(({ message }) => message).join(' '));
+  const run = withoutUnread({ ...laid.value, main: main.value });
+  const built = await buildFromReadable(run, ontology.value, places, []);
+  if (!built.ok) {
+    return err(built.error.message);
+  }
+  const { graph } = built.value;
+  return graph === undefined ? err('No graph can be made of its files.') : ok(graph);
 }
 
 /** Whether a rule refuses a set where the case says, and with the message that it gives, if it gives one. */
