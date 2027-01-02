@@ -86,7 +86,8 @@ size or the number of things against a limit asks. The plan is not refused, and 
 work on it and steps back first, as `references/when-a-plan-meets-a-limit.md` of the skill `plan` says.
 These are the rules of `caps`, but for `new-work-while-yielded`, which holds no number, and `goal-set-size`,
 `strategic-plan-appetite-size`, `work-plan-estimate-size`, `job-card-estimate-size` and `delivery-plan-stages-size`.
-Every other rule refuses. A constraint of shape is no limit, such as at least one criterion, or one `appetite` at most.
+Every other rule refuses. One of them holds a size too: `work-plan-under-twenty`, since a work plan of twenty minutes or
+more is split. A constraint of shape is no limit, such as at least one criterion, or one `appetite` at most.
 
 **One folder of old plans is passed over,** in every repository: the Markdown in `records/non-compliant-plans/`. No list can name another.
 A plan in Turtle there is read, and refused for its place. One that `main` has as Turtle and that went there is not let off.

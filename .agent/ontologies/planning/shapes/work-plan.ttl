@@ -96,7 +96,7 @@ rule:work-plan-estimate-minutes a sh:PropertyShape ;
   sh:targetClass plan:WorkPlan ;
   sh:path plan:estimateMinutes ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ;
   sh:severity sh:Violation ;
-  sh:message "`estimate_minutes` is one whole number from 1, without quotes. Over 10, the plan is not refused, and the check asks for a step back." .
+  sh:message "`estimate_minutes` is one whole number from 1, without quotes. Over 10, the plan is not refused, and the check asks for a step back. From 20, it is refused." .
 
 rule:work-plan-estimate-size a sh:PropertyShape ;
   dcterms:identifier "01a2d106-847d-7f5d-88c9-5bbe19de0e7f" ;
@@ -104,7 +104,15 @@ rule:work-plan-estimate-size a sh:PropertyShape ;
   sh:targetClass plan:WorkPlan ;
   sh:path plan:estimateMinutes ; sh:maxInclusive 10 ;
   sh:severity sh:Warning ;
-  sh:message "The `estimate_minutes` is over its limit, which is 10. The plan is not refused. Whoever goes past the limit stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does the job hold more than one concept, and is anything in it still undecided? Say in the pull request what came of it." .
+  sh:message "The `estimate_minutes` is over its limit, which is 10. The plan is not refused. From 20, it is refused. Whoever goes past the limit stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does the job hold more than one concept, and is anything in it still undecided? Say in the pull request what came of it." .
+
+rule:work-plan-under-twenty a sh:PropertyShape ;
+  dcterms:identifier "01a2d4ad-9861-738c-9627-ed06e5175e44" ;
+  rdfs:comment "Compares the number in `estimate_minutes` with the most that a work plan may take." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path plan:estimateMinutes ; sh:maxInclusive 19 ;
+  sh:severity sh:Violation ;
+  sh:message "A work plan takes less than twenty minutes. Split it along conceptual lines into at least two." .
 
 rule:work-plan-writes a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5b-75ad-9988-1d2247027e81" ;
