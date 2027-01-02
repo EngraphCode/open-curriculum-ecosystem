@@ -4,13 +4,18 @@
  * @packageDocumentation
  */
 
-import { open, readdir } from 'node:fs/promises';
+import { lstat, open, readdir } from 'node:fs/promises';
 import path from 'node:path';
 
-import { err, ok } from '@oaknational/result';
+import { err, ok, type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
-import { NO_FOLLOW_READ_FLAGS } from '../core/no-follow-read.js';
+import { toGitPath } from '../core/git-relative-path.js';
+import {
+  entryIsDescriptorFile,
+  HOST_ENFORCES_NO_FOLLOW,
+  NO_FOLLOW_READ_FLAGS,
+} from '../core/no-follow-read.js';
 import { IS_LINK, type Disk } from './find-files.js';
 
 const asError = (error: unknown): Error =>
@@ -18,12 +23,19 @@ const asError = (error: unknown): Error =>
 
 /**
  * Read a file through one opening, which refuses a link, so that the file cannot change between a check and the read.
- * Windows has no such refusal: there a link is followed, and what it leads to is read.
+ * Windows has no such refusal, and opens what a link leads to. So there the path's own entry has to be the file that was
+ * opened, or nothing is read.
  */
-async function readOnce(file: string): Promise<string> {
+async function readOnce(file: string): Promise<Result<string, Error>> {
   const handle = await open(file, NO_FOLLOW_READ_FLAGS);
   try {
-    return await handle.readFile('utf8');
+    const isLink =
+      !HOST_ENFORCES_NO_FOLLOW &&
+      !entryIsDescriptorFile(
+        await lstat(file, { bigint: true }),
+        await handle.stat({ bigint: true }),
+      );
+    return isLink ? err(new Error(IS_LINK)) : ok(await handle.readFile('utf8'));
   } finally {
     await handle.close();
   }
@@ -38,7 +50,7 @@ export const nodeDisk: Disk = {
         entries
           .filter((entry) => !entry.isDirectory())
           .map((entry) => ({
-            path: path.relative(folder, path.join(entry.parentPath, entry.name)),
+            path: toGitPath(path.relative(folder, path.join(entry.parentPath, entry.name))),
             isLink: entry.isSymbolicLink(),
           })),
       );
@@ -48,7 +60,7 @@ export const nodeDisk: Disk = {
   },
   read: async (file) => {
     try {
-      return ok(await readOnce(file));
+      return await readOnce(file);
     } catch (error) {
       const failure = asError(error);
       const code = errorCodeOf(failure);
