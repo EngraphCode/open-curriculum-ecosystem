@@ -8,13 +8,13 @@
 # What an entry of the prose of a plan holds, with what it tells to wait or not to wait, and what is said of the order of a list.
 # Of an entry, only what a program needs to put the prose together again is asked for. A wait, and what is told not to wait,
 # name both their things, and a wait what it holds back. A thing that is within a plan has the id of that plan beside it. A thing
-# that is a word of the ontology is a declared end of a wait. The order of a list says what it means. Where an order is ranked or
-# done in turn, `plan:inOrder` says whether the items stand in it. Any other field may be missing.
+# is a declared end of a wait, or has the address of a thing in a plan, with a UUIDv7. The order of a list says what it means. Where an order is ranked or
+# done in turn, `plan:inOrder` says whether the items stand in it, and it stands nowhere else. Any other field may be missing.
 # No shape here asks for the id of one in the file of a plan: one that is no UUIDv7 is the fault `bad-id`, as it is for every part of a plan.
 
 rule:entry-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-7b46-8925-ec270af5dec0" ;
-  rdfs:comment "Counts the text, the holder, the field, the place, the layouts and the order of each entry, reads the kinds of its values, reads whether `plan:inOrder` stands beside an order that is ranked or done in turn, and compares each thing that is said of it with what may be said of one." ;
+  rdfs:comment "Counts the text, the holder, the field, the place, the layouts and the order of each entry, reads the kinds of its values, reads whether `plan:inOrder` stands beside an order that is ranked or done in turn, and beside no other and not alone, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:Entry ;
   sh:closed true ;
   sh:ignoredProperties (
@@ -34,11 +34,11 @@ rule:entry-whole a sh:NodeShape ;
     [ sh:path plan:inOrder ; sh:maxCount 1 ] ,
     [ sh:path plan:tellsNoWait ; sh:class plan:ToldNoWait ] ] ,
     [ sh:or (
-      [ sh:property [ sh:path plan:inOrder ; sh:minCount 1 ] ]
-      [ sh:not [ sh:path plan:orderMeans ; sh:hasValue plan:ranked ] , [ sh:path plan:orderMeans ; sh:hasValue plan:doneInTurn ] ]
+      [ sh:property [ sh:path plan:orderMeans ; sh:minCount 1 ; sh:in ( plan:ranked plan:doneInTurn ) ] , [ sh:path plan:inOrder ; sh:minCount 1 ] ]
+      [ sh:not [ sh:path plan:orderMeans ; sh:hasValue plan:ranked ] , [ sh:path plan:orderMeans ; sh:hasValue plan:doneInTurn ] ; sh:property [ sh:path plan:inOrder ; sh:maxCount 0 ] ]
     ) ] ;
   sh:severity sh:Violation ;
-  sh:message "An entry has one `plan:text`, one `plan:entryOf` and one `plan:ofField`, each of the two an address, and one `plan:place`. It has one `plan:layoutBefore` and one `plan:layoutAfter` at most. It may have `plan:readAs`, a `plan:EntryKind`; `plan:tellsWait`, a `plan:ToldWait`; `plan:tellsNoWait`, a `plan:ToldNoWait`; one `plan:orderMeans` at most, a `plan:OrderMeaning`; and one `plan:inOrder` at most, which it must have where the order is `plan:ranked` or `plan:doneInTurn`: `true` where the items stand in that order, and `false` where they do not. It has no other field. Where an order is not decided, or nobody can say what it means, change the text so that it says what is known, or take the sentence out. In a plan that is `done` or `met`, these stay: the text of a criterion, and what its proof shows. Correct the mark alone, by what came to pass, or ask the human engineer." .
+  sh:message "An entry has one `plan:text`, one `plan:entryOf` and one `plan:ofField`, each of the two an address, and one `plan:place`. It has one `plan:layoutBefore` and one `plan:layoutAfter` at most. It may have `plan:readAs`, a `plan:EntryKind`; `plan:tellsWait`, a `plan:ToldWait`; `plan:tellsNoWait`, a `plan:ToldNoWait`; one `plan:orderMeans` at most, a `plan:OrderMeaning`; and one `plan:inOrder` at most, which it must have where the order is `plan:ranked` or `plan:doneInTurn`: `true` where the items stand in that order, and `false` where they do not. Where the order is `plan:noMeaning`, or none is told, take `plan:inOrder` out. It has no other field. Where an order is not decided, or nobody can say what it means, change the text so that it says what is known, or take the sentence out. In a plan that is `done` or `met`, these stay: the text of a criterion, and what its proof shows. Correct the mark alone, by what came to pass, or ask the human engineer." .
 
 rule:told-wait-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-77db-874c-7ebc47c33bcc" ;
@@ -83,28 +83,28 @@ rule:told-within-plan a sh:NodeShape ;
 
 rule:told-end-declared a sh:NodeShape ;
   dcterms:identifier "01a2c43d-f64c-7740-8dc4-980f93e773fe" ;
-  rdfs:comment "Reads, for each of the two things of a wait and of a `plan:ToldNoWait`, whether an address in the namespace of the ontology itself is a declared `plan:WaitEnd`." ;
+  rdfs:comment "Reads, for each of the two things of a wait and of a `plan:ToldNoWait`, whether it is a declared `plan:WaitEnd` or has an address of the form that a thing in a plan has. Whether anything has that address is read by `plan-not-in-folder`." ;
   sh:targetClass plan:ToldWait , plan:ToldNoWait ;
   sh:node [ sh:property
-    [ sh:path plan:firstThing ; sh:or ( [ sh:class plan:WaitEnd ] [ sh:not [ sh:pattern "^https://example\\.org/oce/planning#" ] ] ) ] ,
-    [ sh:path plan:thenThing ; sh:or ( [ sh:class plan:WaitEnd ] [ sh:not [ sh:pattern "^https://example\\.org/oce/planning#" ] ] ) ] ] ;
+    [ sh:path plan:firstThing ; sh:or ( [ sh:class plan:WaitEnd ] [ sh:pattern "^https://example\\.org/oce/planning/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ] ) ] ,
+    [ sh:path plan:thenThing ; sh:or ( [ sh:class plan:WaitEnd ] [ sh:pattern "^https://example\\.org/oce/planning/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ] ) ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A `plan:firstThing` or a `plan:thenThing` that is written with `plan:` is one of the ends of a wait: `plan:withinPlan`, `plan:outsideEvent` or `plan:ownersYes`. Look at the spelling, since no other word of the ontology may stand there. Name the thing: by its id, by `plan:withinPlan` with the id of its plan, as `plan:ownersYes` or as `plan:outsideEvent`. Where nobody can name it, change the text so that it says what is known, or take the sentence out. In a plan that is `done` or `met`, these stay: the text of a criterion, and what its proof shows. Correct the mark alone, by what came to pass, or ask the human engineer. An id is the whole address, with no `#` in it." .
+  sh:message "A `plan:firstThing` and a `plan:thenThing` are each one of the ends of a wait, `plan:withinPlan`, `plan:outsideEvent` or `plan:ownersYes`, or the id of a thing in a plan: `https://example.org/oce/planning/` and a UUIDv7 in lower case, with nothing after it. Look at the spelling, since no other word of the ontology and no other address may stand there. Name the thing: by its id, by `plan:withinPlan` with the id of its plan, as `plan:ownersYes` or as `plan:outsideEvent`. Where nobody can name it, change the text so that it says what is known, or take the sentence out. In a plan that is `done` or `met`, these stay: the text of a criterion, and what its proof shows. Correct the mark alone, by what came to pass, or ask the human engineer." .
 
 rule:list-order-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-782b-8cb1-3daf3f803d6d" ;
-  rdfs:comment "Counts and reads the kinds of the values of what is said of the order of each list, reads whether `plan:inOrder` stands beside an order that is ranked or done in turn, and compares each thing that is said of it with what may be said of one." ;
+  rdfs:comment "Counts and reads the kinds of the values of what is said of the order of each list, reads whether `plan:inOrder` stands beside an order that is ranked or done in turn, and beside no other and not alone, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:ListOrder ;
   sh:closed true ;
   sh:ignoredProperties ( rdf:type plan:orderIn plan:orderOf plan:orderMeans plan:inOrder ) ;
   sh:node [ sh:property
     [ sh:path plan:orderIn ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
-    [ sh:path plan:orderOf ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path plan:orderOf ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:node [ sh:property [ sh:path rdfs:subPropertyOf ; sh:hasValue plan:holds ] ] ] ,
     [ sh:path plan:orderMeans ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:OrderMeaning ] ,
     [ sh:path plan:inOrder ; sh:maxCount 1 ] ] ,
     [ sh:or (
-      [ sh:property [ sh:path plan:inOrder ; sh:minCount 1 ] ]
-      [ sh:not [ sh:path plan:orderMeans ; sh:hasValue plan:ranked ] , [ sh:path plan:orderMeans ; sh:hasValue plan:doneInTurn ] ]
+      [ sh:property [ sh:path plan:orderMeans ; sh:minCount 1 ; sh:in ( plan:ranked plan:doneInTurn ) ] , [ sh:path plan:inOrder ; sh:minCount 1 ] ]
+      [ sh:not [ sh:path plan:orderMeans ; sh:hasValue plan:ranked ] , [ sh:path plan:orderMeans ; sh:hasValue plan:doneInTurn ] ; sh:property [ sh:path plan:inOrder ; sh:maxCount 0 ] ]
     ) ] ;
   sh:severity sh:Violation ;
-  sh:message "What is said of the order of a list has one `plan:orderMeans`, a `plan:OrderMeaning`. Where that is `plan:ranked` or `plan:doneInTurn`, it has one `plan:inOrder` too: `true` where the items stand in that order, and `false` where they do not. It may have one `plan:orderIn` at most, the address of the plan, and one `plan:orderOf`, the property that holds the parts. It has no other field. Where nobody can say what the order means, put the list in an order that says something, or write `plan:noMeaning` where the items could stand in any order." .
+  sh:message "What is said of the order of a list has one `plan:orderMeans`, a `plan:OrderMeaning`. Where that is `plan:ranked` or `plan:doneInTurn`, it has one `plan:inOrder` too: `true` where the items stand in that order, and `false` where they do not. Where it is `plan:noMeaning`, take `plan:inOrder` out. It may have one `plan:orderIn` at most, the address of the plan, and one `plan:orderOf`, the property that holds the parts, such as `plan:hasCriterion`. It has no other field. Where nobody can say what the order means, put the list in an order that says something, or write `plan:noMeaning` where the items could stand in any order." .

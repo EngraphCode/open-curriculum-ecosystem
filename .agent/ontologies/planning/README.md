@@ -397,17 +397,20 @@ The rule `told-within-plan` refuses the value with no id, an id beside any other
 or job card that the check reads, such as that of a criterion. A plan of another repository is read only where the check is
 given that repository as a root.
 
-`told-end-declared` refuses a `plan:firstThing` or a `plan:thenThing` in the namespace of the ontology, `planning#`, that is
-no declared `plan:WaitEnd`, such as a misspelt one. An id that nothing has is refused by `plan-not-in-folder`.
+`told-end-declared` refuses a `plan:firstThing` or a `plan:thenThing` that is neither a declared `plan:WaitEnd` nor the id of a
+thing in a plan, the base of the plans with a UUIDv7: a misspelt end, an address of another site, or an id with more after it. An id
+that nothing has is refused by `plan-not-in-folder`.
 
 `plan:orderMeans` and `plan:inOrder` say what the order of a list means, and whether its items stand in it. Of a list in
 the prose the entry says it that leads in to the list, or the first item where nothing does. Of a list of parts a
-`plan:ListOrder` says it. Beside `plan:ranked` and `plan:doneInTurn`, `plan:inOrder` is always there. Beside `plan:noMeaning` it is left out.
+`plan:ListOrder` says it. Beside `plan:ranked` and `plan:doneInTurn`, `plan:inOrder` is always there. Beside `plan:noMeaning`, and
+where no order is told, it is refused. The `plan:orderIn` of a `plan:ListOrder` is the plan of its own file or a part of it, or the file
+is refused as `bad-plan`, and its `plan:orderOf` is a property that holds parts.
 
 `shapes/entry.ttl` asks of an entry its text, its field, whose field it is and its place, of a wait its two things and
 what it holds back, and of a `plan:ToldNoWait` its two things. Where a thing of either is `plan:withinPlan`, it asks for
 the id of that plan or job card. Of a `plan:ListOrder` it asks what the order means. Of that and of an entry it asks for
-`plan:inOrder` where the order is ranked or done in turn. Of all four classes it asks that their values are of the right kind.
+`plan:inOrder` where the order is ranked or done in turn, and nowhere else. Of all four classes it asks that their values are of the right kind.
 Whatever else is missing is let pass. One passing case reads an entry as all 19 kinds, each a `plan:EntryKind`, so it fails if one of them
 is no longer declared. And 19 cases each show that one kind is refused where the meaning of an order belongs.
 

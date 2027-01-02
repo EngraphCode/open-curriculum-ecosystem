@@ -141,6 +141,21 @@ describe('the entries of a plan are refused, by what is wrong and what to do', (
     ],
     ['two fields', entry('a', '1', '; p:ofField p:job'), '`ofField` of the entry'],
     [
+      'an order of a list of another plan, which this one only names',
+      ':one p:waitsFor :link . :link p:toPlan :two . :o a p:ListOrder ; p:orderIn :two .',
+      '`orderIn` of the order of a list',
+    ],
+    [
+      'an order of a list of a thing that is nowhere',
+      ':o a p:ListOrder ; p:orderIn <https://example.org/elsewhere/x> .',
+      '`orderIn` of the order of a list',
+    ],
+    [
+      'an order of a list that two things hold',
+      ':o a p:ListOrder ; p:orderIn :one, :two .',
+      '`orderIn` of the order of a list',
+    ],
+    [
       'a field that is a text',
       ':a a p:Entry ; p:entryOf :one ; p:ofField "why" ; p:place 1 ; p:text "a" .',
       '`ofField` of the entry',

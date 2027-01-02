@@ -21,6 +21,7 @@ import { PLAN, XSD_INTEGER, XSD_STRING } from './vocabulary.js';
 
 const ENTRY = `${PLAN}Entry`;
 const LIST_ORDER = `${PLAN}ListOrder`;
+const ORDER_IN = `${PLAN}orderIn`;
 
 /** The classes of what no page has. */
 const ASIDE = [ENTRY, ...TOLD_TYPES, LIST_ORDER];
@@ -178,6 +179,23 @@ function refuseMisplaced(fields: readonly Quad[], kept: readonly Quad[], faults:
   }
 }
 
+/** Name each order of a list that stands in what this file says nothing of, such as another plan, or in two things. */
+function refuseOrdersElsewhere(
+  setAside: readonly Quad[],
+  here: ReadonlySet<string>,
+  faults: string[],
+): void {
+  const orders = setAside.filter(({ predicate }) => predicate.value === ORDER_IN);
+  for (const { subject, object } of orders) {
+    const isAlone = orders.filter((one) => one.subject.value === subject.value).length === 1;
+    if (!isAlone || !here.has(object.value)) {
+      faults.push(
+        `\`orderIn\` of the order of a list ${shown(subject)} is to be one address, that of the plan of this file or of the part of it that holds the list, and it is \`${object.value}\`. Mend it, or put the order into the file of the plan whose list it is.`,
+      );
+    }
+  }
+}
+
 /** Name each plan that would be set aside whole, by another type that it has. */
 function refusePlans(
   setAside: readonly Quad[],
@@ -212,6 +230,8 @@ export function joinEntries(
   const fields = faults.length === 0 ? byField(entries).map((some) => fieldOf(some, faults)) : [];
   refusePlans(setAside, terms, faults);
   refuseMisplaced(fields, kept, faults);
+  const here = [...kept.map(({ subject }) => subject), ...entries.map(({ holder }) => holder)];
+  refuseOrdersElsewhere(setAside, new Set(here.map(({ value }) => value)), faults);
   refuseUntold(said, ofEntries.flat(), faults);
   return { quads: [...kept, ...fields], setAside, faults };
 }

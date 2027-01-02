@@ -1797,14 +1797,14 @@ plan:ToldNoWait a owl:Class ;
 plan:firstThing a owl:ObjectProperty ;
   dcterms:identifier "01a2c318-5344-782f-8d40-b8e7df24f5b1" ;
   rdfs:label "first thing"@en ;
-  skos:definition "What comes first in a wait or, in a `plan:ToldNoWait`, what the other thing does not wait for: a thing by its address, the plan itself among them, or a `plan:WaitEnd`."@en ;
+  skos:definition "What comes first in a wait or, in a `plan:ToldNoWait`, what the other thing does not wait for: a thing in a plan by its id, the plan itself among them, or a `plan:WaitEnd`."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:ToldWait plan:ToldNoWait ) ] ;
   rdfs:range owl:Thing .
 
 plan:thenThing a owl:ObjectProperty ;
   dcterms:identifier "01a2c318-5344-781f-88a9-fd763a1b10e7" ;
   rdfs:label "then thing"@en ;
-  skos:definition "What comes after in a wait or, in a `plan:ToldNoWait`, what does not wait: a thing by its address, the plan itself among them, or a `plan:WaitEnd`."@en ;
+  skos:definition "What comes after in a wait or, in a `plan:ToldNoWait`, what does not wait: a thing in a plan by its id, the plan itself among them, or a `plan:WaitEnd`."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:ToldWait plan:ToldNoWait ) ] ;
   rdfs:range owl:Thing .
 
@@ -1891,7 +1891,7 @@ plan:ListOrder a owl:Class ;
 plan:orderIn a owl:ObjectProperty ;
   dcterms:identifier "01a2c318-5344-73bd-8209-bec75b495aa5" ;
   rdfs:label "order in"@en ;
-  skos:definition "The plan, or the part of one, that holds the list."@en ;
+  skos:definition "The plan, or the part of one, that holds the list. It stands in the same file as the order."@en ;
   rdfs:domain plan:ListOrder ;
   rdfs:range owl:Thing .
 
@@ -1912,7 +1912,7 @@ plan:orderMeans a owl:ObjectProperty ;
 plan:inOrder a owl:DatatypeProperty ;
   dcterms:identifier "01a2c318-5344-7a0d-8c27-4d71635b7f6e" ;
   rdfs:label "in order"@en ;
-  skos:definition "Whether the items stand in the order that `orderMeans` says. It stands beside `ranked` and `doneInTurn`, and is left out where the order means nothing."@en ;
+  skos:definition "Whether the items stand in the order that `orderMeans` says. It stands beside `ranked` and `doneInTurn`, and nowhere else."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Entry plan:ListOrder ) ] ;
   rdfs:range xsd:boolean .
 
