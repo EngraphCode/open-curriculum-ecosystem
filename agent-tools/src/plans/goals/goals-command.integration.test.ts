@@ -115,7 +115,10 @@ describe('the plans command over a file of goals', () => {
     const { exitCode, output } = await run({ [FILE]: '' }, { [FILE]: signed(GOALS) });
 
     expect(exitCode).toBe(1);
-    expect(output.join('\n')).toContain('The main branch has it so: The file has 0 sets of goals.');
+    expect(output.join('\n')).toContain(
+      `alpha/${FILE}: bad-goals: Main has this file so that it cannot be read, so nobody can compare it with what it was. There: The file has 0 sets of goals.`,
+    );
+    expect(output.join('\n')).not.toContain('--against');
   });
 
   it('writes the mark of a signature that waits for it, and leaves a signed file alone', async () => {

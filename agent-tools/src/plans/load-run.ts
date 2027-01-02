@@ -13,7 +13,7 @@ import { entriesTwice, type PlanWithEntries } from './entry-facts.js';
 import { formsOf } from './forms.js';
 import { readGoals, type GoalFault, type GoalFile, type GoalsRead } from './goals/read-goals.js';
 import { loadPlans } from './load-plans.js';
-import { ANOTHER_COMMIT } from './main-commit.js';
+import { CANNOT_BE_COMPARED } from './main-unread.js';
 import { fileOf } from './places.js';
 import { readInPart } from './read-in-part.js';
 import type { PlanSet } from './read-roots.js';
@@ -62,7 +62,7 @@ interface LoadedRun {
   readonly goalsThen: GoalsRead['quads'];
 }
 
-/** Read the goals of main. A fault in one is told as that of main, where no change of today mends it. */
+/** Read the goals of main. A fault in one is told as that of main, which is an error while main has it so. */
 function readGoalsThen(
   files: readonly GoalFile[],
   terms: readonly Quad[],
@@ -71,7 +71,7 @@ function readGoalsThen(
     faults.map((fault) => ({
       ...fault,
       isOnMain: true,
-      message: `The main branch has it so: ${fault.message} ${ANOTHER_COMMIT}`,
+      message: `${CANNOT_BE_COMPARED} There: ${fault.message}`,
     })),
   );
 }

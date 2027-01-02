@@ -17,6 +17,8 @@ export interface Past {
   readonly files: ReadonlyMap<string, string>;
   /** Where each file that was moved is now, by its path before. */
   readonly moved: ReadonlyMap<string, string>;
+  /** The path of each file that is gone, and was not moved. */
+  readonly gone: ReadonlySet<string>;
 }
 
 /** How alike two files have to be for one to be the other, moved, however many files there are. */
@@ -43,21 +45,29 @@ const filesIn = (printed: string): Past['files'] =>
       }),
   );
 
-/** Where files were moved since a commit. Each change is a letter and a path, or, for a move, a letter and the two paths. */
-function movesIn(printed: string): Past['moved'] {
+/**
+ * Which files were moved since a commit, and where to, and which are gone. Each change is a letter and a path, or, for
+ * a move, a letter and the two paths.
+ */
+function changesIn(printed: string): Pick<Past, 'moved' | 'gone'> {
   const parts = printed.split('\0');
   const moved = new Map<string, string>();
+  const gone = new Set<string>();
   for (let at = 0; at + 1 < parts.length;) {
-    const isMove = parts[at]?.startsWith('R') === true;
+    const [change = '', file = '', now = ''] = parts.slice(at, at + 3);
+    const isMove = change.startsWith('R');
     if (isMove) {
-      moved.set(parts[at + 1] ?? '', parts[at + 2] ?? '');
+      moved.set(file, now);
+    }
+    if (change === 'D') {
+      gone.add(file);
     }
     at += isMove ? 3 : 2;
   }
-  return moved;
+  return { moved, gone };
 }
 
-/** Read which files a commit of main had, and where those are now that were moved. */
+/** Read which files a commit of main had, where those are now that were moved, and which are gone. */
 export function pastOf(compared: Compared, commit: string): Result<Past, CouldNotRunError> {
   const { top, runGit } = compared;
   const listed = runGit(['ls-tree', '-r', '-z', '--full-tree', commit], top);
@@ -66,7 +76,7 @@ export function pastOf(compared: Compared, commit: string): Result<Past, CouldNo
   }
   const differs = runGit([...DIFF, commit, '--', ...MAY_HOLD_PLANS], top);
   return differs.ok
-    ? ok({ compared, commit, files: filesIn(listed.value), moved: movesIn(differs.value) })
+    ? ok({ compared, commit, files: filesIn(listed.value), ...changesIn(differs.value) })
     : gitFails(compared, `what changed since ${commit}`, differs.error);
 }
 

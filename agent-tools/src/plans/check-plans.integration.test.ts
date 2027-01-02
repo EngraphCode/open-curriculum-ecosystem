@@ -137,7 +137,9 @@ describe('a check of plans', () => {
 
     const { faults } = unwrapOrThrow(result);
     expect(faults).toMatchObject([{ rule: 'bad-goals', place: 'alpha/goals/2026-01-01.ttl' }]);
-    expect(faults[0]?.message).toMatch(/^The file is not Turtle\. .*The main branch has it so: /u);
+    expect(faults[0]?.message).toMatch(
+      /^The file is not Turtle\. .*Main has this file so that it cannot be read.* There: /u,
+    );
   });
 
   it('runs the rules also over a plan that has a broken link', async () => {

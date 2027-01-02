@@ -92,6 +92,7 @@ describe('one id on main in two repositories', () => {
       /^one-id-twice-on-main: .*alpha\/.agent\/plans\/tiers\/work-plan\.ttl and beta\/.agent\/plans\/tiers\/work-plan\.ttl/u,
     );
     expect(errors.join('\n')).toContain(id);
+    expect(errors.join('\n')).not.toContain('--against');
   });
 
   it('is no fault where each repository has ids of its own', async () => {

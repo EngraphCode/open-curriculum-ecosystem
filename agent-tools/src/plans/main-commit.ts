@@ -4,20 +4,16 @@
  * @packageDocumentation
  */
 
-import { err, ok, type Result } from '@oaknational/result';
+import { err, map, ok, type Result } from '@oaknational/result';
 
 import type { GitRunner } from '../coordination/git.js';
 import type { CouldNotRunError } from './command-result.js';
-
-/** What to do where a fault stands on main itself, which no change of today mends. */
-export const ANOTHER_COMMIT =
-  'To run the change that mends it, give with `--against` the last commit of main that has no such fault.';
 
 /** A checkout, and main as it is asked for. */
 export interface Compared {
   /** The top folder of the checkout. */
   readonly top: string;
-  /** Main, by any name that git knows for a commit. */
+  /** Main, by the name of its branch. */
   readonly against: string;
   readonly runGit: GitRunner;
 }
@@ -86,7 +82,7 @@ function mergeBase(
   if (base === undefined) {
     return refuse(
       'no-merge-base',
-      `What is checked out in ${top} has no commit in common with ${against}, so the plans cannot be compared. Give with \`--against\` the main branch that it was made from.`,
+      `What is checked out in ${top} has no commit in common with ${against}, so the plans cannot be compared. Make the branch again from ${against}. Where the repository has no origin/main, give with \`--against\` the main branch that it was made from.`,
     );
   }
   return others.length === 0
@@ -111,7 +107,7 @@ function beforeMerge(
     ? ok(first)
     : refuse(
         'many-parents',
-        `The commit ${head} on main in ${compared.top} merged more than one branch at once, so it cannot be told which of its parents was main. Give with \`--against\` the commit that main was at before it.`,
+        `The commit ${head} on main in ${compared.top} merged more than one branch at once, so it cannot be told which of its parents was main. It stays an error here until the next merge, of one branch alone. A branch that is made from it is checked as any other.`,
       );
 }
 
@@ -126,50 +122,87 @@ const fullNameOf = (
 const LOCAL = 'refs/heads/';
 /** What stands before the name of a branch as it is known of a remote. */
 const REMOTE = /^refs\/remotes\/[^/]+\//u;
+/** The whole name of main as it is known of the remote. */
+const ORIGIN_MAIN = 'refs/remotes/origin/main';
+
+/** Whether this is the name of the branch that git says it stands for. `HEAD` stands for one too, and is the name of none. */
+const isNameOf = (name: string, fullName: string): boolean =>
+  (fullName.startsWith(LOCAL) || REMOTE.test(fullName)) &&
+  (fullName === name || fullName.endsWith(`/${name}`));
+
+/** Refuse a branch that stands at another commit than `origin/main`, where that is known. */
+function refuseOther(compared: Compared, tip: string): Result<undefined, CouldNotRunError> {
+  const { top, against } = compared;
+  const args = ['for-each-ref', '--format=%(objectname)', ORIGIN_MAIN];
+  const known = ask(compared, args, 'where origin/main stands');
+  if (!known.ok) {
+    return known;
+  }
+  return known.value === '' || known.value === tip
+    ? ok(undefined)
+    : refuse(
+        'not-at-origin-main',
+        `${against} stands at another commit than origin/main in ${top}, and the plans are compared with main alone. Leave \`--against\` out. If origin/main is the older of the two, run \`git fetch origin\` there.`,
+      );
+}
 
 /**
- * Whether main itself is checked out, by its name or as a commit. A new branch on that commit is not
- * main: its files are compared with the commit that it was cut from. A name that is no branch's does
- * not say which branch is main, and may only be another name of the commit that is checked out.
+ * The whole name of the branch that main is given as. No id, tag or other name of a commit is taken: each can
+ * stand for an older main, and what main has held since would then be compared with nothing.
  */
-function isMainItself(
-  compared: Compared,
-  isSameCommit: boolean,
-): Result<boolean, CouldNotRunError> {
+function branchOfMain(compared: Compared, tip: string): Result<string, CouldNotRunError> {
   const { top, against } = compared;
-  const branch = fullNameOf(compared, 'HEAD', 'which branch is checked out');
+  const branch = fullNameOf(compared, against, `which branch ${against} is`);
   if (!branch.ok) {
     return branch;
   }
-  const main = fullNameOf(compared, against, `which branch ${against} is`);
-  if (!main.ok) {
-    return main;
-  }
-  const isBranch = main.value.startsWith(LOCAL) || REMOTE.test(main.value);
-  if (isSameCommit && !isBranch) {
+  if (!isNameOf(against, branch.value)) {
     return refuse(
-      'compared-with-itself',
-      `${against} names the commit that is checked out in ${top}, by an id or a tag, so that commit would be compared with itself and nothing would ever differ. Give with \`--against\` the main branch by its name: a new branch is then compared with the commit that it was cut from, and main itself with the commit before the merge. Or give the commit that main was at before.`,
+      'not-a-branch',
+      `\`--against\` is given "${against}", which is not the name of a branch in ${top}. It takes main alone, by the name of its branch, since the plans are compared with no older commit. Leave it out to compare them with origin/main. Where the repository has no remote, give the name of its own main branch, as in \`--against main\`.`,
     );
   }
-  return ok(branch.value === 'HEAD' || branch.value === main.value.replace(REMOTE, LOCAL));
+  const isThere = refuseOther(compared, tip);
+  return isThere.ok ? branch : isThere;
 }
 
-/** The last commit of main, and the one that is checked out. */
-function ends(
-  compared: Compared,
-): Result<{ readonly tip: string; readonly head: string }, CouldNotRunError> {
+/**
+ * Whether main itself is checked out, by its name or as a commit. A new branch on that commit is not
+ * main: its files are compared with the commit that it was cut from.
+ */
+const isMainItself = (compared: Compared, main: string): Result<boolean, CouldNotRunError> =>
+  map(
+    fullNameOf(compared, 'HEAD', 'which branch is checked out'),
+    (branch) => branch === 'HEAD' || branch === main.replace(REMOTE, LOCAL),
+  );
+
+/** The last commit of main, with the whole name of its branch, and the commit that is checked out. */
+interface Ends {
+  readonly tip: string;
+  readonly main: string;
+  readonly head: string;
+}
+
+/** Find both ends, or refuse what main is given as. */
+function ends(compared: Compared): Result<Ends, CouldNotRunError> {
   const { top, against, runGit } = compared;
-  const tip = runGit(commitNamed(against), top);
-  if (!tip.ok) {
+  const last = runGit(commitNamed(against), top);
+  if (!last.ok) {
     return refuse(
       'no-main-branch',
       `git knows no ${against} in ${top}, so the plans cannot be compared with those of main. Run \`git fetch origin\` there. Where the repository has no remote, name its own main branch: add \`--against main\` to the command. Where it has no commit yet, make the first one on \`main\` before you do that.`,
-      tip.error,
+      last.error,
     );
   }
-  const head = ask(compared, commitNamed('HEAD'), 'which commit is checked out');
-  return head.ok ? ok({ tip: tip.value.trim(), head: head.value }) : head;
+  const tip = last.value.trim();
+  const main = branchOfMain(compared, tip);
+  return main.ok
+    ? map(ask(compared, commitNamed('HEAD'), 'which commit is checked out'), (head) => ({
+        tip,
+        main: main.value,
+        head,
+      }))
+    : main;
 }
 
 /** The commit that a checkout is compared with. */
@@ -183,8 +216,8 @@ export interface CommitOfMain {
 /**
  * Find the commit whose plans those of a checkout are compared with. On a branch that is where the
  * branch left main, so that nothing is held against it that others merged since. On main itself, or
- * with a commit of main checked out by its id, it is the commit before the merge. The commit that is
- * checked out is refused where it is what main is given as, by an id or a tag.
+ * with a commit of main checked out by its id, it is the commit before the merge. Main is given by the
+ * name of its branch alone and, where `origin/main` is known, stands where that does.
  */
 export function commitOfMain(compared: Compared): Result<CommitOfMain, CouldNotRunError> {
   const whole = refuseShallow(compared);
@@ -195,7 +228,7 @@ export function commitOfMain(compared: Compared): Result<CommitOfMain, CouldNotR
   if (!found.ok) {
     return found;
   }
-  const { tip, head } = found.value;
+  const { tip, head, main } = found.value;
   const base = mergeBase(compared, tip, head);
   if (!base.ok) {
     return base;
@@ -204,7 +237,7 @@ export function commitOfMain(compared: Compared): Result<CommitOfMain, CouldNotR
   if (base.value !== head) {
     return asBranch;
   }
-  const isMain = isMainItself(compared, tip === head);
+  const isMain = isMainItself(compared, main);
   if (!isMain.ok) {
     return isMain;
   }

@@ -14,7 +14,6 @@ import {
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
-import { ANOTHER_COMMIT } from './main-commit.js';
 import type { OnMain } from './on-main.js';
 import { fileOf } from './places.js';
 import { onOneLine } from './print.js';
@@ -78,7 +77,7 @@ const refuse = (twice: ReadonlyMap<string, readonly Held[]>): Result<never, Coul
   return err({
     name: 'one-id-twice-on-main',
     message: onOneLine(
-      `Main has one id in more than one repository, so what it held of the two would be read as one plan: ${each.join('; ')}. Give one of them an id of its own there, or take it out. ${ANOTHER_COMMIT}`,
+      `Main has one id in more than one repository, so what it held of the two would be read as one plan: ${each.join('; ')}. Give one of them an id of its own there, or take it out.`,
     ),
   });
 };

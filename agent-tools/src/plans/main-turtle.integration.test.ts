@@ -240,11 +240,13 @@ describe('a plan in Turtle on main', () => {
       'docs/plan.ttl',
       `<${PLAN_BASE}a> <${PLAN}hasCriterion> <${PLAN_BASE}b> .`,
     ],
-  ])('is refused by its path where it %s, also when today it is mended', async (_, file, text) => {
+  ])('is refused by its path where it %s, whatever stands here now', async (_, file, text) => {
     const { exitCode, output } = await run({ [file]: text }, planAt('ttl'));
 
     expect(exitCode).toBe(1);
-    expect(output.join('\n')).toMatch(/: unreadable-on-main: Main at base .*--against/u);
+    expect(output.join('\n')).toMatch(
+      /: unreadable-on-main: Main has .*cannot be read.* At base: /u,
+    );
     expect(output.join('\n')).toContain(`- alpha/${file}: unreadable-on-main: `);
   });
 
@@ -262,7 +264,7 @@ describe('a plan in Turtle on main', () => {
 
     expect(output).toContain('Errors (1)');
     expect(output.join('\n')).toMatch(
-      /^- alpha\/\S+plan\.ttl: bad-turtle: .*Main at base .*--against/mu,
+      /^- alpha\/\S+plan\.ttl: bad-turtle: .*Main has this file so that it cannot be read.* At base: /mu,
     );
   });
 
@@ -271,7 +273,9 @@ describe('a plan in Turtle on main', () => {
     const { output } = await run(page, { [`${TIERS}/plan.ttl`]: 'a b' });
 
     expect(output).toContain('Errors (1)');
-    expect(output.join('\n')).toMatch(/^- alpha\/\S+plan\.ttl: bad-turtle: .*Main at base /mu);
+    expect(output.join('\n')).toMatch(
+      /^- alpha\/\S+plan\.ttl: bad-turtle: .*Main has this file .* At base: /mu,
+    );
   });
 
   it('is told once for each of two files that have one id, today and on main', async () => {
@@ -279,7 +283,9 @@ describe('a plan in Turtle on main', () => {
     const { output } = await run(two, two);
 
     expect(output).toContain('Errors (2)');
-    expect(output.filter((line) => /: duplicate-id: .*Main at base /u.test(line))).toHaveLength(2);
+    expect(
+      output.filter((line) => /: duplicate-id: .*Main has this file .* At base: /u.test(line)),
+    ).toHaveLength(2);
   });
 
   it('is not missed where it was a page, and is Turtle today that cannot be read', async () => {
