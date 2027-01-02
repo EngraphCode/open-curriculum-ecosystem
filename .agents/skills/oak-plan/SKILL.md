@@ -82,9 +82,9 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 ### 3. Make the file
 
 1. Start it with `pnpm agent-tools:plans --new <level> <file>`, [once the tools are built](#only-in-this-repository). The level is the tier, such as `job-card`. It prints what is missing. Fill it in by the comments of its template in `assets/minuteabouts/plans/`, with no other term. Take each further id from `--ids <number>`, and run `--stamp` after each change.
-2. **A delivery plan stays `named`,** with its `p:hasCheckpoint` and `p:hasStage`, until it is written in full, before it starts, with its first work plan and its list of objectives. It may have work plans before. No plan has a number for its turn: none starts before each plan in its `p:waitsFor` is `done`. Those that can safely run in parallel do so (rule 18). Otherwise take one (rule 21).
+2. **A delivery plan stays `named`,** with its `p:hasCheckpoint` and `p:hasStage`, until it is written in full, before it starts, with its list of objectives. It has its first work plan from the start. No plan has a number for its turn: none starts before each plan in its `p:waitsFor` is `done`. Those that can safely run in parallel do so (rule 18). Otherwise take one (rule 21).
 3. **A work plan gets its file only when each thing that it waits for has one,** so that `p:waitsFor` can name it. Until then, see [the page on waiting](../../../.agent/skills/planning/plan/references/waiting.md).
-4. **Where a new work plan `p:serves` a delivery plan that has `p:hasStage`, write its id there too,** in what the pull request `p:carries`. With one stage, choose the `midpoint` again, near the middle, at each work plan added.
+4. **Where a new work plan `p:serves` a delivery plan, write its id there too,** in what the pull request of a stage `p:carries`. With one stage, choose the `midpoint` again, near the middle, at each work plan added.
 
 ### 4. Write what no check can see
 
