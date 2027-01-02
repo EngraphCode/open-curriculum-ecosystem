@@ -42,5 +42,5 @@ WHERE {
     ?holder ?holds ?subject .
   }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The field `", IF(BOUND(?part), CONCAT(REPLACE(?part, " ", "_"), ": "), ""), STR(?word), "` leads to `", ?where, "`, and that is no plan in the folder of plans of a repository that was read. A plan names only plans that are there. Name the one that holds this now, or take the field out.") AS ?message)
+  BIND(CONCAT("The field `", IF(BOUND(?part), CONCAT(REPLACE(?part, " ", "_"), ": "), ""), STR(?word), "` leads to `", ?where, "`, and that is no plan in the folder of plans of a repository that was read, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or take the field out. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out.") AS ?message)
 }

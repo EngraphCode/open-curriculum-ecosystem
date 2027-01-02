@@ -308,6 +308,8 @@ plan or to a criterion, and at the addresses in a wait that an entry tells, and 
   repository whose files are looked in, which the program says as `plan:holdsPlanNotRead`; where the path leads into a folder of
   `.agent/plans/` that is not the folder of plans; or where it leads to a plan that was read from another place. So a file that is gone is
   refused too, and so is a page in such a folder that is no plan. A file at the top of `.agent/plans/`, such as its README, is let pass.
+  A folder is looked at to its bottom, among the files that git lists. No link is followed, so a place is refused too where a link
+  to a folder, or one that a plan could be read by, is at, in or above it.
 - **By an id,** a link to a plan that was not read is refused before the rules run, as `links-nowhere`. This rule refuses a
   link to a plan that was read from elsewhere, and an id in `plan:firstThing` or `plan:thenThing` that nothing has.
 

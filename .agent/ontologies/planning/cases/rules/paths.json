@@ -396,7 +396,7 @@
         {
           "at": ["example/work-plans/label.md"],
           "says": {
-            "example/work-plans/label.md": "The field `documents: path` leads to `example/records/non-compliant-plans/labels.md`, and that is no plan in the folder of plans of a repository that was read. A plan names only plans that are there. Name the one that holds this now, or take the field out."
+            "example/work-plans/label.md": "The field `documents: path` leads to `example/records/non-compliant-plans/labels.md`, and that is no plan in the folder of plans of a repository that was read, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or take the field out. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out."
           },
           "changes": [
             {
@@ -412,7 +412,7 @@
         {
           "at": ["example/work-plans/list.md"],
           "says": {
-            "example/work-plans/list.md": "The field `writes` leads to `example/records/non-compliant-plans`, and that is no plan in the folder of plans of a repository that was read. A plan names only plans that are there. Name the one that holds this now, or take the field out."
+            "example/work-plans/list.md": "The field `writes` leads to `example/records/non-compliant-plans`, and that is no plan in the folder of plans of a repository that was read, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or take the field out. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out."
           },
           "changes": [
             {
@@ -425,7 +425,7 @@
         {
           "at": ["example/.agent/plans/turtle/work-plans/list.md"],
           "says": {
-            "example/.agent/plans/turtle/work-plans/list.md": "The field `find_first: path` leads to `example/.agent/plans/tiers/work-plans/list.md`, and that is no plan in the folder of plans of a repository that was read. A plan names only plans that are there. Name the one that holds this now, or take the field out."
+            "example/.agent/plans/turtle/work-plans/list.md": "The field `find_first: path` leads to `example/.agent/plans/tiers/work-plans/list.md`, and that is no plan in the folder of plans of a repository that was read, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or take the field out. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out."
           },
           "changes": [
             {
