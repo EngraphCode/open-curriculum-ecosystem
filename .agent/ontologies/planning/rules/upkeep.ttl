@@ -12,6 +12,7 @@ rule:repair-of-paused a plan:Rule ;
   sh:severity sh:Violation .
 
 rule:restores-accepted a plan:Rule ;
+  plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2b0f1-8755-746c-8afa-58379bb04b3e" ;
   rdfs:comment "Looks, for each criterion of a strategic plan that something restores, whether that plan is done, or whether a delivery plan that is done advanced the criterion. It asks this of every repair, also of one that was dropped." ;
   sh:severity sh:Violation .

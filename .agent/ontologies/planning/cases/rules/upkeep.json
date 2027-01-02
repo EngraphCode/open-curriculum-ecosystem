@@ -538,6 +538,47 @@
             "ended-with-open at example/delivery-plans/shelf.md",
             "place-not-found at example/work-plans/alone.md"
           ]
+        },
+        {
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "work on the first loans that is not done is repaired"
+            },
+            {
+              "do": "the shelf is delivered"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "type: DeliveryPlan\n",
+              "to": "type: DeliveryPlan\ntype: DeliveryPlan\n"
+            }
+          ],
+          "also": ["bad-front-matter at example/delivery-plans/shelf.md"],
+          "notCertain": [
+            "path-to-vision at example/job-cards/which-names.md",
+            "path-to-vision at example/work-plans/label.md",
+            "path-to-vision at example/work-plans/list.md",
+            "path-to-vision at example/work-plans/sign.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/strategic-plans/first-loans.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "relationship-range at example/work-plans/label.md",
+            "relationship-range at example/work-plans/list.md",
+            "relationship-range at example/work-plans/sign.md",
+            "restores-accepted at example/work-plans/alone.md",
+            "work-plan-serves at example/work-plans/label.md",
+            "work-plan-serves at example/work-plans/list.md",
+            "work-plan-serves at example/work-plans/sign.md",
+            "path-to-vision at example/work-plans/alone.md",
+            "prose-not-in-entries at example/work-plans/alone.md",
+            "relationship-range at example/work-plans/alone.md",
+            "work-plan-serves at example/work-plans/alone.md"
+          ]
         }
       ]
     },

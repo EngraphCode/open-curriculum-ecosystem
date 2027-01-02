@@ -36,6 +36,7 @@ import { fileOf, placeInFile, placesOf, type Place } from './places.js';
 import type { NoTermError } from './run-facts.js';
 import { faultsOfFiles, toLoaderFault, toUnreadFault, toUnreadOnMain } from './told-of-reading.js';
 import { toldOnce, type OfReading } from './told-once.js';
+import { rulesOverEveryPlan } from './rule-marks.js';
 import { beginningOfId } from './uuid-v7.js';
 import { XSD_DATE_TIME } from './vocabulary.js';
 import { countOfFiles, withoutFiles } from './without-files.js';
@@ -101,7 +102,7 @@ interface Built {
  * the others can be read. A plan whose link leads nowhere can itself be read, so it stays. Links are looked
  * up the first time alone, and after that there are fewer files to be read whole each time, so this ends.
  */
-async function buildFromReadable(
+export async function buildFromReadable(
   run: RunSet,
   ontology: PlanningOntology,
   places: PlaceFinder,
@@ -228,7 +229,9 @@ export async function checkPlans(
   }
   const linked = linkedWithLeftOut(runSet, run, graph);
   const nowhere = withLinkNowhere(allOfReading);
-  const doubt = doubtIn(graph, { linked, withNoId, nowhere });
+  const leftOutWhole = outWhole(runSet, run, graph);
+  const overEveryPlan = rulesOverEveryPlan(ontology.terms);
+  const doubt = doubtIn(graph, { linked, withNoId, nowhere, leftOutWhole, overEveryPlan });
   const found = await findFaults(graph, ontology, now, doubt);
   return found.ok
     ? ok({
@@ -237,7 +240,7 @@ export async function checkPlans(
         ofReading,
         linkedWithUnread: linked,
         readInPart: (graph.inPart ?? []).map((file) => placeInFile(file, graph)),
-        leftOutWhole: outWhole(runSet, run, graph),
+        leftOutWhole,
         toReview: found.value.toReview,
         notCertain: [...notCertain, ...found.value.notCertain],
         graph,

@@ -536,7 +536,61 @@
             "from": "{list-u}\n    path: example/docs/guide.md",
             "to": "{list-u}\n    path: example/docs/list.md"
           }
-        ]
+        ],
+        {
+          "changes": [
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/plane.md",
+              "title": "Plane the boards"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/saw.md",
+              "title": "Saw the boards"
+            },
+            {
+              "in": "example/work-plans/plane.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            },
+            {
+              "in": "example/work-plans/saw.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "waits_for:\n",
+              "to": "waits_for:\n  - id: {new1}\n    plan: b000000a-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/plane.md",
+              "from": "title: Plane the boards\n",
+              "to": "title: Plane the boards\nwaits_for:\n  - id: {new2}\n    plan: b000000b-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/saw.md",
+              "from": "title: Saw the boards\n",
+              "to": "title: Saw the boards\nwaits_for:\n  - id: {new3}\n    plan: {label}\n"
+            },
+            {
+              "in": "example/work-plans/plane.md",
+              "from": "type: WorkPlan\n",
+              "to": "type: WorkPlan\ntype: WorkPlan\n"
+            }
+          ],
+          "also": ["bad-front-matter at example/work-plans/plane.md"],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/saw.md",
+            "relationship-range at example/work-plans/list.md",
+            "work-plan-waits-for at example/work-plans/list.md",
+            "writes-together at example/work-plans/list.md",
+            "writes-together at example/work-plans/sign.md"
+          ]
+        }
       ]
     },
     {
@@ -1399,7 +1453,39 @@
             "place": "example/docs/old.md",
             "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
           }
-        ]
+        ],
+        {
+          "changes": [
+            {
+              "noPlace": "example/shelf/labels.md"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{sign-f}\n    path: example/docs/guide.md",
+              "to": "{sign-f}\n    path: example/shelf/labels.md"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "type: WorkPlan\n",
+              "to": "type: WorkPlan\ntype: WorkPlan\n"
+            }
+          ],
+          "also": ["bad-front-matter at example/work-plans/label.md"],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "pull-request-carries-own at example/delivery-plans/shelf.md",
+            "reads-first-what-is-there at example/work-plans/sign.md",
+            "relationship-range at example/delivery-plans/shelf.md",
+            "relationship-range at example/work-plans/list.md",
+            "work-plan-waits-for at example/work-plans/list.md"
+          ]
+        }
       ]
     }
   ]

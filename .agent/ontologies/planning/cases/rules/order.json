@@ -780,7 +780,58 @@
             "from": "    plan: {label}\n",
             "to": "    plan: {label}\n  - id: {new7}\n    plan: b000000a-0000-7000-8000-00000000005b\n"
           }
-        ]
+        ],
+        {
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {label-n}\n    criterion: {label-c}\nwaits_for:\n  - id: {new1}\n    plan: {loans}\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "title: Write down the loans\n",
+              "to": "title: Write down the loans\nwaits_for:\n  - id: {new2}\n    plan: {sign}\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
+              "to": "conflicts_with:\n  - id: {list-w}\n    plan: {label}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "  - example/docs/guide.md\n",
+              "to": "  - example/docs/sign.md\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{sign-u}\n    path: example/docs/guide.md",
+              "to": "{sign-u}\n    path: example/docs/sign.md"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: stopped\n",
+              "to": "sate: stopped\n"
+            }
+          ],
+          "also": ["unknown-key at example/work-plans/label.md"],
+          "notCertain": [
+            "first-work-plan-first at example/delivery-plans/book.md",
+            "first-work-plan-first at example/delivery-plans/shelf.md",
+            "plan-reconsider-when at example/work-plans/label.md",
+            "plan-why-dropped at example/work-plans/label.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/loans.md",
+            "stopped-names-unmet at example/work-plans/label.md",
+            "version-matches at example/work-plans/label.md",
+            "wait-cycle at example/work-plans/label.md",
+            "wait-cycle at example/work-plans/loans.md",
+            "wait-cycle at example/work-plans/sign.md",
+            "work-plan-state at example/work-plans/label.md"
+          ]
+        }
       ]
     },
     {

@@ -937,7 +937,32 @@
             "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:aWait .\n<https://example.org/oce/planning/{new5}> a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{init}> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:noMeaning .\nplan:aWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new5}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"
           },
           { "stampOntology": true }
-        ]
+        ],
+        {
+          "changes": [
+            {
+              "place": "example/work-plans/loans.md",
+              "holdsPlan": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/work-plans/loans.md\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "type: WorkPlan\n",
+              "to": "type: WorkPlan\ntype: WorkPlan\n"
+            }
+          ],
+          "also": ["bad-front-matter at example/work-plans/loans.md"],
+          "notCertain": [
+            "plan-not-in-folder at example/work-plans/list.md",
+            "prose-not-in-entries at example/delivery-plans/book.md",
+            "pull-request-carries-own at example/delivery-plans/book.md",
+            "relationship-range at example/delivery-plans/book.md"
+          ]
+        }
       ]
     },
     {
@@ -1963,7 +1988,39 @@
             "place": "example/tests/loans.test.ts",
             "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
           }
-        ]
+        ],
+        {
+          "changes": [
+            {
+              "noPlace": "example/shelf/labels.md"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\ndocuments:\n  - id: {new1}\n    path: example/shelf/labels.md\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "type: WorkPlan\n",
+              "to": "type: WorkPlan\ntype: WorkPlan\n"
+            }
+          ],
+          "also": ["bad-front-matter at example/work-plans/label.md"],
+          "notCertain": [
+            "place-not-found at example/work-plans/sign.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "pull-request-carries-own at example/delivery-plans/shelf.md",
+            "relationship-range at example/delivery-plans/shelf.md",
+            "relationship-range at example/work-plans/list.md",
+            "work-plan-waits-for at example/work-plans/list.md"
+          ]
+        }
       ]
     },
     {
