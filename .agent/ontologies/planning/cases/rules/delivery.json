@@ -316,7 +316,7 @@
             {
               "in": "example/work-plans/sign.md",
               "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-              "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
+              "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\nwaits_for:\n  - id: {new1}\n    plan: {label}\n"
             },
             {
               "in": "example/delivery-plans/shelf.md",

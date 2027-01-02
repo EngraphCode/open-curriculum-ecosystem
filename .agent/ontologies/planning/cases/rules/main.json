@@ -1463,6 +1463,11 @@
             "title": "Count the hooks"
           },
           {
+            "in": "example/work-plans/hooks.md",
+            "from": "title: Count the hooks\n",
+            "to": "title: Count the hooks\nconflicts_with:\n  - id: {new3}\n    plan: {label}\n  - id: {new4}\n    plan: {list}\n"
+          },
+          {
             "in": "example/delivery-plans/shelf.md",
             "from": "            plan: {list}\n",
             "to": "            plan: {list}\n          - id: {new1}\n            plan: b000000a-0000-7000-8000-000000000018\n"

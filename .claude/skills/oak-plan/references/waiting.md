@@ -16,7 +16,7 @@ Each of the three names a plan of the same level, by its id, through a link with
 
 - **Name nothing that is only near it.** A wait for an earlier work plan, because that one has a file, is met too soon: the command then no longer names the work as waiting, while what it needs is not there.
 - **Stopped work never meets a wait,** and the command refuses one for it. Whatever waited needs another plan to wait for, or a decision on whether it is still wanted.
-- **Two open work plans that write one place** say how they stand to each other, or the command refuses them.
+- **Two work plans that write one place** say how they stand to each other, or the command refuses them: every two of one delivery plan, in every state, and any other two that are open and can both run now. Where one was stopped, the term is `p:conflictsWith`.
 - **A decision that a measurement settles** names the work plan that measures in `p:measuredBy`. That is a wait by itself, with no `p:waitsFor`.
 - **A job of the second stage** waits for every job of the first, with no `p:waitsFor`. A job that was stopped meets that too.
 - **The command refuses a step that comes too early:** a change that makes a delivery plan `live` for the first time, or calls it or a work plan `done`, before what it waits for has ended, and one that makes a delivery plan `live` beside a `live` one that it conflicts with.

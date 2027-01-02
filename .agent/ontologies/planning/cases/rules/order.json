@@ -257,7 +257,7 @@
             {
               "in": "example/work-plans/list.md",
               "from": "    plan: {label}\n",
-              "to": "    plan: {list}\n"
+              "to": "    plan: {list}\n  - id: {new1}\n    plan: {label}\n"
             }
           ]
         },
@@ -301,11 +301,6 @@
         {
           "at": ["example/work-plans/list.md"],
           "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
-              "to": ""
-            },
             {
               "in": "example/work-plans/list.md",
               "from": "    answer: By name.\n",
@@ -375,7 +370,7 @@
             {
               "in": "example/work-plans/sign.md",
               "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-              "to": ""
+              "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
             },
             {
               "in": "example/work-plans/list.md",
@@ -399,7 +394,7 @@
             {
               "in": "example/work-plans/sign.md",
               "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-              "to": ""
+              "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
             },
             {
               "in": "example/work-plans/list.md",
@@ -520,7 +515,7 @@
           {
             "in": "example/work-plans/sign.md",
             "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-            "to": ""
+            "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
           },
           {
             "do": "the list was stopped"
