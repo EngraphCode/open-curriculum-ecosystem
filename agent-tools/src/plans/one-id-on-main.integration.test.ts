@@ -39,6 +39,7 @@ const beta: Tree = { [LISTS]: lists, [WORK_FILE]: own };
 const ON_MAIN_ITSELF: Says = {
   'HEAD^{commit}': ok('tip\n'),
   'merge-base': ok('tip\n'),
+  'rev-list': ok('tip first second\n'),
   HEAD: ok('refs/heads/main\n'),
 };
 

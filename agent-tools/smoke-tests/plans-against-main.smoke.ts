@@ -19,7 +19,10 @@ import { hermeticGitEnv } from './hermetic-git-env';
  * say nothing of the change; on main, by any name of it, the change that was merged is seen, also by
  * another branch that stands there, and where a tag or another branch shares a name; no
  * commit is taken for main by its id, a tag or `HEAD`, and no branch that is not where origin/main is.
- * With no remote, only the branch `main` is taken. With one, nothing is until origin/main is fetched.
+ * With no remote, only the branch `main` is taken. With one, nothing is until origin/main is fetched, by the
+ * words of the refusal, also in a clone of another branch alone. While a merge of main waits to be committed,
+ * it is the main that it brings. On main, or with a commit of it checked out by its id, a change in no commit
+ * is held against that commit. A commit that main has only by a branch that it merged is refused.
  */
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -108,11 +111,18 @@ function beforeFetch(): readonly string[] {
     judge(`${name} with no remote`, name, 2, 'no-main-branch: '),
   );
   git('remote', 'add', 'origin', '.');
-  const fetchMain = 'fetch origin +refs/heads/main:refs/remotes/origin/main';
+  git('remote', 'set-branches', 'origin', 'work');
+  const askForMain = 'remote set-branches --add origin main';
   const notFetched = ['main', 'early', 'origin/main'].flatMap((name) =>
-    judge(`${name} before it is fetched`, name, 2, `\`git ${fetchMain}\``),
+    judge(
+      `${name} before it is fetched`,
+      name,
+      2,
+      `\`git ${askForMain}\`, and then \`git fetch origin\``,
+    ),
   );
-  git(...fetchMain.split(' '));
+  git(...askForMain.split(' '));
+  git('fetch', 'origin');
   return [...noRemote, ...notFetched, ...judge('main once fetched', 'origin/main', 1, FAULT)];
 }
 
@@ -125,6 +135,34 @@ function onMainByOtherNames(): readonly string[] {
   git('update-ref', 'refs/tags/HEAD', 'refs/heads/main~1');
   const head = judge('main itself, where a tag is called HEAD', 'refs/heads/main', 1, FAULT);
   return [...same, ...tagged, ...head];
+}
+
+/** Say what is wrong where main has a change in no commit: on its branch, and by the id of its commit. */
+function onMainWithAChange(): readonly string[] {
+  const held = 'retitled: on main it was Lire at work-plan.ttl';
+  put(WORK_PLAN, titled('Relire'));
+  const onMain = judge('a change on main in no commit', 'main', 1, held);
+  git('switch', '--quiet', '--detach');
+  const detached = judge('a change in no commit, with no branch', 'main', 1, held);
+  put(WORK_PLAN, titled('Lire'));
+  const unchanged = judge('a commit of main with no branch', 'main', 1, FAULT);
+  git('switch', '--quiet', 'main');
+  return [...onMain, ...detached, ...unchanged];
+}
+
+/** Say what is wrong at a commit that main has by a merged branch alone, and on a branch while it merges main. */
+function besideMain(): readonly string[] {
+  git('switch', '--quiet', '--detach', 'work');
+  const merged = judge('a commit of a merged branch', 'main', 2, 'never-main: ');
+  git('switch', '--quiet', '--create', 'late', 'main~1');
+  put('a page.md', 'late\n');
+  commit('another page');
+  git('merge', '--quiet', '--no-commit', 'main');
+  const brought = `compared with main as it stood at ${git('rev-parse', 'main')}`;
+  const waiting = judge('a merge of main that waits', 'main', 0, brought);
+  git('commit', '--quiet', '--message', 'main merged in');
+  git('switch', '--quiet', 'main');
+  return [...merged, ...waiting];
 }
 
 /** Say what is wrong on a branch, before and after it changes a plan. */
@@ -150,15 +188,15 @@ function findFaults(): readonly string[] {
   const onBranch = onBranchOfWork();
   git('switch', '--quiet', 'main');
   git('merge', '--quiet', '--no-ff', '--message', 'the merge', 'work');
-  git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+  git('fetch', 'origin');
   const names = ['main', 'origin/main', 'refs/remotes/origin/main'];
   const merged = names.flatMap((name) => judge(`main itself, as ${name}`, name, 1, FAULT));
   git('tag', 'v1');
   const others = ['main~1', git('rev-parse', 'HEAD'), git('rev-parse', 'main~1'), 'v1', 'HEAD'];
   const noBranch = others.flatMap((name) => judge(`main as ${name}`, name, 2, 'not-a-branch: '));
   const behind = judge('a branch that is older than main', 'work', 2, 'not-at-origin-main: ');
-  const onMain = [...merged, ...noBranch, ...behind, ...onMainByOtherNames()];
-  return [...onBranch, ...onMain];
+  const onMain = [...merged, ...noBranch, ...behind, ...onMainWithAChange()];
+  return [...onBranch, ...onMain, ...besideMain(), ...onMainByOtherNames()];
 }
 
 try {

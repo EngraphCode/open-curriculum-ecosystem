@@ -24,14 +24,21 @@ function refuseShallow(compared: Compared): Result<undefined, CouldNotRunError> 
       );
 }
 
+/** The last commit of main, and what is checked out. */
+interface Ends {
+  readonly tip: string;
+  readonly head: string;
+  /** The commit whose merge waits to be committed, where one does: the files are then those of both. */
+  readonly merging: readonly string[];
+}
+
 /** The one commit at which the history of a checkout left that of main. */
 function mergeBase(
   compared: Compared,
-  tip: string,
-  head: string,
+  { tip, head, merging }: Ends,
 ): Result<string, CouldNotRunError> {
   const { top, against, runGit } = compared;
-  const found = runGit(['merge-base', '--all', tip, head], top);
+  const found = runGit(['merge-base', '--all', tip, head, ...merging], top);
   if (!found.ok && !isNoneFound(found.error)) {
     return gitFails(compared, `where its branch left ${against}`, found.error);
   }
@@ -50,16 +57,36 @@ function mergeBase(
       );
 }
 
+/**
+ * The commits that one of main was made from, main's own before it first. Refused where main has the commit
+ * only by a branch that it merged: what stood before it there is that branch, and no main.
+ */
+function parentsOnMain(
+  compared: Compared,
+  { tip, head }: Ends,
+): Result<readonly string[], CouldNotRunError> {
+  const asked = ask(compared, ['rev-list', '--first-parent', '--parents', tip], 'where main stood');
+  if (!asked.ok) {
+    return asked;
+  }
+  const stood = asked.value
+    .split('\n')
+    .map((line) => line.split(' '))
+    .find(([commit]) => commit === head);
+  return stood !== undefined
+    ? ok(stood.slice(1))
+    : refuse(
+        'never-main',
+        `The commit ${head} that is checked out in ${compared.top} is in main only by a branch that was merged. Main never stood there, so it cannot be told what main held before it. Check out main as it is now, a branch of your own, or a commit that \`git log --first-parent ${tip}\` lists.`,
+      );
+}
+
 /** The commit before the merge that main is at, or nothing where main begins there. */
 function beforeMerge(
   compared: Compared,
   head: string,
+  [first, , ...more]: readonly string[],
 ): Result<string | undefined, CouldNotRunError> {
-  const asked = ask(compared, ['rev-list', '--parents', '-n', '1', head], `what ${head} merged`);
-  if (!asked.ok) {
-    return asked;
-  }
-  const [, first, , ...more] = asked.value.split(' ');
   return more.length === 0
     ? ok(first)
     : refuse(
@@ -82,40 +109,66 @@ function isMainItself(compared: Compared): Result<boolean, CouldNotRunError> {
     : gitFails(compared, 'which branch is checked out', branch.error);
 }
 
-/** The last commit of main, and the commit that is checked out. */
-interface Ends {
-  readonly tip: string;
-  readonly head: string;
+/** Find the commit whose merge waits to be committed, or none. */
+function findMerging(compared: Compared): Result<Ends['merging'], CouldNotRunError> {
+  const found = compared.runGit(['rev-parse', '--verify', '--quiet', 'MERGE_HEAD'], compared.top);
+  if (found.ok) {
+    return ok([found.value.trim()]);
+  }
+  return isNoneFound(found.error)
+    ? ok([])
+    : gitFails(compared, 'whether a merge waits to be committed', found.error);
 }
 
 /** Find both ends. */
 function ends(compared: Compared): Result<Ends, CouldNotRunError> {
   const tip = tipOfMain(compared);
-  return tip.ok
-    ? map(
-        ask(
-          compared,
-          ['rev-parse', '--verify', '--end-of-options', 'HEAD^{commit}'],
-          'which commit is checked out',
-        ),
-        (head) => ({ tip: tip.value, head }),
-      )
-    : tip;
+  if (!tip.ok) {
+    return tip;
+  }
+  const head = ask(
+    compared,
+    ['rev-parse', '--verify', '--end-of-options', 'HEAD^{commit}'],
+    'which commit is checked out',
+  );
+  return head.ok
+    ? map(findMerging(compared), (merging) => ({ tip: tip.value, head: head.value, merging }))
+    : head;
 }
 
 /** The commit that a checkout is compared with. */
 export interface CommitOfMain {
   /** Nothing in one case: main itself is at the first commit that there is. */
   readonly commit: string | undefined;
-  /** Whether main itself is checked out, so that the commit is the one before its last merge. */
+  /** Whether main itself is checked out as it was committed, so that the commit is the one before its last merge. */
   readonly isMainItself: boolean;
 }
 
 /**
+ * What main itself is compared with: the commit before its last merge. With a change in no commit it is the
+ * one that is checked out, as on a new branch, since a plan which that merge brought was not there before it.
+ */
+function forMainItself(compared: Compared, both: Ends): Result<CommitOfMain, CouldNotRunError> {
+  const { head } = both;
+  const parents = parentsOnMain(compared, both);
+  if (!parents.ok) {
+    return parents;
+  }
+  const changed = ask(compared, ['diff', '--name-only', head, '--'], 'what is in no commit yet');
+  if (!changed.ok) {
+    return changed;
+  }
+  return changed.value === ''
+    ? map(beforeMerge(compared, head, parents.value), (commit) => ({ commit, isMainItself: true }))
+    : ok({ commit: head, isMainItself: false });
+}
+
+/**
  * Find the commit whose plans those of a checkout are compared with. On a branch that is where the
- * branch left main, so that nothing is held against it that others merged since. On main itself, or
- * with a commit of main checked out by its id, it is the commit before the merge. Main is `origin/main`
- * or, in a repository with no remote, its own branch `main`, and nothing else is taken for it.
+ * branch left main, so that nothing is held against it that others merged since. A merge that waits to be
+ * committed counts as made. On main itself, or with a commit checked out by its id at which main stood, it is
+ * the commit before the merge or, with a change in no commit, that one. Main is `origin/main` or, in a
+ * repository with no remote, its own branch `main`, and nothing else is taken for it.
  */
 export function commitOfMain(compared: Compared): Result<CommitOfMain, CouldNotRunError> {
   const whole = refuseShallow(compared);
@@ -126,22 +179,17 @@ export function commitOfMain(compared: Compared): Result<CommitOfMain, CouldNotR
   if (!found.ok) {
     return found;
   }
-  const { tip, head } = found.value;
-  const base = mergeBase(compared, tip, head);
+  const base = mergeBase(compared, found.value);
   if (!base.ok) {
     return base;
   }
   const asBranch = ok({ commit: base.value, isMainItself: false });
-  if (base.value !== head) {
+  if (base.value !== found.value.head) {
     return asBranch;
   }
   const isMain = isMainItself(compared);
   if (!isMain.ok) {
     return isMain;
   }
-  if (!isMain.value) {
-    return asBranch;
-  }
-  const before = beforeMerge(compared, head);
-  return before.ok ? ok({ commit: before.value, isMainItself: true }) : before;
+  return isMain.value ? forMainItself(compared, found.value) : asBranch;
 }

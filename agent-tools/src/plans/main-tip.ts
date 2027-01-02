@@ -15,6 +15,10 @@ const ORIGIN_MAIN = 'refs/remotes/origin/main';
 /** The whole name of a repository's own main. */
 export const OWN_MAIN = 'refs/heads/main';
 
+/** How to get main as it is now. A clone of another branch alone never gets a newer one until it is told to. */
+const FETCH_MAIN =
+  'run `git remote set-branches --add origin main`, and then `git fetch origin`, there';
+
 /** The commit that each branch stands at, by the whole name of the branch. */
 type Branches = ReadonlyMap<string, string>;
 
@@ -63,7 +67,7 @@ function tipAtOrigin(
     ? ok(originMain)
     : refuse(
         'not-at-origin-main',
-        `${against} stands at another commit than origin/main in ${top}, and the plans are compared with main alone. Leave \`--against\` out. If origin/main is the older of the two, run \`git fetch origin\` there.`,
+        `${against} stands at another commit than origin/main in ${top}, and the plans are compared with main alone. Leave \`--against\` out. If origin/main is the older of the two, ${FETCH_MAIN}.`,
       );
 }
 
@@ -77,7 +81,7 @@ function tipWithNoOrigin(compared: Compared, branches: Branches): Result<string,
   if (remotes.value !== '') {
     return refuse(
       'origin-main-not-fetched',
-      `${top} has a remote, and origin/main is not known there, so the plans cannot be compared with those of main. Run \`git fetch origin +refs/heads/main:refs/remotes/origin/main\` there. Where no remote is called origin, first give that name to the one that holds main: \`git remote rename <name> origin\`.`,
+      `${top} has a remote, and origin/main is not known there, so the plans cannot be compared with those of main. To fetch it, ${FETCH_MAIN}. Where no remote is called origin, first give that name to the one that holds main: \`git remote rename <name> origin\`.`,
     );
   }
   const own = branches.get(OWN_MAIN);

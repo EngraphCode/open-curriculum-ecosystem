@@ -133,6 +133,9 @@ const ON_MAIN = {
   HEAD: ok('refs/heads/main\n'),
 };
 const DETACHED = { ...ON_MAIN, HEAD: endedWith(1) };
+const IN_NO_COMMIT = { '--name-only': ok('a-file\n') };
+/** Main merged the commit that is checked out, and stood at two others. */
+const MERGED_INTO_MAIN = { 'rev-list': ok('tip first head\nfirst\n') };
 
 describe('the commit of main that plans are compared with', () => {
   it.each<[string, Setting['says'], string]>([
@@ -148,6 +151,31 @@ describe('the commit of main that plans are compared with', () => {
       'on main after a commit that is no merge, the one before it',
       { ...ON_MAIN, 'rev-list': ok('head only\n') },
       'only',
+    ],
+    [
+      'with an older commit of main checked out, the one before that',
+      { ...DETACHED, 'rev-list': ok('tip head other\nhead first second\nfirst\n') },
+      'first',
+    ],
+    [
+      'while a merge of main waits to be committed, the main that it brings',
+      { MERGE_HEAD: ok('merged\n'), merged: ok('tip\n') },
+      'tip',
+    ],
+    [
+      'on main with a change in no commit, its last commit',
+      { ...ON_MAIN, ...IN_NO_COMMIT },
+      'head',
+    ],
+    [
+      'with a commit of main checked out and a change in no commit, that commit',
+      { ...DETACHED, ...IN_NO_COMMIT },
+      'head',
+    ],
+    [
+      'on main with a change in no commit, its last commit also where that merged two branches',
+      { ...ON_MAIN, ...IN_NO_COMMIT, 'rev-list': ok('head first second third\n') },
+      'head',
     ],
     [
       'where a branch here is called origin/main too, still that of the remote',
@@ -196,7 +224,7 @@ describe('the commit of main that plans are compared with', () => {
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(
-      /^not-at-origin-main: main stands at another commit than origin\/main in .*Leave `--against` out.*git fetch origin/u,
+      /^not-at-origin-main: main stands at another commit than origin\/main in .*Leave `--against` out.*`git remote set-branches --add origin main`, and then `git fetch origin`/u,
     );
   });
 
@@ -214,7 +242,7 @@ describe('the commit of main that plans are compared with', () => {
 
       expect(exitCode).toBe(2);
       expect(errors.join('\n')).toMatch(
-        /^origin-main-not-fetched: .*`git fetch origin \+refs\/heads\/main:refs\/remotes\/origin\/main`/u,
+        /^origin-main-not-fetched: .*`git remote set-branches --add origin main`, and then `git fetch origin`/u,
       );
     },
   );
@@ -263,6 +291,16 @@ describe('the commit of main that plans are compared with', () => {
       { ...ON_MAIN, 'rev-list': ok('head first second third\n') },
       /^many-parents: (?!.*--against).*next merge.*A branch .* is checked/u,
     ],
+    [
+      'the commit that is checked out is in main by a merged branch alone',
+      { ...DETACHED, ...MERGED_INTO_MAIN },
+      /^never-main: .*Check out .*`git log --first-parent head`/u,
+    ],
+    [
+      'the branch main stands at a commit that is in origin/main by a merged branch alone',
+      { ...ON_MAIN, ...MERGED_INTO_MAIN },
+      /^never-main: /u,
+    ],
   ])('is refused where %s, with what to do', async (_, says, said) => {
     const { exitCode, errors } = await run({ says });
 
@@ -278,6 +316,8 @@ describe('the commit of main that plans are compared with', () => {
     ['where its branches stand', { 'for-each-ref': endedWith(128) }],
     ['which remotes it has', { ...standing({}), remote: endedWith(128) }],
     ['what was merged', { ...ON_MAIN, 'rev-list': endedWith(128) }],
+    ['whether a merge waits', { MERGE_HEAD: endedWith(128) }],
+    ['what is in no commit', { ...ON_MAIN, '--name-only': endedWith(128) }],
     ['which files main had', { 'ls-tree': endedWith(128) }],
     ['what changed since', { diff: endedWith(128) }],
   ])('is refused where git fails to say %s', async (_, says) => {

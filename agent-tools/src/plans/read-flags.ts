@@ -71,7 +71,9 @@ Options (none is required):
                                    be fetched, and a branch that is given to be at the same commit.
                                    The plans are compared with those at the commit where the branch
                                    that is checked out left it or, on main itself, at the commit
-                                   before the merge, whatever branch is given. Default: ${MAIN}
+                                   before the merge, whatever branch is given. While a file that git
+                                   tracks is changed there and in no commit, it is the last commit of
+                                   main. Default: ${MAIN}
   --requests                       Print every request too, in the words that it was asked in: first the
                                    open ones that no plan that was read names, or only plans that were
                                    stopped or retired, then those that a plan or a decision record
