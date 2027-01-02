@@ -342,3 +342,18 @@ describe('validateRuleProjections', () => {
     expect(repo.files.has('RULES_INDEX.md')).toBe(false);
   });
 });
+
+describe('validateRuleProjections, on the ids of the rules', () => {
+  it('refuses an id that two rule files use, and writes nothing in fix mode', async () => {
+    const repo = bareRepo();
+    repo.files.set('.agent/rules/alpha.md', `${CORE_RULE}\n- [one-001] \`3fa0ac\` Do this.\n`);
+    repo.files.set('.agent/rules/gamma.md', `${CORE_RULE}\n- [two-001] \`3fa0ac\` Do that.\n`);
+    const fix = await validateRuleProjections(true, repo);
+    expect(fix.issues).toStrictEqual([
+      expect.stringContaining(
+        '.agent/rules/gamma.md:8: `3fa0ac` is used at .agent/rules/alpha.md:8',
+      ),
+    ]);
+    expect(fix.written).toStrictEqual([]);
+  });
+});
