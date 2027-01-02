@@ -16,7 +16,7 @@ import type { WithEntries } from './file-system.js';
 import { gainFacts, gainOrigins } from './gain-facts.js';
 import { fileOf } from './places.js';
 import { isIdAddress } from './uuid-v7.js';
-import { PLAN_BASE } from './vocabulary.js';
+import { PLAN, PLAN_BASE } from './vocabulary.js';
 
 /** A plan as the text of its page, with what its file says of its entries. */
 export interface PlanWithEntries extends PlanText, WithEntries {}
@@ -68,9 +68,33 @@ const shortOf = (address: string): string =>
   address.startsWith(PLAN_BASE) ? address.slice(PLAN_BASE.length) : address;
 
 const NO_ID =
-  'This part of a plan has no UUIDv7 as its id. Write one, as `:<id>`, wherever this file names the part.';
+  'This part of a plan has no UUIDv7 in lower case as its id. Write one, as `:<id>`, wherever this file names the part.';
 const NO_NAME =
   'This part of a plan has no id, since it stands in `[ ]` or has a name that begins with `_:`. Give it a UUIDv7, and write that, as `:<id>`, wherever this file names the part.';
+
+/** What an entry tells, by the properties that lead to it. */
+const TELLS: ReadonlySet<string> = new Set([`${PLAN}tellsWait`, `${PLAN}tellsNoWait`]);
+
+/** Say which part is meant where it has no address, since a file may have several: by its text, by that of its entry, or by what it orders. */
+function toldApart(part: string, setAside: readonly Quad[]): string {
+  const valueOf = (subject: string | undefined, name: string): string | undefined =>
+    setAside.find(
+      (one) => one.subject.value === subject && one.predicate.value === `${PLAN}${name}`,
+    )?.object.value;
+  const text = valueOf(part, 'text');
+  if (text !== undefined) {
+    return ` It is the one with the text "${text}".`;
+  }
+  const teller = setAside.find(
+    ({ predicate, object }) => object.value === part && TELLS.has(predicate.value),
+  );
+  const told = valueOf(teller?.subject.value, 'text');
+  if (told !== undefined) {
+    return ` It is told by the entry with the text "${told}".`;
+  }
+  const ordered = valueOf(part, 'orderOf');
+  return ordered === undefined ? '' : ` It is the order of \`${ordered.replace(PLAN, '')}\`.`;
+}
 
 /**
  * Refuse each entry, wait, thing that does not wait, order of a list and gain of a file whose id is no UUIDv7 in
@@ -79,12 +103,14 @@ const NO_NAME =
  */
 export const withNoId = (plans: readonly PlanWithEntries[]): readonly FileFault[] =>
   plans.flatMap((plan) => {
-    const { repository, path } = plan;
+    const { repository, path, setAside = [] } = plan;
     return namesIn(plan)
       .filter(({ value }) => !isIdAddress(value))
       .map(({ termType, value }): FileFault => {
         const told =
-          termType === 'NamedNode' ? { key: shortOf(value), message: NO_ID } : { message: NO_NAME };
+          termType === 'NamedNode'
+            ? { key: shortOf(value), message: NO_ID }
+            : { message: `${NO_NAME}${toldApart(value, setAside)}` };
         return { name: 'bad-id', ...told, repository, path };
       });
   });

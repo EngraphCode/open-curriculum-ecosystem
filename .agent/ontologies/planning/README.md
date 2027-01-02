@@ -68,7 +68,8 @@ program holds them to. To change anything here, follow
 | `cases/`             | For each rule, sets of plans that it refuses, or for which it asks for a review, and near twins that pass. In `made-up-project/`, a whole example to read, from a vision to a job card, which no rule's cases use. Two things there are laid out as cases are: in a repository, an ended plan stays in its folder, and requests stand in the register, not in pages. |
 
 All that a plan names, and each term, rule, shape and theme that the ontology names, has a UUIDv7. Of a plan, the fault `bad-id`
-refuses the plan itself, a part of it, an entry, a wait, a `plan:ToldNoWait`, the order of a list and a gain without one. Of the
+refuses the plan itself, a part of it, an entry, a wait, a `plan:ToldNoWait`, the order of a list and a gain without one. A
+gain in `[ ]`, or with a name that begins with `_:`, is refused as `bad-plan`, since its page cannot be made. Of the
 ontology, the rule `ontology-ids` does. A term borrowed from another vocabulary keeps its own name, and a note on an
 axiom is no entity, so neither has one. What the program works out in a run, such as a place, a fault or a mark, is a
 result, and has none.

@@ -288,7 +288,7 @@ describe('a plan whose gains are data', () => {
     expect(exitCode).toBe(1);
     expect(output.filter((line) => line.includes('-id: '))).toStrictEqual([
       expect.stringMatching(
-        /work-plan\.ttl: bad-id: This part of a plan has no UUIDv7 as its id\./u,
+        /work-plan\.ttl: bad-id: This part of a plan has no UUIDv7 in lower case as its id\./u,
       ),
     ]);
     expect(output.join('\n')).toContain(` [${id}]`);

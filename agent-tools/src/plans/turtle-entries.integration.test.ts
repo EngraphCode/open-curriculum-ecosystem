@@ -343,7 +343,7 @@ const toldOf = (output: readonly string[]): readonly string[] =>
 describe('a plan with a part whose id is no UUIDv7', () => {
   const WHERE = 'Take one from `pnpm agent-tools:plans --ids 1`, which prints a new one.';
   const noId = (given: string): string =>
-    `- alpha/.agent/plans/tiers/work-plan.ttl: bad-id: This part of a plan has no UUIDv7 as its id. Write one, as \`:<id>\`, wherever this file names the part. ${WHERE} [${given}]`;
+    `- alpha/.agent/plans/tiers/work-plan.ttl: bad-id: This part of a plan has no UUIDv7 in lower case as its id. Write one, as \`:<id>\`, wherever this file names the part. ${WHERE} [${given}]`;
 
   /** The plan with this written in place of the id of one of its parts, wherever it stands. */
   const withNamed = (part: PartName, written: string): string =>
@@ -378,13 +378,16 @@ describe('a plan with a part whose id is no UUIDv7', () => {
   });
 
   it('is refused beside another with the same fault, and each file is told', async () => {
-    const other = otherPlan().replace(`:${otherId('i1')} a`, '[] a');
-    const { exitCode, output } = await answers(IN_ENTRIES.replace(`:${ID.i1} a`, '[] a'), {
+    // Each has a field that is misspelt too, which a rule would tell with no file, since the entry has no address.
+    const nameless = '[] p:layoutBefor " " ; a';
+    const other = otherPlan().replace(`:${otherId('i1')} a`, nameless);
+    const { exitCode, output } = await answers(IN_ENTRIES.replace(`:${ID.i1} a`, nameless), {
       [`${PLANS}/other-plan.ttl`]: other,
     });
     const told = toldOf(output);
 
-    expect(other).toContain('[] a p:Entry');
+    expect(other).toContain(`${nameless} p:Entry`);
+    expect(output.join('\n')).not.toContain('in no plan');
     expect(exitCode).toBe(1);
     expect(told).toHaveLength(2);
     expect(told).toStrictEqual(
@@ -393,6 +396,33 @@ describe('a plan with a part whose id is no UUIDv7', () => {
         expect.stringContaining('/work-plan.ttl: '),
       ]),
     );
+  });
+
+  it.each([
+    [
+      'two entries',
+      ['i1', 'c1'],
+      ['with the text "They agree:"', 'with the text "The terms load."'],
+    ],
+    [
+      'an entry and the wait that another tells',
+      ['i1', 'wait'],
+      ['with the text "They agree:"', 'by the entry with the text "after the meeting."'],
+    ],
+    [
+      'what does not wait and the order of a list',
+      ['noWait', 'order'],
+      ['by the entry with the text "one *list*,"', 'of `hasCriterion`'],
+    ],
+  ] as const)('tells %s with no address apart', async (_, parts, words) => {
+    const text = parts.reduce<string>(
+      (plan, part) => plan.replaceAll(`:${ID[part]}`, `_:${part}`),
+      IN_ENTRIES,
+    );
+    const told = toldOf((await answers(text)).output);
+
+    expect(told).toHaveLength(parts.length);
+    expect(words.filter((some) => !told.some((one) => one.includes(some)))).toStrictEqual([]);
   });
 
   it('passes with a UUIDv7 for each part of both plans', async () => {
