@@ -1,7 +1,5 @@
 {
   "texts": {
-"the stages that the book has": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\nstages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n",
-
     "the page that the list writes": "  - example/shelf/list.md\n",
     "what the proof runs": "        runs: example/tests/page.test.ts\n",
     "the title of the list": "title: List the tools\n",
@@ -160,13 +158,11 @@
             "example/work-plans/sign.md",
             "example/job-cards/which-names.md",
             "example/opening-hours.md",
-            "example/work-plans/label.md"
+            "example/work-plans/label.md",
+            "example/work-plans/loans.md"
           ],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
               "mainHeldThis": true
             },
             {
@@ -344,13 +340,11 @@
           "at": [
             "example/work-plans/label.md",
             "example/work-plans/list.md",
-            "example/work-plans/sign.md"
+            "example/work-plans/sign.md",
+            "example/work-plans/loans.md"
           ],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
               "unread": "example"
             },
             {
@@ -727,13 +721,11 @@
           "at": [
             "example/work-plans/label.md",
             "example/work-plans/list.md",
-            "example/work-plans/sign.md"
+            "example/work-plans/sign.md",
+            "example/work-plans/loans.md"
           ],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
               "noPlace": "example/tests/page.test.ts"
             }
           ]
@@ -2462,18 +2454,6 @@
     }
   ],
   "steps": {
-"the book is only named, with no stages and no work plan": [{
-"in": "example/delivery-plans/book.md",
-"from": "state: written\n",
-"to": "state: named\n"
-},{
-"in": "example/delivery-plans/book.md",
-"from": "{{the stages that the book has}}",
-"to": ""
-},{
-"remove": "example/work-plans/loans.md"
-}],
-
     "a test that is not there proves the first loans": [
       {
         "in": "example/strategic-plans/first-loans.md",

@@ -1,27 +1,48 @@
 {
-"texts": {
-"the stages that the book has": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\nstages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n"
-},
-"steps": {
-"the book is only named, with no stages and no work plan": [{
-"in": "example/delivery-plans/book.md",
-"from": "state: written\n",
-"to": "state: named\n"
-},{
-"in": "example/delivery-plans/book.md",
-"from": "{{the stages that the book has}}",
-"to": ""
-},{
-"remove": "example/work-plans/loans.md"
-}],
-"the book has no stages and no work plan": [{
-"in": "example/delivery-plans/book.md",
-"from": "{{the stages that the book has}}",
-"to": ""
-},{
-"remove": "example/work-plans/loans.md"
-}]
-},
+  "texts": {
+    "the checkpoints of the book": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\n",
+    "the stages of the book": "stages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n"
+  },
+  "steps": {
+    "the book is only named": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "state: written\n",
+        "to": "state: named\n"
+      }
+    ],
+    "the book is stopped": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "state: written\n",
+        "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+      }
+    ],
+    "the job of the book is stopped": [
+      {
+        "in": "example/work-plans/loans.md",
+        "from": "state: open\n",
+        "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+      }
+    ],
+    "the book has no checkpoints": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "{{the checkpoints of the book}}",
+        "to": ""
+      }
+    ],
+    "the book has no stages, no checkpoints and no work plan": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "{{the checkpoints of the book}}{{the stages of the book}}",
+        "to": ""
+      },
+      {
+        "remove": "example/work-plans/loans.md"
+      }
+    ]
+  },
   "cases": [
     {
       "rule": "delivery-plan-state",
@@ -30,34 +51,20 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book has no stages and no work plan"
-},
-{
               "in": "example/delivery-plans/book.md",
               "from": "state: written\n",
               "to": ""
             }
-          ],
-          "also": [
-            "delivery-plan-checkpoints at example/delivery-plans/book.md",
-            "delivery-plan-stages at example/delivery-plans/book.md"
           ]
         },
         {
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book has no stages and no work plan"
-},
-{
               "in": "example/delivery-plans/book.md",
               "from": "state: written\n",
               "to": "state: sketch\n"
             }
-          ],
-          "also": [
-            "delivery-plan-checkpoints at example/delivery-plans/book.md",
-            "delivery-plan-stages at example/delivery-plans/book.md"
           ]
         }
       ],
@@ -132,15 +139,15 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: new work\n"
             }
           ],
-          "also": ["path-to-vision at example/delivery-plans/book.md"]
+          "also": [
+            "path-to-vision at example/delivery-plans/book.md",
+            "path-to-vision at example/work-plans/loans.md"
+          ]
         },
         {
           "at": ["example/delivery-plans/book.md"],
@@ -213,12 +220,14 @@
         },
         [
           {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
             "in": "example/delivery-plans/book.md",
             "from": "kind: new work",
             "to": "kind: maintenance"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
           }
         ]
       ]
@@ -413,9 +422,6 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
               "in": "example/delivery-plans/book.md",
               "from": "advances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": ""
@@ -424,6 +430,11 @@
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work",
               "to": "kind: maintenance"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
             }
           ]
         }
@@ -431,12 +442,14 @@
       "twins": [
         [
           {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
             "in": "example/delivery-plans/book.md",
             "from": "kind: new work",
             "to": "kind: maintenance"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
           }
         ]
       ]
@@ -472,14 +485,17 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
               "in": "example/delivery-plans/book.md",
               "from": "stopping_criteria:\n  - id: {book-s}\n    text: Nobody has used it after two open mornings.\n",
               "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n",
+              "to": ""
             }
-          ]
+          ],
+          "also": ["delivery-plan-checkpoints at example/delivery-plans/book.md"]
         }
       ],
       "twins": [
@@ -529,14 +545,28 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
-              "in": "example/delivery-plans/book.md",
-              "from": "    text: Nobody has used it after two open mornings.\n",
-              "to": "    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: {new1}\n    when: tripwire\n    limit:\n      id: {new2}\n      stopping_criterion: {book-s}\n"
+              "do": "the book is only named"
+            },
+            {
+              "do": "the book has no checkpoints"
             }
-          ]
+          ],
+          "also": ["pull-request-checkpoint at example/delivery-plans/book.md"]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "do": "the book is stopped"
+            },
+            {
+              "do": "the job of the book is stopped"
+            },
+            {
+              "do": "the book has no checkpoints"
+            }
+          ],
+          "also": ["pull-request-checkpoint at example/delivery-plans/book.md"]
         }
       ],
       "twins": [
@@ -556,12 +586,7 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
-              "in": "example/delivery-plans/book.md",
-              "from": "state: named\n",
-              "to": "state: written\n"
+              "do": "the book has no stages, no checkpoints and no work plan"
             }
           ],
           "also": ["delivery-plan-checkpoints at example/delivery-plans/book.md"]
@@ -570,18 +595,25 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
-              "in": "example/delivery-plans/book.md",
-              "from": "    text: Nobody has used it after two open mornings.\n",
-              "to": "    text: Nobody has used it after two open mornings.\nstages:\n  - id: {new1}\n    place: 1\n    pull_requests:\n      - id: {new2}\n        place: 1\n        work_plans:\n          - id: {new3}\n            plan: {sign}\n"
+              "do": "the book is only named"
+            },
+            {
+              "do": "the book has no stages, no checkpoints and no work plan"
             }
           ],
-          "also": [
-            "pull-request-carries-own at example/delivery-plans/book.md",
-            "pull-request-checkpoint at example/delivery-plans/book.md"
-          ]
+          "also": ["delivery-plan-checkpoints at example/delivery-plans/book.md"]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "do": "the book is stopped"
+            },
+            {
+              "do": "the book has no stages, no checkpoints and no work plan"
+            }
+          ],
+          "also": ["delivery-plan-checkpoints at example/delivery-plans/book.md"]
         }
       ],
       "twins": [
