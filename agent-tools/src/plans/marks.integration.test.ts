@@ -228,8 +228,13 @@ describe('a change to one part', () => {
     expect(await markedAnew(from, to)).toStrictEqual([WORK_PLAN, part].toSorted(inOrder));
   });
 
-  it('changes the mark of an agreement, and not that of the plan', async () => {
-    expect(await markedAnew('this morning', 'this evening')).toStrictEqual([AGREEMENT]);
+  it('changes the mark of an agreement and that of the text of its plan, and not that of what is agreed', async () => {
+    expect(await markedAnew('this morning', 'this evening')).toStrictEqual(
+      [WORK_PLAN, AGREEMENT].toSorted(inOrder),
+    );
+    expect((await markOf(changed('this morning', 'this evening')))?.agreement).toBe(
+      (await markOf(PLAN_TEXT))?.agreement,
+    );
   });
 });
 
@@ -237,7 +242,6 @@ describe('what the marks of a plan leave out', () => {
   it.each([
     ['its version', 'version: one', 'version: two'],
     ['its id', `id: ${WORK_PLAN}`, `id: ${DELIVERY_PLAN}`],
-    ['the agreement to it', `agreed:\n  - id: ${AGREEMENT}\n    at: this morning\n`, ''],
   ])('is, for each of them, %s', async (_what, from, to) => {
     const after = await marksIn(inAlpha(changed(from, to)));
 
@@ -248,6 +252,7 @@ describe('what the marks of a plan leave out', () => {
 
   it.each([
     ['its state', 'state: open', 'state: done'],
+    ['the agreement to it', `agreed:\n  - id: ${AGREEMENT}\n    at: this morning\n`, ''],
     [
       'a request that it answers',
       'state: open',

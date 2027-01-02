@@ -9,95 +9,23 @@
 
 import type { FrontMatterError, PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
-import {
-  isMap,
-  isNode,
-  isScalar,
-  parseDocument,
-  visit,
-  type Node,
-  type Pair,
-  type YAMLMap,
-} from 'yaml';
+import { isNode, type Pair } from 'yaml';
 
 import type { PlanningOntology } from './build-graph.js';
 import { formsOf } from './forms.js';
 import { loadPlans } from './load-plans.js';
 import { marksOf, type Marks } from './marks.js';
 import { edited, TO_BE_GIVEN, type Edit } from './stamp-edit.js';
+import {
+  fieldsUnder,
+  headOf,
+  pairOf,
+  placeOf,
+  textOf,
+  toBeGiven,
+  type Head,
+} from './stamp-front-matter.js';
 import { markIn, newId, versionOf, type Mint } from './uuid-v7.js';
-
-/** The front matter of a file as YAML reads it, and where in the file it starts. */
-interface Head {
-  readonly fields: YAMLMap;
-  readonly start: number;
-  readonly yaml: string;
-}
-
-const OPENING = /^---[^\S\r\n]*(?:\r\n?|\n)/u;
-const CLOSING = /(?:^|\r\n?|\n)---[^\S\r\n]*(?=[\r\n]|$)/u;
-
-/** Read the front matter, or nothing where there is none that can be stamped. */
-function headOf(text: string): Head | undefined {
-  const [opening] = OPENING.exec(text) ?? [];
-  if (opening === undefined) {
-    return undefined;
-  }
-  const rest = text.slice(opening.length);
-  const end = CLOSING.exec(rest)?.index;
-  if (end === undefined) {
-    return undefined;
-  }
-  const yaml = rest.slice(0, end);
-  const { contents, errors } = parseDocument(yaml, { uniqueKeys: false });
-  return errors.length === 0 && isMap(contents)
-    ? { fields: contents, start: opening.length, yaml }
-    : undefined;
-}
-
-const isKey = ({ key }: Pair, name: string): boolean => isScalar(key) && key.value === name;
-
-const pairOf = (fields: YAMLMap, name: string): Pair | undefined =>
-  fields.items.find((pair) => isKey(pair, name));
-
-const textOf = (pair: Pair | undefined): string =>
-  isScalar(pair?.value) && typeof pair.value.value === 'string' ? pair.value.value : '';
-
-/** Where the value of a field stands in the file, an empty one too. Quotes around it are no part of it. */
-function placeOf(pair: Pair | undefined, { start }: Head): Omit<Edit, 'text'> | undefined {
-  const value = isScalar(pair?.value) ? pair.value : undefined;
-  if (!value?.range) {
-    return undefined;
-  }
-  const quote = value.type === 'QUOTE_DOUBLE' || value.type === 'QUOTE_SINGLE' ? 1 : 0;
-  return { from: start + value.range[0] + quote, to: start + value.range[1] - quote };
-}
-
-/** A value in the front matter, and where it stands in the file. */
-interface Placed {
-  readonly value: string;
-  readonly place: Omit<Edit, 'text'>;
-}
-
-/** Every field of a name under a node, however deep it stands. */
-function fieldsUnder(node: Node, name: string, head: Head): readonly Placed[] {
-  const found: Placed[] = [];
-  visit(node, {
-    Pair: (_key, pair) => {
-      const place = isKey(pair, name) ? placeOf(pair, head) : undefined;
-      if (place !== undefined) {
-        found.push({ value: textOf(pair), place });
-      }
-    },
-  });
-  return found;
-}
-
-/** Where each field of a name under a node asks for a value to be given. */
-const toBeGiven = (node: Node, name: string, head: Head): readonly Omit<Edit, 'text'>[] =>
-  fieldsUnder(node, name, head)
-    .filter(({ value }) => value === TO_BE_GIVEN)
-    .map(({ place }) => place);
 
 /** Put a new id in the place of each `id: new`, and ask for a version where the plan's own is left empty. */
 function withIds(text: string, mint: Mint): string {
@@ -179,19 +107,28 @@ function dueOf(head: Head, { text: ofText, agreement = ofText }: Marks): Due {
   return { isCard, own: isOfThisText ? undefined : ofText, agreed: agreement };
 }
 
+/** The front matter of a plan, and what the plan is to be given. */
+interface Judged {
+  readonly head: Head;
+  readonly due: Due;
+}
+
 /**
- * Give a text the versions that it lacks: its own, where the one that it has is not of this text,
- * and that of what is agreed, where an agreement asks for it. A version that an agreement already
- * has says what was agreed to, and is left alone.
+ * Give a text the version of what is agreed, where an agreement asks for it. A version that an
+ * agreement already has says what was agreed to, and is left alone.
  */
-function withVersions(text: string, head: Head, { isCard, own, agreed }: Due, mint: Mint): string {
+function withAgreed(text: string, { head, due: { agreed } }: Judged, mint: Mint): string {
   const agreements = pairOf(head.fields, 'agreed')?.value;
   const places = isNode(agreements) ? toBeGiven(agreements, 'version', head) : [];
-  return edited(text, [
-    ...places.map((place) => ({ ...place, text: versionOf(agreed, mint) })),
-    ...(own === undefined ? [] : ownEdits(head, versionOf(own, mint), isCard)),
-  ]);
+  return edited(
+    text,
+    places.map((place) => ({ ...place, text: versionOf(agreed, mint) })),
+  );
 }
+
+/** Give a text a version of its own, where the one that it has is not of this text. */
+const withOwn = (text: string, { head, due: { isCard, own } }: Judged, mint: Mint): string =>
+  own === undefined ? text : edited(text, ownEdits(head, versionOf(own, mint), isCard));
 
 /** Say of a file that its version has a form in which none can be put. */
 const noPlaceForVersion = ({ repository, path }: PlanText): FrontMatterError => ({
@@ -206,7 +143,7 @@ const noPlaceForVersion = ({ repository, path }: PlanText): FrontMatterError => 
 export async function judge(
   plan: PlanText,
   ontology: PlanningOntology,
-): Promise<Result<{ readonly head: Head; readonly due: Due }, readonly FrontMatterError[]>> {
+): Promise<Result<Judged, readonly FrontMatterError[]>> {
   const { repository, path, text } = plan;
   const read = await loadPlans([{ repository, path, text }], {
     ...formsOf(ontology),
@@ -235,7 +172,13 @@ export async function stamp(
   mint: Mint,
   ontology: PlanningOntology,
 ): Promise<Result<string, readonly FrontMatterError[]>> {
-  const text = withIds(plan.text, mint);
-  const judged = await judge({ ...plan, text }, ontology);
-  return judged.ok ? ok(withVersions(text, judged.value.head, judged.value.due, mint)) : judged;
+  const asked = withIds(plan.text, mint);
+  const first = await judge({ ...plan, text: asked }, ontology);
+  if (!first.ok) {
+    return first;
+  }
+  // The version covers the agreement, so it is made from the text in which that has its own.
+  const text = withAgreed(asked, first.value, mint);
+  const judged = text === asked ? first : await judge({ ...plan, text }, ontology);
+  return judged.ok ? ok(withOwn(text, judged.value, mint)) : judged;
 }

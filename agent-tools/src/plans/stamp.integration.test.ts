@@ -117,6 +117,16 @@ describe('a stamp', () => {
     expect(await stamp(text.replace('It is so', 'It is not so'))).toContain(`${yes ?? 'none'}\n`);
   });
 
+  it('gives a plan that is agreed to another version, which the next stamp leaves alone', async () => {
+    const agreed =
+      'agreed:\n  id: 01900000-0000-7000-8000-000000000009\n  version: new\n  at: 2026-01-01T09:00:00Z\n';
+    const before = await stamp(PLAN);
+    const text = await stamp(before.replace('criteria:', `${agreed}criteria:`));
+
+    expect(lineOf(text, 'version')).not.toBe(lineOf(before, 'version'));
+    expect(await stamp(text)).toBe(text);
+  });
+
   it.each([
     ['no front matter', '# One\n', 'no-front-matter'],
     ['front matter that is never closed', '---\nid: new\n', 'bad-front-matter'],

@@ -24,8 +24,10 @@ import { OF_THE_FILE, PLAN, PLAN_BASE, PLANNING, RDF_TYPE } from './vocabulary.j
 const ofPlan = (...names: readonly string[]): ReadonlySet<string> =>
   new Set(names.map((name) => PLAN + name));
 
-/** Which text this is, and who agreed to it. The plan's own id is left out too, as an address. */
-const OF_THE_TEXT = ofPlan('hasVersion', 'hasAgreement');
+/** Which text this is, which is in no mark. The plan's own id is left out too, as an address. */
+const OF_THE_TEXT = ofPlan('hasVersion');
+/** Who agreed to it, which the version covers, and which no agreement covers itself. */
+const HAS_AGREEMENT = `${PLAN}hasAgreement`;
 const TITLE = `${PLAN}pageHeading`;
 const SUMMARY = `${PLAN}summary`;
 /** What the outline mark leaves out of a plan, whatever its state. */
@@ -34,12 +36,12 @@ const NOT_IN_OUTLINE = ofPlan('hasCheckpoint', 'hasStage');
 /** The marks of a plan, or of a part of one. */
 export interface Marks {
   /**
-   * Of the text. That of a plan is of all but its own `id`, `version` and `agreed`, and that of a
-   * job card of all but its `state`, its `requests`, each `at_commit` and a `paused` too, which no card may have, the text of its parts included. That of a part is of what the part itself says, but for its own `id`: a part
+   * Of the text. That of a plan is of all but its own `id` and `version`, and that of a
+   * job card of all but its `agreed`, its `state`, its `requests`, each `at_commit` and a `paused` too, which no card may have, the text of its parts included. That of a part is of what the part itself says, but for its own `id`: a part
    * that it holds is named there by its id, and has a mark of its own.
    */
   readonly text: string;
-  /** That of what an agreement to a plan covers: its text without its `state`, its `requests`, its `paused` and each `at_commit`. A part has none. */
+  /** That of what an agreement to a plan covers: its text without its `agreed`, its `state`, its `requests`, its `paused` and each `at_commit`. A part has none. */
   readonly agreement?: string;
   /** That of what an agreement to a plan covers, without its `checkpoints` and its `stages`. A part has none. */
   readonly outline?: string;
@@ -123,7 +125,9 @@ class Marker {
 
   /** Whether an agreement to a plan covers a property, as the ontology says it. */
   isAgreed(property: string): boolean {
-    return isSaid(property) && !this.#terms.outsideAgreement.has(property);
+    return (
+      isSaid(property) && property !== HAS_AGREEMENT && !this.#terms.outsideAgreement.has(property)
+    );
   }
 
   /** Whether a plan is of a level. */
@@ -170,7 +174,7 @@ class Marker {
   }
 }
 
-/** Whether a property says what a plan is, and not which text it is, who agreed to it or how its file is. */
+/** Whether a property says what a plan is, and not which text it is or how its file is. */
 const isSaid = (property: string): boolean =>
   !OF_THE_FILE.has(property) && !OF_THE_TEXT.has(property);
 

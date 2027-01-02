@@ -227,8 +227,9 @@ dated before the human engineer signed the set, so a set with an acceptance is n
 Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:textMark`. It is worked out from what is
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
 comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
-which is of all but its `plan:state`, `plan:answersRequest` and `plan:hasPause`. The mark of a delivery plan carries a `plan:outlineMark` too, which no rule reads.
-`--stamp` writes both.
+which is of all but its `plan:hasAgreement`, `plan:state`, `plan:answersRequest` and `plan:hasPause`. The mark of a delivery plan carries a `plan:outlineMark` too, which no rule reads.
+`--stamp` writes both, that of an agreement first, since the version covers the agreement too: a plan that is agreed to
+gets another version, and the agreement stands.
 
 A term is in a mark by its two names: the short word that `context.jsonld` has for it, and its own name, which is what follows the
 last `#` or `/` of its address. The rest of the address is not. So the ontology can move to another address, whole or in part, and every agreement stands. **A

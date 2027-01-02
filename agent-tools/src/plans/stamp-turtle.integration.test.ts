@@ -270,15 +270,19 @@ describe('the stamp of a plan in Turtle', () => {
     expect(await stamped(agreed(OLD))).toContain(agreement(OLD));
   });
 
-  it('puts it into a plan that already has its own version, and changes nothing else', async () => {
+  it('puts it into a plan that has its version, gives that plan another, and changes nothing else', async () => {
     const current = await stamped(TURTLE);
     const withYes =
       current.replace('p:title', `p:hasAgreement :${YES_ID} ;\n  p:title`) + agreement('new');
     const text = await stamped(withYes);
 
+    expect(newIn(text)).not.toBe(newIn(current));
     expect(text).toBe(
-      withYes.replace(agreement('new'), agreement(newIn(text, 'agreesTo v:') ?? 'none')),
+      withYes
+        .replace(agreement('new'), agreement(newIn(text, 'agreesTo v:') ?? 'none'))
+        .replace(newIn(current) ?? 'none', newIn(text) ?? 'none'),
     );
+    expect(await stamp(text)).toMatchObject({ exitCode: 0, written: {} });
   });
 
   it('fills the one of two agreements that asks for it, and leaves the one that has its version', async () => {
