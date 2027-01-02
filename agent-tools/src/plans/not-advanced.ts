@@ -37,14 +37,14 @@ export function readNotAdvanced(row: Row, origins: Origins): Result<NotAdvanced,
 }
 
 const UNDER_ERRORS =
-  'A goal may be on this list only because the plan that advances it has an error, and the goals of a plan with an error may be missing.';
+  'A goal may be on this list, or missing from it, because of a plan with an error.';
 
-/** Nothing is printed where each goal has a delivery plan. */
+/** Nothing is printed where each goal has a delivery plan. Under errors that is not known, so the empty list is printed. */
 export const printNotAdvanced = (
   goals: readonly NotAdvanced[],
   { isUnderErrors }: Pick<ListContext, 'isUnderErrors'>,
 ): readonly string[] =>
-  goals.length === 0
+  goals.length === 0 && !isUnderErrors
     ? []
     : [
         ...section(
