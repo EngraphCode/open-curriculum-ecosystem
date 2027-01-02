@@ -5,9 +5,13 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject plan:updatesAfter/plan:path ?where .
-  [] plan:placeName ?where ; plan:placeKey ?here .
+  # The key of a path, in which two names of one place are the same: small letters, one slash between two names, and one at the end. The program gives its own key, which also brings another Unicode spelling of a letter to the same form, as no query can. Its key is taken where it is there, and goes with the program.
+  OPTIONAL { [] plan:placeName ?where ; plan:placeKey ?said }
+  BIND(COALESCE(?said, CONCAT(REPLACE(REPLACE(LCASE(?where), "/+", "/"), "^/|/$", ""), "/")) AS ?here)
   FILTER NOT EXISTS {
-    ?subject plan:writes/^plan:placeName/plan:placeKey ?there .
+    ?subject plan:writes ?around .
+    OPTIONAL { [] plan:placeName ?around ; plan:placeKey ?told }
+    BIND(COALESCE(?told, CONCAT(REPLACE(REPLACE(LCASE(?around), "/+", "/"), "^/|/$", ""), "/")) AS ?there)
     FILTER(STRSTARTS(?here, ?there))
   }
   BIND(sh:Violation AS ?severity)

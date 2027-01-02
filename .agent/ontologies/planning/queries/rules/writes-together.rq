@@ -6,9 +6,24 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject a plan:WorkPlan ; plan:state ?now ; plan:writes/^plan:placeName/plan:placeKey ?here .
-  ?other a plan:WorkPlan ; plan:state ?then ; plan:writes ?where .
-  [] plan:placeName ?where ; plan:placeKey ?there .
+  # The key of a path, in which two names of one place are the same: small letters, one slash between two names, and one at the end. The program gives its own key, which also brings another Unicode spelling of a letter to the same form, as no query can. Its key is taken where it is there, and goes with the program.
+  # Each key is worked out once, before every two plans are compared.
+  {
+    SELECT DISTINCT ?subject ?now ?here
+    WHERE {
+      ?subject a plan:WorkPlan ; plan:state ?now ; plan:writes ?mine .
+      OPTIONAL { [] plan:placeName ?mine ; plan:placeKey ?said }
+      BIND(COALESCE(?said, CONCAT(REPLACE(REPLACE(LCASE(?mine), "/+", "/"), "^/|/$", ""), "/")) AS ?here)
+    }
+  }
+  {
+    SELECT DISTINCT ?other ?then ?where ?there
+    WHERE {
+      ?other a plan:WorkPlan ; plan:state ?then ; plan:writes ?where .
+      OPTIONAL { [] plan:placeName ?where ; plan:placeKey ?told }
+      BIND(COALESCE(?told, CONCAT(REPLACE(REPLACE(LCASE(?where), "/+", "/"), "^/|/$", ""), "/")) AS ?there)
+    }
+  }
   OPTIONAL { ?subject plan:serves/plan:toPlan ?above }
   OPTIONAL { ?other plan:serves/plan:toPlan ?beside }
   # Each `IF` asks the cheap question first. Filters side by side, and the sides of `&&` and `||`, are asked in an order that changes by chance.

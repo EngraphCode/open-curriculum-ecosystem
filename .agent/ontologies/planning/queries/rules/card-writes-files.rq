@@ -6,9 +6,11 @@ SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject a plan:JobCard ;
     plan:writes ?where .
-  ?place plan:placeName ?where .
-  FILTER NOT EXISTS { ?fault plan:faultOf ?subject ; plan:faultIn ?place }
-  OPTIONAL { ?place plan:foundAs ?found }
+  # A path is right where no fault of `path-form` can be read from its words. Which the faults are stands there. Where the program has named the place, its own faults below count alone, since it knows characters that are newer than the Unicode of this engine.
+  FILTER(EXISTS { [] plan:placeName ?where } || REGEX(?where, "^[A-Za-z0-9][A-Za-z0-9._-]*/.") && !REGEX(?where, "[*?\\\\#:]|%[0-9A-Fa-f]{2}|(^|/) | (/|$)|/([.]{0,2}/|[.]{1,2}$)|[\\p{Default_Ignorable_Code_Point}\\p{C}\\p{Zl}\\p{Zp}\\u2800]|[^ \\P{Zs}]"))
+  # The program also finds the faults that need the files themselves, and a folder that is named without its slash.
+  FILTER NOT EXISTS { ?fault plan:faultOf ?subject ; plan:faultIn/plan:placeName ?where }
+  OPTIONAL { ?place plan:placeName ?where ; plan:foundAs ?found }
   FILTER(STRENDS(COALESCE(?found, ?where), "/"))
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("`", ?where, "` is a folder, and a job card names each file that it changes. Name the files.") AS ?message)

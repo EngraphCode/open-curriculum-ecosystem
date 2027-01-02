@@ -5,13 +5,20 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject a plan:JobCard ; plan:serves/plan:toPlan ?work ; plan:writes ?mine .
-  ?place plan:placeName ?mine ; plan:placeKey ?here .
   ?other a plan:JobCard ; plan:serves/plan:toPlan ?work ; plan:writes ?where .
-  ?beside plan:placeName ?where ; plan:placeKey ?there .
   FILTER(?subject != ?other)
+  # The key of a path, in which two names of one place are the same: small letters, one slash between two names, and one at the end. The program gives its own key, which also brings another Unicode spelling of a letter to the same form, as no query can. Its key is taken where it is there, and goes with the program.
+  OPTIONAL { [] plan:placeName ?mine ; plan:placeKey ?said }
+  BIND(COALESCE(?said, CONCAT(REPLACE(REPLACE(LCASE(?mine), "/+", "/"), "^/|/$", ""), "/")) AS ?here)
+  OPTIONAL { [] plan:placeName ?where ; plan:placeKey ?told }
+  BIND(COALESCE(?told, CONCAT(REPLACE(REPLACE(LCASE(?where), "/+", "/"), "^/|/$", ""), "/")) AS ?there)
   FILTER(STRSTARTS(?here, ?there) || STRSTARTS(?there, ?here))
-  FILTER NOT EXISTS { ?fault plan:faultOf ?subject ; plan:faultIn ?place }
-  FILTER NOT EXISTS { ?fault plan:faultOf ?other ; plan:faultIn ?beside }
+  # A path is right where no fault of `path-form` can be read from its words. Which the faults are stands there. Where the program has named the place, its own faults below count alone, since it knows characters that are newer than the Unicode of this engine.
+  FILTER(BOUND(?said) || REGEX(?mine, "^[A-Za-z0-9][A-Za-z0-9._-]*/.") && !REGEX(?mine, "[*?\\\\#:]|%[0-9A-Fa-f]{2}|(^|/) | (/|$)|/([.]{0,2}/|[.]{1,2}$)|[\\p{Default_Ignorable_Code_Point}\\p{C}\\p{Zl}\\p{Zp}\\u2800]|[^ \\P{Zs}]"))
+  FILTER(BOUND(?told) || REGEX(?where, "^[A-Za-z0-9][A-Za-z0-9._-]*/.") && !REGEX(?where, "[*?\\\\#:]|%[0-9A-Fa-f]{2}|(^|/) | (/|$)|/([.]{0,2}/|[.]{1,2}$)|[\\p{Default_Ignorable_Code_Point}\\p{C}\\p{Zl}\\p{Zp}\\u2800]|[^ \\P{Zs}]"))
+  # The program also finds the faults that need the files themselves.
+  FILTER NOT EXISTS { ?fault plan:faultOf ?subject ; plan:faultIn/plan:placeName ?mine }
+  FILTER NOT EXISTS { ?fault plan:faultOf ?other ; plan:faultIn/plan:placeName ?where }
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("This card changes `", ?mine, "`, and another job card of the same work plan, ", STR(?other), ", changes `", ?where, "`. That is one place, or one inside the other, and cards run side by side, so one can write over what the other wrote. Split the cards so that no two change the same file, and name in `writes` each file, never the folder that it is in.") AS ?message)
 }
