@@ -26,7 +26,8 @@ interface ReadWhole {
   readonly pages: FrontMatterGraph;
   /**
    * Those of the files with a fault that are known from the start to be no plan as they stand, by the name of each.
-   * One of them is no copy of a plan that is read whole, as an old page is none of the Turtle that took its place.
+   * An id that one shares with a plan read whole is not told: it alone stays out. Only the id of an entry, a gain or
+   * the like of that plan is told, and then both stay out.
    */
   readonly noPlans: ReadonlySet<string>;
 }
