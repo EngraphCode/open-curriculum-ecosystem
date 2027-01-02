@@ -119,7 +119,8 @@
               "from": "standing: open\n",
               "to": "standing: open\nserves:\n  - id: {new1}\n    plan: {list}\n"
             }
-          ]
+          ],
+          "also": ["relationship-range at example/work-plans/label.md"]
         },
         {
           "at": ["example/find-by-name.md"],
