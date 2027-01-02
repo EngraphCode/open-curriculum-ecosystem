@@ -35,7 +35,7 @@ rule:one-vision a plan:Rule ;
 rule:path-to-vision a plan:Rule ;
   plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2ae9d-fa72-7df4-9b50-595ae36531a2" ;
-  rdfs:comment "Follows the path up from each plan, by what it serves and by what it restores, and looks for a vision at its end. A thing in use leads to the vision of the repository that holds it." ;
+  rdfs:comment "Follows the path up from each plan, by what it serves, and looks for a vision at its end. What a plan restores is no path, so upkeep passes no level by." ;
   sh:severity sh:Violation .
 
 rule:request-not-there a plan:Rule ;

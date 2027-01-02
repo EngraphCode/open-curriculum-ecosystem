@@ -8,7 +8,7 @@
 
 rule:card-never-changed a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6e-758c-9aa9-abde940eb4a9" ;
-  rdfs:comment "Compares the last fifteen digits of the id of each job card with the mark of what may not change in it, which leaves out its `state` and its `requests`. So a changed card is another card." ;
+  rdfs:comment "Compares the last fifteen digits of the id of each job card with the mark of what may not change in it, which leaves out its `requests`. So a changed card is another card." ;
   sh:severity sh:Violation .
 
 rule:id-changed a plan:Rule ;

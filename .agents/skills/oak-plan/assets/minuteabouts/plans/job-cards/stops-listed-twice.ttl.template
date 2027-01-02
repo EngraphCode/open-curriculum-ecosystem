@@ -15,7 +15,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 :01a2d0fd-6ba9-70a5-88b8-2b23c1b0d002
-  # p:JobCard: A closed list of steps for near-deterministic work: one thing to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `state` and its `requests`, and it is replaced by another card.
+  # p:JobCard: A closed list of steps for near-deterministic work: one thing to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `requests`, and it is replaced by another card.
   a p:JobCard ;
   # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
   # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
@@ -264,22 +264,19 @@
 
 # What this example has no use for:
 # p:state: What is now intended of the plan.
-# Only a card that `restores` something has a `state`, which is one of: `open`, `done`. A card that `serves` a work plan has none: take the field out. A card that the main branch has cannot leave, and it cannot be stopped yet.
+# A job card has no `state`: the work plan that it serves has it. Take the field out. A card that the main branch has cannot leave, and it cannot be stopped yet.
 # `p:open`: To be carried out.
 # `p:done`: Ended with every criterion met.
 # p:workKind (`kind`): Whether the work is new or is upkeep.
-# Only a card that `restores` something has a `kind`, which is one of: `critical advisory`, `bug fix`, `maintenance`. A card that `serves` a work plan has none: take the field out. New work is a work plan that `serves` a delivery plan.
-# `p:criticalAdvisory`: Upkeep that answers a published advisory, rated critical, by the smallest change that removes the exposure.
-# `p:bugFix`: Upkeep that restores behaviour that worked before. Putting right the plan's own work is no bug fix.
-# `p:maintenance`: Upkeep that keeps a thing in use working while nothing is broken, such as following a change outside, other than a critical advisory, or removing what nothing uses. It changes nothing about what the thing is for or what its users can do: work that does is new work.
-# p:restores: What upkeep puts right or keeps, in place of `serves`: a criterion of a strategic plan, or a thing in use.
+# A job card has no `kind`: the work plan that it serves has it. Take the field out.
+# p:restores: What upkeep puts right or keeps, beside `serves` and never in its place: a criterion of a strategic plan, or a thing in use.
 # `restores` has one entry at most: the `criterion` of a strategic plan, or a `thing` in use, by its `id`.
 # p:restores p:toCriterion (`criterion`): The `id` of the criterion that the link leads to.
 # An entry of `restores` has either one `criterion` or one `thing`, by its `id`.
 # p:restores p:toThing (`thing`): The `id` of the thing in use that the link leads to.
 # An entry of `restores` has either one `criterion` or one `thing`, by its `id`.
 # p:advisory: The critical advisory, by its number or its address on a public list of advisories.
-# A job card with `kind: critical advisory` has exactly one `advisory`, and any other has none.
+# A job card has no `advisory`: its work plan has it. Take the field out.
 # Such as `https://github.com/advisories/GHSA-c2qf-rxjj-qqgw`.
 # p:writes: A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed. A job card names files only, and says `writes: []` where it changes none.
 # A job card has `writes`: each file that it changes, as the repository, `/` and the path from there. A card that changes no file says `writes: []`. Where the card `serves` a work plan, each file lies within the `writes` of that plan, and no other card of the plan changes it.

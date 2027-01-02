@@ -112,8 +112,7 @@ its own fields before what follows from its links. So mend the first fault first
 for another or conflict with one, and with which;
 what is stated with nobody acting on it; and which proofs nobody writes yet, since they
 name no file, or one that is not there and that no plan writes. `--map` adds what serves
-what. With an error it prints only the requests, the goals that no delivery plan advances yet, and the upkeep that goes
-ahead without an agreement of its own. By itself it reads this repository's own plans. For another repository's,
+what. With an error it prints only the requests, and the goals that no delivery plan advances yet. By itself it reads this repository's own plans. For another repository's,
 give `--root <repository>=<whole path>`, with the folder that holds them.
 `--files` gives the checkout of a repository whose files the plans name. A folder that a plan names is searched to its
 bottom, among the files that git lists, and may hold no plan that was not read. No link is followed, so a link to a folder
@@ -156,9 +155,9 @@ Only where Markdown has the id of an entry, a gain or the like of the file read 
 A link to an id that stands in no file, those with such a fault among them, is an error. While one of these gives no id, and
 main knew none at its path, nobody can say where such a link leads. So it is not certain then, and nor is what is found in
 its plan, in those below that, or of a plan that only main has. What is found of a plan that stands in no file that was read
-is as certain as what is found in the files that name it. Nor
-is anything that is found, in whatever plan, by a rule that judges over every plan: the ontology says of a rule that it does, by
-`plan:judgesOver`. An error of another rule that rests on plans with no link to such a file may
+is as certain as what is found in the files that name it. While any file
+cannot be read whole, nothing is certain that a rule finds which judges over every plan: the ontology says of a rule that it
+does, by `plan:judgesOver`. An error of another rule that rests on plans with no link to such a file may
 still follow from what could not be read, so the print says which errors to mend first, and names each plan that is linked
 with such a file, or that stands below it. A file with such a fault is known by the id that its text gives its plan, and by the one that
 its path had on main only where the text gives none: a started plan whose file holds another plan now is told as gone.

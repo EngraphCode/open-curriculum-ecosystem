@@ -18,13 +18,18 @@
     "a repair is one work plan": [
       {
         "write": "example/work-plans/hours.md",
-        "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+        "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: maintenance\nserves:\n  - id: d0000009-0000-7000-8000-0000000000e2\n    plan: {shelf}\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: d0000009-0000-7000-8000-0000000000e3\n    plan: {label}\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
       }
     ],
     "a repair is one job card": [
       {
         "write": "example/job-cards/ladder-line.md",
-        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
+        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nserves:\n  - id: d0000009-0000-7000-8000-0000000000e1\n    plan: {list}\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
+      },
+      {
+        "in": "example/work-plans/list.md",
+        "from": "kind: new work\n",
+        "to": "kind: maintenance\n"
       }
     ]
   },
@@ -223,26 +228,26 @@
               "to": "example/delivery-plans/more.md",
               "title": "One more book"
             },
-{
-"copy": "example/work-plans/loans.md",
-"to": "example/work-plans/more.md",
-"title": "The job of more"
-},
-{
-"in": "example/work-plans/more.md",
-"from": "plan: {book}",
-"to": "plan: b000000a-0000-7000-8000-00000000002a"
-},
-{
-"in": "example/delivery-plans/more.md",
-"from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
-"to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-00000000005b\n"
-},
-{
-"in": "example/delivery-plans/more.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-00000000005b\n"
-},
+            {
+              "copy": "example/work-plans/loans.md",
+              "to": "example/work-plans/more.md",
+              "title": "The job of more"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "plan: {book}",
+              "to": "plan: b000000a-0000-7000-8000-00000000002a"
+            },
+            {
+              "in": "example/delivery-plans/more.md",
+              "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+              "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-00000000005b\n"
+            },
+            {
+              "in": "example/delivery-plans/more.md",
+              "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-00000000005b\n"
+            },
             {
               "in": "example/delivery-plans/more.md",
               "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
@@ -563,11 +568,11 @@
               "from": "state: written\n",
               "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
             },
-{
-"in": "example/work-plans/loans.md",
-"from": "state: open\n",
-"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
-}
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+            }
           ],
           "also": [
             "plan-impact at example/delivery-plans/book.md",
@@ -669,14 +674,15 @@
             },
             {
               "in": "example/job-cards/ladder-line.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
+              "from": "serves:\n",
+              "to": "state: done\nserves:\n"
             }
           ],
           "also": [
             "plan-impact at example/job-cards/ladder-line.md",
             "job-card-section-who-gains at example/job-cards/ladder-line.md",
-            "ended-with-unmet at example/strategic-plans/yard.md"
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "job-card-state at example/job-cards/ladder-line.md"
           ]
         }
       ],
@@ -711,26 +717,26 @@
             "to": "example/delivery-plans/more.md",
             "title": "One more book"
           },
-{
-"copy": "example/work-plans/loans.md",
-"to": "example/work-plans/more.md",
-"title": "The job of more"
-},
-{
-"in": "example/work-plans/more.md",
-"from": "plan: {book}",
-"to": "plan: b000000a-0000-7000-8000-00000000002a"
-},
-{
-"in": "example/delivery-plans/more.md",
-"from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
-"to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-00000000005b\n"
-},
-{
-"in": "example/delivery-plans/more.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-00000000005b\n"
-}
+          {
+            "copy": "example/work-plans/loans.md",
+            "to": "example/work-plans/more.md",
+            "title": "The job of more"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "plan: {book}",
+            "to": "plan: b000000a-0000-7000-8000-00000000002a"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+            "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-00000000005b\n"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+            "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-00000000005b\n"
+          }
         ]
       ]
     },
@@ -1004,7 +1010,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: CVE-1"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: CVE-1\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1017,7 +1033,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "at": ["example/work-plans/alone.md"],
@@ -1030,7 +1049,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: CVE-22-25883"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: CVE-22-25883\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1043,7 +1072,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "at": ["example/work-plans/alone.md"],
@@ -1056,7 +1088,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: GHSA-0000-0000-0000"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: GHSA-0000-0000-0000\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1069,7 +1111,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "at": ["example/work-plans/alone.md"],
@@ -1082,7 +1127,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: CVE-2022-25883 and more"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: CVE-2022-25883 and more\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1095,7 +1150,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "at": ["example/work-plans/alone.md"],
@@ -1108,7 +1166,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://example.org/advisories/CVE-2022-25883"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: https://example.org/advisories/CVE-2022-25883\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1121,7 +1189,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "at": ["example/work-plans/alone.md"],
@@ -1134,7 +1205,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/advisories"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: https://github.com/advisories\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1147,7 +1228,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "at": ["example/work-plans/alone.md"],
@@ -1160,7 +1244,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1173,7 +1267,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "at": ["example/work-plans/alone.md"],
@@ -1186,7 +1283,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://nvd.nist.gov/vuln/detail/"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: https://nvd.nist.gov/vuln/detail/\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1199,7 +1306,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "at": ["example/work-plans/alone.md"],
@@ -1212,7 +1322,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://www.cve.org/CVERecord"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: https://www.cve.org/CVERecord\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1225,7 +1345,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "at": ["example/work-plans/alone.md"],
@@ -1238,7 +1361,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://osv.dev/vulnerability/"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: https://osv.dev/vulnerability/\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1251,7 +1384,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "at": ["example/work-plans/alone.md"],
@@ -1264,7 +1400,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: see https://osv.dev/vulnerability/RUSTSEC-2021-0003"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: see https://osv.dev/vulnerability/RUSTSEC-2021-0003\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1277,7 +1423,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "at": ["example/delivery-plans/book.md"],
@@ -1285,13 +1434,13 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://example.org/news/1\n"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\nadvisory: https://example.org/news/1\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
             },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: critical advisory\n"
-}
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
@@ -1307,7 +1456,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: CVE-2022-25883"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: CVE-2022-25883\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1320,7 +1479,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "changes": [
@@ -1332,7 +1494,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: GHSA-c2qf-rxjj-qqgw"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: GHSA-c2qf-rxjj-qqgw\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1345,7 +1517,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "changes": [
@@ -1357,7 +1532,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/npm/node-semver/security/advisories/GHSA-c2qf-rxjj-qqgw"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: https://github.com/npm/node-semver/security/advisories/GHSA-c2qf-rxjj-qqgw\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1370,7 +1555,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "changes": [
@@ -1382,7 +1570,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://nvd.nist.gov/vuln/detail/CVE-2022-25883"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: https://nvd.nist.gov/vuln/detail/CVE-2022-25883\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1395,7 +1593,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "changes": [
@@ -1407,7 +1608,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://www.cve.org/CVERecord?id=CVE-2022-25883"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: https://www.cve.org/CVERecord?id=CVE-2022-25883\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1420,7 +1631,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "changes": [
@@ -1432,7 +1646,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://osv.dev/vulnerability/RUSTSEC-2021-0003"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: https://osv.dev/vulnerability/RUSTSEC-2021-0003\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1445,20 +1669,23 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         },
         {
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
             },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: critical advisory\n"
-}
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }

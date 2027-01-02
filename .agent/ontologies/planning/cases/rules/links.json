@@ -22,7 +22,7 @@
       {
         "in": "example/work-plans/alone.md",
         "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-        "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+        "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}"
       },
       {
         "in": "example/work-plans/alone.md",
@@ -72,42 +72,40 @@
             "do": "another repository is read, and has its vision"
           }
         ],
-{
-  "changes": [
-    {
-      "in": "example/planning-vision.md",
-      "from": "type: Vision\n",
-      "to": "type: Vision\ntype: Vision\n"
-    }
-  ],
-  "also": [
-    "bad-front-matter at example/planning-vision.md"
-  ],
-  "notCertain": [
-    "initiative-serves at example/initiatives/borrowing.md",
-    "one-vision at all plans",
-    "path-to-vision at example/delivery-plans/book.md",
-    "path-to-vision at example/delivery-plans/shelf.md",
-    "path-to-vision at example/initiatives/borrowing.md",
-    "path-to-vision at example/job-cards/which-names.md",
-    "path-to-vision at example/strategic-plans/first-loans.md",
-    "path-to-vision at example/work-plans/label.md",
-    "path-to-vision at example/work-plans/list.md",
-    "path-to-vision at example/work-plans/loans.md",
-    "path-to-vision at example/work-plans/sign.md",
-    "prose-not-in-entries at example/delivery-plans/book.md",
-    "prose-not-in-entries at example/delivery-plans/shelf.md",
-    "prose-not-in-entries at example/initiatives/borrowing.md",
-    "prose-not-in-entries at example/job-cards/which-names.md",
-    "prose-not-in-entries at example/strategic-plans/first-loans.md",
-    "prose-not-in-entries at example/work-plans/label.md",
-    "prose-not-in-entries at example/work-plans/list.md",
-    "prose-not-in-entries at example/work-plans/loans.md",
-    "prose-not-in-entries at example/work-plans/sign.md",
-    "relationship-range at example/initiatives/borrowing.md"
-  ]
-}
-]
+        {
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "type: Vision\n",
+              "to": "type: Vision\ntype: Vision\n"
+            }
+          ],
+          "also": ["bad-front-matter at example/planning-vision.md"],
+          "notCertain": [
+            "initiative-serves at example/initiatives/borrowing.md",
+            "one-vision at all plans",
+            "path-to-vision at example/delivery-plans/book.md",
+            "path-to-vision at example/delivery-plans/shelf.md",
+            "path-to-vision at example/initiatives/borrowing.md",
+            "path-to-vision at example/job-cards/which-names.md",
+            "path-to-vision at example/strategic-plans/first-loans.md",
+            "path-to-vision at example/work-plans/label.md",
+            "path-to-vision at example/work-plans/list.md",
+            "path-to-vision at example/work-plans/loans.md",
+            "path-to-vision at example/work-plans/sign.md",
+            "prose-not-in-entries at example/delivery-plans/book.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/initiatives/borrowing.md",
+            "prose-not-in-entries at example/job-cards/which-names.md",
+            "prose-not-in-entries at example/strategic-plans/first-loans.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/loans.md",
+            "prose-not-in-entries at example/work-plans/sign.md",
+            "relationship-range at example/initiatives/borrowing.md"
+          ]
+        }
+      ]
     },
     {
       "rule": "initiative-vision-elsewhere",
@@ -222,7 +220,35 @@
               "place": "another/docs/guide.md"
             }
           ],
-          "also": ["one-vision at all plans"]
+          "also": [
+            "one-vision at all plans",
+            "work-plan-parent at example/work-plans/alone.md",
+            "not-agreed at example/work-plans/alone.md"
+          ]
+        },
+        {
+          "at": ["example/work-plans/alone.md"],
+          "changes": [{ "do": "a repair by itself of the notice of opening hours" }],
+          "also": [
+            "work-plan-parent at example/work-plans/alone.md",
+            "not-agreed at example/work-plans/alone.md"
+          ]
+        },
+        {
+          "at": ["example/work-plans/alone.md"],
+          "changes": [
+            { "do": "a repair by itself of the notice of opening hours" },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "    thing: {thing}",
+              "to": "    criterion: {yard-c}"
+            }
+          ],
+          "also": [
+            "work-plan-parent at example/work-plans/alone.md",
+            "not-agreed at example/work-plans/alone.md",
+            "ended-with-unmet at example/strategic-plans/yard.md"
+          ]
         }
       ],
       "twins": [
@@ -235,44 +261,60 @@
         ],
         [
           {
-            "do": "a repair by itself of the notice of opening hours"
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}\n",
+            "to": "kind: maintenance\nserves:\n  - id: {new2}\n    plan: {shelf}\nrestores:\n  - id: {new1}\n    thing: {thing}\n"
           }
         ],
-{
-  "changes": [
-    {
-      "do": "a repair by itself of the notice of opening hours"
-    },
-    {
-      "do": "another repository is read, and has its vision"
-    },
-    {
-      "move": "example/opening-hours.md",
-      "to": "another/opening-hours.md"
-    },
-    {
-      "in": "another/opening-hours.md",
-      "from": "path: example/docs/guide.md",
-      "to": "path: another/docs/guide.md"
-    },
-    {
-      "place": "another/docs/guide.md"
-    },
-    {
-      "in": "another/planning-vision.md",
-      "from": "type: Vision\n",
-      "to": "type: Vision\ntype: Vision\n"
-    }
-  ],
-  "also": [
-    "bad-front-matter at another/planning-vision.md"
-  ],
-  "notCertain": [
-    "one-vision at all plans",
-    "path-to-vision at example/work-plans/alone.md"
-  ]
-}
-]
+        {
+          "changes": [
+            {
+              "do": "a repair by itself of the notice of opening hours"
+            },
+            {
+              "do": "another repository is read, and has its vision"
+            },
+            {
+              "move": "example/opening-hours.md",
+              "to": "another/opening-hours.md"
+            },
+            {
+              "in": "another/opening-hours.md",
+              "from": "path: example/docs/guide.md",
+              "to": "path: another/docs/guide.md"
+            },
+            {
+              "place": "another/docs/guide.md"
+            },
+            {
+              "in": "another/planning-vision.md",
+              "from": "type: Vision\n",
+              "to": "type: Vision\ntype: Vision\n"
+            }
+          ],
+          "also": [
+            "bad-front-matter at another/planning-vision.md",
+            "work-plan-parent at example/work-plans/alone.md",
+            "not-agreed at example/work-plans/alone.md"
+          ],
+          "notCertain": ["one-vision at all plans", "path-to-vision at example/work-plans/alone.md"]
+        }
+      ]
     },
     {
       "rule": "link-to-itself",

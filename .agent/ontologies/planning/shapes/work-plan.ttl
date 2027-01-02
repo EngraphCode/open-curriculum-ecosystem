@@ -27,26 +27,22 @@ rule:work-plan-agreed a sh:PropertyShape ;
   dcterms:identifier "01a2b069-1257-7a9c-9c8b-e42bb05ea7e3" ;
   rdfs:comment "Counts the agreements to the plan." ;
   sh:targetClass plan:WorkPlan ;
-  sh:path plan:hasAgreement ; sh:maxCount 1 ;
+  sh:path plan:hasAgreement ; sh:maxCount 0 ;
   sh:severity sh:Violation ;
-  sh:message "A work plan has one `agreed` at most, and only where it is upkeep that stands alone, with `restores`. One that serves a delivery plan goes on under the agreement to that. A bug fix or maintenance of a thing in use needs none." .
+  sh:message "A work plan has no `agreed`. It goes ahead under the agreement to its delivery plan, or to the strategic plan above that, whatever its `kind`. Take the field out." .
 
 rule:work-plan-parent a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5a-7caf-a315-9e2399bcc54e" ;
-  rdfs:comment "Compares the kind of the work with whether the plan serves or restores, and with whether it is agreed by itself." ;
+  rdfs:comment "Looks whether the plan serves, whatever the kind of its work, and whether new work restores." ;
   sh:targetClass plan:WorkPlan ;
-  sh:or (
-    [ sh:property
-      [ sh:path plan:serves ; sh:minCount 1 ] ,
-      [ sh:path plan:hasAgreement ; sh:maxCount 0 ] ,
-      [ sh:path plan:restores ; sh:maxCount 0 ] ]
-    [ sh:property
-      [ sh:path plan:serves ; sh:maxCount 0 ] ,
-      [ sh:path plan:restores ; sh:minCount 1 ] ,
-      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix plan:maintenance ) ] ]
-  ) ;
+  sh:node [
+    sh:property [ sh:path plan:serves ; sh:minCount 1 ] ;
+    sh:or (
+      [ sh:property [ sh:path plan:restores ; sh:maxCount 0 ] ]
+      [ sh:property [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix plan:maintenance ) ] ]
+    ) ] ;
   sh:severity sh:Violation ;
-  sh:message "A work plan has either `serves`, the delivery plan that it belongs to, or `restores`, for upkeep that is one work plan by itself, and not both. Only the second kind can have `agreed`." .
+  sh:message "Every work plan has `serves`, with the delivery plan that it belongs to, whatever its `kind`: a critical advisory, a bug fix and maintenance too. For those three `restores` may stand beside it, and never in its place. New work has no `restores`. Where no delivery plan holds the work, write one first." .
 
 rule:work-plan-serves a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5a-72e0-ad02-36eb22529f34" ;
@@ -74,13 +70,12 @@ rule:work-plan-advisory a sh:NodeShape ;
   sh:targetClass plan:WorkPlan ;
   sh:or (
     [ sh:property
-      [ sh:path plan:restores ; sh:minCount 1 ] ,
-      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory ) ] ,
+      [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ] ,
       [ sh:path plan:advisory ; sh:minCount 1 ; sh:maxCount 1 ] ]
-    [ sh:not [ sh:property [ sh:path plan:restores ; sh:minCount 1 ] , [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory ) ] ] ; sh:property [ sh:path plan:advisory ; sh:maxCount 0 ] ]
+    [ sh:not [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ] ; sh:property [ sh:path plan:advisory ; sh:maxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, and any other plan has none." .
+  sh:message "A work plan with `kind: critical advisory` has exactly one `advisory`, and any other has none." .
 
 rule:work-plan-criteria a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5b-79f0-b160-af73d86195d3" ;

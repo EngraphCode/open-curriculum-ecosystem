@@ -19,7 +19,7 @@ WHERE {
   ?subject plan:readFrom ?from ;
     (plan:hasDocument|plan:hasPause|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
   ?holder (plan:path|plan:runs|plan:script) ?where .
-  # A job card that is a step of a work plan has ended as that work plan has. One by itself has a state of its own.
+  # A job card is a step of a work plan, and has ended as that work plan has.
   OPTIONAL { ?subject a plan:JobCard ; plan:serves/plan:toPlan ?job }
   BIND(COALESCE(?job, ?subject) AS ?whose)
   # Each question below is worked out once for all plans, by `OPTIONAL` or `MINUS`. `EXISTS` and `NOT EXISTS` would work it out again for every place, and take minutes.
@@ -41,7 +41,7 @@ WHERE {
         ?maker plan:writes ?made .
         FILTER(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
         MINUS { ?maker plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
-        # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
+        # A job card is a step of a work plan, and is over when that work plan is.
         MINUS { ?maker plan:serves/plan:toPlan/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
       }
     }

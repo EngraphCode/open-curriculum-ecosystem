@@ -24,13 +24,19 @@
       {
         "in": "example/work-plans/alone.md",
         "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-00000000003f\n    plan: {shelf}",
-        "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-00000000003f\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+        "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000013f\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\nserves:\n  - id: b000000a-0000-7000-8000-00000000003f\n    plan: {book}"
       },
       {
-        "in": "example/work-plans/alone.md",
-        "from": "plan: {list}",
-        "to": "plan: {sign}"
-      }
+        "in": "example/delivery-plans/book.md",
+        "from": "kind: new work\n",
+        "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+      },
+      {
+        "in": "example/work-plans/loans.md",
+        "from": "kind: new work\n",
+        "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+      },
+      { "in": "example/work-plans/alone.md", "from": "plan: {list}", "to": "plan: {sign}" }
     ],
     "the list was stopped": [
       {
@@ -42,7 +48,11 @@
     "a repair of the size of a delivery plan is live": [
       {
         "write": "example/delivery-plans/mend-1.md",
-        "text": "---\nid: d0000001-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the first tool\nstate: live\nkind: bug fix\nrestores:\n  - id: d0000001-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000001-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000001-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000001-0000-7000-8000-000000000017\n      plan: d0000001-0000-7000-8000-000000000018\n  - id: d0000001-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000001-0000-7000-8000-00000000001a\n      stopping_criterion: d0000001-0000-7000-8000-000000000015\n  - id: d0000001-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000001-0000-7000-8000-00000000001d\n      pull_request: d0000001-0000-7000-8000-00000000001e\nstages:\n  - id: d0000001-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000001-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000001-0000-7000-8000-000000000023\n            plan: d0000001-0000-7000-8000-000000000018\n---\n\n# Mend the first tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+        "text": "---\nid: d0000001-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the first tool\nstate: live\nkind: bug fix\nserves:\n  - id: d0000009-0000-7000-8000-000000000e11\n    plan: d00000f1-0000-7000-8000-000000000009\nadvances:\n  - id: d0000009-0000-7000-8000-000000000e21\n    criterion: d00000f1-0000-7000-8000-00000000000d\nrestores:\n  - id: d0000001-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000001-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000001-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000001-0000-7000-8000-000000000017\n      plan: d0000001-0000-7000-8000-000000000018\n  - id: d0000001-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000001-0000-7000-8000-00000000001a\n      stopping_criterion: d0000001-0000-7000-8000-000000000015\n  - id: d0000001-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000001-0000-7000-8000-00000000001d\n      pull_request: d0000001-0000-7000-8000-00000000001e\nstages:\n  - id: d0000001-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000001-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000001-0000-7000-8000-000000000023\n            plan: d0000001-0000-7000-8000-000000000018\n---\n\n# Mend the first tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+      },
+      {
+        "write": "example/strategic-plans/repairs-1.md",
+        "text": "---\nid: d00000f1-0000-7000-8000-000000000009\nversion: new\ntype: StrategicPlan\ntitle: The tools stay in repair, part 1\nstate: active\nappetite: 3\nserves:\n  - id: d00000f1-0000-7000-8000-00000000000a\n    plan: 01a2b000-0000-7000-8000-000000000004\ncriteria:\n  - id: d00000f1-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d00000f1-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d00000f1-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d00000f1-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d00000f1-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: new\n---\n\n# The tools stay in repair, part 1\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
       },
       {
         "write": "example/work-plans/mend-1.md",
@@ -81,17 +91,17 @@
         "to": "example/work-plans/more-1.md",
         "title": "The job of more-1"
       },
-      
+
       {
         "in": "example/delivery-plans/more-1.md",
         "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
         "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
       },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+        "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+      },
       {
         "in": "example/work-plans/more-1.md",
         "from": "plan: {shelf}",
@@ -281,7 +291,8 @@
               "from": "    plan: {label}\n",
               "to": "    plan: b000000a-0000-7000-8000-000000000028\n"
             }
-          ]
+          ],
+          "also": ["midpoint-placed at example/delivery-plans/book.md"]
         },
         {
           "at": ["example/work-plans/list.md", "example/work-plans/sign.md"],
@@ -441,7 +452,8 @@
               "from": "    plan: {label}\n",
               "to": "    plan: b000000a-0000-7000-8000-000000000028\n"
             }
-          ]
+          ],
+          "also": ["midpoint-placed at example/delivery-plans/book.md"]
         },
         {
           "at": [
@@ -584,46 +596,54 @@
             "to": "title: The loans book\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
           }
         ],
-        [
-          {
-            "copy": "example/work-plans/sign.md",
-            "to": "example/work-plans/alone.md",
-            "title": "Mend the sign"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-00000000003f\n    plan: {shelf}",
-            "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-00000000003f\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "plan: {list}",
-            "to": "plan: {label}"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "    plan: {label}\n",
-            "to": "    plan: b000000a-0000-7000-8000-000000000028\n"
-          }
-        ],
-        [
-          {
-            "do": "a repair by itself waits for the sign"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "    plan: {label}\n",
-            "to": "    plan: b000000a-0000-7000-8000-000000000028\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-            "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
-          },
-          {
-            "do": "the list was stopped"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "copy": "example/work-plans/sign.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the sign"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-00000000003f\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000013f\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\nserves:\n  - id: b000000a-0000-7000-8000-00000000003f\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            { "in": "example/work-plans/alone.md", "from": "plan: {list}", "to": "plan: {label}" },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: b000000a-0000-7000-8000-000000000028\n"
+            }
+          ],
+          "also": ["midpoint-placed at example/delivery-plans/book.md"]
+        },
+        {
+          "changes": [
+            { "do": "a repair by itself waits for the sign" },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: b000000a-0000-7000-8000-000000000028\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
+            },
+            { "do": "the list was stopped" }
+          ],
+          "also": ["midpoint-placed at example/delivery-plans/book.md"]
+        },
         [
           {
             "do": "the sign and the list stand in one stage, in two pull requests"
@@ -635,26 +655,26 @@
             "to": "example/delivery-plans/more.md",
             "title": "More of it"
           },
-{
-"copy": "example/work-plans/loans.md",
-"to": "example/work-plans/more.md",
-"title": "The job of more"
-},
-{
-"in": "example/work-plans/more.md",
-"from": "plan: {book}",
-"to": "plan: b000000a-0000-7000-8000-00000000002a"
-},
-{
-"in": "example/delivery-plans/more.md",
-"from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
-"to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-00000000005b\n"
-},
-{
-"in": "example/delivery-plans/more.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-00000000005b\n"
-},
+          {
+            "copy": "example/work-plans/loans.md",
+            "to": "example/work-plans/more.md",
+            "title": "The job of more"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "plan: {book}",
+            "to": "plan: b000000a-0000-7000-8000-00000000002a"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+            "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-00000000005b\n"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+            "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-00000000005b\n"
+          },
           {
             "in": "example/delivery-plans/book.md",
             "from": "title: The loans book\n",
@@ -761,60 +781,58 @@
             "to": "    plan: {label}\n  - id: {new7}\n    plan: b000000a-0000-7000-8000-00000000005b\n"
           }
         ],
-{
-  "changes": [
-    {
-      "in": "example/work-plans/label.md",
-      "from": "state: done\n",
-      "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {label-n}\n    criterion: {label-c}\nwaits_for:\n  - id: {new1}\n    plan: {loans}\n"
-    },
-    {
-      "in": "example/work-plans/loans.md",
-      "from": "title: Write down the loans\n",
-      "to": "title: Write down the loans\nwaits_for:\n  - id: {new2}\n    plan: {sign}\n"
-    },
-    {
-      "in": "example/work-plans/list.md",
-      "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
-      "to": "conflicts_with:\n  - id: {list-w}\n    plan: {label}\n"
-    },
-    {
-      "in": "example/work-plans/sign.md",
-      "from": "  - example/docs/guide.md\n",
-      "to": "  - example/docs/sign.md\n"
-    },
-    {
-      "in": "example/work-plans/sign.md",
-      "from": "{sign-u}\n    path: example/docs/guide.md",
-      "to": "{sign-u}\n    path: example/docs/sign.md"
-    },
-    {
-      "in": "example/work-plans/label.md",
-      "from": "state: stopped\n",
-      "to": "sate: stopped\n"
-    }
-  ],
-  "also": [
-    "unknown-key at example/work-plans/label.md"
-  ],
-  "notCertain": [
-    "first-work-plan-first at example/delivery-plans/book.md",
-    "first-work-plan-first at example/delivery-plans/shelf.md",
-    "plan-reconsider-when at example/work-plans/label.md",
-    "plan-why-dropped at example/work-plans/label.md",
-    "prose-not-in-entries at example/delivery-plans/shelf.md",
-    "prose-not-in-entries at example/work-plans/label.md",
-    "prose-not-in-entries at example/work-plans/list.md",
-    "prose-not-in-entries at example/work-plans/loans.md",
-    "stopped-names-unmet at example/work-plans/label.md",
-    "version-matches at example/work-plans/label.md",
-    "wait-cycle at example/work-plans/label.md",
-    "wait-cycle at example/work-plans/loans.md",
-    "wait-cycle at example/work-plans/sign.md",
-    "work-plan-state at example/work-plans/label.md"
-  ]
-}
-]
+        {
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {label-n}\n    criterion: {label-c}\nwaits_for:\n  - id: {new1}\n    plan: {loans}\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "title: Write down the loans\n",
+              "to": "title: Write down the loans\nwaits_for:\n  - id: {new2}\n    plan: {sign}\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
+              "to": "conflicts_with:\n  - id: {list-w}\n    plan: {label}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "  - example/docs/guide.md\n",
+              "to": "  - example/docs/sign.md\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{sign-u}\n    path: example/docs/guide.md",
+              "to": "{sign-u}\n    path: example/docs/sign.md"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: stopped\n",
+              "to": "sate: stopped\n"
+            }
+          ],
+          "also": ["unknown-key at example/work-plans/label.md"],
+          "notCertain": [
+            "first-work-plan-first at example/delivery-plans/book.md",
+            "first-work-plan-first at example/delivery-plans/shelf.md",
+            "plan-reconsider-when at example/work-plans/label.md",
+            "plan-why-dropped at example/work-plans/label.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/work-plans/label.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/loans.md",
+            "stopped-names-unmet at example/work-plans/label.md",
+            "version-matches at example/work-plans/label.md",
+            "wait-cycle at example/work-plans/label.md",
+            "wait-cycle at example/work-plans/loans.md",
+            "wait-cycle at example/work-plans/sign.md",
+            "work-plan-state at example/work-plans/label.md"
+          ]
+        }
+      ]
     },
     {
       "rule": "waits-for-dropped",
@@ -1522,10 +1540,43 @@
               "to": "state: reopened\n"
             }
           ],
-"says": {"example/work-plans/sign.md": "This plan is now `done`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `reopened`. Put the `state` back to what it was, or make a new plan `written` or `open`, and go on when that one is `done`. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan. The main branch has that one as ended: put its `state` back to that, and write what is still to do as a new plan."}
+          "says": {
+            "example/work-plans/sign.md": "This plan is now `done`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `reopened`. Put the `state` back to what it was, or make a new plan `written` or `open`, and go on when that one is `done`. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan. The main branch has that one as ended: put its `state` back to that, and write what is still to do as a new plan."
+          }
         },
-{"at": ["example/work-plans/sign.md"], "changes": [{"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/list.md", "from": "state: done\n", "to": "state: reopened\n"}, {"in": "example/work-plans/sign.md", "from": "state: done\n", "to": "state: reopened\n"}], "says": {"example/work-plans/sign.md": "This plan is now `reopened`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `reopened`. Put the `state` back to what it was, or make a new plan `written` or `open`, and go on when that one is `done`. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan. The main branch has that one as ended: put its `state` back to that, and write what is still to do as a new plan."}},
-{"at": ["example/work-plans/sign.md"], "changes": [{"do": "the list was stopped"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n"}], "says": {"example/work-plans/sign.md": "This plan is now `done`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `stopped`, and a stopped plan never meets a wait that names it. Put the `state` back to what it was, or make a new plan `written` or `open`, and let it wait for the plan that gives what that one was to give. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan."}, "also": ["waits-for-dropped at example/work-plans/sign.md"]}
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+            { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" },
+            { "mainHeldThis": true },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: done\n",
+              "to": "state: reopened\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: done\n",
+              "to": "state: reopened\n"
+            }
+          ],
+          "says": {
+            "example/work-plans/sign.md": "This plan is now `reopened`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `reopened`. Put the `state` back to what it was, or make a new plan `written` or `open`, and go on when that one is `done`. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan. The main branch has that one as ended: put its `state` back to that, and write what is still to do as a new plan."
+          }
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            { "do": "the list was stopped" },
+            { "mainHeldThis": true },
+            { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" }
+          ],
+          "says": {
+            "example/work-plans/sign.md": "This plan is now `done`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `stopped`, and a stopped plan never meets a wait that names it. Put the `state` back to what it was, or make a new plan `written` or `open`, and let it wait for the plan that gives what that one was to give. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan."
+          },
+          "also": ["waits-for-dropped at example/work-plans/sign.md"]
+        }
       ],
       "twins": [
         [
@@ -1587,7 +1638,12 @@
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
-        [{"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "state: done\n", "to": "state: reopened\n"}],
+        [
+          { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+          { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" },
+          { "mainHeldThis": true },
+          { "in": "example/work-plans/sign.md", "from": "state: done\n", "to": "state: reopened\n" }
+        ],
         [
           {
             "do": "a further plan is written in full, while the book is only named"

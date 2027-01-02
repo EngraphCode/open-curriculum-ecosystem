@@ -1,4 +1,4 @@
-# Looks, for each repair of a criterion that is to be carried out, is under way or was carried out in this change, whether the initiative above the criterion is one that is not pursued now and has not ended.
+# Looks, for each repair of a criterion that is to be carried out, is under way or was carried out in this change, whether the initiative above the criterion is one that is not pursued now and has not ended. A job card is read by the state of its work plan.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -6,8 +6,15 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject plan:restores/plan:toCriterion/^plan:hasCriterion/plan:serves/plan:toPlan ?initiative ;
-    plan:state ?now .
+  ?subject plan:restores/plan:toCriterion/^plan:hasCriterion/plan:serves/plan:toPlan ?initiative .
+  {
+    ?subject plan:state ?now .
+    BIND(?subject AS ?work)
+  } UNION {
+    ?subject a plan:JobCard ;
+      plan:serves/plan:toPlan ?work .
+    ?work plan:state ?now .
+  }
   ?initiative plan:title ?title ;
     plan:state ?paused .
   FILTER NOT EXISTS { ?paused rdf:type/rdfs:subClassOf* plan:StartedState }
@@ -21,7 +28,7 @@ WHERE {
   }
   FILTER NOT EXISTS {
     ?now rdf:type/rdfs:subClassOf* plan:EndedState .
-    GRAPH plan:onMain { ?subject plan:state ?was }
+    GRAPH plan:onMain { ?work plan:state ?was }
     ?was rdf:type/rdfs:subClassOf* plan:EndedState .
   }
   BIND(sh:Violation AS ?severity)

@@ -74,36 +74,10 @@ describe('the check of plans', () => {
         'Goals that no delivery plan advances yet (0)',
         'none',
         'A goal may be on this list, or missing from it, because of a plan with an error.',
-        '',
-        'Goes ahead without an agreement of its own (0)',
-        'none',
-        'A plan with an error may be missing from this list, or be on it although it is refused.',
       ],
       errors: [],
       written: {},
     });
-  });
-
-  it('names under an error the upkeep that has no agreement of its own', async () => {
-    const { exitCode, output } = await runPlans(
-      {
-        ...ontologyTree,
-        ...plans,
-        '/plans/work-plan.ttl': workPlanTurtle({ proofKind: 'reading' }),
-        [`${IN}/queries/answers/without-an-agreement.rq`]: `PREFIX plan: <https://example.org/oce/planning#>
-SELECT ?plan ?title ("maintenance" AS ?kind) ("open" AS ?state) (?plan AS ?thing) (?title AS ?thingTitle) (false AS ?covered)
-WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
-      },
-      '--root',
-      'alpha=/plans',
-    );
-
-    expect(exitCode).toBe(1);
-    expect(output.slice(-3)).toStrictEqual([
-      'Goes ahead without an agreement of its own (1)',
-      '- The terms (alpha/plans/delivery-plan.ttl): maintenance, open. It restores The terms (alpha/plans/delivery-plan.ttl)',
-      'A plan with an error may be missing from this list, or be on it although it is refused.',
-    ]);
   });
 
   it('names under an error each goal that no delivery plan advances yet, and says what may be missing', async () => {
@@ -126,21 +100,16 @@ SELECT ?plan ?title ("It is lent." AS ?text) WHERE { ?plan a plan:DeliveryPlan ;
         'Goals that no delivery plan advances yet (1)',
         '- The terms (alpha/plans/delivery-plan.ttl): "It is lent."',
         'A goal may be on this list, or missing from it, because of a plan with an error.',
-        '',
-        'Goes ahead without an agreement of its own (0)',
       ].join('\n'),
     );
   });
 
-  it('does not name among them a plan that has a fault and was read in part, and names it as such', async () => {
+  it('names a plan that has a fault and was read in part as such, and what is linked with it', async () => {
     const { output } = await runPlans(
       {
         ...ontologyTree,
         ...plans,
         '/plans/delivery-plan.ttl': unread('1'),
-        [`${IN}/queries/answers/without-an-agreement.rq`]: `PREFIX plan: <https://example.org/oce/planning#>
-SELECT ?plan ?title ("maintenance" AS ?kind) ("open" AS ?state) (?plan AS ?thing) (?title AS ?thingTitle) (false AS ?covered)
-WHERE { ?plan plan:title ?title }`,
       },
       '--root',
       'alpha=/plans',
@@ -150,7 +119,6 @@ WHERE { ?plan plan:title ?title }`,
       expect.stringMatching(/^- alpha\/plans\/delivery-plan\.ttl: unknown-key: /u),
       '- The terms (alpha/plans/delivery-plan.ttl)',
       '- Write the terms (alpha/plans/work-plan.ttl)',
-      '- Write the terms (alpha/plans/work-plan.ttl): maintenance, open. It restores Write the terms (alpha/plans/work-plan.ttl)',
     ]);
   });
 
@@ -184,9 +152,6 @@ WHERE { ?plan plan:title ?title }`,
         '',
         'Proofs that nobody writes yet (1)',
         '- The terms (alpha/plans/delivery-plan.ttl): the `test` of "It is lent." names no file in `runs` yet',
-        '',
-        'Goes ahead without an agreement of its own (0)',
-        'none',
         '',
         'What serves what (2)',
         '- The terms (alpha/plans/delivery-plan.ttl)',
@@ -306,10 +271,6 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       'Goals that no delivery plan advances yet (0)',
       'none',
       'A goal may be on this list, or missing from it, because of a plan with an error.',
-      '',
-      'Goes ahead without an agreement of its own (0)',
-      'none',
-      'A plan with an error may be missing from this list, or be on it although it is refused.',
     ]);
   });
 

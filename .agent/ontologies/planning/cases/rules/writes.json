@@ -44,7 +44,7 @@
       {
         "in": "example/delivery-plans/more-1.md",
         "from": "kind: bug fix\nserves:\n  - id: b000000a-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b000000a-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
-        "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
+        "to": "kind: bug fix\nrestores:\n  - id: d0000009-0000-7000-8000-00000000012b\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b000000a-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n"
       },
       {
         "in": "example/delivery-plans/more-1.md",
@@ -182,79 +182,9 @@
         },
         {
           "at": ["example/work-plans/list.md", "example/work-plans/sign.md"],
-          "changes": [
-            {
-              "do": "a second live delivery plan, with a job of its own"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        },
-        {
-          "at": ["example/work-plans/alone.md"],
-          "changes": [
-            {
-              "copy": "example/work-plans/list.md",
-              "to": "example/work-plans/alone.md",
-              "title": "Mend the list"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-              "to": "  - example/shelf/alone.md"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-            },
-            {
-              "copy": "example/work-plans/list.md",
-              "to": "example/work-plans/beside.md",
-              "title": "Mend the names"
-            },
-            {
-              "in": "example/work-plans/beside.md",
-              "from": "kind: new work\nserves:\n  - id: b000000b-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000b-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
-            },
-            {
-              "in": "example/work-plans/beside.md",
-              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-              "to": "  - example/shelf/alone.md"
-            },
-            {
-              "in": "example/work-plans/beside.md",
-              "from": "b000000b-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b000000b-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "state: live\n",
-              "to": "state: done\n"
-            },
-            {
-              "in": "example/work-plans/list.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
-            },
-            {
-              "in": "example/work-plans/sign.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
-            },
-            {
-              "keep": "agreement",
-              "of": "example/delivery-plans/shelf.md"
-            }
-          ]
+          "changes": [{ "do": "a second live delivery plan, with a job of its own" }],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
+          "alsoAsks": ["cap-live-in-strategic-plan at example/strategic-plans/first-loans.md"]
         },
         {
           "at": ["example/work-plans/list.md"],
@@ -264,11 +194,7 @@
               "from": "state: live\n",
               "to": "state: written\n"
             },
-            {
-              "in": "example/work-plans/label.md",
-              "from": "state: done\n",
-              "to": "state: open\n"
-            },
+            { "in": "example/work-plans/label.md", "from": "state: done\n", "to": "state: open\n" },
             {
               "do": "the sign waits for the label and not for the list, and stands in the same stage"
             }
@@ -316,16 +242,8 @@
         {
           "at": ["example/work-plans/label.md"],
           "changes": [
-            {
-              "in": "example/work-plans/label.md",
-              "from": "state: done\n",
-              "to": "state: open\n"
-            },
-            {
-              "in": "example/work-plans/list.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
-            },
+            { "in": "example/work-plans/label.md", "from": "state: done\n", "to": "state: open\n" },
+            { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
             {
               "in": "example/work-plans/list.md",
               "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
@@ -356,11 +274,7 @@
               "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
               "to": ""
             },
-            {
-              "in": "example/work-plans/list.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
-            }
+            { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" }
           ]
         },
         {
@@ -452,24 +366,16 @@
         ],
         {
           "changes": [
-            {
-              "mainHeldThis": true
-            },
+            { "mainHeldThis": true },
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "state: live\n",
               "to": "state: yielded\n"
             },
-            {
-              "keep": "agreement",
-              "of": "example/delivery-plans/shelf.md"
-            },
-            {
-              "do": "a second live delivery plan, with a job of its own"
-            }
+            { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
+            { "do": "a second live delivery plan, with a job of its own" }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
-          "alsoAsks": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
           "changes": [
@@ -505,7 +411,8 @@
             "conflicting-both-live at example/delivery-plans/more-1.md",
             "conflicting-both-live at example/delivery-plans/shelf.md",
             "ended-with-unmet at example/strategic-plans/yard.md"
-          ]
+          ],
+          "alsoAsks": ["cap-live-in-strategic-plan at example/strategic-plans/first-loans.md"]
         },
         {
           "changes": [
@@ -525,7 +432,8 @@
             "conflicting-both-live at example/delivery-plans/more-1.md",
             "conflicting-both-live at example/delivery-plans/shelf.md",
             "ended-with-unmet at example/strategic-plans/yard.md"
-          ]
+          ],
+          "alsoAsks": ["cap-live-in-strategic-plan at example/strategic-plans/first-loans.md"]
         },
         [
           {
@@ -629,63 +537,61 @@
             "to": "{list-u}\n    path: example/docs/list.md"
           }
         ],
-{
-  "changes": [
-    {
-      "copy": "example/work-plans/label.md",
-      "to": "example/work-plans/plane.md",
-      "title": "Plane the boards"
-    },
-    {
-      "copy": "example/work-plans/label.md",
-      "to": "example/work-plans/saw.md",
-      "title": "Saw the boards"
-    },
-    {
-      "in": "example/work-plans/plane.md",
-      "from": "state: done\n",
-      "to": "state: open\n"
-    },
-    {
-      "in": "example/work-plans/saw.md",
-      "from": "state: done\n",
-      "to": "state: open\n"
-    },
-    {
-      "in": "example/work-plans/list.md",
-      "from": "waits_for:\n",
-      "to": "waits_for:\n  - id: {new1}\n    plan: b000000a-0000-7000-8000-000000000018\n"
-    },
-    {
-      "in": "example/work-plans/plane.md",
-      "from": "title: Plane the boards\n",
-      "to": "title: Plane the boards\nwaits_for:\n  - id: {new2}\n    plan: b000000b-0000-7000-8000-000000000018\n"
-    },
-    {
-      "in": "example/work-plans/saw.md",
-      "from": "title: Saw the boards\n",
-      "to": "title: Saw the boards\nwaits_for:\n  - id: {new3}\n    plan: {label}\n"
-    },
-    {
-      "in": "example/work-plans/plane.md",
-      "from": "type: WorkPlan\n",
-      "to": "type: WorkPlan\ntype: WorkPlan\n"
-    }
-  ],
-  "also": [
-    "bad-front-matter at example/work-plans/plane.md"
-  ],
-  "notCertain": [
-    "prose-not-in-entries at example/delivery-plans/shelf.md",
-    "prose-not-in-entries at example/work-plans/list.md",
-    "prose-not-in-entries at example/work-plans/saw.md",
-    "relationship-range at example/work-plans/list.md",
-    "work-plan-waits-for at example/work-plans/list.md",
-    "writes-together at example/work-plans/list.md",
-    "writes-together at example/work-plans/sign.md"
-  ]
-}
-]
+        {
+          "changes": [
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/plane.md",
+              "title": "Plane the boards"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/saw.md",
+              "title": "Saw the boards"
+            },
+            {
+              "in": "example/work-plans/plane.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            },
+            {
+              "in": "example/work-plans/saw.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "waits_for:\n",
+              "to": "waits_for:\n  - id: {new1}\n    plan: b000000a-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/plane.md",
+              "from": "title: Plane the boards\n",
+              "to": "title: Plane the boards\nwaits_for:\n  - id: {new2}\n    plan: b000000b-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/saw.md",
+              "from": "title: Saw the boards\n",
+              "to": "title: Saw the boards\nwaits_for:\n  - id: {new3}\n    plan: {label}\n"
+            },
+            {
+              "in": "example/work-plans/plane.md",
+              "from": "type: WorkPlan\n",
+              "to": "type: WorkPlan\ntype: WorkPlan\n"
+            }
+          ],
+          "also": ["bad-front-matter at example/work-plans/plane.md"],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "prose-not-in-entries at example/work-plans/saw.md",
+            "relationship-range at example/work-plans/list.md",
+            "work-plan-waits-for at example/work-plans/list.md",
+            "writes-together at example/work-plans/list.md",
+            "writes-together at example/work-plans/sign.md"
+          ]
+        }
+      ]
     },
     {
       "rule": "update-after-within",
@@ -1548,41 +1454,39 @@
             "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
           }
         ],
-{
-  "changes": [
-    {
-      "noPlace": "example/shelf/labels.md"
-    },
-    {
-      "in": "example/work-plans/label.md",
-      "from": "state: done\n",
-      "to": "state: open\n"
-    },
-    {
-      "in": "example/work-plans/sign.md",
-      "from": "{sign-f}\n    path: example/docs/guide.md",
-      "to": "{sign-f}\n    path: example/shelf/labels.md"
-    },
-    {
-      "in": "example/work-plans/label.md",
-      "from": "type: WorkPlan\n",
-      "to": "type: WorkPlan\ntype: WorkPlan\n"
-    }
-  ],
-  "also": [
-    "bad-front-matter at example/work-plans/label.md"
-  ],
-  "notCertain": [
-    "prose-not-in-entries at example/delivery-plans/shelf.md",
-    "prose-not-in-entries at example/work-plans/list.md",
-    "pull-request-carries-own at example/delivery-plans/shelf.md",
-    "reads-first-what-is-there at example/work-plans/sign.md",
-    "relationship-range at example/delivery-plans/shelf.md",
-    "relationship-range at example/work-plans/list.md",
-    "work-plan-waits-for at example/work-plans/list.md"
-  ]
-}
-]
+        {
+          "changes": [
+            {
+              "noPlace": "example/shelf/labels.md"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{sign-f}\n    path: example/docs/guide.md",
+              "to": "{sign-f}\n    path: example/shelf/labels.md"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "type: WorkPlan\n",
+              "to": "type: WorkPlan\ntype: WorkPlan\n"
+            }
+          ],
+          "also": ["bad-front-matter at example/work-plans/label.md"],
+          "notCertain": [
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "pull-request-carries-own at example/delivery-plans/shelf.md",
+            "reads-first-what-is-there at example/work-plans/sign.md",
+            "relationship-range at example/delivery-plans/shelf.md",
+            "relationship-range at example/work-plans/list.md",
+            "work-plan-waits-for at example/work-plans/list.md"
+          ]
+        }
+      ]
     }
   ]
 }

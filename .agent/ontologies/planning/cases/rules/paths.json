@@ -608,7 +608,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -760,8 +760,35 @@
             }
           ]
         },
-{"at": ["in no plan (https://example.org/oce/planning#aWait)", "in no plan (https://example.org/oce/planning#bWait)"], "changes": [{"do": "another repository is read, and keeps its plans in a folder"}, {"do": "another repository has an initiative of its own"}, {"ontology": "planning.ttl", "from": "plan:ToldWait a owl:Class ;", "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:aWait , plan:bWait .\nplan:bEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/b000000b-0000-7000-8000-000000000004> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait <https://example.org/oce/planning/{new5}> ; plan:tellsNoWait <https://example.org/oce/planning/{new6}> .\n<https://example.org/oce/planning/{new5}> a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\n<https://example.org/oce/planning/{new6}> a plan:ToldNoWait ; plan:firstThing plan:ownersYes ; plan:thenThing plan:outsideEvent .\nplan:aWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new5}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing plan:outsideEvent ; plan:thenThing <https://example.org/oce/planning/{new6}> ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"}, {"stampOntology": true}]},
-{"at": ["in no plan (https://example.org/oce/planning#aWait)"], "changes": [{"do": "another repository is read, and keeps its plans in a folder"}, {"do": "another repository has an initiative of its own"}, {"ontology": "planning.ttl", "from": "plan:ToldWait a owl:Class ;", "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:aWait .\n<https://example.org/oce/planning/{new5}> a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/b000000b-0000-7000-8000-000000000004> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:noMeaning .\nplan:aWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new5}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"}, {"stampOntology": true}]}
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)",
+            "in no plan (https://example.org/oce/planning#bWait)"
+          ],
+          "changes": [
+            { "do": "another repository is read, and keeps its plans in a folder" },
+            { "do": "another repository has an initiative of its own" },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ToldWait a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:aWait , plan:bWait .\nplan:bEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/b000000b-0000-7000-8000-000000000004> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait <https://example.org/oce/planning/{new5}> ; plan:tellsNoWait <https://example.org/oce/planning/{new6}> .\n<https://example.org/oce/planning/{new5}> a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\n<https://example.org/oce/planning/{new6}> a plan:ToldNoWait ; plan:firstThing plan:ownersYes ; plan:thenThing plan:outsideEvent .\nplan:aWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new5}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing plan:outsideEvent ; plan:thenThing <https://example.org/oce/planning/{new6}> ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"
+            },
+            { "stampOntology": true }
+          ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aWait)"],
+          "changes": [
+            { "do": "another repository is read, and keeps its plans in a folder" },
+            { "do": "another repository has an initiative of its own" },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ToldWait a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:aWait .\n<https://example.org/oce/planning/{new5}> a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/b000000b-0000-7000-8000-000000000004> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:noMeaning .\nplan:aWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new5}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"
+            },
+            { "stampOntology": true }
+          ]
+        }
       ],
       "twins": [
         [
@@ -891,36 +918,52 @@
             "stampOntology": true
           }
         ],
-[{"do": "another repository is read, and keeps its plans in a folder"}, {"do": "another repository has an initiative of its own"}, {"ontology": "planning.ttl", "from": "plan:ToldWait a owl:Class ;", "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:aWait , plan:bWait .\nplan:bEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{init}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait <https://example.org/oce/planning/{new5}> ; plan:tellsNoWait <https://example.org/oce/planning/{new6}> .\n<https://example.org/oce/planning/{new5}> a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\n<https://example.org/oce/planning/{new6}> a plan:ToldNoWait ; plan:firstThing plan:ownersYes ; plan:thenThing plan:outsideEvent .\nplan:aWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new5}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing plan:outsideEvent ; plan:thenThing <https://example.org/oce/planning/{new6}> ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"}, {"stampOntology": true}],
-[{"do": "another repository is read, and keeps its plans in a folder"}, {"do": "another repository has an initiative of its own"}, {"ontology": "planning.ttl", "from": "plan:ToldWait a owl:Class ;", "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:aWait .\n<https://example.org/oce/planning/{new5}> a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{init}> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:noMeaning .\nplan:aWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new5}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"}, {"stampOntology": true}],
-{
-  "changes": [
-    {
-      "place": "example/work-plans/loans.md",
-      "holdsPlan": true
-    },
-    {
-      "in": "example/work-plans/list.md",
-      "from": "title: List the tools\n",
-      "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/work-plans/loans.md\n"
-    },
-    {
-      "in": "example/work-plans/loans.md",
-      "from": "type: WorkPlan\n",
-      "to": "type: WorkPlan\ntype: WorkPlan\n"
-    }
-  ],
-  "also": [
-    "bad-front-matter at example/work-plans/loans.md"
-  ],
-  "notCertain": [
-    "plan-not-in-folder at example/work-plans/list.md",
-    "prose-not-in-entries at example/delivery-plans/book.md",
-    "pull-request-carries-own at example/delivery-plans/book.md",
-    "relationship-range at example/delivery-plans/book.md"
-  ]
-}
-]
+        [
+          { "do": "another repository is read, and keeps its plans in a folder" },
+          { "do": "another repository has an initiative of its own" },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:ToldWait a owl:Class ;",
+            "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:aWait , plan:bWait .\nplan:bEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{init}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait <https://example.org/oce/planning/{new5}> ; plan:tellsNoWait <https://example.org/oce/planning/{new6}> .\n<https://example.org/oce/planning/{new5}> a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\n<https://example.org/oce/planning/{new6}> a plan:ToldNoWait ; plan:firstThing plan:ownersYes ; plan:thenThing plan:outsideEvent .\nplan:aWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new5}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing plan:outsideEvent ; plan:thenThing <https://example.org/oce/planning/{new6}> ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"
+          },
+          { "stampOntology": true }
+        ],
+        [
+          { "do": "another repository is read, and keeps its plans in a folder" },
+          { "do": "another repository has an initiative of its own" },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:ToldWait a owl:Class ;",
+            "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:aWait .\n<https://example.org/oce/planning/{new5}> a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{init}> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:noMeaning .\nplan:aWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new5}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"
+          },
+          { "stampOntology": true }
+        ],
+        {
+          "changes": [
+            {
+              "place": "example/work-plans/loans.md",
+              "holdsPlan": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/work-plans/loans.md\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "type: WorkPlan\n",
+              "to": "type: WorkPlan\ntype: WorkPlan\n"
+            }
+          ],
+          "also": ["bad-front-matter at example/work-plans/loans.md"],
+          "notCertain": [
+            "plan-not-in-folder at example/work-plans/list.md",
+            "prose-not-in-entries at example/delivery-plans/book.md",
+            "pull-request-carries-own at example/delivery-plans/book.md",
+            "relationship-range at example/delivery-plans/book.md"
+          ]
+        }
+      ]
     },
     {
       "rule": "place-not-found",
@@ -1642,7 +1685,7 @@
             {
               "in": "example/delivery-plans/more-1.md",
               "from": "kind: bug fix\nserves:\n  - id: b000000a-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b000000a-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
+              "to": "kind: bug fix\nrestores:\n  - id: d0000009-0000-7000-8000-00000000012b\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b000000a-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n"
             },
             {
               "in": "example/delivery-plans/more-1.md",
@@ -1946,41 +1989,39 @@
             "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
           }
         ],
-{
-  "changes": [
-    {
-      "noPlace": "example/shelf/labels.md"
-    },
-    {
-      "in": "example/work-plans/label.md",
-      "from": "state: done\n",
-      "to": "state: open\n"
-    },
-    {
-      "in": "example/work-plans/sign.md",
-      "from": "title: Put up the sign\n",
-      "to": "title: Put up the sign\ndocuments:\n  - id: {new1}\n    path: example/shelf/labels.md\n"
-    },
-    {
-      "in": "example/work-plans/label.md",
-      "from": "type: WorkPlan\n",
-      "to": "type: WorkPlan\ntype: WorkPlan\n"
-    }
-  ],
-  "also": [
-    "bad-front-matter at example/work-plans/label.md"
-  ],
-  "notCertain": [
-    "place-not-found at example/work-plans/sign.md",
-    "prose-not-in-entries at example/delivery-plans/shelf.md",
-    "prose-not-in-entries at example/work-plans/list.md",
-    "pull-request-carries-own at example/delivery-plans/shelf.md",
-    "relationship-range at example/delivery-plans/shelf.md",
-    "relationship-range at example/work-plans/list.md",
-    "work-plan-waits-for at example/work-plans/list.md"
-  ]
-}
-]
+        {
+          "changes": [
+            {
+              "noPlace": "example/shelf/labels.md"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\ndocuments:\n  - id: {new1}\n    path: example/shelf/labels.md\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "type: WorkPlan\n",
+              "to": "type: WorkPlan\ntype: WorkPlan\n"
+            }
+          ],
+          "also": ["bad-front-matter at example/work-plans/label.md"],
+          "notCertain": [
+            "place-not-found at example/work-plans/sign.md",
+            "prose-not-in-entries at example/delivery-plans/shelf.md",
+            "prose-not-in-entries at example/work-plans/list.md",
+            "pull-request-carries-own at example/delivery-plans/shelf.md",
+            "relationship-range at example/delivery-plans/shelf.md",
+            "relationship-range at example/work-plans/list.md",
+            "work-plan-waits-for at example/work-plans/list.md"
+          ]
+        }
+      ]
     },
     {
       "rule": "path-form",

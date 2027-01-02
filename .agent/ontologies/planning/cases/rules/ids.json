@@ -85,8 +85,11 @@
               "of": "example/delivery-plans/shelf.md"
             }
           ],
-          "also": ["agreed-text at example/delivery-plans/shelf.md", "relationship-range at example/delivery-plans/shelf.md",
-"version-matches at example/delivery-plans/shelf.md"]
+          "also": [
+            "agreed-text at example/delivery-plans/shelf.md",
+            "relationship-range at example/delivery-plans/shelf.md",
+            "version-matches at example/delivery-plans/shelf.md"
+          ]
         }
       ],
       "twins": [
@@ -102,9 +105,42 @@
     {
       "rule": "version-matches",
       "refused": [
-        {"at": ["example/work-plans/list.md"], "changes": [{"in": "example/work-plans/list.md", "from": "saves a question", "to": "saves two questions"}, {"keep": "version", "of": "example/work-plans/list.md"}], "says": {"example/work-plans/list.md": "The text of this file has changed and its `version` has not. Run `pnpm agent-tools:plans --stamp` with the same roots. If a job card that the main branch has was changed in more than its `state` and its `requests`, put it back instead."}},
-{"at": ["example/delivery-plans/book.md"], "changes": [{"in": "example/delivery-plans/book.md", "from": "    text: Nobody has used it after two open mornings.\n", "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"}, {"keep": "version", "of": "example/delivery-plans/book.md"}]},
-{"at": ["example/job-cards/which-names.md"], "changes": [{"in": "example/job-cards/which-names.md", "from": "type: JobCard\n", "to": "type: JobCard\nrequests:\n  - id: {new1}\n    request: {request}\n"}, {"keep": "version", "of": "example/job-cards/which-names.md"}]}
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "saves a question",
+              "to": "saves two questions"
+            },
+            { "keep": "version", "of": "example/work-plans/list.md" }
+          ],
+          "says": {
+            "example/work-plans/list.md": "The text of this file has changed and its `version` has not. Run `pnpm agent-tools:plans --stamp` with the same roots. If a job card that the main branch has was changed in more than its `state` and its `requests`, put it back instead."
+          }
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+            },
+            { "keep": "version", "of": "example/delivery-plans/book.md" }
+          ]
+        },
+        {
+          "at": ["example/job-cards/which-names.md"],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "type: JobCard\n",
+              "to": "type: JobCard\nrequests:\n  - id: {new1}\n    request: {request}\n"
+            },
+            { "keep": "version", "of": "example/job-cards/which-names.md" }
+          ]
+        }
       ],
       "twins": [
         [
@@ -125,8 +161,21 @@
             "of": "example/work-plans/list.md"
           }
         ],
-[{"in": "example/delivery-plans/book.md", "from": "    text: Nobody has used it after two open mornings.\n", "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"}],
-[{"in": "example/job-cards/which-names.md", "from": "type: JobCard\n", "to": "type: JobCard\nrequests:\n  - id: {new1}\n    request: {request}\n"}, {"keep": "card id", "of": "example/job-cards/which-names.md"}]
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "type: JobCard\n",
+            "to": "type: JobCard\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          },
+          { "keep": "card id", "of": "example/job-cards/which-names.md" }
+        ]
       ]
     },
     {
@@ -197,7 +246,9 @@
               "id": "b0000009-0000-7000-8000-000000000009"
             }
           ],
-"also": ["plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"]
+          "also": [
+            "plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
+          ]
         },
         {
           "at": ["example/strategic-plans/anew.md"],
@@ -213,7 +264,9 @@
               "to": "example/strategic-plans/anew.md"
             }
           ],
-"also": ["plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"]
+          "also": [
+            "plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
+          ]
         },
         {
           "at": ["other/strategic-plans/anew.md"],
@@ -232,7 +285,10 @@
               "do": "another repository is read, and its plans may link to this one"
             }
           ],
-"also": ["plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)", "plan-not-in-folder at other/strategic-plans/anew.md"]
+          "also": [
+            "plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)",
+            "plan-not-in-folder at other/strategic-plans/anew.md"
+          ]
         },
         {
           "at": ["example/strategic-plans/anew.md"],
@@ -258,7 +314,9 @@
               "to": "example/strategic-plans/anew.md"
             }
           ],
-"also": ["plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"]
+          "also": [
+            "plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
+          ]
         },
         {
           "at": ["other/strategic-plans/anew.md"],
@@ -287,7 +345,10 @@
               "do": "another repository is read, and its plans may link to this one"
             }
           ],
-"also": ["plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)", "plan-not-in-folder at other/strategic-plans/anew.md"]
+          "also": [
+            "plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)",
+            "plan-not-in-folder at other/strategic-plans/anew.md"
+          ]
         },
         {
           "at": ["example/strategic-plans/anew.md"],
@@ -314,7 +375,9 @@
               "to": "serves:\n  - id: b000000a-"
             }
           ],
-"also": ["plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"]
+          "also": [
+            "plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
+          ]
         }
       ],
       "twins": [
@@ -336,7 +399,30 @@
             "id": "{new1}"
           }
         ],
-        {"changes": [{"do": "main has a second strategic plan, a sketch"}, {"copy": "example/strategic-plans/first-loans.md", "to": "example/strategic-plans/anew.md", "title": "Other loans"}, {"remove": "example/strategic-plans/more.md"}, {"in": "example/strategic-plans/anew.md", "from": "state: active", "to": "state: sketch"}, {"in": "example/strategic-plans/anew.md", "from": "serves:\n  - id: b000000b-", "to": "serves:\n  - id: b000000a-"}], "also": ["plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"]},
+        {
+          "changes": [
+            { "do": "main has a second strategic plan, a sketch" },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/anew.md",
+              "title": "Other loans"
+            },
+            { "remove": "example/strategic-plans/more.md" },
+            {
+              "in": "example/strategic-plans/anew.md",
+              "from": "state: active",
+              "to": "state: sketch"
+            },
+            {
+              "in": "example/strategic-plans/anew.md",
+              "from": "serves:\n  - id: b000000b-",
+              "to": "serves:\n  - id: b000000a-"
+            }
+          ],
+          "also": [
+            "plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)"
+          ]
+        },
         [
           {
             "mainHeldThis": true
@@ -346,76 +432,155 @@
             "to": "example/delivery-plans/more.md",
             "title": "The loans book"
           },
-{
-"copy": "example/work-plans/loans.md",
-"to": "example/work-plans/more.md",
-"title": "The job of more"
-},
-{
-"in": "example/work-plans/more.md",
-"from": "plan: {book}",
-"to": "plan: b000000a-0000-7000-8000-00000000002a"
-},
-{
-"in": "example/delivery-plans/more.md",
-"from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
-"to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-00000000005b\n"
-},
-{
-"in": "example/delivery-plans/more.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-00000000005b\n"
-}
+          {
+            "copy": "example/work-plans/loans.md",
+            "to": "example/work-plans/more.md",
+            "title": "The job of more"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "plan: {book}",
+            "to": "plan: b000000a-0000-7000-8000-00000000002a"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+            "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-00000000005b\n"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+            "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-00000000005b\n"
+          }
         ],
-        {"changes": [{"copy": "example/strategic-plans/first-loans.md", "to": "example/strategic-plans/anew.md", "title": "More loans"}, {"in": "example/strategic-plans/anew.md", "from": "state: active", "to": "state: sketch"}, {"do": "main has a second strategic plan, a sketch"}, {"remove": "example/strategic-plans/more.md"}], "also": ["plan-left-main at in no plan (https://example.org/oce/planning/b000000b-0000-7000-8000-000000000009)"]},
-        {"changes": [{"mainHeldThis": true}, {"in": "example/job-cards/which-names.md", "from": "Somebody has to look at each pair.", "to": "Somebody looks at each pair."}], "also": ["plan-left-main at in no plan (https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2)"]},
-        {"changes": [{"mainHeldThis": true}, {"remove": "example/work-plans/list.md"}, {"write": "example/work-plans/names.md", "text": "{{a work plan with the id of the list}}"}, {"in": "example/work-plans/names.md", "from": "id: {list}\n", "to": "id: {new7}\n"}, {"in": "example/work-plans/names.md", "from": "{list-serves}", "to": "{new8}"}, {"in": "example/work-plans/sign.md", "from": "plan: {list}", "to": "plan: {new7}"}, {"in": "example/job-cards/which-names.md", "from": "plan: {list}", "to": "plan: {new7}"}, {"in": "example/delivery-plans/shelf.md", "from": "plan: {list}", "to": "plan: {new7}"}, {"in": "example/delivery-plans/shelf.md", "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n", "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"}], "also": ["plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025)", "plan-left-main at in no plan (https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2)"]},
-        {"changes": [{"mainHeldThis": true}, {"copy": "example/strategic-plans/first-loans.md", "to": "example/strategic-plans/anew.md", "title": "The loans book"}, {"in": "example/strategic-plans/anew.md", "from": "state: active", "to": "state: sketch"}, {"remove": "example/delivery-plans/book.md"}, {"remove": "example/work-plans/loans.md"}], "also": ["plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)", "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000005b)"]},
-{
-  "changes": [
-    {
-      "copy": "example/strategic-plans/first-loans.md",
-      "to": "example/strategic-plans/more.md",
-      "title": "More loans"
-    },
-    {
-      "in": "example/strategic-plans/more.md",
-      "from": "state: active",
-      "to": "state: sketch"
-    },
-    {
-      "in": "example/strategic-plans/more.md",
-      "from": "agreed:\n  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2d349-6980-7d2b-8068-183c633fa052\n",
-      "to": ""
-    },
-    {
-      "mainHeldThis": true
-    },
-    {
-      "copy": "example/strategic-plans/more.md",
-      "to": "example/strategic-plans/again.md",
-      "title": "More loans"
-    },
-    {
-      "move": "example/strategic-plans/more.md",
-      "to": "example/strategic-plans/later.md"
-    },
-    {
-      "in": "example/strategic-plans/later.md",
-      "from": "---\nid: b000000a-0000-7000-8000-000000000009\n",
-      "to": "---\n"
-    }
-  ],
-  "also": [
-    "bad-id at example/strategic-plans/later.md"
-  ],
-  "notCertain": [
-    "id-changed at example/strategic-plans/again.md",
-    "plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)",
-    "prose-not-in-entries at example/initiatives/borrowing.md"
-  ]
-}
-]
+        {
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/anew.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/anew.md",
+              "from": "state: active",
+              "to": "state: sketch"
+            },
+            { "do": "main has a second strategic plan, a sketch" },
+            { "remove": "example/strategic-plans/more.md" }
+          ],
+          "also": [
+            "plan-left-main at in no plan (https://example.org/oce/planning/b000000b-0000-7000-8000-000000000009)"
+          ]
+        },
+        {
+          "changes": [
+            { "mainHeldThis": true },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "Somebody has to look at each pair.",
+              "to": "Somebody looks at each pair."
+            }
+          ],
+          "also": [
+            "plan-left-main at in no plan (https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2)"
+          ]
+        },
+        {
+          "changes": [
+            { "mainHeldThis": true },
+            { "remove": "example/work-plans/list.md" },
+            {
+              "write": "example/work-plans/names.md",
+              "text": "{{a work plan with the id of the list}}"
+            },
+            { "in": "example/work-plans/names.md", "from": "id: {list}\n", "to": "id: {new7}\n" },
+            { "in": "example/work-plans/names.md", "from": "{list-serves}", "to": "{new8}" },
+            { "in": "example/work-plans/sign.md", "from": "plan: {list}", "to": "plan: {new7}" },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "plan: {list}",
+              "to": "plan: {new7}"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "plan: {list}",
+              "to": "plan: {new7}"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+            }
+          ],
+          "also": [
+            "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025)",
+            "plan-left-main at in no plan (https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2)"
+          ]
+        },
+        {
+          "changes": [
+            { "mainHeldThis": true },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/anew.md",
+              "title": "The loans book"
+            },
+            {
+              "in": "example/strategic-plans/anew.md",
+              "from": "state: active",
+              "to": "state: sketch"
+            },
+            { "remove": "example/delivery-plans/book.md" },
+            { "remove": "example/work-plans/loans.md" }
+          ],
+          "also": [
+            "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)",
+            "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000005b)"
+          ]
+        },
+        {
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: active",
+              "to": "state: sketch"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "agreed:\n  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2d349-6980-7d2b-8068-183c633fa052\n",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "copy": "example/strategic-plans/more.md",
+              "to": "example/strategic-plans/again.md",
+              "title": "More loans"
+            },
+            {
+              "move": "example/strategic-plans/more.md",
+              "to": "example/strategic-plans/later.md"
+            },
+            {
+              "in": "example/strategic-plans/later.md",
+              "from": "---\nid: b000000a-0000-7000-8000-000000000009\n",
+              "to": "---\n"
+            }
+          ],
+          "also": ["bad-id at example/strategic-plans/later.md"],
+          "notCertain": [
+            "id-changed at example/strategic-plans/again.md",
+            "plan-left-main at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000009)",
+            "prose-not-in-entries at example/initiatives/borrowing.md"
+          ]
+        }
+      ]
     },
     {
       "rule": "card-never-changed",
@@ -456,7 +621,22 @@
             }
           ]
         },
-{"at": ["example/job-cards/which-names.md"], "changes": [{"in": "example/job-cards/which-names.md", "from": "Somebody has to look at each pair.", "to": "Somebody looks at each pair."}, {"keep": "version", "of": "example/job-cards/which-names.md"}, {"keep": "card id", "of": "example/job-cards/which-names.md"}], "says": {"example/job-cards/which-names.md": "Nothing in a job card is changed but its `state` and its `requests`, since somebody may be working from it, and the last digits of its `id` are made from all the rest. This card is not as it was when it was given its `id`. Put it back as it was, and write what has changed as another card, with an `id` of its own."}, "also": ["version-matches at example/job-cards/which-names.md"]}
+        {
+          "at": ["example/job-cards/which-names.md"],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "Somebody has to look at each pair.",
+              "to": "Somebody looks at each pair."
+            },
+            { "keep": "version", "of": "example/job-cards/which-names.md" },
+            { "keep": "card id", "of": "example/job-cards/which-names.md" }
+          ],
+          "says": {
+            "example/job-cards/which-names.md": "Nothing in a job card is changed but its `requests`, since somebody may be working from it, and the last digits of its `id` are made from all the rest. This card is not as it was when it was given its `id`. Put it back as it was, and write what has changed as another card, with an `id` of its own."
+          },
+          "also": ["version-matches at example/job-cards/which-names.md"]
+        }
       ],
       "twins": [
         [
@@ -480,13 +660,35 @@
             "of": "example/job-cards/which-names.md"
           }
         ],
-{"changes": [{"in": "example/job-cards/which-names.md", "from": "version: 01a2b929-0c4e-771c-82c0-3172a0bebaa2\n", "to": "version: 01a2b929-0c4e-771c-82c0-3172a0bebaa3\n"}, {"keep": "version", "of": "example/job-cards/which-names.md"}], "also": ["version-matches at example/job-cards/which-names.md"]}
+        {
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "version: 01a2b929-0c4e-771c-82c0-3172a0bebaa2\n",
+              "to": "version: 01a2b929-0c4e-771c-82c0-3172a0bebaa3\n"
+            },
+            { "keep": "version", "of": "example/job-cards/which-names.md" }
+          ],
+          "also": ["version-matches at example/job-cards/which-names.md"]
+        }
       ]
     },
     {
       "rule": "id-time",
       "refused": [
-        {"at": ["example/work-plans/list.md"], "changes": [{"in": "example/work-plans/list.md", "from": "{list-d}", "to": "01941f29-7bff-7000-8000-000000000038"}], "says": {"example/work-plans/list.md": "The `id` 01941f29-7bff-7000-8000-000000000038 says that it was made before 2025, or at a time that is still to come. An `id` begins with the time at which it was made, so it is made by the program and never typed by hand. Take a new one from `pnpm agent-tools:plans --ids 1`, and write it in every place that names the old one. For a job card, then run `pnpm agent-tools:plans --stamp` with the same roots, and use the `id` it gives."}},
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-d}",
+              "to": "01941f29-7bff-7000-8000-000000000038"
+            }
+          ],
+          "says": {
+            "example/work-plans/list.md": "The `id` 01941f29-7bff-7000-8000-000000000038 says that it was made before 2025, or at a time that is still to come. An `id` begins with the time at which it was made, so it is made by the program and never typed by hand. Take a new one from `pnpm agent-tools:plans --ids 1`, and write it in every place that names the old one. For a job card, then run `pnpm agent-tools:plans --stamp` with the same roots, and use the `id` it gives."
+          }
+        },
         {
           "at": ["example/work-plans/list.md"],
           "changes": [
@@ -565,9 +767,9 @@
             {
               "remove": "example/delivery-plans/book.md"
             },
-{
-"remove": "example/work-plans/loans.md"
-},
+            {
+              "remove": "example/work-plans/loans.md"
+            },
             {
               "copy": "example/strategic-plans/first-loans.md",
               "to": "example/strategic-plans/book.md",
@@ -584,7 +786,9 @@
               "to": "state: sketch"
             }
           ],
-"also": ["plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000005b)"]
+          "also": [
+            "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000005b)"
+          ]
         },
         {
           "at": ["example/work-plans/names.md"],
@@ -679,7 +883,7 @@
               "to": "\ncriteria:\n  - id: b000000a-0000-7000-8000-000000000028\n    text: Each hook has a number.\n    proofs:\n      - id: {new1}\n        kind: tool\n        shows: No two hooks have one number.\n        runs: example/scripts/pairs.ts\n"
             }
           ],
-"also": ["plan-left-main at example/work-plans/sign.md"]
+          "also": ["plan-left-main at example/work-plans/sign.md"]
         }
       ],
       "twins": [

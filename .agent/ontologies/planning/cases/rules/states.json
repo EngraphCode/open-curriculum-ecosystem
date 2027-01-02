@@ -188,9 +188,9 @@
           {
             "remove": "example/delivery-plans/book.md"
           },
-{
-"remove": "example/work-plans/loans.md"
-},
+          {
+            "remove": "example/work-plans/loans.md"
+          },
           {
             "remove": "example/work-plans/label.md"
           },
@@ -204,7 +204,41 @@
             "remove": "example/job-cards/which-names.md"
           }
         ],
-        {"changes": [{"mainHeldThis": true}, {"in": "example/initiatives/borrowing.md", "from": "state: active\n", "to": "state: inactive\n"}, {"in": "example/strategic-plans/first-loans.md", "from": "state: active\n", "to": "state: done\n"}, {"in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: done\n"}, {"remove": "example/delivery-plans/book.md"}, {"remove": "example/work-plans/loans.md"}, {"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n"}, {"in": "example/initiatives/borrowing.md", "from": "  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n", "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"}, {"keep": "agreement", "of": "example/delivery-plans/shelf.md"}, {"keep": "agreement", "of": "example/strategic-plans/first-loans.md"}], "also": ["plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)", "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000005b)"]}
+        {
+          "changes": [
+            { "mainHeldThis": true },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "state: active\n",
+              "to": "state: inactive\n"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            },
+            { "remove": "example/delivery-plans/book.md" },
+            { "remove": "example/work-plans/loans.md" },
+            { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+            { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+            },
+            { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
+            { "keep": "agreement", "of": "example/strategic-plans/first-loans.md" }
+          ],
+          "also": [
+            "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)",
+            "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000005b)"
+          ]
+        }
       ]
     },
     {
@@ -331,18 +365,13 @@
         ],
         {
           "changes": [
-            {
-              "mainHeldThis": true
-            },
+            { "mainHeldThis": true },
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "state: live\n",
               "to": "state: yielded\n"
             },
-            {
-              "keep": "agreement",
-              "of": "example/delivery-plans/shelf.md"
-            },
+            { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
             {
               "copy": "example/delivery-plans/book.md",
               "to": "example/delivery-plans/more-1.md",
@@ -361,18 +390,18 @@
             {
               "in": "example/delivery-plans/more-1.md",
               "from": "kind: bug fix\nserves:\n  - id: b000000a-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b000000a-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
+              "to": "kind: bug fix\nrestores:\n  - id: d0000009-0000-7000-8000-00000000012b\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b000000a-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n"
             },
             {
               "in": "example/delivery-plans/more-1.md",
               "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-1.md",
               "from": "plan: {shelf}",
@@ -388,19 +417,14 @@
               "from": "b000000b-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
               "to": "b000000b-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
             },
-            {
-              "in": "example/work-plans/more-1.md",
-              "from": "state: done",
-              "to": "state: open"
-            },
+            { "in": "example/work-plans/more-1.md", "from": "state: done", "to": "state: open" },
             {
               "in": "example/work-plans/more-1.md",
               "from": "kind: new work",
               "to": "kind: bug fix"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
-          "alsoAsks": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         [
           {
@@ -422,23 +446,14 @@
         {
           "at": ["example/delivery-plans/shelf.md"],
           "changes": [
-            {
-              "in": "example/work-plans/label.md",
-              "from": "state: done\n",
-              "to": "state: open\n"
-            },
-            {
-              "mainHeldThis": true
-            },
+            { "in": "example/work-plans/label.md", "from": "state: done\n", "to": "state: open\n" },
+            { "mainHeldThis": true },
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "state: live\n",
               "to": "state: written\n"
             },
-            {
-              "keep": "agreement",
-              "of": "example/delivery-plans/shelf.md"
-            }
+            { "keep": "agreement", "of": "example/delivery-plans/shelf.md" }
           ]
         },
         {
@@ -449,9 +464,7 @@
               "from": "state: open\n",
               "to": "state: stopped\nwhy_dropped: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
             },
-            {
-              "mainHeldThis": true
-            },
+            { "mainHeldThis": true },
             {
               "in": "example/work-plans/sign.md",
               "from": "state: stopped\nwhy_dropped: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n",
@@ -476,52 +489,21 @@
         {
           "at": ["example/delivery-plans/shelf.md"],
           "changes": [
-            {
-              "in": "example/work-plans/label.md",
-              "from": "state: done\n",
-              "to": "state: open\n"
-            },
-            {
-              "mainHeldThis": true
-            },
+            { "in": "example/work-plans/label.md", "from": "state: done\n", "to": "state: open\n" },
+            { "mainHeldThis": true },
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "state: live\n",
               "to": "state: written\n"
             },
-            {
-              "keep": "agreement",
-              "of": "example/delivery-plans/shelf.md"
-            },
-            {
-              "in": "example/work-plans/sign.md",
-              "from": "state: open\n",
-              "to": "state: live\n"
-            }
+            { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
+            { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: live\n" }
           ],
           "also": [
             "work-plan-state at example/work-plans/sign.md",
             "written-and-started at example/delivery-plans/shelf.md",
             "starts-too-early at example/work-plans/sign.md"
           ]
-        },
-        {
-          "at": ["example/job-cards/ladder-line.md"],
-          "changes": [
-            {
-              "write": "example/job-cards/ladder-line.md",
-              "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: done\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "in": "example/job-cards/ladder-line.md",
-              "from": "state: done\n",
-              "to": "state: open\n"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
           "at": ["example/initiatives/more.md"],
@@ -531,11 +513,7 @@
               "to": "example/initiatives/more.md",
               "title": "More neighbours"
             },
-            {
-              "in": "example/initiatives/more.md",
-              "from": "state: active\n",
-              "to": "state: met\n"
-            }
+            { "in": "example/initiatives/more.md", "from": "state: active\n", "to": "state: met\n" }
           ],
           "also": ["enters-with-nothing at example/initiatives/more.md"]
         },
@@ -571,9 +549,7 @@
               "from": "state: active\n",
               "to": "state: sketch\n"
             },
-            {
-              "mainHeldThis": true
-            },
+            { "mainHeldThis": true },
             {
               "in": "example/strategic-plans/more.md",
               "from": "state: sketch\n",
@@ -593,16 +569,8 @@
               "from": "state: live\n",
               "to": "state: done\n"
             },
-            {
-              "in": "example/work-plans/list.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
-            },
-            {
-              "in": "example/work-plans/sign.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
-            }
+            { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+            { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" }
           ]
         },
         {
@@ -613,9 +581,7 @@
               "to": "example/delivery-plans/more-1.md",
               "title": "More of it 1"
             },
-            {
-              "mainHeldThis": true
-            },
+            { "mainHeldThis": true },
             {
               "copy": "example/work-plans/label.md",
               "to": "example/work-plans/more-1.md",
@@ -631,11 +597,11 @@
               "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-1.md",
               "from": "plan: {shelf}",
@@ -662,47 +628,23 @@
               "from": "state: live\n",
               "to": "state: written\n"
             },
-            {
-              "in": "example/work-plans/label.md",
-              "from": "state: done\n",
-              "to": "state: open\n"
-            },
-            {
-              "mainHeldThis": true
-            },
+            { "in": "example/work-plans/label.md", "from": "state: done\n", "to": "state: open\n" },
+            { "mainHeldThis": true },
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "state: written\n",
               "to": "state: done\n"
             },
-            {
-              "in": "example/work-plans/label.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
-            },
-            {
-              "in": "example/work-plans/list.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
-            },
-            {
-              "in": "example/work-plans/sign.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
-            }
+            { "in": "example/work-plans/label.md", "from": "state: open\n", "to": "state: done\n" },
+            { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+            { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" }
           ]
         },
         {
           "at": ["example/work-plans/label.md"],
           "changes": [
-            {
-              "mainHeldThis": true
-            },
-            {
-              "in": "example/work-plans/label.md",
-              "from": "state: done\n",
-              "to": "state: open\n"
-            }
+            { "mainHeldThis": true },
+            { "in": "example/work-plans/label.md", "from": "state: done\n", "to": "state: open\n" }
           ]
         },
         {
@@ -713,9 +655,7 @@
               "from": "state: done\n",
               "to": "state: reopened\n"
             },
-            {
-              "mainHeldThis": true
-            },
+            { "mainHeldThis": true },
             {
               "in": "example/work-plans/label.md",
               "from": "state: reopened\n",
@@ -731,9 +671,7 @@
               "from": "state: written\n",
               "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
             },
-            {
-              "mainHeldThis": true
-            },
+            { "mainHeldThis": true },
             {
               "in": "example/delivery-plans/book.md",
               "from": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n",
@@ -741,27 +679,72 @@
             }
           ]
         },
-{"at": ["example/delivery-plans/shelf.md"], "changes": [{"agree": "example/delivery-plans/shelf.md"}, {"keep": "agreement", "of": "example/delivery-plans/shelf.md"}, {"in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: underway\n"}, {"mainHeldThis": true}, {"in": "example/delivery-plans/shelf.md", "from": "state: underway\n", "to": "state: done\n"}, {"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n"}],
-"says": {"example/delivery-plans/shelf.md": "On the main branch this plan is `underway`, which is no state of its level, so it is asked as a new plan, and here it is `done`. From there the `state` may be one of these: `stopped` `live` `written` `named`. Give it the one that is true of it. Where it is yielded, done or met, bring it to the main branch in one of these first, and make that step in a later change."}},
-{"at": ["example/delivery-plans/shelf.md"], "changes": [{"agree": "example/delivery-plans/shelf.md"}, {"keep": "agreement", "of": "example/delivery-plans/shelf.md"}, {"in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": ""}, {"mainHeldThis": true}, {"in": "example/delivery-plans/shelf.md", "from": "title: The shelf and its list\n", "to": "title: The shelf and its list\nstate: done\n"}, {"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n"}],
-"says": {"example/delivery-plans/shelf.md": "On the main branch this plan has no `state`, so it is asked as a new plan, and here it is `done`. From there the `state` may be one of these: `stopped` `live` `written` `named`. Give it the one that is true of it. Where it is yielded, done or met, bring it to the main branch in one of these first, and make that step in a later change."}},
-{"at": ["example/work-plans/sign.md"], "changes": [{"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: live\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "state: live\n", "to": "state: reopened\n"}, {"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n"}]}
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "agree": "example/delivery-plans/shelf.md" },
+            { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: underway\n"
+            },
+            { "mainHeldThis": true },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: underway\n",
+              "to": "state: done\n"
+            },
+            { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+            { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" }
+          ],
+          "says": {
+            "example/delivery-plans/shelf.md": "On the main branch this plan is `underway`, which is no state of its level, so it is asked as a new plan, and here it is `done`. From there the `state` may be one of these: `stopped` `live` `written` `named`. Give it the one that is true of it. Where it is yielded, done or met, bring it to the main branch in one of these first, and make that step in a later change."
+          }
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "agree": "example/delivery-plans/shelf.md" },
+            { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
+            { "in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "" },
+            { "mainHeldThis": true },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "title: The shelf and its list\n",
+              "to": "title: The shelf and its list\nstate: done\n"
+            },
+            { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+            { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" }
+          ],
+          "says": {
+            "example/delivery-plans/shelf.md": "On the main branch this plan has no `state`, so it is asked as a new plan, and here it is `done`. From there the `state` may be one of these: `stopped` `live` `written` `named`. Give it the one that is true of it. Where it is yielded, done or met, bring it to the main branch in one of these first, and make that step in a later change."
+          }
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: live\n" },
+            { "mainHeldThis": true },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: live\n",
+              "to": "state: reopened\n"
+            },
+            { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" }
+          ]
+        }
       ],
       "twins": [
         {
           "changes": [
-            {
-              "mainHeldThis": true
-            },
+            { "mainHeldThis": true },
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "state: live\n",
               "to": "state: yielded\n"
             },
-            {
-              "keep": "agreement",
-              "of": "example/delivery-plans/shelf.md"
-            }
+            { "keep": "agreement", "of": "example/delivery-plans/shelf.md" }
           ],
           "alsoAsks": [
             "cap-yielded at example/delivery-plans/shelf.md",
@@ -769,26 +752,15 @@
           ]
         },
         [
-          {
-            "agree": "example/delivery-plans/shelf.md"
-          },
-          {
-            "keep": "agreement",
-            "of": "example/delivery-plans/shelf.md"
-          },
-          {
-            "in": "example/work-plans/label.md",
-            "from": "state: done\n",
-            "to": "state: open\n"
-          },
+          { "agree": "example/delivery-plans/shelf.md" },
+          { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
+          { "in": "example/work-plans/label.md", "from": "state: done\n", "to": "state: open\n" },
           {
             "in": "example/delivery-plans/shelf.md",
             "from": "state: live\n",
             "to": "state: written\n"
           },
-          {
-            "mainHeldThis": true
-          },
+          { "mainHeldThis": true },
           {
             "in": "example/delivery-plans/shelf.md",
             "from": "state: written\n",
@@ -796,24 +768,12 @@
           }
         ],
         [
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: done\n",
-            "to": "state: reopened\n"
-          }
+          { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+          { "mainHeldThis": true },
+          { "in": "example/work-plans/list.md", "from": "state: done\n", "to": "state: reopened\n" }
         ],
         [
-          {
-            "mainHeldThis": true
-          },
+          { "mainHeldThis": true },
           {
             "in": "example/delivery-plans/book.md",
             "from": "title: The loans book\n",
@@ -826,21 +786,14 @@
           }
         ],
         [
-          {
-            "agree": "example/delivery-plans/shelf.md"
-          },
-          {
-            "keep": "agreement",
-            "of": "example/delivery-plans/shelf.md"
-          },
+          { "agree": "example/delivery-plans/shelf.md" },
+          { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
           {
             "in": "example/delivery-plans/shelf.md",
             "from": "state: live\n",
             "to": "state: underway\n"
           },
-          {
-            "mainHeldThis": true
-          },
+          { "mainHeldThis": true },
           {
             "in": "example/delivery-plans/shelf.md",
             "from": "state: underway\n",
@@ -850,77 +803,37 @@
         {
           "changes": [
             {
-              "write": "example/job-cards/ladder-line.md",
-              "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "in": "example/job-cards/ladder-line.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
-            }
-          ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        },
-        {
-          "changes": [
-            {
               "copy": "example/initiatives/borrowing.md",
               "to": "example/initiatives/more.md",
               "title": "More neighbours"
             },
-            {
-              "mainHeldThis": true
-            },
+            { "mainHeldThis": true },
             {
               "in": "example/initiatives/more.md",
               "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
             },
-            {
-              "in": "example/initiatives/more.md",
-              "from": "state: active\n",
-              "to": "state: met\n"
-            }
+            { "in": "example/initiatives/more.md", "from": "state: active\n", "to": "state: met\n" }
           ],
           "also": ["enters-with-nothing at example/initiatives/more.md"]
         },
         [
-          {
-            "remove": "example/delivery-plans/book.md"
-          },
-{
-"remove": "example/work-plans/loans.md"
-},
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
+          { "remove": "example/delivery-plans/book.md" },
+          { "remove": "example/work-plans/loans.md" },
+          { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+          { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" },
           {
             "in": "example/delivery-plans/shelf.md",
             "from": "state: live\n",
             "to": "state: done\n"
           },
-          {
-            "mainHeldThis": true
-          },
+          { "mainHeldThis": true },
           {
             "in": "example/strategic-plans/first-loans.md",
             "from": "state: active\n",
             "to": "state: done\n"
           },
-          {
-            "keep": "agreement",
-            "of": "example/strategic-plans/first-loans.md"
-          }
+          { "keep": "agreement", "of": "example/strategic-plans/first-loans.md" }
         ],
         [
           {
@@ -933,9 +846,7 @@
             "from": "state: active\n",
             "to": "state: sketch\n"
           },
-          {
-            "mainHeldThis": true
-          },
+          { "mainHeldThis": true },
           {
             "in": "example/strategic-plans/more.md",
             "from": "  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
@@ -946,33 +857,18 @@
             "from": "state: sketch\n",
             "to": "state: active\n"
           },
-          {
-            "agree": "example/strategic-plans/more.md"
-          }
+          { "agree": "example/strategic-plans/more.md" }
         ],
         [
-          {
-            "mainHeldThis": true
-          },
+          { "mainHeldThis": true },
           {
             "in": "example/delivery-plans/shelf.md",
             "from": "state: live\n",
             "to": "state: done\n"
           },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "keep": "agreement",
-            "of": "example/delivery-plans/shelf.md"
-          }
+          { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+          { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" },
+          { "keep": "agreement", "of": "example/delivery-plans/shelf.md" }
         ],
         {
           "changes": [
@@ -981,9 +877,7 @@
               "to": "example/delivery-plans/more-1.md",
               "title": "More of it 1"
             },
-            {
-              "mainHeldThis": true
-            },
+            { "mainHeldThis": true },
             {
               "copy": "example/work-plans/label.md",
               "to": "example/work-plans/more-1.md",
@@ -999,11 +893,11 @@
               "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-1.md",
               "from": "plan: {shelf}",
@@ -1019,9 +913,7 @@
               "from": "b000000b-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
               "to": "b000000b-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
             },
-            {
-              "mainHeldThis": true
-            },
+            { "mainHeldThis": true },
             {
               "in": "example/delivery-plans/more-1.md",
               "from": "state: live\n",
@@ -1036,48 +928,29 @@
             "from": "state: live\n",
             "to": "state: written\n"
           },
-          {
-            "in": "example/work-plans/label.md",
-            "from": "state: done\n",
-            "to": "state: open\n"
-          },
-          {
-            "mainHeldThis": true
-          },
+          { "in": "example/work-plans/label.md", "from": "state: done\n", "to": "state: open\n" },
+          { "mainHeldThis": true },
           {
             "in": "example/delivery-plans/shelf.md",
             "from": "state: written\n",
             "to": "state: live\n"
           },
-          {
-            "mainHeldThis": true
-          },
+          { "mainHeldThis": true },
           {
             "in": "example/delivery-plans/shelf.md",
             "from": "state: live\n",
             "to": "state: done\n"
           },
-          {
-            "in": "example/work-plans/label.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "keep": "agreement",
-            "of": "example/delivery-plans/shelf.md"
-          }
+          { "in": "example/work-plans/label.md", "from": "state: open\n", "to": "state: done\n" },
+          { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+          { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" },
+          { "keep": "agreement", "of": "example/delivery-plans/shelf.md" }
         ],
-[{"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: live\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "state: live\n", "to": "state: open\n"}]
+        [
+          { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: live\n" },
+          { "mainHeldThis": true },
+          { "in": "example/work-plans/sign.md", "from": "state: live\n", "to": "state: open\n" }
+        ]
       ]
     }
   ]
