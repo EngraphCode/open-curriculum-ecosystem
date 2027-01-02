@@ -284,7 +284,8 @@ It does not say:
 - **what meets it.** A wait is met by `done` alone, and the boundary between two stages by a job that was stopped too.
   `starts-too-early` holds this for each plan that has started or is done, also where `main` has it so already;
 - **whether a plan is named, or follows from its delivery plan or a stage.** `waits-for-dropped` and
-  `one-relation-each` ask for what is named, so they read `plan:waitsFor` and `plan:measuredBy` themselves;
+  `one-relation-each` ask for what is named, so they read `plan:waitsFor` and `plan:measuredBy` themselves, and the first also
+  the waits that entries tell;
 - **the order by `plan:place`** of the pull requests of one stage. `wait-cycle` compares it with what must end first.
 
 ## Comparing two places
@@ -359,23 +360,33 @@ after the last entry of the field. `plan:readAs` says what it does in the plan, 
 
 An entry leads to each wait by `plan:tellsWait`, and to each `plan:ToldNoWait` by `plan:tellsNoWait`. Both name their two things
 by `plan:firstThing` and `plan:thenThing`: in the one `thenThing` waits for `firstThing`, and in the other it does not. A
-`plan:ToldNoWait` has no `plan:holdsBack`. It is no `plan:ToldWait`, so a query for waits does not find it. `plan:orderUndecided`
-is true on an entry that speaks of an order which nobody has decided yet, and is left out of every other.
+`plan:ToldNoWait` has no `plan:holdsBack`. It is no `plan:ToldWait`, so a query for waits does not find it.
 
 Each of the two things is the address of a thing, which may be the plan itself, or a `plan:WaitEnd` where it is no id.
-A step or a part that has an address of its own, such as a criterion, is that address too, where it is known which one it
-is. Where nobody has said which one, it is `plan:withinPlan`.
-None is left out, and what is held back is `plan:cannotTell` where that is not clear. The ends of a wait are:
+A step or a part that has an address of its own, such as a criterion, is that address too. Where nobody has said which part of
+a plan is meant, the thing is the whole plan, by its own address.
+None is left out, nor is what is held back. The ends of a wait are:
 
-| End                 | The thing is                                                                                                                                             |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `plan:withinPlan`   | A step, a part, a goal or a moment of a plan or a job card that has an id, where the thing has no address of its own, or nobody has said which one it is |
-| `plan:outsideEvent` | An event or a state outside all plans, which somebody could see has happened or holds                                                                    |
-| `plan:ownersYes`    | The human engineer's yes, signature, answer or order                                                                                                     |
-| `plan:unnamed`      | Something that nobody can name                                                                                                                           |
-| `plan:cannotTell`   | Not clear, nor is it clear in which plan or job card it lies                                                                                             |
+| End                 | The thing is                                                                                                         |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `plan:withinPlan`   | A step, a part, a goal or a moment of a plan or a job card that has an id, where the thing has no address of its own |
+| `plan:outsideEvent` | An event or a state outside all plans, which somebody could see has happened or holds                                |
+| `plan:ownersYes`    | The human engineer's yes, signature, answer or order                                                                 |
 
 An act of the human engineer that is no yes, signature, answer or order, such as reading a page, is a `plan:outsideEvent`.
+
+No word says that a thing cannot be named, that it is not clear what is held back, or that an order is not decided. Where that
+is so, the text is changed until it says what is known, or the sentence goes. Only a reader can judge whether somebody could see a
+`plan:outsideEvent`, or whether a text leaves an order open, also as `plan:asOpenQuestion`.
+
+In a plan that is `done` or `met`, the text of a criterion and what its proof shows stay as they are. There only the mark is corrected,
+by what came to pass, or the human engineer is asked.
+
+`waits-for-dropped` refuses a wait for a plan that was stopped or retired, or for a part of one, in a field of a plan and in its text
+alike. An entry of that plan is a part of it here. The rule asks every plan, also one that is `done` or `met`. A plan that was itself
+stopped or retired never runs, so what it says of itself is let off: its fields, and a wait in its text where the thing that waits is
+that plan, a part of it or an entry of it. What it says of another plan is refused as anywhere else. A wait that a text tells, and that
+no entry marks by `plan:tellsWait`, is seen by no program, and only a reader can find it.
 
 Beside `plan:withinPlan` the wait itself has the id of that plan or job card, once: by `plan:firstWithin` for
 `plan:firstThing`, and by `plan:thenWithin` for `plan:thenThing`. So a query can follow a wait from plan to plan.
@@ -390,12 +401,13 @@ no declared `plan:WaitEnd`, such as a misspelt one. An id that nothing has is re
 
 `plan:orderMeans` and `plan:inOrder` say what the order of a list means, and whether its items stand in it. Of a list in
 the prose the entry says it that leads in to the list, or the first item where nothing does. Of a list of parts a
-`plan:ListOrder` says it.
+`plan:ListOrder` says it. Beside `plan:ranked` and `plan:doneInTurn`, `plan:inOrder` is always there. Beside `plan:noMeaning` it is left out.
 
 `shapes/entry.ttl` asks of an entry its text, its field, whose field it is and its place, of a wait its two things and
 what it holds back, and of a `plan:ToldNoWait` its two things. Where a thing of either is `plan:withinPlan`, it asks for
-the id of that plan or job card. Of all four classes it asks that their values are of the right kind. Whatever else is
-missing is let pass. One passing case reads an entry as all 19 kinds, each a `plan:EntryKind`, so it fails if one of them
+the id of that plan or job card. Of a `plan:ListOrder` it asks what the order means. Of that and of an entry it asks for
+`plan:inOrder` where the order is ranked or done in turn. Of all four classes it asks that their values are of the right kind.
+Whatever else is missing is let pass. One passing case reads an entry as all 19 kinds, each a `plan:EntryKind`, so it fails if one of them
 is no longer declared. And 19 cases each show that one kind is refused where the meaning of an order belongs.
 
 **No field of a plan in Turtle holds a block of prose.** `plan:isProse` says in `planning.ttl` of each field whose value is a

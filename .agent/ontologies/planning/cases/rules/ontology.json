@@ -831,8 +831,8 @@
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "rdfs:subClassOf* plan:DroppedState",
-              "to": "rdfs:subClasOf* plan:DroppedState"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state/rdf:type/rdfs:subClasOf* plan:DroppedState"
             },
             {
               "stampOntology": true
@@ -872,8 +872,8 @@
             },
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "rdfs:subClassOf* plan:DroppedState",
-              "to": "rdfs:subClasOf* plan:DroppedState"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state/rdf:type/rdfs:subClasOf* plan:DroppedState"
             },
             {
               "stampOntology": true
@@ -908,8 +908,8 @@
             },
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "rdfs:subClassOf* plan:DroppedState",
-              "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state/rdf:type/(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
             },
             {
               "stampOntology": true
@@ -926,8 +926,8 @@
             },
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "rdfs:subClassOf* plan:DroppedState",
-              "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state/rdf:type/(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
             },
             {
               "stampOntology": true
@@ -944,8 +944,8 @@
             },
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "rdfs:subClassOf* plan:DroppedState",
-              "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state/rdf:type/(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
             },
             {
               "stampOntology": true
@@ -1042,8 +1042,8 @@
           },
           {
             "ontology": "waits-for-dropped.rq",
-            "from": "rdfs:subClassOf* plan:DroppedState",
-            "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+            "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+            "to": "?other plan:state/rdf:type/(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
           },
           {
             "stampOntology": true
@@ -1475,8 +1475,8 @@
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "stampOntology": true
@@ -1527,8 +1527,8 @@
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1545,8 +1545,8 @@
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1563,8 +1563,8 @@
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1581,8 +1581,8 @@
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1600,8 +1600,8 @@
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped , plan:live"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped , plan:live"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1618,8 +1618,8 @@
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped , plan:live"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped , plan:live"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1639,8 +1639,8 @@
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1657,8 +1657,8 @@
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1688,8 +1688,8 @@
         [
           {
             "ontology": "waits-for-dropped.rq",
-            "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-            "to": "plan:state plan:stopped"
+            "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+            "to": "?other plan:state plan:stopped"
           },
           {
             "ontology": "rules/order.ttl",
@@ -1703,8 +1703,8 @@
         [
           {
             "ontology": "waits-for-dropped.rq",
-            "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-            "to": "plan:state plan:stopped , plan:live"
+            "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+            "to": "?other plan:state plan:stopped , plan:live"
           },
           {
             "ontology": "rules/order.ttl",

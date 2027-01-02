@@ -590,6 +590,238 @@
               "to": "    answer: By name.\n    measured_by:\n      id: {new8}\n      plan: {list}\n"
             }
           ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ],
+          "also": ["starts-too-early at example/work-plans/sign.md"]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "says": {
+            "example/work-plans/sign.md": "The text of this plan says that something waits for the plan \"List the tools\", and that was stopped or retired. Change the text and take the wait out or, if this plan has not ended, stop it too. In a plan that is `done` or `met`, these stay: the text of a criterion, and what its proof shows. Correct the mark alone, by what came to pass, or ask the human engineer."
+          },
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign-c}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing plan:withinPlan ; plan:firstWithin <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign-p}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list-c}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}/gain/1> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{new8}> a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{list}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Write the names down.\" .\nplan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new8}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{new8}> a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{list-p}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Write the names down.\" .\nplan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new8}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign-c}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing plan:withinPlan ; plan:thenWithin <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{list}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
@@ -610,6 +842,93 @@
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
             "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the list was stopped"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsNoWait [ a plan:ToldNoWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ] .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the list was stopped"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing plan:withinPlan ; plan:firstWithin <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the list was stopped"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "<https://example.org/oce/planning/{new8}> a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Write the names down.\" .\nplan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\nplan:bEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign-c}> ; plan:holdsBack plan:toStart ] .\nplan:cEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign-p}> ; plan:holdsBack plan:toStart ] .\nplan:dEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing plan:withinPlan ; plan:thenWithin <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\nplan:eEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{new8}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the list was stopped"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "<https://example.org/oce/planning/{new8}> a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Write the names down.\" .\nplan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the sign.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new8}> ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
           }
         ]
       ]
@@ -790,7 +1109,8 @@
           ],
           "says": {
             "example/work-plans/sign.md": "This plan is now `done`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `stopped`, and a stopped plan never meets a wait that names it. Put the `state` back to what it was, or make a new plan `written` or `open`, and a job that was `done` `reopened`, and let it wait for the plan that gives what that one was to give. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan."
-          }
+          },
+          "also": ["waits-for-dropped at example/work-plans/sign.md"]
         },
         {
           "at": ["example/work-plans/sign.md"],
@@ -811,7 +1131,8 @@
               "from": "state: open\n",
               "to": "state: done\n"
             }
-          ]
+          ],
+          "also": ["waits-for-dropped at example/work-plans/sign.md"]
         },
         {
           "at": ["example/work-plans/mend-1.md"],
@@ -858,7 +1179,8 @@
           ],
           "also": [
             "ended-with-unmet at example/strategic-plans/yard.md",
-            "place-not-found at example/work-plans/mend-1.md"
+            "place-not-found at example/work-plans/mend-1.md",
+            "waits-for-dropped at example/work-plans/mend-1.md"
           ]
         },
         {

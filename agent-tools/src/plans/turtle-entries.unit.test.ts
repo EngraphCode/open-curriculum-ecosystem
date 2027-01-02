@@ -81,7 +81,7 @@ ${entry('a', '1')}
 
   it('are set aside with all that they say, and with the waits, what does not wait and the orders of lists', () => {
     const aside = `
-${entry('a', '1', '; a p:Reason ; p:readAs p:asWhy ; p:tellsWait :w ; p:orderUndecided true ; p:tellsNoWait :n ; p:inOrder true')}
+${entry('a', '1', '; a p:Reason ; p:readAs p:asWhy ; p:tellsWait :w ; p:tellsNoWait :n ; p:inOrder true')}
 :w a p:ToldWait ; p:firstThing :two ; p:thenThing :three ; p:holdsBack true .
 :n a p:ToldNoWait ; p:firstThing :three ; p:thenThing :two .
 :o a p:ListOrder ; p:orderIn :one ; p:orderOf p:hasCriterion ; p:orderMeans p:noOrder ; p:inOrder false .
