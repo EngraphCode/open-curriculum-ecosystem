@@ -492,7 +492,7 @@ describe('a check that cannot be made', () => {
       'an answer query that it does not ask',
       { ...all, [`${IN}/queries/answers/odd.rq`]: 'SELECT * {}' },
       ROOT,
-      'stray-file: odd.rq ',
+      `stray-file: odd.rq is no answer query that the command asks, in ${IN}/queries/answers. `,
     ],
     [
       'an answer query that is none',

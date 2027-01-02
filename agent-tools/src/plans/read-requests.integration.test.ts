@@ -8,7 +8,7 @@ import { gitOver } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
 import { NOW, WORK_PLAN } from './test-helpers/samples.js';
 import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { treeOf, withNoDrive } from './test-helpers/tree.js';
 import { PLAN } from './vocabulary.js';
 
 type Tree = Readonly<Record<string, string>>;
@@ -83,7 +83,7 @@ async function runWith(
     fileSystem: { ...treeOf(files), writeFile: async () => undefined },
     runGit: gitOver({ tops: ['/alpha/', '/beta/'], files }),
   });
-  return { ...result, errors: result.errors.map(withSlashes) };
+  return { ...result, errors: result.errors.map(withNoDrive) };
 }
 
 const registerOf = (...requirements: readonly object[]): string =>
@@ -225,7 +225,11 @@ describe('the register of requests', () => {
   });
 
   it.each<[string, string | undefined, RegExp]>([
-    ['is not there', undefined, /^no-register: alpha\/asked\/requests\.json is not there.*Mend/u],
+    [
+      'is not there',
+      undefined,
+      /^no-register: alpha\/asked\/requests\.json is not there.* \(\/alpha\/asked\/requests\.json\)\. Mend/u,
+    ],
     ['is no JSON', '{', /^bad-register: alpha\/asked\/requests\.json/u],
     ['has no list of requests', '{}', /requirements/u],
     ['has an id of another form', registerOf({ ...byName, id: '12' }), /a UUIDv7/u],

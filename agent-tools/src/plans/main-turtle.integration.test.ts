@@ -7,7 +7,7 @@ import { runPlansCommand } from './command.js';
 import { gitOver } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
 import { DELIVERY_PLAN, NOW, ontologyFiles } from './test-helpers/samples.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { treeOf, withNoDrive } from './test-helpers/tree.js';
 import { PLAN, PLAN_BASE } from './vocabulary.js';
 
 type Tree = Readonly<Record<string, string>>;
@@ -136,7 +136,7 @@ async function run(onMain: Tree, today: Tree, moved: Tree = {}): Promise<Command
     fileSystem: { ...treeOf(files), writeFile: async () => undefined },
     runGit: gitOver({ tops: ['/alpha/'], files, onMain: { ...lists, ...onMain }, moved }),
   });
-  return { ...result, errors: result.errors.map(withSlashes) };
+  return { ...result, errors: result.errors.map(withNoDrive) };
 }
 
 const inPageNames = ({ exitCode, output, errors }: CommandResult): CommandResult => ({
@@ -245,7 +245,7 @@ describe('a plan in Turtle on main', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toMatch(
-      /: unreadable-on-main: Main has .*cannot be read.* At base: /u,
+      /: unreadable-on-main: Main, where this branch left it .*cannot be read.* At base: /u,
     );
     expect(output.join('\n')).toContain(`- alpha/${file}: unreadable-on-main: `);
   });
@@ -264,7 +264,7 @@ describe('a plan in Turtle on main', () => {
 
     expect(output).toContain('Errors (1)');
     expect(output.join('\n')).toMatch(
-      /^- alpha\/\S+plan\.ttl: bad-turtle: .*Main has this file so that it cannot be read.* At base: /mu,
+      /^- alpha\/\S+plan\.ttl: bad-turtle: .*Main, where this branch left it .*, has this file so that it cannot be read.* At base: /mu,
     );
   });
 
@@ -274,7 +274,7 @@ describe('a plan in Turtle on main', () => {
 
     expect(output).toContain('Errors (1)');
     expect(output.join('\n')).toMatch(
-      /^- alpha\/\S+plan\.ttl: bad-turtle: .*Main has this file .* At base: /mu,
+      /^- alpha\/\S+plan\.ttl: bad-turtle: .*Main, where this branch left it .*, has this file .* At base: /mu,
     );
   });
 
@@ -284,7 +284,11 @@ describe('a plan in Turtle on main', () => {
 
     expect(output).toContain('Errors (2)');
     expect(
-      output.filter((line) => /: duplicate-id: .*Main has this file .* At base: /u.test(line)),
+      output.filter((line) =>
+        /: duplicate-id: .*Main, where this branch left it .*, has this file .* At base: /u.test(
+          line,
+        ),
+      ),
     ).toHaveLength(2);
   });
 

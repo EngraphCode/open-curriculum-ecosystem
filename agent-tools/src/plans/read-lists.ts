@@ -8,6 +8,7 @@
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { GitRunner } from '../coordination/git.js';
+import { withSlashes } from '../core/path-separators.js';
 import { readFilesOf } from './checkout-files.js';
 import type { CouldNotRunError } from './command-result.js';
 import type { PlanFile, PlanFileSystem } from './file-system.js';
@@ -37,7 +38,7 @@ export function checkoutOf(
   if (!asked.ok) {
     return err({
       name: 'no-checkout',
-      message: `${folder} is in no checkout of git, so neither the lists of its repository nor its other files can be read. Give a folder that is in one.`,
+      message: `${withSlashes(folder)} is in no checkout of git, so neither the lists of its repository nor its other files can be read. Give a folder that is in one.`,
       cause: asked.error,
     });
   }

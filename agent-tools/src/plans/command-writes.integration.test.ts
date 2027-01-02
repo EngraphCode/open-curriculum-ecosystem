@@ -22,7 +22,7 @@ import {
   type Tree,
 } from './test-helpers/run-plans.js';
 import { PLAN_PREFIXES } from './test-helpers/turtle-samples.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { treeOf, withNoDrive, withSlashes } from './test-helpers/tree.js';
 import { PLAN } from './vocabulary.js';
 
 const IN = `/repo/${ONTOLOGY}`;
@@ -206,7 +206,7 @@ describe('what the command writes', () => {
 
     expect(exitCode).toBe(1);
     expect(Object.keys(written)).not.toContain(latin);
-    expect(withSlashes(output.join('\n'))).toContain(`not-utf-8: ${latin} is not saved as UTF-8`);
+    expect(withNoDrive(output.join('\n'))).toContain(`not-utf-8: ${latin} is not saved as UTF-8`);
   });
 
   it('keeps every letter of a plan that is UTF-8', async () => {

@@ -76,7 +76,7 @@ plan:DeliveryPlan a owl:Class ;
   plan:maxCharacters 15000 ;
   plan:maxFrontMatter 10000 ;
   plan:ownAnswers "What the five add here to the plan above: why this part is worth having by itself, who can use what it delivers, before anything later is there, and what that changes for them. Repeat none of what stands above." ;
-  skos:scopeNote "With `p:state p:named`, leave out `p:hasCheckpoint` and `p:hasStage`: only the next delivery plan is written in full."@en .
+  skos:scopeNote "State `p:hasCheckpoint` and `p:hasStage` in every state."@en .
 
 plan:WorkPlan a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7ec3-b8be-d07a9834fc55" ;
@@ -1206,7 +1206,7 @@ plan:agreementMark a owl:DatatypeProperty ;
 plan:outlineMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b027-9a7b-7bb8-907e-68ab5ed6add3" ;
   rdfs:label "outline mark"@en ;
-  skos:definition "The mark that an agreement carries to a delivery plan that was only named at the time. It is of all that the agreement mark is of, but for its checkpoints and its stages, which writing the plan out adds. A part has none."@en ;
+  skos:definition "The mark of a plan without its checkpoints and its stages. It is of all else that the agreement mark is of, and no rule reads it. A part has none."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 

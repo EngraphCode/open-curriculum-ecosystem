@@ -10,6 +10,7 @@ import path from 'node:path';
 import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
+import { withSlashes } from '../core/path-separators.js';
 import type { CouldNotRunError } from './command-result.js';
 import { readOneUnlinked, type PlanFileSystem } from './file-system.js';
 import { REPOSITORY_NAME } from './read-roots.js';
@@ -100,7 +101,7 @@ export async function listsOf(
     return file.error.name === 'missing-file'
       ? err({
           name: 'no-lists',
-          message: `${path.join(checkout, LIST_PATH)} is not there. Write it. ${FORM}`,
+          message: `${withSlashes(path.join(checkout, LIST_PATH))} is not there. Write it. ${FORM}`,
           cause: file.error.cause,
         })
       : file;

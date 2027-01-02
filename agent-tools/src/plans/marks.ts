@@ -28,8 +28,8 @@ const ofPlan = (...names: readonly string[]): ReadonlySet<string> =>
 const OF_THE_TEXT = ofPlan('hasVersion', 'hasAgreement');
 const TITLE = `${PLAN}pageHeading`;
 const SUMMARY = `${PLAN}summary`;
-/** What writing an agreed outline out adds to it. A plan that is only named has neither. */
-const WRITTEN_OUT = ofPlan('hasCheckpoint', 'hasStage');
+/** What the outline mark leaves out of a plan, whatever its state. */
+const NOT_IN_OUTLINE = ofPlan('hasCheckpoint', 'hasStage');
 
 /** The marks of a plan, or of a part of one. */
 export interface Marks {
@@ -184,7 +184,10 @@ function marksOfWhole(address: string, marker: Marker): Marks {
   return {
     text: marker.markOf(address, isCard ? isAgreed : isSaid),
     agreement: marker.markOf(address, isAgreed),
-    outline: marker.markOf(address, (property) => isAgreed(property) && !WRITTEN_OUT.has(property)),
+    outline: marker.markOf(
+      address,
+      (property) => isAgreed(property) && !NOT_IN_OUTLINE.has(property),
+    ),
   };
 }
 

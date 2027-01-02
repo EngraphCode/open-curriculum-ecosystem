@@ -1,42 +1,19 @@
 {
   "texts": {
-"the stages that the book has": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\nstages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n",
-
     "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2d349-6980-74cb-8b38-4dfec70e199e\n",
     "strategic plan agreed": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2d349-6980-7d2b-8068-183c633fa052\n",
     "new work for the shelf": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
     "agreed again": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n",
     "another initiative agreed": "agreed:\n  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2d349-6980-7695-8b34-38b0db34e2ff\n",
     "the initiative agreed": "agreed:\n  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2d349-6980-7695-8b34-38b0db34e2ff\n",
-    "stages of the book": "checkpoints:\n  - id: {new1}\n    when: after first work plan\n    after:\n      id: {new2}\n      plan: b0000009-0000-7000-8000-000000000018\n  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\n  - id: {new5}\n    when: before pull request\n    before:\n      id: {new6}\n      pull_request: {new7}\nstages:\n  - id: {new8}\n    place: 1\n    pull_requests:\n      - id: {new7}\n        place: 1\n        work_plans:\n          - id: 01a2b000-0000-7000-8000-00000000fff1\n            plan: b0000009-0000-7000-8000-000000000018\n",
     "why it was dropped": "why_dropped: Nobody came.\nreconsider_when: Somebody asks.\n"
   },
   "steps": {
-"the book is only named, with no stages and no work plan": [{
-"in": "example/delivery-plans/book.md",
-"from": "state: written\n",
-"to": "state: named\n"
-},{
-"in": "example/delivery-plans/book.md",
-"from": "{{the stages that the book has}}",
-"to": ""
-},{
-"remove": "example/work-plans/loans.md"
-}],
-
     "the book is agreed while it is only named": [
       {
 "in": "example/delivery-plans/book.md",
 "from": "state: written\n",
 "to": "state: named\n"
-},
-{
-"in": "example/delivery-plans/book.md",
-"from": "{{the stages that the book has}}",
-"to": ""
-},
-{
-"remove": "example/work-plans/loans.md"
 },
 {
         "in": "example/delivery-plans/book.md",
@@ -47,32 +24,7 @@
         "agree": "example/delivery-plans/book.md"
       }
     ],
-    "the book is written out, with a work plan of its own": [
-      {
-        "copy": "example/work-plans/label.md",
-        "to": "example/work-plans/more.md",
-        "title": "One more job"
-      },
-      {
-        "in": "example/work-plans/more.md",
-        "from": "plan: {shelf}",
-        "to": "plan: {book}"
-      },
-      {
-        "in": "example/work-plans/more.md",
-        "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
-        "to": "  - example/shelf/more.md"
-      },
-      {
-        "in": "example/work-plans/more.md",
-        "from": "b0000009-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
-        "to": "b0000009-0000-7000-8000-000000000035\n    path: example/shelf/more.md"
-      },
-      {
-        "in": "example/work-plans/more.md",
-        "from": "state: done",
-        "to": "state: open"
-      },
+    "the book is written out, with one more tripwire": [
       {
         "in": "example/delivery-plans/book.md",
         "from": "state: named\n",
@@ -80,8 +32,8 @@
       },
       {
         "in": "example/delivery-plans/book.md",
-        "from": "agreed:\n",
-        "to": "{{stages of the book}}agreed:\n"
+        "from": "stages:\n",
+        "to": "  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\nstages:\n"
       }
     ],
     "a second strategic plan, a sketch": [
@@ -218,17 +170,6 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
-              "in": "example/delivery-plans/book.md",
-              "from": "    text: Nobody has used it after two open mornings.\n",
-              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
-            },
-            {
-              "do": "the book is written out, with a work plan of its own"
-            },
-            {
               "do": "the book is upkeep of a thing in use"
             },
             {
@@ -237,7 +178,7 @@
               "to": "kind: bug fix"
             },
             {
-              "in": "example/work-plans/more.md",
+              "in": "example/work-plans/loans.md",
               "from": "kind: new work",
               "to": "kind: bug fix"
             },
@@ -245,11 +186,6 @@
               "in": "example/delivery-plans/book.md",
               "from": "state: written\n",
               "to": "state: live\n"
-            },
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "agreed:\n",
-              "to": ""
             }
           ]
         },
@@ -359,24 +295,8 @@
           "also": ["enters-without-yes at example/strategic-plans/first-loans.md"]
         },
         {
-          "at": ["example/work-plans/more.md"],
+          "at": ["example/work-plans/loans.md"],
           "changes": [
-            {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
-              "in": "example/delivery-plans/book.md",
-              "from": "    text: Nobody has used it after two open mornings.\n",
-              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
-            },
-            {
-              "do": "the book is written out, with a work plan of its own"
-            },
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "agreed:\n",
-              "to": ""
-            },
             {
               "mainHeldThis": true
             },
@@ -384,9 +304,9 @@
               "remove": "example/delivery-plans/book.md"
             },
             {
-              "in": "example/work-plans/more.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000030\n    plan: {book}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000030\n    thing: {thing}"
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\nserves:\n  - id: {loans-serves}\n    plan: {book}",
+              "to": "kind: bug fix\nrestores:\n  - id: {loans-serves}\n    thing: {thing}"
             }
           ]
         },
@@ -412,9 +332,6 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
               "do": "the book is upkeep of a thing in use"
             },
             {
@@ -424,6 +341,11 @@
               "in": "example/delivery-plans/book.md",
               "from": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n",
               "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\n"
             }
           ]
         },
@@ -431,9 +353,6 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
               "do": "the book is upkeep of a thing in use"
             },
             {
@@ -448,6 +367,11 @@
               "in": "example/delivery-plans/book.md",
               "from": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n",
               "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\n"
             }
           ]
         },
@@ -478,21 +402,10 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
-              "in": "example/delivery-plans/book.md",
-              "from": "    text: Nobody has used it after two open mornings.\n",
-              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
-            },
-            {
-              "do": "the book is written out, with a work plan of its own"
-            },
-            {
               "do": "the book is upkeep of a thing in use"
             },
             {
-              "in": "example/work-plans/more.md",
+              "in": "example/work-plans/loans.md",
               "from": "kind: new work",
               "to": "kind: maintenance"
             },
@@ -500,33 +413,12 @@
               "in": "example/delivery-plans/book.md",
               "from": "state: written\n",
               "to": "state: live\n"
-            },
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "agreed:\n",
-              "to": ""
             }
           ]
         },
         {
-          "at": ["example/work-plans/more.md"],
+          "at": ["example/work-plans/loans.md"],
           "changes": [
-            {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
-              "in": "example/delivery-plans/book.md",
-              "from": "    text: Nobody has used it after two open mornings.\n",
-              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
-            },
-            {
-              "do": "the book is written out, with a work plan of its own"
-            },
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "agreed:\n",
-              "to": ""
-            },
             {
               "mainHeldThis": true
             },
@@ -534,9 +426,9 @@
               "remove": "example/delivery-plans/book.md"
             },
             {
-              "in": "example/work-plans/more.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000030\n    plan: {book}",
-              "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000030\n    thing: {thing}"
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\nserves:\n  - id: {loans-serves}\n    plan: {book}",
+              "to": "kind: maintenance\nrestores:\n  - id: {loans-serves}\n    thing: {thing}"
             }
           ]
         },
@@ -662,13 +554,13 @@
             "do": "the book is agreed while it is only named"
           },
           {
-            "do": "the book is written out, with a work plan of its own"
+            "do": "the book is written out, with one more tripwire"
           },
           {
             "do": "the book is upkeep of a thing in use"
           },
           {
-            "in": "example/work-plans/more.md",
+            "in": "example/work-plans/loans.md",
             "from": "kind: new work",
             "to": "kind: maintenance"
           },
@@ -765,31 +657,15 @@
         ],
         [
           {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
-            "in": "example/delivery-plans/book.md",
-            "from": "    text: Nobody has used it after two open mornings.\n",
-            "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
-          },
-          {
-            "do": "the book is written out, with a work plan of its own"
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "agreed:\n",
-            "to": ""
-          },
-          {
             "mainHeldThis": true
           },
           {
             "remove": "example/delivery-plans/book.md"
           },
           {
-            "in": "example/work-plans/more.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000030\n    plan: {book}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000030\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\nserves:\n  - id: {loans-serves}\n    plan: {book}",
+            "to": "kind: bug fix\nrestores:\n  - id: {loans-serves}\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
           }
         ],
         [
@@ -946,7 +822,7 @@
               "mainHeldThis": true
             },
             {
-              "do": "the book is written out, with a work plan of its own"
+              "do": "the book is written out, with one more tripwire"
             },
             {
               "in": "example/delivery-plans/book.md",
@@ -1156,7 +1032,7 @@
               "do": "the book is agreed while it is only named"
             },
             {
-              "do": "the book is written out, with a work plan of its own"
+              "do": "the book is written out, with one more tripwire"
             }
           ]
         },
@@ -1170,7 +1046,7 @@
               "mainHeldThis": true
             },
             {
-              "do": "the book is written out, with a work plan of its own"
+              "do": "the book is written out, with one more tripwire"
             },
             {
               "in": "example/delivery-plans/book.md",
@@ -1213,7 +1089,7 @@
               "do": "the book is agreed while it is only named"
             },
             {
-              "do": "the book is written out, with a work plan of its own"
+              "do": "the book is written out, with one more tripwire"
             },
             {
               "agree": "example/delivery-plans/book.md"
@@ -1222,17 +1098,14 @@
               "mainHeldThis": true
             },
             {
-              "remove": "example/work-plans/more.md"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "state: written\n",
               "to": "state: named\n"
             },
             {
               "in": "example/delivery-plans/book.md",
-              "from": "{{stages of the book}}",
-              "to": ""
+              "from": "  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\nstages:\n",
+              "to": "stages:\n"
             }
           ]
         },
@@ -1268,7 +1141,7 @@
               "mainHeldThis": true
             },
             {
-              "do": "the book is written out, with a work plan of its own"
+              "do": "the book is written out, with one more tripwire"
             },
             {
               "in": "example/delivery-plans/book.md",
@@ -1276,7 +1149,7 @@
               "to": "kind: maintenance\n"
             }
           ],
-          "also": ["kind-of-parent at example/work-plans/more.md"]
+          "also": ["kind-of-parent at example/work-plans/loans.md"]
         },
         {
           "at": ["example/delivery-plans/book.md"],
@@ -1288,7 +1161,7 @@
               "mainHeldThis": true
             },
             {
-              "do": "the book is written out, with a work plan of its own"
+              "do": "the book is written out, with one more tripwire"
             },
             {
               "in": "example/delivery-plans/book.md",
@@ -1307,7 +1180,7 @@
               "mainHeldThis": true
             },
             {
-              "do": "the book is written out, with a work plan of its own"
+              "do": "the book is written out, with one more tripwire"
             },
             {
               "in": "example/delivery-plans/book.md",
@@ -1326,7 +1199,7 @@
               "mainHeldThis": true
             },
             {
-              "do": "the book is written out, with a work plan of its own"
+              "do": "the book is written out, with one more tripwire"
             },
             {
               "in": "example/delivery-plans/book.md",
@@ -1350,7 +1223,7 @@
               "mainHeldThis": true
             },
             {
-              "do": "the book is written out, with a work plan of its own"
+              "do": "the book is written out, with one more tripwire"
             },
             {
               "in": "example/delivery-plans/book.md",
@@ -1391,7 +1264,7 @@
               "mainHeldThis": true
             },
             {
-              "do": "the book is written out, with a work plan of its own"
+              "do": "the book is written out, with one more tripwire"
             }
           ]
         },
@@ -1410,7 +1283,7 @@
               "mainHeldThis": true
             },
             {
-              "do": "the book is written out, with a work plan of its own"
+              "do": "the book is written out, with one more tripwire"
             }
           ]
         }
@@ -1515,15 +1388,9 @@
         ],
         [
           {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
             "in": "example/delivery-plans/book.md",
             "from": "    text: Nobody has used it after two open mornings.\n",
             "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
-          },
-          {
-            "do": "the book is written out, with a work plan of its own"
           }
         ],
         [
@@ -1580,13 +1447,10 @@
             "do": "the book is agreed while it is only named"
           },
           {
-            "do": "the book is written out, with a work plan of its own"
+            "do": "the book is written out, with one more tripwire"
           },
           {
             "mainHeldThis": true
-          },
-          {
-            "remove": "example/work-plans/more.md"
           },
           {
             "in": "example/delivery-plans/book.md",
@@ -1595,8 +1459,8 @@
           },
           {
             "in": "example/delivery-plans/book.md",
-            "from": "{{stages of the book}}",
-            "to": ""
+            "from": "  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\nstages:\n",
+            "to": "stages:\n"
           }
         ],
         [
@@ -2189,6 +2053,9 @@
               "mainHeldThis": true
             },
             {
+              "remove": "example/work-plans/loans.md"
+            },
+            {
               "remove": "example/delivery-plans/book.md"
             }
           ]
@@ -2211,6 +2078,9 @@
             },
             {
               "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/loans.md"
             },
             {
               "remove": "example/delivery-plans/book.md"
@@ -2331,6 +2201,9 @@
             },
             {
               "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/loans.md"
             },
             {
               "remove": "example/strategic-plans/more.md"
@@ -2578,6 +2451,11 @@
               "in": "example/delivery-plans/book.md",
               "from": "state: named\n",
               "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "state: open\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
             }
           ],
           "also": ["agreed-text at example/delivery-plans/book.md"]
@@ -2981,6 +2859,11 @@
           },
           {
             "agree": "example/delivery-plans/book.md"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "state: open\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
           }
         ],
         [

@@ -19,7 +19,7 @@
 
 import { basename, dirname, isAbsolute, join, normalize, relative } from 'node:path';
 
-import { withSlashes } from './path-scope.js';
+import { withSlashes } from '../core/path-separators.js';
 import { listAgainst, unplacedName, type ProtectedFinding } from './protected-list.js';
 import { climb, repositoryIdentity } from './repository-identity.js';
 import { diskRepositoryProbe, type RepositoryProbe } from './repository-probe.js';

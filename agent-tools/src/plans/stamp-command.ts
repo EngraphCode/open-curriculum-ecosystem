@@ -9,6 +9,7 @@ import path from 'node:path';
 import type { PlanOrigin, PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
+import { withSlashes } from '../core/path-separators.js';
 import type { PlanningOntology } from './build-graph.js';
 import { couldNotRun, type CommandResult } from './command-result.js';
 import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
@@ -189,5 +190,5 @@ export async function stampOntology(
   const put = await writeOne(fileSystem, place, text);
   return put.ok
     ? said([`The version of the ontology is ${version}`])
-    : couldNotRun({ ...put.error, message: `${place}: ${put.error.message}` });
+    : couldNotRun({ ...put.error, message: `${withSlashes(place)}: ${put.error.message}` });
 }

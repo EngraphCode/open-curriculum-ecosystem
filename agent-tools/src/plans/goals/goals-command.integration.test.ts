@@ -8,7 +8,7 @@ import { gitOver } from '../test-helpers/git.js';
 import { GOALS, GOAL_TERMS } from '../test-helpers/goals.js';
 import { ONTOLOGY, ontologyTree } from '../test-helpers/ontology-tree.js';
 import { NOW } from '../test-helpers/samples.js';
-import { treeOf, withSlashes } from '../test-helpers/tree.js';
+import { treeOf, withNoDrive, withSlashes } from '../test-helpers/tree.js';
 import { PLAN } from '../vocabulary.js';
 import { stampGoals } from './stamp-goals.js';
 
@@ -63,7 +63,7 @@ async function run(onMain: Tree, today: Tree, ...flags: readonly string[]): Prom
     },
     runGit: gitOver({ tops: ['/alpha/'], files, onMain: { ...LISTS, ...onMain } }),
   });
-  return { ...result, errors: result.errors.map(withSlashes), written };
+  return { ...result, errors: result.errors.map(withNoDrive), written };
 }
 
 describe('the plans command over a file of goals', () => {
@@ -116,7 +116,7 @@ describe('the plans command over a file of goals', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(
-      `alpha/${FILE}: bad-goals: Main has this file so that it cannot be read, so nobody can compare it with what it was. There: The file has 0 sets of goals.`,
+      `alpha/${FILE}: bad-goals: Main, where this branch left it (on main itself: before its last merge), has this file so that it cannot be read, so nobody can compare it with what it was. If main has been mended since, merge main into this branch, or, on main itself, wait for the next merge. There: The file has 0 sets of goals.`,
     );
     expect(output.join('\n')).not.toContain('--against');
   });
@@ -126,7 +126,7 @@ describe('the plans command over a file of goals', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(
-      `alpha/${FILE}: bad-goals: Main has the file "${FILE}" so that it cannot be read, and here it is gone. Put it back. It stays an error while main has it so, also once it is mended here. There: The file has 0 sets of goals.`,
+      `alpha/${FILE}: bad-goals: Main, where this branch left it (on main itself: before its last merge), has the file "${FILE}" so that it cannot be read, and here it is gone. Put it back. It stays an error, also once it is mended here. A move counts once its new place is staged with \`git add\`. If main has been mended since, merge main into this branch, or, on main itself, wait for the next merge. There: The file has 0 sets of goals.`,
     );
   });
 

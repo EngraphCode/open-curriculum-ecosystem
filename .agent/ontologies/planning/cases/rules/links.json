@@ -1,20 +1,5 @@
 {
-"texts": {
-"the stages that the book has": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\nstages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n"
-},
   "steps": {
-"the book is only named, with no stages and no work plan": [{
-"in": "example/delivery-plans/book.md",
-"from": "state: written\n",
-"to": "state: named\n"
-},{
-"in": "example/delivery-plans/book.md",
-"from": "{{the stages that the book has}}",
-"to": ""
-},{
-"remove": "example/work-plans/loans.md"
-}],
-
     "another repository is read, and has its vision": [
       {
         "repository": "another"
@@ -158,9 +143,6 @@
           "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
               "in": "example/initiatives/borrowing.md",
               "from": "    plan: {vision}\n",
               "to": "    plan: {strat}\n"
@@ -174,7 +156,8 @@
             "path-to-vision at example/work-plans/label.md",
             "path-to-vision at example/work-plans/list.md",
             "path-to-vision at example/work-plans/sign.md",
-            "path-to-vision at example/job-cards/which-names.md"
+            "path-to-vision at example/job-cards/which-names.md",
+            "path-to-vision at example/work-plans/loans.md"
           ]
         },
         {

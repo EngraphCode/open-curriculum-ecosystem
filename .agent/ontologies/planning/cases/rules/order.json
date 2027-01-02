@@ -1,20 +1,5 @@
 {
-"texts": {
-"the stages that the book has": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\nstages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n"
-},
   "steps": {
-"the book is only named, with no stages and no work plan": [{
-"in": "example/delivery-plans/book.md",
-"from": "state: written\n",
-"to": "state: named\n"
-},{
-"in": "example/delivery-plans/book.md",
-"from": "{{the stages that the book has}}",
-"to": ""
-},{
-"remove": "example/work-plans/loans.md"
-}],
-
     "the sign and the list stand in one stage, in two pull requests": [
       {
         "in": "example/delivery-plans/shelf.md",
@@ -361,9 +346,6 @@
           "at": ["example/delivery-plans/shelf.md", "example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
               "in": "example/delivery-plans/shelf.md",
               "from": "title: The shelf and its list\n",
               "to": "title: The shelf and its list\nwaits_for:\n  - id: {new1}\n    plan: {book}\n"
@@ -377,7 +359,8 @@
           "also": [
             "first-work-plan-first at example/delivery-plans/shelf.md",
             "starts-too-early at example/delivery-plans/shelf.md",
-            "starts-too-early at example/work-plans/label.md"
+            "starts-too-early at example/work-plans/label.md",
+            "first-work-plan-first at example/delivery-plans/book.md"
           ],
           "says": {
             "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: The shelf and its list (example/delivery-plans/shelf.md); The loans book (example/delivery-plans/book.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out one of these waits, or move a job to another stage."
@@ -434,9 +417,6 @@
           ],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
               "copy": "example/delivery-plans/book.md",
               "to": "example/delivery-plans/ladders.md",
               "title": "The ladders"
@@ -459,22 +439,36 @@
             {
               "in": "example/work-plans/ladder.md",
               "from": "    plan: {shelf}\n",
-              "to": "    plan: b0000009-0000-7000-8000-00000000002a\n"
+              "to": "    plan: b000000a-0000-7000-8000-00000000002a\n"
             },
             {
               "in": "example/work-plans/ladder.md",
-              "from": "waits_for:\n  - id: b000000a-0000-7000-8000-000000000045\n    plan: {list}\n",
+              "from": "waits_for:\n  - id: b000000b-0000-7000-8000-000000000045\n    plan: {list}\n",
               "to": ""
             },
             {
               "in": "example/work-plans/list.md",
               "from": "    plan: {label}\n",
-              "to": "    plan: b000000a-0000-7000-8000-000000000028\n"
+              "to": "    plan: b000000b-0000-7000-8000-000000000028\n"
+            },
+            {
+              "in": "example/delivery-plans/ladders.md",
+              "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+              "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000028\n"
+            },
+            {
+              "in": "example/delivery-plans/ladders.md",
+              "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000028\n"
             }
           ],
           "says": {
             "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: List the tools (example/work-plans/list.md); Put up the sign (example/work-plans/sign.md); The loans book (example/delivery-plans/book.md); Hang the ladders (example/work-plans/ladder.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out one of these waits, or move a job to another stage."
-          }
+          },
+          "also": [
+            "first-work-plan-first at example/delivery-plans/book.md",
+            "first-work-plan-first at example/delivery-plans/ladders.md"
+          ]
         }
       ],
       "twins": [
@@ -632,9 +626,11 @@
           "at": ["example/delivery-plans/mend-1.md"],
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
+              "in": "example/delivery-plans/book.md",
+              "from": "state: written\n",
+              "to": "state: named\n"
+            },
+            {
               "do": "a repair of the size of a delivery plan is live"
             },
             {

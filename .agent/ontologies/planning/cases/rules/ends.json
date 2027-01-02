@@ -1,23 +1,9 @@
 {
   "texts": {
-"the stages that the book has": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\nstages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n",
-
     "a second criterion": "  - id: {new5}\n    text: Each tool has a label.\n    proofs:\n      - id: {new6}\n        kind: observation\n        shows: Somebody reads the labels.\n",
     "why it was dropped": "why_dropped: Nobody came.\nreconsider_when: Three households ask for it.\n"
   },
   "steps": {
-"the book is only named, with no stages and no work plan": [{
-"in": "example/delivery-plans/book.md",
-"from": "state: written\n",
-"to": "state: named\n"
-},{
-"in": "example/delivery-plans/book.md",
-"from": "{{the stages that the book has}}",
-"to": ""
-},{
-"remove": "example/work-plans/loans.md"
-}],
-
     "all the work under the first loans is done": [
       {
         "remove": "example/delivery-plans/book.md"
@@ -226,9 +212,6 @@
         {
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
               "mainHeldThis": true
             },
             {
@@ -246,6 +229,11 @@
               "in": "example/work-plans/sign.md",
               "from": "        runs: example/tests/page.test.ts\n",
               "to": "        runs: example/tests/pages/tools.test.ts\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/tests/pages/tools.test.ts\n"
             }
           ],
           "also": ["place-not-found at example/work-plans/label.md"]
@@ -253,9 +241,6 @@
         {
           "changes": [
             {
-"do": "the book is only named, with no stages and no work plan"
-},
-{
               "mainHeldThis": true
             },
             {
@@ -268,6 +253,11 @@
             },
             {
               "in": "example/work-plans/sign.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/scripts/pairs.ts\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
               "from": "        runs: example/tests/page.test.ts\n",
               "to": "        runs: example/scripts/pairs.ts\n"
             }

@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { treeOf, withNoDrive } from './test-helpers/tree.js';
 
 const FOLDER = `/repo/${ONTOLOGY_FOLDER}`;
 const files = {
@@ -51,22 +51,23 @@ describe('the folders of rules', () => {
   });
 
   it.each([
-    ['shapes/late.TTL', '.ttl'],
-    ['shapes/parts/late.rq', '.ttl'],
-    ['shapes/README.md', '.ttl'],
-    ['rules/order.TTL', '.ttl'],
-    ['rules/parts/README.md', '.ttl'],
-    ['queries/rules/late.ttl', '.rq'],
-    ['queries/rules/parts/late.sparql', '.rq'],
-    ['queries/relations/late.sparql', '.rq'],
-  ])('refuse %s, and say that a rule there ends in %s', async (stray, ending) => {
+    ['shapes', 'late.TTL', '.ttl'],
+    ['shapes', 'parts/late.rq', '.ttl'],
+    ['shapes', 'README.md', '.ttl'],
+    ['rules', 'order.TTL', '.ttl'],
+    ['rules', 'parts/README.md', '.ttl'],
+    ['queries/rules', 'late.ttl', '.rq'],
+    ['queries/rules', 'parts/late.sparql', '.rq'],
+    ['queries/relations', 'late.sparql', '.rq'],
+  ])('called %s refuse %s, and say that a rule there ends in %s', async (folder, stray, ending) => {
     const result = await readOntologyFiles(
       '/repo',
-      treeOf({ ...files, [`${FOLDER}/${stray}`]: '' }),
+      treeOf({ ...files, [`${FOLDER}/${folder}/${stray}`]: '' }),
     );
 
     expect(result).toMatchObject({ ok: false, error: { name: 'stray-file' } });
-    expect(!result.ok && withSlashes(result.error.message)).toContain(`${FOLDER}/${stray} `);
-    expect(!result.ok && result.error.message).toContain(`ends in ${ending}.`);
+    expect(!result.ok && withNoDrive(result.error.message)).toContain(
+      `${FOLDER}/${folder}/${stray} is no rule: each file of rules in ${FOLDER}/${folder} ends in ${ending}.`,
+    );
   });
 });

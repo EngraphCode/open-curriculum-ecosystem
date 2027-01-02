@@ -8,7 +8,7 @@ import { gitOver } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
 import { NOW } from './test-helpers/samples.js';
 import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { treeOf, withNoDrive } from './test-helpers/tree.js';
 import { PLAN, PLANNING } from './vocabulary.js';
 
 type Tree = Readonly<Record<string, string>>;
@@ -59,7 +59,7 @@ async function runWith(
       ...(onMain !== undefined && { onMain: { ...moreOnMain, [FILE]: onMain } }),
     }),
   });
-  return { ...result, errors: result.errors.map(withSlashes) };
+  return { ...result, errors: result.errors.map(withNoDrive) };
 }
 
 const withLists = async (changes: object): Promise<CommandResult> =>
@@ -177,7 +177,11 @@ describe('the lists of a repository', () => {
   });
 
   it.each([
-    ['no such file', undefined, /^no-lists: .* is not there\. Write it\. It holds `read_with`/u],
+    [
+      'no such file',
+      undefined,
+      /^no-lists: \/alpha\/\.agent\/plans\/repositories\.json is not there\. Write it\. It holds `read_with`/u,
+    ],
     ['no JSON', '{', /^bad-lists: .*It holds/su],
     ['a list twice', '{"read_with":[],"read_with":[]}', /^bad-lists: .*"read_with" twice/u],
   ])('are refused with %s', async (_, text, said) => {

@@ -9,6 +9,7 @@ import path from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import { withSlashes } from '../core/path-separators.js';
 import {
   linkError,
   listFolder,
@@ -64,7 +65,10 @@ function sift(
   const why = whyStray(name);
   return why === undefined
     ? { paths: [], unread: [] }
-    : isNot(relative, { name: 'stray-file', message: `${path.join(folder, relative)} ${why}` });
+    : isNot(relative, {
+        name: 'stray-file',
+        message: `${withSlashes(path.join(folder, relative))} ${why}`,
+      });
 }
 
 /** The path of every wanted file from `folder`, of those inside its folder `within`. */

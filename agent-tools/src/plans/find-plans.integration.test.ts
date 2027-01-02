@@ -9,7 +9,7 @@ import { gitOver } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
 import { NOW, workPlanText } from './test-helpers/samples.js';
 import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { treeOf, withNoDrive, withSlashes } from './test-helpers/tree.js';
 
 type Tree = Readonly<Record<string, string>>;
 
@@ -47,7 +47,7 @@ async function run(
     fileSystem: { ...treeOf(files, links), writeFile: async () => undefined, ...disk },
     runGit: gitOver({ tops: ['/alpha/'], files: { ...files, ...linked, ...gone }, untracked }),
   });
-  return { ...result, errors: result.errors.map(withSlashes) };
+  return { ...result, errors: result.errors.map(withNoDrive) };
 }
 
 /** A work plan with a fault, so that the print names it where it was read. */
@@ -283,7 +283,7 @@ describe('a symbolic link in a checkout', () => {
       expect(exitCode).toBe(1);
       expect(output).toContain('Errors (2)');
       expect(output.join('\n')).toMatch(
-        /^- alpha\/docs\/(?:far|a\.md): link: .* is a symbolic link/mu,
+        /^- alpha(\/docs\/(?:far|a\.md)): link: \/alpha\1 is a symbolic link/mu,
       );
       expect(output.join('\n')).toContain('(alpha/docs/b.ttl) at ');
     },
@@ -317,7 +317,9 @@ describe('a symbolic link in a checkout', () => {
     );
 
     expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(/^link: .*repositories\.json is a symbolic link/u);
+    expect(errors.join('\n')).toMatch(
+      /^link: \/alpha\/\.agent\/plans\/repositories\.json is a symbolic link/u,
+    );
   });
 
   it('is an error where what it leads to cannot be read, and not taken for no folder', async () => {
@@ -337,7 +339,7 @@ describe('a symbolic link in a checkout', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toMatch(
-      /^- alpha\/docs\/closed: unreadable: .* could not be read \(EACCES\)/mu,
+      /^- alpha\/docs\/closed: unreadable: \/alpha\/docs\/closed could not be read \(EACCES\)/mu,
     );
   });
 

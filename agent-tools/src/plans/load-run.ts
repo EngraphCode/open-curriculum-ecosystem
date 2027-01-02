@@ -68,7 +68,7 @@ interface LoadedRun {
   readonly goalsThen: GoalsRead['quads'];
 }
 
-/** Read the goals of main. A fault in one is told as that of main, which is an error while main has it so. */
+/** Read the goals of main. A fault in one is told as that of main, an error while the commit that is compared has it so. */
 function readGoalsThen(
   files: readonly GoalFileThen[],
   today: readonly GoalFile[],

@@ -1,16 +1,4 @@
 {
-"texts": {
-"the stages that the book has": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\nstages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n"
-},
-"steps": {
-"the book has no stages and no work plan": [{
-"in": "example/delivery-plans/book.md",
-"from": "{{the stages that the book has}}",
-"to": ""
-},{
-"remove": "example/work-plans/loans.md"
-}]
-},
   "cases": [
     {
       "rule": "live-under-a-sketch",
@@ -459,11 +447,6 @@
             "to": "state: named\n"
           },
           {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "checkpoints:\n  - id: {k1}\n    when: after first work plan\n    after:\n      id: {k1a}\n      plan: {label}\n  - id: {k2}\n    when: tripwire\n    limit:\n      id: {k2l}\n      stopping_criterion: {shelf-s}\n  - id: {k3}\n    when: midpoint\n  - id: {k4}\n    when: before pull request\n    before:\n      id: {k4b}\n      pull_request: {pr1}\n  - id: {k5}\n    when: before pull request\n    before:\n      id: {k5b}\n      pull_request: {pr2}\nstages:\n  - id: {st1}\n    place: 1\n    pull_requests:\n      - id: {pr1}\n        place: 1\n        work_plans:\n          - id: {pr1w}\n            plan: {label}\n          - id: {pr1w2}\n            plan: {list}\n  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n        work_plans:\n          - id: {pr2w}\n            plan: {sign}\n",
-            "to": ""
-          },
-          {
             "in": "example/work-plans/label.md",
             "from": "state: done",
             "to": "state: open"
@@ -782,9 +765,6 @@
           "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-"do": "the book has no stages and no work plan"
-},
-{
               "in": "example/delivery-plans/book.md",
               "from": "state: written\n",
               "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
@@ -797,10 +777,6 @@
               "from": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n",
               "to": "state: written\n"
             }
-          ],
-          "also": [
-            "delivery-plan-checkpoints at example/delivery-plans/book.md",
-            "delivery-plan-stages at example/delivery-plans/book.md"
           ]
         }
       ],

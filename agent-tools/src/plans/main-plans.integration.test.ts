@@ -11,7 +11,7 @@ import { ontologyTree } from './test-helpers/ontology-tree.js';
 import { DELIVERY_PLAN, NOW, WORK_PLAN, workPlanText } from './test-helpers/samples.js';
 import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
 import { PLAN, RULE_BASE } from './vocabulary.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { treeOf, withNoDrive } from './test-helpers/tree.js';
 
 type Tree = Readonly<Record<string, string>>;
 
@@ -94,7 +94,7 @@ async function run({
     fileSystem: { ...treeOf(files), writeFile: async () => undefined },
     runGit,
   });
-  return { ...result, errors: result.errors.map(withSlashes) };
+  return { ...result, errors: result.errors.map(withNoDrive) };
 }
 
 /** The commit whose files are read as those of main. */
@@ -400,7 +400,10 @@ describe('a plan on main', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toMatch(
-      /^- alpha\/(\S+): unreadable-on-main: Main has the file "\1" so that it cannot be read, and here it is gone\. /mu,
+      /^- alpha\/(\S+): unreadable-on-main: Main, where this branch left it \(on main itself: before its last merge\), has the file "\1" so that it cannot be read, and here it is gone\. /mu,
+    );
+    expect(output.join('\n')).toContain(
+      ' If main has been mended since, merge main into this branch, or, on main itself, wait for the next merge. At base: ',
     );
     expect(output.join('\n')).toMatch(said);
     expect(output.join('\n')).not.toContain('--against');
@@ -554,7 +557,7 @@ describe('a file of main that cannot be read', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(
-      `and here it is gone. Move it, unchanged, to \`${OLD_PAGES}\`. `,
+      `and here it is gone. Move it, unchanged, to \`${OLD_PAGES}\`. A move counts once its new place is staged with \`git add\`. `,
     );
   });
 
@@ -575,13 +578,13 @@ describe('a file of main that cannot be read', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(
-      'and here it is gone. Put it back. It stays an error while main has it so, also once it is mended here. ',
+      'and here it is gone. Put it back. It stays an error, also once it is mended here. A move counts once its new place is staged with `git add`. ',
     );
   });
 
   const MENDED = withOtherIds();
   const NOBODY_CAN_COMPARE =
-    ': unreadable-on-main: Main has this file so that it cannot be read, so nobody can compare it with what it was. At base: ';
+    ': unreadable-on-main: Main, where this branch left it (on main itself: before its last merge), has this file so that it cannot be read, so nobody can compare it with what it was. If main has been mended since, merge main into this branch, or, on main itself, wait for the next merge. At base: ';
 
   it.each<[string, string, string, GitTree['moved']]>([
     ['in its place', `${TIERS}/old.ttl`, `${TIERS}/old.ttl`, {}],
