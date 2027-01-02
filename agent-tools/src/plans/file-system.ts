@@ -89,7 +89,10 @@ export interface ReadError {
     | 'not-utf-8'
     | 'link'
     | 'stray-file';
-  /** Names a file with `/` between its parts on every system, as each message of the planning commands does. */
+  /**
+   * Names what was read with `/` between its parts on every system. A message of the planning commands on the
+   * checkout that they run in is no error of this kind, and names its folder in the form of the system.
+   */
   readonly message: string;
   /** What of the text is whole where letters of it are lost, for the ids that stand in it. */
   readonly textInPart?: string;

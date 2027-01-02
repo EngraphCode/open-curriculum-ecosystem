@@ -1,10 +1,12 @@
 /**
  * Separator-shape helpers shared by the path-composing seams.
  *
- * Both flavours are handled everywhere here: a caller may hand over a path in
- * either separator form regardless of host (git speaks forward slashes on
- * every platform, Windows APIs speak backslashes, and configuration carries
- * whatever a human typed).
+ * The helpers for roots and for trailing separators take both flavours: a
+ * caller may hand over a path in either separator form regardless of host (git
+ * speaks forward slashes on every platform, Windows APIs speak backslashes,
+ * and configuration carries whatever a human typed). `withSlashes` does not: it
+ * reads a backslash as a separator only where the host does, since elsewhere it
+ * is a character of a name.
  *
  * @packageDocumentation
  */
