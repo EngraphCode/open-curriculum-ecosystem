@@ -20,3 +20,4 @@ it by hand.
 | Rule | Classification | Trigger / Loading Signal |
 | ---- | -------------- | ------------------------ |
 | `.agent/rules/planning-and-delivery.md` | core | — |
+| `.agent/rules/ways-of-working.md` | core | — |
