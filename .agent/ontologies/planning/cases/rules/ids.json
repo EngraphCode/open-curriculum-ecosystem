@@ -720,7 +720,7 @@
             {
               "in": "example/work-plans/names.md",
               "from": "writes:\n  - example/shelf/names.md\n",
-              "to": "writes:\n  - example/shelf/names.md\n  - example/docs/guide.md\n"
+              "to": "waits_for:\n  - id: {list-w}\n    plan: {label}\nwrites:\n  - example/shelf/names.md\n  - example/docs/guide.md\n"
             }
           ]
         },

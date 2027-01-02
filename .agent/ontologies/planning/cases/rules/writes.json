@@ -5,11 +5,11 @@
     "how long the card takes": "estimate_minutes: 2\nwrites: []\n"
   },
   "steps": {
-    "the sign does not wait for the list, and stands in the same stage": [
+    "the sign waits for the label and not for the list, and stands in the same stage": [
       {
         "in": "example/work-plans/sign.md",
         "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-        "to": ""
+        "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
       },
       {
         "in": "example/delivery-plans/shelf.md",
@@ -150,7 +150,7 @@
           "at": ["example/work-plans/list.md"],
           "changes": [
             {
-              "do": "the sign does not wait for the list, and stands in the same stage"
+              "do": "the sign waits for the label and not for the list, and stands in the same stage"
             }
           ]
         },
@@ -158,7 +158,7 @@
           "at": ["example/work-plans/list.md"],
           "changes": [
             {
-              "do": "the sign does not wait for the list, and stands in the same stage"
+              "do": "the sign waits for the label and not for the list, and stands in the same stage"
             },
             {
               "in": "example/work-plans/list.md",
@@ -171,7 +171,7 @@
           "at": ["example/work-plans/list.md"],
           "changes": [
             {
-              "do": "the sign does not wait for the list, and stands in the same stage"
+              "do": "the sign waits for the label and not for the list, and stands in the same stage"
             },
             {
               "in": "example/work-plans/sign.md",
@@ -257,7 +257,7 @@
           ]
         },
         {
-          "at": ["example/work-plans/label.md", "example/work-plans/list.md"],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -270,7 +270,7 @@
               "to": "state: open\n"
             },
             {
-              "do": "the sign does not wait for the list, and stands in the same stage"
+              "do": "the sign waits for the label and not for the list, and stands in the same stage"
             }
           ]
         },
@@ -278,7 +278,7 @@
           "at": ["example/work-plans/list.md"],
           "changes": [
             {
-              "do": "the sign does not wait for the list, and stands in the same stage"
+              "do": "the sign waits for the label and not for the list, and stands in the same stage"
             },
             {
               "in": "example/work-plans/sign.md",
@@ -291,7 +291,7 @@
           "at": ["example/work-plans/list.md"],
           "changes": [
             {
-              "do": "the sign does not wait for the list, and stands in the same stage"
+              "do": "the sign waits for the label and not for the list, and stands in the same stage"
             },
             {
               "in": "example/work-plans/list.md",
@@ -304,12 +304,77 @@
           "at": ["example/work-plans/list.md"],
           "changes": [
             {
-              "do": "the sign does not wait for the list, and stands in the same stage"
+              "do": "the sign waits for the label and not for the list, and stands in the same stage"
             },
             {
               "in": "example/work-plans/sign.md",
               "from": "{{the guide that a job writes}}",
               "to": "  - example/docs/GUIDE.md\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/label.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n  - id: {new1}\n    plan: {label}\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/label.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/label.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/label.md", "example/work-plans/list.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Somebody asks.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
             }
           ]
         }
@@ -319,7 +384,7 @@
           {
             "in": "example/work-plans/sign.md",
             "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-            "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
+            "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\nwaits_for:\n  - id: {new1}\n    plan: {label}\n"
           },
           {
             "in": "example/delivery-plans/shelf.md",
@@ -367,7 +432,7 @@
         ],
         [
           {
-            "do": "the sign does not wait for the list, and stands in the same stage"
+            "do": "the sign waits for the label and not for the list, and stands in the same stage"
           },
           {
             "in": "example/work-plans/list.md",
@@ -464,7 +529,7 @@
         },
         [
           {
-            "do": "the sign does not wait for the list, and stands in the same stage"
+            "do": "the sign waits for the label and not for the list, and stands in the same stage"
           },
           {
             "in": "example/work-plans/list.md",
@@ -506,31 +571,62 @@
         ],
         [
           {
-            "in": "example/work-plans/label.md",
-            "from": "state: done\n",
-            "to": "state: open\n"
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Somebody asks.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Somebody asks.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
           },
           {
-            "in": "example/work-plans/list.md",
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n  - id: {new1}\n    plan: {label}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
             "from": "state: open\n",
-            "to": "state: done\n"
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Somebody asks.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
           },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "    answer: By name.\n",
+            "to": "    answer: By name.\n    measured_by:\n      id: {new1}\n      plan: {list}\n"
+          }
+        ],
+        [
           {
             "in": "example/work-plans/list.md",
             "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
             "to": ""
           },
           {
-            "in": "example/work-plans/sign.md",
-            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-            "to": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n  - id: {new1}\n    plan: {label}\n"
-          }
-        ],
-        [
+            "in": "example/work-plans/list.md",
+            "from": "  - example/docs/guide.md\n",
+            "to": "  - example/docs/list.md\n"
+          },
           {
-            "in": "example/work-plans/sign.md",
-            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-            "to": ""
+            "in": "example/work-plans/list.md",
+            "from": "{list-u}\n    path: example/docs/guide.md",
+            "to": "{list-u}\n    path: example/docs/list.md"
           }
         ]
       ]
@@ -771,7 +867,7 @@
           {
             "in": "example/job-cards/which-names.md",
             "from": "        command: node scripts/pairs.ts --count shelf\n",
-            "to": "        command: node scripts/pairs.ts --count shelf\n      - id: {new1}\n        kind: tool\n        shows: The guide is whole.\n        command: node scripts/pairs.ts 'docs/guide.md'\n"
+            "to": "        command: node scripts/pairs.ts --count shelf\n      - id: {new1}\n        kind: tool\n        shows: The guide is whole.\n        runs: example/scripts/pairs.ts\n        command: node scripts/pairs.ts 'docs/guide.md'\n"
           }
         ],
         [
@@ -1121,7 +1217,7 @@
             {
               "in": "example/work-plans/sign.md",
               "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-              "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
+              "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\nwaits_for:\n  - id: {new1}\n    plan: {label}\n"
             },
             {
               "in": "example/delivery-plans/shelf.md",

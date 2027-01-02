@@ -89,7 +89,7 @@ The runner runs each `p:command` as it stands and writes only the files that `p:
   repository's name off, and needs no `cd`. A path in another repository keeps the name of that one. A step that has a `p:script` runs it in its `p:command`.
 - **`p:writes` names each file,** and never a folder. A card that changes no file says `p:leftEmpty "writes"`.
 - **Each file in `p:writes` stands in the `p:command` of a proof,** by its own path or by that of a folder that holds it. The proof has a `p:command`,
-  and needs no `p:runs`. Where it has both, `p:command` is what is run.
+  and names in `p:runs` the file that it runs. `p:command` is what is run.
 - **Each path that a step or a command speaks of is one that the card names:** in `p:writes`, in `p:hasDocument`, as a `p:script`, or in the `p:runs` of a
   proof. A folder in `p:hasDocument` covers what lies in it.
 - **A card with a step that writes code or a test** names `.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md` in its `p:hasDocument`, with

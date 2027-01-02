@@ -6,21 +6,20 @@
 
 import { thingsIn, type Block, type Statement } from '../reference/turtle-blocks.js';
 
-/** Something that was taken out, and that the author has to put in. */
+/** Something that was taken out, and that the author has to put in. An agreement only the human engineer gives. */
 export interface TakenOut {
-  readonly kind: 'link' | 'path' | 'number';
+  readonly kind: 'link' | 'path' | 'number' | 'agreement';
   /** Its term, such as `p:toPlan`. */
   readonly term: string;
   /** The term by which the plan leads to what held it. Nothing where the plan itself did. */
   readonly within?: string;
 }
 
-/** An agreement is the human engineer's own, and a plan that is only named has no checkpoints and no stages. */
-const WITH_ALL_UNDER_THEM: ReadonlySet<string> = new Set([
-  'p:hasAgreement',
-  'p:hasCheckpoint',
-  'p:hasStage',
-]);
+/** An agreement is the human engineer's own, so a new plan has none of what the example says of it. */
+const WITH_ALL_UNDER_THEM: ReadonlySet<string> = new Set(['p:hasAgreement']);
+
+/** The terms that lead to what every delivery plan has to have: it stays, also where only its place is left of it. */
+const TO_WHAT_STAYS: ReadonlySet<string> = new Set(['p:hasStage', 'p:hasPullRequest']);
 
 const PATHS: ReadonlySet<string> = new Set([
   'p:path',
@@ -81,10 +80,19 @@ function linkedWithin(statement: Statement, defined: ReadonlySet<string>): reado
     : [{ predicate, lines: [`  ${predicate} ${inside.join(',\n    ')} ;`] }];
 }
 
-/** Take out each block that says nothing but its place and has no entry, and every link to it, until none is left. */
+/**
+ * Take out each block that says nothing but its place and has no entry, and every link to it, until none is left.
+ * A stage and its pull request stay, since the author puts the link to a work plan back into the pull request.
+ */
 function settled(blocks: readonly Block[], plan: string): readonly Block[] {
   const defined = subjectsOf(blocks);
   const owners = new Set(blocks.map(ownerOf));
+  const staying = new Set(
+    blocks
+      .flatMap(({ statements }) => statements)
+      .filter(({ predicate }) => TO_WHAT_STAYS.has(predicate))
+      .flatMap(thingsIn),
+  );
   const solid = blocks
     .map(({ subject, statements }) => ({
       subject,
@@ -94,6 +102,7 @@ function settled(blocks: readonly Block[], plan: string): readonly Block[] {
       ({ subject, statements }) =>
         subject === plan ||
         owners.has(subject) ||
+        staying.has(subject) ||
         statements.some(({ predicate }) => predicate !== PLACE),
     );
   return solid.length === blocks.length ? solid : settled(solid, plan);
@@ -135,5 +144,9 @@ export function takeOut(blocks: readonly Block[], plan: string): Left {
   const bare = kept.map((block) =>
     without(block, (statement) => ['path', 'number'].includes(kindOf(statement) ?? '')),
   );
-  return { blocks: settled(bare, plan), taken };
+  const agreements = blocks
+    .flatMap(({ statements }) => statements)
+    .filter(({ predicate }) => WITH_ALL_UNDER_THEM.has(predicate))
+    .map(({ predicate }): TakenOut => ({ kind: 'agreement', term: predicate }));
+  return { blocks: settled(bare, plan), taken: [...taken, ...agreements] };
 }

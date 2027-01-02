@@ -673,7 +673,7 @@
             }
           ],
           "says": {
-            "example/strategic-plans/first-loans.md": "The criterion \"A tool can be borrowed without asking its owner.\" has a proof of kind `test` with no `runs`, and this plan has ended with what it promised, so nobody can see what was run to show it. Give in `runs` the file that was run. Until there is one, leave the `state` as it was."
+            "example/strategic-plans/first-loans.md": "The criterion \"A tool can be borrowed without asking its owner.\" has a proof of kind `test` with no `runs`, so nobody can see which program gives it. Give in `runs` the file that is run. If it is still to be made, name it also in `writes` of the work plan that makes it."
           }
         },
         {
@@ -687,7 +687,7 @@
           ]
         },
         {
-          "at": ["example/work-plans/list.md"],
+          "at": ["example/job-cards/which-names.md", "example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -726,6 +726,91 @@
               "mainHeldThis": true
             }
           ]
+        },
+        {
+          "at": ["example/strategic-plans/first-loans.md"],
+          "changes": [
+            {
+              "do": "a test that names no file proves the first loans"
+            }
+          ],
+          "says": {
+            "example/strategic-plans/first-loans.md": "The criterion \"A tool can be borrowed without asking its owner.\" has a proof of kind `test` with no `runs`, so nobody can see which program gives it. Give in `runs` the file that is run. If it is still to be made, name it also in `writes` of the work plan that makes it."
+          }
+        },
+        {
+          "at": ["example/strategic-plans/first-loans.md"],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "        kind: observation\n        shows: The loans book says who has each tool.\n",
+              "to": "        kind: test\n        shows: The loans book says who has each tool.\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "        kind: observation\n        shows: A household uses it.\n",
+              "to": "        kind: test\n        shows: A household uses it.\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/initiatives/borrowing.md"],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "        kind: observation\n        shows: The loans book names more than half of the households.\n",
+              "to": "        kind: tool\n        shows: The loans book names more than half of the households.\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/strategic-plans/first-loans.md"],
+          "changes": [
+            {
+              "do": "a test that names no file proves the first loans"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "all the work under the first loans is done"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: {strat-c}\n"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n",
+              "to": "  - id: {new2}\n    at: 2026-02-08T09:00:00Z\n"
+            },
+            {
+              "agree": "example/strategic-plans/first-loans.md"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        },
+        {
+          "at": ["example/job-cards/which-names.md"],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": ""
+            }
+          ],
+          "says": {
+            "example/job-cards/which-names.md": "The criterion \"Each pair is judged.\" has a proof of kind `tool` with no `runs`, so nobody can see which program gives it. Give in `runs` the file that is run. If it is still to be made, name it also in `writes` of the work plan that makes it."
+          }
         }
       ],
       "twins": [
@@ -743,21 +828,9 @@
         ],
         [
           {
-            "in": "example/initiatives/borrowing.md",
-            "from": "        kind: observation\n",
-            "to": "        kind: tool\n"
-          }
-        ],
-        [
-          {
             "in": "example/work-plans/list.md",
             "from": "        runs: example/tests/page.test.ts\n",
             "to": "        runs: example/tests/page.test.ts\n  - id: {new1}\n    text: The page has a title.\n    proofs:\n      - id: {new2}\n        kind: test\n        shows: It is so.\n        runs: example/tests/page.test.ts\n  - id: {new3}\n    text: Each tool has one line.\n    proofs:\n      - id: {new4}\n        kind: lint\n        shows: It is so.\n        runs: example/tests/page.test.ts\n  - id: {new5}\n    text: The lines are by name.\n    proofs:\n      - id: {new6}\n        kind: tool\n        shows: It is so.\n        runs: example/tests/page.test.ts\n  - id: {new7}\n    text: Each line has a shelf.\n    proofs:\n      - id: {new8}\n        kind: observation\n        shows: It is so.\n"
-          }
-        ],
-        [
-          {
-            "do": "a test that names no file proves the first loans"
           }
         ],
         [
@@ -786,37 +859,23 @@
         ],
         [
           {
-            "do": "a test that names no file proves the first loans"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "all the work under the first loans is done"
-          },
-          {
             "in": "example/strategic-plans/first-loans.md",
-            "from": "state: active\n",
-            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: {strat-c}\n"
-          },
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n",
-            "to": "  - id: {new2}\n    at: 2026-02-08T09:00:00Z\n"
-          },
-          {
-            "agree": "example/strategic-plans/first-loans.md"
-          },
-          {
-            "keep": "agreement",
-            "of": "example/delivery-plans/shelf.md"
+            "from": "        kind: observation\n        shows: The loans book says who has each tool.\n",
+            "to": "        kind: test\n        shows: The loans book says who has each tool.\n        runs: example/tests/page.test.ts\n"
           }
         ],
         [
           {
-            "in": "example/job-cards/which-names.md",
-            "from": "        runs: example/scripts/pairs.ts\n",
-            "to": ""
+            "in": "example/delivery-plans/book.md",
+            "from": "        kind: observation\n        shows: A household uses it.\n",
+            "to": "        kind: test\n        shows: A household uses it.\n        runs: example/tests/page.test.ts\n"
+          }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "        kind: observation\n        shows: The loans book names more than half of the households.\n",
+            "to": "        kind: tool\n        shows: The loans book names more than half of the households.\n        runs: example/tests/page.test.ts\n"
           }
         ]
       ]

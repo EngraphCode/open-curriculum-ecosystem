@@ -600,7 +600,8 @@
               "from": "        kind: tool\n",
               "to": "        kind: observation\n"
             }
-          ]
+          ],
+          "also": ["proof-names-run at example/job-cards/which-names.md"]
         },
         {
           "at": ["example/job-cards/which-names.md"],
@@ -610,7 +611,8 @@
               "from": "        kind: tool\n",
               "to": "        kind: human judgement\n"
             }
-          ]
+          ],
+          "also": ["proof-names-run at example/job-cards/which-names.md"]
         }
       ],
       "twins": [
@@ -648,7 +650,10 @@
               "from": "        command: node scripts/pairs.ts --count shelf\n",
               "to": ""
             }
-          ]
+          ],
+          "says": {
+            "example/job-cards/which-names.md": "Each proof of a job card has one `command`. It is the whole line that gives the proof, as it is typed at the root of the card's own repository, with no `cd`. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named. Each file in `writes`, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes."
+          }
         },
         {
           "at": ["example/job-cards/which-names.md"],
@@ -656,7 +661,7 @@
             {
               "in": "example/job-cards/which-names.md",
               "from": "        command: node scripts/pairs.ts --count shelf\n",
-              "to": "        command: node scripts/pairs.ts --count shelf\n  - id: {new1}\n    text: Each mark is one of two.\n    proofs:\n      - id: {new2}\n        kind: tool\n        shows: It is so.\n"
+              "to": "        command: node scripts/pairs.ts --count shelf\n  - id: {new1}\n    text: Each mark is one of two.\n    proofs:\n      - id: {new2}\n        kind: tool\n        shows: It is so.\n        runs: example/scripts/pairs.ts\n"
             }
           ]
         }
@@ -665,8 +670,8 @@
         [
           {
             "in": "example/job-cards/which-names.md",
-            "from": "        runs: example/scripts/pairs.ts\n",
-            "to": ""
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts --count shelf\n  - id: {new1}\n    text: Each mark is one of two.\n    proofs:\n      - id: {new2}\n        kind: tool\n        shows: It is so.\n        runs: example/scripts/pairs.ts\n        command: node scripts/pairs.ts --marks shelf\n"
           }
         ]
       ]

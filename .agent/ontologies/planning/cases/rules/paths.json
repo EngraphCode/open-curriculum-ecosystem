@@ -521,6 +521,11 @@
               "title": "Label them again"
             },
             {
+              "in": "example/../../../docs/label.md",
+              "from": "title: Label them again\n",
+              "to": "title: Label them again\nconflicts_with:\n  - id: {new2}\n    plan: {label}\n  - id: {new3}\n    plan: {list}\n  - id: {new4}\n    plan: {sign}\n"
+            },
+            {
               "place": "example/docs/label.md"
             },
             {
@@ -1305,6 +1310,9 @@
         },
         {
           "at": ["example/work-plans/sign.md"],
+          "says": {
+            "example/work-plans/sign.md": "This plan has ended, so nothing of it is still to be written, and it names `example/tests/loans.test.ts`, which is not there. Put the file there, or mend its path, the capital letters too. If the file has moved or gone since, leave the path and add `at_commit` beside it, with the whole id of a commit at which git holds the file. If the file was never made, give this proof the `kind` `observation`, with no `runs` and no `command`."
+          },
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -2174,7 +2182,8 @@
               "from": "        command: node scripts/pairs.ts --count shelf\n",
               "to": "        command: node --test tests/page.test.ts\n"
             }
-          ]
+          ],
+          "also": ["proof-names-run at example/job-cards/which-names.md"]
         },
         {
           "at": ["example/job-cards/which-names.md"],

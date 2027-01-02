@@ -1,4 +1,4 @@
-# Compares the places that every two open work plans change, where both can run now, with the relationships that they state.
+# Compares the places that two work plans change with the relationships that they state: every two of one delivery plan, in every state, and any other two that are open and can both run now.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -14,21 +14,24 @@ WHERE {
   # Each `IF` asks the cheap question first. Filters side by side, and the sides of `&&` and `||`, are asked in an order that changes by chance.
   FILTER(IF(STR(?subject) < STR(?other),
     IF(STRSTARTS(?here, ?there) || STRSTARTS(?there, ?here),
-    IF(EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }, false,
-    IF(EXISTS { ?then rdf:type/rdfs:subClassOf* plan:EndedState }, false,
     IF(
-      COALESCE(?above = ?beside, false)
-      || ((!BOUND(?above) || EXISTS { ?above plan:state plan:live }) && (!BOUND(?beside) || EXISTS { ?beside plan:state plan:live })),
+      IF(COALESCE(?above = ?beside, false), true,
+      IF(EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }, false,
+      IF(EXISTS { ?then rdf:type/rdfs:subClassOf* plan:EndedState }, false,
+      (!BOUND(?above) || EXISTS { ?above plan:state plan:live }) && (!BOUND(?beside) || EXISTS { ?beside plan:state plan:live })))),
     IF(EXISTS { ?subject plan:conflictsWith/plan:toPlan ?other }, false,
     IF(EXISTS { ?other plan:conflictsWith/plan:toPlan ?subject }, false,
+    # Nothing has to end before a job that was stopped, so `plan:mustEndBefore` leaves out the waits that it states. They are read as they stand.
+    IF(EXISTS { ?subject ((plan:waitsFor|(plan:hasDecision/plan:measuredBy))/plan:toPlan)+ ?other }, false,
+    IF(EXISTS { ?other ((plan:waitsFor|(plan:hasDecision/plan:measuredBy))/plan:toPlan)+ ?subject }, false,
     IF(EXISTS { ?subject plan:mustEndBefore+ ?other }, false,
     IF(EXISTS { ?other plan:mustEndBefore+ ?subject }, false,
     IF(EXISTS { ?subject plan:serves/plan:toPlan/plan:conflictsWith/plan:toPlan/^plan:toPlan/^plan:serves ?other }, false,
     NOT EXISTS { ?other plan:serves/plan:toPlan/plan:conflictsWith/plan:toPlan/^plan:toPlan/^plan:serves ?subject }
-    ))))),
-    false))),
+    ))))))),
+    false),
     false),
     false))
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("Another open work plan, ", STR(?other), ", changes `", ?where, "` too, and neither says how they relate. State `waits_for` or `conflicts_with` in one of them.") AS ?message)
+  BIND(CONCAT("Another work plan, ", STR(?other), ", changes `", ?where, "` too, and neither says how they relate. State `waits_for` or `conflicts_with` in one of them. Where one was stopped, state `conflicts_with`.") AS ?message)
 }
