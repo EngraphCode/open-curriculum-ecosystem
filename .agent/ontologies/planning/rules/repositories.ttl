@@ -18,5 +18,5 @@ rule:read-with-lost a plan:Rule ;
 
 rule:link-past-the-list a plan:Rule ;
   dcterms:identifier "01a2b0a6-6381-7516-8966-206c302c7d14" ;
-  rdfs:comment "Compares the repository of each plan, record and thing that a plan links to with the names in the list of the plan's own repository." ;
+  rdfs:comment "Compares the repository of each plan, record and thing that a plan links to, in whatever part of it the link stands, with the names in the list of the plan's own repository." ;
   sh:severity sh:Violation .

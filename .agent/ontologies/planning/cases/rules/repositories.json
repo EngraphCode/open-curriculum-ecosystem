@@ -565,7 +565,10 @@
             "ended-with-unmet at example/strategic-plans/yard.md",
             "plan-not-in-folder at another/work-plans/alone.md"
           ]
-        }
+        },
+{"at": ["example/work-plans/list.md"], "changes": [{"do": "another repository is read"}, {"listOf": "another", "readWith": ["another", "example"]}, {"do": "a repair of its own stands in the other repository"}, {"in": "example/work-plans/list.md", "from": "    answer: By name.\n", "to": "    answer: By name.\n    measured_by:\n      id: {new5}\n      plan: b000000b-0000-7000-8000-000000000025\n"}], "also": ["plan-not-in-folder at another/work-plans/alone.md", "plan-not-in-folder at example/work-plans/list.md"]},
+{"at": ["example/delivery-plans/shelf.md"], "changes": [{"do": "another repository is read"}, {"listOf": "another", "readWith": ["another", "example"]}, {"copy": "example/strategic-plans/first-loans.md", "to": "another/strategic-plans/more.md", "title": "More loans"}, {"in": "another/strategic-plans/more.md", "from": "state: active\n", "to": "state: sketch\n"}, {"in": "example/delivery-plans/shelf.md", "from": "    criterion: {strat-c}\n", "to": "    criterion: {strat-c}\n  - id: {new5}\n    criterion: b000000b-0000-7000-8000-00000000000b\n"}], "also": ["advances-parent at example/delivery-plans/shelf.md", "plan-not-in-folder at another/strategic-plans/more.md", "plan-not-in-folder at example/delivery-plans/shelf.md"]},
+{"at": ["example/work-plans/sign.md"], "changes": [{"do": "another repository is read"}, {"listOf": "another", "readWith": ["another", "example"]}, {"do": "a repair of its own stands in the other repository"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {new5}\n    criterion: {sign-c}\n  - id: {new6}\n    criterion: b000000b-0000-7000-8000-00000000003e\n"}], "also": ["stopped-names-unmet at example/work-plans/sign.md", "plan-not-in-folder at another/work-plans/alone.md", "plan-not-in-folder at example/work-plans/sign.md"]}
       ],
       "twins": [
         {
@@ -586,7 +589,8 @@
             "plan-not-in-folder at example/delivery-plans/shelf.md",
             "plan-not-in-folder at example/work-plans/list.md"
           ]
-        }
+        },
+{"changes": [{"do": "another repository is read"}, {"listOf": "another", "readWith": ["another", "example"]}, {"do": "a repair of its own stands in the other repository"}, {"in": "example/work-plans/list.md", "from": "    answer: By name.\n", "to": "    answer: By name.\n    measured_by:\n      id: {new5}\n      plan: b000000b-0000-7000-8000-000000000025\n"}, {"listOf": "example", "readWith": ["example", "another"]}], "also": ["plan-not-in-folder at another/work-plans/alone.md", "plan-not-in-folder at example/work-plans/list.md"]}
       ]
     }
   ]
